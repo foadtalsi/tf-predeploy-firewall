@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -20,7 +21,7 @@ from .. import (
 from ..report.finding import Finding, Severity
 from ..rules import Rule, sprint
 from ..rules.changedattrs import ChangedAttrKey
-from . import terraformscan
+from . import pathcontext, terraformscan
 from .config import Config, ConfigError, load_custom_rules
 from .forges import (
     post_suggestions,
@@ -136,6 +137,55 @@ def load_rule_pack(path: str) -> ruledef.Pack:
     return pack
 
 
+def prepare_offline_mode(arguments: argparse.Namespace) -> str:
+    """Make a scan given --pack-file make no call to the hosted service.
+
+    Return a refusal message for an option that cannot work offline, or "" to go on. A license
+    key is dropped rather than refused: the same CI configuration often carries it, and the
+    point of the option is that nothing leaves the machine.
+    """
+    if not arguments.pack_file:
+        return ""
+    if arguments.autofix:
+        return "--autofix needs the hosted service and cannot run with --pack-file"
+    if arguments.license_key:
+        _warn(
+            "--pack-file: the license key is ignored, and this scan makes no call to the "
+            "hosted service (no usage reporting, waivers or history)"
+        )
+        arguments.license_key = ""
+    return ""
+
+
+def load_knowledge_base_from_files(pack_files: list[str]) -> schema.KnowledgeBase:
+    """Overlay verified signed packs on the embedded packs, without any network access.
+
+    A file that cannot be trusted, or has expired, is named on stderr and its provider stays on
+    the embedded pack: the scan still runs, as it does online when a pack is unavailable.
+    """
+    from ..licensing import signedpack
+
+    overlays: list[bytes] = []
+    for pack_file in pack_files:
+        try:
+            pack = signedpack.read_signed_pack(Path(pack_file))
+        except signedpack.SignedPackError as exception:
+            _warn(f"signed pack not used ({exception}) — coverage falls back to the embedded pack")
+            continue
+        days_left = (pack.expires_at - datetime.now(UTC)).days
+        _warn(
+            f"using the signed {pack.provider} pack issued to {pack.issued_to}, valid until "
+            f"{pack.expires_at.date().isoformat()}"
+            + (f" ({days_left} days left)" if days_left < 14 else "")
+        )
+        overlays.append(pack.data)
+
+    knowledge_base, load_errors = schema.load_with(*overlays)
+    for load_error in load_errors:
+        _warn(f"signed pack rejected ({load_error}) — coverage falls back to the embedded pack")
+    return knowledge_base
+
+
 def load_knowledge_base(
     license_key: str, api_base: str, providers: list[str]
 ) -> schema.KnowledgeBase:
@@ -177,9 +227,18 @@ def load_knowledge_base(
     return knowledge_base
 
 
+@dataclass(slots=True)
+class CollectedScan:
+    """What a scan found, and which resources it could not check against a schema."""
+
+    findings: list[Finding]
+    unchecked: report.UncheckedResources = field(default_factory=report.UncheckedResources)
+
+
 def execute_scan(args: argparse.Namespace, config: Config, post_comment: bool) -> int:
     """Collect findings, apply accepted risks, decide whether to block, and publish results."""
-    findings = collect_findings(args, config)
+    collected = collect_findings(args, config)
+    findings = collected.findings
     if args.write_baseline:
         return _write_baseline(args.write_baseline, findings)
 
@@ -203,11 +262,11 @@ def execute_scan(args: argparse.Namespace, config: Config, post_comment: bool) -
 
         propose(args, findings, post_comment)
 
-    _publish_reports(args, config, findings, blocked, post_comment)
+    _publish_reports(args, config, findings, blocked, post_comment, collected.unchecked)
     return 1 if blocked else 0
 
 
-def collect_findings(arguments: argparse.Namespace, config: Config) -> list[Finding]:
+def collect_findings(arguments: argparse.Namespace, config: Config) -> CollectedScan:
     """Scan source and optional plan input before applying accepted risks."""
     mode = terraformscan.Mode(
         staged=bool(arguments.staged),
@@ -225,11 +284,14 @@ def collect_findings(arguments: argparse.Namespace, config: Config) -> list[Find
 
     from .providers import resolve_providers, warn_uncovered_providers
 
-    knowledge_base = load_knowledge_base(
-        arguments.license_key,
-        arguments.license_api_base,
-        resolve_providers(arguments.providers, changed_files),
-    )
+    if arguments.pack_file:
+        knowledge_base = load_knowledge_base_from_files(arguments.pack_file)
+    else:
+        knowledge_base = load_knowledge_base(
+            arguments.license_key,
+            arguments.license_api_base,
+            resolve_providers(arguments.providers, changed_files),
+        )
     coverage = knowledge_base.coverage()
     provider_summary = ", ".join(
         f"{provider.name} {provider.version}" for provider in coverage.providers
@@ -271,6 +333,7 @@ def collect_findings(arguments: argparse.Namespace, config: Config) -> list[Find
             # common case, not the exotic one.
             repo_dir=arguments.repo_dir,
             cloud_reader=cloud_access,
+            contextual_severity=config.contextual_severity,
         ),
     )
     findings = list(result.findings)
@@ -295,8 +358,17 @@ def collect_findings(arguments: argparse.Namespace, config: Config) -> list[Find
     )
     findings = ignore.apply_path_rules(findings, config.ignore_path_rules())
 
+    if config.contextual_severity:
+        pathcontext.adjust_for_path_context(
+            findings, config.nonproduction_paths, config.production_paths
+        )
     mark_findings_of_unenforced_rules(findings, rule_pack, config.enforce_rules)
-    return findings
+    unchecked = report.UncheckedResources(
+        resources_by_type=dict(result.unchecked_resources_by_type),
+        licensed=bool(arguments.license_key or arguments.pack_file),
+        first_location=result.first_unchecked_location,
+    )
+    return CollectedScan(findings=findings, unchecked=unchecked)
 
 
 def _merge_plan_findings(
@@ -391,14 +463,17 @@ def _publish_reports(
     findings: list[Finding],
     blocked: bool,
     post_comment: bool,
+    unchecked: report.UncheckedResources | None = None,
 ) -> None:
     """Display the verdict and publish the requested report formats."""
     # The PR always receives Markdown; stdout selects Markdown or terminal text.
-    body = report.render_markdown(findings, config.block_threshold, blocked)
+    body = report.render_markdown(findings, config.block_threshold, blocked, unchecked)
     if _wants_markdown_on_stdout(arguments.format):
         print(body)
     else:
-        print(report.render_terminal(findings, config.block_threshold, blocked))
+        print(
+            report.render_terminal(findings, config.block_threshold, blocked, unchecked=unchecked)
+        )
 
     if post_comment:
         try:
@@ -415,7 +490,9 @@ def _publish_reports(
         # the PR comment's waived section instead.
         try:
             Path(arguments.sarif_output).write_bytes(
-                report.render_sarif([finding for finding in findings if not finding.waived])
+                report.render_sarif(
+                    [finding for finding in findings if not finding.waived], unchecked
+                )
             )
         except OSError as exc:
             _warn(f"failed to write SARIF file: {exc}")
@@ -424,6 +501,8 @@ def _publish_reports(
         # GitLab's MR-widget counterpart to SARIF; the renderer skips waived
         # findings itself.
         try:
-            Path(arguments.codequality_output).write_bytes(report.render_code_quality(findings))
+            Path(arguments.codequality_output).write_bytes(
+                report.render_code_quality(findings, unchecked)
+            )
         except OSError as exc:
             _warn(f"failed to write Code Quality report: {exc}")

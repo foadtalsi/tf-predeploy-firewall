@@ -11,3 +11,4 @@ must_not_report:
   - {rule: unresolved_guard_value, target: aws_db_instance.credential_reference}
   - {rule: unresolved_guard_value, target: aws_s3_bucket.name_from_variable}
   - {rule: unresolved_guard_value, target: aws_instance.literal_tokens}
+  - {rule: unresolved_guard_value, target: data.aws_iam_policy_document.account_principal}

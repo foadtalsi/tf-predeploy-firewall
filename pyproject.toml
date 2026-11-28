@@ -5,12 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "tf-predeploy-firewall"
 version = "1.5.1"
-description = "Statically scans the Terraform files changed in a PR for risk patterns typical of AI-generated code, before terraform apply ever runs."
+description = "Reviews Terraform changes before apply: unknown arguments, replacement risks, hardcoded credentials and unsafe configuration, without Terraform or cloud credentials."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "foadtalsi" }]
 requires-python = ">=3.11"
-keywords = ["terraform", "security", "static-analysis", "hcl", "iac"]
+keywords = ["terraform", "security", "static-analysis", "hcl", "iac", "github-action", "pull-request"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -48,14 +48,21 @@ dev = [
     # proves botocore actually refuses the write, so the tests need the real
     # thing rather than a hand-written stand-in.
     "boto3>=1.34",
+    # Signs test packs, and checks the standard-library Ed25519 verifier against a reference
+    # implementation. The scanner itself never imports it.
+    "cryptography>=42",
 ]
 
 [project.urls]
 Homepage = "https://github.com/foadtalsi/tf-predeploy-firewall"
 Documentation = "https://github.com/foadtalsi/tf-predeploy-firewall#readme"
+Changelog = "https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/CHANGELOG.md"
+Issues = "https://github.com/foadtalsi/tf-predeploy-firewall/issues"
 
 [project.scripts]
 tf-predeploy-firewall = "tfpdf.cli.main:run"
+# The MCP server coding agents call before opening a pull request (stdio, standard library).
+tf-predeploy-firewall-mcp = "tfpdf.mcp:run"
 # Install only the scanner command. Pack-generation tooling lives in the separate cloud project.
 
 [tool.hatch.build.targets.wheel]

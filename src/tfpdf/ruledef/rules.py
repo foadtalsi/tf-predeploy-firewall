@@ -274,7 +274,10 @@ RULES: list[Rule] = [
             # open-cidr-egress-and-routes holds them.
             skip_resource_types=["aws_vpc_security_group_egress_rule"],
             skip_when_attribute_equals={"type": "egress", "egress": "true"},
-            attr_name_not_matches="^destination_",
+            # Module inputs follow the same convention: `egress_cidr_blocks` on a
+            # security-group module and `nat_gateway_destination_cidr_block` on a VPC module
+            # are outbound settings and routes, not openings.
+            attr_name_not_matches="(^|_)destination_|(^|_)egress_",
             attr_name_contains="cidr",
             literal=True,
             value_contains="0.0.0.0/0",
@@ -919,6 +922,217 @@ RULES: list[Rule] = [
         ),
     ),
     # ---------------------------------------------------------------------
+    # Production hardening. Settings that a production review asks about and the rules above
+    # did not cover: IPv6 openings, backups and recovery, key rotation, public endpoints and
+    # unencrypted transport. Every rule matches a value written down, never an absence, and
+    # every one starts experimental: it reports and never blocks until its findings have been
+    # reviewed on real repositories. The benchmark case production-hardening holds them.
+    # ---------------------------------------------------------------------
+    # The IPv6 spelling of "the whole internet". A dual-stack security group that narrows its
+    # IPv4 range and leaves ::/0 is as open as one that never narrowed anything.
+    Rule(
+        id="open_ipv6_cidr",
+        category="tutorial_pattern",
+        severity="high",
+        maturity="experimental",
+        message="{attr_q} includes ::/0 (open to the entire IPv6 internet) — narrow this range; an IPv6 opening is as reachable as 0.0.0.0/0",
+        match=Match(
+            scope="attribute",
+            skip_resource_types=["aws_vpc_security_group_egress_rule"],
+            skip_when_attribute_equals={"type": "egress", "egress": "true"},
+            attr_name_not_matches="(^|_)destination_|(^|_)egress_",
+            attr_name_contains="cidr",
+            literal=True,
+            value_contains="::/0",
+        ),
+    ),
+    Rule(
+        id="open_ipv6_cidr_in_block",
+        category="tutorial_pattern",
+        severity="high",
+        maturity="experimental",
+        message='"{attr} (inside {block} block)" includes ::/0 (open to the entire IPv6 internet) — narrow this range; an IPv6 opening is as reachable as 0.0.0.0/0',
+        match=Match(
+            scope="block_attribute",
+            block_types=["ingress"],
+            attr_name_contains="cidr",
+            literal=True,
+            value_contains="::/0",
+        ),
+    ),
+    # A retention period of 0 turns automated backups off. Point-in-time recovery goes with
+    # them, and so does the ability to create read replicas on most engines.
+    Rule(
+        id="backups_disabled",
+        category="missing_lifecycle",
+        severity="high",
+        maturity="experimental",
+        message="backup_retention_period = 0 on {resource} turns automated backups off — there is no point-in-time recovery, so a bad migration or a deleted table cannot be undone",
+        match=Match(
+            scope="attribute",
+            resource_types=["aws_db_instance", "aws_rds_cluster"],
+            attr_names=["backup_retention_period"],
+            literal=True,
+            value_matches="^0$",
+        ),
+    ),
+    # Point-in-time recovery is off by default on DynamoDB, so only an explicit false is
+    # reported: that is a written decision, not a default nobody looked at.
+    Rule(
+        id="point_in_time_recovery_disabled",
+        category="missing_lifecycle",
+        severity="medium",
+        maturity="experimental",
+        message="point_in_time_recovery is explicitly disabled on {resource} — without it a bad write or a deleted item can only be recovered from an on-demand backup, if one exists",
+        match=Match(
+            scope="block_attribute",
+            resource_types=["aws_dynamodb_table"],
+            block_types=["point_in_time_recovery"],
+            attr_names=["enabled"],
+            literal=True,
+            value_matches="^false$",
+        ),
+    ),
+    # Suspending versioning on a bucket that had it means the next overwrite or delete of an
+    # object is permanent.
+    Rule(
+        id="s3_versioning_suspended",
+        category="missing_lifecycle",
+        severity="medium",
+        maturity="experimental",
+        message="versioning status = {value_q} on {resource} — overwritten and deleted objects are gone for good, including after a mistaken sync or a compromised key",
+        match=Match(
+            scope="block_attribute",
+            resource_types=["aws_s3_bucket_versioning"],
+            block_types=["versioning_configuration"],
+            attr_names=["status"],
+            literal=True,
+            value_matches="^(Suspended|Disabled)$",
+        ),
+    ),
+    Rule(
+        id="kms_key_rotation_disabled",
+        category="encryption_disabled",
+        severity="medium",
+        maturity="experimental",
+        message="enable_key_rotation = false on {resource} — the same key material encrypts data for as long as the key exists; most compliance frameworks require yearly rotation",
+        match=Match(
+            scope="attribute",
+            resource_types=["aws_kms_key"],
+            # Rotation exists only for symmetric keys, which is the default spec.
+            skip_when_attribute_equals={"customer_master_key_spec": "RSA_2048"},
+            attr_names=["enable_key_rotation"],
+            literal=True,
+            value_matches="^false$",
+        ),
+        fix=Fix(
+            action="replace_attr_line",
+            lines=["{attr} = true"],
+        ),
+    ),
+    # A function URL with authorization NONE is a public HTTPS endpoint that runs code on
+    # every request. Medium: webhooks receivers are a legitimate use, and they check a
+    # signature in the code instead.
+    Rule(
+        id="lambda_url_unauthenticated",
+        category="public_exposure",
+        severity="medium",
+        maturity="experimental",
+        message='authorization_type = "NONE" on {resource} — anyone on the internet can invoke this function; use AWS_IAM, or make sure the code authenticates every request',
+        match=Match(
+            scope="attribute",
+            resource_types=["aws_lambda_function_url"],
+            attr_names=["authorization_type"],
+            literal=True,
+            value_matches="^NONE$",
+        ),
+    ),
+    # The EKS API endpoint answering the whole internet: cluster credentials become the only
+    # barrier in front of the Kubernetes API.
+    Rule(
+        id="eks_public_endpoint_open",
+        category="public_exposure",
+        severity="high",
+        maturity="experimental",
+        message="public_access_cidrs includes 0.0.0.0/0 on {resource} — the Kubernetes API answers the whole internet; list the networks that administer the cluster, or turn the public endpoint off",
+        match=Match(
+            scope="block_attribute",
+            resource_types=["aws_eks_cluster"],
+            block_types=["vpc_config"],
+            skip_when_block_attribute_equals={"endpoint_public_access": "false"},
+            attr_names=["public_access_cidrs"],
+            literal=True,
+            value_contains="0.0.0.0/0",
+        ),
+    ),
+    Rule(
+        id="cloudfront_allows_http",
+        category="encryption_disabled",
+        severity="medium",
+        maturity="experimental",
+        message='viewer_protocol_policy = "allow-all" in {block} on {resource} — viewers may use plain HTTP; use "redirect-to-https" or "https-only"',
+        match=Match(
+            scope="block_attribute",
+            resource_types=["aws_cloudfront_distribution"],
+            block_types=["default_cache_behavior", "ordered_cache_behavior"],
+            attr_names=["viewer_protocol_policy"],
+            literal=True,
+            value_matches="^allow-all$",
+        ),
+    ),
+    # Encryption settings written as nested blocks, which the attribute-name rule above does
+    # not see: OpenSearch and Elasticsearch domains.
+    Rule(
+        id="encryption_block_disabled",
+        category="encryption_disabled",
+        severity="high",
+        maturity="experimental",
+        message="enabled = false inside {block} on {resource} disables that encryption — on these domains it cannot be enabled later without a blue/green replacement",
+        match=Match(
+            scope="block_attribute",
+            resource_types=["aws_opensearch_domain", "aws_elasticsearch_domain"],
+            block_types=["encrypt_at_rest", "node_to_node_encryption"],
+            attr_names=["enabled"],
+            literal=True,
+            value_matches="^false$",
+        ),
+    ),
+    # Anonymous read access to blobs, allowed at the account level. azurerm 3 named it
+    # allow_nested_items_to_be_public; azurerm 2 named it allow_blob_public_access.
+    Rule(
+        id="azure_storage_public_blobs",
+        category="public_exposure",
+        severity="high",
+        maturity="experimental",
+        message="{attr} = true on {resource} lets any container in the account be made readable by anyone on the internet; set it to false and share through SAS tokens or private endpoints",
+        match=Match(
+            scope="attribute",
+            resource_types=["azurerm_storage_account"],
+            attr_names=["allow_nested_items_to_be_public", "allow_blob_public_access"],
+            literal=True,
+            value_matches="^true$",
+        ),
+        fix=Fix(
+            action="replace_attr_line",
+            lines=["{attr} = false"],
+        ),
+    ),
+    Rule(
+        id="cloud_sql_ssl_not_required",
+        category="encryption_disabled",
+        severity="medium",
+        maturity="experimental",
+        message='{location}{attr} = {value_q} on {resource} accepts unencrypted connections to the database; require SSL ("ENCRYPTED_ONLY" or "TRUSTED_CLIENT_CERTIFICATE_REQUIRED")',
+        match=Match(
+            scope="block_attribute",
+            resource_types=["google_sql_database_instance"],
+            block_types=["ip_configuration"],
+            attr_names=["require_ssl", "ssl_mode"],
+            literal=True,
+            value_matches="^(false|ALLOW_UNENCRYPTED_AND_ENCRYPTED)$",
+        ),
+    ),
+    # ---------------------------------------------------------------------
     # Plan-based. These read terraform's own JSON plan rather than source, so
     # they have no line to anchor to and no source to match against.
     # ---------------------------------------------------------------------
@@ -1106,7 +1320,13 @@ DOCS: list[CategoryDoc] = [
             "file does not remove it from history.\n"
             "\n"
             "**Open CIDRs:** narrow to the ranges that actually need access. If a public\n"
-            "listener is the intent, that is what a suppression comment is for.\n"
+            "listener is the intent, that is what a suppression comment is for. The IPv6\n"
+            "form, `::/0`, is reported the same way.\n"
+            "\n"
+            "The severity follows the ports the rule opens, when they are written as\n"
+            "literals: **critical** for every port or for an administration or database\n"
+            "port (22, 3389, 3306, 5432, 6379, 27017…), **medium** when only port 80 or 443\n"
+            "is open, **low** for ICMP alone. The finding says why its severity moved.\n"
             "\n"
             "**Google Cloud firewall rules** (`source_ranges`): the same. For SSH and RDP,\n"
             "allow only `35.235.240.0/20` and connect through Identity-Aware Proxy. A\n"
@@ -1217,6 +1437,18 @@ DOCS: list[CategoryDoc] = [
             "line. `force_destroy = true` on a bucket and\n"
             "`delete_contents_on_destroy = true` on a BigQuery dataset let a destroy\n"
             "empty them: set them to `false`.\n"
+            "\n"
+            "Recovery settings belong here too. `backup_retention_period = 0` on an RDS\n"
+            "instance or cluster turns automated backups off; set it to at least 7.\n"
+            "`point_in_time_recovery { enabled = false }` on a DynamoDB table and a\n"
+            "versioning status of `Suspended` on a bucket make the next bad write\n"
+            "permanent; enable them.\n"
+            "\n"
+            "A resource that already sets `deletion_protection = true` (or\n"
+            "`termination_protection`, `disable_api_termination`) is reported at **low**:\n"
+            "the provider refuses the delete, and `prevent_destroy` only adds a plan-time\n"
+            "refusal. In a directory named `prod`, `production` or `prd`, the findings of\n"
+            "this category rise one level.\n"
             "\n"
             "## If you disagree\n"
             "\n"
@@ -1370,6 +1602,14 @@ DOCS: list[CategoryDoc] = [
             "- `0.0.0.0/0` in a Cloud SQL `authorized_networks` or a GKE\n"
             "  `master_authorized_networks_config` → list the networks that need access,\n"
             "  or use private IP and a private control-plane endpoint.\n"
+            '- `public_access_cidrs = ["0.0.0.0/0"]` on an EKS cluster with a public\n'
+            "  endpoint → list the administration networks, or set\n"
+            "  `endpoint_public_access = false`.\n"
+            '- `authorization_type = "NONE"` on a Lambda function URL → `AWS_IAM`, unless\n'
+            "  the function authenticates each request itself (a webhook checking a\n"
+            "  signature).\n"
+            "- `allow_nested_items_to_be_public = true` on an Azure storage account → `false`;\n"
+            "  share through SAS tokens or private endpoints.\n"
             "\n"
             "## If you disagree\n"
             "\n"
@@ -1418,6 +1658,12 @@ DOCS: list[CategoryDoc] = [
             "\n"
             "For a TLS policy, move to the current recommended set — on an AWS load\n"
             "balancer that is `ELBSecurityPolicy-TLS13-1-2-2021-06` or later.\n"
+            "\n"
+            "The same goes for encryption written as a block (`encrypt_at_rest`,\n"
+            "`node_to_node_encryption` on OpenSearch), for `viewer_protocol_policy =\n"
+            '"allow-all"` on CloudFront (use `redirect-to-https`), for a Cloud SQL\n'
+            "`ssl_mode` that accepts unencrypted connections (use `ENCRYPTED_ONLY`), and for\n"
+            "`enable_key_rotation = false` on a symmetric KMS key (set it to `true`).\n"
             "\n"
             "## If you disagree\n"
             "\n"

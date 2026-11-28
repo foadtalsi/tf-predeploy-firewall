@@ -8,6 +8,7 @@ import sys
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
+from .coverage import UncheckedResources, render_unchecked_terminal
 from .finding import Severity
 from .ruledocs import category_display
 
@@ -52,6 +53,7 @@ def render_terminal(
     *,
     color: bool | None = None,
     width: int | None = None,
+    unchecked: UncheckedResources | None = None,
 ) -> str:
     """Render the terminal report. An explicit width overrides terminal-size detection for callers
     and tests.
@@ -83,6 +85,11 @@ def render_terminal(
     if live:
         lines.append("")
         lines.append(paint(_DIM, "Full detail, fixes and doc links: --format markdown"))
+
+    coverage_summary = render_unchecked_terminal(unchecked)
+    if coverage_summary:
+        lines.append("")
+        lines.extend(paint(_DIM, line) for line in _wrap(coverage_summary, width))
 
     return "\n".join(lines)
 

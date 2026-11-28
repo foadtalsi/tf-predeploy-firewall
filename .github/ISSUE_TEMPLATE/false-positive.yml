@@ -1,0 +1,35 @@
+name: False positive
+description: The scanner reported something that is not a problem.
+labels: [false-positive]
+body:
+  - type: textarea
+    id: terraform
+    attributes:
+      label: Minimal Terraform that triggers it
+      description: Use synthetic values. Remove anything private.
+      render: hcl
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule or category reported
+      placeholder: public_data_store
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Scanner version
+      description: Output of `tf-predeploy-firewall --version`
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider and version constraint
+      placeholder: 'aws ~> 5.0'
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is not a problem

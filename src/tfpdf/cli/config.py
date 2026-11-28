@@ -11,6 +11,7 @@ import yaml
 
 from .. import customrules, ignore
 from ..report.finding import Category, Severity
+from . import pathcontext
 
 
 class ConfigError(ValueError):
@@ -49,6 +50,19 @@ class Config:
     # Validated rules whose findings may block a merge. Stable rules always may; experimental
     # rules never do.
     enforce_rules: list[str] = field(default_factory=list)
+
+    # Turns every contextual severity adjustment off: ports, deletion protection and paths.
+    contextual_severity: bool = True
+
+    # Contextual severity by directory. Findings under a non-production path drop to low, except
+    # credentials, unreadable files and custom rules; data-loss findings under a production path
+    # rise one level. An empty list turns that adjustment off.
+    nonproduction_paths: list[str] = field(
+        default_factory=lambda: list(pathcontext.DEFAULT_NONPRODUCTION_PATHS)
+    )
+    production_paths: list[str] = field(
+        default_factory=lambda: list(pathcontext.DEFAULT_PRODUCTION_PATHS)
+    )
 
     def ignore_path_rules(self) -> list[ignore.PathRule]:
         return [
@@ -111,6 +125,12 @@ def _apply_yaml(config: Config, document: dict[str, Any]) -> None:
         config.require_second_reviewer_teams = _as_str_list(
             document["require_second_reviewer_teams"]
         )
+    if document.get("contextual_severity") is not None:
+        config.contextual_severity = bool(document["contextual_severity"])
+    if "nonproduction_paths" in document:
+        config.nonproduction_paths = _as_str_list(document["nonproduction_paths"])
+    if "production_paths" in document:
+        config.production_paths = _as_str_list(document["production_paths"])
     if "ignore_paths" in document:
         entries: list[IgnorePathConfig] = []
         for raw in document["ignore_paths"] or []:
@@ -139,6 +159,8 @@ def _apply_env(config: Config) -> None:
             ) from exc
     if env := os.environ.get("SCANNER_SUGGESTIONS"):
         config.suggestions = parse_go_bool(env, "SCANNER_SUGGESTIONS")
+    if env := os.environ.get("SCANNER_CONTEXTUAL_SEVERITY"):
+        config.contextual_severity = parse_go_bool(env, "SCANNER_CONTEXTUAL_SEVERITY")
 
 
 def parse_go_bool(v: str, what: str) -> bool:

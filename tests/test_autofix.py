@@ -119,7 +119,9 @@ def test_pipeline_publishes_proposals_without_changing_blocking_verdict(proposal
     from tfpdf.cli.config import Config
 
     args, finding, _, _, _ = proposal
-    monkeypatch.setattr(pipeline, "collect_findings", lambda *_: [finding])
+    monkeypatch.setattr(
+        pipeline, "collect_findings", lambda *_: pipeline.CollectedScan(findings=[finding])
+    )
     monkeypatch.setattr(pipeline, "apply_waivers", lambda findings, *_: findings)
     monkeypatch.setattr(pipeline, "report_usage", lambda *_: False)
     publish = Mock()
@@ -140,3 +142,105 @@ def test_server_refusal_preserves_existing_fix(proposal):
     autofix.propose(args, [finding], True)
     assert finding.fix is original_fix
     assert (autofix.Path(args.repo_dir) / "main.tf").read_bytes() == source
+
+
+def test_the_hosted_request_carries_the_region(proposal):
+    args, finding, request, _, _ = proposal
+    autofix.propose(args, [finding], True)
+    assert request.call_args.args[3]["region"] == "us"
+
+    args.autofix_region = "eu"
+    autofix.propose(args, [finding], True)
+    assert request.call_args.args[3]["region"] == "eu"
+
+
+def test_the_region_option_accepts_only_us_and_eu():
+    assert build_parser().parse_args(["--autofix-region", "eu"]).autofix_region == "eu"
+    with pytest.raises(SystemExit):
+        build_parser().parse_args(["--autofix-region", "ap"])
+
+
+@pytest.fixture
+def own_model(proposal, monkeypatch):
+    """The proposal, pointed at the customer's own model endpoint."""
+    args, finding, request, source, corrected = proposal
+    args.autofix_endpoint = "https://llm.internal/v1/"
+    args.autofix_model = "qwen-coder"
+    monkeypatch.setenv("TFPDF_AUTOFIX_ENDPOINT_KEY", "endpoint-token")
+    entitlement = Mock(return_value={"autofix": True})
+    monkeypatch.setattr(autofix, "get_json", entitlement)
+    request.return_value = {"choices": [{"message": {"content": corrected}}]}
+    return args, finding, request, entitlement, source, corrected
+
+
+def test_the_own_model_gets_the_code_and_the_service_only_the_key(own_model):
+    args, finding, request, entitlement, source, corrected = own_model
+
+    autofix.propose(args, [finding], True)
+
+    assert entitlement.call_args.args == (
+        "https://api.tfpredeployfirewall.com/v1/autofix/entitlement",
+        {"Authorization": "Bearer test-key"},
+    )
+    [call] = request.call_args_list
+    assert call.args[1] == "https://llm.internal/v1/chat/completions"
+    assert call.args[2] == {"Authorization": "Bearer endpoint-token"}
+    payload = call.args[3]
+    assert payload["model"] == "qwen-coder"
+    assert source.decode() in payload["messages"][1]["content"]
+    assert finding.suggestion == corrected
+    assert finding.fix.note.startswith("Proposal from your model")
+
+
+def test_a_plan_without_auto_fix_never_reaches_the_own_model(own_model):
+    from tfpdf._httpjson import HTTPError
+
+    args, finding, request, entitlement, _, _ = own_model
+    entitlement.side_effect = HTTPError("403 an active Starter, Growth or Scale plan is required")
+
+    autofix.propose(args, [finding], True)
+
+    request.assert_not_called()
+    assert finding.fix is None
+
+
+def test_the_own_model_needs_a_model_name(own_model, capsys):
+    args, finding, request, entitlement, _, _ = own_model
+    args.autofix_model = ""
+
+    autofix.propose(args, [finding], True)
+
+    request.assert_not_called()
+    entitlement.assert_not_called()
+    assert "--autofix-model" in capsys.readouterr().err
+
+
+def test_one_fence_around_the_answer_is_removed(own_model):
+    args, finding, request, _, _, corrected = own_model
+    request.return_value = {"choices": [{"message": {"content": f"```hcl\n{corrected}```"}}]}
+
+    autofix.propose(args, [finding], True)
+
+    assert finding.suggestion.strip() == corrected.strip()
+
+
+@pytest.mark.parametrize(
+    "response",
+    [{}, {"choices": []}, {"choices": [{"message": {"content": None}}]}, "text"],
+)
+def test_an_answer_outside_the_chat_format_leaves_the_file(own_model, response):
+    args, finding, request, _, _, _ = own_model
+    request.return_value = response
+
+    autofix.propose(args, [finding], True)
+
+    assert finding.fix is None
+
+
+def test_a_plain_http_endpoint_is_named_in_a_warning(own_model, capsys):
+    args, finding, _, _, _, _ = own_model
+    args.autofix_endpoint = "http://llm.internal/v1"
+
+    autofix.propose(args, [finding], True)
+
+    assert "is not HTTPS" in capsys.readouterr().err

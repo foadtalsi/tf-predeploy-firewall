@@ -1,12 +1,30 @@
 name: "TF Pre-Deploy Firewall"
-description: "Scans changed Terraform files in a PR for AI-hallucination and risk patterns before terraform apply."
+description: "Reviews changed Terraform files in a PR for unknown arguments, replacement risks, hardcoded credentials and unsafe configuration before terraform apply."
 author: "foadtalsi"
 
 inputs:
   autofix:
-    description: "Send Terraform to Bedrock and propose corrections for human acceptance (Starter and Growth plans)."
+    description: "Send Terraform to Bedrock and propose corrections for human acceptance (Starter, Growth and Scale plans)."
     required: false
     default: "false"
+  autofix-region:
+    description: 'Where the hosted auto-fix runs the model: "us" or "eu". Empty means "us".'
+    required: false
+    default: ""
+  autofix-endpoint:
+    description: >
+      Base URL of your own OpenAI-compatible model API. Corrections are requested from it, and
+      the Terraform files never reach the hosted service. Needs autofix-model.
+    required: false
+    default: ""
+  autofix-model:
+    description: "The model name your autofix-endpoint serves."
+    required: false
+    default: ""
+  autofix-endpoint-key:
+    description: "Bearer token for autofix-endpoint, from a secret. Leave empty if it needs none."
+    required: false
+    default: ""
   head-ref:
     description: "Commit scanned and used for inline suggestions."
     required: false
@@ -135,6 +153,10 @@ runs:
     SCANNER_SUGGESTIONS: ${{ inputs.suggestions }}
     TFPDF_LICENSE_KEY: ${{ inputs.license-key }}
     TFPDF_PROVIDERS: ${{ inputs.providers }}
+    TFPDF_AUTOFIX_REGION: ${{ inputs.autofix-region }}
+    TFPDF_AUTOFIX_ENDPOINT: ${{ inputs.autofix-endpoint }}
+    TFPDF_AUTOFIX_MODEL: ${{ inputs.autofix-model }}
+    TFPDF_AUTOFIX_ENDPOINT_KEY: ${{ inputs.autofix-endpoint-key }}
 
 branding:
   icon: "shield"

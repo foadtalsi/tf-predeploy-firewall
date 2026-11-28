@@ -119,6 +119,17 @@ def build_parser() -> argparse.ArgumentParser:
         "exactly as the free, open-source tool it has always been.",
     )
     parser.add_argument(
+        "--pack-file",
+        action="append",
+        default=[path for path in _env_or("TFPDF_PACK_FILES", "").split(",") if path.strip()],
+        metavar="PATH",
+        help="a signed extended pack file, downloaded from the hosted API on a connected "
+        "machine, to scan without network access. Repeat it for each provider. With it, the scan makes no call to "
+        "the hosted service: the license key is ignored, and there is no usage reporting, "
+        "waivers, history or auto-fix. An expired or untrusted file leaves its provider on "
+        "the embedded pack. TFPDF_PACK_FILES takes a comma-separated list.",
+    )
+    parser.add_argument(
         "--repo-name",
         default=_env_or("TFPDF_REPO_NAME", ""),
         help='the "owner/repo" this scan is reported under, for usage, waivers and '
@@ -187,7 +198,29 @@ def build_parser() -> argparse.ArgumentParser:
     flag_bool(
         "--autofix",
         False,
-        "send Terraform to Bedrock for reviewable corrections (Starter and Growth plans)",
+        "send Terraform to Bedrock for reviewable corrections (Starter, Growth and Scale plans)",
+    )
+    parser.add_argument(
+        "--autofix-region",
+        default=_env_or("TFPDF_AUTOFIX_REGION", "us"),
+        choices=("us", "eu"),
+        help='where the hosted auto-fix runs the model: "us" (default) or "eu", which keeps '
+        "the Terraform files sent for correction inside the EU. Ignored with "
+        "--autofix-endpoint.",
+    )
+    parser.add_argument(
+        "--autofix-endpoint",
+        default=_env_or("TFPDF_AUTOFIX_ENDPOINT", ""),
+        help="base URL of your own OpenAI-compatible model API (vLLM, Ollama, Azure OpenAI, "
+        'Mistral…), such as "https://llm.internal/v1". Corrections are then requested from '
+        "it, and the Terraform files never reach the hosted service, which is only asked "
+        "whether the license key includes auto-fix. Needs --autofix-model; a bearer token, "
+        "if the endpoint wants one, goes in TFPDF_AUTOFIX_ENDPOINT_KEY.",
+    )
+    parser.add_argument(
+        "--autofix-model",
+        default=_env_or("TFPDF_AUTOFIX_MODEL", ""),
+        help="the model name your --autofix-endpoint serves",
     )
     flag_bool("--version", False, "print the version and exit")
     return parser

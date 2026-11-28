@@ -60,22 +60,12 @@ Files under `tests/data/` include frozen historical Go outputs. Do not regenerat
 expected results from the implementation under test simply to make a failure pass.
 Document intentional behavior changes and independently verify new expectations.
 
-## Optional historical Go parity checks
+## Historical Go parity checks
 
-Most tests run without Go. End-to-end CLI parity additionally needs Go 1.23 and a
-binary from the historical revision used in CI. From an activated Python environment:
-
-```sh
-version=$(python -c 'import importlib.metadata as m; print(m.version("tf-predeploy-firewall"))')
-go install -ldflags "-X main.version=$version" \
-  github.com/foadtalsi/tf-predeploy-firewall/cmd/tf-predeploy-firewall@cf0bdd32d03866e3db023bd8223f848bfe89af8f
-TFPDF_GO_BINARY="$(go env GOPATH)/bin/tf-predeploy-firewall" \
-  pytest tests/test_cli_parity.py
-```
-
-Matching the version avoids unrelated SARIF differences. The test requiring the old
-neighboring Go checkout still skips when that checkout is absent. The exact CI
-commands live in [.github/workflows/ci.yml](.github/workflows/ci.yml).
+The scanner was ported from Go. A few tests compare it with the original binary; they skip
+when no Go binary is configured, and CI runs them on `main`, weekly and on demand, not on
+pull requests. You only need them when changing behavior that the port had to match. See
+[docs/go-parity.md](docs/go-parity.md).
 
 The separate ForceNew extractor is Go tooling, not the scanner runtime. If you edit
 it, run `gofmt`, `go vet ./...`, and `go test ./...` from

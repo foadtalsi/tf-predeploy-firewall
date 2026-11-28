@@ -1,0 +1,29 @@
+name: Missed finding
+description: The scanner did not report something it should have.
+labels: [false-negative]
+body:
+  - type: textarea
+    id: terraform
+    attributes:
+      label: Minimal Terraform that should be reported
+      description: Use synthetic values.
+      render: hcl
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and why
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Scanner version
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Scan notes
+      description: The warnings printed at the start of the scan, such as the unchecked resource types note.

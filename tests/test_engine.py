@@ -272,3 +272,45 @@ def test_s3_force_destroy_fix_is_applied_verbatim(kb: KnowledgeBase) -> None:
 
     assert finding.fix is not None
     assert finding.fix.lines == ["  force_destroy = false"]
+
+
+def test_run_notes_resource_types_the_loaded_packs_do_not_describe(kb: KnowledgeBase) -> None:
+    """A type of a covered provider with no schema is named in a note, not silently skipped."""
+    head = b'resource "aws_totally_unlisted_thing" "x" {\n  size = 1\n}\n'
+
+    result = run([ChangedFile(path="main.tf", head_content=head)], kb, default_rules())
+
+    assert any("aws_totally_unlisted_thing" in note for note in result.notes)
+
+
+def test_run_has_no_coverage_note_when_every_type_has_a_schema(kb: KnowledgeBase) -> None:
+    head = b'resource "aws_s3_bucket" "x" {\n  bucket = "example"\n}\n'
+
+    result = run([ChangedFile(path="main.tf", head_content=head)], kb, default_rules())
+
+    assert not any("not in the loaded schema packs" in note for note in result.notes)
+
+
+def test_an_unchanged_non_literal_force_new_attribute_is_not_reported(kb: KnowledgeBase) -> None:
+    """The same expression in both revisions replaces nothing, even when it cannot be
+    evaluated."""
+    base = b'resource "aws_instance" "app" {\n  ami = var.ami\n  instance_type = "t3.micro"\n}\n'
+    head = b'resource "aws_instance" "app" {\n  ami = var.ami\n  instance_type = "t3.large"\n}\n'
+
+    result = run(
+        [ChangedFile(path="main.tf", head_content=head, base_content=base)], kb, default_rules()
+    )
+
+    assert not [f for f in result.findings if f.rule_name == "force_new_change"]
+
+
+def test_a_changed_non_literal_force_new_attribute_is_still_reported(kb: KnowledgeBase) -> None:
+    base = b'resource "aws_instance" "app" {\n  ami = var.ami\n}\n'
+    head = b'resource "aws_instance" "app" {\n  ami = var.new_ami\n}\n'
+
+    result = run(
+        [ChangedFile(path="main.tf", head_content=head, base_content=base)], kb, default_rules()
+    )
+
+    [finding] = [f for f in result.findings if f.rule_name == "force_new_change"]
+    assert finding.severity == Severity.LOW

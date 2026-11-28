@@ -3,6 +3,88 @@
 Notable changes to the scanner. Historical entries describe behavior at the time of
 release; see the [usage guide](docs/usage.md) for current behavior.
 
+## At a glance
+
+| Version | Date | In one line |
+|---|---|---|
+| Unreleased | | Contextual severity, 12 production-hardening rules, far fewer false positives on public modules |
+| v1.5.1 | 2026-11-26 | Credentials in provider blocks, fewer credential false positives, nested attribute checks |
+| v1.5.0 | 2026-11-22 | Google Cloud: embedded pack, `google-beta` routing, eight experimental rules |
+| v1.4.0 | 2026-11-02 | Cloud read access rates ForceNew and plan destroys by what the resource holds |
+| v1.3.1 | 2026-09-19 | Patch release; see below |
+| v1.3.0 | 2026-09-13 | See below |
+| v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
+
+## [Unreleased]
+
+### Added
+
+- `tf-predeploy-firewall-mcp`, an MCP server for coding agents, with one tool,
+  `scan_terraform`: it scans a repository's uncommitted, staged or full Terraform, or file
+  contents passed in the call with their previous version, and returns the findings, their
+  suggested fixes and the block verdict. Standard library only, over stdio. Setup for Claude
+  Code, Cursor and Codex is in `docs/coding-agents.md`.
+- `--autofix-region eu` runs the hosted auto-fix through Bedrock's EU inference profile, so
+  the files sent for correction stay in the EU. `us` stays the default.
+- `--autofix-endpoint` and `--autofix-model` request corrections from your own
+  OpenAI-compatible model (vLLM, Ollama, Azure OpenAI, Mistral and others). The files go only
+  to that endpoint; the hosted service is asked, with the license key alone, whether the plan
+  includes auto-fix. The Action has matching inputs, including `autofix-endpoint-key`.
+- `--pack-file` (and `TFPDF_PACK_FILES`) scans with extended packs read from signed files,
+  for environments without network access. The scan then makes no call to the hosted
+  service: the license key is ignored and `--autofix` is refused. Files are signed with
+  Ed25519, valid for 90 days, and verified with the standard library only; an expired or
+  untrusted file leaves its provider on the embedded pack. See "Scans without network
+  access" in the usage guide.
+- Contextual severity. An open ingress rule is **critical** when it exposes every port or an
+  administration or database port (22, 3389, 3306, 5432, 6379, 27017…), **medium** when it
+  exposes only port 80 or 443, **low** for ICMP alone. `missing_lifecycle` is **low** on a
+  resource that already sets `deletion_protection = true`. Findings under a non-production
+  path (`examples/`, `test/`, `fixtures/`, `samples/`, `demo/`, `sandbox/`…) drop to **low**,
+  except credentials, unreadable files and custom rules; data-loss findings under `prod/`,
+  `production/` or `prd/` rise one level. Every moved finding states why at the end of its
+  message. Configure with `contextual_severity`, `nonproduction_paths` and
+  `production_paths`, or `SCANNER_CONTEXTUAL_SEVERITY=false`.
+- Twelve experimental rules for production reviews: `open_ipv6_cidr` and
+  `open_ipv6_cidr_in_block` (`::/0`), `backups_disabled` (`backup_retention_period = 0`),
+  `point_in_time_recovery_disabled` (DynamoDB), `s3_versioning_suspended`,
+  `kms_key_rotation_disabled`, `lambda_url_unauthenticated`, `eks_public_endpoint_open`,
+  `cloudfront_allows_http`, `encryption_block_disabled` (OpenSearch and Elasticsearch),
+  `azure_storage_public_blobs` and `cloud_sql_ssl_not_required`. They report and never
+  block; the benchmark case `production-hardening` holds their positives and near misses.
+
+- The PR comment and the terminal summary end with an informational line counting the
+  resources, by type, of a covered provider that the loaded schema packs do not describe,
+  for example "3 resource(s) (2 type(s)) not checked against a provider schema". Those
+  resources skip the unknown-argument and ForceNew checks; the line says so, lists the
+  types, and never changes the verdict. The same count goes to stderr as a scan note, to
+  SARIF as a run notification of level `note` (never a result), and to GitLab Code Quality
+  as one `info` issue with a stable fingerprint.
+- `SECURITY.md`, `CODE_OF_CONDUCT.md`, issue templates for false positives, missed
+  findings and bugs, and a pull request template.
+- `docs/go-parity.md`, holding the historical Go comparison instructions.
+
+### Changed
+
+- `--autofix`, the Action input and their messages name Scale as a plan with AI auto-fix,
+  alongside Starter and Growth.
+- `force_new_change` no longer reports a non-literal ForceNew attribute whose expression is
+  written identically in both revisions. A full-repository scan of 21 public module
+  repositories went from 1,389 such findings to none; a changed expression is still reported.
+- `unresolved_guard_value` no longer reports a guard whose value is only a reference to what
+  another resource, data source or module computes, such as
+  `data.aws_caller_identity.current.account_id`: the provider fills it in, and it is never
+  the wildcard a guard looks for. A value built from a variable, a local, `each`, or with an
+  operator is still reported.
+- `open_cidr` no longer reports module inputs named like outbound settings and routes, such
+  as `egress_cidr_blocks` and `nat_gateway_destination_cidr_block`.
+- The Go parity CI job no longer runs on pull requests; it runs on `main`, weekly and on
+  demand.
+- The package, Action and README describe the scanner by what it checks, not as a tool
+  for AI-generated code only.
+- The single-dash long options (`-base-ref`) are documented as deprecated and planned for
+  removal in a future major version.
+
 ## [v1.5.1] — 2026-11-26
 
 ### Fixed

@@ -35,9 +35,16 @@ ADDED_CATEGORIES = ("incomplete_analysis", "unresolved_value")
 
 #: Categories whose help text was rewritten after the port, when their rules stopped reporting
 #: placeholders, measured entropy only under secret-like names, and judged IAM statements one by
-#: one, and when the Google Cloud rules joined them. Their help is left out of the comparison;
-#: their ids, names and descriptions are not.
-REWRITTEN_HELP = ("tutorial_pattern", "permissive_iam", "public_exposure", "missing_lifecycle")
+#: one, when the Google Cloud rules joined them, and when the production-hardening rules and
+#: contextual severity were documented. Their help is left out of the comparison; their ids,
+#: names and descriptions are not.
+REWRITTEN_HELP = (
+    "tutorial_pattern",
+    "permissive_iam",
+    "public_exposure",
+    "missing_lifecycle",
+    "encryption_disabled",
+)
 
 
 def _without_rewritten_help(rules: list[dict[str, object]]) -> list[dict[str, object]]:

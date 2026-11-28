@@ -4,15 +4,17 @@ tfpredeployfirewall.com
 
 An open-source scanner that reviews Terraform changes before deployment. It detects
 unknown provider arguments, replacement risks, hardcoded credentials, and unsafe
-configuration, then reports the affected files and lines.
+configuration, then reports the affected files and lines. An argument the provider does
+not declare is the usual signature of generated Terraform, which is why it is a first-class
+check here, but the scanner reviews hand-written changes the same way.
 
 The core is **MIT-licensed** and runs locally without an account, Terraform, cloud
 credentials, or a plan. It includes its parser, rules, provider schema packs, and
 report renderers. GitHub comments, AWS lookups, and hosted features use network
 access when enabled.
 
-[Usage](docs/usage.md) · [Rules](docs/rules.md) · [Architecture](docs/architecture.md) ·
-[Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+[Usage](docs/usage.md) · [Rules](docs/rules.md) · [Coding agents](docs/coding-agents.md) · [Architecture](docs/architecture.md) ·
+[Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Run your first scan
 
@@ -23,6 +25,10 @@ pip install git+https://github.com/foadtalsi/tf-predeploy-firewall@v1
 cd /path/to/your/terraform-repository
 tf-predeploy-firewall --full-repo-scan
 ```
+
+Coding agents (Claude Code, Cursor, Codex and others) can check their own Terraform before
+opening a pull request through the bundled MCP server, `tf-predeploy-firewall-mcp`; see
+[Checking Terraform written by coding agents](docs/coding-agents.md).
 
 A full scan checks existing files. To review a change instead:
 
@@ -39,6 +45,42 @@ tf-predeploy-firewall --staged
 
 The scanner also checks `terragrunt.hcl`, `.tfvars`, and `.tfvars.json` files.
 Use `--help` for all options and `--format text` for a compact report in CI logs.
+
+## What a finding looks like
+
+A real run on the [demo configuration](https://github.com/foadtalsi/tf-predeploy-firewall/tree/main/demo)
+(`--format text`; in a pull request the same findings become one summary comment plus inline
+suggestions):
+
+```text
+42 finding(s) — 4 critical, 19 high, 12 medium, 7 low  ✗ blocked at high
+
+critical  hardcoded_credential
+  "password" resolves to a hardcoded string literal, not a secret reference — credentials must
+  not be committed in plain text
+  credentials.tf:16  aws_db_instance.billing_primary
+
+high  public_data_store
+  aws_db_instance.analytics sets publicly_accessible = true — this attaches a public IP and puts
+  the data store on the internet, where only its security group stands between it and the world
+  insecure.tf:11  aws_db_instance.analytics
+```
+
+## How it differs from other scanners
+
+Broad policy scanners such as Trivy (which absorbed tfsec) and Checkov ship large rule
+libraries and scan the files as they are. This scanner is narrower and works on the
+**change**:
+
+- it compares the base and head revisions, so a changed `ForceNew` attribute on an existing
+  resource is reported as a replacement risk;
+- it checks arguments against the provider schema without running `terraform validate`;
+- with `--plan-json` it adds confirmed replacement, drift and blast-radius checks;
+- it needs no Terraform binary, plan or cloud credentials for the default checks.
+
+Its built-in policy library is deliberately small and each rule is scored in the
+[benchmark](docs/benchmark.md). Use a broad scanner for breadth and this one to review what a
+pull request changes; they do not replace each other.
 
 ## GitHub Actions
 
@@ -80,7 +122,7 @@ before accepting it with **Commit suggestion**. Repository branch protection con
 whether a failed scan prevents merging.
 
 These docs describe the current source. Installation examples use `@v1`; newer
-features such as Bedrock auto-fix require a release or commit containing them.
+features such as AI auto-fix require a release or commit containing them.
 See [the Action inputs](action.yml) and [usage guide](docs/usage.md).
 
 ## What it checks
@@ -97,11 +139,18 @@ See [the Action inputs](action.yml) and [usage guide](docs/usage.md).
 
 The [rule reference](docs/rules.md) explains each category and suggested remediation.
 Severity is ordered **low → medium → high → critical**. By default, an unaccepted
-finding at **high** or **critical** makes the scan fail.
+finding at **high** or **critical** makes the scan fail. Severity follows context: an
+internet-facing SSH or database port is critical while a public port 443 is medium, and
+findings under `examples/` or `test/` drop to low except credentials. Each moved finding says
+why; see [contextual severity](docs/usage.md#contextual-severity).
 
 Static analysis has limits. Unresolved expressions are not guessed. Schema checks
 cover the resource types in the loaded packs: the scanner embeds packs for AWS, Azure
-(`azurerm`) and Google Cloud (`google`). A resource with `provider = google-beta` is
+(`azurerm`) and Google Cloud (`google`), each describing a **subset** of the provider's
+resource types (about 40 per provider; the scan's first log line prints the exact count).
+For any other type, the unknown-argument and ForceNew checks do not run, and the scan says
+so in a note that names the types, so silence is never a clean result. Credential, open-CIDR
+and custom rules still apply to every resource. A resource with `provider = google-beta` is
 not judged against the `google` schema, because google-beta accepts arguments the GA
 provider does not have: its unknown-argument and ForceNew checks need the google-beta
 pack, which a license key fetches. If a module's provider constraint
@@ -124,6 +173,21 @@ resource, and file, so moving a line does not invalidate them.
 
 For narrower exclusions, configuration, reports, and pre-commit setup, read the
 [usage guide](docs/usage.md).
+
+## What is free and what needs a key
+
+| Capability | Without a license key | With a license key |
+|---|---|---|
+| Parser, built-in rules, reports, baselines, custom rules, plan checks | Yes | Yes |
+| Embedded schema packs (subset of AWS, Azure, Google types) | Yes | Yes |
+| Full provider schemas, `google-beta` pack | No | Yes |
+| Signed packs for scans without network access (`--pack-file`) | No | Yes |
+| Scan history, dashboard waivers | No | Yes |
+| AI auto-fix (hosted in the US or the EU, or your own model) | No | Starter, Growth and Scale plans |
+| AWS read-only severity adjustment | Yes (optional extra) | Yes |
+
+When a changed resource has a type outside the embedded packs, the report says how many
+resources were not checked for unknown arguments or ForceNew changes, and which types.
 
 ## Optional integrations
 

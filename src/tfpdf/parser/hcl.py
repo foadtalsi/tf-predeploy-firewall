@@ -134,6 +134,9 @@ def _attr_to_attribute(
         parsed_attribute.raw_value = cty_value_to_string(value)
         return parsed_attribute
 
+    parsed_attribute.reference_roots = tuple(
+        traversal.root_name for traversal in attribute.expr.variables() if traversal.root_name
+    )
     if context is None:
         # References a variable/resource/function we cannot resolve (no plan,
         # no state). Leave raw_value empty; rules that need a literal simply

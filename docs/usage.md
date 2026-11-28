@@ -2,6 +2,10 @@
 
 [Back to README](../README.md)
 
+This guide describes the current source on `main`. A feature newer than the release you
+installed is missing from it; the [changelog](../CHANGELOG.md) says in which version each
+change shipped, and `tf-predeploy-firewall --version` prints the one you run.
+
 ## Choose a scan mode
 
 Run from the repository root, or pass `--repo-dir /path/to/repository`.
@@ -59,6 +63,60 @@ SARIF can be uploaded to GitHub Code Scanning. GitLab can ingest the Code Qualit
 file as an `artifacts:reports:codequality` artifact. Posting GitLab MR comments uses
 `TFPDF_GITLAB_TOKEN` (preferred) or `GITLAB_TOKEN`, with the GitLab CI context.
 
+### Resources not checked against a schema
+
+The unknown-argument and ForceNew checks need the provider schema of a resource type. When a
+scanned resource has a type the loaded packs do not describe, every report says how many
+resources were not checked that way, and which types. Credential, open-CIDR and custom-rule
+checks still ran on them. This is information: it never changes the exit code.
+
+| Output | Where it appears |
+|---|---|
+| PR or MR comment | A footer after the findings, with the types in a collapsed list |
+| Terminal | A last paragraph starting with `Note:` |
+| stderr | A scan note |
+| SARIF | `runs[0].invocations[0].toolExecutionNotifications`, level `note`, id `unchecked_resources`, with `properties.resourcesByType`. It is not a result, so it never opens a code scanning alert |
+| Code Quality | One issue with severity `info` and `check_name` `unchecked_resources`, at the first unchecked resource. Its fingerprint stays the same when the counts change |
+
+Without a license key, the PR comment, terminal and SARIF text also link to the trial of the
+full provider schemas.
+
+## Scans without network access
+
+A paid plan normally downloads its extended packs over HTTPS during the scan. In an isolated
+(air-gapped) environment, download each pack once as a signed file on a machine that has
+access, copy it in, and pass it with `--pack-file`:
+
+```sh
+# On a connected machine, once a quarter. TFPDF_LICENSE_KEY is your API key.
+curl -fsS -H "Authorization: Bearer $TFPDF_LICENSE_KEY" \
+  -o tfpdf-aws.pack.json https://api.tfpredeployfirewall.com/v1/rulepacks/aws/signed
+
+# In the isolated environment.
+tf-predeploy-firewall --full-repo-scan --pack-file tfpdf-aws.pack.json
+```
+
+Repeat `--pack-file` for each provider (`aws`, `azurerm`, `google`, `google-beta`), or set
+`TFPDF_PACK_FILES` to a comma-separated list.
+
+With `--pack-file`, the scan makes no call to the hosted service. A license key is ignored
+(with a warning), so there is no usage reporting, no waivers and no history, and `--autofix` is
+refused. The only network calls left are the ones you ask for: posting a pull request comment
+to your own forge, and `--cloud-read-access` reading your own cloud account. Pass
+`--post-comment=false` and leave cloud read access off for a scan that opens no connection at
+all.
+
+Each file is signed with Ed25519 by the hosted service, and the scanner checks the signature
+against the public keys built into it before using anything in the file. The signature covers
+the pack, its provider, the organisation it was issued to and its expiry date. A file is valid
+for 90 days. A file that is expired, modified, or signed by a key the scanner does not know is
+named on stderr and its provider falls back to the embedded pack: the scan still runs, and the
+report lists the resources it could not check. Signed files come with paid plans, not the
+trial.
+
+The verification uses only the Python standard library, so installing the scanner offline
+still needs nothing beyond PyYAML.
+
 ## Local configuration
 
 The default path is `config/default.yml`, relative to the invocation directory.
@@ -95,9 +153,41 @@ resource "aws_s3_bucket" "temporary" {
 ```
 
 Environment overrides include `SCANNER_BLOCK_THRESHOLD`,
-`SCANNER_PLAN_BLAST_RADIUS_THRESHOLD`, and `SCANNER_SUGGESTIONS`. To request extra
+`SCANNER_PLAN_BLAST_RADIUS_THRESHOLD`, `SCANNER_SUGGESTIONS`, and
+`SCANNER_CONTEXTUAL_SEVERITY`. To request extra
 GitHub reviewers on critical findings, configure `require_second_reviewer_users` or
 `require_second_reviewer_teams`; mandatory approval is a branch-protection setting.
+
+## Contextual severity
+
+A rule judges one setting; the configuration around it decides how much that setting
+matters. The scanner moves a finding's severity in these cases, and appends the reason to
+its message, such as `[severity high → critical: administration or database port open to the
+internet: 22 (SSH)]`:
+
+| Context | Effect |
+|---|---|
+| An open ingress rule (`0.0.0.0/0` or `::/0`) on every port, or on an administration or database port (22, 3389, 3306, 5432, 6379, 27017…) | critical |
+| The same rule opening only port 80 or 443 | medium |
+| The same rule allowing only ICMP | low |
+| `missing_lifecycle` on a resource that sets `deletion_protection = true` (or `termination_protection`, `disable_api_termination`) | low |
+| Any finding under a non-production path (`examples/`, `test/`, `tests/`, `fixtures/`, `samples/`, `demo/`, `sandbox/`…), except credentials, unreadable files and custom rules | low |
+| A data-loss finding (`missing_lifecycle`, `skip_final_snapshot`, `s3_force_destroy`, `deletion_protection_disabled`, `destroy_deletes_contents`, a confirmed `force_new_change`) under `prod/`, `production/` or `prd/` | one level up |
+
+Ports are read only when written as literals; a port from a variable leaves the severity as
+the rule set it. Plan findings are not moved by path, because they name the plan file.
+
+Change the directories, or turn the whole adjustment off, in the local config:
+
+```yaml
+contextual_severity: true        # false turns every adjustment off
+nonproduction_paths: ["examples/**", "**/examples/**", "sandbox/**"]
+production_paths: ["envs/prod/**", "live/production/**"]   # [] turns this one off
+```
+
+`SCANNER_CONTEXTUAL_SEVERITY=false` does the same as `contextual_severity: false`. Baselines
+match without severity or message, so an accepted finding stays accepted when its severity
+moves.
 
 ## Baselines
 
@@ -172,7 +262,7 @@ The reported scan initiator is the first nonempty value in `TFPDF_SCAN_ACTOR`,
 `TFPDF_SCAN_ACTOR` for local scans. This is reported metadata, not authenticated proof
 of who authored the code. Paid dashboards can sort findings by date, user, and severity.
 
-## Bedrock auto-fix: Starter and Growth
+## AI auto-fix: Starter, Growth and Scale
 
 This feature requires a CLI or Action revision containing auto-fix support and the
 hosted `/v1/autofix` endpoint. Older `@v1` releases may not include it.
@@ -182,8 +272,8 @@ export TFPDF_LICENSE_KEY="your-api-key"
 tf-predeploy-firewall --uncommitted --autofix
 ```
 
-The server checks for an active Starter or Growth subscription and counts one request
-per file: 25 a month on Starter, 1,000 on Growth. Past that limit, the server answers
+The server checks for an active Starter, Growth or Scale subscription and counts one
+request per file: 25 a month on Starter, 1,000 on Growth, 5,000 on Scale. Past that limit, the server answers
 429 and the scan continues without auto-fix. Enabling auto-fix sends affected
 Terraform files and their unwaived findings to the hosted service for Bedrock processing.
 There is one proposal per file. The CLI displays a diff and asks for confirmation;
@@ -207,6 +297,37 @@ Failed, empty, malformed, or truncated responses leave files and verdicts unchan
 existing deterministic suggestions remain available. The service limits requests to
 64 KiB and generation to 2,048 tokens. After accepting a fix, review it, validate the
 Terraform, and rerun the scan. Acceptance does not change the current scan's verdict.
+
+### Keeping the code in the EU
+
+By default the hosted service runs the model in the United States. With
+`--autofix-region eu` (Action input `autofix-region: "eu"`, or `TFPDF_AUTOFIX_REGION=eu`),
+it runs the same model through Bedrock's EU inference profile, which processes the request
+only in EU regions. The corrections are the same; the monthly allowance is shared between
+the two regions.
+
+### Using your own model
+
+With `--autofix-endpoint`, the scanner asks your own model for corrections instead of the
+hosted service. Any server that speaks the OpenAI chat completions API works: vLLM, Ollama,
+Azure OpenAI, Mistral's API, and others. Give the base URL, before `/chat/completions`:
+
+```sh
+export TFPDF_LICENSE_KEY="your-api-key"
+export TFPDF_AUTOFIX_ENDPOINT_KEY="token-for-your-endpoint"   # if it needs one
+tf-predeploy-firewall --uncommitted --autofix \
+  --autofix-endpoint https://llm.internal/v1 --autofix-model qwen2.5-coder-32b
+```
+
+In the Action, set `autofix-endpoint`, `autofix-model` and, from a secret,
+`autofix-endpoint-key`.
+
+The Terraform files and findings then go only to your endpoint. The hosted service receives
+one request per scan, carrying nothing but the license key, to check that the plan includes
+auto-fix; those checks do not count against the monthly allowance. The scanner warns when the
+endpoint is not HTTPS. A single Markdown fence around the answer is removed; anything else that
+is not Terraform which parses is discarded, exactly as with the hosted service. The quality of
+the corrections is the quality of your model.
 
 ## Verify a release
 

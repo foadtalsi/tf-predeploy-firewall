@@ -46,3 +46,15 @@ resource "aws_route_table" "public" {
     gateway_id = "igw-0123456789abcdef0"
   }
 }
+
+# Module inputs named like outbound settings and routes.
+module "app_security_group" {
+  source              = "terraform-aws-modules/security-group/aws"
+  egress_cidr_blocks  = ["0.0.0.0/0"]
+  ingress_cidr_blocks = ["10.0.0.0/8"]
+}
+
+module "network" {
+  source                             = "terraform-aws-modules/vpc/aws"
+  nat_gateway_destination_cidr_block = "0.0.0.0/0"
+}

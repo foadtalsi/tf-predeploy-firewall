@@ -93,6 +93,10 @@ def test_the_action_environment_variables_are_ones_the_cli_reads() -> None:
         "TFPDF_BASELINE",
         "TFPDF_RULES",
         "TFPDF_CACHE_DIR",
+        "TFPDF_AUTOFIX_REGION",
+        "TFPDF_AUTOFIX_ENDPOINT",
+        "TFPDF_AUTOFIX_MODEL",
+        "TFPDF_AUTOFIX_ENDPOINT_KEY",
     }
     for name in action["runs"]["env"]:
         assert name in read_by_cli, f"the action sets {name}, which nothing reads"
@@ -142,8 +146,9 @@ def test_the_console_scripts_point_at_functions_that_exist() -> None:
 
     document = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     entries = document["project"]["scripts"]
-    # The scanner has one console entry point; pack generation belongs to separate tooling.
-    assert set(entries) == {"tf-predeploy-firewall"}
+    # The scanner and its MCP server for coding agents; pack generation belongs to separate
+    # tooling.
+    assert set(entries) == {"tf-predeploy-firewall", "tf-predeploy-firewall-mcp"}
 
     for name, target in entries.items():
         module_name, func_name = target.split(":")

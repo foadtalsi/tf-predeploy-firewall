@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  # The historical Go comparison is maintenance, not a gate for contributors: it runs on main,
+  # weekly and on demand rather than on every pull request.
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
 
 # Read-only by default: no job here writes to the repository, its issues or its packages.
 permissions:
@@ -55,6 +60,7 @@ jobs:
   # Compare against the historical Go implementation. The binary is pinned below; no neighboring
   # Go source tree is required for the main parity cases.
   go-parity:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

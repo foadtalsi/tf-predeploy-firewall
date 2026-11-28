@@ -21,7 +21,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `credential_value_aws_secret_key` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `credential_value_hex` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `credential_value_entropy` | stable | 1 | 5 | 7 | 5 | 0 | 0 | 100% | 100% |
-| `open_cidr` | stable | 2 | 5 | 7 | 5 | 0 | 0 | 100% | 100% |
+| `open_cidr` | stable | 2 | 5 | 9 | 5 | 0 | 0 | 100% | 100% |
 | `open_cidr_in_block` | stable | 2 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
 | `placeholder_resource_name` | stable | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
 | `placeholder_attribute_value` | stable | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
@@ -50,15 +50,27 @@ precision ≥ 95% and recall ≥ 90%.
 | `gke_legacy_abac` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `deletion_protection_disabled` | experimental | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `destroy_deletes_contents` | experimental | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
+| `open_ipv6_cidr` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
+| `open_ipv6_cidr_in_block` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `backups_disabled` | experimental | 1 | 2 | 1 | 2 | 0 | 0 | 100% | 100% |
+| `point_in_time_recovery_disabled` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `s3_versioning_suspended` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `kms_key_rotation_disabled` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
+| `lambda_url_unauthenticated` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `eks_public_endpoint_open` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
+| `cloudfront_allows_http` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `encryption_block_disabled` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
+| `azure_storage_public_blobs` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `cloud_sql_ssl_not_required` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `confirmed_replace` | stable | 1 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
 | `unexpected_drift` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `large_blast_radius` | stable | 8 | 5 | 6 | 5 | 0 | 0 | 100% | 100% |
 | `unparsable_file` | stable | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
 | `unparsable_base_file` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `unsupported_file_format` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `unresolved_guard_value` | experimental | 1 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
+| `unresolved_guard_value` | experimental | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
 
-All rules: 237 positives, 206 near misses, 237 true positives, 0 false positives, 0 false negatives.
+All rules: 252 positives, 225 near misses, 252 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 

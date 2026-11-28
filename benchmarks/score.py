@@ -170,7 +170,7 @@ def scan_case(case_dir: Path) -> list[Finding]:
         arguments = build_parser().parse_args(normalize_argv(argv))
         # The scan narrates its coverage on stderr; the benchmark reports scores instead.
         with contextlib.redirect_stderr(io.StringIO()):
-            return collect_findings(arguments, Config())
+            return collect_findings(arguments, Config()).findings
 
 
 def target_of(finding: Finding) -> str:

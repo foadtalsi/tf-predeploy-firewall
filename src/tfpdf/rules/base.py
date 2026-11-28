@@ -30,6 +30,11 @@ class FileInput:
     #: that existed at the base ref. Empty for new files.
     base_resources: dict[str, Resource] = field(default_factory=dict)
 
+    #: The raw file content at the base ref, which the base resources were parsed from. Rules
+    #: compare expression text with it: an expression written the same way in both revisions
+    #: did not change, even when its value cannot be evaluated. Empty when unknown.
+    base_source: bytes = b""
+
 
 class Rule(Protocol):
     """A single risk detector."""
@@ -64,6 +69,11 @@ class RunOptions:
     #: read, no request leaves the runner, and every rule scores exactly as it
     #: always has. Typed loosely to keep `boto3` out of this module's imports.
     cloud_reader: object | None = None
+
+    #: Adjust severities to the surrounding configuration: the ports an open firewall rule
+    #: exposes, and deletion protection already set on a stateful resource. See
+    #: `tfpdf.rules.context`.
+    contextual_severity: bool = True
 
 
 class Options:

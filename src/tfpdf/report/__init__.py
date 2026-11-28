@@ -1,6 +1,7 @@
 """Findings and their output formats."""
 
 from .codequality import SEVERITY_TO_CODE_QUALITY, render_code_quality
+from .coverage import TRIAL_URL, UncheckedResources
 from .finding import Category, Finding, Fix, Severity
 from .markdown import (
     MARKER,
@@ -45,12 +46,14 @@ __all__ = [
     "SEVERITY_EMOJI",
     "SEVERITY_TO_CODE_QUALITY",
     "SEVERITY_TO_SARIF_LEVEL",
+    "TRIAL_URL",
     "Category",
     "Finding",
     "Fix",
     "RuleHelp",
     "SarifRule",
     "Severity",
+    "UncheckedResources",
     "category_display",
     "category_title",
     "described_rules",

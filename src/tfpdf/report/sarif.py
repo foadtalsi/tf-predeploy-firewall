@@ -6,6 +6,7 @@ from dataclasses import dataclass, field, replace
 from typing import Any
 
 from ._json import marshal_indent
+from .coverage import UncheckedResources, unchecked_sarif_invocation
 from .finding import Category, Finding, Severity
 from .ruledocs import lookup_rule_help, rule_help_uri
 
@@ -248,8 +249,12 @@ def set_tool_version(v: str) -> None:
     TOOL_VERSION = v
 
 
-def render_sarif(findings: list[Finding]) -> bytes:
-    """Serialize findings as SARIF 2.1.0 for upload through actions/upload-sarif."""
+def render_sarif(findings: list[Finding], unchecked: UncheckedResources | None = None) -> bytes:
+    """Serialize findings as SARIF 2.1.0 for upload through actions/upload-sarif.
+
+    `unchecked` adds a run invocation whose "note" notification names the resources no schema
+    pack could check. It is left out entirely when every resource was checked.
+    """
     results: list[dict[str, Any]] = []
     for finding in findings:
         result: dict[str, Any] = {
@@ -265,21 +270,23 @@ def render_sarif(findings: list[Finding]) -> bytes:
             result["properties"] = {"providerDocs": finding.doc_url, "resource": finding.resource}
         results.append(result)
 
+    run: dict[str, Any] = {
+        "tool": {
+            "driver": {
+                "name": "tf-predeploy-firewall",
+                "version": TOOL_VERSION,
+                "informationUri": "https://github.com/foadtalsi/tf-predeploy-firewall",
+                "rules": [r.to_json() for r in described_rules()],
+            }
+        },
+        "results": results,
+    }
+    invocation = unchecked_sarif_invocation(unchecked)
+    if invocation is not None:
+        run["invocations"] = [invocation]
     log = {
         "version": "2.1.0",
         "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
-        "runs": [
-            {
-                "tool": {
-                    "driver": {
-                        "name": "tf-predeploy-firewall",
-                        "version": TOOL_VERSION,
-                        "informationUri": "https://github.com/foadtalsi/tf-predeploy-firewall",
-                        "rules": [r.to_json() for r in described_rules()],
-                    }
-                },
-                "results": results,
-            }
-        ],
+        "runs": [run],
     }
     return marshal_indent(log)

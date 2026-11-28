@@ -8,12 +8,20 @@ from typing import TYPE_CHECKING
 
 from .. import ignore, providerversion
 from ..hcl import EvalContext, HCLParseError
-from ..parser import Resource, build_scope, parse_file, parse_file_with_context, type_from_address
+from ..parser import (
+    Kind,
+    Resource,
+    build_scope,
+    parse_file,
+    parse_file_with_context,
+    type_from_address,
+)
 from ..report.finding import Finding, Severity
 from ..schema import KnowledgeBase
 from . import incomplete
 from .base import FileInput, Rule, RunOptions
 from .changedattrs import ChangedAttrKey, changed_attrs_for_resource
+from .context import adjust_for_resource_context
 
 if TYPE_CHECKING:
     from ..diff import ChangedFile
@@ -29,6 +37,11 @@ class Result:
     # Non-finding scan warnings, including schema versions outside provider constraints. The
     # caller decides where to display them.
     notes: list[str] = field(default_factory=list)
+    #: resource type -> how many resources of that type the scan saw without a schema to check
+    #: them against. Reports turn it into an informational line so silence never reads as clean.
+    unchecked_resources_by_type: dict[str, int] = field(default_factory=dict)
+    #: (file, line) of the first unchecked resource, for report formats that need a location.
+    first_unchecked_location: tuple[str, int] | None = None
 
 
 class ScopeCache:
@@ -142,6 +155,19 @@ def run(
     #: (file, address) -> the provider whose schema judged the resource, for
     #: the resources whose `provider` argument picks a variant (google-beta).
     schema_provider_by_resource: dict[tuple[str, str], str] = {}
+    #: Resources of a covered provider whose type the loaded pack has no schema for, counted
+    #: by type. Their unknown-argument and ForceNew checks cannot run, and silence must not
+    #: read as "clean".
+    unchecked_resources_by_type: dict[str, int] = {}
+    first_unchecked_location: tuple[str, int] | None = None
+    #: (file, address) -> head resource, for the adjustments that read a finding's surroundings.
+    resources_by_key: dict[tuple[str, str], Resource] = {}
+
+    covered_providers = (
+        {provider.name for provider in knowledge_base.coverage().providers}
+        if knowledge_base is not None
+        else set()
+    )
 
     scopes = ScopeCache(
         options.repo_dir,
@@ -186,14 +212,30 @@ def run(
             head_resources=head_resources,
             head_source=changed_file.head_content,
             base_resources=base_resources_by_address,
+            base_source=changed_file.base_content or b"",
         )
         for rule in ruleset:
             findings.extend(rule.check(file_input, knowledge_base))
 
         for head_resource in head_resources:
+            resources_by_key[(changed_file.path, head_resource.address())] = head_resource
             schema_provider = providerversion.schema_provider_of(
                 head_resource.type, head_resource.provider_reference
             )
+            if (
+                knowledge_base is not None
+                and head_resource.kind == Kind.RESOURCE
+                and schema_provider in covered_providers
+                and knowledge_base.resource_schema(head_resource.type, schema_provider) is None
+            ):
+                unchecked_resources_by_type[head_resource.type] = (
+                    unchecked_resources_by_type.get(head_resource.type, 0) + 1
+                )
+                if first_unchecked_location is None:
+                    first_unchecked_location = (
+                        changed_file.path,
+                        head_resource.def_range.start.line,
+                    )
             if schema_provider != providerversion.provider_of(head_resource.type):
                 schema_provider_by_resource[(changed_file.path, head_resource.address())] = (
                     schema_provider
@@ -206,6 +248,9 @@ def run(
                     head_resource, base_resource
                 )
 
+    if options.contextual_severity:
+        adjust_for_resource_context(findings, resources_by_key)
+
     if options.cloud_reader is not None:
         adjust_severity_against_the_cloud(findings)
 
@@ -213,10 +258,32 @@ def run(
         findings, constraints_by_file, knowledge_base, schema_provider_by_resource
     )
 
+    if unchecked_resources_by_type:
+        notes.append(note_for_types_without_schema(unchecked_resources_by_type))
+
     retained_findings = ignore.apply(findings, inline_by_file, options.global_ignore)
     attach_doc_urls(retained_findings, knowledge_base, schema_provider_by_resource)
 
-    return Result(findings=retained_findings, changed_attrs=changed_attrs, notes=notes)
+    return Result(
+        findings=retained_findings,
+        changed_attrs=changed_attrs,
+        notes=notes,
+        unchecked_resources_by_type=unchecked_resources_by_type,
+        first_unchecked_location=first_unchecked_location,
+    )
+
+
+def note_for_types_without_schema(unchecked_resources_by_type: dict[str, int]) -> str:
+    """Explain which resource types the loaded schema packs do not describe."""
+    listed = sorted(unchecked_resources_by_type)
+    resource_count = sum(unchecked_resources_by_type.values())
+    shown = ", ".join(listed[:10]) + (f" and {len(listed) - 10} more" if len(listed) > 10 else "")
+    return (
+        f"{resource_count} resource(s) of {len(listed)} type(s) are not in the loaded schema "
+        f"packs ({shown}): they were checked for credentials, open CIDRs and your custom rules, "
+        "but NOT for unknown arguments or ForceNew changes. A license key loads the full "
+        "provider schema."
+    )
 
 
 # Only schema-derived checks depend on provider version. Value checks must still run with older

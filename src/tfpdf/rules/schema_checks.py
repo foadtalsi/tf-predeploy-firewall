@@ -123,6 +123,7 @@ class ForceNewChangeRule:
                     resource.attributes.get(attr_name),
                     base.attributes.get(attr_name),
                     severity,
+                    file_input,
                 )
                 if f is not None:
                     findings.append(f)
@@ -144,6 +145,7 @@ class ForceNewChangeRule:
                         head_blk.attributes.get(attr_name),
                         base_blk.attributes.get(attr_name),
                         severity,
+                        file_input,
                     )
                     if f is not None:
                         findings.append(f)
@@ -161,6 +163,7 @@ def _compare_attr(
     head: Attribute | None,
     base: Attribute | None,
     severity: Severity,
+    file_input: FileInput,
 ) -> Finding | None:
     if head is None or base is None:
         return None
@@ -172,6 +175,11 @@ def _compare_attr(
     # informational finding instead of silently skipping — the user should
     # verify the value won't change at plan time.
     if not head.is_literal or not base.is_literal:
+        # An expression written identically in both revisions did not change. Reporting it
+        # anyway produced one finding per ForceNew reference on every scanned resource, which
+        # buried the changes that do replace something.
+        if _written_identically(head, base, file_input):
+            return None
         return Finding(
             file=path,
             line=head.range.start.line,
@@ -204,6 +212,18 @@ def _compare_attr(
             "on apply"
         ),
     )
+
+
+def _written_identically(head: Attribute, base: Attribute, file_input: FileInput) -> bool:
+    """Check whether an attribute's source text is the same in both revisions, ignoring
+    whitespace. False when either revision's source is unavailable."""
+    if not file_input.head_source or not file_input.base_source:
+        return False
+    head_text = head.range.slice(file_input.head_source)
+    base_text = base.range.slice(file_input.base_source)
+    if not head_text or not base_text:
+        return False
+    return head_text.split() == base_text.split()
 
 
 def _find_block(blocks: list[NestedBlock], block_type: str) -> NestedBlock | None:

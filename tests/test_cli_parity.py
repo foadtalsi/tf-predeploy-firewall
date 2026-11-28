@@ -89,12 +89,19 @@ def repo(tmp_path: Path) -> Path:
 
 
 def _clean_env() -> dict[str, str]:
-    """Remove ambient CI variables so neither scanner tries to publish comments."""
-    return {
+    """Remove ambient CI variables so neither scanner tries to publish comments.
+
+    Contextual severity is turned off: it moves severities by ports, deletion protection and
+    paths, a deliberate addition after the port that the Go oracle does not have. The Go
+    binary ignores the variable.
+    """
+    environment = {
         k: v
         for k, v in os.environ.items()
         if not k.startswith(("GITHUB_", "GITLAB_", "CI_", "TFPDF_", "SCANNER_"))
     }
+    environment["SCANNER_CONTEXTUAL_SEVERITY"] = "false"
+    return environment
 
 
 def _run(cmd: list[str], repo: Path, out_dir: Path, tag: str, *extra: str) -> int:
@@ -168,7 +175,13 @@ ADDED_SARIF_RULES = frozenset({"incomplete_analysis", "unresolved_value"})
 #: Rules whose help text was rewritten after the port; see REWRITTEN_HELP in
 #: test_report_parity. Their help is left out of the comparison.
 REWRITTEN_HELP = frozenset(
-    {"tutorial_pattern", "permissive_iam", "public_exposure", "missing_lifecycle"}
+    {
+        "tutorial_pattern",
+        "permissive_iam",
+        "public_exposure",
+        "missing_lifecycle",
+        "encryption_disabled",
+    }
 )
 
 #: Base packs this scanner embeds and the Go oracle never had, by provider. The stderr banner
@@ -311,6 +324,17 @@ def _sarif_without_retired_findings(document: dict[str, Any]) -> dict[str, Any]:
     return document
 
 
+#: The informational entry naming resources no schema pack could check, added after the port:
+#: a SARIF run invocation and one Code Quality issue. Removed before comparing with the oracle.
+UNCHECKED_RESOURCES_ID = "unchecked_resources"
+
+
+def _sarif_without_unchecked_resources(document: dict[str, Any]) -> dict[str, Any]:
+    for run in document["runs"]:
+        run.pop("invocations", None)
+    return document
+
+
 def test_full_repo_scan_agrees_over_the_go_fixture_corpus(
     tmp_path_factory: pytest.TempPathFactory,
 ) -> None:
@@ -329,12 +353,18 @@ def test_full_repo_scan_agrees_over_the_go_fixture_corpus(
     py_sarif = _mask_pack_versions((out / "py.sarif.json").read_text(encoding="utf-8"))
     assert _sarif_without_retired_findings(
         _without_rules(go_sarif, RETIRED_SARIF_RULES)
-    ) == _without_rules(py_sarif, ADDED_SARIF_RULES)
+    ) == _sarif_without_unchecked_resources(_without_rules(py_sarif, ADDED_SARIF_RULES))
 
     # Compared as data rather than bytes once findings are removed: the byte-level encoding is
     # pinned by test_machine_readable_output_is_byte_identical.
     go_quality = json.loads(_mask_pack_versions((out / "go.cq.json").read_text(encoding="utf-8")))
-    py_quality = json.loads(_mask_pack_versions((out / "py.cq.json").read_text(encoding="utf-8")))
+    py_quality = [
+        issue
+        for issue in json.loads(
+            _mask_pack_versions((out / "py.cq.json").read_text(encoding="utf-8"))
+        )
+        if issue["check_name"] != UNCHECKED_RESOURCES_ID
+    ]
     go_quality = [
         issue
         for issue in go_quality

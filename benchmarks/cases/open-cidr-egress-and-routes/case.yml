@@ -6,3 +6,5 @@ must_not_report:
   - {rule: open_cidr, target: aws_vpc_security_group_egress_rule.all_outbound}
   - {rule: open_cidr_in_block, target: aws_security_group.app}
   - {rule: open_cidr_in_block, target: aws_route_table.public}
+  - {rule: open_cidr, target: module.app_security_group}
+  - {rule: open_cidr, target: module.network}

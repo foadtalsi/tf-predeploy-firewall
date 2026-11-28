@@ -30,6 +30,12 @@ GUARD_CATEGORIES = frozenset(
     }
 )
 
+#: Reference roots whose value a person sets or chooses, so an unevaluated guard built from one
+#: of them may well hold the unsafe value. Any other root is another resource, a data source or a
+#: module output: a value the provider computes at apply time, such as an account id or a
+#: service account's member string, never the literal a guard rule looks for.
+SETTABLE_REFERENCE_ROOTS = frozenset({"var", "local", "each", "count", "terraform"})
+
 #: Long expressions are shortened in the message; the line number points at the full text.
 _MAX_EXPRESSION_LENGTH = 60
 
@@ -75,6 +81,8 @@ class UnresolvedGuardRule:
         findings: list[Finding] = []
         for resource in file_input.head_resources:
             for name, attribute, guard_ids in self._unresolved_guards(resource):
+                if _is_computed_by_the_provider(file_input.head_source, attribute):
+                    continue
                 expression = expression_text(file_input.head_source, attribute)
                 findings.append(
                     Finding(
@@ -117,3 +125,29 @@ class UnresolvedGuardRule:
                 entry = found.setdefault(id(attribute), (name, attribute, []))
                 entry[2].append(guard.id)
         return sorted(found.values(), key=lambda entry: entry[1].range.start.byte)
+
+
+#: Operators that derive a new value from the references, such as `param.value == "yes"`. A
+#: derived value is a decision someone encoded, so it stays reported.
+_DERIVING_OPERATORS = ("==", "!=", "?", "<", ">", "&&", "||", "!")
+
+
+def _is_computed_by_the_provider(source: bytes, attribute: Attribute) -> bool:
+    """Check whether an unevaluated value is only a reference to what another resource,
+    data source or module computes, such as `data.aws_caller_identity.current.account_id`.
+
+    Such a value is an identifier the provider fills in at apply time, never the literal a
+    guard rule looks for, so reporting it as unverified was noise. A value that references a
+    variable, a local, `each` or `count`, or that derives a result with an operator, stays
+    reported. So does a value with no reference at all.
+    """
+    if not attribute.reference_roots:
+        return False
+    if any(root in SETTABLE_REFERENCE_ROOTS for root in attribute.reference_roots):
+        return False
+    # The whole expression, not the shortened one shown in messages: an operator may sit past
+    # the cut.
+    span = attribute.range.slice(source).decode("utf-8", errors="replace")
+    _, _, expression = span.partition("=")
+    without_arrows = expression.replace("=>", "")
+    return not any(operator in without_arrows for operator in _DERIVING_OPERATORS)

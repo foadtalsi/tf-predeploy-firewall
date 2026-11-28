@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from .coverage import UncheckedResources, render_unchecked_markdown
 from .finding import Finding, Severity
 from .ruledocs import category_display
 
@@ -25,8 +26,16 @@ def _by_file_then_line(finding: Finding) -> tuple[str, int, str, str]:
     return (finding.file, finding.line, str(finding.category), finding.message)
 
 
-def render_markdown(findings: list[Finding], threshold: Severity | str, blocked: bool) -> str:
-    """Build the complete pull request summary for a set of findings."""
+def render_markdown(
+    findings: list[Finding],
+    threshold: Severity | str,
+    blocked: bool,
+    unchecked: UncheckedResources | None = None,
+) -> str:
+    """Build the complete pull request summary for a set of findings.
+
+    `unchecked` adds an informational section naming the resources no schema pack could check.
+    """
     sections: list[str] = [MARKER + "\n", "## TF Pre-Deploy Firewall\n\n"]
 
     active = [finding for finding in findings if not finding.waived]
@@ -34,6 +43,7 @@ def render_markdown(findings: list[Finding], threshold: Severity | str, blocked:
 
     if not active and not waived:
         sections.append("No risk patterns detected in the changed Terraform files. ✅\n")
+        sections.append(render_unchecked_markdown(unchecked))
         return "".join(sections)
 
     # Break file/line ties by category and message for deterministic output.
@@ -72,6 +82,7 @@ def render_markdown(findings: list[Finding], threshold: Severity | str, blocked:
 
     _render_suggestions(sections, active)
     _render_waivers(sections, waived)
+    sections.append(render_unchecked_markdown(unchecked))
 
     return "".join(sections)
 

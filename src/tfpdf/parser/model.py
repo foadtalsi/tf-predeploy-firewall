@@ -55,6 +55,10 @@ class Attribute:
     #: `password = var.db_password`, otherwise looks like a false positive to
     #: the person reading it.
     resolved_from: str = ""
+    #: The first name of each reference in a value that did not evaluate: "var", "local",
+    #: "each", "data", "module", or a resource type such as "aws_iam_role". Lets a rule tell a
+    #: value someone can set (a variable) from one another resource computes at apply time.
+    reference_roots: tuple[str, ...] = ()
 
 
 @dataclass(slots=True)

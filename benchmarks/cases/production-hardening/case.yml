@@ -1,0 +1,34 @@
+description: Production hardening settings — IPv6 openings, backups, key rotation, public endpoints and transport encryption — with the safe configurations beside them.
+expect:
+  - {rule: open_ipv6_cidr, target: aws_security_group_rule.ssh_ipv6}
+  - {rule: open_ipv6_cidr, target: aws_vpc_security_group_ingress_rule.https_ipv6}
+  - {rule: open_ipv6_cidr_in_block, target: aws_security_group.dual_stack}
+  - {rule: backups_disabled, target: aws_db_instance.no_backups}
+  - {rule: backups_disabled, target: aws_rds_cluster.no_backups}
+  - {rule: point_in_time_recovery_disabled, target: aws_dynamodb_table.no_pitr}
+  - {rule: s3_versioning_suspended, target: aws_s3_bucket_versioning.suspended}
+  - {rule: kms_key_rotation_disabled, target: aws_kms_key.no_rotation}
+  - {rule: lambda_url_unauthenticated, target: aws_lambda_function_url.open}
+  - {rule: eks_public_endpoint_open, target: aws_eks_cluster.open_api}
+  - {rule: cloudfront_allows_http, target: aws_cloudfront_distribution.plain_http}
+  - {rule: encryption_block_disabled, target: aws_opensearch_domain.unencrypted}
+  - {rule: encryption_block_disabled, target: aws_opensearch_domain.unencrypted}
+  - {rule: azure_storage_public_blobs, target: azurerm_storage_account.public_blobs}
+  - {rule: cloud_sql_ssl_not_required, target: google_sql_database_instance.plaintext}
+must_not_report:
+  - {rule: open_ipv6_cidr, target: aws_security_group_rule.egress_ipv6}
+  - {rule: open_ipv6_cidr, target: aws_route.ipv6_default}
+  - {rule: open_ipv6_cidr_in_block, target: aws_security_group.narrow_ipv6}
+  - {rule: backups_disabled, target: aws_db_instance.with_backups}
+  - {rule: point_in_time_recovery_disabled, target: aws_dynamodb_table.with_pitr}
+  - {rule: s3_versioning_suspended, target: aws_s3_bucket_versioning.enabled}
+  - {rule: kms_key_rotation_disabled, target: aws_kms_key.rotated}
+  - {rule: kms_key_rotation_disabled, target: aws_kms_key.asymmetric}
+  - {rule: lambda_url_unauthenticated, target: aws_lambda_function_url.iam}
+  - {rule: eks_public_endpoint_open, target: aws_eks_cluster.private_api}
+  - {rule: eks_public_endpoint_open, target: aws_eks_cluster.office_api}
+  - {rule: cloudfront_allows_http, target: aws_cloudfront_distribution.https}
+  - {rule: encryption_block_disabled, target: aws_opensearch_domain.encrypted}
+  - {rule: encryption_block_disabled, target: aws_dynamodb_table.aws_owned_key}
+  - {rule: azure_storage_public_blobs, target: azurerm_storage_account.private_blobs}
+  - {rule: cloud_sql_ssl_not_required, target: google_sql_database_instance.encrypted_only}

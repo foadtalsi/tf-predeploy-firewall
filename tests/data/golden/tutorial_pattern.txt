@@ -7,6 +7,7 @@ tutorial_golden.tf:169 | tutorial_pattern | critical | aws_ssm_parameter.with_fo
 tutorial_golden.tf:175 | tutorial_pattern | critical | aws_ssm_parameter.with_hex_digest | "value" value matches pattern: high-entropy hex string (possible secret) — remove from source and use a secret reference
 tutorial_golden.tf:250 | tutorial_pattern | high | aws_security_group_rule.ssh_from_anywhere | "cidr_blocks" includes 0.0.0.0/0 (open to the entire internet) — common tutorial copy-paste, narrow this range
 tutorial_golden.tf:261 | tutorial_pattern | high | aws_security_group.mixed | "cidr_blocks (inside ingress block)" includes 0.0.0.0/0 (open to the entire internet) — common tutorial copy-paste, narrow this range
+tutorial_golden.tf:262 | tutorial_pattern | high | aws_security_group.mixed | "ipv6_cidr_blocks (inside ingress block)" includes ::/0 (open to the entire IPv6 internet) — narrow this range; an IPv6 opening is as reachable as 0.0.0.0/0
 tutorial_golden.tf:276 | tutorial_pattern | low | aws_s3_bucket.example | resource local name "example" looks like a tutorial placeholder, not a deliberate identifier
 tutorial_golden.tf:277 | tutorial_pattern | low | aws_s3_bucket.example | bucket = "my-bucket" looks like a tutorial placeholder value
 tutorial_golden.tf:280 | tutorial_pattern | low | aws_s3_bucket.test_data | resource local name "test_data" looks like a tutorial placeholder, not a deliberate identifier

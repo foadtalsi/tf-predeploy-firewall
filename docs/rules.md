@@ -152,7 +152,13 @@ in configuration at all). **Then rotate the old value**: removing it from the
 file does not remove it from history.
 
 **Open CIDRs:** narrow to the ranges that actually need access. If a public
-listener is the intent, that is what a suppression comment is for.
+listener is the intent, that is what a suppression comment is for. The IPv6
+form, `::/0`, is reported the same way.
+
+The severity follows the ports the rule opens, when they are written as
+literals: **critical** for every port or for an administration or database
+port (22, 3389, 3306, 5432, 6379, 27017…), **medium** when only port 80 or 443
+is open, **low** for ICMP alone. The finding says why its severity moved.
 
 **Google Cloud firewall rules** (`source_ranges`): the same. For SSH and RDP,
 allow only `35.235.240.0/20` and connect through Identity-Aware Proxy. A
@@ -268,6 +274,18 @@ line. `force_destroy = true` on a bucket and
 `delete_contents_on_destroy = true` on a BigQuery dataset let a destroy
 empty them: set them to `false`.
 
+Recovery settings belong here too. `backup_retention_period = 0` on an RDS
+instance or cluster turns automated backups off; set it to at least 7.
+`point_in_time_recovery { enabled = false }` on a DynamoDB table and a
+versioning status of `Suspended` on a bucket make the next bad write
+permanent; enable them.
+
+A resource that already sets `deletion_protection = true` (or
+`termination_protection`, `disable_api_termination`) is reported at **low**:
+the provider refuses the delete, and `prevent_destroy` only adds a plan-time
+refusal. In a directory named `prod`, `production` or `prd`, the findings of
+this category rise one level.
+
 ### If you disagree
 
 Ephemeral environments are the real exception. Scope the exemption to them
@@ -327,6 +345,14 @@ breach.
 - `0.0.0.0/0` in a Cloud SQL `authorized_networks` or a GKE
   `master_authorized_networks_config` → list the networks that need access,
   or use private IP and a private control-plane endpoint.
+- `public_access_cidrs = ["0.0.0.0/0"]` on an EKS cluster with a public
+  endpoint → list the administration networks, or set
+  `endpoint_public_access = false`.
+- `authorization_type = "NONE"` on a Lambda function URL → `AWS_IAM`, unless
+  the function authenticates each request itself (a webhook checking a
+  signature).
+- `allow_nested_items_to_be_public = true` on an Azure storage account → `false`;
+  share through SAS tokens or private endpoints.
 
 ### If you disagree
 
@@ -377,6 +403,12 @@ letting the apply do it.
 
 For a TLS policy, move to the current recommended set — on an AWS load
 balancer that is `ELBSecurityPolicy-TLS13-1-2-2021-06` or later.
+
+The same goes for encryption written as a block (`encrypt_at_rest`,
+`node_to_node_encryption` on OpenSearch), for `viewer_protocol_policy =
+"allow-all"` on CloudFront (use `redirect-to-https`), for a Cloud SQL
+`ssl_mode` that accepts unencrypted connections (use `ENCRYPTED_ONLY`), and for
+`enable_key_rotation = false` on a symmetric KMS key (set it to `true`).
 
 ### If you disagree
 

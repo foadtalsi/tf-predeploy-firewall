@@ -18,13 +18,19 @@ command in a container; it does not use a separate scanning engine.
    extended schemas; local YAML can supply custom rules.
 4. **Parse and inspect.** `rules/engine.py` builds directory scopes, parses files,
    runs detectors, and applies exclusions. Optional plan checks add findings and
-   replace duplicate static replacement warnings. AWS opt-in can adjust eligible
-   S3 findings.
+   replace duplicate static replacement warnings. `rules/context.py` adjusts
+   severities to the surrounding configuration (the ports an open rule exposes,
+   deletion protection already set), and `cli/pathcontext.py` to the directory a
+   file sits in. AWS opt-in can adjust eligible S3 findings.
 5. **Apply acceptances.** `baseline.py` and `cli/orgpolicy.py` mark accepted findings.
    `cli/pipeline.py` compares the remaining severities with the blocking threshold.
 6. **Publish.** `report/` renders findings. `cli/forges.py` handles PR/MR publication.
    Licensed scans may report usage; explicit auto-fix requests produce proposals
    for human review. Accepting a proposal does not alter the current verdict.
+
+`mcp.py` runs the same pipeline for coding agents: an MCP server on stdio whose
+`scan_terraform` tool scans a repository, or file contents committed to a temporary
+repository, and returns the findings instead of publishing them.
 
 Read `cli/pipeline.py:execute_scan` first, then `_collect_findings` and
 `rules/engine.py:run` for the main path.

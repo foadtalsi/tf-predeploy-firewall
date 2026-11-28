@@ -1,4 +1,4 @@
-"""Sortie Code Quality de GitLab."""
+"""Render the GitLab Code Quality report."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import hashlib
 from typing import Any
 
 from ._json import marshal_indent
+from .coverage import UncheckedResources, unchecked_code_quality_issue
 from .finding import Finding, Severity
 
 #: Maps onto GitLab's accepted set (info/minor/major/critical/blocker).
@@ -20,9 +21,13 @@ SEVERITY_TO_CODE_QUALITY = {
 }
 
 
-def render_code_quality(findings: list[Finding]) -> bytes:
+def render_code_quality(
+    findings: list[Finding], unchecked: UncheckedResources | None = None
+) -> bytes:
     """Render GitLab Code Quality findings. Fingerprints include the message but omit line numbers
     to survive moved code.
+
+    `unchecked` adds one "info" issue naming the resources no schema pack could check.
     """
     issues: list[dict[str, Any]] = []
     for finding in findings:
@@ -38,4 +43,7 @@ def render_code_quality(findings: list[Finding]) -> bytes:
                 "location": {"path": finding.file, "lines": {"begin": finding.line}},
             }
         )
+    unchecked_issue = unchecked_code_quality_issue(unchecked)
+    if unchecked_issue is not None:
+        issues.append(unchecked_issue)
     return marshal_indent(issues)

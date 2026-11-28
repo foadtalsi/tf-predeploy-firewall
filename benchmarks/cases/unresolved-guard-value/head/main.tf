@@ -68,3 +68,17 @@ resource "aws_instance" "literal_tokens" {
     http_tokens = "required"
   }
 }
+
+# A reference to what another resource computes is an identifier, never the wildcard a guard
+# looks for.
+data "aws_iam_policy_document" "account_principal" {
+  statement {
+    actions   = ["s3:GetObject"]
+    resources = ["arn:aws:s3:::acme-data/*"]
+
+    principals {
+      type        = "AWS"
+      identifiers = [data.aws_caller_identity.current.account_id]
+    }
+  }
+}

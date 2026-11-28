@@ -20,7 +20,7 @@ from .forges import (
     repo_full_name,
 )
 from .goflags import normalize_argv
-from .pipeline import _die, execute_scan
+from .pipeline import _die, execute_scan, prepare_offline_mode
 from .pipeline import blocked_by as blocked_by
 from .pipeline import load_knowledge_base as load_knowledge_base
 from .pipeline import load_ruleset as load_ruleset
@@ -60,6 +60,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if arguments.rules_dry_run:
         return run_rules_dry_run(arguments.config, arguments.repo_dir)
+
+    offline_refusal = prepare_offline_mode(arguments)
+    if offline_refusal:
+        return _die(offline_refusal)
 
     arguments.repo_name = repo_full_name(arguments.repo_dir, arguments.repo_name)
     warn_unknown_threshold(config.block_threshold)

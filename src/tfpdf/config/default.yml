@@ -18,6 +18,44 @@ ignore_rules: []
 # never do. See docs/benchmark.md for each rule's maturity.
 enforce_rules: []
 
+# Contextual severity. Open firewall rules are rated by the ports they open, missing
+# prevent_destroy is low when deletion_protection = true is set, findings under a
+# non-production path drop to low (credentials, unreadable files and custom rules excepted),
+# and data-loss findings under a production path rise one level. Every moved finding says why.
+# Set contextual_severity to false to turn all of it off, or give an empty list to turn one
+# path adjustment off. The lists below are the defaults.
+contextual_severity: true
+nonproduction_paths:
+  - "examples/**"
+  - "**/examples/**"
+  - "example/**"
+  - "**/example/**"
+  - "test/**"
+  - "**/test/**"
+  - "tests/**"
+  - "**/tests/**"
+  - "testdata/**"
+  - "**/testdata/**"
+  - "fixtures/**"
+  - "**/fixtures/**"
+  - "samples/**"
+  - "**/samples/**"
+  - "demo/**"
+  - "**/demo/**"
+  - "demos/**"
+  - "**/demos/**"
+  - "codelabs/**"
+  - "**/codelabs/**"
+  - "sandbox/**"
+  - "**/sandbox/**"
+production_paths:
+  - "prod/**"
+  - "**/prod/**"
+  - "production/**"
+  - "**/production/**"
+  - "prd/**"
+  - "**/prd/**"
+
 # --- Phase 2: terraform plan analysis (only active with --plan-json) ---
 # Number of destroy/replace actions in a single plan that triggers a
 # large_blast_radius finding. Set to 0 to disable.
