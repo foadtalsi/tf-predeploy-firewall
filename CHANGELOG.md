@@ -7,7 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
-| Unreleased | | Contextual severity, 12 production-hardening rules, far fewer false positives on public modules |
+| v1.6.0 | 2026-11-29 | Contextual severity, 12 production rules, far fewer false positives, offline signed packs, EU or own-model auto-fix, MCP server |
 | v1.5.1 | 2026-11-26 | Credentials in provider blocks, fewer credential false positives, nested attribute checks |
 | v1.5.0 | 2026-11-22 | Google Cloud: embedded pack, `google-beta` routing, eight experimental rules |
 | v1.4.0 | 2026-11-02 | Cloud read access rates ForceNew and plan destroys by what the resource holds |
@@ -15,7 +15,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.3.0 | 2026-09-13 | See below |
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
 
-## [Unreleased]
+## [v1.6.0] — 2026-11-29
 
 ### Added
 
