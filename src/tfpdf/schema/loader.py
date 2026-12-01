@@ -26,6 +26,9 @@ REGISTRY_NAMESPACE = {
     "azurerm": "hashicorp",
     "google": "hashicorp",
     "google-beta": "hashicorp",
+    "kubernetes": "hashicorp",
+    "helm": "hashicorp",
+    "cloudflare": "cloudflare",
 }
 
 

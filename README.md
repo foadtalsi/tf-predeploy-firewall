@@ -146,8 +146,12 @@ why; see [contextual severity](docs/usage.md#contextual-severity).
 
 Static analysis has limits. Unresolved expressions are not guessed. Schema checks
 cover the resource types in the loaded packs: the scanner embeds packs for AWS, Azure
-(`azurerm`) and Google Cloud (`google`), each describing a **subset** of the provider's
-resource types (about 40 per provider; the scan's first log line prints the exact count).
+(`azurerm`), Google Cloud (`google`), Kubernetes (`kubernetes`), Helm (`helm`) and Cloudflare
+(`cloudflare`), each describing a **subset** of the provider's resource types (about 40 per
+provider, and Helm's single `helm_release`; the scan's first log line prints the exact count).
+Nested arguments are checked at every depth: deep in a Kubernetes pod template, and inside
+object values such as Cloudflare's `rules = [{ ... }]`, where Terraform itself may drop an
+unknown key without an error.
 For any other type, the unknown-argument and ForceNew checks do not run, and the scan says
 so in a note that names the types, so silence is never a clean result. Credential, open-CIDR
 and custom rules still apply to every resource. A resource with `provider = google-beta` is
@@ -179,7 +183,7 @@ For narrower exclusions, configuration, reports, and pre-commit setup, read the
 | Capability | Without a license key | With a license key |
 |---|---|---|
 | Parser, built-in rules, reports, baselines, custom rules, plan checks | Yes | Yes |
-| Embedded schema packs (subset of AWS, Azure, Google types) | Yes | Yes |
+| Embedded schema packs (subset of AWS, Azure, Google Cloud, Kubernetes, Helm, Cloudflare types) | Yes | Yes |
 | Full provider schemas, `google-beta` pack | No | Yes |
 | Signed packs for scans without network access (`--pack-file`) | No | Yes |
 | Scan history, dashboard waivers | No | Yes |

@@ -35,10 +35,12 @@ ADDED_CATEGORIES = ("incomplete_analysis", "unresolved_value")
 
 #: Categories whose help text was rewritten after the port, when their rules stopped reporting
 #: placeholders, measured entropy only under secret-like names, and judged IAM statements one by
-#: one, when the Google Cloud rules joined them, and when the production-hardening rules and
-#: contextual severity were documented. Their help is left out of the comparison; their ids,
-#: names and descriptions are not.
+#: one, when the Google Cloud rules joined them, when the production-hardening rules and
+#: contextual severity were documented, and when Kubernetes, Helm and Cloudflare joined and
+#: nested arguments started being checked at every depth. Their help is left out of the
+#: comparison; their ids, names and descriptions are not.
 REWRITTEN_HELP = (
+    "unknown_attribute",
     "tutorial_pattern",
     "permissive_iam",
     "public_exposure",

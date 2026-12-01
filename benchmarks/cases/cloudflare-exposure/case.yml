@@ -1,0 +1,35 @@
+description: Cloudflare zones that reach their origin unencrypted or accept old TLS, R2 buckets on their public r2.dev URL, and Access policies that bypass authentication, and settings that only look like it.
+expect:
+  - {rule: cloudflare_ssl_off_or_flexible, target: cloudflare_zone_setting.shop_ssl}
+  - {rule: cloudflare_ssl_off_or_flexible, target: cloudflare_zone_setting.blog_ssl}
+  - {rule: cloudflare_ssl_off_or_flexible, target: cloudflare_zone_setting.api_ssl}
+  - {rule: cloudflare_ssl_off_or_flexible, target: cloudflare_zone_setting.legacy_ssl}
+  - {rule: cloudflare_ssl_off_or_flexible, target: cloudflare_zone_setting.docs_ssl}
+  - {rule: cloudflare_min_tls_below_1_2, target: cloudflare_zone_setting.shop_tls}
+  - {rule: cloudflare_min_tls_below_1_2, target: cloudflare_zone_setting.blog_tls}
+  - {rule: cloudflare_min_tls_below_1_2, target: cloudflare_zone_setting.api_tls}
+  - {rule: cloudflare_min_tls_below_1_2, target: cloudflare_zone_setting.legacy_tls}
+  - {rule: cloudflare_min_tls_below_1_2, target: cloudflare_zone_setting.docs_tls}
+  - {rule: cloudflare_r2_public_dev_url, target: cloudflare_r2_managed_domain.assets}
+  - {rule: cloudflare_r2_public_dev_url, target: cloudflare_r2_managed_domain.exports}
+  - {rule: cloudflare_r2_public_dev_url, target: cloudflare_r2_managed_domain.backups}
+  - {rule: cloudflare_r2_public_dev_url, target: cloudflare_r2_managed_domain.uploads}
+  - {rule: cloudflare_r2_public_dev_url, target: cloudflare_r2_managed_domain.logs}
+  - {rule: cloudflare_access_bypass, target: cloudflare_zero_trust_access_policy.health}
+  - {rule: cloudflare_access_bypass, target: cloudflare_zero_trust_access_policy.office_ips}
+  - {rule: cloudflare_access_bypass, target: cloudflare_zero_trust_access_policy.everyone}
+  - {rule: cloudflare_access_bypass, target: cloudflare_zero_trust_access_application.admin}
+  - {rule: cloudflare_access_bypass, target: cloudflare_zero_trust_access_application.grafana}
+must_not_report:
+  - {rule: cloudflare_ssl_off_or_flexible, target: cloudflare_zone_setting.strict_ssl}
+  - {rule: cloudflare_ssl_off_or_flexible, target: cloudflare_zone_setting.always_online_off}
+  - {rule: cloudflare_ssl_off_or_flexible, target: cloudflare_zone_setting.ssl_from_variable}
+  - {rule: cloudflare_min_tls_below_1_2, target: cloudflare_zone_setting.modern_tls}
+  - {rule: cloudflare_min_tls_below_1_2, target: cloudflare_zone_setting.tls_1_3}
+  - {rule: cloudflare_min_tls_below_1_2, target: cloudflare_zone_setting.strict_ssl}
+  - {rule: cloudflare_r2_public_dev_url, target: cloudflare_r2_managed_domain.private}
+  - {rule: cloudflare_r2_public_dev_url, target: cloudflare_r2_managed_domain.from_variable}
+  - {rule: cloudflare_r2_public_dev_url, target: cloudflare_r2_custom_domain.cdn}
+  - {rule: cloudflare_access_bypass, target: cloudflare_zero_trust_access_policy.staff}
+  - {rule: cloudflare_access_bypass, target: cloudflare_zero_trust_access_policy.blocked}
+  - {rule: cloudflare_access_bypass, target: cloudflare_zero_trust_access_application.wiki}

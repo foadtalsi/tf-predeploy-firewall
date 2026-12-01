@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from .. import hcl
 from ..hcl import Block, EvalContext, HCLParseError, Value
-from ..hcl.ast import Expression
+from ..hcl.ast import Expression, ObjectConsExpr, TupleConsExpr
+from ..hcl.pos import Range
 from .model import Attribute, Kind, NestedBlock, Resource
 
 
@@ -124,18 +125,25 @@ def _nested_block(block: Block, context: EvalContext | None) -> NestedBlock:
 def _attr_to_attribute(
     name: str, attribute: hcl.Attribute, context: EvalContext | None
 ) -> Attribute:
-    parsed_attribute = Attribute(name=name, range=attribute.src_range)
+    return _expression_to_attribute(name, attribute.expr, attribute.src_range, context)
+
+
+def _expression_to_attribute(
+    name: str, expression: Expression, source_range: Range, context: EvalContext | None
+) -> Attribute:
+    parsed_attribute = Attribute(name=name, range=source_range)
+    parsed_attribute.objects = _object_values(name, expression, context)
 
     # Try the expression on its own first. If that works, the value was written
     # inline and there is no indirection worth reporting.
-    value, diagnostics = attribute.expr.value(None)
+    value, diagnostics = expression.value(None)
     if not diagnostics.has_errors():
         parsed_attribute.is_literal = True
         parsed_attribute.raw_value = cty_value_to_string(value)
         return parsed_attribute
 
     parsed_attribute.reference_roots = tuple(
-        traversal.root_name for traversal in attribute.expr.variables() if traversal.root_name
+        traversal.root_name for traversal in expression.variables() if traversal.root_name
     )
     if context is None:
         # References a variable/resource/function we cannot resolve (no plan,
@@ -143,13 +151,61 @@ def _attr_to_attribute(
         # skip this attribute.
         return parsed_attribute
 
-    value, diagnostics = attribute.expr.value(context)
+    value, diagnostics = expression.value(context)
     if diagnostics.has_errors() or not value.is_wholly_known():
         return parsed_attribute
     parsed_attribute.is_literal = True
     parsed_attribute.raw_value = cty_value_to_string(value)
-    parsed_attribute.resolved_from = first_traversal_name(attribute.expr)
+    parsed_attribute.resolved_from = first_traversal_name(expression)
     return parsed_attribute
+
+
+def _object_values(
+    name: str, expression: Expression, context: EvalContext | None
+) -> list[NestedBlock]:
+    """Read `name = { ... }` or `name = [{ ... }, ...]` as nested blocks named `name`.
+
+    Anything else (a reference, a function call, a `for` expression, a list that is not
+    only objects) gives an empty list: its fields are not written in the file.
+    """
+    if isinstance(expression, ObjectConsExpr):
+        objects = [expression]
+    elif (
+        isinstance(expression, TupleConsExpr)
+        and expression.exprs
+        and all(isinstance(element, ObjectConsExpr) for element in expression.exprs)
+    ):
+        objects = [element for element in expression.exprs if isinstance(element, ObjectConsExpr)]
+    else:
+        return []
+    out: list[NestedBlock] = []
+    for object_expression in objects:
+        block = NestedBlock(type=name, range=object_expression.range, is_object=True)
+        for item in object_expression.items:
+            key = _static_key(item.key)
+            if key is None:
+                # A key computed at plan time: the object's fields cannot all be named,
+                # so it is not read at all rather than read in part.
+                break
+            item_range = Range(
+                filename=item.key.range.filename,
+                start=item.key.range.start,
+                end=item.value_expr.range.end,
+            )
+            block.attributes[key] = _expression_to_attribute(
+                key, item.value_expr, item_range, context
+            )
+        else:
+            out.append(block)
+    return out
+
+
+def _static_key(key: Expression) -> str | None:
+    """The name an object key gives in the file: a bare identifier or a literal string."""
+    value, diagnostics = key.value(None)
+    if diagnostics.has_errors() or value.type is not hcl.STRING or value.is_null():
+        return None
+    return cty_value_to_string(value)
 
 
 def first_traversal_name(expr: Expression) -> str:

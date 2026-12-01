@@ -23,6 +23,15 @@ type packageIndex struct {
 	// by same-package helper functions. Only the Google extractor sets it; see
 	// schemaHelperLiteral.
 	followSchemaHelpers bool
+
+	// helperPackages maps a package name to its index, so the Framework walker
+	// can follow `common.MetadataSchema(...)` into another package. Only the
+	// Kubernetes, Helm and Cloudflare extractors set it; see frameworkHelperLiteral.
+	helperPackages map[string]*packageIndex
+
+	// kubernetesMetadata recognises the Kubernetes provider's metadata block
+	// helpers; see addKubernetesMetadata.
+	kubernetesMetadata bool
 }
 
 func parsePackage(dir string) (*packageIndex, error) {

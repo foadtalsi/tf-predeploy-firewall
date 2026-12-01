@@ -59,6 +59,11 @@ class Attribute:
     #: "each", "data", "module", or a resource type such as "aws_iam_role". Lets a rule tell a
     #: value someone can set (a variable) from one another resource computes at apply time.
     reference_roots: tuple[str, ...] = ()
+    #: The objects an object value holds, written `settings = { ... }` or
+    #: `rules = [{ ... }, { ... }]`, each read like a nested block of this
+    #: attribute's name. Empty for any other value, and for an object with a key
+    #: computed at plan time, whose fields cannot all be named.
+    objects: list[NestedBlock] = field(default_factory=list)
 
 
 @dataclass(slots=True)
@@ -72,6 +77,9 @@ class NestedBlock:
     #: Blocks nested inside this one, such as `principals` inside a policy document's
     #: `statement`.
     blocks: list[NestedBlock] = field(default_factory=list)
+    #: Whether this was written as an object value (`settings = { ... }`) rather than as a
+    #: block (`settings { ... }`).
+    is_object: bool = False
 
     def walk(self) -> list[NestedBlock]:
         """Return this block and every block nested in it, outermost first."""

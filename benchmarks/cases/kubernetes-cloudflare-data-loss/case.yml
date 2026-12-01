@@ -1,0 +1,21 @@
+description: Kubernetes and Cloudflare resources whose destruction loses data, a DNS zone or a tunnel identity, without destruction protection, and protected or stateless ones.
+expect:
+  - {rule: missing_lifecycle, target: kubernetes_namespace_v1.payments}
+  - {rule: missing_lifecycle, target: kubernetes_namespace.legacy}
+  - {rule: missing_lifecycle, target: kubernetes_persistent_volume_claim_v1.postgres_data}
+  - {rule: missing_lifecycle, target: kubernetes_persistent_volume_v1.archive}
+  - {rule: missing_lifecycle, target: cloudflare_zone.main}
+  - {rule: missing_lifecycle, target: cloudflare_r2_bucket.uploads}
+  - {rule: missing_lifecycle, target: cloudflare_workers_kv_namespace.sessions}
+  - {rule: missing_lifecycle, target: cloudflare_d1_database.app}
+  - {rule: missing_lifecycle, target: cloudflare_zero_trust_tunnel_cloudflared.office}
+  - {rule: missing_lifecycle, target: cloudflare_zone_dnssec.main}
+must_not_report:
+  - {rule: missing_lifecycle, target: kubernetes_namespace_v1.protected}
+  - {rule: missing_lifecycle, target: kubernetes_deployment_v1.web}
+  - {rule: missing_lifecycle, target: kubernetes_config_map_v1.settings}
+  - {rule: missing_lifecycle, target: helm_release.ingress}
+  - {rule: missing_lifecycle, target: cloudflare_r2_bucket.protected}
+  - {rule: missing_lifecycle, target: cloudflare_dns_record.www}
+  - {rule: missing_lifecycle, target: cloudflare_ruleset.waf}
+  - {rule: missing_lifecycle, target: cloudflare_workers_script.api}

@@ -1,0 +1,20 @@
+description: Helm releases whose chart comes over plain HTTP or whose values carry a literal credential, in both the set block (Helm provider 2) and set list (Helm provider 3) syntax, and releases that only look like it.
+expect:
+  - {rule: helm_repository_over_http, target: helm_release.ingress}
+  - {rule: helm_repository_over_http, target: helm_release.internal_chart}
+  - {rule: helm_repository_over_http, target: helm_release.postgres}
+  - {rule: helm_repository_over_http, target: helm_release.cache}
+  - {rule: helm_repository_over_http, target: helm_release.dashboards}
+  - {rule: helm_set_secret_literal, target: helm_release.postgres}
+  - {rule: helm_set_secret_literal, target: helm_release.cache}
+  - {rule: helm_set_secret_literal, target: helm_release.dashboards}
+  - {rule: helm_set_secret_literal, target: helm_release.registry}
+  - {rule: helm_set_secret_literal, target: helm_release.argocd}
+must_not_report:
+  - {rule: helm_repository_over_http, target: helm_release.cert_manager}
+  - {rule: helm_repository_over_http, target: helm_release.oci_chart}
+  - {rule: helm_repository_over_http, target: helm_release.local_chart}
+  - {rule: helm_set_secret_literal, target: helm_release.cert_manager}
+  - {rule: helm_set_secret_literal, target: helm_release.sensitive}
+  - {rule: helm_set_secret_literal, target: helm_release.from_variable}
+  - {rule: helm_set_secret_literal, target: helm_release.token_settings}

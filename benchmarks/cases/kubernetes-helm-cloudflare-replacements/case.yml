@@ -1,0 +1,17 @@
+description: Kubernetes, Helm and Cloudflare changes that replace a resource, including arguments nested in blocks and objects, and in-place updates that do not.
+expect:
+  - {rule: force_new_change, target: kubernetes_namespace_v1.payments}
+  - {rule: force_new_change, target: kubernetes_persistent_volume_claim_v1.data}
+  - {rule: force_new_change, target: kubernetes_stateful_set_v1.queue}
+  - {rule: force_new_change, target: helm_release.monitoring}
+  - {rule: force_new_change, target: cloudflare_zone.main}
+  - {rule: force_new_change, target: cloudflare_r2_bucket.media}
+  - {rule: force_new_change, target: cloudflare_dns_record.api}
+  - {rule: force_new_change, target: cloudflare_ruleset.waf}
+must_not_report:
+  - {rule: force_new_change, target: kubernetes_deployment_v1.web}
+  - {rule: force_new_change, target: kubernetes_namespace_v1.labelled}
+  - {rule: force_new_change, target: helm_release.ingress}
+  - {rule: force_new_change, target: cloudflare_dns_record.www}
+  - {rule: force_new_change, target: cloudflare_zone_setting.ssl}
+  - {rule: force_new_change, target: cloudflare_r2_bucket.brand_new}

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from tfpdf import ruledef
 from tfpdf.parser import parse_file
 from tfpdf.rules.declarative import matches_resource
@@ -128,3 +130,87 @@ def test_skip_when_resource_contains_survives_the_yaml_export() -> None:
     match = ruledef.load(ruledef.toyaml.to_yaml(pack)).rules[0].match
     assert match is not None
     assert match.skip_when_resource_contains == ["deny"]
+
+
+_CONDITIONAL_PACK = """
+version: 1
+rules:
+  - id: weak_setting
+    category: encryption_disabled
+    severity: high
+    match:
+      scope: attribute
+      only_when_attribute_matches: {setting_id: "^ssl$"}
+      attr_names: [value]
+      literal: true
+      value_matches: "^off$"
+    message: "{attr_q} is off"
+  - id: secret_in_set
+    category: tutorial_pattern
+    severity: critical
+    match:
+      scope: block_attribute
+      block_types: [set]
+      only_when_block_attribute_matches: {name: "(?i)password$"}
+      attr_names: [value]
+      literal: true
+    message: "secret in set"
+"""
+
+_CONDITIONAL_SOURCE = b"""
+resource "cloudflare_zone_setting" "ssl" {
+  setting_id = "ssl"
+  value      = "off"
+}
+
+resource "cloudflare_zone_setting" "always_online" {
+  setting_id = "always_online"
+  value      = "off"
+}
+
+resource "cloudflare_zone_setting" "computed" {
+  setting_id = var.setting
+  value      = "off"
+}
+
+resource "helm_release" "a" {
+  set = [
+    { name = "auth.password", value = "x" },
+    { name = "replicaCount", value = "2" },
+  ]
+  set {
+    name  = "admin.password"
+    value = "y"
+  }
+}
+"""
+
+
+def test_only_when_conditions_restrict_matches_to_the_named_values() -> None:
+    from tfpdf.diff import ChangedFile
+    from tfpdf.rules import run
+    from tfpdf.rules.declarative import DeclarativeRule
+
+    pack = ruledef.load(_CONDITIONAL_PACK)
+    rules = [DeclarativeRule([rule], rule.match.scope) for rule in pack.rules if rule.match]
+    files = [ChangedFile(path="main.tf", head_content=_CONDITIONAL_SOURCE)]
+    findings = run(files, None, rules).findings
+
+    assert sorted((f.rule_name, f.resource, f.line) for f in findings) == [
+        ("secret_in_set", "helm_release.a", 19),
+        ("secret_in_set", "helm_release.a", 24),
+        ("weak_setting", "cloudflare_zone_setting.ssl", 4),
+    ]
+
+
+def test_only_when_conditions_survive_the_yaml_export() -> None:
+    pack = ruledef.load(_CONDITIONAL_PACK)
+    exported = ruledef.load(ruledef.toyaml.to_yaml(pack)).rules
+    assert exported[0].match is not None and exported[1].match is not None
+    assert exported[0].match.only_when_attribute_matches == {"setting_id": "^ssl$"}
+    assert exported[1].match.only_when_block_attribute_matches == {"name": "(?i)password$"}
+
+
+def test_an_invalid_only_when_pattern_is_refused() -> None:
+    with pytest.raises(ruledef.RulePackError, match=r"only_when_attribute_matches\.setting_id"):
+        ruledef.load(_CONDITIONAL_PACK.replace('"^ssl$"', '"(unclosed"'))

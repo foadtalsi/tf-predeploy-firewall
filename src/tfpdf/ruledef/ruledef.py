@@ -104,6 +104,14 @@ class Match:
     #: block on a firewall rule: the same source range then closes the network instead of
     #: opening it.
     skip_when_resource_contains: list[str] = field(default_factory=list)
+    #: Matches only a resource whose named top-level arguments have literal values matching
+    #: these regular expressions, such as `setting_id = "ssl"` on a Cloudflare zone setting:
+    #: the `value` the rule examines means something only for that setting.
+    only_when_attribute_matches: dict[str, str] = field(default_factory=dict)
+    #: Matches a nested attribute only when the block or object holding it has named
+    #: arguments with literal values matching these regular expressions, such as a Helm
+    #: `set` entry whose `name` is a password key.
+    only_when_block_attribute_matches: dict[str, str] = field(default_factory=dict)
 
     attr_names: list[str] = field(default_factory=list)
     attr_name_matches: str = ""
@@ -183,6 +191,12 @@ class Match:
         self.attr_name_not_re = _compile_opt(self.attr_name_not_matches, "attr_name_not_matches")
         self.value_re = _compile_opt(self.value_matches, "value_matches")
         self.name_re = _compile_opt(self.name_matches, "name_matches")
+        for field_name, conditions in (
+            ("only_when_attribute_matches", self.only_when_attribute_matches),
+            ("only_when_block_attribute_matches", self.only_when_block_attribute_matches),
+        ):
+            for name, pattern in conditions.items():
+                _compile_opt(pattern, f"{field_name}.{name}")
 
 
 @dataclass(slots=True)
@@ -452,6 +466,14 @@ def _match_from_dict(d: dict[str, Any]) -> Match:
         skip_when_block_contains=_as_str_list(d.get("skip_when_block_contains")),
         skip_when_inside_block_types=_as_str_list(d.get("skip_when_inside_block_types")),
         skip_when_resource_contains=_as_str_list(d.get("skip_when_resource_contains")),
+        only_when_attribute_matches={
+            str(name): str(value)
+            for name, value in (d.get("only_when_attribute_matches") or {}).items()
+        },
+        only_when_block_attribute_matches={
+            str(name): str(value)
+            for name, value in (d.get("only_when_block_attribute_matches") or {}).items()
+        },
         attr_names=_as_str_list(d.get("attr_names")),
         attr_name_matches=str(d.get("attr_name_matches", "")),
         attr_name_not_matches=str(d.get("attr_name_not_matches", "")),

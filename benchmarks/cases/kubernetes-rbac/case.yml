@@ -1,0 +1,19 @@
+description: Kubernetes RBAC bound to every caller of the API server or granted with wildcards, and bindings and roles that only look like it.
+expect:
+  - {rule: k8s_binding_to_everyone, target: kubernetes_cluster_role_binding_v1.anonymous_admin}
+  - {rule: k8s_binding_to_everyone, target: kubernetes_cluster_role_binding.unauthenticated_view}
+  - {rule: k8s_binding_to_everyone, target: kubernetes_role_binding_v1.authenticated_edit}
+  - {rule: k8s_binding_to_everyone, target: kubernetes_role_binding.anonymous_reader}
+  - {rule: k8s_binding_to_everyone, target: kubernetes_cluster_role_binding_v1.mixed_subjects}
+  - {rule: k8s_rbac_wildcard, target: kubernetes_cluster_role_v1.superuser, count: 2}
+  - {rule: k8s_rbac_wildcard, target: kubernetes_cluster_role_v1.all_resources}
+  - {rule: k8s_rbac_wildcard, target: kubernetes_role_v1.namespace_admin}
+  - {rule: k8s_rbac_wildcard, target: kubernetes_role.ci_deployer}
+  - {rule: k8s_rbac_wildcard, target: kubernetes_cluster_role.operator}
+must_not_report:
+  - {rule: k8s_binding_to_everyone, target: kubernetes_cluster_role_binding_v1.platform_team}
+  - {rule: k8s_binding_to_everyone, target: kubernetes_role_binding_v1.service_account}
+  - {rule: k8s_binding_to_everyone, target: kubernetes_cluster_role_binding_v1.system_masters_lookalike}
+  - {rule: k8s_rbac_wildcard, target: kubernetes_cluster_role_v1.reader}
+  - {rule: k8s_rbac_wildcard, target: kubernetes_role_v1.all_api_groups}
+  - {rule: k8s_rbac_wildcard, target: kubernetes_role_v1.from_variable}

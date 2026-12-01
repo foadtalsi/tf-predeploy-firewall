@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from .. import cloudname, providerversion
-from ..parser import Attribute, Kind, NestedBlock
+from ..parser import Attribute, Kind, NestedBlock, Resource
 from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
 from .base import FileInput
@@ -50,32 +50,17 @@ class UnknownAttributeRule:
                     )
                 )
 
-            # Only validate block types explicitly listed in the schema;
-            # uncurated block types (dynamic, provisioner, …) are skipped.
-            for blk in resource.blocks:
-                allowed_attrs = res_schema.nested_blocks.get(blk.type)
-                if allowed_attrs is None:
-                    continue
-                allowed_blk = set(allowed_attrs)
-                for name in sorted(blk.attributes):
-                    if name in allowed_blk:
-                        continue
-                    findings.append(
-                        Finding(
-                            file=file_input.path,
-                            line=blk.attributes[name].range.start.line,
-                            category=Category.UNKNOWN_ATTRIBUTE,
-                            rule_name="unknown_attribute",
-                            severity=Severity.HIGH,
-                            resource=resource.address(),
-                            cloud_name=cloudname.of(resource),
-                            message=(
-                                f'attribute "{name}" inside {blk.type} block is not a known '
-                                "argument — likely hallucinated or deprecated; verify against "
-                                "the provider docs"
-                            ),
-                        )
-                    )
+            # Only validate paths explicitly listed in the schema; uncurated block
+            # types (dynamic, provisioner, …) are skipped.
+            findings.extend(
+                _unknown_nested_arguments(
+                    file_input.path,
+                    resource,
+                    _children(resource.blocks, resource.attributes),
+                    "",
+                    res_schema.nested_blocks,
+                )
+            )
 
         return findings
 
@@ -128,10 +113,11 @@ class ForceNewChangeRule:
                 if f is not None:
                     findings.append(f)
 
-            # Attributes inside nested blocks (root_block_device, …).
+            # Attributes inside nested blocks (root_block_device, …) and nested
+            # objects (settings = { … }), at any depth.
             for block_type, force_new_attrs in spec.nested_blocks.items():
-                head_blk = _find_block(resource.blocks, block_type)
-                base_blk = _find_block(base.blocks, block_type)
+                head_blk = _find_nested(resource.blocks, resource.attributes, block_type)
+                base_blk = _find_nested(base.blocks, base.attributes, block_type)
                 if head_blk is None or base_blk is None:
                     continue  # block absent in one revision; not a value change
                 for attr_name in force_new_attrs:
@@ -231,3 +217,96 @@ def _find_block(blocks: list[NestedBlock], block_type: str) -> NestedBlock | Non
         if block.type == block_type:
             return block
     return None
+
+
+def _children(blocks: list[NestedBlock], attributes: dict[str, Attribute]) -> list[NestedBlock]:
+    """The nested blocks of a resource or block, and the objects its attributes hold."""
+    return [*blocks, *(obj for attribute in attributes.values() for obj in attribute.objects)]
+
+
+def _unknown_nested_arguments(
+    file: str,
+    resource: Resource,
+    children: list[NestedBlock],
+    parent_path: str,
+    nested_blocks: dict[str, list[str]],
+) -> list[Finding]:
+    """Report arguments inside nested blocks and objects that the schema does not list
+    at their path, and descend into the ones it does."""
+    findings: list[Finding] = []
+    for child in children:
+        if child.type == "dynamic":
+            # `dynamic "rule" { content { … } }`: the arguments sit in a generated block.
+            continue
+        path = child.type if not parent_path else parent_path + "." + child.type
+        allowed_attrs = nested_blocks.get(path)
+        if allowed_attrs is None:
+            continue
+        allowed = set(allowed_attrs)
+        unknown = [
+            (name, attribute.range.start.line) for name, attribute in child.attributes.items()
+        ]
+        unknown += [
+            (block.type, block.range.start.line)
+            for block in child.blocks
+            if block.type != "dynamic"
+        ]
+        for name, line in sorted(unknown):
+            if name in allowed:
+                continue
+            findings.append(
+                Finding(
+                    file=file,
+                    line=line,
+                    category=Category.UNKNOWN_ATTRIBUTE,
+                    rule_name="unknown_attribute",
+                    severity=Severity.HIGH,
+                    resource=resource.address(),
+                    cloud_name=cloudname.of(resource),
+                    message=(
+                        f'attribute "{name}" inside the {path} object is not a known '
+                        "argument — likely hallucinated or deprecated; Terraform may drop an "
+                        "unknown object key without an error, so `terraform validate` does not "
+                        "catch it and the setting has no effect"
+                        if child.is_object
+                        else f'attribute "{name}" inside {path} block is not a known '
+                        "argument — likely hallucinated or deprecated; verify against "
+                        "the provider docs"
+                    ),
+                )
+            )
+        findings.extend(
+            _unknown_nested_arguments(
+                file, resource, _children(child.blocks, child.attributes), path, nested_blocks
+            )
+        )
+    return findings
+
+
+def _find_nested(
+    blocks: list[NestedBlock], attributes: dict[str, Attribute], path: str
+) -> NestedBlock | None:
+    """Find the block or object at a dotted path, such as spec.template.metadata.
+
+    A first-level block keeps the first one of its type, as it always has. Below that,
+    and for objects, the path must lead to exactly one block or object at every step:
+    with two `container` blocks, which one changed is not known, and comparing the
+    wrong pair would report a replacement that does not happen.
+    """
+    segments = path.split(".")
+    if len(segments) == 1:
+        block = _find_block(blocks, path)
+        if block is not None:
+            return block
+    current_blocks, current_attributes = blocks, attributes
+    found: NestedBlock | None = None
+    for segment in segments:
+        candidates = [block for block in current_blocks if block.type == segment]
+        attribute = current_attributes.get(segment)
+        if attribute is not None:
+            candidates += attribute.objects
+        if len(candidates) != 1:
+            return None
+        found = candidates[0]
+        current_blocks, current_attributes = found.blocks, found.attributes
+    return found

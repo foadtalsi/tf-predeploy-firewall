@@ -176,6 +176,7 @@ ADDED_SARIF_RULES = frozenset({"incomplete_analysis", "unresolved_value"})
 #: test_report_parity. Their help is left out of the comparison.
 REWRITTEN_HELP = frozenset(
     {
+        "unknown_attribute",
         "tutorial_pattern",
         "permissive_iam",
         "public_exposure",
@@ -184,30 +185,41 @@ REWRITTEN_HELP = frozenset(
     }
 )
 
-#: Base packs this scanner embeds and the Go oracle never had, by provider. The stderr banner
-#: lists them last, as packs and providers are sorted and they sort after aws and azurerm.
-ADDED_BASE_PACKS = {"google": "google-base"}
+#: Base packs this scanner embeds and the Go oracle never had, by provider.
+ADDED_BASE_PACKS = {
+    "cloudflare": "cloudflare-base",
+    "google": "google-base",
+    "helm": "helm-base",
+    "kubernetes": "kubernetes-base",
+}
+
+_PACK_BANNER = re.compile(r"rule packs \[(.*?)\] \((.*?); (\d+) resource types\)")
+
+
+def _shipped_types(provider: str) -> int:
+    shipped = resources.files("tfpdf.schema") / "data" / f"pack_{provider}_base.json.gz"
+    return len(json.loads(gzip.decompress(shipped.read_bytes()))["resources"])
 
 
 def _without_added_packs(err: str) -> str:
     """The stderr banner as the Go oracle writes it: without the added packs, their provider
-    and their resource types. A banner that does not have the expected shape is left as it
-    is, so the comparison fails."""
-    for provider, pack_id in ADDED_BASE_PACKS.items():
-        shipped = resources.files("tfpdf.schema") / "data" / f"pack_{provider}_base.json.gz"
-        types = len(json.loads(gzip.decompress(shipped.read_bytes()))["resources"])
-        banner = re.compile(
-            rf"rule packs \[(.*?) {re.escape(pack_id)}\] "
-            rf"\((.*?), {re.escape(provider)} \d+\.\d+\.\d+; (\d+) resource types\)"
+    and their resource types, wherever they sort in the list. A banner that does not have the
+    expected shape is left as it is, so the comparison fails."""
+
+    def strip(found: re.Match[str]) -> str:
+        pack_ids = found.group(1).split()
+        added = [p for p, pack_id in ADDED_BASE_PACKS.items() if pack_id in pack_ids]
+        kept_ids = [pack_id for pack_id in pack_ids if pack_id not in ADDED_BASE_PACKS.values()]
+        kept_versions = [
+            entry for entry in found.group(2).split(", ") if entry.split(" ")[0] not in added
+        ]
+        types = int(found.group(3)) - sum(_shipped_types(provider) for provider in added)
+        return (
+            f"rule packs [{' '.join(kept_ids)}] "
+            f"({', '.join(kept_versions)}; {types} resource types)"
         )
-        err = banner.sub(
-            lambda found, types=types: (
-                f"rule packs [{found.group(1)}] "
-                f"({found.group(2)}; {int(found.group(3)) - types} resource types)"
-            ),
-            err,
-        )
-    return err
+
+    return _PACK_BANNER.sub(strip, err)
 
 
 def _without_rules(sarif: str, rule_ids: frozenset[str]) -> dict[str, object]:

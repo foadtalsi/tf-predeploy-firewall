@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import functools
+import re
 from dataclasses import dataclass
 
 from .. import cloudname
@@ -87,6 +89,13 @@ class DeclarativeRule:
             if matcher is None or not matches_resource(matcher, resource):
                 continue
             if skipped_by_enclosing_blocks(matcher, location.enclosing):
+                continue
+            if matcher.only_when_block_attribute_matches and (
+                location.block is None
+                or not _literals_match(
+                    matcher.only_when_block_attribute_matches, location.block.attributes
+                )
+            ):
                 continue
             bits, ok = matches_attr(matcher, location.name, location.attribute)
             if not ok:
@@ -183,18 +192,25 @@ def nested_blocks_with_enclosing(
     resource: Resource,
 ) -> list[tuple[NestedBlock, tuple[NestedBlock, ...]]]:
     """Return every nested block of a resource, outermost first, each with itself and the blocks
-    around it, innermost first."""
+    around it, innermost first. Object values (`settings = { ... }`) count as blocks of their
+    attribute's name, the way Plugin Framework providers such as Cloudflare are written."""
     out: list[tuple[NestedBlock, tuple[NestedBlock, ...]]] = []
 
     def visit(block: NestedBlock, around: tuple[NestedBlock, ...]) -> None:
         enclosing = (block, *around)
         out.append((block, enclosing))
-        for child in block.blocks:
+        for child in _blocks_and_objects(block.blocks, block.attributes):
             visit(child, enclosing)
 
-    for block in resource.blocks:
+    for block in _blocks_and_objects(resource.blocks, resource.attributes):
         visit(block, ())
     return out
+
+
+def _blocks_and_objects(
+    blocks: list[NestedBlock], attributes: dict[str, Attribute]
+) -> list[NestedBlock]:
+    return [*blocks, *(obj for attribute in attributes.values() for obj in attribute.objects)]
 
 
 def skipped_by_enclosing_blocks(m: Match, enclosing: tuple[NestedBlock, ...]) -> bool:
@@ -237,6 +253,8 @@ def matches_resource(m: Match, res: Resource) -> bool:
     if res.type in m.skip_resource_types:
         return False
     if any(block.type in m.skip_when_resource_contains for block in res.blocks):
+        return False
+    if not _literals_match(m.only_when_attribute_matches, res.attributes):
         return False
     for name, value in m.skip_when_attribute_equals.items():
         attribute = res.attributes.get(name)
@@ -287,3 +305,20 @@ def matches_attr(m: Match, name: str, attribute: Attribute) -> tuple[float, bool
         return bits, True
 
     return 0.0, True
+
+
+def _literals_match(conditions: dict[str, str], attributes: dict[str, Attribute]) -> bool:
+    """Whether every named attribute has a literal value that its regular expression matches.
+    A missing or computed value matches nothing: the rule cannot tell what it would be."""
+    for name, pattern in conditions.items():
+        attribute = attributes.get(name)
+        if attribute is None or not attribute.is_literal:
+            return False
+        if not _compiled(pattern).search(attribute.raw_value):
+            return False
+    return True
+
+
+@functools.lru_cache(maxsize=256)
+def _compiled(pattern: str) -> re.Pattern[str]:
+    return re.compile(pattern)

@@ -101,6 +101,12 @@ func extractorFor(provider string) func(string) (*forceNewIndex, error) {
 		return extractForceNewAzurerm
 	case "google", "google-beta":
 		return extractForceNewGoogle
+	case "kubernetes":
+		return extractForceNewKubernetes
+	case "helm":
+		return extractForceNewHelm
+	case "cloudflare":
+		return extractForceNewCloudflare
 	}
 	return extractForceNew
 }

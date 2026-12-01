@@ -20,7 +20,9 @@ from ..schema import Coverage
 #: of its pack produces the worst outcome available: the scan warns that
 #: coverage "falls back to the embedded pack" for a provider that has no
 #: embedded pack, which reads as degraded coverage where there is none at all.
-FETCHABLE_PROVIDERS = frozenset({"aws", "azurerm", "google", "google-beta"})
+FETCHABLE_PROVIDERS = frozenset(
+    {"aws", "azurerm", "google", "google-beta", "kubernetes", "helm", "cloudflare"}
+)
 
 #: Providers that declare no cloud infrastructure worth a rule pack, so their
 #: absence from one is not a coverage gap worth reporting. `random`, `tls`,

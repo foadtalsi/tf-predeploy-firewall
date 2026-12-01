@@ -1,0 +1,18 @@
+description: Arguments the Kubernetes, Helm and Cloudflare schemas do not declare, at the top level, deep in Kubernetes pod specs and inside Cloudflare objects, and valid arguments, map keys and dynamic blocks that must not be reported.
+expect:
+  - {rule: unknown_attribute, target: kubernetes_deployment_v1.camel_case}
+  - {rule: unknown_attribute, target: kubernetes_service_v1.misplaced}
+  - {rule: unknown_attribute, target: kubernetes_namespace_v1.typo}
+  - {rule: unknown_attribute, target: helm_release.values_files}
+  - {rule: unknown_attribute, target: cloudflare_ruleset.typo_in_rule}
+  - {rule: unknown_attribute, target: cloudflare_dns_record.v4_argument}
+  - {rule: unknown_attribute, target: cloudflare_zone.v4_arguments, count: 2}
+  - {rule: unknown_attribute, target: cloudflare_load_balancer.nested_override}
+must_not_report:
+  - {rule: unknown_attribute, target: kubernetes_deployment_v1.valid}
+  - {rule: unknown_attribute, target: kubernetes_config_map_v1.arbitrary_keys}
+  - {rule: unknown_attribute, target: kubernetes_deployment_v1.dynamic_env}
+  - {rule: unknown_attribute, target: helm_release.valid}
+  - {rule: unknown_attribute, target: cloudflare_ruleset.valid}
+  - {rule: unknown_attribute, target: cloudflare_load_balancer.valid}
+  - {rule: unknown_attribute, target: cloudflare_ruleset.computed_key}

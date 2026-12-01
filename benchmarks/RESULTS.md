@@ -25,9 +25,9 @@ precision ≥ 95% and recall ≥ 90%.
 | `open_cidr_in_block` | stable | 2 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
 | `placeholder_resource_name` | stable | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
 | `placeholder_attribute_value` | stable | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
-| `unknown_attribute` | stable | 1 | 7 | 6 | 7 | 0 | 0 | 100% | 100% |
-| `force_new_change` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
-| `missing_lifecycle` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
+| `unknown_attribute` | stable | 2 | 16 | 13 | 16 | 0 | 0 | 100% | 100% |
+| `force_new_change` | stable | 2 | 13 | 10 | 13 | 0 | 0 | 100% | 100% |
+| `missing_lifecycle` | stable | 2 | 15 | 12 | 15 | 0 | 0 | 100% | 100% |
 | `unpinned_version` | stable | 1 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
 | `public_data_store` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `public_acl` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -50,6 +50,18 @@ precision ≥ 95% and recall ≥ 90%.
 | `gke_legacy_abac` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `deletion_protection_disabled` | experimental | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `destroy_deletes_contents` | experimental | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
+| `k8s_privileged_container` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `k8s_privilege_escalation_allowed` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `k8s_host_namespace` | experimental | 1 | 6 | 3 | 6 | 0 | 0 | 100% | 100% |
+| `k8s_host_path_volume` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `k8s_binding_to_everyone` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `k8s_rbac_wildcard` | experimental | 1 | 6 | 3 | 6 | 0 | 0 | 100% | 100% |
+| `helm_repository_over_http` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `helm_set_secret_literal` | experimental | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
+| `cloudflare_ssl_off_or_flexible` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `cloudflare_min_tls_below_1_2` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `cloudflare_r2_public_dev_url` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `cloudflare_access_bypass` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `open_ipv6_cidr` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
 | `open_ipv6_cidr_in_block` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `backups_disabled` | experimental | 1 | 2 | 1 | 2 | 0 | 0 | 100% | 100% |
@@ -70,7 +82,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `unsupported_file_format` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `unresolved_guard_value` | experimental | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
 
-All rules: 252 positives, 225 near misses, 252 true positives, 0 false positives, 0 false negatives.
+All rules: 341 positives, 283 near misses, 341 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 

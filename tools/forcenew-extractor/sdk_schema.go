@@ -51,6 +51,12 @@ func resolveSDKSchemaMap(function *ast.FuncDecl, servicePackage *packageIndex) *
 					result = m
 					return false
 				}
+				if servicePackage.kubernetesMetadata {
+					if m := localSchemaVariable(function, entry.Value, servicePackage); m != nil {
+						result = m
+						return false
+					}
+				}
 			case "SchemaFunc":
 				if m := schemaFromFuncRef(entry.Value, servicePackage); m != nil {
 					result = m
@@ -172,6 +178,9 @@ func walkSDKSchemaMap(m *ast.CompositeLit, path, resourceType string, servicePac
 		if !ok {
 			continue
 		}
+		if servicePackage.kubernetesMetadata && addKubernetesMetadata(entry.Value, path, attrName, resourceType, index) {
+			continue
+		}
 		body := asStructLit(entry.Value)
 		if body == nil {
 			// `"node_config": schemaNodeConfig()` — the attribute's schema is
@@ -198,6 +207,10 @@ func walkSDKSchemaMap(m *ast.CompositeLit, path, resourceType string, servicePac
 				}
 			case "Elem":
 				nested := nestedResourceSchema(fkv.Value)
+				if nested == nil && servicePackage.kubernetesMetadata {
+					// `Elem: &schema.Resource{Schema: persistentVolumeClaimSpecFields()}`.
+					nested = nestedSchemaFromHelper(fkv.Value, servicePackage)
+				}
 				if nested == nil {
 					// `Elem: instanceSchedulingNodeAffinitiesElemSchema()`.
 					if helper := schemaHelperLiteral(fkv.Value, servicePackage); helper != nil {

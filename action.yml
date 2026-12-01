@@ -100,7 +100,7 @@ inputs:
   providers:
     description: >
       Comma-separated providers to fetch extended rule packs for
-      ("aws,azurerm,google,google-beta"), or "auto" (default) to detect them from
+      ("aws,azurerm,google,google-beta,kubernetes,helm,cloudflare"), or "auto" (default) to detect them from
       the resource types and `provider` arguments in the scanned files. Only meaningful with a license key — it decides which extended packs
       are fetched, never what the embedded base packs cover.
     required: false

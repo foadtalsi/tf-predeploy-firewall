@@ -30,6 +30,15 @@ this scanner checked against. Terraform will reject it with
 `An argument named "…" is not expected here` — this finding is that
 error, delivered before CI spends a plan on it.
 
+Nested arguments are checked at every depth the schema describes: inside
+blocks, such as a container in a Kubernetes pod template
+(`spec.template.spec.container`), and inside object values, which is how
+Cloudflare v5 and Helm 3 write nested settings (`rules = [{ ... }]`). An
+unknown key in an object is the worse case: Terraform may drop it without an
+error, so `terraform validate` passes and the setting silently does nothing.
+Map values (`labels`, `data`, `tags`), dynamic blocks and objects with a
+computed key are not judged.
+
 ### Why it matters
 
 This is the most reliable signature of generated Terraform. A model asked for
@@ -44,7 +53,11 @@ argument list. Usually it is one of:
 
 - a near-miss on a real argument name,
 - an argument that belongs in a nested block rather than at the top level,
-- an argument removed in a provider major version.
+- an argument removed in a provider major version, such as Cloudflare v4
+  arguments (`account_id` and `zone` on `cloudflare_zone`, `value` on a DNS
+  record) in a configuration that installs Cloudflare v5. Pin the provider
+  version and the scanner drops these findings with a warning instead of
+  judging v4 code against the v5 schema.
 
 ### If you disagree
 
@@ -164,6 +177,11 @@ is open, **low** for ICMP alone. The finding says why its severity moved.
 allow only `35.235.240.0/20` and connect through Identity-Aware Proxy. A
 rule with a `deny` block, an `EGRESS` rule and a disabled rule are not
 reported.
+
+**Helm releases**: a chart value named like a credential (`auth.password`,
+`adminPassword`, `secretKey`) set to a literal in a `set` entry is reported.
+Pass it through `set_sensitive` with a value from a variable or a secret
+store, which also keeps it out of the plan output.
 
 ### What this deliberately does not report
 
@@ -353,6 +371,12 @@ breach.
   signature).
 - `allow_nested_items_to_be_public = true` on an Azure storage account → `false`;
   share through SAS tokens or private endpoints.
+- `enabled = true` on `cloudflare_r2_managed_domain` → `false`; serve public
+  objects through a custom domain (`cloudflare_r2_custom_domain`) with
+  caching and access rules, or through presigned URLs.
+- `decision = bypass` in a Cloudflare Access policy → `allow`, with an include
+  rule naming who gets in, or a service token for machines. Bypass skips
+  authentication and logging entirely.
 
 ### If you disagree
 
@@ -409,6 +433,11 @@ The same goes for encryption written as a block (`encrypt_at_rest`,
 "allow-all"` on CloudFront (use `redirect-to-https`), for a Cloud SQL
 `ssl_mode` that accepts unencrypted connections (use `ENCRYPTED_ONLY`), and for
 `enable_key_rotation = false` on a symmetric KMS key (set it to `true`).
+
+On Cloudflare, set the zone's `ssl` setting to `strict` (or `full` until the
+origin has a certificate Cloudflare trusts, such as an Origin CA one), and
+`min_tls_version` to `1.2`. A Helm chart repository served over `http://`
+should move to `https://` or an `oci://` registry.
 
 ### If you disagree
 
@@ -471,6 +500,14 @@ Condition = {
 On Google Cloud, replace `roles/owner` and `roles/editor` with the predefined
 roles the member needs, and keep `enable_legacy_abac` off: RBAC is what
 authorizes requests in a current GKE cluster.
+
+On Kubernetes, the same reasoning applies inside the cluster. Name the verbs
+and resources a role needs instead of `*`; never bind a role to
+`system:anonymous`, `system:unauthenticated` or `system:authenticated`; and
+keep pods unprivileged: `privileged = false`,
+`allow_privilege_escalation = false`, no `host_network`, `host_pid` or
+`host_ipc`, and a `persistent_volume_claim` or `empty_dir` volume rather than
+a `host_path` one.
 
 ### What this deliberately does not report
 

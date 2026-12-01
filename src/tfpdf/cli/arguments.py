@@ -160,7 +160,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--providers",
         default=_env_or("TFPDF_PROVIDERS", "auto"),
         help="comma-separated providers to fetch extended rule packs for "
-        '("aws,azurerm,google,google-beta"), or "auto" to detect them from the resource '
+        '("aws,azurerm,google,google-beta,kubernetes,helm,cloudflare"), or "auto" to detect them from the resource '
         "types and provider arguments in the scanned files.",
     )
     flag_bool(

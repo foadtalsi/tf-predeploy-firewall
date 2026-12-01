@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| Unreleased | | Kubernetes, Helm and Cloudflare packs and rules; nested arguments checked at every depth and inside objects |
 | v1.6.0 | 2026-11-29 | Contextual severity, 12 production rules, far fewer false positives, offline signed packs, EU or own-model auto-fix, MCP server |
 | v1.5.1 | 2026-11-26 | Credentials in provider blocks, fewer credential false positives, nested attribute checks |
 | v1.5.0 | 2026-11-22 | Google Cloud: embedded pack, `google-beta` routing, eight experimental rules |
@@ -14,6 +15,47 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.3.1 | 2026-09-19 | Patch release; see below |
 | v1.3.0 | 2026-09-13 | See below |
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
+
+## [Unreleased]
+
+### Added
+
+- Kubernetes, Helm and Cloudflare. The scanner embeds a `kubernetes` pack (provider 3.6.0, 47
+  of its 81 resource types, the namespace, PVC and PV types marked stateful), a `helm` pack
+  (3.3.0, `helm_release`) and a `cloudflare` pack (5.29.0, 43 of 289 types, zones, DNSSEC, R2,
+  KV, D1, queues, Stream, tunnels and accounts marked stateful). A license key fetches the
+  full packs. Unknown arguments, ForceNew replacements and missing `prevent_destroy` work
+  on them as on AWS, Azure and Google Cloud, and `--providers auto` detects them.
+- The ForceNew extractor reads the three providers: Kubernetes SDKv2 resources registered in
+  `provider.go` with their metadata helpers, Kubernetes Plugin Framework resources, Helm,
+  and Cloudflare's generated Plugin Framework code. 95 of 97 Kubernetes SDKv2 resources,
+  all 6 of its Framework resources, `helm_release` and all 289 Cloudflare resources resolve.
+- Twelve experimental rules, reporting without blocking: `k8s_privileged_container`,
+  `k8s_privilege_escalation_allowed`, `k8s_host_namespace`, `k8s_host_path_volume`,
+  `k8s_binding_to_everyone`, `k8s_rbac_wildcard`, `helm_repository_over_http`,
+  `helm_set_secret_literal`, `cloudflare_ssl_off_or_flexible`,
+  `cloudflare_min_tls_below_1_2`, `cloudflare_r2_public_dev_url` and
+  `cloudflare_access_bypass`. Each has at least five positives and three near misses in the
+  benchmark.
+- The rule format accepts `only_when_attribute_matches` and
+  `only_when_block_attribute_matches`: a rule can apply only when a neighbouring argument
+  has a given value, such as `value` on a Cloudflare zone setting whose `setting_id` is
+  `ssl`, or a Helm `set` entry whose `name` is a password key.
+
+### Changed
+
+- Nested arguments are checked at every depth the schema describes, not only in first-level
+  blocks: `spec.template.spec.container` in a Kubernetes pod template is checked, and so are
+  object values (`rules = [{ ... }]`, `settings = { ... }`), the way Plugin Framework
+  providers such as Cloudflare v5 and Helm 3 are written. An unknown key in an object gets
+  its own wording: Terraform may drop it without an error. Map values, dynamic blocks and
+  objects with a computed key are not judged. ForceNew changes are compared at every depth
+  too, where the path leads to exactly one block or object in both revisions. Rules that
+  read nested blocks, such as the credential rules, read object values as well.
+- `credential_value_hex` no longer reports identifiers: a 32-character hex value under a name
+  ending in `id`, `ids`, `identifier`, `tag` or `pool`, or under the lists of identifiers
+  Cloudflare uses (`zones`, `roles`, `allowed_idps`). A certificate is public, and a
+  `page_token` is a pagination cursor; neither is reported as a credential.
 
 ## [v1.6.0] — 2026-11-29
 

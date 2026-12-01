@@ -103,7 +103,13 @@ func walkFrameworkBlock(block *ast.CompositeLit, path, resourceType string, serv
 			if !ok {
 				continue
 			}
+			if servicePackage.kubernetesMetadata && addKubernetesFrameworkMetadata(ekv.Value, path, name, resourceType, index) {
+				continue
+			}
 			body := asStructLit(ekv.Value)
+			if body == nil {
+				body = frameworkHelperLiteral(ekv.Value, servicePackage)
+			}
 			if body == nil {
 				continue
 			}

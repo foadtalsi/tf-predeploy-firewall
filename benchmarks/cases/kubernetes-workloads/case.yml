@@ -1,0 +1,35 @@
+description: Kubernetes pods that run privileged, escalate privileges, share the node's namespaces or mount its filesystem, and pods that only look like it.
+expect:
+  - {rule: k8s_privileged_container, target: kubernetes_deployment_v1.privileged_agent}
+  - {rule: k8s_privileged_container, target: kubernetes_daemon_set_v1.node_exporter}
+  - {rule: k8s_privileged_container, target: kubernetes_pod_v1.debug}
+  - {rule: k8s_privileged_container, target: kubernetes_stateful_set.legacy_db}
+  - {rule: k8s_privileged_container, target: kubernetes_job_v1.migration}
+  - {rule: k8s_privilege_escalation_allowed, target: kubernetes_deployment_v1.privileged_agent}
+  - {rule: k8s_privilege_escalation_allowed, target: kubernetes_deployment.api}
+  - {rule: k8s_privilege_escalation_allowed, target: kubernetes_cron_job_v1.report}
+  - {rule: k8s_privilege_escalation_allowed, target: kubernetes_pod_v1.debug}
+  - {rule: k8s_privilege_escalation_allowed, target: kubernetes_job_v1.migration}
+  - {rule: k8s_host_namespace, target: kubernetes_daemon_set_v1.node_exporter, count: 2}
+  - {rule: k8s_host_namespace, target: kubernetes_pod_v1.debug}
+  - {rule: k8s_host_namespace, target: kubernetes_deployment_v1.dns_proxy}
+  - {rule: k8s_host_namespace, target: kubernetes_daemonset.log_shipper}
+  - {rule: k8s_host_namespace, target: kubernetes_stateful_set.legacy_db}
+  - {rule: k8s_host_path_volume, target: kubernetes_daemon_set_v1.node_exporter}
+  - {rule: k8s_host_path_volume, target: kubernetes_daemonset.log_shipper}
+  - {rule: k8s_host_path_volume, target: kubernetes_pod_v1.debug}
+  - {rule: k8s_host_path_volume, target: kubernetes_deployment.docker_socket}
+  - {rule: k8s_host_path_volume, target: kubernetes_cron_job_v1.report}
+must_not_report:
+  - {rule: k8s_privileged_container, target: kubernetes_deployment_v1.web}
+  - {rule: k8s_privileged_container, target: kubernetes_deployment_v1.from_variable}
+  - {rule: k8s_privileged_container, target: kubernetes_deployment.api}
+  - {rule: k8s_privilege_escalation_allowed, target: kubernetes_deployment_v1.web}
+  - {rule: k8s_privilege_escalation_allowed, target: kubernetes_deployment_v1.from_variable}
+  - {rule: k8s_privilege_escalation_allowed, target: kubernetes_daemon_set_v1.node_exporter}
+  - {rule: k8s_host_namespace, target: kubernetes_deployment_v1.web}
+  - {rule: k8s_host_namespace, target: kubernetes_deployment_v1.from_variable}
+  - {rule: k8s_host_namespace, target: kubernetes_deployment.api}
+  - {rule: k8s_host_path_volume, target: kubernetes_deployment_v1.web}
+  - {rule: k8s_host_path_volume, target: kubernetes_persistent_volume_v1.local}
+  - {rule: k8s_host_path_volume, target: kubernetes_deployment_v1.from_variable}

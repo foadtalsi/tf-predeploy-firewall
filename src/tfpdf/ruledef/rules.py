@@ -23,7 +23,8 @@ CREDENTIAL_ATTRIBUTE_NAMES = "(?i)" + _CREDENTIAL_NAME_BODY
 # Names the credential pattern catches that never hold a credential. EFS's creation_token
 # and the client_token or idempotency_token of other APIs are idempotency keys: a caller
 # picks a readable string so that a retried create does not create twice.
-NOT_A_CREDENTIAL_DESPITE_NAME = r"(?i)^(creation_token|client_token|idempotency_token)$"
+# page_token is a pagination cursor a list data source returns and is given back.
+NOT_A_CREDENTIAL_DESPITE_NAME = r"(?i)^(creation_token|client_token|idempotency_token|page_token)$"
 
 # Blocks whose `secret` argument is the NAME of a secret in a secret manager, the way Cloud
 # Run and Cloud Functions are told where to read one: `secret_key_ref { secret = "db" }`.
@@ -41,11 +42,11 @@ SECRET_REFERENCE_BLOCKS = [
 CREDENTIAL_KINDS = ["resource", "data", "module", "provider"]
 
 # Public attributes can contain high-entropy text without being secrets: keys, fingerprints, DNS
-# records, policy statement IDs, and digests of content (an S3 object's etag is the MD5 of its
-# body, a Lambda's source_code_hash the SHA-256 of its package).
+# records, policy statement IDs, certificates, and digests of content (an S3 object's etag is
+# the MD5 of its body, a Lambda's source_code_hash the SHA-256 of its package).
 _PUBLIC_NAME_BODY = (
     r"^(?:.*_)?(public_key|thumbprint|thumbprint_list|fingerprint|sid|records"
-    r"|etag|hash|checksum|digest|md5|sha1|sha256|sha512)$"
+    r"|etag|hash|checksum|digest|md5|sha1|sha256|sha512|certificate|certificates)$"
 )
 
 # Value checks exclude names covered by hardcoded_credential and public attributes. Keep one
@@ -64,10 +65,45 @@ PLACEHOLDER_NAMES = (
 )
 
 
-def credential_value_match(**conditions: object) -> Match:
+# Names whose value is an identifier. Cloudflare identifies accounts, zones, rules, pools
+# and most other objects by 32 hexadecimal characters, written in configuration as
+# `zone_id = "023e105f4ecef8ad9ca31a8372d0c353"`: the shape of a hex secret, and public by
+# definition. Only the hex rule leaves them out; a value in a recognised credential format
+# is still reported under any name.
+# Cloudflare also says identifier, tag (a zone's tag is its id) and connectorid, and lists
+# identifiers under plural nouns: `zones`, `roles`, `allowed_idps`.
+IDENTIFIER_NAMES = (
+    r"(^|_)(ids?|identifiers?|tags?|pools?)$|[a-z]id$"
+    r"|^(zones|roles|accounts|trusting_accounts|allowed_idps|custom_pages)$"
+)
+
+
+# Every resource that carries a pod specification, in its unversioned and _v1 names.
+K8S_POD_RESOURCE_TYPES = [
+    "kubernetes_pod",
+    "kubernetes_pod_v1",
+    "kubernetes_deployment",
+    "kubernetes_deployment_v1",
+    "kubernetes_stateful_set",
+    "kubernetes_stateful_set_v1",
+    "kubernetes_daemonset",
+    "kubernetes_daemon_set_v1",
+    "kubernetes_job",
+    "kubernetes_job_v1",
+    "kubernetes_cron_job",
+    "kubernetes_cron_job_v1",
+    "kubernetes_replication_controller",
+    "kubernetes_replication_controller_v1",
+]
+
+
+def credential_value_match(*, also_not_secret_names: str = "", **conditions: object) -> Match:
     """Build shared credential-value filters; callers add the specific credential format to
-    recognize.
+    recognize, and may name more attributes whose value is public by definition.
     """
+    not_secret_names = NOT_A_SECRET_BY_NAME
+    if also_not_secret_names:
+        not_secret_names += f"|(?:{also_not_secret_names})"
     return Match(
         scope="any_attribute",
         kinds=CREDENTIAL_KINDS,
@@ -75,7 +111,7 @@ def credential_value_match(**conditions: object) -> Match:
         # Shorter strings provide insufficient evidence.
         min_length=16,
         # Avoid duplicate credential findings and exclude values that are public by definition.
-        attr_name_not_matches=NOT_A_SECRET_BY_NAME,
+        attr_name_not_matches=not_secret_names,
         # Inspect the whole value for public forms before searching credential-shaped
         # substrings.
         value_not_public=True,
@@ -244,6 +280,7 @@ RULES: list[Rule] = [
         match=credential_value_match(
             value_matches="^[0-9a-f]{32,}$",
             confirm="hex_entropy",
+            also_not_secret_names=IDENTIFIER_NAMES,
         ),
     ),
     # Last in the group: no known format matched, so randomness itself is the
@@ -922,6 +959,211 @@ RULES: list[Rule] = [
         ),
     ),
     # ---------------------------------------------------------------------
+    # Kubernetes, Helm and Cloudflare. Like the Google rules, each starts experimental and
+    # matches a value written down. Kubernetes nests a pod's settings under spec.template.spec,
+    # so the block rules match at any depth; Cloudflare v5 and Helm 3 write nested settings as
+    # objects (`set = [{ ... }]`), which are read like blocks.
+    # ---------------------------------------------------------------------
+    Rule(
+        id="k8s_privileged_container",
+        category="permissive_iam",
+        severity="high",
+        maturity="experimental",
+        message="privileged = true in a security_context on {resource} — a privileged container has every capability and the host's devices, so a compromise of the container is a compromise of the node",
+        match=Match(
+            scope="block_attribute",
+            block_types=["security_context"],
+            attr_names=["privileged"],
+            literal=True,
+            value_matches="^true$",
+        ),
+        fix=Fix(action="replace_attr_line", lines=["{attr} = false"]),
+    ),
+    Rule(
+        id="k8s_privilege_escalation_allowed",
+        category="permissive_iam",
+        severity="medium",
+        maturity="experimental",
+        message="allow_privilege_escalation = true in a security_context on {resource} — a process in the container can gain more privileges than its parent, through setuid binaries or file capabilities",
+        match=Match(
+            scope="block_attribute",
+            block_types=["security_context"],
+            attr_names=["allow_privilege_escalation"],
+            literal=True,
+            value_matches="^true$",
+        ),
+        fix=Fix(action="replace_attr_line", lines=["{attr} = false"]),
+    ),
+    Rule(
+        id="k8s_host_namespace",
+        category="permissive_iam",
+        severity="high",
+        maturity="experimental",
+        message="{attr} = true on {resource} — the pod shares the node's network, process or IPC namespace, so it sees and reaches what every other pod on that node does",
+        match=Match(
+            scope="block_attribute",
+            resource_types=K8S_POD_RESOURCE_TYPES,
+            block_types=["spec"],
+            attr_names=["host_network", "host_pid", "host_ipc"],
+            literal=True,
+            value_matches="^true$",
+        ),
+        fix=Fix(action="replace_attr_line", lines=["{attr} = false"]),
+    ),
+    Rule(
+        id="k8s_host_path_volume",
+        category="permissive_iam",
+        severity="high",
+        maturity="experimental",
+        message='{resource} mounts the node directory "{value}" through a host_path volume — a container that can write to the node\'s filesystem can usually take over the node',
+        match=Match(
+            scope="block_attribute",
+            resource_types=K8S_POD_RESOURCE_TYPES,
+            block_types=["host_path"],
+            attr_names=["path"],
+            literal=True,
+            value_matches="^/",
+        ),
+    ),
+    Rule(
+        id="k8s_binding_to_everyone",
+        category="permissive_iam",
+        severity="critical",
+        maturity="experimental",
+        message='{resource} binds a role to "{value}" — that group is every caller of the API server (system:authenticated is anyone with any valid credential), so the role\'s permissions are public',
+        match=Match(
+            scope="block_attribute",
+            resource_types=[
+                "kubernetes_role_binding",
+                "kubernetes_role_binding_v1",
+                "kubernetes_cluster_role_binding",
+                "kubernetes_cluster_role_binding_v1",
+            ],
+            block_types=["subject"],
+            attr_names=["name"],
+            literal=True,
+            value_matches="^system:(anonymous|unauthenticated|authenticated)$",
+        ),
+    ),
+    Rule(
+        id="k8s_rbac_wildcard",
+        category="permissive_iam",
+        severity="high",
+        maturity="experimental",
+        message='{attr} = ["*"] in a rule on {resource} — a wildcard grants every current and future {attr} of the API groups listed, including secrets and RBAC objects themselves',
+        match=Match(
+            scope="block_attribute",
+            resource_types=[
+                "kubernetes_role",
+                "kubernetes_role_v1",
+                "kubernetes_cluster_role",
+                "kubernetes_cluster_role_v1",
+            ],
+            block_types=["rule"],
+            attr_names=["verbs", "resources"],
+            literal=True,
+            value_matches="(^|,)\\*(,|$)",
+        ),
+    ),
+    Rule(
+        id="helm_repository_over_http",
+        category="encryption_disabled",
+        severity="medium",
+        maturity="experimental",
+        message='repository = "{value}" on {resource} — the chart is downloaded over plain HTTP, so anyone on the path can replace what gets installed in the cluster',
+        match=Match(
+            scope="attribute",
+            resource_types=["helm_release"],
+            attr_names=["repository"],
+            literal=True,
+            value_matches="^http://",
+        ),
+    ),
+    # A chart value set in `set` is written to the release, readable by anyone who can read
+    # Helm's release secrets, and printed in plans. set_sensitive keeps it out of the plan,
+    # and a reference keeps it out of the repository.
+    Rule(
+        id="helm_set_secret_literal",
+        category="tutorial_pattern",
+        severity="critical",
+        maturity="experimental",
+        message="a set entry on {resource} writes a literal value into a chart setting named like a credential — credentials must not be committed in plain text; pass a reference through set_sensitive",
+        match=Match(
+            scope="block_attribute",
+            resource_types=["helm_release"],
+            block_types=["set"],
+            attr_names=["value"],
+            literal=True,
+            min_length=1,
+            value_not_placeholder=True,
+            only_when_block_attribute_matches={
+                "name": "(?i)(passw(or)?d|secret|token|api[-_]?key|private[-_]?key|access[-_]?key)[^.]*$"
+            },
+        ),
+    ),
+    Rule(
+        id="cloudflare_ssl_off_or_flexible",
+        category="encryption_disabled",
+        severity="high",
+        maturity="experimental",
+        message='the zone\'s SSL mode is "{value}" on {resource} — Cloudflare then reaches the origin over plain HTTP, so traffic is unencrypted behind the edge while browsers show a padlock; use full or strict',
+        match=Match(
+            scope="attribute",
+            resource_types=["cloudflare_zone_setting"],
+            attr_names=["value"],
+            literal=True,
+            value_matches="^(off|flexible)$",
+            only_when_attribute_matches={"setting_id": "^ssl$"},
+        ),
+    ),
+    Rule(
+        id="cloudflare_min_tls_below_1_2",
+        category="encryption_disabled",
+        severity="medium",
+        maturity="experimental",
+        message="the zone accepts TLS {value} on {resource} — TLS 1.0 and 1.1 are deprecated and fail PCI DSS; set min_tls_version to 1.2",
+        match=Match(
+            scope="attribute",
+            resource_types=["cloudflare_zone_setting"],
+            attr_names=["value"],
+            literal=True,
+            value_matches="^1\\.[01]$",
+            only_when_attribute_matches={"setting_id": "^min_tls_version$"},
+        ),
+    ),
+    Rule(
+        id="cloudflare_r2_public_dev_url",
+        category="public_exposure",
+        severity="high",
+        maturity="experimental",
+        message="enabled = true on {resource} — the bucket is served on its public r2.dev URL, so every object in it can be downloaded by anyone who has the address",
+        match=Match(
+            scope="attribute",
+            resource_types=["cloudflare_r2_managed_domain"],
+            attr_names=["enabled"],
+            literal=True,
+            value_matches="^true$",
+        ),
+        fix=Fix(action="replace_attr_line", lines=["{attr} = false"]),
+    ),
+    Rule(
+        id="cloudflare_access_bypass",
+        category="public_exposure",
+        severity="high",
+        maturity="experimental",
+        message='decision = "bypass" on {resource} — requests the policy includes skip Cloudflare Access entirely, with no identity check and no log of who came in',
+        match=Match(
+            scope="any_attribute",
+            resource_types=[
+                "cloudflare_zero_trust_access_policy",
+                "cloudflare_zero_trust_access_application",
+            ],
+            attr_names=["decision"],
+            literal=True,
+            value_matches="^bypass$",
+        ),
+    ),
+    # ---------------------------------------------------------------------
     # Production hardening. Settings that a production review asks about and the rules above
     # did not cover: IPv6 openings, backups and recovery, key rotation, public endpoints and
     # unencrypted transport. Every rule matches a value written down, never an absence, and
@@ -1202,6 +1444,15 @@ DOCS: list[CategoryDoc] = [
             '`An argument named "…" is not expected here` — this finding is that\n'
             "error, delivered before CI spends a plan on it.\n"
             "\n"
+            "Nested arguments are checked at every depth the schema describes: inside\n"
+            "blocks, such as a container in a Kubernetes pod template\n"
+            "(`spec.template.spec.container`), and inside object values, which is how\n"
+            "Cloudflare v5 and Helm 3 write nested settings (`rules = [{ ... }]`). An\n"
+            "unknown key in an object is the worse case: Terraform may drop it without an\n"
+            "error, so `terraform validate` passes and the setting silently does nothing.\n"
+            "Map values (`labels`, `data`, `tags`), dynamic blocks and objects with a\n"
+            "computed key are not judged.\n"
+            "\n"
             "## Why it matters\n"
             "\n"
             "This is the most reliable signature of generated Terraform. A model asked for\n"
@@ -1216,7 +1467,11 @@ DOCS: list[CategoryDoc] = [
             "\n"
             "- a near-miss on a real argument name,\n"
             "- an argument that belongs in a nested block rather than at the top level,\n"
-            "- an argument removed in a provider major version.\n"
+            "- an argument removed in a provider major version, such as Cloudflare v4\n"
+            "  arguments (`account_id` and `zone` on `cloudflare_zone`, `value` on a DNS\n"
+            "  record) in a configuration that installs Cloudflare v5. Pin the provider\n"
+            "  version and the scanner drops these findings with a warning instead of\n"
+            "  judging v4 code against the v5 schema.\n"
             "\n"
             "## If you disagree\n"
             "\n"
@@ -1332,6 +1587,11 @@ DOCS: list[CategoryDoc] = [
             "allow only `35.235.240.0/20` and connect through Identity-Aware Proxy. A\n"
             "rule with a `deny` block, an `EGRESS` rule and a disabled rule are not\n"
             "reported.\n"
+            "\n"
+            "**Helm releases**: a chart value named like a credential (`auth.password`,\n"
+            "`adminPassword`, `secretKey`) set to a literal in a `set` entry is reported.\n"
+            "Pass it through `set_sensitive` with a value from a variable or a secret\n"
+            "store, which also keeps it out of the plan output.\n"
             "\n"
             "## What this deliberately does not report\n"
             "\n"
@@ -1610,6 +1870,12 @@ DOCS: list[CategoryDoc] = [
             "  signature).\n"
             "- `allow_nested_items_to_be_public = true` on an Azure storage account → `false`;\n"
             "  share through SAS tokens or private endpoints.\n"
+            "- `enabled = true` on `cloudflare_r2_managed_domain` → `false`; serve public\n"
+            "  objects through a custom domain (`cloudflare_r2_custom_domain`) with\n"
+            "  caching and access rules, or through presigned URLs.\n"
+            "- `decision = bypass` in a Cloudflare Access policy → `allow`, with an include\n"
+            "  rule naming who gets in, or a service token for machines. Bypass skips\n"
+            "  authentication and logging entirely.\n"
             "\n"
             "## If you disagree\n"
             "\n"
@@ -1664,6 +1930,11 @@ DOCS: list[CategoryDoc] = [
             '"allow-all"` on CloudFront (use `redirect-to-https`), for a Cloud SQL\n'
             "`ssl_mode` that accepts unencrypted connections (use `ENCRYPTED_ONLY`), and for\n"
             "`enable_key_rotation = false` on a symmetric KMS key (set it to `true`).\n"
+            "\n"
+            "On Cloudflare, set the zone's `ssl` setting to `strict` (or `full` until the\n"
+            "origin has a certificate Cloudflare trusts, such as an Origin CA one), and\n"
+            "`min_tls_version` to `1.2`. A Helm chart repository served over `http://`\n"
+            "should move to `https://` or an `oci://` registry.\n"
             "\n"
             "## If you disagree\n"
             "\n"
@@ -1724,6 +1995,14 @@ DOCS: list[CategoryDoc] = [
             "On Google Cloud, replace `roles/owner` and `roles/editor` with the predefined\n"
             "roles the member needs, and keep `enable_legacy_abac` off: RBAC is what\n"
             "authorizes requests in a current GKE cluster.\n"
+            "\n"
+            "On Kubernetes, the same reasoning applies inside the cluster. Name the verbs\n"
+            "and resources a role needs instead of `*`; never bind a role to\n"
+            "`system:anonymous`, `system:unauthenticated` or `system:authenticated`; and\n"
+            "keep pods unprivileged: `privileged = false`,\n"
+            "`allow_privilege_escalation = false`, no `host_network`, `host_pid` or\n"
+            "`host_ipc`, and a `persistent_volume_claim` or `empty_dir` volume rather than\n"
+            "a `host_path` one.\n"
             "\n"
             "## What this deliberately does not report\n"
             "\n"

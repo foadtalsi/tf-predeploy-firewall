@@ -81,6 +81,17 @@ checks still ran on them. This is information: it never changes the exit code.
 Without a license key, the PR comment, terminal and SARIF text also link to the trial of the
 full provider schemas.
 
+### Provider versions
+
+Each pack describes one provider release: the scan's first log line names it (for example
+`cloudflare 5.29.0`). When a directory's `required_providers` constraint excludes that
+release, the unknown-argument and ForceNew findings for that provider are dropped with a
+warning rather than judged against a schema the repository does not use; every other rule
+still runs. This matters most for Cloudflare, whose v5 provider renamed and restructured most
+resources: a repository on v4 should pin `version = "~> 4.0"`. A constraint such as
+`>= 4.0` allows v5, so `terraform init` installs v5 and v4 arguments are reported, as
+Terraform itself would reject them.
+
 ## Scans without network access
 
 A paid plan normally downloads its extended packs over HTTPS during the scan. In an isolated
@@ -96,7 +107,8 @@ curl -fsS -H "Authorization: Bearer $TFPDF_LICENSE_KEY" \
 tf-predeploy-firewall --full-repo-scan --pack-file tfpdf-aws.pack.json
 ```
 
-Repeat `--pack-file` for each provider (`aws`, `azurerm`, `google`, `google-beta`), or set
+Repeat `--pack-file` for each provider (`aws`, `azurerm`, `google`, `google-beta`,
+`kubernetes`, `helm`, `cloudflare`), or set
 `TFPDF_PACK_FILES` to a comma-separated list.
 
 With `--pack-file`, the scan makes no call to the hosted service. A license key is ignored
