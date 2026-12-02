@@ -74,9 +74,12 @@ The corpus measures the rules on the inputs it contains. Some limits hold for ev
 
 - Terraform JSON syntax (`.tf.json`) is not analysed; each such file is reported as
   `unsupported_file_format`, which blocks at the default threshold.
-- Values assigned by a `.tfvars` file, a module caller or the command line are not read into
-  resources. A guard set from such a value is reported as `unresolved_value`, which is
-  experimental and never blocks.
+- Values are read from variable defaults, locals, the variable files Terraform loads on its
+  own in a root module (`terraform.tfvars`, `*.auto.tfvars` and their JSON forms), and the
+  arguments of `module` blocks whose source is a directory of the same repository. Values
+  from a named `-var-file`, the command line, a `TF_VAR_` variable, a registry or Git module,
+  or another resource are not known before plan. A guard set from one of those is reported as
+  `unresolved_value`, which is experimental and never blocks.
 - Only the built-in provider packs (AWS, Azure, Google Cloud, Kubernetes, Helm and Cloudflare)
   give schema-based checks
   (`unknown_attribute`, `force_new_change`, `missing_lifecycle`). Other providers get value

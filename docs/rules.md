@@ -743,15 +743,17 @@ default. The finding names the rules that did not run.
 Guard rules only judge values that were written down, because guessing at an
 expression produces false positives. Their silence on an unresolved value
 means "not checked", not "safe": the risky value can still arrive from a
-`.tfvars` file, a module caller or the command line. This rule is
-experimental: it is reported and never blocks.
+named `-var-file`, the command line, or the caller of a module published
+elsewhere. This rule is experimental: it is reported and never blocks.
 
 ### How to fix it
 
 Give the variable a safe default, or add a `validation` block that rejects
 the unsafe value, so the risk is ruled out where the variable is declared.
-The scanner reads variable defaults and locals; it does not read the values
-a `.tfvars` file or a module caller assigns.
+The scanner reads variable defaults, locals, `terraform.tfvars` and
+`*.auto.tfvars` in a root module, and the arguments of a `module` block that
+calls a directory of the same repository. It does not read a file passed with
+`-var-file`, which only the command line names.
 
 ### If you disagree
 

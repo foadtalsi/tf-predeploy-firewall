@@ -2,16 +2,19 @@
 
 from __future__ import annotations
 
+import os
+import posixpath
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from .. import ignore, providerversion
-from ..hcl import EvalContext, HCLParseError
+from .. import hcl, ignore, providerversion
+from ..hcl import EvalContext, HCLParseError, Value
 from ..parser import (
     Kind,
     Resource,
     build_scope,
+    is_auto_tfvars,
     parse_file,
     parse_file_with_context,
     type_from_address,
@@ -22,6 +25,7 @@ from . import incomplete
 from .base import FileInput, Rule, RunOptions
 from .changedattrs import ChangedAttrKey, changed_attrs_for_resource
 from .context import adjust_for_resource_context
+from .unresolved import GUARD_CATEGORIES
 
 if TYPE_CHECKING:
     from ..diff import ChangedFile
@@ -44,12 +48,42 @@ class Result:
     first_unchecked_location: tuple[str, int] | None = None
 
 
+@dataclass(frozen=True, slots=True)
+class ModuleCall:
+    """A `module` block in this repository that calls a local module directory."""
+
+    #: `module.db`, as the reader knows the call.
+    label: str
+    #: `envs/prod/main.tf:12`, where the block starts.
+    location: str
+    #: The file holding the block, to know whether the call itself is under review.
+    caller_path: str
+    #: The values of the arguments the call passes, keyed by variable name.
+    values: dict[str, Value]
+    #: The arguments the call passes whose value is not known before plan.
+    unknown: frozenset[str]
+
+
+#: Arguments of a `module` block that Terraform reads itself rather than passing to the module.
+_MODULE_META_ARGUMENTS = frozenset(
+    {"source", "version", "count", "for_each", "providers", "depends_on"}
+)
+
+#: Bounds on the repository walk that finds module calls, so a monorepo costs a bounded read.
+_MAX_TERRAFORM_FILES = 20_000
+_MAX_TERRAFORM_FILE_BYTES = 4 * 1024 * 1024
+#: A module called from more places than this is evaluated for the first ones, by path.
+MAX_CALLS_PER_MODULE = 16
+
+
 class ScopeCache:
     """Cache reference-resolution scopes per directory so files in one module share a single read."""
 
     __slots__ = (
+        "_calls_by_directory",
         "_constraints_by_directory",
         "_head_by_path",
+        "_module_scopes",
         "_scope_by_directory",
         "repo_dir",
     )
@@ -58,6 +92,8 @@ class ScopeCache:
         self.repo_dir = repo_dir
         self._scope_by_directory: dict[str, EvalContext | None] = {}
         self._constraints_by_directory: dict[str, dict[str, str]] = {}
+        self._calls_by_directory: dict[str, list[ModuleCall]] | None = None
+        self._module_scopes: dict[tuple[str, str], EvalContext | None] = {}
         # All scanned files, indexed by path, so constraints in sibling versions.tf files work
         # even without repo_dir.
         self._head_by_path = head_by_path or {}
@@ -68,24 +104,19 @@ class ScopeCache:
         if directory in self._constraints_by_directory:
             return self._constraints_by_directory[directory]
 
-        files = self._read_dir(directory) if self.repo_dir else {}
-        # Scanned contents override disk so constraints reflect the revision under review.
-        for other, content in self._head_by_path.items():
-            if str(Path(other).parent) == directory:
-                files[other] = content
-        if head_content is not None:
-            files[path] = head_content
-
+        files = self._directory_files(directory, path, head_content)
         found: dict[str, str] = {}
-        for _, source in sorted(files.items()):
+        for file_path, source in sorted(files.items()):
+            if not file_path.endswith(".tf"):
+                continue
             for name, constraint in providerversion.constraints_in(source).items():
                 found.setdefault(name, constraint)
         self._constraints_by_directory[directory] = found
         return found
 
     def for_file(self, path: str, head_content: bytes | None) -> EvalContext | None:
-        """Build and cache a directory's scope, preferring supplied contents over disk. Return None
-        without repo_dir.
+        """Build and cache a directory's scope as a root module, preferring supplied contents
+        over disk. Return None without repo_dir.
         """
         if not self.repo_dir:
             return None
@@ -94,16 +125,73 @@ class ScopeCache:
         if directory in self._scope_by_directory:
             return self._scope_by_directory[directory]
 
-        files = self._read_dir(directory)
-        if head_content is not None:
-            files[path] = head_content
-        scope = build_scope(files)
+        scope = build_scope(self._directory_files(directory, path, head_content))
         self._scope_by_directory[directory] = scope
         return scope
 
+    def module_calls_for(self, path: str) -> list[ModuleCall]:
+        """Return the local `module` blocks that call the directory holding this file."""
+        if self._calls_by_directory is None:
+            self._calls_by_directory = self._index_module_calls()
+        return self._calls_by_directory.get(_normalized(str(Path(path).parent)), [])
+
+    def called_directories_of(self, path: str) -> set[str]:
+        """The local module directories that `module` blocks in this file call."""
+        if self._calls_by_directory is None:
+            self._calls_by_directory = self._index_module_calls()
+        normalized = _normalized(path)
+        return {
+            directory
+            for directory, calls in self._calls_by_directory.items()
+            if any(_normalized(call.caller_path) == normalized for call in calls)
+        }
+
+    def module_calls_of_directory(self, directory: str) -> list[ModuleCall]:
+        """The local `module` blocks that call this directory."""
+        if self._calls_by_directory is None:
+            self._calls_by_directory = self._index_module_calls()
+        return self._calls_by_directory.get(_normalized(directory), [])
+
+    def for_module_call(
+        self, path: str, head_content: bytes | None, call: ModuleCall
+    ) -> EvalContext | None:
+        """Build the scope of the directory holding this file as `call` instantiates it."""
+        directory = str(Path(path).parent)
+        key = (directory, call.location)
+        if key not in self._module_scopes:
+            self._module_scopes[key] = build_scope(
+                self._directory_files(directory, path, head_content),
+                caller_values=call.values,
+                caller_unknown=call.unknown,
+                caller_origin=f"{call.label} in {call.location}",
+            )
+        return self._module_scopes[key]
+
+    def module_files(self, directory: str) -> dict[str, bytes]:
+        """Read a module directory's Terraform files, preferring scanned contents over disk."""
+        files = {
+            file_path: source
+            for file_path, source in self._directory_files(directory, None, None).items()
+            if file_path.endswith(".tf")
+        }
+        return dict(sorted(files.items()))
+
+    def _directory_files(
+        self, directory: str, path: str | None, head_content: bytes | None
+    ) -> dict[str, bytes]:
+        """A directory's Terraform and auto-loaded variable files: disk first, then the scanned
+        contents, then this file's head content, so the revision under review wins."""
+        files = self._read_dir(directory) if self.repo_dir else {}
+        for other, content in self._head_by_path.items():
+            if str(Path(other).parent) == directory and _is_scope_file(other):
+                files[other] = content
+        if path is not None and head_content is not None:
+            files[path] = head_content
+        return files
+
     def _read_dir(self, directory: str) -> dict[str, bytes]:
-        """Read only this directory's Terraform files; variables and locals do not cross module
-        directories.
+        """Read only this directory's Terraform and auto-loaded variable files; variables and
+        locals do not cross module directories.
         """
         sources_by_path: dict[str, bytes] = {}
 
@@ -128,17 +216,133 @@ class ScopeCache:
             return sources_by_path
 
         for entry in entries:
-            if entry.is_dir() or entry.suffix != ".tf":
+            if entry.is_dir() or not _is_scope_file(entry.name):
                 continue
             # A sibling linked to a file outside the repository is not read: its content would
             # reach the report through any value or parse error quoting it.
             if not entry.resolve().is_relative_to(repository_root):
                 continue
             try:
+                if entry.stat().st_size > _MAX_TERRAFORM_FILE_BYTES:
+                    continue
                 sources_by_path[str(Path(directory) / entry.name)] = entry.read_bytes()
             except OSError:
                 continue
         return sources_by_path
+
+    def _terraform_files(self) -> dict[str, bytes]:
+        """Every Terraform file of the repository, within bounds, overlaid with scanned contents.
+
+        Hidden directories are skipped (`.terraform` holds downloaded copies of modules, not
+        code under review), links are not followed, and nothing outside the root is read.
+        """
+        files: dict[str, bytes] = {}
+        if self.repo_dir:
+            try:
+                repository_root = Path(self.repo_dir).resolve()
+            except OSError:
+                repository_root = None
+            if repository_root is not None:
+                for current, directories, names in os.walk(repository_root, followlinks=False):
+                    directories[:] = sorted(
+                        name
+                        for name in directories
+                        if not name.startswith(".") and name != "node_modules"
+                    )
+                    for name in sorted(names):
+                        if not name.endswith(".tf") or len(files) >= _MAX_TERRAFORM_FILES:
+                            continue
+                        full_path = Path(current) / name
+                        try:
+                            if full_path.is_symlink():
+                                continue
+                            if full_path.stat().st_size > _MAX_TERRAFORM_FILE_BYTES:
+                                continue
+                            source = full_path.read_bytes()
+                        except OSError:
+                            continue
+                        files[full_path.relative_to(repository_root).as_posix()] = source
+        for other, content in self._head_by_path.items():
+            if other.endswith(".tf"):
+                files[_normalized(other)] = content
+        return files
+
+    def _index_module_calls(self) -> dict[str, list[ModuleCall]]:
+        """Find every `module` block whose source is a local directory, by called directory."""
+        calls: dict[str, list[ModuleCall]] = {}
+        for caller_path, source in sorted(self._terraform_files().items()):
+            if b"module" not in source:
+                continue
+            try:
+                file, diagnostics = hcl.parse_config(source, caller_path)
+            except RecursionError:
+                continue
+            if diagnostics.has_errors():
+                continue
+            caller_scope: EvalContext | None = None
+            for block in file.body.blocks:
+                if block.type != "module" or len(block.labels) != 1:
+                    continue
+                target = _local_module_directory(caller_path, block)
+                if target is None:
+                    continue
+                if caller_scope is None:
+                    caller_scope = self.for_file(caller_path, self._head_by_path.get(caller_path))
+                values: dict[str, Value] = {}
+                unknown: set[str] = set()
+                for name, attribute in block.body.attributes.items():
+                    if name in _MODULE_META_ARGUMENTS:
+                        continue
+                    try:
+                        value, value_diagnostics = attribute.expr.value(caller_scope)
+                    except RecursionError:
+                        unknown.add(name)
+                        continue
+                    if value_diagnostics.has_errors() or not value.is_wholly_known():
+                        unknown.add(name)
+                    else:
+                        values[name] = value
+                calls.setdefault(target, []).append(
+                    ModuleCall(
+                        label=f"module.{block.labels[0]}",
+                        location=f"{caller_path}:{block.def_range().start.line}",
+                        caller_path=caller_path,
+                        values=values,
+                        unknown=frozenset(unknown),
+                    )
+                )
+        return {directory: found[:MAX_CALLS_PER_MODULE] for directory, found in calls.items()}
+
+
+def _is_scope_file(path: str) -> bool:
+    return path.endswith(".tf") or is_auto_tfvars(path)
+
+
+def _normalized(directory: str) -> str:
+    """A repository-relative directory in one spelling: `./a/../b` and `b` are the same."""
+    normalized = posixpath.normpath(directory.replace("\\", "/"))
+    return "." if normalized in ("", ".") else normalized
+
+
+def _local_module_directory(caller_path: str, block: hcl.Block) -> str | None:
+    """The repository-relative directory a module block calls, when its source is local.
+
+    A registry, Git or archive source is not in the repository, and a local path that climbs out
+    of it is not read either.
+    """
+    source_attribute = block.body.attributes.get("source")
+    if source_attribute is None:
+        return None
+    value, diagnostics = source_attribute.expr.value(None)
+    if diagnostics.has_errors() or not value.is_wholly_known():
+        return None
+    source, is_string = hcl.to_string(value)
+    if not is_string or not source.startswith(("./", "../")):
+        return None
+    target = _normalized(posixpath.join(posixpath.dirname(_normalized(caller_path)), source))
+    if target == ".." or target.startswith("../") or posixpath.isabs(target):
+        return None
+    return target
 
 
 def run(
@@ -225,8 +429,21 @@ def run(
             base_resources=base_resources_by_address,
             base_source=changed_file.base_content or b"",
         )
+        file_findings: list[Finding] = []
         for rule in ruleset:
-            findings.extend(rule.check(file_input, knowledge_base))
+            file_findings.extend(rule.check(file_input, knowledge_base))
+        through_calls = findings_through_module_calls(
+            scopes,
+            changed_file.path,
+            changed_file.head_content,
+            file_input,
+            file_findings,
+            knowledge_base,
+            ruleset,
+            calls=scopes.module_calls_for(changed_file.path),
+        )
+        findings.extend(drop_unresolved_the_calls_resolved(file_findings, through_calls))
+        findings.extend(through_calls)
 
         for head_resource in head_resources:
             resources_by_key[(changed_file.path, head_resource.address())] = head_resource
@@ -259,6 +476,10 @@ def run(
                     head_resource, base_resource
                 )
 
+    findings.extend(
+        findings_in_called_modules(scopes, files, knowledge_base, ruleset, inline_by_file)
+    )
+
     if options.contextual_severity:
         adjust_for_resource_context(findings, resources_by_key)
 
@@ -286,6 +507,144 @@ def run(
         unchecked_resources_by_type=unchecked_resources_by_type,
         first_unchecked_location=first_unchecked_location,
     )
+
+
+def _finding_key(finding: Finding) -> tuple[str, str, str, int, str]:
+    return (finding.rule_name, str(finding.category), finding.file, finding.line, finding.resource)
+
+
+def findings_through_module_calls(
+    scopes: ScopeCache,
+    path: str,
+    head_content: bytes,
+    file_input: FileInput,
+    already_found: list[Finding],
+    knowledge_base: KnowledgeBase | None,
+    ruleset: list[Rule],
+    calls: list[ModuleCall],
+) -> list[Finding]:
+    """Evaluate a module file once per local call, with the values each call passes.
+
+    Return only what the file's own evaluation did not already find: a guard that holds with the
+    module's defaults can fail with the value one caller passes. Each finding names that call.
+    """
+    seen = {_finding_key(finding) for finding in already_found}
+    found: list[Finding] = []
+    for call in calls:
+        scope = scopes.for_module_call(path, head_content, call)
+        try:
+            resources = parse_file_with_context(path, head_content, scope)
+        except (HCLParseError, RecursionError):
+            # The file's own evaluation already reported why it cannot be read.
+            return found
+        call_input = FileInput(
+            path=file_input.path,
+            head_resources=resources,
+            head_source=file_input.head_source,
+            base_resources=file_input.base_resources,
+            base_source=file_input.base_source,
+        )
+        for rule in ruleset:
+            for finding in rule.check(call_input, knowledge_base):
+                # A call that passes a value computed by another resource leaves the setting
+                # unevaluated; the module's own evaluation already says what it could not check.
+                if str(finding.category) == "unresolved_value":
+                    continue
+                key = _finding_key(finding)
+                if key in seen:
+                    continue
+                seen.add(key)
+                if call.location not in finding.message:
+                    finding.message = (
+                        f"{finding.message} (with the values {call.label} passes in "
+                        f"{call.location})"
+                    )
+                found.append(finding)
+    return found
+
+
+def drop_unresolved_the_calls_resolved(
+    own_findings: list[Finding], through_calls: list[Finding]
+) -> list[Finding]:
+    """Drop an `unresolved_value` finding on a line where a module call's values let a guard
+    rule judge the setting: the setting was evaluated after all, and the guard's finding says
+    what it found."""
+    judged_lines = {
+        (finding.file, finding.line)
+        for finding in through_calls
+        if str(finding.category) in GUARD_CATEGORIES
+    }
+    return [
+        finding
+        for finding in own_findings
+        if not (
+            str(finding.category) == "unresolved_value"
+            and (finding.file, finding.line) in judged_lines
+        )
+    ]
+
+
+def findings_in_called_modules(
+    scopes: ScopeCache,
+    files: list[ChangedFile],
+    knowledge_base: KnowledgeBase | None,
+    ruleset: list[Rule],
+    inline_by_file: dict[str, dict[int, set[str]]],
+) -> list[Finding]:
+    """Check the local modules that a file under review calls, when they are not under review.
+
+    A pull request that only changes `publicly_accessible = true` in a `module` block changes
+    no resource itself, yet makes the module's database public. The module's files are
+    evaluated with that call's values, and only the findings those values cause are kept:
+    what the module's own defaults produce is not this change's doing.
+    """
+    reviewed = {changed_file.path for changed_file in files}
+    reviewed_directories = {_normalized(str(Path(path).parent)) for path in reviewed}
+    found: list[Finding] = []
+    called_directories: set[str] = set()
+    for path in sorted(reviewed):
+        if not path.endswith(".tf"):
+            continue
+        called_directories.update(scopes.called_directories_of(path))
+    for directory in sorted(called_directories - reviewed_directories):
+        calls = [
+            call
+            for call in scopes.module_calls_of_directory(directory)
+            if call.caller_path in reviewed
+        ]
+        if not calls:
+            continue
+        for module_path, source in scopes.module_files(directory).items():
+            try:
+                resources = parse_file_with_context(
+                    module_path, source, scopes.for_file(module_path, source)
+                )
+            except (HCLParseError, RecursionError):
+                continue
+            file_input = FileInput(
+                path=module_path,
+                head_resources=resources,
+                head_source=source,
+                base_resources={resource.address(): resource for resource in resources},
+                base_source=source,
+            )
+            own_findings: list[Finding] = []
+            for rule in ruleset:
+                own_findings.extend(rule.check(file_input, knowledge_base))
+            new_findings = findings_through_module_calls(
+                scopes,
+                module_path,
+                source,
+                file_input,
+                own_findings,
+                knowledge_base,
+                ruleset,
+                calls,
+            )
+            if new_findings:
+                inline_by_file.setdefault(module_path, ignore.parse_comments(source))
+                found.extend(new_findings)
+    return found
 
 
 def note_for_types_without_schema(unchecked_resources_by_type: dict[str, int]) -> str:

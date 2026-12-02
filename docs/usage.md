@@ -101,6 +101,29 @@ for a repository that stays on Cloudflare v4 for instance, accept it in the conf
 accept_provider_version_mismatch: [cloudflare]
 ```
 
+### Where values come from
+
+A rule judges the value an attribute will have, which is often not written on its line. The
+scanner follows a reference to:
+
+- the variable's `default`;
+- in a root module, the variable files Terraform loads without being asked:
+  `terraform.tfvars`, `terraform.tfvars.json`, then `*.auto.tfvars` and
+  `*.auto.tfvars.json` in name order, each overriding the one before;
+- a `local`, including one built from variables or other locals;
+- for a module called with a local `source` (`./modules/db`, `../shared/network`), the value
+  each `module` block passes. The module is checked once per call, and a finding that only one
+  call causes names it: `(via var.public, set in module.db in envs/prod/main.tf:3)`.
+
+When a pull request changes only a `module` block, the module it calls is checked with the new
+values even though its files did not change, and only what those values cause is reported.
+
+Values from a file passed with `-var-file`, the command line, a `TF_VAR_` variable, a module
+from a registry or a Git URL, or another resource's attribute are not known before plan. A
+guard set from one of those is reported as `unresolved_value`, which never blocks. A value set
+in a variable file or by a module call gets no one-click fix: replacing the reference with a
+literal would cut the variable off from its other callers.
+
 ## Scans without network access
 
 A paid plan normally downloads its extended packs over HTTPS during the scan. In an isolated
@@ -252,7 +275,7 @@ Add this to `.pre-commit-config.yaml`:
 ```yaml
 repos:
   - repo: https://github.com/foadtalsi/tf-predeploy-firewall
-    rev: v1.8.0
+    rev: v1.9.0
     hooks:
       - id: tf-predeploy-firewall
 ```

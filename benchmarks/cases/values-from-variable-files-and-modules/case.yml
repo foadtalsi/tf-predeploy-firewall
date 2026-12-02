@@ -1,0 +1,17 @@
+description: >
+  Guard values that arrive from somewhere other than the resource: the variable files Terraform
+  loads on its own in a root module, in their load order; a named variable file, which only
+  applies with -var-file and is not assumed; a local built from a variable; and a module called
+  from two environments, one of which passes the unsafe value.
+expect:
+  - {rule: public_data_store, target: aws_db_instance.public_from_tfvars}
+  - {rule: skip_final_snapshot, target: aws_db_instance.snapshot_from_auto_tfvars}
+  - {rule: public_data_store, target: aws_db_instance.public_from_local}
+  - {rule: public_data_store, target: aws_db_instance.module_database}
+  - {rule: unresolved_guard_value, target: aws_db_instance.only_in_a_named_file}
+must_not_report:
+  - {rule: public_data_store, target: aws_db_instance.only_in_a_named_file}
+  - {rule: skip_final_snapshot, target: aws_db_instance.overridden_by_a_later_file}
+  - {rule: public_data_store, target: aws_db_instance.module_never_public}
+  - {rule: unresolved_guard_value, target: aws_db_instance.public_from_tfvars}
+  - {rule: unresolved_guard_value, target: aws_db_instance.module_database}

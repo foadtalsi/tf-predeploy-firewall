@@ -6,7 +6,7 @@ from .. import hcl
 from ..hcl import Block, EvalContext, HCLParseError, Value
 from ..hcl.ast import Expression, ObjectConsExpr, TupleConsExpr
 from ..hcl.pos import Range
-from .model import Attribute, Kind, NestedBlock, Resource
+from .model import VALUE_SET_ELSEWHERE, Attribute, Kind, NestedBlock, Resource
 
 
 def parse_file(filename: str, source: bytes) -> list[Resource]:
@@ -156,7 +156,13 @@ def _expression_to_attribute(
         return parsed_attribute
     parsed_attribute.is_literal = True
     parsed_attribute.raw_value = cty_value_to_string(value)
-    parsed_attribute.resolved_from = first_traversal_name(expression)
+    reference = first_traversal_name(expression)
+    # A value set in a variable file or by a module caller lives away from both the attribute
+    # and the declaration; naming that place is what lets a reader find the line to change.
+    origin = getattr(context, "origins", {}).get(reference, "")
+    parsed_attribute.resolved_from = (
+        f"{reference}{VALUE_SET_ELSEWHERE}{origin}" if origin else reference
+    )
     return parsed_attribute
 
 

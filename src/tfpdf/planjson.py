@@ -100,14 +100,28 @@ def parse(data: bytes | str) -> PlanFile:
         document = json.loads(data)
     except json.JSONDecodeError as exc:
         raise ValueError(f"parsing plan JSON: {exc}") from exc
+    except RecursionError as exc:
+        raise ValueError("parsing plan JSON: nested too deeply") from exc
     if not isinstance(document, dict):
         raise ValueError("parsing plan JSON: top level is not an object")
 
+    # A plan of the wrong shape is refused as a whole rather than read in part: skipping the
+    # entries that do not fit would pass a plan whose changes were never looked at.
+    resource_changes = document.get("resource_changes") or []
+    if not isinstance(resource_changes, list):
+        raise ValueError("parsing plan JSON: resource_changes is not a list")
+
     changes: list[ResourceChange] = []
-    for resource_change in document.get("resource_changes") or []:
+    for resource_change in resource_changes:
         if not isinstance(resource_change, dict):
             continue
         c = _as_dict(resource_change.get("change"))
+        actions = c.get("actions") or []
+        if not isinstance(actions, list):
+            raise ValueError(
+                f"parsing plan JSON: the actions of {resource_change.get('address', '?')!s} "
+                "are not a list"
+            )
         changes.append(
             ResourceChange(
                 address=str(resource_change.get("address", "")),
@@ -117,7 +131,7 @@ def parse(data: bytes | str) -> PlanFile:
                 name=str(resource_change.get("name", "")),
                 provider_name=str(resource_change.get("provider_name", "")),
                 change=Change(
-                    actions=[str(a) for a in (c.get("actions") or [])],
+                    actions=[str(a) for a in actions],
                     before=_as_dict_or_none(c.get("before")),
                     after=_as_dict_or_none(c.get("after")),
                     before_sensitive=_as_dict_or_none(c.get("before_sensitive")),

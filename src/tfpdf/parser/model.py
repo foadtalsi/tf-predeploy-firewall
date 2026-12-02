@@ -34,6 +34,12 @@ class Kind(StrEnum):
     PROVIDER = "provider"
 
 
+#: Joins a reference to the place its value was set, in `Attribute.resolved_from`:
+#: "var.public, set in terraform.tfvars". Its presence means the value is not on the attribute's
+#: line nor in the variable's default.
+VALUE_SET_ELSEWHERE = ", set in "
+
+
 @dataclass(slots=True)
 class Attribute:
     """A single name = value attribute inside a block."""

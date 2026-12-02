@@ -7,7 +7,7 @@ import re
 from dataclasses import dataclass
 
 from .. import cloudname
-from ..parser import Attribute, Kind, NestedBlock, Resource
+from ..parser import VALUE_SET_ELSEWHERE, Attribute, Kind, NestedBlock, Resource
 from ..report.finding import Category, Finding, Fix, Severity
 from ..ruledef import Match, Rule
 from ..schema import KnowledgeBase
@@ -157,10 +157,17 @@ class DeclarativeRule:
             cloud_name=cloudname.of(resource),
             severity=Severity(spec.severity),
             resource=resource.address(),
-            message=expand(spec.message, variables),
+            message=expand(spec.message, variables) + set_elsewhere_suffix(location.attribute),
             suggestion=expand(spec.suggestion, variables),
             fix=build_fix(spec, file_input.head_source, location, variables),
         )
+
+
+def set_elsewhere_suffix(attribute: Attribute) -> str:
+    """Name the file that set the value when it is neither on this line nor in a default."""
+    if VALUE_SET_ELSEWHERE not in attribute.resolved_from:
+        return ""
+    return f" (via {attribute.resolved_from})"
 
 
 def build_fix(
@@ -174,6 +181,10 @@ def build_fix(
     # Rewriting it to point at a different variable would fix nothing while
     # looking like it had — the value lives in the declaration elsewhere.
     if spec.fix.skip_when_resolved and loc.attribute.resolved_from:
+        return None
+    # A value set in a variable file or by a module caller is changed there. Writing the literal
+    # over the reference here would cut the variable off from every other caller.
+    if VALUE_SET_ELSEWHERE in loc.attribute.resolved_from:
         return None
 
     lines = expand_all(spec.fix.lines, variables)

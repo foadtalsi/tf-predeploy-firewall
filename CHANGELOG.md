@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| v1.9.0 | 2026-12-03 | Values from `terraform.tfvars`, `*.auto.tfvars` and local module calls; fuzzed readers |
 | v1.8.0 | 2026-12-02 | Security hardening: hostile file names, MCP, ignore and constraint bypasses, signed online packs |
 | v1.7.0 | 2026-12-02 | Kubernetes, Helm and Cloudflare packs and rules; nested arguments checked at every depth and inside objects |
 | v1.6.0 | 2026-11-29 | Contextual severity, 12 production rules, far fewer false positives, offline signed packs, EU or own-model auto-fix, MCP server |
@@ -16,6 +17,30 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.3.1 | 2026-09-19 | Patch release; see below |
 | v1.3.0 | 2026-09-13 | See below |
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
+
+## [v1.9.0] — 2026-12-03
+
+### Added
+
+- Guard values are followed into the variable files Terraform loads on its own in a root module
+  (`terraform.tfvars`, `*.auto.tfvars` and their JSON forms, in Terraform's load order) and into
+  locals built from variables. `publicly_accessible = var.public` with `public = true` in
+  `terraform.tfvars` is now reported as a public database, not as an unevaluated setting. A
+  named `-var-file` is not assumed.
+- Modules called with a local `source` are evaluated once per call, with the values each call
+  passes. A finding only one call causes names it. A pull request that changes only a `module`
+  block gets the findings its new values cause in the module, whose files it did not touch.
+- A finding whose value was set in a variable file or by a module call says where, and offers no
+  one-click fix: the value is changed where it was set.
+- Mutation fuzzing of every reader that takes pull request content: the HCL parser, resources,
+  ignore directives, provider constraints, `.tfvars`, Terragrunt files, plan JSON and the whole
+  engine. `TFPDF_FUZZ_ITERATIONS` runs a longer pass.
+
+### Fixed
+
+- A plan JSON whose `resource_changes` or `actions` is not a list, or that is nested too deeply,
+  crashed the scan. It is now refused with the same error as any unreadable plan. Found by the
+  fuzzer.
 
 ## [v1.8.0] — 2026-12-02
 

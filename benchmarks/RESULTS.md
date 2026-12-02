@@ -29,7 +29,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `force_new_change` | stable | 2 | 13 | 10 | 13 | 0 | 0 | 100% | 100% |
 | `missing_lifecycle` | stable | 2 | 15 | 12 | 15 | 0 | 0 | 100% | 100% |
 | `unpinned_version` | stable | 1 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
-| `public_data_store` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `public_data_store` | stable | 2 | 8 | 5 | 8 | 0 | 0 | 100% | 100% |
 | `public_acl` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `s3_public_access_block_disabled` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `imds_v1_allowed` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -37,7 +37,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `encryption_in_transit_disabled` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `weak_tls_policy` | stable | 1 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
 | `audit_logging_disabled` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `skip_final_snapshot` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `skip_final_snapshot` | stable | 2 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
 | `iam_wildcard` | stable | 2 | 11 | 10 | 11 | 0 | 0 | 100% | 100% |
 | `iam_document_wildcard_action` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `iam_document_wildcard_principal` | stable | 1 | 5 | 6 | 5 | 0 | 0 | 100% | 100% |
@@ -82,9 +82,9 @@ precision ≥ 95% and recall ≥ 90%.
 | `unreadable_file` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `schema_version_mismatch` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `unsupported_file_format` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `unresolved_guard_value` | experimental | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
+| `unresolved_guard_value` | experimental | 2 | 7 | 7 | 7 | 0 | 0 | 100% | 100% |
 
-All rules: 357 positives, 293 near misses, 357 true positives, 0 false positives, 0 false negatives.
+All rules: 362 positives, 298 near misses, 362 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 
