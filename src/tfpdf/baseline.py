@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -126,7 +128,17 @@ def load(path: str) -> Baseline | None:
 
     legacy = version == LEGACY_VERSION
     b = Baseline(legacy=legacy)
-    for e in document.get("entries") or []:
+    raw_entries = document.get("entries") or []
+    if not isinstance(raw_entries, list):
+        raise ValueError(f"parsing baseline {path}: entries is not a list")
+    for e in raw_entries:
+        # An entry of another shape is refused rather than read as empty strings: an empty
+        # category and file would match nothing, but a baseline that does not say what it
+        # accepts should not be trusted with what it accepts.
+        if not isinstance(e, dict) or not all(
+            isinstance(e.get(name, ""), str) for name in ("category", "resource", "file")
+        ):
+            raise ValueError(f"parsing baseline {path}: an entry is not a finding record: {e!r}")
         entry = Entry(
             category=str(e.get("category", "")),
             resource=str(e.get("resource", "")),
@@ -157,7 +169,8 @@ def write(path: str, findings: list[Finding], generated_at: str) -> None:
             resource=finding.resource,
             file=finding.file,
             rule_name=finding.rule_name,
-            message=finding.message,
+            # The message is left out: it can quote the value a finding is about, a hardcoded
+            # password among them, and the baseline is a file committed to the repository.
             line=finding.line,
         )
         if entry.key() in seen:
@@ -186,4 +199,22 @@ def write(path: str, findings: list[Finding], generated_at: str) -> None:
             for entry in entries
         ],
     }
-    Path(path).write_text(json.dumps(document, indent=2) + "\n")
+    _write_atomically(Path(path), json.dumps(document, indent=2) + "\n")
+
+
+def _write_atomically(path: Path, text: str) -> None:
+    """Write a new file beside the old one, readable by its owner only, and move it into place,
+    so that an interrupted write never leaves a half-written baseline that accepts less, or
+    more, than intended."""
+    directory = path.parent if str(path.parent) else Path(".")
+    descriptor, temporary = tempfile.mkstemp(prefix=f".{path.name}.", dir=directory)
+    try:
+        os.fchmod(descriptor, 0o600)
+        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+            handle.write(text)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        Path(temporary).unlink(missing_ok=True)
+        raise

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -23,18 +24,39 @@ class ChangedFile:
     head_content: bytes = b""
     # None when the file did not exist in the base revision.
     base_content: bytes | None = None
+    #: Why the file's head revision could not be read, or empty when it was. A changed file
+    #: that cannot be read is reported as unanalysed, never left out: skipping it would let a
+    #: file named so that a lookup fails carry anything past the scan.
+    read_error: str = ""
 
 
 # Recognize Git ownership errors so they are not misreported as missing refs.
 _DUBIOUS_OWNERSHIP = b"dubious ownership"
 
 
+#: Settings that keep Git from running a command the scanned repository's configuration names
+#: (a file system monitor, hooks, attribute filters and text conversion drivers): a pull request
+#: cannot change .git/config, but a scanned working copy or an agent's repository can.
+_READ_ONLY_GIT_CONFIG = (
+    "-c",
+    "safe.directory=*",
+    "-c",
+    "core.fsmonitor=false",
+    "-c",
+    "core.hooksPath=/dev/null",
+    "-c",
+    "core.attributesFile=/dev/null",
+    "-c",
+    "diff.external=",
+)
+
+
 def _git(repo_dir: str, *args: str) -> subprocess.CompletedProcess[bytes]:
     """Run read-only Git commands with a nonpersistent safe.directory=* setting for mounted
-    checkouts.
+    checkouts, and with every setting that could run a command switched off.
     """
     return subprocess.run(
-        ["git", "-c", "safe.directory=*", "-C", repo_dir, *args],
+        ["git", *_READ_ONLY_GIT_CONFIG, "-C", repo_dir, *args],
         capture_output=True,
         check=False,
     )
@@ -49,6 +71,87 @@ def _git_lines(repo_dir: str, *args: str) -> list[str]:
             + p.stderr.decode("utf-8", errors="replace").strip()
         )
     return [ln for ln in p.stdout.decode("utf-8", errors="replace").strip().split("\n") if ln]
+
+
+def _git_paths(repo_dir: str, *args: str) -> list[str]:
+    """Run a Git subcommand given -z and return the paths it lists, exactly as named.
+
+    Without -z, Git quotes a path holding a tab, a quote, a backslash or a non-ASCII byte
+    ("\\303\\251.tf" for é.tf), and a path read from such a line names no file: the scan used
+    to skip it without a word. NUL-separated output is the path itself, and the bytes are
+    kept through surrogateescape, so a name that is not UTF-8 still reaches the file.
+    """
+    p = _git(repo_dir, *args)
+    if p.returncode != 0:
+        raise GitError(
+            f"git {' '.join(args)}: exit {p.returncode}\n"
+            + p.stderr.decode("utf-8", errors="replace").strip()
+        )
+    return [os.fsdecode(raw) for raw in p.stdout.split(b"\0") if raw]
+
+
+_SYMLINK_MODE = "120000"
+
+
+def _is_symlink_at(repo_dir: str, ref: str, path: str) -> bool:
+    """Whether path is a symbolic link at ref, or in the index when ref is empty."""
+    if ref:
+        listing = _git(repo_dir, "ls-tree", "-z", ref, "--", path).stdout
+    else:
+        listing = _git(repo_dir, "ls-files", "-s", "-z", "--", path).stdout
+    return listing.startswith(_SYMLINK_MODE.encode())
+
+
+def link_target_inside(path: str, target: str) -> str | None:
+    """The repository path a link at path points to, or None when it leaves the repository."""
+    if os.path.isabs(target):
+        return None
+    resolved = os.path.normpath(os.path.join(os.path.dirname(path), target))
+    if resolved == ".." or resolved.startswith("../") or os.path.isabs(resolved):
+        return None
+    return resolved
+
+
+def _read_at(repo_dir: str, ref: str, path: str) -> tuple[bytes | None, str]:
+    """A file's content at a ref, following a symbolic link only within the repository.
+
+    Git stores a link as the text of its target, so reading one as a file gave Terraform
+    the path instead of the configuration. A link is followed to its target when the target
+    stays inside the repository, as Terraform would load it, and refused when it leaves.
+    """
+    content = show_file(repo_dir, ref, path)
+    if content is None or not _is_symlink_at(repo_dir, ref, path):
+        return content, ""
+    target = link_target_inside(path, os.fsdecode(content))
+    if target is None:
+        return None, "is a symbolic link pointing outside the repository, not followed"
+    followed = show_file(repo_dir, ref, target)
+    if followed is None:
+        return None, "is a symbolic link whose target could not be read"
+    return followed, ""
+
+
+def head_file(repo_dir: str, ref: str, path: str, base_ref: str | None = None) -> ChangedFile:
+    """Read a changed file at a ref (the index when ref is empty), and its base revision when
+    base_ref is given. A head revision that cannot be read is recorded, not dropped."""
+    head, reason = _read_at(repo_dir, ref, path)
+    base = _read_at(repo_dir, base_ref, path)[0] if base_ref is not None else None
+    if head is None:
+        where = f"revision {ref}" if ref else "the index"
+        return ChangedFile(path=path, read_error=reason or f"could not be read from {where}")
+    return ChangedFile(path=path, head_content=head, base_content=base)
+
+
+def read_worktree_file(root: Path, relative: str) -> tuple[bytes | None, str]:
+    """Read a file on disk under root, following a symbolic link only when its resolved
+    target stays under root."""
+    path = root / relative
+    if not path.resolve().is_relative_to(root.resolve()):
+        return None, "is a symbolic link pointing outside the repository, not followed"
+    try:
+        return path.read_bytes(), ""
+    except OSError as exc:
+        return None, f"could not be read: {exc}"
 
 
 def remote_url(repo_dir: str, remote: str = "origin") -> str:
@@ -126,8 +229,17 @@ def _changed_paths_matching(
     repo_dir: str, base_ref: str, head_ref: str, pathspec: str
 ) -> list[str]:
     try:
-        return _git_lines(
-            repo_dir, "diff", "--name-only", f"{base_ref}...{head_ref}", "--", pathspec
+        # --diff-filter=d leaves out files deleted at head, so every path listed must be
+        # readable there.
+        return _git_paths(
+            repo_dir,
+            "diff",
+            "--name-only",
+            "-z",
+            "--diff-filter=d",
+            f"{base_ref}...{head_ref}",
+            "--",
+            pathspec,
         )
     except GitError as exc:
         raise GitError(f"git diff failed: {exc}") from exc
@@ -141,12 +253,7 @@ def changed_terraform_files(repo_dir: str, base_ref: str, head_ref: str) -> list
     for p in _changed_paths_matching(repo_dir, base_ref, head_ref, "*.tf"):
         if not p.endswith(".tf"):
             continue
-        head = show_file(repo_dir, head_ref, p)
-        if head is None:
-            continue  # Deleted in head; nothing to scan.
-        files.append(
-            ChangedFile(path=p, head_content=head, base_content=show_file(repo_dir, base_ref, p))
-        )
+        files.append(head_file(repo_dir, head_ref, p, base_ref))
     return files
 
 
@@ -156,27 +263,35 @@ def changed_terragrunt_files(repo_dir: str, base_ref: str, head_ref: str) -> lis
 
     files: list[ChangedFile] = []
     for p in _changed_paths_matching(repo_dir, base_ref, head_ref, "**/terragrunt.hcl"):
-        head = show_file(repo_dir, head_ref, p)
-        if head is None:
-            continue  # Deleted in head; nothing to scan.
-        files.append(ChangedFile(path=p, head_content=head))
+        files.append(head_file(repo_dir, head_ref, p))
     return files
 
 
-def _walk(repo_dir: str, matches: Callable[[Path], bool]) -> list[tuple[str, bytes]]:
-    """Yield relative paths and contents of matching files under repo_dir."""
+def _walk(repo_dir: str, matches: Callable[[Path], bool]) -> list[ChangedFile]:
+    """Read every matching file under repo_dir, with identical base and head contents.
+
+    Links to directories are not followed. A link to a file is followed only when its target
+    stays inside the repository: a link named x.tf pointing at a file outside would otherwise
+    be read, and a parse error quoting its first token would carry it into a pull request
+    comment. Such a link, and a file that cannot be read, are recorded as unreadable rather
+    than dropped.
+    """
     root = Path(repo_dir)
-    out: list[tuple[str, bytes]] = []
-    for path in sorted(root.rglob("*")):
-        if any(part in _SKIP_DIRS for part in path.relative_to(root).parts):
-            continue
-        if not path.is_file() or not matches(path):
-            continue
-        try:
-            content = path.read_bytes()
-        except OSError as exc:
-            raise GitError(f"reading {path}: {exc}") from exc
-        out.append((str(path.relative_to(root)), content))
+    resolved_root = root.resolve()
+    out: list[ChangedFile] = []
+    for directory, subdirectories, names in os.walk(root, followlinks=False):
+        subdirectories[:] = sorted(d for d in subdirectories if d not in _SKIP_DIRS)
+        for name in sorted(names):
+            path = Path(directory) / name
+            if not matches(path):
+                continue
+            relative = str(path.relative_to(root))
+            content, reason = read_worktree_file(resolved_root, relative)
+            if content is None:
+                out.append(ChangedFile(path=relative, read_error=reason))
+                continue
+            out.append(ChangedFile(path=relative, head_content=content, base_content=content))
+    out.sort(key=lambda changed_file: changed_file.path)
     return out
 
 
@@ -184,15 +299,16 @@ def all_terraform_files(repo_dir: str) -> list[ChangedFile]:
     """Collect every .tf file with identical base and head contents to avoid artificial ForceNew
     changes.
     """
-    return [
-        ChangedFile(path=rel, head_content=content, base_content=content)
-        for rel, content in _walk(repo_dir, lambda p: p.suffix == ".tf")
-    ]
+    return _walk(repo_dir, lambda p: p.suffix == ".tf")
 
 
 def all_terragrunt_files(repo_dir: str) -> list[ChangedFile]:
     """Collect every terragrunt.hcl file for a full-repository audit."""
-    return [
-        ChangedFile(path=rel, head_content=content)
-        for rel, content in _walk(repo_dir, lambda p: p.name == "terragrunt.hcl")
-    ]
+    return _without_base(_walk(repo_dir, lambda p: p.name == "terragrunt.hcl"))
+
+
+def _without_base(files: list[ChangedFile]) -> list[ChangedFile]:
+    """Drop the base revision, for file kinds scanned without a comparison."""
+    for changed_file in files:
+        changed_file.base_content = None
+    return files

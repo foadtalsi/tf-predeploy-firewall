@@ -40,8 +40,9 @@ and the evidence behind it.
 
 A file the scanner could not analyse is a finding, not a silent pass. A changed file
 that does not parse is reported as `incomplete_analysis` at `high`, and blocks at the
-default threshold; a `.tf.json` file is reported at `medium`, because this scanner
-does not analyse Terraform JSON syntax. A guard setting whose value cannot be
+default threshold, and so do a changed file that cannot be read (a symbolic link is
+never followed) and a `.tf.json` file, because this scanner does not analyse Terraform
+JSON syntax; exclude generated `.tf.json` files with `ignore_paths` if you have them. A guard setting whose value cannot be
 evaluated, such as `publicly_accessible = var.public` with no default, is reported as
 `unresolved_value` at `low`. See the [rule reference](rules.md#incomplete_analysis).
 

@@ -114,6 +114,8 @@ class Lexer:
         self.column = start.column if start else 1
         self.byte = start.byte if start else 0
         self.diags = Diagnostics()
+        #: The comments met while lexing, in order, for directives that live in comments.
+        self.comments: list[Token] = []
         self._stack: list[_Frame] = [_Frame(_Mode.NORMAL)]
         #: Depth of expression brackets, counted across the whole stream.
         #: Newlines are suppressed while non-zero.
@@ -188,6 +190,7 @@ class Lexer:
                 tokens_without_progress = 0
                 last_byte = self.byte
             if token.type is T.COMMENT:
+                self.comments.append(token)
                 continue
             out.append(token)
             if token.type is T.EOF:

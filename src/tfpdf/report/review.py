@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 
+from . import sanitize
 from .finding import Finding
 from .markdown import SEVERITY_EMOJI
 from .ruledocs import category_display
@@ -46,19 +47,24 @@ def _suggestion_body(f: Finding, fence_header: str) -> str:
         f"**{SEVERITY_EMOJI.get(f.severity, '')} {f.severity} — "
         f"{category_display(f.category)}**\n\n"
     )
-    b.append(f.message + "\n\n")
+    b.append(sanitize.markdown_cell(f.message) + "\n\n")
 
-    b.append(fence_header + "\n")
     # Handle findings without fixes instead of dereferencing a missing replacement.
     text = f.fix.text() if f.fix is not None else ""
+    # The fence is longer than any run of backticks in the replacement, which comes from the
+    # change under review: three backticks in it would otherwise close the suggestion.
+    fence = sanitize.fence_for(text)
+    b.append(fence_header.replace("```", fence, 1) + "\n")
     if text:
         b.append(text + "\n")
-    b.append("```\n")
+    b.append(fence + "\n")
 
     if f.fix is not None and f.fix.note:
         b.append("\n" + f.fix.note + "\n")
     if f.doc_url:
-        b.append(f"\n📖 [Provider documentation for `{f.resource}`]({f.doc_url})\n")
+        b.append(
+            f"\n📖 [Provider documentation for {sanitize.markdown_code(f.resource)}]({f.doc_url})\n"
+        )
 
     b.append("\n" + fix_marker(f) + "\n")
     return "".join(b)

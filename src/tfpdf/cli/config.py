@@ -54,6 +54,11 @@ class Config:
     # Turns every contextual severity adjustment off: ports, deletion protection and paths.
     contextual_severity: bool = True
 
+    # Providers whose required_providers constraint may exclude the schema version the scanner
+    # carries, such as Cloudflare pinned to v4. For them, findings judged against that schema
+    # are dropped with a note; otherwise the drop is reported as a blocking finding.
+    accept_provider_version_mismatch: list[str] = field(default_factory=list)
+
     # Contextual severity by directory. Findings under a non-production path drop to low, except
     # credentials, unreadable files and custom rules; data-loss findings under a production path
     # rise one level. An empty list turns that adjustment off.
@@ -71,10 +76,42 @@ class Config:
         ]
 
 
-def _as_str_list(v: Any) -> list[str]:
-    if not isinstance(v, list):
+#: Every key a configuration file may hold. Any other key is a typo or a setting this version
+#: does not have, and either way the file would not do what its author believes: refused.
+KNOWN_KEYS = frozenset(
+    {
+        "block_threshold",
+        "ignore_rules",
+        "plan_blast_radius_threshold",
+        "ignore_paths",
+        "require_second_reviewer_users",
+        "require_second_reviewer_teams",
+        "suggestions",
+        "enforce_rules",
+        "contextual_severity",
+        "nonproduction_paths",
+        "production_paths",
+        "accept_provider_version_mismatch",
+        "custom_rules",
+    }
+)
+
+
+def _as_str_list(v: Any, field_name: str = "value") -> list[str]:
+    """A list of strings, or an empty list for a missing value. Anything else is refused: a
+    single string read as "no entries" turned `categories: credential` into "every category"
+    on an ignore_paths entry."""
+    if v is None:
         return []
+    if not isinstance(v, list) or not all(isinstance(x, (str, int, float)) for x in v):
+        raise ConfigError(f"{field_name} must be a list of strings, got {v!r}")
     return [str(x) for x in v]
+
+
+def _as_bool(v: Any, field_name: str) -> bool:
+    if not isinstance(v, bool):
+        raise ConfigError(f"{field_name} must be true or false, got {v!r}")
+    return v
 
 
 def load_config(path: str) -> Config:
@@ -107,39 +144,51 @@ def load_config(path: str) -> Config:
 
 def _apply_yaml(config: Config, document: dict[str, Any]) -> None:
     """Override only fields explicitly present in the YAML document."""
+    unknown = sorted(str(key) for key in document if key not in KNOWN_KEYS)
+    if unknown:
+        raise ConfigError(f"unknown configuration key(s): {', '.join(unknown)}")
     if "block_threshold" in document:
         config.block_threshold = str(document["block_threshold"] or "")
-    if "ignore_rules" in document:
-        config.ignore_rules = _as_str_list(document["ignore_rules"])
+    for name in (
+        "ignore_rules",
+        "enforce_rules",
+        "require_second_reviewer_users",
+        "require_second_reviewer_teams",
+        "nonproduction_paths",
+        "production_paths",
+        "accept_provider_version_mismatch",
+    ):
+        if name in document:
+            setattr(config, name, _as_str_list(document[name], name))
     if document.get("plan_blast_radius_threshold") is not None:
-        config.plan_blast_radius_threshold = int(document["plan_blast_radius_threshold"])
+        threshold = document["plan_blast_radius_threshold"]
+        if not isinstance(threshold, int) or isinstance(threshold, bool):
+            raise ConfigError(f"plan_blast_radius_threshold must be an integer, got {threshold!r}")
+        config.plan_blast_radius_threshold = threshold
     if document.get("suggestions") is not None:
-        config.suggestions = bool(document["suggestions"])
-    if "enforce_rules" in document:
-        config.enforce_rules = _as_str_list(document["enforce_rules"])
-    if "require_second_reviewer_users" in document:
-        config.require_second_reviewer_users = _as_str_list(
-            document["require_second_reviewer_users"]
-        )
-    if "require_second_reviewer_teams" in document:
-        config.require_second_reviewer_teams = _as_str_list(
-            document["require_second_reviewer_teams"]
-        )
+        config.suggestions = _as_bool(document["suggestions"], "suggestions")
     if document.get("contextual_severity") is not None:
-        config.contextual_severity = bool(document["contextual_severity"])
-    if "nonproduction_paths" in document:
-        config.nonproduction_paths = _as_str_list(document["nonproduction_paths"])
-    if "production_paths" in document:
-        config.production_paths = _as_str_list(document["production_paths"])
+        config.contextual_severity = _as_bool(
+            document["contextual_severity"], "contextual_severity"
+        )
     if "ignore_paths" in document:
+        raw_entries = document["ignore_paths"] or []
+        if not isinstance(raw_entries, list):
+            raise ConfigError("ignore_paths must be a list of {path, categories} entries")
         entries: list[IgnorePathConfig] = []
-        for raw in document["ignore_paths"] or []:
+        for raw in raw_entries:
             if not isinstance(raw, dict):
-                continue
+                raise ConfigError(f"each ignore_paths entry must be a mapping, got {raw!r}")
+            extra = sorted(str(key) for key in raw if key not in ("path", "categories"))
+            if extra:
+                raise ConfigError(f"unknown ignore_paths key(s): {', '.join(extra)}")
+            path = raw.get("path")
+            if not isinstance(path, str) or not path.strip():
+                raise ConfigError(f"each ignore_paths entry needs a path, got {raw!r}")
             entries.append(
                 IgnorePathConfig(
-                    path=str(raw.get("path", "")),
-                    categories=_as_str_list(raw.get("categories")),
+                    path=path,
+                    categories=_as_str_list(raw.get("categories"), "ignore_paths categories"),
                 )
             )
         config.ignore_paths = entries

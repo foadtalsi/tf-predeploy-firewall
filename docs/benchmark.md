@@ -73,7 +73,7 @@ changelog.
 The corpus measures the rules on the inputs it contains. Some limits hold for every rule:
 
 - Terraform JSON syntax (`.tf.json`) is not analysed; each such file is reported as
-  `unsupported_file_format`.
+  `unsupported_file_format`, which blocks at the default threshold.
 - Values assigned by a `.tfvars` file, a module caller or the command line are not read into
   resources. A guard set from such a value is reported as `unresolved_value`, which is
   experimental and never blocks.

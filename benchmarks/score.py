@@ -122,6 +122,19 @@ def _copy_tree(source: Path, destination: Path) -> None:
             shutil.copyfile(path, target)
 
 
+def _create_links(links_file: Path, repository: Path) -> None:
+    """Create the symbolic links a case declares in links.yml, as `path: target`, in its head
+    revision. Links are declared rather than committed so that the benchmark's own checkout
+    holds no link pointing outside it."""
+    if not links_file.is_file():
+        return
+    links = yaml.safe_load(links_file.read_text(encoding="utf-8")) or {}
+    for link, target in links.items():
+        path = repository / str(link)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.symlink_to(str(target))
+
+
 def _clear_worktree(repository: Path) -> None:
     for path in repository.iterdir():
         if path.name == ".git":
@@ -146,6 +159,7 @@ def scan_case(case_dir: Path) -> list[Finding]:
         _git(repository, "commit", "-q", "--allow-empty", "-m", "base files")
         _clear_worktree(repository)
         _copy_tree(case_dir / "head", repository)
+        _create_links(case_dir / "links.yml", repository)
         _git(repository, "add", "-A")
         _git(repository, "commit", "-q", "--allow-empty", "-m", "head")
 

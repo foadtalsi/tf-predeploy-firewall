@@ -162,7 +162,7 @@ def test_a_terraform_json_file_is_reported_in_every_scan_mode(tmp_path: Path) ->
 
     for findings in (uncommitted, staged, changed, full):
         assert [(f.file, f.rule_name, f.severity) for f in findings] == [
-            ("generated.tf.json", "unsupported_file_format", Severity.MEDIUM)
+            ("generated.tf.json", "unsupported_file_format", Severity.HIGH)
         ]
 
 
@@ -177,10 +177,10 @@ def test_an_unparsable_file_blocks_the_scan(tmp_path: Path) -> None:
     assert "Merge blocked" in process.stdout
 
 
-def test_a_terraform_json_file_is_reported_without_blocking(tmp_path: Path) -> None:
+def test_a_terraform_json_file_blocks_the_scan(tmp_path: Path) -> None:
     repository = _repository(tmp_path, {"main.tf.json": b'{"resource": {}}'})
 
     process = _scan(repository)
 
-    assert process.returncode == 0, process.stdout + process.stderr
+    assert process.returncode == 1, process.stdout + process.stderr
     assert "Terraform JSON syntax (.tf.json) is not analysed" in process.stdout

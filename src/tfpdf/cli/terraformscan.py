@@ -81,12 +81,19 @@ def scan_terragrunt(repo_dir: str, mode: Mode, warn: Callable[[str], None]) -> l
     """
     findings: list[Finding] = []
     for changed_file in changed_terragrunt(repo_dir, mode):
+        if changed_file.read_error:
+            findings.append(incomplete.unreadable_file(changed_file.path, changed_file.read_error))
+            continue
         try:
             findings += terragrunt.scan_file(changed_file.path, changed_file.head_content)
         except HCLParseError as exc:
             findings.append(incomplete.unparsable_file(changed_file.path, exc))
+        except RecursionError:
+            findings.append(incomplete.too_complex_file(changed_file.path))
         except Exception as exc:
+            # Any other failure leaves the file unchecked: a finding, never only a warning.
             warn(str(exc))
+            findings.append(incomplete.unparsable_file(changed_file.path, exc))
     return findings
 
 
@@ -96,15 +103,22 @@ def scan_tfvars(repo_dir: str, mode: Mode, warn: Callable[[str], None]) -> list[
     """
     findings: list[Finding] = []
     for changed_file in changed_tfvars(repo_dir, mode):
+        if changed_file.read_error:
+            findings.append(incomplete.unreadable_file(changed_file.path, changed_file.read_error))
+            continue
         try:
             findings += tfvars.scan_file(changed_file.path, changed_file.head_content)
         except HCLParseError as exc:
             findings.append(incomplete.unparsable_file(changed_file.path, exc))
+        except RecursionError:
+            findings.append(incomplete.too_complex_file(changed_file.path))
         except ValueError as exc:
             # The JSON variable-file reader reports a syntax error as ValueError.
             findings.append(incomplete.unparsable_file(changed_file.path, exc, "JSON"))
         except Exception as exc:
+            # Any other failure leaves the file unchecked: a finding, never only a warning.
             warn(str(exc))
+            findings.append(incomplete.unparsable_file(changed_file.path, exc))
     return findings
 
 

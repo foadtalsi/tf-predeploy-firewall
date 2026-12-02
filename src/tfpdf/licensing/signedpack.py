@@ -83,6 +83,43 @@ class SignedPack:
     expires_at: dt.datetime
 
 
+#: The signature the hosted service puts on a pack it serves online, in the X-Pack-Signature
+#: header as "<key id>:<base64 signature>". It covers the provider and the SHA-256 of the
+#: gzipped pack. Online packs used to be trusted on the strength of TLS alone, and the copy
+#: cached on disk on nothing at all: a cache anyone on the runner could write decided what the
+#: scan detected.
+ONLINE_FORMAT = "tfpdf-online-pack/1"
+
+
+def online_signed_bytes(provider: str, body: bytes) -> bytes:
+    """The bytes an online pack's signature covers."""
+    return f"{ONLINE_FORMAT}\n{provider}\n{hashlib.sha256(body).hexdigest()}".encode()
+
+
+def verify_online_pack(
+    provider: str, body: bytes, signature: str, trusted: dict[str, str] | None = None
+) -> None:
+    """Check an online pack's X-Pack-Signature against the keys built into the scanner. Raise
+    SignedPackError when it is missing, unknown or wrong."""
+    keys = TRUSTED_PACK_KEYS if trusted is None else trusted
+    key_id, separator, encoded = signature.strip().partition(":")
+    if not separator or not key_id or not encoded:
+        raise SignedPackError("the pack carries no signature")
+    public_key_hex = keys.get(key_id)
+    if public_key_hex is None:
+        raise SignedPackError(
+            f"the pack is signed by key {key_id!r}, which this scanner does not trust"
+        )
+    try:
+        raw_signature = base64.b64decode(encoded, validate=True)
+    except (binascii.Error, ValueError) as exception:
+        raise SignedPackError("the pack signature is not base64") from exception
+    if not ed25519.verify(
+        bytes.fromhex(public_key_hex), online_signed_bytes(provider, body), raw_signature
+    ):
+        raise SignedPackError("the pack does not match its signature")
+
+
 def canonical_header(header: dict[str, Any]) -> bytes:
     """Serialise a header the one way both the signer and this verifier agree on."""
     return json.dumps(header, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()

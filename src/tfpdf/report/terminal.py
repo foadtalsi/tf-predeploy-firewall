@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import dataclasses
 import os
 import shutil
 import sys
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
+from . import sanitize
 from .coverage import UncheckedResources, render_unchecked_terminal
 from .finding import Severity
 from .ruledocs import category_display
@@ -65,6 +67,18 @@ def render_terminal(
 
     paint = _painter(color)
     lines: list[str] = []
+
+    # Paths, addresses and messages come from the change under review: a control character
+    # in one, an ANSI escape sequence among them, would act on the reader's terminal.
+    findings = [
+        dataclasses.replace(
+            f,
+            file=sanitize.plain(f.file),
+            resource=sanitize.plain(f.resource),
+            message=sanitize.plain(f.message),
+        )
+        for f in findings
+    ]
 
     live = [f for f in findings if not f.waived]
     waived = [f for f in findings if f.waived]

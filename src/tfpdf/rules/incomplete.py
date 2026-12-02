@@ -19,9 +19,10 @@ UNPARSABLE_FILE_SEVERITY = Severity.HIGH
 #: detection needs, is missing.
 UNPARSABLE_BASE_FILE_SEVERITY = Severity.LOW
 
-#: Reported without blocking at the default threshold: a repository of generated .tf.json files
-#: would otherwise be blocked on every pull request with nothing its authors could fix.
-UNSUPPORTED_FILE_FORMAT_SEVERITY = Severity.MEDIUM
+#: Blocks like a file that does not parse. Reported without blocking, it let a pull request
+#: write a resource as JSON and carry it past every rule. A repository of generated .tf.json
+#: files excludes them with ignore_paths, a decision a reviewer can see.
+UNSUPPORTED_FILE_FORMAT_SEVERITY = Severity.HIGH
 
 
 def error_line(error: Exception) -> int:
@@ -45,6 +46,56 @@ def unparsable_file(path: str, error: Exception, file_format: str = "HCL") -> Fi
         message=(
             f"could not parse file as {file_format}: {error} — no rule ran on this file, so "
             "nothing in it was checked"
+        ),
+    )
+
+
+def unreadable_file(path: str, reason: str) -> Finding:
+    """Report a changed file whose content could not be read, so that no rule ran on it."""
+    return Finding(
+        file=path,
+        line=1,
+        category=Category.INCOMPLETE_ANALYSIS,
+        rule_name="unreadable_file",
+        severity=UNPARSABLE_FILE_SEVERITY,
+        resource="-",
+        message=f"this changed file {reason} — no rule ran on it, so nothing in it was checked",
+    )
+
+
+def too_complex_file(path: str) -> Finding:
+    """Report a file nested more deeply than the parser follows, so that no rule ran on it."""
+    return Finding(
+        file=path,
+        line=1,
+        category=Category.INCOMPLETE_ANALYSIS,
+        rule_name="unparsable_file",
+        severity=UNPARSABLE_FILE_SEVERITY,
+        resource="-",
+        message=(
+            "could not parse file: it is nested more deeply than the scanner follows — no rule "
+            "ran on this file, so nothing in it was checked"
+        ),
+    )
+
+
+def schema_version_mismatch(
+    path: str, provider: str, constraint: str, version: str, dropped: int
+) -> Finding:
+    """Report schema findings removed because the scanned files exclude the schema's version."""
+    return Finding(
+        file=path,
+        line=1,
+        category=Category.INCOMPLETE_ANALYSIS,
+        rule_name="schema_version_mismatch",
+        severity=UNPARSABLE_FILE_SEVERITY,
+        resource="-",
+        message=(
+            f'{provider} is constrained to "{constraint}" in required_providers, which excludes '
+            f"{version}, the {provider} schema this scan checks against: {dropped} unknown-"
+            "argument or ForceNew finding(s) were not reported. The constraint is part of the "
+            "change under review, so this is not accepted silently; if the version is right, "
+            f"add {provider} to accept_provider_version_mismatch in the scanner configuration"
         ),
     )
 

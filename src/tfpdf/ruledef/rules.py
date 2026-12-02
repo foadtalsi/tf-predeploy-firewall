@@ -1414,9 +1414,21 @@ RULES: list[Rule] = [
         engine="unparsable_base_file",
     ),
     Rule(
+        id="unreadable_file",
+        category="incomplete_analysis",
+        severity="high",
+        engine="unreadable_file",
+    ),
+    Rule(
+        id="schema_version_mismatch",
+        category="incomplete_analysis",
+        severity="high",
+        engine="schema_version_mismatch",
+    ),
+    Rule(
         id="unsupported_file_format",
         category="incomplete_analysis",
-        severity="medium",
+        severity="high",
         engine="unsupported_file_format",
     ),
     # Experimental until the benchmark and real repositories show how often a module takes its
@@ -2078,8 +2090,18 @@ DOCS: list[CategoryDoc] = [
             "- `unparsable_base_file` (low): the new version was checked, but the\n"
             "  previous one does not parse, so changes that force a replacement were not\n"
             "  detected.\n"
-            "- `unsupported_file_format` (medium): Terraform JSON syntax (`.tf.json`),\n"
-            "  which this scanner does not analyse.\n"
+            "- `unreadable_file` (high): a changed file whose content could not be read,\n"
+            "  such as a symbolic link pointing outside the repository.\n"
+            "- `schema_version_mismatch` (high): `required_providers` excludes the\n"
+            "  provider version the schema describes, so unknown-argument and ForceNew\n"
+            "  findings were not reported. The constraint is part of the change under\n"
+            "  review, so this is never accepted silently: list the provider under\n"
+            "  `accept_provider_version_mismatch` in the configuration to accept it.\n"
+            "- `unsupported_file_format` (high): Terraform JSON syntax (`.tf.json`),\n"
+            "  which this scanner does not analyse. It blocks like a file that does not\n"
+            "  parse: otherwise writing a resource as JSON would carry it past every\n"
+            "  rule. A repository of generated `.tf.json` files can exclude them with\n"
+            "  `ignore_paths`, a written decision a reviewer can see.\n"
             "\n"
             "## Why it matters\n"
             "\n"

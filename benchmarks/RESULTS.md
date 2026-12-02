@@ -25,7 +25,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `open_cidr_in_block` | stable | 2 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
 | `placeholder_resource_name` | stable | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
 | `placeholder_attribute_value` | stable | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
-| `unknown_attribute` | stable | 2 | 16 | 13 | 16 | 0 | 0 | 100% | 100% |
+| `unknown_attribute` | stable | 3 | 17 | 13 | 17 | 0 | 0 | 100% | 100% |
 | `force_new_change` | stable | 2 | 13 | 10 | 13 | 0 | 0 | 100% | 100% |
 | `missing_lifecycle` | stable | 2 | 15 | 12 | 15 | 0 | 0 | 100% | 100% |
 | `unpinned_version` | stable | 1 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
@@ -38,7 +38,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `weak_tls_policy` | stable | 1 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
 | `audit_logging_disabled` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `skip_final_snapshot` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `iam_wildcard` | stable | 1 | 6 | 6 | 6 | 0 | 0 | 100% | 100% |
+| `iam_wildcard` | stable | 2 | 11 | 10 | 11 | 0 | 0 | 100% | 100% |
 | `iam_document_wildcard_action` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `iam_document_wildcard_principal` | stable | 1 | 5 | 6 | 5 | 0 | 0 | 100% | 100% |
 | `s3_force_destroy` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -79,10 +79,12 @@ precision ≥ 95% and recall ≥ 90%.
 | `large_blast_radius` | stable | 8 | 5 | 6 | 5 | 0 | 0 | 100% | 100% |
 | `unparsable_file` | stable | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
 | `unparsable_base_file` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `unreadable_file` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `schema_version_mismatch` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `unsupported_file_format` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `unresolved_guard_value` | experimental | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
 
-All rules: 341 positives, 283 near misses, 341 true positives, 0 false positives, 0 false negatives.
+All rules: 357 positives, 293 near misses, 357 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 

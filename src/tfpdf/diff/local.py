@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .git import ChangedFile, GitError, _git_lines, show_file
+from .git import ChangedFile, GitError, _git_paths, head_file, read_worktree_file, show_file
 
 
 def staged_terraform_files(repo_dir: str) -> list[ChangedFile]:
@@ -19,20 +19,17 @@ def staged_terragrunt_files(repo_dir: str) -> list[ChangedFile]:
 
 def _staged_files(repo_dir: str, pathspec: str) -> list[ChangedFile]:
     try:
-        paths = _git_lines(repo_dir, "diff", "--cached", "--name-only", "--", pathspec)
+        paths = _git_paths(
+            repo_dir, "diff", "--cached", "--name-only", "-z", "--diff-filter=d", "--", pathspec
+        )
     except GitError as exc:
         raise GitError(f"listing staged files: {exc}") from exc
 
     files: list[ChangedFile] = []
     for p in paths:
         # An empty ref reads the index, not the working tree, preserving selectively staged
-        # contents.
-        head = show_file(repo_dir, "", p)
-        if head is None:
-            continue  # Staged deletions have no content to scan. Without HEAD, remaining staged files are new.
-        files.append(
-            ChangedFile(path=p, head_content=head, base_content=show_file(repo_dir, "HEAD", p))
-        )
+        # contents. Staged deletions are not listed (--diff-filter=d).
+        files.append(head_file(repo_dir, "", p, "HEAD"))
     return files
 
 
@@ -54,24 +51,28 @@ def _uncommitted_files(repo_dir: str, pathspec: str) -> list[ChangedFile]:
     # Collect tracked changes when HEAD exists; untracked-file collection covers an empty
     # repository.
     try:
-        tracked = _git_lines(repo_dir, "diff", "--name-only", "HEAD", "--", pathspec)
+        tracked = _git_paths(
+            repo_dir, "diff", "--name-only", "-z", "--diff-filter=d", "HEAD", "--", pathspec
+        )
     except GitError:
         tracked = []
 
     # Git diff omits untracked files, so collect them separately while respecting .gitignore.
     try:
-        untracked = _git_lines(
-            repo_dir, "ls-files", "--others", "--exclude-standard", "--", pathspec
+        untracked = _git_paths(
+            repo_dir, "ls-files", "-z", "--others", "--exclude-standard", "--", pathspec
         )
     except GitError as exc:
         raise GitError(f"listing untracked files: {exc}") from exc
 
     files: list[ChangedFile] = []
+    root = Path(repo_dir)
     for p in dict.fromkeys(tracked + untracked):
-        try:
-            head = (Path(repo_dir) / p).read_bytes()
-        except OSError:
-            continue  # deleted in the worktree; nothing to scan
+        # Deletions are not listed (--diff-filter=d), so a listed file must be readable.
+        head, reason = read_worktree_file(root, p)
+        if head is None:
+            files.append(ChangedFile(path=p, read_error=reason))
+            continue
         files.append(
             ChangedFile(path=p, head_content=head, base_content=show_file(repo_dir, "HEAD", p))
         )

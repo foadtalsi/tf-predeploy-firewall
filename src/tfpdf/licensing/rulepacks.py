@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .._httpjson import RawResponse, request_raw
+from .signedpack import SignedPackError, verify_online_pack
 
 #: How long a cached pack is used without revalidating. Packs change only when
 #: the provider ships a release, so revalidating each scan would spend a round
@@ -46,6 +47,9 @@ class RulePack:
     from_cache: bool = False
     #: Identifies this pack version.
     etag: str = ""
+    #: The hosted service's signature over the pack, "<key id>:<base64>", checked against the
+    #: keys built into the scanner when downloaded and every time the cached copy is read.
+    signature: str = ""
 
     def reader(self) -> io.BytesIO:
         """Open the pack body as a reader."""
@@ -130,10 +134,17 @@ def _download_rule_pack(
     if not response.body:
         raise RuntimeError("rule pack service returned an empty body")
 
+    signature = response.header("X-Pack-Signature")
+    try:
+        verify_online_pack(provider, response.body, signature)
+    except SignedPackError as exception:
+        # Not loaded: the scan falls back to the cache, or the embedded pack, with a warning.
+        raise RuntimeError(f"rule pack rejected: {exception}") from exception
+
     etag = response.header("ETag")
     if not etag:
         etag = '"' + hashlib.sha256(response.body).hexdigest() + '"'
-    return RulePack(provider=provider, data=response.body, etag=etag)
+    return RulePack(provider=provider, data=response.body, etag=etag, signature=signature)
 
 
 # ---------------------------------------------------------------------------
@@ -198,7 +209,14 @@ def read_cached_pack(dir_: Path, provider: str) -> RulePack | None:
         etag = (dir_ / pack_file_name(provider, ".etag")).read_text()
     except OSError:
         etag = ""
-    return RulePack(provider=provider, data=data, etag=etag.strip())
+    try:
+        signature = (dir_ / pack_file_name(provider, ".sig")).read_text().strip()
+        verify_online_pack(provider, data, signature)
+    except (OSError, SignedPackError):
+        # A cached pack without a valid signature is not used, whoever wrote it: an older
+        # scanner's cache, a damaged file, or one replaced on a shared runner.
+        return None
+    return RulePack(provider=provider, data=data, etag=etag.strip(), signature=signature)
 
 
 def write_cached_pack(dir_: Path, provider: str, p: RulePack) -> None:
@@ -216,6 +234,7 @@ def write_cached_pack(dir_: Path, provider: str, p: RulePack) -> None:
         tmp.unlink(missing_ok=True)
         raise
     (dir_ / pack_file_name(provider, ".etag")).write_text(p.etag)
+    (dir_ / pack_file_name(provider, ".sig")).write_text(p.signature)
 
 
 def cache_fresh(dir_: Path, provider: str) -> bool:

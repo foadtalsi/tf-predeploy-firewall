@@ -13,7 +13,7 @@ from typing import Any
 
 import pytest
 
-from tfpdf import mcp
+from tfpdf import _httpjson, mcp
 
 _BASE = """resource "aws_db_instance" "orders" {
   identifier        = "orders"
@@ -33,6 +33,7 @@ def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
         raise AssertionError("the MCP scan tried to reach the network")
 
     monkeypatch.setattr(urllib.request, "urlopen", refuse)
+    monkeypatch.setattr(_httpjson._OPENER, "open", refuse)
     monkeypatch.delenv("TFPDF_LICENSE_KEY", raising=False)
 
 
@@ -234,3 +235,57 @@ def test_the_installed_command_speaks_mcp_on_stdio() -> None:
     answers = [json.loads(line) for line in process.stdout.splitlines()]
     assert [answer["id"] for answer in answers] == [1, 2]
     assert answers[1]["result"]["structuredContent"]["finding_count"] >= 1
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        ".git/config",
+        ".GIT/config",
+        "nested/.git/hooks/pre-commit",
+        ".gitattributes",
+        ".gitmodules",
+        "notes.txt",
+        "../x.tf",
+    ],
+)
+def test_a_file_git_would_read_or_run_is_refused(path: str) -> None:
+    with pytest.raises(mcp.ToolInputError):
+        mcp.scan_terraform({"files": [{"path": path, "content": "x"}]})
+
+
+def test_a_git_configuration_in_the_files_runs_nothing(tmp_path: Path) -> None:
+    marker = tmp_path / "ran"
+    config = f"[core]\n\tfsmonitor = touch {marker}\n"
+
+    with pytest.raises(mcp.ToolInputError):
+        mcp.scan_terraform(
+            {
+                "files": [
+                    {"path": ".git/config", "content": config},
+                    {"path": "main.tf", "content": 'resource "aws_s3_bucket" "b" {}\n'},
+                ]
+            }
+        )
+
+    assert not marker.exists()
+
+
+@pytest.mark.parametrize("params", [[], "x", 3])
+def test_parameters_that_are_not_an_object_are_refused(params: object) -> None:
+    response = mcp.handle({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": params})
+
+    assert response is not None and response["error"]["code"] == -32602
+
+
+def test_arguments_that_are_not_an_object_are_a_tool_error() -> None:
+    response = mcp.handle(
+        {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "tools/call",
+            "params": {"name": "scan_terraform", "arguments": ["not", "an", "object"]},
+        }
+    )
+
+    assert response is not None and response["result"]["isError"] is True

@@ -688,8 +688,18 @@ The scanner could not analyse this file, or part of it:
 - `unparsable_base_file` (low): the new version was checked, but the
   previous one does not parse, so changes that force a replacement were not
   detected.
-- `unsupported_file_format` (medium): Terraform JSON syntax (`.tf.json`),
-  which this scanner does not analyse.
+- `unreadable_file` (high): a changed file whose content could not be read,
+  such as a symbolic link pointing outside the repository.
+- `schema_version_mismatch` (high): `required_providers` excludes the
+  provider version the schema describes, so unknown-argument and ForceNew
+  findings were not reported. The constraint is part of the change under
+  review, so this is never accepted silently: list the provider under
+  `accept_provider_version_mismatch` in the configuration to accept it.
+- `unsupported_file_format` (high): Terraform JSON syntax (`.tf.json`),
+  which this scanner does not analyse. It blocks like a file that does not
+  parse: otherwise writing a resource as JSON would carry it past every
+  rule. A repository of generated `.tf.json` files can exclude them with
+  `ignore_paths`, a written decision a reviewer can see.
 
 ### Why it matters
 

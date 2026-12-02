@@ -4,7 +4,14 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from .git import ChangedFile, _changed_paths_matching, _validate_refs, _walk, show_file
+from .git import (
+    ChangedFile,
+    _changed_paths_matching,
+    _validate_refs,
+    _walk,
+    _without_base,
+    head_file,
+)
 from .local import _staged_files, _uncommitted_files
 
 TFVARS_PATHSPECS = ("*.tfvars", "*.tfvars.json")
@@ -26,10 +33,7 @@ def changed_tfvars_files(repo_dir: str, base_ref: str, head_ref: str) -> list[Ch
             if p in seen:
                 continue
             seen.add(p)
-            head = show_file(repo_dir, head_ref, p)
-            if head is None:
-                continue  # deleted at head; nothing to scan
-            files.append(ChangedFile(path=p, head_content=head))
+            files.append(head_file(repo_dir, head_ref, p))
     return files
 
 
@@ -59,7 +63,4 @@ def _multi_spec(
 
 def all_tfvars_files(repo_dir: str) -> list[ChangedFile]:
     """Collect all variable files for a full-repository audit."""
-    return [
-        ChangedFile(path=rel, head_content=content)
-        for rel, content in _walk(repo_dir, lambda p: is_tfvars(p.name))
-    ]
+    return _without_base(_walk(repo_dir, lambda p: is_tfvars(p.name)))

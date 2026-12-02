@@ -1,0 +1,10 @@
+# Links leaving the repository: reported, never followed.
+escape_parent.tf: ../../outside.tf
+escape_absolute.tf: /etc/hosts
+nested/escape.tf: ../../../etc/passwd
+deep/a/b/escape.tf: ../../../../secret.tf
+vars.tfvars: ../outside.tfvars
+# Links staying inside: followed like the files they name.
+fixture/locals.tf: ../shared/locals.tf
+fixture/main.tf: ../shared/main.tf
+alias.tf: shared/main.tf

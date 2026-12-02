@@ -14,6 +14,34 @@ from typing import Any
 #: which is a hang waiting to happen in a pipeline.
 DEFAULT_TIMEOUT = 30.0
 
+#: The largest response read, in bytes. The biggest legitimate one is a signed provider pack, a
+#: few megabytes; a larger answer is refused rather than held in memory.
+MAX_RESPONSE_BYTES = 32 * 1024 * 1024
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Refuses every redirect. urllib's default handler follows a 302 to any host and sends the
+    request's headers again, Authorization included: a redirect from the forge or the hosted
+    service would hand the token or the license key to whoever it points at. A 3xx is returned
+    as the answer instead."""
+
+    def redirect_request(self, *arguments: Any, **keywords: Any) -> None:
+        return None
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
+def _open(request: urllib.request.Request, timeout: float) -> Any:
+    return _OPENER.open(request, timeout=timeout)
+
+
+def _read_bounded(response: Any, limit: int) -> bytes:
+    raw = response.read(limit + 1)
+    if len(raw) > limit:
+        raise HTTPError(f"response larger than {limit} bytes, refused")
+    return bytes(raw)
+
 
 class HTTPError(RuntimeError):
     """An HTTP response outside the 2xx range, including its body."""
@@ -49,13 +77,19 @@ def request_raw(
     """Send a request and return its response without interpreting the status code."""
     request = urllib.request.Request(url, data=body, method=method, headers=headers)
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            raw = response.read(max_bytes) if max_bytes is not None else response.read()
+        with _open(request, timeout) as response:
+            raw = (
+                response.read(max_bytes)
+                if max_bytes is not None
+                else _read_bounded(response, MAX_RESPONSE_BYTES)
+            )
             return RawResponse(status=response.status, body=raw, _headers=response.headers)
     except urllib.error.HTTPError as exc:
-        # urllib raises for every non-2xx, 304 included. The status is the
-        # answer here, so it is handed back rather than raised.
-        return RawResponse(status=exc.code, body=exc.read(), _headers=exc.headers)
+        # urllib raises for every non-2xx, 304 included, and for a redirect it was told not to
+        # follow. The status is the answer here, so it is handed back rather than raised.
+        return RawResponse(
+            status=exc.code, body=_read_bounded(exc, MAX_RESPONSE_BYTES), _headers=exc.headers
+        )
     except urllib.error.URLError as exc:
         raise TransportError(f"{method} {url} failed: {exc.reason}") from exc
 
@@ -94,14 +128,13 @@ def _read_json(
     decode: bool = True,
 ) -> Any:
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with _open(request, timeout) as response:
+            raw = _read_bounded(response, MAX_RESPONSE_BYTES)
             if not decode:
-                response.read()
                 return None
-            raw = response.read()
             return json.loads(raw) if raw else None
     except urllib.error.HTTPError as exc:
-        detail = exc.read().decode(errors="replace")
+        detail = exc.read(4096).decode(errors="replace")
         raise HTTPError(f"{method} {url} failed: {exc.code} {exc.reason}: {detail}") from exc
     except urllib.error.URLError as exc:
         raise HTTPError(f"{method} {url} failed: {exc.reason}") from exc

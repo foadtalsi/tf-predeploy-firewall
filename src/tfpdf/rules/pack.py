@@ -180,6 +180,8 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
         "large_blast_radius",
         "unparsable_file",
         "unparsable_base_file",
+        "unreadable_file",
+        "schema_version_mismatch",
         "unsupported_file_format",
     ):
         return None

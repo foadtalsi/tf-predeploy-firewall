@@ -1,0 +1,15 @@
+description: >
+  IAM grants written the other way round (NotAction, NotPrincipal, NotResource in an Allow), and
+  a public principal next to a statement whose Condition used to silence it when the policy
+  could not be evaluated; Deny statements and conditioned principals are the near misses.
+expect:
+  - {rule: iam_wildcard, target: aws_iam_policy.not_action}
+  - {rule: iam_wildcard, target: aws_iam_policy.not_action_not_resource}
+  - {rule: iam_wildcard, target: aws_s3_bucket_policy.not_principal}
+  - {rule: iam_wildcard, target: aws_s3_bucket_policy.condition_elsewhere}
+  - {rule: iam_wildcard, target: aws_iam_policy.not_action_from_variable}
+must_not_report:
+  - {rule: iam_wildcard, target: aws_iam_policy.deny_not_action}
+  - {rule: iam_wildcard, target: aws_s3_bucket_policy.deny_not_principal}
+  - {rule: iam_wildcard, target: aws_s3_bucket_policy.conditioned_public}
+  - {rule: iam_wildcard, target: aws_s3_bucket_policy.conditioned_from_variable}

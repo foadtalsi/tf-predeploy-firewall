@@ -135,24 +135,73 @@ def _finding_view(finding: Finding) -> dict[str, Any]:
     return view
 
 
+#: The files a call may pass. Only Terraform's own: anything else written into the temporary
+#: repository could be read by Git (a .git/config naming a core.fsmonitor command, a
+#: .gitattributes naming a filter) and run with the user's rights.
+_ACCEPTED_SUFFIXES = (".tf", ".tf.json", ".tfvars", ".tfvars.json", ".hcl")
+
+
+def _checked_path(raw: str) -> Path:
+    """A relative path to a Terraform file, with no component Git or the system treats
+    specially. Raise ToolInputError for anything else."""
+    relative = Path(raw)
+    if relative.is_absolute() or not relative.parts:
+        raise ToolInputError(f"file path must be relative and inside the repository: {raw!r}")
+    for part in relative.parts:
+        # Case-folded and stripped of trailing dots and spaces, which some filesystems ignore,
+        # so ".GIT" and ".git." are refused like ".git".
+        if part == "..":
+            raise ToolInputError(f"file path must be relative and inside the repository: {raw!r}")
+        folded = part.casefold().rstrip(". ")
+        if part in ("", ".") or folded.startswith(".git") or "\0" in part:
+            raise ToolInputError(f"file path names a reserved component: {raw!r}")
+    if not relative.name.endswith(_ACCEPTED_SUFFIXES):
+        raise ToolInputError(
+            f"only Terraform files can be passed ({', '.join(_ACCEPTED_SUFFIXES)}): {raw!r}"
+        )
+    return relative
+
+
 def _write_files(root: Path, files: list[dict[str, str]]) -> None:
     for entry in files:
-        relative = Path(entry["path"])
-        if relative.is_absolute() or ".." in relative.parts:
-            raise ToolInputError(
-                f"file path must be relative and inside the repository: {relative}"
-            )
-        target = root / relative
+        target = root / _checked_path(entry["path"])
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(entry["content"], encoding="utf-8")
 
 
+#: Settings that keep Git from running anything a repository or the user's configuration
+#: names: a file system monitor, hooks, attribute filters, signing.
+_SAFE_GIT_CONFIG = (
+    "-c",
+    "core.fsmonitor=false",
+    "-c",
+    "core.hooksPath=/dev/null",
+    "-c",
+    "core.attributesFile=/dev/null",
+    "-c",
+    "commit.gpgsign=false",
+    "-c",
+    "user.email=scan@localhost",
+    "-c",
+    "user.name=scan",
+)
+
+
 def _git(directory: Path, *arguments: str) -> None:
+    environment = {
+        **os.environ,
+        # The system and global configuration files are not read either: they can name the
+        # same commands.
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_GLOBAL": os.devnull,
+        "GIT_TEMPLATE_DIR": "",
+    }
     subprocess.run(
-        ["git", "-c", "user.email=scan@localhost", "-c", "user.name=scan", *arguments],
+        ["git", *_SAFE_GIT_CONFIG, *arguments],
         cwd=directory,
         check=True,
         capture_output=True,
+        env=environment,
     )
 
 
@@ -211,6 +260,8 @@ def _common_argv() -> list[str]:
 
 def scan_terraform(arguments: dict[str, Any]) -> dict[str, Any]:
     """Run one `scan_terraform` call. Raise ToolInputError for arguments it cannot scan."""
+    if not isinstance(arguments, dict):
+        raise ToolInputError("arguments must be an object")
     repo_dir = arguments.get("repo_dir")
     files = _checked_files(arguments.get("files"), "files")
     base_files = _checked_files(arguments.get("base_files"), "base_files")
@@ -246,12 +297,12 @@ def scan_terraform(arguments: dict[str, Any]) -> dict[str, Any]:
         _git(repository, "init", "-q", "-b", "main")
         _write_files(repository, base_files)
         _git(repository, "add", "-A")
-        _git(repository, "commit", "-q", "--allow-empty", "-m", "base")
+        _git(repository, "commit", "-q", "--no-verify", "--allow-empty", "-m", "base")
         for entry in base_files:
-            (repository / entry["path"]).unlink()
+            (repository / _checked_path(entry["path"])).unlink()
         _write_files(repository, files)
         _git(repository, "add", "-A")
-        _git(repository, "commit", "-q", "--allow-empty", "-m", "head")
+        _git(repository, "commit", "-q", "--no-verify", "--allow-empty", "-m", "head")
         result = _scan(
             [
                 "--repo-dir",
@@ -286,6 +337,8 @@ def handle(message: Any) -> dict[str, Any] | None:
 
     if is_notification:
         return None
+    if not isinstance(parameters, dict):
+        return _error(request_id, -32602, "params must be an object")
     if method == "initialize":
         requested = parameters.get("protocolVersion")
         return _response(
@@ -308,7 +361,10 @@ def handle(message: Any) -> dict[str, Any] | None:
         if parameters.get("name") != SCAN_TOOL["name"]:
             return _error(request_id, -32602, f"unknown tool: {parameters.get('name')!r}")
         try:
-            result = scan_terraform(parameters.get("arguments") or {})
+            arguments = parameters.get("arguments") or {}
+            if not isinstance(arguments, dict):
+                raise ToolInputError("arguments must be an object")
+            result = scan_terraform(arguments)
         except (ToolInputError, ConfigError, GitError, subprocess.CalledProcessError) as error:
             return _response(
                 request_id,

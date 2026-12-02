@@ -32,9 +32,14 @@ _POLICY_ATTR_NAMES = frozenset(
 )
 
 #: Action = "*" / "Action": "*" / Action = ["*"], in HCL object syntax or JSON.
-#: NotAction is deliberately absent: it is rare, and its wildcard semantics are
-#: inverted.
 _WILDCARD_ACTION_RE = re.compile(r'"?\bAction"?\s*[:=]\s*(?:\[\s*)?"\*"', re.IGNORECASE)
+
+#: NotAction and NotPrincipal keys. In an Allow statement, NotAction grants every action except
+#: those listed and NotPrincipal grants every principal except those listed: wildcards written
+#: the other way round.
+_NOT_ACTION_RE = re.compile(r'"?\bNotAction"?\s*[:=]', re.IGNORECASE)
+_NOT_PRINCIPAL_RE = re.compile(r'"?\bNotPrincipal"?\s*[:=]', re.IGNORECASE)
+_DENY_RE = re.compile(r'"?\bEffect"?\s*[:=]\s*"Deny"', re.IGNORECASE)
 
 #: Resource = "*", used only to decide whether a wildcard action is an
 #: account-wide grant or merely a broad one.
@@ -103,6 +108,18 @@ def _check_policy_body(
         # A Deny grants nothing: denying every action or every principal is a guardrail.
         allows = str(statement.get("Effect", "Allow")) != "Deny"
 
+        if allows and "NotAction" in statement and action_finding is None:
+            action_finding = _wildcard_action_finding(
+                path,
+                resource,
+                attribute,
+                body,
+                _first_offset(_NOT_ACTION_RE, body),
+                account_wide=_names_wildcard(statement.get("Resource"))
+                or "NotResource" in statement,
+                not_action=True,
+            )
+
         if _names_wildcard(statement.get("Action")):
             if allows and action_finding is None:
                 action_finding = _wildcard_action_finding(
@@ -111,9 +128,20 @@ def _check_policy_body(
                     attribute,
                     body,
                     _nth(action_offsets, statements_with_wildcard_action),
-                    account_wide=_names_wildcard(statement.get("Resource")),
+                    account_wide=_names_wildcard(statement.get("Resource"))
+                    or "NotResource" in statement,
                 )
             statements_with_wildcard_action += 1
+
+        if (
+            allows
+            and "NotPrincipal" in statement
+            and "Condition" not in statement
+            and principal_finding is None
+        ):
+            principal_finding = _wildcard_principal_finding(
+                path, resource, attribute, body, _first_offset(_NOT_PRINCIPAL_RE, body)
+            )
 
         if _is_wildcard_principal(statement.get("Principal")):
             # A condition narrows who the wildcard is, for its own statement only.
@@ -133,34 +161,92 @@ def _check_policy_body(
 def _check_policy_text(
     path: str, resource: Resource, attribute: Attribute, body: str
 ) -> list[Finding]:
-    """Read a policy that cannot be evaluated, such as one built from variables, as text. The
-    effect of a statement is not known here, and a condition anywhere silences the principal
-    check."""
+    """Read a policy that cannot be evaluated, such as one built from variables, as text.
+
+    Each wildcard is judged within the statement holding it, found by its braces: a Deny or a
+    Condition there clears it, and one in another statement does not. A condition anywhere in
+    the policy used to silence the principal check for all of it."""
     findings: list[Finding] = []
 
-    match = _WILDCARD_ACTION_RE.search(body)
-    if match is not None:
-        findings.append(
-            _wildcard_action_finding(
-                path,
-                resource,
-                attribute,
-                body,
-                match.start(),
-                account_wide=_WILDCARD_RESOURCE_RE.search(body) is not None,
-            )
-        )
-
-    if not _CONDITION_RE.search(body):
-        principal_match = _WILDCARD_PRINCIPAL_RE.search(body)
-        if principal_match is not None:
+    for pattern, not_action in ((_WILDCARD_ACTION_RE, False), (_NOT_ACTION_RE, True)):
+        for match in pattern.finditer(body):
+            statement = _enclosing_object(body, match.start())
+            if _DENY_RE.search(statement):
+                continue
             findings.append(
-                _wildcard_principal_finding(
-                    path, resource, attribute, body, principal_match.start()
+                _wildcard_action_finding(
+                    path,
+                    resource,
+                    attribute,
+                    body,
+                    match.start(),
+                    account_wide=_WILDCARD_RESOURCE_RE.search(statement) is not None
+                    or re.search(r'"?\bNotResource"?\s*[:=]', statement) is not None,
+                    not_action=not_action,
                 )
             )
+            break
+        if findings:
+            break
+
+    for pattern in (_WILDCARD_PRINCIPAL_RE, _NOT_PRINCIPAL_RE):
+        principal_found = False
+        for match in pattern.finditer(body):
+            statement = _enclosing_object(body, match.start())
+            if _DENY_RE.search(statement) or _CONDITION_RE.search(statement):
+                continue
+            findings.append(
+                _wildcard_principal_finding(path, resource, attribute, body, match.start())
+            )
+            principal_found = True
+            break
+        if principal_found:
+            break
 
     return findings
+
+
+def _enclosing_object(body: str, offset: int) -> str:
+    """The text of the innermost `{ ... }` holding offset: the policy statement a key belongs
+    to. Braces inside quoted strings are skipped. The whole body when none encloses it."""
+    start = -1
+    depth = 0
+    in_string = False
+    index = offset - 1
+    while index >= 0:
+        character = body[index]
+        if character == '"' and (index == 0 or body[index - 1] != "\\"):
+            in_string = not in_string
+        elif not in_string:
+            if character == "}":
+                depth += 1
+            elif character == "{":
+                if depth == 0:
+                    start = index
+                    break
+                depth -= 1
+        index -= 1
+    if start < 0:
+        return body
+    depth = 0
+    in_string = False
+    for end in range(start, len(body)):
+        character = body[end]
+        if character == '"' and body[end - 1] != "\\":
+            in_string = not in_string
+        elif not in_string:
+            if character == "{":
+                depth += 1
+            elif character == "}":
+                depth -= 1
+                if depth == 0:
+                    return body[start : end + 1]
+    return body[start:]
+
+
+def _first_offset(pattern: re.Pattern[str], body: str) -> int:
+    match = pattern.search(body)
+    return match.start() if match is not None else -1
 
 
 def policy_statements(body: str) -> list[dict[str, Any]] | None:
@@ -250,8 +336,15 @@ def _wildcard_action_finding(
     offset: int,
     *,
     account_wide: bool,
+    not_action: bool = False,
 ) -> Finding:
-    if account_wide:
+    if not_action:
+        detail = (
+            f"the IAM policy on {resource.address()} allows NotAction — every action except "
+            "the few it lists, including the IAM calls that would let a holder grant itself "
+            "anything else" + (", on every resource" if account_wide else "")
+        )
+    elif account_wide:
         detail = (
             f'the IAM policy on {resource.address()} grants Action "*" on Resource "*" — '
             "this is unrestricted administrator access to the account, which is almost "

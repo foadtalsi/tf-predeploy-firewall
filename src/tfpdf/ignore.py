@@ -8,6 +8,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from functools import lru_cache
 
+from .hcl.lexer import Lexer
 from .report.finding import Category, Finding
 
 DIRECTIVE_PREFIX = "tf-firewall-ignore:"
@@ -17,17 +18,28 @@ _ALL = "all"
 
 
 def parse_comments(source: bytes) -> dict[int, set[str]]:
-    """Map one-based source lines to categories suppressed by inline directives."""
+    """Map one-based source lines to categories suppressed by inline directives.
+
+    Directives are read from the comments the HCL lexer finds, never from raw lines: a `#`
+    inside a string or a heredoc is not a comment, and reading it as one let a value such as
+    `password = "hunter2#tf-firewall-ignore: all,"` suppress its own finding.
+    """
     out: dict[int, set[str]] = {}
-    text = source.decode("utf-8", errors="replace")
-    for line_num, line in enumerate(text.split("\n"), start=1):
-        index = line.find("#")
-        if index < 0:
+    lexer = Lexer(source)
+    lexer.tokens()
+    for comment in lexer.comments:
+        text = comment.text
+        if text.startswith("#"):
+            body = text[1:]
+        elif text.startswith("//"):
+            body = text[2:]
+        else:
+            continue  # block comments carry no directive
+        body = body.strip()
+        if not body.startswith(DIRECTIVE_PREFIX):
             continue
-        comment = line[index + 1 :].strip()
-        if not comment.startswith(DIRECTIVE_PREFIX):
-            continue
-        cats = _parse_category_list(comment[len(DIRECTIVE_PREFIX) :])
+        cats = _parse_category_list(body[len(DIRECTIVE_PREFIX) :])
+        line_num = comment.range.start.line
         # Suppress this line and the next so directives can sit above an attribute.
         for n in (line_num, line_num + 1):
             out.setdefault(n, set()).update(cats)

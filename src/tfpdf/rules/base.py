@@ -51,6 +51,12 @@ class RunOptions:
     #: Categories to suppress across all files.
     global_ignore: list[Category | str] = field(default_factory=list)
 
+    #: Providers whose required_providers constraint may exclude the loaded schema version.
+    #: For them, unknown-argument and ForceNew findings judged against that schema are dropped
+    #: with a note; for every other provider, the dropped findings are reported as a blocking
+    #: incomplete_analysis finding, since the constraint is a file the pull request can change.
+    accept_provider_version_mismatch: list[str] = field(default_factory=list)
+
     #: The checkout root. When set, each scanned file's whole directory is read
     #: to build a scope for resolving `var.x` and `local.y` — Terraform scopes
     #: those per directory, not per file, so a local declared in locals.tf has

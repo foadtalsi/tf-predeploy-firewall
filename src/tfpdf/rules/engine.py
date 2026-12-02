@@ -130,6 +130,10 @@ class ScopeCache:
         for entry in entries:
             if entry.is_dir() or entry.suffix != ".tf":
                 continue
+            # A sibling linked to a file outside the repository is not read: its content would
+            # reach the report through any value or parse error quoting it.
+            if not entry.resolve().is_relative_to(repository_root):
+                continue
             try:
                 sources_by_path[str(Path(directory) / entry.name)] = entry.read_bytes()
             except OSError:
@@ -175,6 +179,10 @@ def run(
     )
 
     for changed_file in files:
+        if changed_file.read_error:
+            findings.append(incomplete.unreadable_file(changed_file.path, changed_file.read_error))
+            continue
+
         # Collect inline ignore directives from the head revision source.
         inline_by_file[changed_file.path] = ignore.parse_comments(changed_file.head_content)
 
@@ -193,6 +201,9 @@ def run(
             )
         except HCLParseError as parse_error:
             findings.append(incomplete.unparsable_file(changed_file.path, parse_error))
+            continue
+        except RecursionError:
+            findings.append(incomplete.too_complex_file(changed_file.path))
             continue
 
         base_resources_by_address: dict[str, Resource] = {}
@@ -255,7 +266,11 @@ def run(
         adjust_severity_against_the_cloud(findings)
 
     notes = drop_findings_the_pinned_provider_contradicts(
-        findings, constraints_by_file, knowledge_base, schema_provider_by_resource
+        findings,
+        constraints_by_file,
+        knowledge_base,
+        schema_provider_by_resource,
+        accepted=frozenset(options.accept_provider_version_mismatch),
     )
 
     if unchecked_resources_by_type:
@@ -296,9 +311,15 @@ def drop_findings_the_pinned_provider_contradicts(
     constraints_by_file: dict[str, dict[str, str]],
     knowledge_base: KnowledgeBase | None,
     schema_provider_by_resource: dict[tuple[str, str], str] | None = None,
+    accepted: frozenset[str] = frozenset(),
 ) -> list[str]:
     """Remove schema claims incompatible with pinned provider versions and return explanatory
     warnings.
+
+    The constraint is read from the scanned files, which the pull request itself can change.
+    So the removal is never silent: unless the configuration accepts the mismatch for that
+    provider, each provider and constraint whose findings were removed gets a blocking
+    incomplete_analysis finding in the report.
     """
     if knowledge_base is None:
         return []
@@ -306,7 +327,7 @@ def drop_findings_the_pinned_provider_contradicts(
     if not versions_by_provider:
         return []
 
-    silenced: dict[tuple[str, str, str], None] = {}
+    silenced: dict[tuple[str, str, str], list[Finding]] = {}
     retained_findings: list[Finding] = []
     for finding in findings:
         provider = _provider_the_finding_judges(finding, schema_provider_by_resource or {})
@@ -318,11 +339,21 @@ def drop_findings_the_pinned_provider_contradicts(
             and schema_version
             and not providerversion.allows(constraint, schema_version)
         ):
-            silenced[(provider, constraint, schema_version)] = None
+            silenced.setdefault((provider, constraint, schema_version), []).append(finding)
             continue
         retained_findings.append(finding)
 
-    if len(retained_findings) != len(findings):
+    for (provider, constraint, version), dropped in silenced.items():
+        if provider in accepted:
+            continue
+        first = min(dropped, key=lambda finding: (finding.file, finding.line))
+        retained_findings.append(
+            incomplete.schema_version_mismatch(
+                first.file, provider, constraint, version, len(dropped)
+            )
+        )
+
+    if silenced:
         findings[:] = retained_findings
 
     return [
@@ -330,6 +361,12 @@ def drop_findings_the_pinned_provider_contradicts(
         f"carries is {version}. Attribute and ForceNew findings for {provider} were "
         "dropped rather than judged against a version you do not use — every other "
         "rule still ran."
+        + (
+            ""
+            if provider in accepted
+            else " This is reported as a blocking finding: add the provider to "
+            "accept_provider_version_mismatch in the configuration to accept it."
+        )
         for provider, constraint, version in silenced
     ]
 

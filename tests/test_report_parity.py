@@ -152,8 +152,19 @@ def test_code_quality_escapes_html_the_way_go_does() -> None:
     assert "—" in out, "non-ASCII stays raw UTF-8, as Go emits it"
 
 
+#: The one deliberate difference from the Go reports: text from the change under review is
+#: escaped before it reaches a Markdown table or a review comment, so `&`, `<` and `>` in a
+#: message are written as entities. The oracle message holding them is compared escaped.
+_UNESCAPED_ORACLE_MESSAGE = "(a & b < c > d)"
+_ESCAPED_ORACLE_MESSAGE = "(a &amp; b &lt; c &gt; d)"
+
+
+def _escaped(oracle: str) -> str:
+    return oracle.replace(_UNESCAPED_ORACLE_MESSAGE, _ESCAPED_ORACLE_MESSAGE)
+
+
 def test_markdown_matches_the_go_implementation() -> None:
-    want = (ORACLES / "oracle_markdown.md").read_text(encoding="utf-8")
+    want = _escaped((ORACLES / "oracle_markdown.md").read_text(encoding="utf-8"))
     assert render_markdown(_oracle_findings(), Severity.HIGH, True) == want
 
 
@@ -170,7 +181,7 @@ def test_review_bodies_match_the_go_implementation() -> None:
         parts.append("--- gitlab\n")
         parts.append(gitlab_suggestion_body(f))
 
-    want = (ORACLES / "oracle_review.txt").read_text(encoding="utf-8")
+    want = _escaped((ORACLES / "oracle_review.txt").read_text(encoding="utf-8"))
     assert "".join(parts) == want
 
 

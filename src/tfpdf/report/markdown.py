@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from . import sanitize
 from .coverage import UncheckedResources, render_unchecked_markdown
 from .finding import Finding, Severity
 from .ruledocs import category_display
@@ -75,9 +76,11 @@ def render_markdown(
         sections.append("|---|---|---|---|---|---|\n")
         for finding in active:
             sections.append(
-                f"| {SEVERITY_EMOJI.get(finding.severity, '')} {finding.severity} | `{finding.file}` | "
+                f"| {SEVERITY_EMOJI.get(finding.severity, '')} {finding.severity} | "
+                f"{sanitize.markdown_code(finding.file)} | "
                 f"{finding.line} | {category_display(finding.category)} | {resource_cell(finding)} | "
-                f"{finding.message}{ADVISORY_NOTE if finding.advisory else ''} |\n"
+                f"{sanitize.markdown_cell(finding.message)}"
+                f"{ADVISORY_NOTE if finding.advisory else ''} |\n"
             )
 
     _render_suggestions(sections, active)
@@ -103,9 +106,11 @@ def _render_waivers(sections: list[str], waived: list[Finding]) -> None:
     sections.append("|---|---|---|---|---|---|---|\n")
     for finding in waived:
         sections.append(
-            f"| {SEVERITY_EMOJI.get(finding.severity, '')} {finding.severity} | `{finding.file}` | "
+            f"| {SEVERITY_EMOJI.get(finding.severity, '')} {finding.severity} | "
+            f"{sanitize.markdown_code(finding.file)} | "
             f"{finding.line} | {category_display(finding.category)} | {resource_cell(finding)} | "
-            f"{finding.message} | {finding.waiver_note} |\n"
+            f"{sanitize.markdown_cell(finding.message)} | "
+            f"{sanitize.markdown_cell(finding.waiver_note)} |\n"
         )
     sections.append("\n</details>\n")
 
@@ -113,8 +118,8 @@ def _render_waivers(sections: list[str], waived: list[Finding]) -> None:
 def resource_cell(f: Finding) -> str:
     """Render a resource address, linking its type to provider documentation when available."""
     if not f.doc_url:
-        return "`" + f.resource + "`"
-    return f"[`{f.resource}`]({f.doc_url})"
+        return sanitize.markdown_code(f.resource)
+    return f"[{sanitize.markdown_code(f.resource)}]({f.doc_url})"
 
 
 def _render_suggestions(sections: list[str], sorted_findings: list[Finding]) -> None:
@@ -126,9 +131,11 @@ def _render_suggestions(sections: list[str], sorted_findings: list[Finding]) -> 
     for finding in sorted_findings:
         if not finding.suggestion:
             continue
+        fence = sanitize.fence_for(finding.suggestion)
         sections.append(
-            f"<details><summary><code>{finding.resource}</code> ({finding.file}:{finding.line})</summary>"
-            f"\n\n```hcl\n{finding.suggestion}\n```\n\n</details>\n\n"
+            f"<details><summary><code>{sanitize.html_text(finding.resource)}</code> "
+            f"({sanitize.html_text(finding.file)}:{finding.line})</summary>"
+            f"\n\n{fence}hcl\n{finding.suggestion}\n{fence}\n\n</details>\n\n"
         )
 
 

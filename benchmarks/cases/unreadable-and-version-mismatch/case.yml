@@ -1,0 +1,25 @@
+description: >
+  Symbolic links leaving the repository, which are reported and not followed, and links staying
+  inside it, which are read as the files they name; and Cloudflare v4 constraints that exclude
+  the schema version, whose dropped findings are reported rather than hidden, next to a
+  constraint the schema satisfies, a v4 directory with nothing to drop, and a commented-out
+  constraint, which is no constraint at all.
+expect:
+  - {rule: unreadable_file, target: file:escape_parent.tf}
+  - {rule: unreadable_file, target: file:escape_absolute.tf}
+  - {rule: unreadable_file, target: file:nested/escape.tf}
+  - {rule: unreadable_file, target: file:deep/a/b/escape.tf}
+  - {rule: unreadable_file, target: file:vars.tfvars}
+  - {rule: schema_version_mismatch, target: file:v4_a/main.tf}
+  - {rule: schema_version_mismatch, target: file:v4_b/main.tf}
+  - {rule: schema_version_mismatch, target: file:v4_c/main.tf}
+  - {rule: schema_version_mismatch, target: file:v4_d/main.tf}
+  - {rule: schema_version_mismatch, target: file:v4_e/main.tf}
+  - {rule: unknown_attribute, target: cloudflare_zone.z}
+must_not_report:
+  - {rule: unreadable_file, target: file:fixture/locals.tf}
+  - {rule: unreadable_file, target: file:fixture/main.tf}
+  - {rule: unreadable_file, target: file:alias.tf}
+  - {rule: schema_version_mismatch, target: file:v5/main.tf}
+  - {rule: schema_version_mismatch, target: file:v4_clean/main.tf}
+  - {rule: schema_version_mismatch, target: file:commented/main.tf}

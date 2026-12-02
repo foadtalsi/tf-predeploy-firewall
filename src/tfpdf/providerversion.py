@@ -5,13 +5,12 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from .hcl import STRING, Value, parse_config
+
 # A missing comparison operator means equality, as in Terraform's "3.1.0" constraint.
 _TERM = re.compile(r"^\s*(>=|<=|!=|~>|>|<|=)?\s*v?([0-9]+(?:\.[0-9]+)*)\s*$")
 
 # Match both provider object declarations and legacy name = "version" declarations.
-_ENTRY_BLOCK = re.compile(r"([a-z][a-z0-9_-]*)\s*=\s*\{(.*?)\}", re.DOTALL)
-_ENTRY_SHORT = re.compile(r'([a-z][a-z0-9_-]*)\s*=\s*"([^"]*)"')
-_VERSION_IN_ENTRY = re.compile(r'version\s*=\s*"([^"]*)"')
 
 
 def parse_version(text: str) -> tuple[int, ...]:
@@ -85,40 +84,47 @@ def allows(constraint: str, version: str) -> bool:
 
 
 def constraints_in(source: bytes) -> dict[str, str]:
-    """Return required_providers constraints keyed by local provider name."""
-    text = source.decode("utf-8", errors="replace")
+    """Return required_providers constraints keyed by local provider name.
+
+    Read with the HCL parser, from `terraform { required_providers { ... } }` blocks only. A
+    regular expression over the text also read comments, so a single commented line such as
+    `# required_providers { aws = { version = "< 0.0.1" } }` made the pack look incompatible and
+    switched the schema checks off. A file that does not parse gives no constraint.
+    """
+    try:
+        file, diagnostics = parse_config(source)
+    except RecursionError:
+        return {}
+    if diagnostics.has_errors():
+        return {}
     found: dict[str, str] = {}
-    index = 0
-    while True:
-        start = text.find("required_providers", index)
-        if start < 0:
-            return found
-        open_index = text.find("{", start)
-        if open_index < 0:
-            return found
-        depth = 0
-        end = open_index
-        for position in range(open_index, len(text)):
-            if text[position] == "{":
-                depth += 1
-            elif text[position] == "}":
-                depth -= 1
-                if depth == 0:
-                    end = position
-                    break
-        else:
-            return found
-        body = text[open_index + 1 : end]
-        for match in _ENTRY_BLOCK.finditer(body):
-            version = _VERSION_IN_ENTRY.search(match.group(2))
-            if version is not None:
-                found.setdefault(match.group(1), version.group(1))
-        # Exclude object bodies from shorthand matching so version is not mistaken for a
-        # provider name.
-        without_blocks = _ENTRY_BLOCK.sub("", body)
-        for match in _ENTRY_SHORT.finditer(without_blocks):
-            found.setdefault(match.group(1), match.group(2))
-        index = end + 1
+    for block in file.body.blocks:
+        if block.type != "terraform":
+            continue
+        for required in block.body.blocks:
+            if required.type != "required_providers":
+                continue
+            for name, attribute in required.body.attributes.items():
+                value, value_diagnostics = attribute.expr.value(None)
+                if value_diagnostics.has_errors() or value.is_null():
+                    continue
+                version = _version_of(value)
+                if version:
+                    found.setdefault(name, version)
+    return found
+
+
+def _version_of(value: Value) -> str:
+    """The version constraint of a required_providers entry: `{ version = "..." }` or the older
+    shorthand `aws = "~> 5.0"`."""
+    if value.type is STRING:
+        return value.as_string()
+    if not (value.type.is_object_type() or value.type.is_map_type()):
+        return ""
+    version = value.as_value_map().get("version")
+    if version is None or version.type is not STRING or version.is_null():
+        return ""
+    return version.as_string()
 
 
 def provider_of(resource_type: str) -> str:

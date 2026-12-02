@@ -311,12 +311,21 @@ def test_every_git_call_disarms_the_ownership_guard() -> None:
         gitmod._git("/un/depot", "rev-parse", "HEAD")
 
     argv = run.call_args[0][0]
-    assert argv[:4] == ["git", "-c", "safe.directory=*", "-C"], (
+    assert argv[:3] == ["git", "-c", "safe.directory=*"], (
         "pass the override with -c; build-time global config is lost when "
         "GitHub replaces HOME at runtime"
     )
-    assert argv[4] == "/un/depot"
-    assert argv[5:] == ["rev-parse", "HEAD"]
+    directory = argv.index("-C")
+    assert argv[directory + 1] == "/un/depot"
+    assert argv[directory + 2 :] == ["rev-parse", "HEAD"]
+    # Nothing the scanned repository's configuration names may run.
+    overrides = argv[1:directory]
+    for setting in (
+        "core.fsmonitor=false",
+        "core.hooksPath=/dev/null",
+        "core.attributesFile=/dev/null",
+    ):
+        assert setting in overrides
 
 
 def test_an_ownership_refusal_is_reported_as_itself(tmp_path) -> None:

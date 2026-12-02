@@ -148,6 +148,18 @@ def prepare_offline_mode(arguments: argparse.Namespace) -> str:
         return ""
     if arguments.autofix:
         return "--autofix needs the hosted service and cannot run with --pack-file"
+    if arguments.cloud_read_access:
+        return (
+            "--cloud-read-access calls the AWS APIs and cannot run with --pack-file, which "
+            "promises a scan with no network access"
+        )
+    if arguments.post_comment:
+        _warn(
+            "--pack-file: no pull request comment is posted, since posting one is a network "
+            "call; write the report with --format or --sarif-output and publish it from the "
+            "pipeline"
+        )
+        arguments.post_comment = False
     if arguments.license_key:
         _warn(
             "--pack-file: the license key is ignored, and this scan makes no call to the "
@@ -328,6 +340,7 @@ def collect_findings(arguments: argparse.Namespace, config: Config) -> Collected
         ruleset,
         rules.RunOptions(
             global_ignore=list(config.ignore_rules),
+            accept_provider_version_mismatch=list(config.accept_provider_version_mismatch),
             # Lets the engine read each scanned file's directory to resolve
             # `var.x` and `local.y` — a credential one indirection away is the
             # common case, not the exotic one.

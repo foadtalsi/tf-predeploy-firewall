@@ -18,6 +18,7 @@ from tfpdf.licensing import (
     cache_fresh,
     new_client,
     pack_file_name,
+    signedpack,
 )
 
 # --- client.go ---------------------------------------------------------------
@@ -164,10 +165,27 @@ def test_get_waivers_unauthorized() -> None:
 # --- rulepacks.go ------------------------------------------------------------
 
 
+_ed25519 = pytest.importorskip("cryptography.hazmat.primitives.asymmetric.ed25519")
+_serialization = pytest.importorskip("cryptography.hazmat.primitives.serialization")
+_TEST_KEY = _ed25519.Ed25519PrivateKey.generate()
+
+
+def _signed(provider: str, body: bytes) -> str:
+    """The X-Pack-Signature the hosted service would send, from a key trusted only in tests."""
+    import base64
+
+    signature = _TEST_KEY.sign(signedpack.online_signed_bytes(provider, body))
+    return "test-key:" + base64.b64encode(signature).decode()
+
+
 @pytest.fixture
 def isolated_cache(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    """Isolate pack caches in temporary directories."""
+    """Isolate pack caches in temporary directories, and trust the test signing key."""
     monkeypatch.setenv("TFPDF_CACHE_DIR", str(tmp_path))
+    public = _TEST_KEY.public_key().public_bytes(
+        _serialization.Encoding.Raw, _serialization.PublicFormat.Raw
+    )
+    monkeypatch.setattr(signedpack, "TRUSTED_PACK_KEYS", {"test-key": public.hex()})
     return tmp_path / "rulepacks"
 
 
@@ -176,6 +194,7 @@ def _seed_cache(dir_: Path, provider: str, body: str, etag: str, age_seconds: fl
     pack_path = dir_ / pack_file_name(provider, ".pack.gz")
     pack_path.write_bytes(body.encode())
     (dir_ / pack_file_name(provider, ".etag")).write_text(etag)
+    (dir_ / pack_file_name(provider, ".sig")).write_text(_signed(provider, body.encode()))
     when = time.time() - age_seconds
     os.utime(pack_path, (when, when))
 
@@ -183,7 +202,10 @@ def _seed_cache(dir_: Path, provider: str, body: str, etag: str, age_seconds: fl
 def test_fetch_rule_pack_downloads_and_caches(isolated_cache: Path) -> None:
     def handler(r: Request) -> Response:
         assert r.headers["Authorization"] == "Bearer test-key"
-        return Response(raw=b"PACKBODY", headers={"ETag": '"v1"'})
+        return Response(
+            raw=b"PACKBODY",
+            headers={"ETag": '"v1"', "X-Pack-Signature": _signed("aws", b"PACKBODY")},
+        )
 
     with StubServer(handler) as srv:
         client = new_client("test-key", srv.url)
@@ -265,10 +287,41 @@ def test_fetch_rule_pack_empty_body_is_rejected(isolated_cache: Path) -> None:
 
 def test_fetch_rule_pack_synthesises_etag_when_absent(isolated_cache: Path) -> None:
     """Give packs without an ETag a stable identity for later revalidation."""
-    with StubServer(lambda r: Response(raw=b"PACKBODY")) as srv:
+    with StubServer(
+        lambda r: Response(
+            raw=b"PACKBODY", headers={"X-Pack-Signature": _signed("aws", b"PACKBODY")}
+        )
+    ) as srv:
         pack, exception = new_client("test-key", srv.url).fetch_rule_pack("aws")
     assert exception is None
     assert pack is not None and pack.etag
+
+
+@pytest.mark.parametrize(
+    "signature",
+    ["", "test-key:" + "A" * 88, "other-key:" + "A" * 88, "not even a signature"],
+)
+def test_an_unsigned_or_forged_pack_is_not_loaded(isolated_cache: Path, signature: str) -> None:
+    """A pack is loaded only with the hosted service's signature: TLS alone, or a proxy on the
+    path, must not decide what the scan detects."""
+    headers = {"X-Pack-Signature": signature} if signature else {}
+    with StubServer(lambda r: Response(raw=b"PACKBODY", headers=headers)) as srv:
+        pack, exception = new_client("test-key", srv.url).fetch_rule_pack("aws")
+
+    assert pack is None
+    assert exception is not None and "rejected" in str(exception)
+    assert not (isolated_cache / "aws.pack.gz").exists(), "nothing unsigned is cached"
+
+
+def test_a_cached_pack_changed_on_disk_is_not_used(isolated_cache: Path) -> None:
+    _seed_cache(isolated_cache, "aws", "CACHEDBODY", '"v1"', 0)
+    (isolated_cache / "aws.pack.gz").write_bytes(b"REPLACED-BY-SOMEONE-ELSE")
+
+    with StubServer(lambda r: Response(status=500, raw=b"boom")) as srv:
+        pack, exception = new_client("test-key", srv.url).fetch_rule_pack("aws")
+
+    assert pack is None
+    assert exception is not None
 
 
 @pytest.mark.parametrize("provider", ["../../etc/passwd", "aws/../..", "", "AWS"])

@@ -74,12 +74,33 @@ _KEYWORD_VALUES = {
 }
 
 
+#: How deeply blocks, expressions and unary operators may nest. Real configurations stay far
+#: below it (a Kubernetes affinity is about ten levels); a file past it is rejected with a parse
+#: error, which the scan reports as a finding. Without a limit, a few hundred nested brackets
+#: exhausted Python's recursion and either crashed the scan or skipped the file.
+MAX_NESTING = 32
+
+
+class NestingTooDeepError(Exception):
+    """Raised past MAX_NESTING, and turned into a diagnostic by parse_config."""
+
+    def __init__(self, token: Token) -> None:
+        super().__init__("nesting too deep")
+        self.token = token
+
+
 class Parser:
     def __init__(self, tokens: list[Token], filename: str) -> None:
         self.toks = tokens
         self.filename = filename
         self.i = 0
         self.diags = Diagnostics()
+        self.depth = 0
+
+    def _enter(self) -> None:
+        self.depth += 1
+        if self.depth > MAX_NESTING:
+            raise NestingTooDeepError(self._peek())
 
     # --- token cursor -----------------------------------------------------
 
@@ -119,6 +140,13 @@ class Parser:
     # --- bodies -----------------------------------------------------------
 
     def parse_body(self, end: T = T.EOF) -> Body:
+        self._enter()
+        try:
+            return self._parse_body(end)
+        finally:
+            self.depth -= 1
+
+    def _parse_body(self, end: T) -> Body:
         body = Body(src_range=self._here())
         start_pos = self._peek().range.start
         while True:
@@ -281,7 +309,11 @@ class Parser:
     # --- expressions ------------------------------------------------------
 
     def parse_expression(self) -> Expression:
-        return self._parse_conditional()
+        self._enter()
+        try:
+            return self._parse_conditional()
+        finally:
+            self.depth -= 1
 
     def _parse_conditional(self) -> Expression:
         cond = self._parse_binary(0)
@@ -323,7 +355,11 @@ class Parser:
     def _parse_unary(self) -> Expression:
         if self._check(T.BANG, T.MINUS):
             op_tok = self._next()
-            operand = self._parse_unary()
+            self._enter()
+            try:
+                operand = self._parse_unary()
+            finally:
+                self.depth -= 1
             op = "!" if op_tok.type is T.BANG else "-"
             return UnaryOpExpr(op=op, operand=operand, range=op_tok.range.merge(operand.range))
         return self._parse_postfix()
@@ -696,7 +732,18 @@ def parse_config(
     lexer = Lexer(raw, filename, start)
     tokens = lexer.tokens()
     p = Parser(tokens, filename)
-    body = p.parse_body(end=T.EOF)
+    try:
+        body = p.parse_body(end=T.EOF)
+    except NestingTooDeepError as too_deep:
+        body = Body(src_range=too_deep.token.range)
+        p.diags.append(
+            Diagnostic(
+                Severity.ERROR,
+                "Nesting too deep",
+                f"Blocks and expressions are nested more than {MAX_NESTING} levels deep.",
+                too_deep.token.range,
+            )
+        )
     diagnostics = Diagnostics(lexer.diags)
     diagnostics.extend(p.diags)
     return File(body=body, source=raw, filename=filename), diagnostics
