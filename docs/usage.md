@@ -93,6 +93,14 @@ resources: a repository on v4 should pin `version = "~> 4.0"`. A constraint such
 `>= 4.0` allows v5, so `terraform init` installs v5 and v4 arguments are reported, as
 Terraform itself would reject them.
 
+The constraint is part of the change under review, so dropping those findings is never silent:
+the scan reports a `schema_version_mismatch` finding, which blocks. When the version is right,
+for a repository that stays on Cloudflare v4 for instance, accept it in the configuration:
+
+```yaml
+accept_provider_version_mismatch: [cloudflare]
+```
+
 ## Scans without network access
 
 A paid plan normally downloads its extended packs over HTTPS during the scan. In an isolated
@@ -114,10 +122,11 @@ Repeat `--pack-file` for each provider (`aws`, `azurerm`, `google`, `google-beta
 
 With `--pack-file`, the scan makes no call to the hosted service. A license key is ignored
 (with a warning), so there is no usage reporting, no waivers and no history, and `--autofix` is
-refused. The only network calls left are the ones you ask for: posting a pull request comment
-to your own forge, and `--cloud-read-access` reading your own cloud account. Pass
-`--post-comment=false` and leave cloud read access off for a scan that opens no connection at
-all.
+refused.
+
+Offline means no network at all: `--cloud-read-access` is refused with `--pack-file`, and no
+pull request comment is posted. Write the report with `--format` or `--sarif-output` and
+publish it from the pipeline.
 
 Each file is signed with Ed25519 by the hosted service, and the scanner checks the signature
 against the public keys built into it before using anything in the file. The signature covers

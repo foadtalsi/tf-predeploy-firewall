@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| Unreleased | | Security hardening: hostile file names, MCP, ignore and constraint bypasses, signed online packs |
 | v1.7.0 | 2026-12-02 | Kubernetes, Helm and Cloudflare packs and rules; nested arguments checked at every depth and inside objects |
 | v1.6.0 | 2026-11-29 | Contextual severity, 12 production rules, far fewer false positives, offline signed packs, EU or own-model auto-fix, MCP server |
 | v1.5.1 | 2026-11-26 | Credentials in provider blocks, fewer credential false positives, nested attribute checks |
@@ -15,6 +16,48 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.3.1 | 2026-09-19 | Patch release; see below |
 | v1.3.0 | 2026-09-13 | See below |
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
+
+## [Unreleased]
+
+### Security
+
+- Changed files are listed NUL-separated. A file whose name Git quotes (`é.tf`, a tab, a
+  quote, a backslash) was skipped without a word, so a pull request could carry anything past
+  the scan by naming its file that way.
+- A changed file that cannot be read, a symbolic link pointing outside the repository, and a
+  file nested past the parser's limit are reported as `incomplete_analysis` (`unreadable_file`,
+  `unparsable_file`) and block. Links that stay inside the repository are read as the files
+  they name. A failure in a variable or Terragrunt file is a finding, never only a warning.
+- The MCP server refuses any path with a `.git` component and accepts Terraform files only;
+  Git runs with its file system monitor, hooks and attribute files switched off, there and in
+  the diff readers. A `.git/config` passed to `scan_terraform` could run a command.
+- `tf-firewall-ignore` directives are read from comments only. One inside a string or a
+  heredoc suppressed findings.
+- `required_providers` is read with the HCL parser, so a commented-out constraint is no
+  constraint. A constraint that excludes the schema's version no longer drops the
+  unknown-argument and ForceNew findings silently: it is reported as
+  `schema_version_mismatch` (high), unless the configuration lists the provider under
+  `accept_provider_version_mismatch`.
+- Online provider packs must carry the hosted service's Ed25519 signature
+  (`X-Pack-Signature`), checked when downloaded and every time the cached copy is read. An
+  unsigned or modified pack is not loaded; the embedded pack is used instead.
+- HTTP redirects are never followed, so a token or license key is never resent to another
+  host, and responses are bounded.
+- `--pack-file` refuses `--cloud-read-access` and posts no comment: offline means no network.
+- Text from the change (file names, addresses, messages, suggestions) is escaped in Markdown
+  tables, code fences and the terminal.
+- The configuration file is validated strictly: unknown keys and values of the wrong type are
+  refused. `categories: credential` (a string) used to mean every category.
+- Baselines are written atomically, readable by their owner only, without finding messages,
+  and a malformed one is refused.
+
+### Changed
+
+- `.tf.json` files block (`unsupported_file_format` is high). Exclude generated ones with
+  `ignore_paths`.
+- `iam_wildcard` judges each statement of a policy it cannot evaluate on its own, so a
+  `Condition` in one statement no longer hides a public principal in another, and reports
+  `NotAction`, `NotResource` and `NotPrincipal` in an `Allow`.
 
 ## [v1.7.0] — 2026-12-02
 
