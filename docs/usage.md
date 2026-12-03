@@ -275,7 +275,7 @@ Add this to `.pre-commit-config.yaml`:
 ```yaml
 repos:
   - repo: https://github.com/foadtalsi/tf-predeploy-firewall
-    rev: v1.9.0
+    rev: v1.9.1
     hooks:
       - id: tf-predeploy-firewall
 ```

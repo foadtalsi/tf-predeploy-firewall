@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| v1.9.1 | 2026-12-03 | Examples and tests no longer block; secrets judged by value; whole policies read; HCL for-expression newlines |
 | v1.9.0 | 2026-12-03 | Values from `terraform.tfvars`, `*.auto.tfvars` and local module calls; fuzzed readers |
 | v1.8.0 | 2026-12-02 | Security hardening: hostile file names, MCP, ignore and constraint bypasses, signed online packs |
 | v1.7.0 | 2026-12-02 | Kubernetes, Helm and Cloudflare packs and rules; nested arguments checked at every depth and inside objects |
@@ -18,7 +19,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.3.0 | 2026-09-13 | See below |
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
 
-## [Unreleased]
+## [v1.9.1] — 2026-12-03
 
 ### Fixed
 
