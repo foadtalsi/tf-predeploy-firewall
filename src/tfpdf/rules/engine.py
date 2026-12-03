@@ -554,6 +554,7 @@ def findings_through_module_calls(
                 if key in seen:
                     continue
                 seen.add(key)
+                finding.value_set_in = call.caller_path
                 if call.location not in finding.message:
                     finding.message = (
                         f"{finding.message} (with the values {call.label} passes in "

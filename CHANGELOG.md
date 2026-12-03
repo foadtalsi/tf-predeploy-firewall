@@ -18,6 +18,41 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.3.0 | 2026-09-13 | See below |
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
 
+## [Unreleased]
+
+### Fixed
+
+- Valid HCL is no longer reported as unparsable when a `{ for … }` expression breaks a line
+  after `in`, `:` or `=>`, or inside a conditional. Newlines inside a for expression are
+  whitespace, as in Terraform. Every `.tf` file in 66 public module repositories now parses.
+- Example and test code no longer blocks a merge on a password written for the example. A
+  credential found by its attribute name alone is lowered to low under `examples/`, `tests/`
+  and the other non-production paths, and so is a finding in a module's own code when the
+  value it judges was passed by an example's or a test's `module` block. A key in a recognized
+  format (AKIA…, PEM, JWT, GitHub token) keeps its severity wherever it sits. `_example/` and
+  `_examples/` join the default non-production paths.
+- `hardcoded_credential` looks at the value, not only the name: a setting word such as
+  `access_token = "minutes"` in Cognito's `token_validity_units`, or a reference to a secret
+  manager (`arn:aws:secretsmanager:…`, `projects/…/secrets/…`, Key Vault URLs, `{{resolve:…}}`),
+  is not a credential. `passphrase`, `pwd` and `apikey` are now read as credential names.
+- The entropy check measures each element of a list, not the list joined into one string: a list
+  of IAM action names is no longer reported as a machine-generated secret.
+- A policy is read as a whole. An Allow to `Principal "*"` is not reported when another
+  statement denies the same actions on the same resources to every caller outside a VPC
+  endpoint, a network, an account or an organization (a `StringNotEquals` on
+  `aws:SourceVpce`, `aws:PrincipalOrgID` and the like, without `IfExists`), the way private API
+  Gateway policies are written. A Deny that only refuses plain HTTP leaves the Allow public.
+  Applies to JSON policies, `jsonencode()`, heredocs with interpolations and
+  `aws_iam_policy_document`.
+- The place a value was set is named once in a message, not twice.
+
+### Changed
+
+- `eks_public_endpoint_open`, `open_source_ranges`, `public_iam_member`, `k8s_rbac_wildcard`,
+  `deletion_protection_disabled` and `destroy_deletes_contents` are stable and block at their
+  severity. Each meets the benchmark's acceptance criteria and reported only true positives on
+  66 public module repositories. A public EKS API open to `0.0.0.0/0` now blocks.
+
 ## [v1.9.0] — 2026-12-03
 
 ### Added

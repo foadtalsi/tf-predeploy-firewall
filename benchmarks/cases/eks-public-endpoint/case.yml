@@ -1,0 +1,15 @@
+description: >
+  The EKS API endpoint open to 0.0.0.0/0, written inline, through a variable default, through a
+  local, beside a narrower range, and with the public endpoint left at its default; beside it,
+  clusters whose endpoint is private, narrowed to an office range, or turned off by a variable.
+expect:
+  - {rule: eks_public_endpoint_open, target: aws_eks_cluster.inline_open}
+  - {rule: eks_public_endpoint_open, target: aws_eks_cluster.open_by_variable_default}
+  - {rule: eks_public_endpoint_open, target: aws_eks_cluster.open_by_local}
+  - {rule: eks_public_endpoint_open, target: aws_eks_cluster.office_and_everyone}
+  - {rule: eks_public_endpoint_open, target: aws_eks_cluster.public_by_default}
+must_not_report:
+  - {rule: eks_public_endpoint_open, target: aws_eks_cluster.private_endpoint}
+  - {rule: eks_public_endpoint_open, target: aws_eks_cluster.office_only}
+  - {rule: eks_public_endpoint_open, target: aws_eks_cluster.turned_off_by_variable}
+  - {rule: eks_public_endpoint_open, target: aws_eks_cluster.cidrs_from_the_caller}

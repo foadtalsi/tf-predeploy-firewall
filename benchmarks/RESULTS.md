@@ -42,20 +42,20 @@ precision ≥ 95% and recall ≥ 90%.
 | `iam_document_wildcard_action` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `iam_document_wildcard_principal` | stable | 1 | 5 | 6 | 5 | 0 | 0 | 100% | 100% |
 | `s3_force_destroy` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `open_source_ranges` | experimental | 1 | 5 | 6 | 5 | 0 | 0 | 100% | 100% |
+| `open_source_ranges` | stable | 1 | 5 | 6 | 5 | 0 | 0 | 100% | 100% |
 | `open_authorized_network` | experimental | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
-| `public_iam_member` | experimental | 1 | 6 | 6 | 6 | 0 | 0 | 100% | 100% |
+| `public_iam_member` | stable | 1 | 6 | 6 | 6 | 0 | 0 | 100% | 100% |
 | `public_gcs_acl` | experimental | 1 | 7 | 4 | 7 | 0 | 0 | 100% | 100% |
 | `basic_role_granted` | experimental | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
 | `gke_legacy_abac` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `deletion_protection_disabled` | experimental | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
-| `destroy_deletes_contents` | experimental | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
+| `deletion_protection_disabled` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
+| `destroy_deletes_contents` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `k8s_privileged_container` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `k8s_privilege_escalation_allowed` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `k8s_host_namespace` | experimental | 1 | 6 | 3 | 6 | 0 | 0 | 100% | 100% |
 | `k8s_host_path_volume` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `k8s_binding_to_everyone` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `k8s_rbac_wildcard` | experimental | 1 | 6 | 3 | 6 | 0 | 0 | 100% | 100% |
+| `k8s_rbac_wildcard` | stable | 1 | 6 | 3 | 6 | 0 | 0 | 100% | 100% |
 | `helm_repository_over_http` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `helm_set_secret_literal` | experimental | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `cloudflare_ssl_off_or_flexible` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -69,7 +69,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `s3_versioning_suspended` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `kms_key_rotation_disabled` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
 | `lambda_url_unauthenticated` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
-| `eks_public_endpoint_open` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
+| `eks_public_endpoint_open` | stable | 2 | 6 | 6 | 6 | 0 | 0 | 100% | 100% |
 | `cloudfront_allows_http` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `encryption_block_disabled` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
 | `azure_storage_public_blobs` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
@@ -84,7 +84,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `unsupported_file_format` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `unresolved_guard_value` | experimental | 2 | 7 | 7 | 7 | 0 | 0 | 100% | 100% |
 
-All rules: 362 positives, 298 near misses, 362 true positives, 0 false positives, 0 false negatives.
+All rules: 367 positives, 302 near misses, 367 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 

@@ -140,6 +140,7 @@ def _expression_to_attribute(
     if not diagnostics.has_errors():
         parsed_attribute.is_literal = True
         parsed_attribute.raw_value = cty_value_to_string(value)
+        parsed_attribute.elements = _element_strings(value)
         return parsed_attribute
 
     parsed_attribute.reference_roots = tuple(
@@ -156,6 +157,7 @@ def _expression_to_attribute(
         return parsed_attribute
     parsed_attribute.is_literal = True
     parsed_attribute.raw_value = cty_value_to_string(value)
+    parsed_attribute.elements = _element_strings(value)
     reference = first_traversal_name(expression)
     # A value set in a variable file or by a module caller lives away from both the attribute
     # and the declaration; naming that place is what lets a reader find the line to change.
@@ -221,6 +223,15 @@ def first_traversal_name(expr: Expression) -> str:
         if name:
             return name
     return ""
+
+
+def _element_strings(value: Value) -> tuple[str, ...]:
+    """The string form of each element of a list, tuple or set; empty for any other value."""
+    if value.is_null() or value.is_unknown():
+        return ()
+    if value.type.is_list_type() or value.type.is_tuple_type() or value.type.is_set_type():
+        return tuple(cty_value_to_string(element) for _, element in value.element_iterator())
+    return ()
 
 
 def cty_value_to_string(v: Value) -> str:

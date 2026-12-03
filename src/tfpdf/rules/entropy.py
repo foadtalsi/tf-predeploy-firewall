@@ -135,6 +135,80 @@ def looks_like_secret(value: str) -> tuple[float, bool]:
     return h, True
 
 
+#: Values a setting takes, not a secret, under a name that looks like one. Cognito's
+#: `token_validity_units { access_token = "minutes" }` is the case that put it here: the name
+#: says token, the value is a unit of time.
+SETTING_WORDS = frozenset(
+    {
+        "seconds",
+        "minutes",
+        "hours",
+        "days",
+        "weeks",
+        "months",
+        "years",
+        "enabled",
+        "disabled",
+        "enable",
+        "disable",
+        "none",
+        "null",
+        "auto",
+        "automatic",
+        "manual",
+        "required",
+        "optional",
+        "preferred",
+        "on",
+        "off",
+        "yes",
+        "no",
+        "allow",
+        "deny",
+        "read",
+        "write",
+        "default",
+        "managed",
+        "custom",
+        "random",
+        "generated",
+    }
+)
+
+#: Prefixes of a reference to a secret kept elsewhere: the way the value is supposed to be
+#: written, so reporting it would punish the fix.
+SECRET_REFERENCE_PREFIXES = (
+    "arn:aws:secretsmanager:",
+    "arn:aws:ssm:",
+    "arn:aws:kms:",
+    "{{resolve:",
+    "@microsoft.keyvault(",
+    "vault:",
+    "ssm:",
+    "secretsmanager:",
+    "sm://",
+    "gcp-secret://",
+    "op://",
+)
+
+
+def could_be_a_secret(value: str) -> tuple[float, bool]:
+    """Whether a literal under a credential name could hold the credential: not a setting word
+    such as a unit of time, and not a reference to a secret manager."""
+    folded = value.strip().lower()
+    if folded in SETTING_WORDS:
+        return 0.0, False
+    if folded.startswith(SECRET_REFERENCE_PREFIXES):
+        return 0.0, False
+    # projects/123/secrets/db-password/versions/latest names a Google secret.
+    if folded.startswith("projects/") and "/secrets/" in folded:
+        return 0.0, False
+    # https://vault-name.vault.azure.net/secrets/db-password names an Azure Key Vault secret.
+    if ".vault.azure.net/secrets/" in folded:
+        return 0.0, False
+    return 0.0, True
+
+
 def byte_len(s: str) -> int:
     """Return UTF-8 byte length, matching Go's len(string)."""
     return len(s.encode("utf-8"))

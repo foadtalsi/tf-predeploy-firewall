@@ -178,10 +178,11 @@ def test_a_non_production_path_lowers_findings_to_low() -> None:
     assert "non-production path" in finding.message
 
 
-def test_a_credential_keeps_its_severity_in_a_non_production_path() -> None:
+def test_a_key_in_a_credential_format_keeps_its_severity_in_a_non_production_path() -> None:
+    """An AKIA key in a test fixture is still a key anyone can use."""
     finding = _finding(
         "test/fixtures/main.tf",
-        "hardcoded_credential",
+        "credential_value_aws_access_key",
         Severity.CRITICAL,
         Category.TUTORIAL_PATTERN,
     )
@@ -191,6 +192,48 @@ def test_a_credential_keeps_its_severity_in_a_non_production_path() -> None:
     )
 
     assert finding.severity == Severity.CRITICAL
+
+
+def test_a_password_in_an_example_is_lowered() -> None:
+    """The value an example runs with is written to be read; it does not block the module."""
+    finding = _finding(
+        "modules/proxysql/examples/advanced/1-example.tf",
+        "hardcoded_credential",
+        Severity.CRITICAL,
+        Category.TUTORIAL_PATTERN,
+    )
+
+    pathcontext.adjust_for_path_context(
+        [finding], pathcontext.DEFAULT_NONPRODUCTION_PATHS, pathcontext.DEFAULT_PRODUCTION_PATHS
+    )
+
+    assert finding.severity == Severity.LOW
+
+
+@pytest.mark.parametrize("caller", ["tests/base/1-example.tf", "_example/main.tf"])
+def test_a_module_judged_with_an_examples_value_is_lowered(caller: str) -> None:
+    """The module's own file is not an example, but the value the finding judges came from one."""
+    finding = _finding(
+        "main.tf", "hardcoded_credential", Severity.CRITICAL, Category.TUTORIAL_PATTERN
+    )
+    finding.value_set_in = caller
+
+    pathcontext.adjust_for_path_context(
+        [finding], pathcontext.DEFAULT_NONPRODUCTION_PATHS, pathcontext.DEFAULT_PRODUCTION_PATHS
+    )
+
+    assert finding.severity == Severity.LOW
+
+
+def test_a_module_judged_with_a_production_callers_value_keeps_its_severity() -> None:
+    finding = _finding("main.tf", "public_data_store", Severity.HIGH, Category.PUBLIC_EXPOSURE)
+    finding.value_set_in = "envs/staging/main.tf"
+
+    pathcontext.adjust_for_path_context(
+        [finding], pathcontext.DEFAULT_NONPRODUCTION_PATHS, pathcontext.DEFAULT_PRODUCTION_PATHS
+    )
+
+    assert finding.severity == Severity.HIGH
 
 
 def test_a_production_path_raises_data_loss_findings() -> None:

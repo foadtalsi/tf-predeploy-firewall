@@ -14,6 +14,7 @@ from ..schema import KnowledgeBase
 from .base import FileInput
 from .entropy import byte_len, is_public_by_shape, looks_like_placeholder
 from .fix import credential_var_name, replace_attr_line, via_suffix
+from .iam import document_statement_denied_to_other_callers
 from .predicates import CONFIRM_PREDICATES, VALUE_PREDICATES
 from .template import expand, expand_all, go_quote
 
@@ -90,6 +91,14 @@ class DeclarativeRule:
                 continue
             if skipped_by_enclosing_blocks(matcher, location.enclosing):
                 continue
+            if matcher.skip_when_denied_to_other_callers and any(
+                block.type == "statement"
+                and document_statement_denied_to_other_callers(
+                    block, resource, file_input.head_source
+                )
+                for block in location.enclosing
+            ):
+                continue
             if matcher.only_when_block_attribute_matches and (
                 location.block is None
                 or not _literals_match(
@@ -157,10 +166,18 @@ class DeclarativeRule:
             cloud_name=cloudname.of(resource),
             severity=Severity(spec.severity),
             resource=resource.address(),
-            message=expand(spec.message, variables) + set_elsewhere_suffix(location.attribute),
+            message=_with_origin(expand(spec.message, variables), location.attribute),
             suggestion=expand(spec.suggestion, variables),
             fix=build_fix(spec, file_input.head_source, location, variables),
         )
+
+
+def _with_origin(message: str, attribute: Attribute) -> str:
+    """Name where the value was set, unless the message's own {via} already does."""
+    suffix = set_elsewhere_suffix(attribute)
+    if not suffix or suffix in message:
+        return message
+    return message + suffix
 
 
 def set_elsewhere_suffix(attribute: Attribute) -> str:
@@ -310,10 +327,14 @@ def matches_attr(m: Match, name: str, attribute: Attribute) -> tuple[float, bool
         if m.confirm and not CONFIRM_PREDICATES[m.confirm](found.group(0)):
             return 0.0, False
     if m.predicate:
-        bits, ok = VALUE_PREDICATES[m.predicate](attribute.raw_value)
-        if not ok:
+        # A list is judged element by element: the statistic belongs to a value, and the
+        # elements joined by commas are not one.
+        candidates = attribute.elements or (attribute.raw_value,)
+        measured = [VALUE_PREDICATES[m.predicate](candidate) for candidate in candidates]
+        passing = [bits for bits, ok in measured if ok]
+        if not passing:
             return 0.0, False
-        return bits, True
+        return max(passing), True
 
     return 0.0, True
 

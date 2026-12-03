@@ -38,6 +38,7 @@ _MATCH_KEYS = (
     "skip_when_block_attribute_equals",
     "skip_when_block_contains",
     "skip_when_inside_block_types",
+    "skip_when_denied_to_other_callers",
     "skip_when_resource_contains",
     "only_when_attribute_matches",
     "only_when_block_attribute_matches",

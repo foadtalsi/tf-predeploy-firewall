@@ -61,6 +61,10 @@ class Attribute:
     #: `password = var.db_password`, otherwise looks like a false positive to
     #: the person reading it.
     resolved_from: str = ""
+    #: Each element's string form when the value is a list, tuple or set. A statistic measured
+    #: over `raw_value`, the elements joined by commas, would measure the list rather than any
+    #: one value in it: fourteen IAM action names joined read as one high-entropy string.
+    elements: tuple[str, ...] = ()
     #: The first name of each reference in a value that did not evaluate: "var", "local",
     #: "each", "data", "module", or a resource type such as "aws_iam_role". Lets a rule tell a
     #: value someone can set (a variable) from one another resource computes at apply time.

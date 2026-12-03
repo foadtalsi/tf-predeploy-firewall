@@ -13,7 +13,7 @@ from .rules import (
     is_secret_like_attr_name,
     match_credential_value_pattern,
 )
-from .rules.entropy import byte_len, looks_like_placeholder, looks_like_secret
+from .rules.entropy import byte_len, could_be_a_secret, looks_like_placeholder, looks_like_secret
 
 #: Wording note: the same scan runs pre-commit (--staged/--uncommitted) and on
 #: a PR, and the right advice differs. Before the commit the fix is simply
@@ -111,7 +111,7 @@ def _judge_string(path: str, name: str, value: str, line: int) -> list[Finding]:
     # below still applies to it.
     placeholder = looks_like_placeholder(value)
 
-    if is_credential_attr_name(leaf) and not placeholder:
+    if is_credential_attr_name(leaf) and not placeholder and could_be_a_secret(value)[1]:
         return finding(
             "tfvars_credential_name",
             Severity.CRITICAL,

@@ -153,3 +153,8 @@ class Finding:
     #: or validated without an `enforce_rules` opt-in). It is reported like any other finding,
     #: but it never decides whether a merge is blocked.
     advisory: bool = False
+
+    #: The file that set the value the finding judges, when it is not `file`: the module call
+    #: that passed it. A module's own code is judged with an example's values when an example
+    #: calls it, and where the value was set decides whether the finding is about an example.
+    value_set_in: str = ""

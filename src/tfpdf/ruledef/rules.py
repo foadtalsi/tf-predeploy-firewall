@@ -14,8 +14,8 @@ FORMAT_VERSION_DECLARED = 1
 
 # Share credential-name exclusions so all affected rules stay consistent.
 _CREDENTIAL_NAME_BODY = (
-    r"^(?:.*_)?(password|passwd|secret|secret_key|access_key|api_key|token"
-    r"|private_key|client_secret|auth_token|connection_string)$"
+    r"^(?:.*_)?(password|passwd|passphrase|pwd|secret|secret_key|access_key|api_key|apikey"
+    r"|token|private_key|client_secret|auth_token|connection_string)$"
 )
 
 CREDENTIAL_ATTRIBUTE_NAMES = "(?i)" + _CREDENTIAL_NAME_BODY
@@ -170,6 +170,10 @@ RULES: list[Rule] = [
             value_not_one_of=["", "true", "false"],
             # Nor is a value written to be replaced: password = "REPLACE ME".
             value_not_placeholder=True,
+            # The name only says where a secret might be; the value must be able to hold
+            # one. A unit of time, a setting word or the address of a secret in a secret
+            # manager is not a credential: access_token = "minutes".
+            predicate="could_be_a_secret",
         ),
         fix=Fix(
             action="replace_attr_line",
@@ -730,6 +734,9 @@ RULES: list[Rule] = [
             # are written, and a condition in the statement narrows who the wildcard is.
             skip_when_block_attribute_equals={"effect": "Deny"},
             skip_when_block_contains=["condition"],
+            # A Deny to everyone outside a VPC endpoint or an organization, on the same
+            # actions and resources, is what admits only those callers.
+            skip_when_denied_to_other_callers=True,
             attr_names=["identifiers"],
             literal=True,
             value_matches="^\\*$",
@@ -772,7 +779,6 @@ RULES: list[Rule] = [
         id="open_source_ranges",
         category="tutorial_pattern",
         severity="high",
-        maturity="experimental",
         message="{attr_q} includes 0.0.0.0/0 on {resource} — this firewall rule admits the whole internet; narrow it to the ranges that need access, or to 35.235.240.0/20 for SSH through IAP",
         match=Match(
             scope="attribute",
@@ -813,7 +819,6 @@ RULES: list[Rule] = [
         id="public_iam_member",
         category="public_exposure",
         severity="high",
-        maturity="experimental",
         message="{location}{attr} = {value_q} on {resource} grants the role to allUsers (anyone on the internet) or allAuthenticatedUsers (anyone with a Google account) — neither means your organisation",
         match=Match(
             scope="any_attribute",
@@ -918,7 +923,6 @@ RULES: list[Rule] = [
         id="deletion_protection_disabled",
         category="missing_lifecycle",
         severity="medium",
-        maturity="experimental",
         message="deletion_protection = false on {resource} — the provider protects this data store by default, and this setting lets a destroy or a replacement delete it",
         match=Match(
             scope="attribute",
@@ -944,7 +948,6 @@ RULES: list[Rule] = [
         id="destroy_deletes_contents",
         category="missing_lifecycle",
         severity="medium",
-        maturity="experimental",
         message="{attr} = true on {resource} lets a destroy delete everything it holds — without it the destroy fails on a non-empty bucket or dataset, and that failure is the last thing standing between a mistaken apply and permanent loss",
         match=Match(
             scope="attribute",
@@ -1049,7 +1052,6 @@ RULES: list[Rule] = [
         id="k8s_rbac_wildcard",
         category="permissive_iam",
         severity="high",
-        maturity="experimental",
         message='{attr} = ["*"] in a rule on {resource} — a wildcard grants every current and future {attr} of the API groups listed, including secrets and RBAC objects themselves',
         match=Match(
             scope="block_attribute",
@@ -1096,6 +1098,7 @@ RULES: list[Rule] = [
             literal=True,
             min_length=1,
             value_not_placeholder=True,
+            predicate="could_be_a_secret",
             only_when_block_attribute_matches={
                 "name": "(?i)(passw(or)?d|secret|token|api[-_]?key|private[-_]?key|access[-_]?key)[^.]*$"
             },
@@ -1295,7 +1298,6 @@ RULES: list[Rule] = [
         id="eks_public_endpoint_open",
         category="public_exposure",
         severity="high",
-        maturity="experimental",
         message="public_access_cidrs includes 0.0.0.0/0 on {resource} — the Kubernetes API answers the whole internet; list the networks that administer the cluster, or turn the public endpoint off",
         match=Match(
             scope="block_attribute",

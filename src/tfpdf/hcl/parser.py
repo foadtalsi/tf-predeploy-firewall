@@ -96,6 +96,10 @@ class Parser:
         self.i = 0
         self.diags = Diagnostics()
         self.depth = 0
+        # Whether a newline is a token here, innermost last. The lexer already drops newlines
+        # inside [] and (); inside {} it cannot tell an object, where a newline separates items,
+        # from a `{ for … }` expression, where it is whitespace as it is in hclsyntax.
+        self.newline_ignored: list[bool] = []
 
     def _enter(self) -> None:
         self.depth += 1
@@ -105,6 +109,9 @@ class Parser:
     # --- token cursor -----------------------------------------------------
 
     def _peek(self, ahead: int = 0) -> Token:
+        if self.newline_ignored and self.newline_ignored[-1]:
+            while self.i < len(self.toks) and self.toks[self.i].type is T.NEWLINE:
+                self.i += 1
         j = self.i + ahead
         return self.toks[j] if j < len(self.toks) else self.toks[-1]
 
@@ -599,6 +606,13 @@ class Parser:
         return TupleConsExpr(exprs=exprs, range=open_b.range.merge(close.range))
 
     def _parse_object(self) -> Expression:
+        self.newline_ignored.append(False)
+        try:
+            return self._parse_object_or_for()
+        finally:
+            self.newline_ignored.pop()
+
+    def _parse_object_or_for(self) -> Expression:
         open_b = self._next()  # {
         self._skip_newlines()
 
@@ -637,8 +651,15 @@ class Parser:
 
     def _parse_for(self, open_tok: Token, is_object: bool) -> Expression:
         """Consume a for comprehension through its matching delimiter. Preserve syntax structure
-        without evaluating the collection.
+        without evaluating the collection. Newlines anywhere inside it are whitespace.
         """
+        self.newline_ignored.append(True)
+        try:
+            return self._parse_for_body(open_tok, is_object)
+        finally:
+            self.newline_ignored.pop()
+
+    def _parse_for_body(self, open_tok: Token, is_object: bool) -> Expression:
         self._next()  # 'for'
         key_var = ""
         value_var = ""

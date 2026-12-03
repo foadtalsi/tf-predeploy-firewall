@@ -100,6 +100,10 @@ class Match:
     #: Skips a nested attribute when a block around it is of one of these types, such as
     #: `secret_key_ref`, whose `secret` argument names a secret instead of holding one.
     skip_when_inside_block_types: list[str] = field(default_factory=list)
+    #: Skips an attribute of an aws_iam_policy_document statement when another statement of
+    #: the document denies the same actions on the same resources to every caller outside a
+    #: VPC endpoint, a network, an account or an organization.
+    skip_when_denied_to_other_callers: bool = False
     #: Skips a resource when it has a top-level block of one of these types, such as a `deny`
     #: block on a firewall rule: the same source range then closes the network instead of
     #: opening it.
@@ -465,6 +469,7 @@ def _match_from_dict(d: dict[str, Any]) -> Match:
         },
         skip_when_block_contains=_as_str_list(d.get("skip_when_block_contains")),
         skip_when_inside_block_types=_as_str_list(d.get("skip_when_inside_block_types")),
+        skip_when_denied_to_other_callers=bool(d.get("skip_when_denied_to_other_callers", False)),
         skip_when_resource_contains=_as_str_list(d.get("skip_when_resource_contains")),
         only_when_attribute_matches={
             str(name): str(value)

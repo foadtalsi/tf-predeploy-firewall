@@ -318,3 +318,42 @@ def test_a_call_passing_a_computed_value_adds_no_unresolved_finding(
     findings = _scan(kb, tmp_path, ["modules/db/main.tf", "main.tf"])
 
     assert _unresolved(findings) == []
+
+
+def test_a_finding_through_a_call_names_the_calling_file(kb: KnowledgeBase, tmp_path: Path) -> None:
+    """Where the value was set decides whether the finding is about an example."""
+    _write(
+        tmp_path,
+        {
+            "modules/db/main.tf": DATABASE_MODULE,
+            "examples/complete/main.tf": (
+                'module "db" {\n  source = "../../modules/db"\n  public = true\n}\n'
+            ),
+        },
+    )
+
+    [finding] = _public(_scan(kb, tmp_path, ["modules/db/main.tf"]))
+
+    assert finding.value_set_in == "examples/complete/main.tf"
+
+
+def test_the_origin_is_named_once(kb: KnowledgeBase, tmp_path: Path) -> None:
+    """A message whose own text names the origin does not get it appended a second time."""
+    _write(
+        tmp_path,
+        {
+            "main.tf": (
+                'variable "db_password" {\n  type = string\n}\n'
+                'resource "aws_db_instance" "db" {\n  password = var.db_password\n}\n'
+            ),
+            "terraform.tfvars": 'db_password = "hunter2correcthorse"\n',
+        },
+    )
+
+    [finding] = [
+        finding
+        for finding in _scan(kb, tmp_path, ["main.tf"])
+        if finding.rule_name == "hardcoded_credential"
+    ]
+
+    assert finding.message.count("set in terraform.tfvars") == 1

@@ -9,7 +9,7 @@ from typing import Any
 from .. import cloudname, hcl
 from ..hcl import Value
 from ..hcl.ast import FunctionCallExpr
-from ..parser import Attribute, Resource
+from ..parser import Attribute, NestedBlock, Resource
 from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
 from .base import FileInput
@@ -55,6 +55,213 @@ _WILDCARD_PRINCIPAL_RE = re.compile(
 
 #: Any Condition key at all. Its presence suppresses the principal check.
 _CONDITION_RE = re.compile(r'"?\bCondition"?\s*[:=]', re.IGNORECASE)
+
+
+#: Condition operators that, in a Deny, refuse every caller the condition does not name. The
+#: IfExists forms are left out on purpose: a request without the key passes them, and a request
+#: from outside a VPC endpoint carries no aws:SourceVpce.
+_CALLER_LIMIT_OPERATORS = frozenset(
+    {
+        "stringnotequals",
+        "stringnotequalsignorecase",
+        "stringnotlike",
+        "arnnotequals",
+        "arnnotlike",
+        "notipaddress",
+    }
+)
+
+#: Condition keys that say who or where the caller is.
+_CALLER_KEYS = frozenset(
+    {
+        "aws:sourcevpce",
+        "aws:sourcevpc",
+        "aws:sourceip",
+        "aws:vpcsourceip",
+        "aws:principalorgid",
+        "aws:principalorgpaths",
+        "aws:principalaccount",
+        "aws:principalarn",
+        "aws:sourceaccount",
+        "aws:sourcearn",
+        "aws:sourceorgid",
+        "aws:sourceorgpaths",
+    }
+)
+
+_GUARD_CONDITION_TEXT_RE = re.compile(
+    r'"?\b(?:ForAnyValue:|ForAllValues:)?(StringNotEquals|StringNotEqualsIgnoreCase|StringNotLike'
+    r'|ArnNotEquals|ArnNotLike|NotIpAddress)"?\s*[:=]\s*\{[^{}]*?"?aws:(SourceVpce|SourceVpc'
+    r"|SourceIp|VpcSourceIp|PrincipalOrgID|PrincipalOrgPaths|PrincipalAccount|PrincipalArn"
+    r'|SourceAccount|SourceArn|SourceOrgID|SourceOrgPaths)"?\s*[:=]',
+    re.IGNORECASE,
+)
+_ACTION_TEXT_RE = re.compile(r'"?\bAction"?\s*[:=]\s*(\[[^\]]*\]|"[^"]*")', re.IGNORECASE)
+_RESOURCE_TEXT_RE = re.compile(r'"?\bResource"?\s*[:=]\s*(\[[^\]]*\]|"[^"]*")', re.IGNORECASE)
+_EFFECT_TEXT_RE = re.compile(r'"?\bEffect"?\s*[:=]', re.IGNORECASE)
+_QUOTED_RE = re.compile(r'"((?:[^"\\]|\\.)*)"')
+
+
+def _strip_operator_prefix(operator: str) -> str:
+    return operator.split(":", 1)[-1].lower()
+
+
+def limits_callers(condition: Any) -> bool:
+    """Whether a Deny's Condition refuses every caller except the VPC endpoints, networks,
+    accounts or organizations it names."""
+    if not isinstance(condition, dict):
+        return False
+    for operator, keys in condition.items():
+        if _strip_operator_prefix(str(operator)) not in _CALLER_LIMIT_OPERATORS:
+            continue
+        if isinstance(keys, dict) and any(str(key).lower() in _CALLER_KEYS for key in keys):
+            return True
+    return False
+
+
+def _as_list(value: Any) -> list[str]:
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return [str(element) for element in value]
+    return [str(value)]
+
+
+def _covers(patterns: list[str], values: list[str]) -> bool:
+    """Whether every value is matched by one of the IAM patterns (`*` and `?` wildcards)."""
+    if not values or not patterns:
+        return False
+    compiled = [_iam_pattern(pattern) for pattern in patterns]
+    return all(any(pattern.fullmatch(value) for pattern in compiled) for value in values)
+
+
+def _iam_pattern(pattern: str) -> re.Pattern[str]:
+    """An IAM wildcard as a regular expression: `*` and `?` are wildcards and nothing else is,
+    so `rest_api[0]` in an interpolation matches itself."""
+    parts = (
+        ".*" if part == "*" else "." if part == "?" else re.escape(part)
+        for part in re.split(r"([*?])", pattern)
+    )
+    return re.compile("".join(parts), re.IGNORECASE | re.DOTALL)
+
+
+def denied_to_other_callers(statement: dict[str, Any], statements: list[dict[str, Any]]) -> bool:
+    """Whether another statement of the same policy denies the same actions on the same
+    resources to every caller outside a VPC endpoint, a network, an account or an organization.
+
+    API Gateway's private APIs are written that way: a Deny to `*` unless aws:SourceVpce
+    matches, then an Allow to `*`. The Allow alone reads as public; the two together admit only
+    the endpoint."""
+    actions = _as_list(statement.get("Action"))
+    resources = _as_list(statement.get("Resource"))
+    for other in statements:
+        if other is statement or str(other.get("Effect", "")) != "Deny":
+            continue
+        if "NotAction" in other or "NotResource" in other:
+            continue
+        if not _is_wildcard_principal(other.get("Principal")):
+            continue
+        if not limits_callers(other.get("Condition")):
+            continue
+        if not _covers(_as_list(other.get("Action")), actions):
+            continue
+        if not _covers(_as_list(other.get("Resource")), resources):
+            continue
+        return True
+    return False
+
+
+def _quoted_values(text: str) -> list[str]:
+    return [match.group(1) for match in _QUOTED_RE.finditer(text)]
+
+
+def _text_values(pattern: re.Pattern[str], statement: str) -> list[str]:
+    match = pattern.search(statement)
+    return _quoted_values(match.group(1)) if match is not None else []
+
+
+def _statement_texts(body: str) -> list[str]:
+    """The text of each statement in a policy that cannot be evaluated: the objects holding an
+    Effect key."""
+    texts: list[str] = []
+    for match in _EFFECT_TEXT_RE.finditer(body):
+        text = _enclosing_object(body, match.start())
+        if text not in texts:
+            texts.append(text)
+    return texts
+
+
+def text_denied_to_other_callers(statement: str, body: str) -> bool:
+    """denied_to_other_callers for a policy read as text: the statements are found by their
+    braces and their actions and resources compared as written, interpolations included."""
+    actions = _text_values(_ACTION_TEXT_RE, statement)
+    resources = _text_values(_RESOURCE_TEXT_RE, statement)
+    for other in _statement_texts(body):
+        if other == statement or not _DENY_RE.search(other):
+            continue
+        if _NOT_ACTION_RE.search(other) or re.search(r'"?\bNotResource"?\s*[:=]', other):
+            continue
+        if not _WILDCARD_PRINCIPAL_RE.search(other):
+            continue
+        if not _GUARD_CONDITION_TEXT_RE.search(other):
+            continue
+        if not _covers(_text_values(_ACTION_TEXT_RE, other), actions):
+            continue
+        if not _covers(_text_values(_RESOURCE_TEXT_RE, other), resources):
+            continue
+        return True
+    return False
+
+
+def _block_values(block: NestedBlock, name: str, source: bytes | None) -> list[str]:
+    """A policy-document argument's values: its literal elements, or its source text when it
+    is an expression, so two statements naming the same resource reference still compare."""
+    attribute = block.attributes.get(name)
+    if attribute is None:
+        return []
+    if attribute.is_literal:
+        return list(attribute.elements) or [attribute.raw_value]
+    if source is None:
+        return []
+    text = attribute.range.slice(source).decode("utf-8", errors="replace")
+    return [text.partition("=")[2].strip()]
+
+
+def document_statement_denied_to_other_callers(
+    statement: NestedBlock, resource: Resource, source: bytes | None
+) -> bool:
+    """denied_to_other_callers for the `statement` blocks of an aws_iam_policy_document."""
+    actions = _block_values(statement, "actions", source)
+    resources = _block_values(statement, "resources", source)
+    for other in resource.blocks:
+        if other is statement or other.type != "statement":
+            continue
+        effect = other.attributes.get("effect")
+        if effect is None or not effect.is_literal or effect.raw_value != "Deny":
+            continue
+        if "not_actions" in other.attributes or "not_resources" in other.attributes:
+            continue
+        if not any(
+            block.type == "principals"
+            and "*" in _block_values(block, "identifiers", source)
+            and _block_values(block, "type", source) in (["AWS"], ["*"])
+            for block in other.blocks
+        ):
+            continue
+        if not any(
+            block.type == "condition"
+            and _strip_operator_prefix("".join(_block_values(block, "test", source)))
+            in _CALLER_LIMIT_OPERATORS
+            and "".join(_block_values(block, "variable", source)).lower() in _CALLER_KEYS
+            for block in other.blocks
+        ):
+            continue
+        if not _covers(_block_values(other, "actions", source), actions):
+            continue
+        if not _covers(_block_values(other, "resources", source), resources):
+            continue
+        return True
+    return False
 
 
 class IAMWildcardRule:
@@ -144,8 +351,15 @@ def _check_policy_body(
             )
 
         if _is_wildcard_principal(statement.get("Principal")):
-            # A condition narrows who the wildcard is, for its own statement only.
-            if allows and "Condition" not in statement and principal_finding is None:
+            # A condition narrows who the wildcard is, for its own statement only, and so
+            # does a Deny elsewhere in the policy that refuses everyone outside a VPC endpoint,
+            # a network or an organization.
+            if (
+                allows
+                and "Condition" not in statement
+                and principal_finding is None
+                and not denied_to_other_callers(statement, statements)
+            ):
                 principal_finding = _wildcard_principal_finding(
                     path,
                     resource,
@@ -194,6 +408,8 @@ def _check_policy_text(
         for match in pattern.finditer(body):
             statement = _enclosing_object(body, match.start())
             if _DENY_RE.search(statement) or _CONDITION_RE.search(statement):
+                continue
+            if text_denied_to_other_callers(statement, body):
                 continue
             findings.append(
                 _wildcard_principal_finding(path, resource, attribute, body, match.start())

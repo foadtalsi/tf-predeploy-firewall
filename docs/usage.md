@@ -216,7 +216,7 @@ internet: 22 (SSH)]`:
 | The same rule opening only port 80 or 443 | medium |
 | The same rule allowing only ICMP | low |
 | `missing_lifecycle` on a resource that sets `deletion_protection = true` (or `termination_protection`, `disable_api_termination`) | low |
-| Any finding under a non-production path (`examples/`, `test/`, `tests/`, `fixtures/`, `samples/`, `demo/`, `sandbox/`…), except credentials, unreadable files and custom rules | low |
+| Any finding under a non-production path (`examples/`, `_example/`, `test/`, `tests/`, `fixtures/`, `samples/`, `demo/`, `sandbox/`…), or judged with a value an example or a test passes to a module, except keys in a recognized credential format, unreadable files and custom rules | low |
 | A data-loss finding (`missing_lifecycle`, `skip_final_snapshot`, `s3_force_destroy`, `deletion_protection_disabled`, `destroy_deletes_contents`, a confirmed `force_new_change`) under `prod/`, `production/` or `prd/` | one level up |
 
 Ports are read only when written as literals; a port from a variable leaves the severity as

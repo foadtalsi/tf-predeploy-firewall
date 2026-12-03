@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from .entropy import looks_like_secret, shannon_entropy
+from .entropy import could_be_a_secret, looks_like_secret, shannon_entropy
 
 
 def looks_like_base64_secret(match: str) -> bool:
@@ -47,6 +47,7 @@ CONFIRM_PREDICATES: dict[str, Callable[[str], bool]] = {
 #: statistic.
 VALUE_PREDICATES: dict[str, Callable[[str], tuple[float, bool]]] = {
     "looks_like_secret": looks_like_secret,
+    "could_be_a_secret": could_be_a_secret,
 }
 
 
