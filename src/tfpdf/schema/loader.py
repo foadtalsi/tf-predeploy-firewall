@@ -66,6 +66,10 @@ class _PackResource:
     force_new_top_level: list[str] = field(default_factory=list)
     force_new_nested: dict[str, list[str]] = field(default_factory=dict)
     critical: bool = False
+    #: Optional deprecated top-level arguments/blocks -> replacement guidance.
+    deprecated_top_level: dict[str, str] = field(default_factory=dict)
+    #: Optional mutually exclusive top-level argument groups (ConflictsWith).
+    conflicts_with: list[list[str]] = field(default_factory=list)
 
 
 class _LoadedPack:
@@ -107,6 +111,10 @@ def _decode_resource(raw: Any) -> _PackResource:
         force_new_top_level=list(raw.get("force_new_top_level") or []),
         force_new_nested={k: list(v) for k, v in (raw.get("force_new_nested") or {}).items()},
         critical=bool(raw.get("critical", False)),
+        deprecated_top_level={
+            str(k): str(v) for k, v in (raw.get("deprecated_top_level") or {}).items()
+        },
+        conflicts_with=[list(g) for g in (raw.get("conflicts_with") or [])],
     )
 
 
@@ -239,6 +247,16 @@ class KnowledgeBase:
             if pack.provider == wanted and pack.resource(r_type) is not None:
                 return pack
         return None
+
+    def deprecated_attributes(self, r_type: str, provider: str = "") -> dict[str, str]:
+        """Return deprecated top-level arguments/blocks -> guidance from the loaded pack."""
+        entry = self._lookup(r_type, provider)
+        return dict(entry.deprecated_top_level) if entry is not None else {}
+
+    def conflicting_attributes(self, r_type: str, provider: str = "") -> list[list[str]]:
+        """Return mutually exclusive (ConflictsWith) argument groups from the loaded pack."""
+        entry = self._lookup(r_type, provider)
+        return [list(g) for g in entry.conflicts_with] if entry is not None else []
 
     def doc_url(self, r_type: str, data_source: bool = False, provider: str = "") -> str:
         """Return the resource type's Terraform Registry page, or an empty string when uncovered."""

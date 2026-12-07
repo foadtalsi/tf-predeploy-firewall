@@ -1,0 +1,77 @@
+description: >
+  Wave 2 cross-resource graph detectors: ECS execution role missing Secrets Manager/SSM access,
+  ECS valueFrom pointing to a JSON secret without a key selector, ECS service missing ALB listener
+  depends_on, KMS key policy referencing an IAM role by hardcoded ARN string, ALB listener rule
+  priority computed with index(), S3 KMS SSE without bucket_key_enabled, and public NAT gateway
+  missing depends_on on the Internet Gateway.
+expect:
+  - {rule: ecs_execution_role_missing_secrets_access, target: aws_ecs_task_definition.exec_bad_1}
+  - {rule: ecs_execution_role_missing_secrets_access, target: aws_ecs_task_definition.exec_bad_2}
+  - {rule: ecs_execution_role_missing_secrets_access, target: aws_ecs_task_definition.exec_bad_3}
+  - {rule: ecs_execution_role_missing_secrets_access, target: aws_ecs_task_definition.exec_bad_4}
+  - {rule: ecs_execution_role_missing_secrets_access, target: aws_ecs_task_definition.exec_bad_5}
+
+  - {rule: ecs_secret_valuefrom_missing_json_key, target: aws_ecs_task_definition.vf_bad_1}
+  - {rule: ecs_secret_valuefrom_missing_json_key, target: aws_ecs_task_definition.vf_bad_2}
+  - {rule: ecs_secret_valuefrom_missing_json_key, target: aws_ecs_task_definition.vf_bad_3}
+  - {rule: ecs_secret_valuefrom_missing_json_key, target: aws_ecs_task_definition.vf_bad_4}
+  - {rule: ecs_secret_valuefrom_missing_json_key, target: aws_ecs_task_definition.vf_bad_5}
+
+  - {rule: ecs_service_missing_listener_depends_on, target: aws_ecs_service.svc_bad_1}
+  - {rule: ecs_service_missing_listener_depends_on, target: aws_ecs_service.svc_bad_2}
+  - {rule: ecs_service_missing_listener_depends_on, target: aws_ecs_service.svc_bad_3}
+  - {rule: ecs_service_missing_listener_depends_on, target: aws_ecs_service.svc_bad_4}
+  - {rule: ecs_service_missing_listener_depends_on, target: aws_ecs_service.svc_bad_5}
+
+  - {rule: kms_policy_hardcoded_role_arn, target: aws_kms_key.kms_bad_1}
+  - {rule: kms_policy_hardcoded_role_arn, target: aws_kms_key.kms_bad_2}
+  - {rule: kms_policy_hardcoded_role_arn, target: aws_kms_key.kms_bad_3}
+  - {rule: kms_policy_hardcoded_role_arn, target: aws_kms_key.kms_bad_4}
+  - {rule: kms_policy_hardcoded_role_arn, target: aws_kms_key.kms_bad_5}
+
+  - {rule: lb_listener_rule_unstable_priority, target: aws_lb_listener_rule.prio_bad_1}
+  - {rule: lb_listener_rule_unstable_priority, target: aws_lb_listener_rule.prio_bad_2}
+  - {rule: lb_listener_rule_unstable_priority, target: aws_lb_listener_rule.prio_bad_3}
+  - {rule: lb_listener_rule_unstable_priority, target: aws_lb_listener_rule.prio_bad_4}
+  - {rule: lb_listener_rule_unstable_priority, target: aws_lb_listener_rule.prio_bad_5}
+
+  - {rule: s3_kms_missing_bucket_key, target: aws_s3_bucket_server_side_encryption_configuration.bk_bad_1}
+  - {rule: s3_kms_missing_bucket_key, target: aws_s3_bucket_server_side_encryption_configuration.bk_bad_2}
+  - {rule: s3_kms_missing_bucket_key, target: aws_s3_bucket_server_side_encryption_configuration.bk_bad_3}
+  - {rule: s3_kms_missing_bucket_key, target: aws_s3_bucket_server_side_encryption_configuration.bk_bad_4}
+  - {rule: s3_kms_missing_bucket_key, target: aws_s3_bucket_server_side_encryption_configuration.bk_bad_5}
+
+  - {rule: nat_gateway_missing_igw_depends_on, target: aws_nat_gateway.nat_bad_1}
+  - {rule: nat_gateway_missing_igw_depends_on, target: aws_nat_gateway.nat_bad_2}
+  - {rule: nat_gateway_missing_igw_depends_on, target: aws_nat_gateway.nat_bad_3}
+  - {rule: nat_gateway_missing_igw_depends_on, target: aws_nat_gateway.nat_bad_4}
+  - {rule: nat_gateway_missing_igw_depends_on, target: aws_nat_gateway.nat_bad_5}
+
+must_not_report:
+  - {rule: ecs_execution_role_missing_secrets_access, target: aws_ecs_task_definition.exec_ok_1}
+  - {rule: ecs_execution_role_missing_secrets_access, target: aws_ecs_task_definition.exec_ok_2}
+  - {rule: ecs_execution_role_missing_secrets_access, target: aws_ecs_task_definition.exec_ok_3}
+
+  - {rule: ecs_secret_valuefrom_missing_json_key, target: aws_ecs_task_definition.vf_ok_1}
+  - {rule: ecs_secret_valuefrom_missing_json_key, target: aws_ecs_task_definition.vf_ok_2}
+  - {rule: ecs_secret_valuefrom_missing_json_key, target: aws_ecs_task_definition.vf_ok_3}
+
+  - {rule: ecs_service_missing_listener_depends_on, target: aws_ecs_service.svc_ok_1}
+  - {rule: ecs_service_missing_listener_depends_on, target: aws_ecs_service.svc_ok_2}
+  - {rule: ecs_service_missing_listener_depends_on, target: aws_ecs_service.svc_ok_3}
+
+  - {rule: kms_policy_hardcoded_role_arn, target: aws_kms_key.kms_ok_1}
+  - {rule: kms_policy_hardcoded_role_arn, target: aws_kms_key.kms_ok_2}
+  - {rule: kms_policy_hardcoded_role_arn, target: aws_kms_key.kms_ok_3}
+
+  - {rule: lb_listener_rule_unstable_priority, target: aws_lb_listener_rule.prio_ok_1}
+  - {rule: lb_listener_rule_unstable_priority, target: aws_lb_listener_rule.prio_ok_2}
+  - {rule: lb_listener_rule_unstable_priority, target: aws_lb_listener_rule.prio_ok_3}
+
+  - {rule: s3_kms_missing_bucket_key, target: aws_s3_bucket_server_side_encryption_configuration.bk_ok_1}
+  - {rule: s3_kms_missing_bucket_key, target: aws_s3_bucket_server_side_encryption_configuration.bk_ok_2}
+  - {rule: s3_kms_missing_bucket_key, target: aws_s3_bucket_server_side_encryption_configuration.bk_ok_3}
+
+  - {rule: nat_gateway_missing_igw_depends_on, target: aws_nat_gateway.nat_ok_1}
+  - {rule: nat_gateway_missing_igw_depends_on, target: aws_nat_gateway.nat_ok_2}
+  - {rule: nat_gateway_missing_igw_depends_on, target: aws_nat_gateway.nat_ok_3}

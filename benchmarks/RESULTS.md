@@ -29,6 +29,25 @@ precision ≥ 95% and recall ≥ 90%.
 | `force_new_change` | stable | 2 | 13 | 10 | 13 | 0 | 0 | 100% | 100% |
 | `missing_lifecycle` | stable | 2 | 15 | 12 | 15 | 0 | 0 | 100% | 100% |
 | `unpinned_version` | stable | 1 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
+| `nonsensitive_on_secret` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `rds_storage_not_encrypted` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `sg_egress_dropped` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `duplicate_sid_in_for_loop` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `secretsmanager_wildcard_without_dash` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `invalid_public_ecr_url` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `container_image_latest_tag` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `unsafe_zero_index_on_conditional` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `relative_file_path_without_path_module` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `local_exec_db_or_secret` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `ecs_execution_role_missing_secrets_access` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `ecs_secret_valuefrom_missing_json_key` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `ecs_service_missing_listener_depends_on` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `kms_policy_hardcoded_role_arn` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `lb_listener_rule_unstable_priority` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `s3_kms_missing_bucket_key` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `nat_gateway_missing_igw_depends_on` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `deprecated_attribute` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `conflicting_arguments` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `public_data_store` | stable | 2 | 8 | 5 | 8 | 0 | 0 | 100% | 100% |
 | `public_acl` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `s3_public_access_block_disabled` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -84,7 +103,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `unsupported_file_format` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `unresolved_guard_value` | experimental | 2 | 7 | 7 | 7 | 0 | 0 | 100% | 100% |
 
-All rules: 367 positives, 302 near misses, 367 true positives, 0 false positives, 0 false negatives.
+All rules: 462 positives, 359 near misses, 462 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 

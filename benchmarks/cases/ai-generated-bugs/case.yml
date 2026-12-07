@@ -1,0 +1,107 @@
+description: >
+  Wave 1 AI-generated Terraform bugs and security mistakes: nonsensitive() on secrets, unencrypted
+  RDS defaults, security groups with dropped egress, static Sid inside for-expressions, Secrets
+  Manager ARN wildcards without a trailing dash, regionalized public ECR URLs, :latest container
+  images, unguarded [0] indexing on conditional resources, bare relative file() paths, and
+  local-exec provisioners running database CLIs or interpolating secrets.
+expect:
+  - {rule: nonsensitive_on_secret, target: null_resource.ns_pos_1}
+  - {rule: nonsensitive_on_secret, target: null_resource.ns_pos_2}
+  - {rule: nonsensitive_on_secret, target: null_resource.ns_pos_3}
+  - {rule: nonsensitive_on_secret, target: null_resource.ns_pos_4}
+  - {rule: nonsensitive_on_secret, target: null_resource.ns_pos_5}
+
+  - {rule: rds_storage_not_encrypted, target: aws_db_instance.rds_unenc_1}
+  - {rule: rds_storage_not_encrypted, target: aws_db_instance.rds_unenc_2}
+  - {rule: rds_storage_not_encrypted, target: aws_db_instance.rds_unenc_3}
+  - {rule: rds_storage_not_encrypted, target: aws_rds_cluster.rds_unenc_4}
+  - {rule: rds_storage_not_encrypted, target: aws_rds_cluster.rds_unenc_5}
+
+  - {rule: sg_egress_dropped, target: aws_security_group.sg_missing_out_1}
+  - {rule: sg_egress_dropped, target: aws_security_group.sg_missing_out_2}
+  - {rule: sg_egress_dropped, target: aws_security_group.sg_missing_out_3}
+  - {rule: sg_egress_dropped, target: aws_security_group.sg_missing_out_4}
+  - {rule: sg_egress_dropped, target: aws_security_group.sg_missing_out_5}
+
+  - {rule: duplicate_sid_in_for_loop, target: aws_kms_key.dup_sid_1}
+  - {rule: duplicate_sid_in_for_loop, target: aws_kms_key.dup_sid_2}
+  - {rule: duplicate_sid_in_for_loop, target: aws_iam_policy.dup_sid_3}
+  - {rule: duplicate_sid_in_for_loop, target: aws_iam_policy.dup_sid_4}
+  - {rule: duplicate_sid_in_for_loop, target: aws_s3_bucket_policy.dup_sid_5}
+
+  - {rule: secretsmanager_wildcard_without_dash, target: aws_iam_policy.sm_bad_1}
+  - {rule: secretsmanager_wildcard_without_dash, target: aws_iam_policy.sm_bad_2}
+  - {rule: secretsmanager_wildcard_without_dash, target: aws_iam_policy.sm_bad_3}
+  - {rule: secretsmanager_wildcard_without_dash, target: aws_iam_policy.sm_bad_4}
+  - {rule: secretsmanager_wildcard_without_dash, target: aws_iam_policy.sm_bad_5}
+
+  - {rule: invalid_public_ecr_url, target: aws_ecs_task_definition.ecr_bad_1}
+  - {rule: invalid_public_ecr_url, target: aws_ecs_task_definition.ecr_bad_2}
+  - {rule: invalid_public_ecr_url, target: aws_ecs_task_definition.ecr_bad_3}
+  - {rule: invalid_public_ecr_url, target: aws_ecs_task_definition.ecr_bad_4}
+  - {rule: invalid_public_ecr_url, target: aws_ecs_task_definition.ecr_bad_5}
+
+  - {rule: container_image_latest_tag, target: aws_ecs_task_definition.latest_1}
+  - {rule: container_image_latest_tag, target: aws_ecs_task_definition.latest_2}
+  - {rule: container_image_latest_tag, target: aws_ecs_task_definition.latest_3}
+  - {rule: container_image_latest_tag, target: kubernetes_pod.latest_4}
+  - {rule: container_image_latest_tag, target: kubernetes_pod.latest_5}
+
+  - {rule: unsafe_zero_index_on_conditional, target: aws_ssm_parameter.idx_bad_1}
+  - {rule: unsafe_zero_index_on_conditional, target: aws_ssm_parameter.idx_bad_2}
+  - {rule: unsafe_zero_index_on_conditional, target: output.idx_bad_3}
+  - {rule: unsafe_zero_index_on_conditional, target: output.idx_bad_4}
+  - {rule: unsafe_zero_index_on_conditional, target: output.idx_bad_5}
+
+  - {rule: relative_file_path_without_path_module, target: aws_s3_object.rel_1}
+  - {rule: relative_file_path_without_path_module, target: aws_s3_object.rel_2}
+  - {rule: relative_file_path_without_path_module, target: aws_s3_object.rel_3}
+  - {rule: relative_file_path_without_path_module, target: aws_s3_object.rel_4}
+  - {rule: relative_file_path_without_path_module, target: aws_s3_object.rel_5}
+
+  - {rule: local_exec_db_or_secret, target: null_resource.le_bad_1}
+  - {rule: local_exec_db_or_secret, target: null_resource.le_bad_2}
+  - {rule: local_exec_db_or_secret, target: null_resource.le_bad_3}
+  - {rule: local_exec_db_or_secret, target: null_resource.le_bad_4}
+  - {rule: local_exec_db_or_secret, target: terraform_data.le_bad_5}
+
+must_not_report:
+  - {rule: nonsensitive_on_secret, target: null_resource.ns_ok_1}
+  - {rule: nonsensitive_on_secret, target: null_resource.ns_ok_2}
+  - {rule: nonsensitive_on_secret, target: null_resource.ns_ok_3}
+
+  - {rule: rds_storage_not_encrypted, target: aws_db_instance.rds_ok_1}
+  - {rule: rds_storage_not_encrypted, target: aws_db_instance.rds_ok_2}
+  - {rule: rds_storage_not_encrypted, target: aws_db_instance.rds_ok_3}
+
+  - {rule: sg_egress_dropped, target: aws_security_group.sg_ok_1}
+  - {rule: sg_egress_dropped, target: aws_security_group.sg_ok_db}
+  - {rule: sg_egress_dropped, target: aws_security_group.sg_ok_standalone}
+
+  - {rule: duplicate_sid_in_for_loop, target: aws_kms_key.sid_ok_1}
+  - {rule: duplicate_sid_in_for_loop, target: aws_iam_policy.sid_ok_2}
+  - {rule: duplicate_sid_in_for_loop, target: aws_iam_policy.sid_ok_3}
+
+  - {rule: secretsmanager_wildcard_without_dash, target: aws_iam_policy.sm_ok_1}
+  - {rule: secretsmanager_wildcard_without_dash, target: aws_iam_policy.sm_ok_2}
+  - {rule: secretsmanager_wildcard_without_dash, target: aws_iam_policy.sm_ok_3}
+
+  - {rule: invalid_public_ecr_url, target: aws_ecs_task_definition.ecr_ok_1}
+  - {rule: invalid_public_ecr_url, target: aws_ecs_task_definition.ecr_ok_2}
+  - {rule: invalid_public_ecr_url, target: aws_ecs_task_definition.ecr_ok_3}
+
+  - {rule: container_image_latest_tag, target: aws_ecs_task_definition.pinned_1}
+  - {rule: container_image_latest_tag, target: aws_ecs_task_definition.pinned_2}
+  - {rule: container_image_latest_tag, target: kubernetes_pod.pinned_3}
+
+  - {rule: unsafe_zero_index_on_conditional, target: aws_ssm_parameter.idx_ok_1}
+  - {rule: unsafe_zero_index_on_conditional, target: output.idx_ok_2}
+  - {rule: unsafe_zero_index_on_conditional, target: output.idx_ok_3}
+
+  - {rule: relative_file_path_without_path_module, target: aws_s3_object.rel_ok_1}
+  - {rule: relative_file_path_without_path_module, target: aws_s3_object.rel_ok_2}
+  - {rule: relative_file_path_without_path_module, target: aws_s3_object.rel_ok_3}
+
+  - {rule: local_exec_db_or_secret, target: null_resource.le_ok_1}
+  - {rule: local_exec_db_or_secret, target: null_resource.le_ok_2}
+  - {rule: local_exec_db_or_secret, target: terraform_data.le_ok_3}

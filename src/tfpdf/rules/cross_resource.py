@@ -1,0 +1,487 @@
+"""Cross-resource graph detectors for Terraform modules.
+
+These rules inspect relationships between sibling resources in the same Terraform module
+directory (for example, an ECS task definition in compute.tf referencing an IAM execution
+role in security.tf and a Secrets Manager secret version in database.tf).
+"""
+
+from __future__ import annotations
+
+import re
+
+from ..parser import Attribute, Kind, Resource
+from ..report.finding import Category, Finding, Severity
+from ..schema import KnowledgeBase
+from .base import FileInput
+
+
+def _module_context(file_input: FileInput) -> tuple[list[Resource], dict[str, bytes]]:
+    """Return all parsed resources and raw sources in the module, falling back to this file."""
+    resources = file_input.module_resources or file_input.head_resources
+    sources = file_input.module_sources or (
+        {file_input.path: file_input.head_source} if file_input.head_source else {}
+    )
+    return resources, sources
+
+
+def _attr_text(sources: dict[str, bytes], res: Resource, attr: Attribute) -> str:
+    raw = sources.get(res.file, b"")
+    start = attr.range.start.byte
+    end = attr.range.end.byte
+    if raw and 0 <= start < end <= len(raw):
+        return raw[start:end].decode("utf-8", errors="replace")
+    return attr.raw_value
+
+
+def _resource_text(sources: dict[str, bytes], res: Resource) -> str:
+    """Return the raw HCL text of a resource block (from def_range.start to next top-level block)."""
+    raw = sources.get(res.file, b"")
+    if not raw:
+        return ""
+    text = raw.decode("utf-8", errors="replace")
+    start = res.def_range.start.byte
+    if not (0 <= start < len(text)):
+        return ""
+    # Walk braces starting at the first '{' after the header.
+    brace_start = text.find("{", start)
+    if brace_start == -1:
+        return ""
+    depth = 0
+    in_str = False
+    i = brace_start
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if in_str:
+            if ch == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+        elif ch == '"':
+            in_str = True
+        elif ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start : i + 1]
+        i += 1
+    return text[start:]
+
+
+# --- 1. ecs_execution_role_missing_secrets_access -------------------------
+
+_ECS_SECRETS_BLOCK_RE = re.compile(r'"?secrets"?\s*[:=]\s*\[', re.IGNORECASE)
+_IAM_ROLE_REF_RE = re.compile(r"\baws_iam_role\.([a-zA-Z0-9_-]+)\b")
+_SECRETS_ACTION_RE = re.compile(
+    r"secretsmanager:(?:GetSecretValue|\*)|ssm:(?:GetParameters|GetParameter|\*)",
+    re.IGNORECASE,
+)
+
+
+def _role_grants_secrets_access(
+    role_name: str,
+    resources: list[Resource],
+    sources: dict[str, bytes],
+) -> bool:
+    """Check whether `aws_iam_role.<role_name>` has any inline or attached policy allowing secrets read."""
+    role_ref = f"aws_iam_role.{role_name}"
+    attached_policy_names: set[str] = set()
+
+    for res in resources:
+        if res.kind != Kind.RESOURCE:
+            continue
+        if res.type == "aws_iam_role" and res.name == role_name:
+            if _SECRETS_ACTION_RE.search(_resource_text(sources, res)):
+                return True
+        elif res.type == "aws_iam_role_policy":
+            role_attr = res.attributes.get("role")
+            if (
+                role_attr
+                and role_ref in _attr_text(sources, res, role_attr)
+                and _SECRETS_ACTION_RE.search(_resource_text(sources, res))
+            ):
+                return True
+        elif res.type == "aws_iam_role_policy_attachment":
+            role_attr = res.attributes.get("role")
+            pol_attr = res.attributes.get("policy_arn")
+            if role_attr and role_ref in _attr_text(sources, res, role_attr) and pol_attr:
+                pol_text = _attr_text(sources, res, pol_attr)
+                # Managed AWS policy for SecretsManagerReadWrite or AdministratorAccess.
+                if "SecretsManagerReadWrite" in pol_text or "AdministratorAccess" in pol_text:
+                    return True
+                for m in re.finditer(r"\baws_iam_policy\.([a-zA-Z0-9_-]+)\b", pol_text):
+                    attached_policy_names.add(m.group(1))
+
+    for res in resources:
+        if (
+            res.kind == Kind.RESOURCE
+            and res.type == "aws_iam_policy"
+            and res.name in attached_policy_names
+            and _SECRETS_ACTION_RE.search(_resource_text(sources, res))
+        ):
+            return True
+
+    return False
+
+
+class EcsExecutionRoleMissingSecretsRule:
+    """Detect ECS task definitions injecting secrets whose execution role cannot read them."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        resources, sources = _module_context(file_input)
+        known_roles = {
+            res.name
+            for res in resources
+            if res.kind == Kind.RESOURCE and res.type == "aws_iam_role"
+        }
+        findings: list[Finding] = []
+        for res in file_input.head_resources:
+            if res.kind != Kind.RESOURCE or res.type != "aws_ecs_task_definition":
+                continue
+            cdef = res.attributes.get("container_definitions")
+            exec_role = res.attributes.get("execution_role_arn")
+            if cdef is None or exec_role is None:
+                continue
+            cdef_text = _attr_text(sources, res, cdef)
+            if not _ECS_SECRETS_BLOCK_RE.search(cdef_text):
+                continue
+            role_match = _IAM_ROLE_REF_RE.search(_attr_text(sources, res, exec_role))
+            if role_match is None:
+                continue
+            role_name = role_match.group(1)
+            # Only judge when the role is defined in this module (avoid false positives on external roles).
+            if role_name not in known_roles:
+                continue
+            if _role_grants_secrets_access(role_name, resources, sources):
+                continue
+            addr = res.address()
+            findings.append(
+                Finding(
+                    file=file_input.path,
+                    line=exec_role.range.start.line or res.def_range.start.line,
+                    category=Category.PERMISSIVE_IAM,
+                    rule_name="ecs_execution_role_missing_secrets_access",
+                    severity=Severity.HIGH,
+                    resource=addr,
+                    message=(
+                        f"{addr} injects container secrets, but aws_iam_role.{role_name} does not "
+                        "grant secretsmanager:GetSecretValue (or ssm:GetParameters) — "
+                        "AmazonECSTaskExecutionRolePolicy does not include it, so ECS tasks will "
+                        "fail at startup"
+                    ),
+                    suggestion=(
+                        f"Attach an aws_iam_role_policy to aws_iam_role.{role_name} granting "
+                        "secretsmanager:GetSecretValue (and kms:Decrypt if CMK-encrypted)."
+                    ),
+                )
+            )
+        return findings
+
+
+# --- 2. ecs_secret_valuefrom_missing_json_key -----------------------------
+
+_VALUE_FROM_SECRET_ARN_RE = re.compile(
+    r'"?valueFrom"?\s*[:=]\s*aws_secretsmanager_secret\.([a-zA-Z0-9_-]+)(?:\[[^\]]+\])?\.arn\b'
+)
+_SECRET_ID_REF_RE = re.compile(r"\baws_secretsmanager_secret\.([a-zA-Z0-9_-]+)\b")
+
+
+class EcsSecretValueFromJsonRule:
+    """Detect ECS `valueFrom = aws_secretsmanager_secret.x.arn` when the secret holds a JSON object."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        resources, sources = _module_context(file_input)
+        json_secrets: set[str] = set()
+        for res in resources:
+            if res.kind != Kind.RESOURCE or res.type != "aws_secretsmanager_secret_version":
+                continue
+            sid = res.attributes.get("secret_id")
+            sstr = res.attributes.get("secret_string")
+            if sid is None or sstr is None:
+                continue
+            sstr_text = _attr_text(sources, res, sstr)
+            if "jsonencode(" in sstr_text:
+                m = _SECRET_ID_REF_RE.search(_attr_text(sources, res, sid))
+                if m:
+                    json_secrets.add(m.group(1))
+
+        if not json_secrets:
+            return []
+
+        findings: list[Finding] = []
+        for res in file_input.head_resources:
+            if res.kind != Kind.RESOURCE or res.type != "aws_ecs_task_definition":
+                continue
+            cdef = res.attributes.get("container_definitions")
+            if cdef is None:
+                continue
+            cdef_text = _attr_text(sources, res, cdef)
+            for match in _VALUE_FROM_SECRET_ARN_RE.finditer(cdef_text):
+                secret_name = match.group(1)
+                if secret_name not in json_secrets:
+                    continue
+                line = cdef.range.start.line + cdef_text.count("\n", 0, match.start())
+                addr = res.address()
+                findings.append(
+                    Finding(
+                        file=file_input.path,
+                        line=line,
+                        category=Category.TUTORIAL_PATTERN,
+                        rule_name="ecs_secret_valuefrom_missing_json_key",
+                        severity=Severity.HIGH,
+                        resource=addr,
+                        message=(
+                            f"{addr} passes aws_secretsmanager_secret.{secret_name}.arn directly "
+                            "in valueFrom, but its secret_string is a JSON object (jsonencode) — "
+                            "the container will receive the entire JSON payload instead of a single field"
+                        ),
+                        suggestion=(
+                            f'Append the JSON key selector, e.g. "${{aws_secretsmanager_secret.{secret_name}.arn}}:password::".'
+                        ),
+                    )
+                )
+        return findings
+
+
+# --- 3. ecs_service_missing_listener_depends_on ---------------------------
+
+_TG_REF_RE = re.compile(r"\baws_lb_target_group\.([a-zA-Z0-9_-]+)\b")
+
+
+class EcsServiceMissingListenerDependsOnRule:
+    """Detect `aws_ecs_service` with `load_balancer` missing `depends_on` on the ALB listener/rule."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        resources, sources = _module_context(file_input)
+        tgs_attached_via_listener: set[str] = set()
+        for res in resources:
+            if res.kind != Kind.RESOURCE or res.type not in (
+                "aws_lb_listener",
+                "aws_lb_listener_rule",
+            ):
+                continue
+            for m in _TG_REF_RE.finditer(_resource_text(sources, res)):
+                tgs_attached_via_listener.add(m.group(1))
+
+        if not tgs_attached_via_listener:
+            return []
+
+        findings: list[Finding] = []
+        for res in file_input.head_resources:
+            if res.kind != Kind.RESOURCE or res.type != "aws_ecs_service":
+                continue
+            lb_blocks = [b for b in res.blocks if b.type == "load_balancer"]
+            if not lb_blocks:
+                continue
+            depends_attr = res.attributes.get("depends_on")
+            depends_text = _attr_text(sources, res, depends_attr) if depends_attr else ""
+            if "aws_lb_listener" in depends_text:
+                continue
+            # Check if any load_balancer target_group_arn points to a TG wired via a listener in this module.
+            matched_tg = ""
+            for lb in lb_blocks:
+                tg_attr = lb.attributes.get("target_group_arn")
+                if tg_attr is None:
+                    continue
+                tg_match = _TG_REF_RE.search(_attr_text(sources, res, tg_attr))
+                if tg_match and tg_match.group(1) in tgs_attached_via_listener:
+                    matched_tg = tg_match.group(1)
+                    break
+            if not matched_tg:
+                continue
+            addr = res.address()
+            findings.append(
+                Finding(
+                    file=file_input.path,
+                    line=res.def_range.start.line,
+                    category=Category.TUTORIAL_PATTERN,
+                    rule_name="ecs_service_missing_listener_depends_on",
+                    severity=Severity.HIGH,
+                    resource=addr,
+                    message=(
+                        f"{addr} attaches to aws_lb_target_group.{matched_tg} without depends_on "
+                        "on the aws_lb_listener / aws_lb_listener_rule — terraform apply can fail "
+                        'with "target group does not have an associated load balancer"'
+                    ),
+                    suggestion="Add `depends_on = [aws_lb_listener.<name>]` (or `aws_lb_listener_rule.<name>`).",
+                )
+            )
+        return findings
+
+
+# --- 4. kms_policy_hardcoded_role_arn -------------------------------------
+
+_HARDCODED_ROLE_ARN_RE = re.compile(r'"arn:aws[a-z-]*:iam::[^"]*:role/[^"]+"')
+
+
+class KmsPolicyHardcodedRoleArnRule:
+    """Detect hardcoded IAM role ARN strings inside `aws_kms_key.policy` (hidden KMS↔IAM race)."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        resources, sources = _module_context(file_input)
+        has_module_iam_role = any(
+            res.kind == Kind.RESOURCE and res.type == "aws_iam_role" for res in resources
+        )
+        if not has_module_iam_role:
+            return []
+
+        findings: list[Finding] = []
+        for res in file_input.head_resources:
+            if res.kind != Kind.RESOURCE or res.type != "aws_kms_key":
+                continue
+            policy_attr = res.attributes.get("policy")
+            if policy_attr is None:
+                continue
+            policy_text = _attr_text(sources, res, policy_attr)
+            match = _HARDCODED_ROLE_ARN_RE.search(policy_text)
+            if match is None:
+                continue
+            line = policy_attr.range.start.line + policy_text.count("\n", 0, match.start())
+            addr = res.address()
+            findings.append(
+                Finding(
+                    file=file_input.path,
+                    line=line,
+                    category=Category.PERMISSIVE_IAM,
+                    rule_name="kms_policy_hardcoded_role_arn",
+                    severity=Severity.HIGH,
+                    resource=addr,
+                    message=(
+                        f"{addr} references an IAM role by hardcoded ARN string ({match.group(0)}) "
+                        "instead of aws_iam_role.<name>.arn — Terraform may create the KMS key "
+                        "before the role exists, causing KMS to reject the policy with "
+                        "MalformedPolicyDocument"
+                    ),
+                    suggestion=(
+                        "Reference `aws_iam_role.<name>.arn` directly, or delegate key permissions "
+                        "via IAM policies + account root in the KMS key policy."
+                    ),
+                )
+            )
+        return findings
+
+
+# --- 5. lb_listener_rule_unstable_priority --------------------------------
+
+
+class LbListenerRuleUnstablePriorityRule:
+    """Detect `aws_lb_listener_rule` priorities computed with `index(...)`."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        _, sources = _module_context(file_input)
+        findings: list[Finding] = []
+        for res in file_input.head_resources:
+            if res.kind != Kind.RESOURCE or res.type != "aws_lb_listener_rule":
+                continue
+            prio = res.attributes.get("priority")
+            if prio is None:
+                continue
+            prio_text = _attr_text(sources, res, prio)
+            if "index(" not in prio_text:
+                continue
+            addr = res.address()
+            findings.append(
+                Finding(
+                    file=file_input.path,
+                    line=prio.range.start.line or res.def_range.start.line,
+                    category=Category.TUTORIAL_PATTERN,
+                    rule_name="lb_listener_rule_unstable_priority",
+                    severity=Severity.HIGH,
+                    resource=addr,
+                    message=(
+                        f"{addr} computes priority using index() — inserting or removing any "
+                        "item shifts subsequent rule priorities, causing PriorityInUse collisions "
+                        "on terraform apply"
+                    ),
+                    suggestion="Assign each rule a stable explicit priority number in your config/map.",
+                )
+            )
+        return findings
+
+
+# --- 6. s3_kms_missing_bucket_key -----------------------------------------
+
+
+class S3KmsMissingBucketKeyRule:
+    """Detect S3 KMS encryption configuration without `bucket_key_enabled = true`."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        _, sources = _module_context(file_input)
+        findings: list[Finding] = []
+        for res in file_input.head_resources:
+            if (
+                res.kind != Kind.RESOURCE
+                or res.type != "aws_s3_bucket_server_side_encryption_configuration"
+            ):
+                continue
+            text = _resource_text(sources, res)
+            if '"aws:kms"' not in text and '"aws:kms:dsse"' not in text:
+                continue
+            if re.search(r"\bbucket_key_enabled\s*=\s*true\b", text):
+                continue
+            addr = res.address()
+            findings.append(
+                Finding(
+                    file=file_input.path,
+                    line=res.def_range.start.line,
+                    category=Category.TUTORIAL_PATTERN,
+                    rule_name="s3_kms_missing_bucket_key",
+                    severity=Severity.MEDIUM,
+                    resource=addr,
+                    message=(
+                        f"{addr} uses aws:kms encryption without bucket_key_enabled = true — "
+                        "every S3 GET/PUT triggers a separate KMS API call, inflating KMS costs "
+                        "by up to 99%"
+                    ),
+                    suggestion="Add `bucket_key_enabled = true` inside the `rule` block.",
+                )
+            )
+        return findings
+
+
+# --- 7. eip_nat_missing_igw_depends_on ------------------------------------
+
+
+class NatGatewayMissingIgwDependsOnRule:
+    """Detect `aws_nat_gateway` without `depends_on` on the module's `aws_internet_gateway`."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        resources, sources = _module_context(file_input)
+        has_igw = any(
+            res.kind == Kind.RESOURCE and res.type == "aws_internet_gateway" for res in resources
+        )
+        if not has_igw:
+            return []
+
+        findings: list[Finding] = []
+        for res in file_input.head_resources:
+            if res.kind != Kind.RESOURCE or res.type != "aws_nat_gateway":
+                continue
+            # Private NAT gateways do not require an Internet Gateway.
+            conn = res.attributes.get("connectivity_type")
+            if conn is not None and conn.raw_value == "private":
+                continue
+            depends_attr = res.attributes.get("depends_on")
+            depends_text = _attr_text(sources, res, depends_attr) if depends_attr else ""
+            if "aws_internet_gateway" in depends_text:
+                continue
+            addr = res.address()
+            findings.append(
+                Finding(
+                    file=file_input.path,
+                    line=res.def_range.start.line,
+                    category=Category.TUTORIAL_PATTERN,
+                    rule_name="nat_gateway_missing_igw_depends_on",
+                    severity=Severity.MEDIUM,
+                    resource=addr,
+                    message=(
+                        f"{addr} does not declare depends_on = [aws_internet_gateway.<name>] — "
+                        "AWS requires the Internet Gateway to be attached before creating or "
+                        "destroying a public NAT Gateway"
+                    ),
+                    suggestion="Add `depends_on = [aws_internet_gateway.<name>]` to the aws_nat_gateway block.",
+                )
+            )
+        return findings

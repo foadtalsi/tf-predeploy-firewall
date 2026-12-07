@@ -9,7 +9,28 @@ from functools import lru_cache
 from .. import ruledef
 from ..ruledef import Pack, RulePackError
 from ..ruledef import Rule as RuleSpec
+from .ai_patterns import (
+    ContainerImageLatestTagRule,
+    DuplicateSidInForLoopRule,
+    InvalidPublicEcrUrlRule,
+    LocalExecDbOrSecretRule,
+    NonsensitiveSecretRule,
+    RdsStorageNotEncryptedRule,
+    RelativeFilePathRule,
+    SecretsManagerWildcardRule,
+    SgEgressDroppedRule,
+    UnsafeZeroIndexOnConditionalRule,
+)
 from .base import Options, Rule, RuleSet
+from .cross_resource import (
+    EcsExecutionRoleMissingSecretsRule,
+    EcsSecretValueFromJsonRule,
+    EcsServiceMissingListenerDependsOnRule,
+    KmsPolicyHardcodedRoleArnRule,
+    LbListenerRuleUnstablePriorityRule,
+    NatGatewayMissingIgwDependsOnRule,
+    S3KmsMissingBucketKeyRule,
+)
 from .declarative import DeclarativeRule
 from .detectors import (
     ForceNewChangeRule,
@@ -19,6 +40,7 @@ from .detectors import (
     UnpinnedVersionRule,
 )
 from .predicates import CONFIRM_PREDICATES, VALUE_PREDICATES, known_predicates
+from .schema_constraints import ConflictingArgumentsRule, DeprecatedAttributeRule
 from .unresolved import UnresolvedGuardRule, guard_rules
 
 #: The rules this build reaches for by name. The .tfvars and terragrunt
@@ -171,6 +193,44 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
         return UnpinnedVersionRule()
     if engine == "iam_wildcard":
         return IAMWildcardRule()
+    if engine == "nonsensitive_on_secret":
+        return NonsensitiveSecretRule()
+    if engine == "rds_storage_not_encrypted":
+        return RdsStorageNotEncryptedRule()
+    if engine == "sg_egress_dropped":
+        return SgEgressDroppedRule()
+    if engine == "duplicate_sid_in_for_loop":
+        return DuplicateSidInForLoopRule()
+    if engine == "secretsmanager_wildcard_without_dash":
+        return SecretsManagerWildcardRule()
+    if engine == "invalid_public_ecr_url":
+        return InvalidPublicEcrUrlRule()
+    if engine == "container_image_latest_tag":
+        return ContainerImageLatestTagRule()
+    if engine == "unsafe_zero_index_on_conditional":
+        return UnsafeZeroIndexOnConditionalRule()
+    if engine == "relative_file_path_without_path_module":
+        return RelativeFilePathRule()
+    if engine == "local_exec_db_or_secret":
+        return LocalExecDbOrSecretRule()
+    if engine == "ecs_execution_role_missing_secrets_access":
+        return EcsExecutionRoleMissingSecretsRule()
+    if engine == "ecs_secret_valuefrom_missing_json_key":
+        return EcsSecretValueFromJsonRule()
+    if engine == "ecs_service_missing_listener_depends_on":
+        return EcsServiceMissingListenerDependsOnRule()
+    if engine == "kms_policy_hardcoded_role_arn":
+        return KmsPolicyHardcodedRoleArnRule()
+    if engine == "lb_listener_rule_unstable_priority":
+        return LbListenerRuleUnstablePriorityRule()
+    if engine == "s3_kms_missing_bucket_key":
+        return S3KmsMissingBucketKeyRule()
+    if engine == "nat_gateway_missing_igw_depends_on":
+        return NatGatewayMissingIgwDependsOnRule()
+    if engine == "deprecated_attribute":
+        return DeprecatedAttributeRule()
+    if engine == "conflicting_arguments":
+        return ConflictingArgumentsRule()
 
     # Plan rules run from the plan, and the file-level rules from the engine and the file
     # scanners, which build those findings themselves.

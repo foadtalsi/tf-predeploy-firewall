@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| v1.10.0 | 2026-12-07 | 19 new AI-generated Terraform bug, cross-resource graph, and schema constraint (`deprecated`/`ConflictsWith`) rules (100% precision/recall benchmark) |
 | v1.9.4 | 2026-12-07 | Official MCP Registry publication via public `ghcr.io` OCI image (`io.modelcontextprotocol.server.name` label) |
 | v1.9.3 | 2026-12-07 | Official MCP Registry manifest (`server.json`), `tf-predeploy-firewall mcp` subcommand for `uvx`, PyPI & MCP Registry automated release |
 | v1.9.2 | 2026-12-07 | Security audit hardening (16 bypasses fixed), `--format json`, fix re-parse validation, removed AWS `--cloud-read-access` / `boto3` |
@@ -21,6 +22,28 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.3.1 | 2026-09-19 | Patch release; see below |
 | v1.3.0 | 2026-09-13 | See below |
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
+
+## [v1.10.0] — 2026-12-07
+
+### Added
+
+- **AI-generated Terraform bug & security detectors (10 rules)**:
+  - `nonsensitive_on_secret` (`critical`): flags `nonsensitive(...)` wrapping secrets/passwords (`random_password`, Secrets Manager, SSM, private keys).
+  - `rds_storage_not_encrypted` (`high`): flags `aws_db_instance` / `aws_rds_cluster` omitting `storage_encrypted` (AWS defaults to `false`, and enabling later is ForceNew).
+  - `sg_egress_dropped` (`high`): flags `aws_security_group` with ingress rules but no egress rule (Terraform drops AWS's default allow-all egress).
+  - `duplicate_sid_in_for_loop` (`high`): flags static `Sid` literals inside `for`-expressions generating IAM/KMS statements (`MalformedPolicyDocument`).
+  - `secretsmanager_wildcard_without_dash` (`high`): flags Secrets Manager ARN wildcards missing `-` before `*`.
+  - `invalid_public_ecr_url` (`high`): flags regionalized `public.ecr.<region>.amazonaws.com` hostnames.
+  - `unsafe_zero_index_on_conditional` (`high`): flags unguarded `[0]` indexing on conditional (`count = ... ? 1 : 0`) resources and outputs.
+  - `local_exec_db_or_secret` (`high`): flags `local-exec` provisioners invoking DB CLIs (`psql`, `mysql`, `mongosh`, `sqlcmd`) or interpolating passwords in shell.
+  - `container_image_latest_tag` (`medium`): flags container images pinned to `:latest`.
+  - `relative_file_path_without_path_module` (`medium`): flags `file()` / `templatefile()` / `fileset()` with bare relative paths.
+- **Cross-resource module graph detectors (7 rules)**:
+  - Module-wide sibling `.tf` resource context in `ScopeCache` / `FileInput`.
+  - `ecs_execution_role_missing_secrets_access` (`high`), `ecs_secret_valuefrom_missing_json_key` (`high`), `ecs_service_missing_listener_depends_on` (`high`), `kms_policy_hardcoded_role_arn` (`high`), `lb_listener_rule_unstable_priority` (`high`), `s3_kms_missing_bucket_key` (`medium`), `nat_gateway_missing_igw_depends_on` (`medium`).
+- **Schema-level constraint detectors (2 rules)**:
+  - `deprecated_attribute` (`high`) and `conflicting_arguments` (`high`, `ConflictsWith`), backed by both built-in provider constraints and optional `deprecated_top_level` / `conflicts_with` fields in schema packs.
+- Labelled benchmark suites (`ai-generated-bugs`, `cross-resource-graph`, `schema-constraints`) achieving 100% precision and 100% recall across all 19 new rules.
 
 ## [v1.9.4] — 2026-12-07
 

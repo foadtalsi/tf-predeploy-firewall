@@ -35,6 +35,11 @@ class FileInput:
     #: did not change, even when its value cannot be evaluated. Empty when unknown.
     base_source: bytes = b""
 
+    #: All resources parsed across sibling .tf files in the same Terraform module directory,
+    #: plus raw source by path, for cross-resource graph checks. Empty when unavailable.
+    module_resources: list[Resource] = field(default_factory=list)
+    module_sources: dict[str, bytes] = field(default_factory=dict)
+
 
 class Rule(Protocol):
     """A single risk detector."""

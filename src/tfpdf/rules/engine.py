@@ -89,6 +89,7 @@ class ScopeCache:
     __slots__ = (
         "_calls_by_directory",
         "_constraints_by_directory",
+        "_dir_resources_by_directory",
         "_head_by_path",
         "_module_scopes",
         "_scope_by_directory",
@@ -100,6 +101,7 @@ class ScopeCache:
         self.repo_dir = repo_dir
         self._scope_by_directory: dict[str, EvalContext | None] = {}
         self._constraints_by_directory: dict[str, dict[str, str]] = {}
+        self._dir_resources_by_directory: dict[str, tuple[list[Resource], dict[str, bytes]]] = {}
         self._calls_by_directory: dict[str, list[ModuleCall]] | None = None
         self._module_scopes: dict[tuple[str, str], EvalContext | None] = {}
         self.truncated_modules: dict[str, int] = {}
@@ -184,6 +186,30 @@ class ScopeCache:
             if file_path.endswith(".tf")
         }
         return dict(sorted(files.items()))
+
+    def directory_resources(
+        self, path: str, head_content: bytes | None
+    ) -> tuple[list[Resource], dict[str, bytes]]:
+        """Parse and cache all .tf resources in the same module directory for cross-resource rules."""
+        directory = str(Path(path).parent)
+        cached = self._dir_resources_by_directory.get(directory)
+        if cached is not None:
+            return cached
+
+        files = self._directory_files(directory, path, head_content)
+        tf_sources: dict[str, bytes] = {}
+        all_resources: list[Resource] = []
+        for file_path, source in sorted(files.items()):
+            if not file_path.endswith(".tf"):
+                continue
+            tf_sources[file_path] = source
+            try:
+                all_resources.extend(parse_file(file_path, source))
+            except (HCLParseError, RecursionError):
+                continue
+        result = (all_resources, tf_sources)
+        self._dir_resources_by_directory[directory] = result
+        return result
 
     def _directory_files(
         self, directory: str, path: str | None, head_content: bytes | None
@@ -450,12 +476,17 @@ def run(
             except RecursionError:
                 findings.append(incomplete.too_complex_file(changed_file.path))
 
+        module_resources, module_sources = scopes.directory_resources(
+            changed_file.path, changed_file.head_content
+        )
         file_input = FileInput(
             path=changed_file.path,
             head_resources=head_resources,
             head_source=changed_file.head_content,
             base_resources=base_resources_by_address,
             base_source=changed_file.base_content or b"",
+            module_resources=module_resources,
+            module_sources=module_sources,
         )
         file_findings: list[Finding] = []
         for rule in ruleset:

@@ -1,0 +1,26 @@
+description: >
+  Wave 3 schema constraint checks: deprecated or removed provider arguments/blocks (inline_policy,
+  managed_policy_arns, aws_s3_bucket.acl, aws_eip.vpc, aws_db_instance.name) and mutually exclusive
+  ConflictsWith arguments (manage_master_user_password + password, bucket + bucket_prefix,
+  launch_type + capacity_provider_strategy, name + name_prefix).
+expect:
+  - {rule: deprecated_attribute, target: aws_iam_role.dep_bad_1}
+  - {rule: deprecated_attribute, target: aws_iam_role.dep_bad_2}
+  - {rule: deprecated_attribute, target: aws_s3_bucket.dep_bad_3}
+  - {rule: deprecated_attribute, target: aws_eip.dep_bad_4}
+  - {rule: deprecated_attribute, target: aws_db_instance.dep_bad_5}
+
+  - {rule: conflicting_arguments, target: aws_db_instance.conf_bad_1}
+  - {rule: conflicting_arguments, target: aws_rds_cluster.conf_bad_2}
+  - {rule: conflicting_arguments, target: aws_s3_bucket.conf_bad_3}
+  - {rule: conflicting_arguments, target: aws_ecs_service.conf_bad_4}
+  - {rule: conflicting_arguments, target: aws_iam_role.conf_bad_5}
+
+must_not_report:
+  - {rule: deprecated_attribute, target: aws_iam_role.dep_ok_1}
+  - {rule: deprecated_attribute, target: aws_eip.dep_ok_2}
+  - {rule: deprecated_attribute, target: aws_db_instance.dep_ok_3}
+
+  - {rule: conflicting_arguments, target: aws_db_instance.conf_ok_1}
+  - {rule: conflicting_arguments, target: aws_s3_bucket.conf_ok_2}
+  - {rule: conflicting_arguments, target: aws_ecs_service.conf_ok_3}
