@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.foadtalsi/tf-predeploy-firewall",
+  "title": "TF Pre-Deploy Firewall",
+  "description": "Scan Terraform changes before apply for ForceNew risks, unknown arguments, secrets, and misconfigs.",
+  "websiteUrl": "https://tfpredeployfirewall.com",
+  "repository": {
+    "url": "https://github.com/foadtalsi/tf-predeploy-firewall",
+    "source": "github"
+  },
+  "version": "1.9.3",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "tf-predeploy-firewall",
+      "version": "1.9.3",
+      "runtimeHint": "uvx",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "description": "Start the MCP stdio server"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TFPDF_LICENSE_KEY",
+          "description": "Optional license key for full provider schemas and extended coverage.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

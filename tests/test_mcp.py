@@ -289,3 +289,17 @@ def test_arguments_that_are_not_an_object_are_a_tool_error() -> None:
     )
 
     assert response is not None and response["result"]["isError"] is True
+
+
+def test_cli_mcp_subcommand_starts_the_mcp_server(monkeypatch: pytest.MonkeyPatch) -> None:
+    from tfpdf.cli.main import main as cli_main
+
+    called = False
+
+    def fake_run() -> None:
+        nonlocal called
+        called = True
+
+    monkeypatch.setattr(mcp, "run", fake_run)
+    assert cli_main(["mcp"]) == 0
+    assert called is True

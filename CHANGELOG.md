@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| v1.9.3 | 2026-12-07 | Official MCP Registry manifest (`server.json`), `tf-predeploy-firewall mcp` subcommand for `uvx`, PyPI & MCP Registry automated release |
 | v1.9.2 | 2026-12-07 | Security audit hardening (16 bypasses fixed), `--format json`, fix re-parse validation, removed AWS `--cloud-read-access` / `boto3` |
 | v1.9.1 | 2026-12-03 | Examples and tests no longer block; secrets judged by value; whole policies read; HCL for-expression newlines |
 | v1.9.0 | 2026-12-03 | Values from `terraform.tfvars`, `*.auto.tfvars` and local module calls; fuzzed readers |
@@ -19,6 +20,14 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.3.1 | 2026-09-19 | Patch release; see below |
 | v1.3.0 | 2026-09-13 | See below |
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
+
+## [v1.9.3] — 2026-12-07
+
+### Added
+
+- Added `server.json` manifest and PyPI ownership marker (`mcp-name: io.github.foadtalsi/tf-predeploy-firewall`) for the official Model Context Protocol Registry.
+- Added `tf-predeploy-firewall mcp` CLI subcommand so coding agents and `uvx tf-predeploy-firewall mcp` can launch the stdio MCP server directly alongside `tf-predeploy-firewall-mcp`.
+- Added automated `mcp-registry` publishing job (GitHub OIDC) to the release workflow after PyPI upload.
 
 ## [v1.9.2] — 2026-12-07
 

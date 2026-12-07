@@ -33,8 +33,15 @@ except PackageNotFoundError:  # pragma: no cover
 
 def main(argv: list[str] | None = None) -> int:
     """Run the CLI and return an exit code so callers can test it without exiting the process."""
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    if raw_argv in (["mcp"], ["--mcp"]):
+        from ..mcp import run as run_mcp
+
+        run_mcp()
+        return 0
+
     parser = build_parser()
-    arguments = parser.parse_args(normalize_argv(list(sys.argv[1:] if argv is None else argv)))
+    arguments = parser.parse_args(normalize_argv(raw_argv))
 
     if arguments.version:
         print("tf-predeploy-firewall " + VERSION)
