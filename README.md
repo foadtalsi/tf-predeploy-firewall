@@ -30,6 +30,8 @@ Coding agents (Claude Code, Cursor, Codex and others) can check their own Terraf
 opening a pull request through the bundled MCP server, `tf-predeploy-firewall-mcp`; see
 [Checking Terraform written by coding agents](docs/coding-agents.md).
 
+[![TF Pre-Deploy Firewall MCP server](https://glama.ai/mcp/servers/foadtalsi/tf-predeploy-firewall/badges/score.svg)](https://glama.ai/mcp/servers/foadtalsi/tf-predeploy-firewall)
+
 A full scan checks existing files. To review a change instead:
 
 ```sh
