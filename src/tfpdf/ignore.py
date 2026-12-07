@@ -16,6 +16,10 @@ DIRECTIVE_PREFIX = "tf-firewall-ignore:"
 # Pseudo-category that suppresses all findings on a line.
 _ALL = "all"
 
+# Safety-net findings that a contributor must never be able to hide with an inline
+# `# tf-firewall-ignore: all` comment in a pull request (e.g. deliberately broken HCL).
+_INLINE_PROTECTED_CATEGORIES = frozenset({str(Category.INCOMPLETE_ANALYSIS)})
+
 
 def parse_comments(source: bytes) -> dict[int, set[str]]:
     """Map one-based source lines to categories suppressed by inline directives.
@@ -47,7 +51,37 @@ def parse_comments(source: bytes) -> dict[int, set[str]]:
 
 
 def _parse_category_list(s: str) -> list[str]:
-    return [part.strip() for part in s.split(",") if part.strip()]
+    # Support optional human justification after `--`, e.g.
+    # `# tf-firewall-ignore: public_exposure -- internal ALB behind VPN`.
+    head, _, _reason = s.partition("--")
+    return [part.strip() for part in head.split(",") if part.strip()]
+
+
+def apply_with_count(
+    findings: Iterable[Finding],
+    inline_by_file: dict[str, dict[int, set[str]]],
+    global_ignore: Sequence[Category | str],
+) -> tuple[list[Finding], int]:
+    """Remove findings covered by inline directives or global category exclusions and return
+    (retained, suppressed_count)."""
+    global_set = {str(c) for c in global_ignore}
+
+    out: list[Finding] = []
+    suppressed = 0
+    for finding in findings:
+        if str(finding.category) in global_set:
+            suppressed += 1
+            continue
+        line_map = inline_by_file.get(finding.file, {}).get(finding.line)
+        if line_map is not None:
+            cat = str(finding.category)
+            # `_ALL` (`# tf-firewall-ignore: all`) never suppresses safety-net categories such as
+            # `incomplete_analysis`; suppressing them requires naming the category explicitly.
+            if cat in line_map or (_ALL in line_map and cat not in _INLINE_PROTECTED_CATEGORIES):
+                suppressed += 1
+                continue
+        out.append(finding)
+    return out, suppressed
 
 
 def apply(
@@ -56,17 +90,8 @@ def apply(
     global_ignore: Sequence[Category | str],
 ) -> list[Finding]:
     """Remove findings covered by inline directives or global category exclusions."""
-    global_set = {str(c) for c in global_ignore}
-
-    out: list[Finding] = []
-    for finding in findings:
-        if str(finding.category) in global_set:
-            continue
-        line_map = inline_by_file.get(finding.file, {}).get(finding.line)
-        if line_map is not None and (_ALL in line_map or str(finding.category) in line_map):
-            continue
-        out.append(finding)
-    return out
+    retained, _ = apply_with_count(findings, inline_by_file, global_ignore)
+    return retained
 
 
 @dataclass(slots=True)

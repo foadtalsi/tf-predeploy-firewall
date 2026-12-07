@@ -53,7 +53,6 @@ Paths below are relative to `src/tfpdf/`.
 | `planjson.py` | Optional Terraform plan JSON input |
 | `terragrunt.py`, `tfvars.py` | Checks for configuration outside resource blocks |
 | `licensing/` | Optional hosted usage, waivers, and extended-pack delivery |
-| `cloudread.py` | Optional AWS session and read-only operation guard |
 
 `tools/forcenew-extractor/` contains separate Go tooling for extracting replacement
 metadata from provider source. It is not invoked during a scan.
@@ -93,11 +92,7 @@ The default local scan uses embedded data. Code-host publication calls GitHub or
 GitLab. A license key enables hosted scan metadata, waivers, and pack downloads;
 auto-fix additionally sends affected Terraform source when explicitly requested.
 The Bedrock Lambda and subscription checks live in the separate cloud backend.
-
-AWS read access is a separate opt-in. Its allowlist permits only STS identity, S3
-object listing, and RDS instance and cluster descriptions;
-[the AWS guide](cloud-read-access.md) explains setup and failure
-behavior. Network failures in optional services do not discard the local report.
+Network failures in optional services do not discard the local report.
 
 ## Tests as examples
 

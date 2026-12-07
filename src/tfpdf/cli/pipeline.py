@@ -10,7 +10,6 @@ from pathlib import Path
 
 from .. import (
     baseline,
-    cloudread,
     ignore,
     planjson,
     report,
@@ -148,11 +147,6 @@ def prepare_offline_mode(arguments: argparse.Namespace) -> str:
         return ""
     if arguments.autofix:
         return "--autofix needs the hosted service and cannot run with --pack-file"
-    if arguments.cloud_read_access:
-        return (
-            "--cloud-read-access calls the AWS APIs and cannot run with --pack-file, which "
-            "promises a scan with no network access"
-        )
     if arguments.post_comment:
         _warn(
             "--pack-file: no pull request comment is posted, since posting one is a network "
@@ -245,6 +239,8 @@ class CollectedScan:
 
     findings: list[Finding]
     unchecked: report.UncheckedResources = field(default_factory=report.UncheckedResources)
+    notes: list[str] = field(default_factory=list)
+    suppressed_count: int = 0
 
 
 def execute_scan(args: argparse.Namespace, config: Config, post_comment: bool) -> int:
@@ -254,7 +250,7 @@ def execute_scan(args: argparse.Namespace, config: Config, post_comment: bool) -
     if args.write_baseline:
         return _write_baseline(args.write_baseline, findings)
 
-    findings = _apply_baseline(args.baseline, findings)
+    findings = _apply_baseline(args.baseline, findings, args)
     if args.license_key:
         findings = apply_waivers(findings, args.license_key, args.license_api_base, args.repo_name)
 
@@ -274,7 +270,23 @@ def execute_scan(args: argparse.Namespace, config: Config, post_comment: bool) -
 
         propose(args, findings, post_comment)
 
-    _publish_reports(args, config, findings, blocked, post_comment, collected.unchecked)
+    if getattr(args, "show_suppressed", False) and collected.suppressed_count > 0:
+        _warn(
+            f"{collected.suppressed_count} finding(s) suppressed by inline or config ignore rules"
+        )
+    if getattr(args, "redact", False):
+        _redact_findings(findings)
+
+    _publish_reports(
+        args,
+        config,
+        findings,
+        blocked,
+        post_comment,
+        collected.unchecked,
+        collected.notes,
+        collected.suppressed_count,
+    )
     return 1 if blocked else 0
 
 
@@ -326,14 +338,6 @@ def collect_findings(arguments: argparse.Namespace, config: Config) -> Collected
     if custom_rule_set is not None:
         ruleset = [*ruleset, custom_rule_set.as_engine_rule()]
 
-    # Opened before the scan so that a misconfigured role is reported once, on
-    # its own line, rather than inferred from severities that quietly did not
-    # move. Everything about it fails open: `reader` is None whenever anything
-    # is missing, and None is the ordinary free path.
-    cloud_access, cloud_note = cloudread.open_access(arguments.cloud_read_access)
-    if cloud_note:
-        _warn(cloud_note)
-
     result = rules.run(
         changed_files,
         knowledge_base,
@@ -345,7 +349,6 @@ def collect_findings(arguments: argparse.Namespace, config: Config) -> Collected
             # `var.x` and `local.y` — a credential one indirection away is the
             # common case, not the exotic one.
             repo_dir=arguments.repo_dir,
-            cloud_reader=cloud_access,
             contextual_severity=config.contextual_severity,
         ),
     )
@@ -357,7 +360,7 @@ def collect_findings(arguments: argparse.Namespace, config: Config) -> Collected
 
     if arguments.plan_json:
         findings = _merge_plan_findings(
-            arguments, config, findings, result.changed_attrs, knowledge_base, cloud_access
+            arguments, config, findings, result.changed_attrs, knowledge_base
         )
 
     findings += ignore.apply(
@@ -381,7 +384,12 @@ def collect_findings(arguments: argparse.Namespace, config: Config) -> Collected
         licensed=bool(arguments.license_key or arguments.pack_file),
         first_location=result.first_unchecked_location,
     )
-    return CollectedScan(findings=findings, unchecked=unchecked)
+    return CollectedScan(
+        findings=findings,
+        unchecked=unchecked,
+        notes=list(result.notes),
+        suppressed_count=result.suppressed_count,
+    )
 
 
 def _merge_plan_findings(
@@ -390,7 +398,6 @@ def _merge_plan_findings(
     findings: list[Finding],
     changed_attrs: dict[str, set[ChangedAttrKey]],
     knowledge_base: schema.KnowledgeBase,
-    cloud_access: cloudread.Access | None,
 ) -> list[Finding]:
     """Confirm replacements with the plan and remove duplicate static findings."""
     # A --plan-json that names a file we can't read or parse is fatal, not a
@@ -413,9 +420,6 @@ def _merge_plan_findings(
     # A confirmed replace from the real plan supersedes phase 1's ForceNew
     # heuristic for the same resource — drop the guess once we have
     # certainty, instead of reporting the same problem twice.
-    # Plan findings are built after the static run, so they are rated against the account here.
-    if cloud_access is not None:
-        rules.adjust_severity_against_the_cloud(plan_findings)
     findings = rules.deduplicate_force_new_against_plan(findings, plan_findings)
     findings += plan_findings
 
@@ -439,7 +443,9 @@ def _write_baseline(path: str, findings: list[Finding]) -> int:
     return 0
 
 
-def _apply_baseline(path: str, findings: list[Finding]) -> list[Finding]:
+def _apply_baseline(
+    path: str, findings: list[Finding], arguments: argparse.Namespace | None = None
+) -> list[Finding]:
     """Apply local acceptances and report stale baseline entries."""
     # A baseline that exists but can't be read is fatal rather than ignored:
     # silently enforcing on a repo that expected a baseline would block every PR
@@ -449,6 +455,13 @@ def _apply_baseline(path: str, findings: list[Finding]) -> list[Finding]:
     except ValueError as exc:
         raise ConfigError(str(exc)) from exc
     if accepted_baseline is not None:
+        if (
+            arguments is not None
+            and getattr(arguments, "fail_on_baseline_change", False)
+            and not getattr(arguments, "full_repo_scan", False)
+            and getattr(arguments, "base_ref", "")
+        ):
+            _check_baseline_not_weakened(arguments, Path(path), accepted_baseline, findings)
         findings = accepted_baseline.apply(findings)
         message = f"baseline {path} accepts {accepted_baseline.size()} finding(s)"
         if (stale_count := accepted_baseline.stale()) > 0:
@@ -470,6 +483,19 @@ def _apply_baseline(path: str, findings: list[Finding]) -> list[Finding]:
     return findings
 
 
+def _redact_findings(findings: list[Finding]) -> None:
+    """Mask quoted values and raw tokens in finding messages for sensitive CI logs."""
+    import re
+
+    quoted = re.compile(r'"[^"\n]{2,}"')
+    for finding in findings:
+        if finding.rule_name in ("hardcoded_credential", "unparsable_file") or str(
+            finding.category
+        ) in ("tutorial_pattern", "incomplete_analysis"):
+            finding.message = quoted.sub('"[REDACTED]"', finding.message)
+            finding.suggestion = ""
+
+
 def _publish_reports(
     arguments: argparse.Namespace,
     config: Config,
@@ -477,11 +503,25 @@ def _publish_reports(
     blocked: bool,
     post_comment: bool,
     unchecked: report.UncheckedResources | None = None,
+    notes: list[str] | None = None,
+    suppressed_count: int = 0,
 ) -> None:
     """Display the verdict and publish the requested report formats."""
-    # The PR always receives Markdown; stdout selects Markdown or terminal text.
+    # The PR always receives Markdown; stdout selects JSON, Markdown, or terminal text.
     body = report.render_markdown(findings, config.block_threshold, blocked, unchecked)
-    if _wants_markdown_on_stdout(arguments.format):
+    if arguments.format == "json":
+        print(
+            report.render_json(
+                findings,
+                config.block_threshold,
+                blocked,
+                unchecked=unchecked,
+                notes=notes or (),
+                suppressed_count=suppressed_count,
+            ),
+            end="",
+        )
+    elif _wants_markdown_on_stdout(arguments.format):
         print(body)
     else:
         print(
@@ -492,6 +532,8 @@ def _publish_reports(
         try:
             post_to_pr(body)
         except Exception as exc:
+            if getattr(arguments, "require_report", False):
+                raise ConfigError(f"failed to post PR comment: {exc}") from exc
             _warn(f"failed to post PR comment: {exc}")
         if config.suggestions or arguments.autofix:
             post_suggestions(findings)
@@ -508,6 +550,8 @@ def _publish_reports(
                 )
             )
         except OSError as exc:
+            if getattr(arguments, "require_report", False):
+                raise ConfigError(f"failed to write SARIF file: {exc}") from exc
             _warn(f"failed to write SARIF file: {exc}")
 
     if arguments.codequality_output:
@@ -518,4 +562,61 @@ def _publish_reports(
                 report.render_code_quality(findings, unchecked)
             )
         except OSError as exc:
+            if getattr(arguments, "require_report", False):
+                raise ConfigError(f"failed to write Code Quality report: {exc}") from exc
             _warn(f"failed to write Code Quality report: {exc}")
+
+
+def _check_baseline_not_weakened(
+    arguments: argparse.Namespace,
+    baseline_file: Path,
+    head_baseline: baseline.Baseline,
+    findings: list[Finding],
+) -> None:
+    """Reject a PR that adds baseline entries accepting findings in this scan."""
+    import tempfile
+
+    from .. import diff
+
+    repo_root = Path(arguments.repo_dir).resolve()
+    try:
+        relative = baseline_file.resolve().relative_to(repo_root).as_posix()
+    except ValueError:
+        return
+    base_bytes = diff.show_file(arguments.repo_dir, arguments.base_ref, relative)
+    base_keys: set[str] = set()
+    base_legacy_keys: set[str] = set()
+    if base_bytes is not None:
+        with tempfile.NamedTemporaryFile(suffix=".json", delete=True) as tmp:
+            tmp.write(base_bytes)
+            tmp.flush()
+            try:
+                base_baseline = baseline.load(tmp.name)
+            except ValueError:
+                return
+        if base_baseline is not None:
+            base_keys = set(base_baseline.by_key)
+            base_legacy_keys = set(base_baseline.by_legacy_key)
+
+    added_exact = {k: v for k, v in head_baseline.by_key.items() if k not in base_keys}
+    added_legacy = {
+        k: v for k, v in head_baseline.by_legacy_key.items() if k not in base_legacy_keys
+    }
+    if not added_exact and not added_legacy:
+        return
+
+    newly_accepted = 0
+    for finding in findings:
+        entry = baseline.Entry(
+            category=str(finding.category),
+            resource=finding.resource,
+            file=finding.file,
+            rule_name=finding.rule_name,
+        )
+        if entry.key() in added_exact or entry.legacy_key() in added_legacy:
+            newly_accepted += 1
+    if newly_accepted > 0:
+        raise ConfigError(
+            f"baseline {relative} was modified in this pull request to accept "
+            f"{newly_accepted} finding(s) (--fail-on-baseline-change)"
+        )

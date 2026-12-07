@@ -255,7 +255,7 @@ def _scan(argv: list[str], config: Config) -> dict[str, Any]:
 
 
 def _common_argv() -> list[str]:
-    return ["--post-comment=false", "--cloud-read-access=false", "--autofix=false"]
+    return ["--post-comment=false", "--autofix=false"]
 
 
 def scan_terraform(arguments: dict[str, Any]) -> dict[str, Any]:

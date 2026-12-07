@@ -106,7 +106,21 @@ class DeclarativeRule:
                 )
             ):
                 continue
-            bits, ok = matches_attr(matcher, location.name, location.attribute)
+            effective_name = location.name
+            if (
+                spec.id == "hardcoded_credential"
+                and location.block is not None
+                and location.name in ("value", "val", "secret_value")
+                and resource.type != "helm_release"
+            ):
+                # Name/value credential pair (e.g. ECS `environment = [{ name = "DB_PASSWORD",
+                # value = "..." }]` or Kubernetes `env { name = "API_TOKEN", value = "..." }`).
+                for key_field in ("name", "key", "env_name"):
+                    sibling = location.block.attributes.get(key_field)
+                    if sibling is not None and sibling.is_literal and sibling.raw_value:
+                        effective_name = sibling.raw_value
+                        break
+            bits, ok = matches_attr(matcher, effective_name, location.attribute)
             if not ok:
                 continue
             return self._finding(file_input, spec, resource, location, bits)

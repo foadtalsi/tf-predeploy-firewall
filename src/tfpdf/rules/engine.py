@@ -19,12 +19,14 @@ from ..parser import (
     parse_file_with_context,
     type_from_address,
 )
-from ..report.finding import Finding, Severity
+from ..report.finding import Finding
 from ..schema import KnowledgeBase
 from . import incomplete
 from .base import FileInput, Rule, RunOptions
 from .changedattrs import ChangedAttrKey, changed_attrs_for_resource
 from .context import adjust_for_resource_context
+from .declarative import nested_blocks_with_enclosing
+from .fix import validate_fix
 from .unresolved import GUARD_CATEGORIES
 
 if TYPE_CHECKING:
@@ -46,6 +48,8 @@ class Result:
     unchecked_resources_by_type: dict[str, int] = field(default_factory=dict)
     #: (file, line) of the first unchecked resource, for report formats that need a location.
     first_unchecked_location: tuple[str, int] | None = None
+    #: How many findings were removed by inline or global ignore rules.
+    suppressed_count: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -74,6 +78,9 @@ _MAX_TERRAFORM_FILES = 20_000
 _MAX_TERRAFORM_FILE_BYTES = 4 * 1024 * 1024
 #: A module called from more places than this is evaluated for the first ones, by path.
 MAX_CALLS_PER_MODULE = 16
+#: Upper bound on findings returned from a single scan so pathological repositories cannot
+#: exhaust memory or produce multi-megabyte PR comments.
+MAX_FINDINGS = 10_000
 
 
 class ScopeCache:
@@ -86,6 +93,7 @@ class ScopeCache:
         "_module_scopes",
         "_scope_by_directory",
         "repo_dir",
+        "truncated_modules",
     )
 
     def __init__(self, repo_dir: str, head_by_path: dict[str, bytes] | None = None) -> None:
@@ -94,6 +102,7 @@ class ScopeCache:
         self._constraints_by_directory: dict[str, dict[str, str]] = {}
         self._calls_by_directory: dict[str, list[ModuleCall]] | None = None
         self._module_scopes: dict[tuple[str, str], EvalContext | None] = {}
+        self.truncated_modules: dict[str, int] = {}
         # All scanned files, indexed by path, so constraints in sibling versions.tf files work
         # even without repo_dir.
         self._head_by_path = head_by_path or {}
@@ -311,7 +320,23 @@ class ScopeCache:
                         unknown=frozenset(unknown),
                     )
                 )
-        return {directory: found[:MAX_CALLS_PER_MODULE] for directory, found in calls.items()}
+        reviewed_paths = {_normalized(path) for path in self._head_by_path}
+        bounded: dict[str, list[ModuleCall]] = {}
+        for directory, found in calls.items():
+            # Always prioritise callers under review in this PR before applying the cap,
+            # so a PR caller cannot be pushed past MAX_CALLS_PER_MODULE by folder naming.
+            ordered = sorted(
+                found,
+                key=lambda call: (
+                    _normalized(call.caller_path) not in reviewed_paths,
+                    call.caller_path,
+                    call.location,
+                ),
+            )
+            if len(ordered) > MAX_CALLS_PER_MODULE:
+                self.truncated_modules[directory] = len(ordered)
+            bounded[directory] = ordered[:MAX_CALLS_PER_MODULE]
+        return bounded
 
 
 def _is_scope_file(path: str) -> bool:
@@ -370,6 +395,7 @@ def run(
     first_unchecked_location: tuple[str, int] | None = None
     #: (file, address) -> head resource, for the adjustments that read a finding's surroundings.
     resources_by_key: dict[tuple[str, str], Resource] = {}
+    partial_objects: list[str] = []
 
     covered_providers = (
         {provider.name for provider in knowledge_base.coverage().providers}
@@ -421,6 +447,8 @@ def run(
                     base_resources_by_address[resource.address()] = resource
             except HCLParseError as parse_error:
                 findings.append(incomplete.unparsable_base_file(changed_file.path, parse_error))
+            except RecursionError:
+                findings.append(incomplete.too_complex_file(changed_file.path))
 
         file_input = FileInput(
             path=changed_file.path,
@@ -444,9 +472,18 @@ def run(
         )
         findings.extend(drop_unresolved_the_calls_resolved(file_findings, through_calls))
         findings.extend(through_calls)
+        findings.extend(
+            _isolated_block_credentials(changed_file.path, changed_file.head_content, file_findings)
+        )
 
         for head_resource in head_resources:
             resources_by_key[(changed_file.path, head_resource.address())] = head_resource
+            for nested_block, _ in nested_blocks_with_enclosing(head_resource):
+                if nested_block.partial:
+                    partial_objects.append(
+                        f"{changed_file.path}:{nested_block.range.start.line} "
+                        f"({head_resource.address()}.{nested_block.type})"
+                    )
             schema_provider = providerversion.schema_provider_of(
                 head_resource.type, head_resource.provider_reference
             )
@@ -483,9 +520,6 @@ def run(
     if options.contextual_severity:
         adjust_for_resource_context(findings, resources_by_key)
 
-    if options.cloud_reader is not None:
-        adjust_severity_against_the_cloud(findings)
-
     notes = drop_findings_the_pinned_provider_contradicts(
         findings,
         constraints_by_file,
@@ -497,7 +531,49 @@ def run(
     if unchecked_resources_by_type:
         notes.append(note_for_types_without_schema(unchecked_resources_by_type))
 
-    retained_findings = ignore.apply(findings, inline_by_file, options.global_ignore)
+    if partial_objects:
+        shown = ", ".join(partial_objects[:5]) + (
+            f" and {len(partial_objects) - 5} more" if len(partial_objects) > 5 else ""
+        )
+        notes.append(
+            f"{len(partial_objects)} object(s) contained dynamic keys or mixed elements and were "
+            f"partially analysed ({shown}) — static fields inside them were still checked."
+        )
+
+    if scopes.truncated_modules:
+        mods = ", ".join(
+            f"{mod} ({total} callers)" for mod, total in sorted(scopes.truncated_modules.items())
+        )
+        notes.append(
+            f"local module caller cap ({MAX_CALLS_PER_MODULE}) reached for {mods} — callers "
+            "under review were prioritised, remaining callers were skipped."
+        )
+
+    retained_findings, suppressed_count = ignore.apply_with_count(
+        findings, inline_by_file, options.global_ignore
+    )
+
+    # Validate every proposed Fix by applying it in memory and re-parsing HCL so we never
+    # suggest a patch that produces broken syntax or duplicate attributes.
+    head_by_path = {f.path: f.head_content for f in files}
+    for finding in retained_findings:
+        if finding.fix is not None:
+            source = head_by_path.get(finding.file, b"")
+            if source and not validate_fix(source, finding.fix, finding.file):
+                finding.fix = None
+
+    if len(retained_findings) > MAX_FINDINGS:
+        severity_rank = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+        total_before_cap = len(retained_findings)
+        retained_findings.sort(
+            key=lambda f: (severity_rank.get(str(f.severity), 4), f.file, f.line)
+        )
+        retained_findings = retained_findings[:MAX_FINDINGS]
+        notes.append(
+            f"finding cap ({MAX_FINDINGS}) reached: showing the {MAX_FINDINGS} highest-severity "
+            f"findings out of {total_before_cap}."
+        )
+
     attach_doc_urls(retained_findings, knowledge_base, schema_provider_by_resource)
 
     return Result(
@@ -506,6 +582,7 @@ def run(
         notes=notes,
         unchecked_resources_by_type=unchecked_resources_by_type,
         first_unchecked_location=first_unchecked_location,
+        suppressed_count=suppressed_count,
     )
 
 
@@ -747,52 +824,104 @@ def _provider_the_finding_judges(
     return providerversion.provider_of(resource_type)
 
 
-# Rules whose severity depends on what the resource holds in the real account.
-_CLOUD_ADJUSTED_RULES = frozenset(
-    {"s3_force_destroy", "skip_final_snapshot", "force_new_change", "confirmed_replace"}
-)
+def _isolated_block_credentials(
+    path: str, source: bytes, existing_findings: list[Finding]
+) -> list[Finding]:
+    """Flag literal credentials declared in `variable`, `locals`, or `output` blocks even when
+    never consumed by a resource attribute in this file."""
+    import re
 
+    from ..report.finding import Category, Severity
+    from ..ruledef.rules import CREDENTIAL_ATTRIBUTE_NAMES, NOT_A_CREDENTIAL_DESPITE_NAME
+    from .entropy import could_be_a_secret, looks_like_placeholder
 
-def adjust_severity_against_the_cloud(findings: list[Finding]) -> None:
-    """Adjust eligible findings using optional read-only cloud observations."""
-    adjustable = [
-        finding
-        for finding in findings
-        if finding.rule_name in _CLOUD_ADJUSTED_RULES and finding.cloud_name
-    ]
-    if not adjustable:
-        # Do not open a cloud session when no finding can use it.
-        return
+    if not source:
+        return []
+    try:
+        file, diagnostics = hcl.parse_config(source, path)
+    except RecursionError:
+        return []
+    if diagnostics.has_errors():
+        return []
 
-    # Import lazily so commands such as --version do not load boto3.
-    from ..ruledef import severitycheck
+    cred_re = re.compile(CREDENTIAL_ATTRIBUTE_NAMES)
+    skip_re = re.compile(NOT_A_CREDENTIAL_DESPITE_NAME)
 
-    # Probe once before the loop; checks reuse AWS_OK rather than querying STS per finding.
-    if not severitycheck.available_context():
-        return
+    # Avoid duplicating a finding already reported on a resource that resolved `var.x` or `local.x`.
+    already_reported_refs = " ".join(f.message for f in existing_findings)
 
-    for finding in adjustable:
-        # The address is "type.name"; the type decides which AWS call applies.
-        resource_type, _, _ = type_from_address(finding.resource)
-        if finding.rule_name == "s3_force_destroy":
-            severity = severitycheck.s3_force_destroy_severity_check(
-                severity=finding.severity, bucket=finding.cloud_name
-            )
-        elif finding.rule_name == "skip_final_snapshot":
-            severity = severitycheck.skip_final_snapshot_severity_check(
-                severity=finding.severity,
-                resource_type=resource_type,
-                identifier=finding.cloud_name,
-            )
-        else:
-            severity = severitycheck.destruction_severity_check(
-                severity=finding.severity,
-                resource_type=resource_type,
-                name=finding.cloud_name,
-            )
-        # Convert returned strings to Severity to keep sorting and threshold comparisons
-        # consistent.
-        finding.severity = Severity(severity)
+    def _is_secret_literal(name: str, expr: hcl.Expression) -> str | None:
+        if not cred_re.search(name) or skip_re.search(name):
+            return None
+        val, diag = expr.value(None)
+        if diag.has_errors() or val.type is not hcl.STRING or val.is_null():
+            return None
+        raw = val.as_string()
+        if not raw or raw in ("true", "false") or looks_like_placeholder(raw):
+            return None
+        _, ok = could_be_a_secret(raw)
+        return raw if ok else None
+
+    found: list[Finding] = []
+    for block in file.body.blocks:
+        if block.type == "variable" and len(block.labels) == 1:
+            var_name = block.labels[0]
+            if f"var.{var_name}" in already_reported_refs:
+                continue
+            default_attr = block.body.attributes.get("default")
+            if default_attr is not None and _is_secret_literal(var_name, default_attr.expr):
+                found.append(
+                    Finding(
+                        file=path,
+                        line=default_attr.src_range.start.line,
+                        category=Category.TUTORIAL_PATTERN,
+                        rule_name="hardcoded_credential",
+                        severity=Severity.CRITICAL,
+                        resource=f"variable.{var_name}",
+                        message=(
+                            f'variable "{var_name}" sets a hardcoded credential literal as its '
+                            "default — credentials must not be committed in plain text"
+                        ),
+                    )
+                )
+        elif block.type == "locals":
+            for local_name, attr in block.body.attributes.items():
+                if f"local.{local_name}" in already_reported_refs:
+                    continue
+                if _is_secret_literal(local_name, attr.expr):
+                    found.append(
+                        Finding(
+                            file=path,
+                            line=attr.src_range.start.line,
+                            category=Category.TUTORIAL_PATTERN,
+                            rule_name="hardcoded_credential",
+                            severity=Severity.CRITICAL,
+                            resource=f"local.{local_name}",
+                            message=(
+                                f'local "{local_name}" resolves to a hardcoded credential literal '
+                                "— credentials must not be committed in plain text"
+                            ),
+                        )
+                    )
+        elif block.type == "output" and len(block.labels) == 1:
+            out_name = block.labels[0]
+            value_attr = block.body.attributes.get("value")
+            if value_attr is not None and _is_secret_literal(out_name, value_attr.expr):
+                found.append(
+                    Finding(
+                        file=path,
+                        line=value_attr.src_range.start.line,
+                        category=Category.TUTORIAL_PATTERN,
+                        rule_name="hardcoded_credential",
+                        severity=Severity.CRITICAL,
+                        resource=f"output.{out_name}",
+                        message=(
+                            f'output "{out_name}" emits a hardcoded credential literal — '
+                            "credentials must not be committed in plain text"
+                        ),
+                    )
+                )
+    return found
 
 
 def attach_doc_urls(

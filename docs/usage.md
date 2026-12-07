@@ -147,8 +147,7 @@ With `--pack-file`, the scan makes no call to the hosted service. A license key 
 (with a warning), so there is no usage reporting, no waivers and no history, and `--autofix` is
 refused.
 
-Offline means no network at all: `--cloud-read-access` is refused with `--pack-file`, and no
-pull request comment is posted. Write the report with `--format` or `--sarif-output` and
+Offline means no network at all: no pull request comment is posted with `--pack-file`. Write the report with `--format` or `--sarif-output` and
 publish it from the pipeline.
 
 Each file is signed with Ed25519 by the hosted service, and the scanner checks the signature

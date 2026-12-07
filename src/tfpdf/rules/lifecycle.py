@@ -27,6 +27,11 @@ class MissingLifecycleRule:
                 continue
             if resource.prevent_destroy_value is True:
                 continue  # properly protected
+            if resource.has_prevent_destroy_attr and resource.prevent_destroy_value is None:
+                # prevent_destroy is written (e.g. `prevent_destroy = var.protect`) but could
+                # not be resolved statically. Do not claim it is missing or emit an autofix
+                # that would insert a duplicate attribute and produce invalid HCL.
+                continue
 
             line = resource.def_range.start.line
             fix: Fix | None = None

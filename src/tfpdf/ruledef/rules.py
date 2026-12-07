@@ -942,8 +942,7 @@ RULES: list[Rule] = [
             lines=["{attr} = true"],
         ),
     ),
-    # The Cloud Storage and BigQuery forms of s3_force_destroy. A separate rule because
-    # --cloud-read-access adjusts s3_force_destroy against S3, which knows nothing of these.
+    # The Cloud Storage and BigQuery forms of s3_force_destroy.
     Rule(
         id="destroy_deletes_contents",
         category="missing_lifecycle",

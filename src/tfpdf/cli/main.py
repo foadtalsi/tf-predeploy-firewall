@@ -72,6 +72,11 @@ def main(argv: list[str] | None = None) -> int:
         return execute_scan(arguments, config, post_comment)
     except (ConfigError, diff.GitError) as exc:
         return _die(str(exc))
+    except Exception as exc:
+        import traceback
+
+        traceback.print_exc(file=sys.stderr)
+        return _die(f"internal scanner error: {exc}")
 
 
 def run() -> None:

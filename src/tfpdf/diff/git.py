@@ -119,6 +119,12 @@ def _read_at(repo_dir: str, ref: str, path: str) -> tuple[bytes | None, str]:
     the path instead of the configuration. A link is followed to its target when the target
     stays inside the repository, as Terraform would load it, and refused when it leaves.
     """
+    size = _blob_size(repo_dir, ref, path)
+    if size is not None and size > MAX_FILE_BYTES:
+        return (
+            None,
+            f"exceeds the {MAX_FILE_BYTES // (1024 * 1024)} MiB per-file scan limit ({size} bytes)",
+        )
     content = show_file(repo_dir, ref, path)
     if content is None or not _is_symlink_at(repo_dir, ref, path):
         return content, ""
@@ -142,13 +148,26 @@ def head_file(repo_dir: str, ref: str, path: str, base_ref: str | None = None) -
     return ChangedFile(path=path, head_content=head, base_content=base)
 
 
+#: Maximum size of a single Terraform file read into memory (4 MiB).
+MAX_FILE_BYTES = 4 * 1024 * 1024
+#: Maximum total bytes read across a full-repository walk (64 MiB).
+MAX_TOTAL_BYTES = 64 * 1024 * 1024
+
+
 def read_worktree_file(root: Path, relative: str) -> tuple[bytes | None, str]:
     """Read a file on disk under root, following a symbolic link only when its resolved
-    target stays under root."""
+    target stays under root and its size fits within MAX_FILE_BYTES."""
     path = root / relative
     if not path.resolve().is_relative_to(root.resolve()):
         return None, "is a symbolic link pointing outside the repository, not followed"
     try:
+        size = path.stat().st_size
+        if size > MAX_FILE_BYTES:
+            return (
+                None,
+                f"exceeds the {MAX_FILE_BYTES // (1024 * 1024)} MiB per-file scan limit "
+                f"({size} bytes)",
+            )
         return path.read_bytes(), ""
     except OSError as exc:
         return None, f"could not be read: {exc}"
@@ -162,8 +181,23 @@ def remote_url(repo_dir: str, remote: str = "origin") -> str:
     return process.stdout.decode("utf-8", errors="replace").strip()
 
 
+def _blob_size(repo_dir: str, ref: str, path: str) -> int | None:
+    """Return the byte size of a git object without reading its content, or None if unavailable."""
+    p = _git(repo_dir, "cat-file", "-s", f"{ref}:{path}")
+    if p.returncode != 0:
+        return None
+    try:
+        return int(p.stdout.strip())
+    except ValueError:
+        return None
+
+
 def show_file(repo_dir: str, ref: str, path: str) -> bytes | None:
-    """Read a file at a ref, or from the index when ref is empty. Return None on failure."""
+    """Read a file at a ref, or from the index when ref is empty. Return None on failure
+    or when the blob exceeds MAX_FILE_BYTES."""
+    size = _blob_size(repo_dir, ref, path)
+    if size is not None and size > MAX_FILE_BYTES:
+        return None
     p = _git(repo_dir, "show", f"{ref}:{path}")
     if p.returncode != 0:
         return None
@@ -279,6 +313,7 @@ def _walk(repo_dir: str, matches: Callable[[Path], bool]) -> list[ChangedFile]:
     root = Path(repo_dir)
     resolved_root = root.resolve()
     out: list[ChangedFile] = []
+    total_bytes = 0
     for directory, subdirectories, names in os.walk(root, followlinks=False):
         subdirectories[:] = sorted(d for d in subdirectories if d not in _SKIP_DIRS)
         for name in sorted(names):
@@ -286,10 +321,22 @@ def _walk(repo_dir: str, matches: Callable[[Path], bool]) -> list[ChangedFile]:
             if not matches(path):
                 continue
             relative = str(path.relative_to(root))
+            if total_bytes >= MAX_TOTAL_BYTES:
+                out.append(
+                    ChangedFile(
+                        path=relative,
+                        read_error=(
+                            f"skipped: repository scan reached the "
+                            f"{MAX_TOTAL_BYTES // (1024 * 1024)} MiB total read budget"
+                        ),
+                    )
+                )
+                continue
             content, reason = read_worktree_file(resolved_root, relative)
             if content is None:
                 out.append(ChangedFile(path=relative, read_error=reason))
                 continue
+            total_bytes += len(content)
             out.append(ChangedFile(path=relative, head_content=content, base_content=content))
     out.sort(key=lambda changed_file: changed_file.path)
     return out

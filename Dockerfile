@@ -33,8 +33,7 @@ FROM python:3.12-slim-bookworm@sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3
 
 # git is not optional: the scanner reads the diff between two refs from a local
 # checkout, which is why a scan needs no credentials of any kind by default.
-# ca-certificates is for the optional control plane and for the optional
-# read-only cloud lookups.
+# ca-certificates is for the optional control plane.
 RUN apt-get update \
     && apt-get install --no-install-recommends -y git ca-certificates \
     && rm -rf /var/lib/apt/lists/*
@@ -42,14 +41,6 @@ RUN apt-get update \
 COPY --from=build /dist/*.whl /tmp/
 COPY requirements/image.txt /tmp/image.txt
 
-# `[aws]` — boto3, for --cloud-read-access. It roughly triples the image, which
-# is why it is an extra in pyproject.toml rather than a dependency, and why a
-# `pip install` of the scanner does not carry it. Here it has to be present:
-# whether the option is used is decided by the person writing the workflow,
-# long after this image was built, and "install a package to turn a flag on" is
-# not something a container action lets them do. The flag stays off by default,
-# so the bytes sit unused for anyone who never asks for it.
-#
 # The dependencies come from the hash-locked file; the wheel itself is installed without
 # resolving anything further.
 RUN pip install --no-cache-dir --require-hashes -r /tmp/image.txt \

@@ -114,27 +114,27 @@ class ForceNewChangeRule:
                     findings.append(f)
 
             # Attributes inside nested blocks (root_block_device, …) and nested
-            # objects (settings = { … }), at any depth.
+            # objects (settings = { … }), at any depth, including repeated blocks paired
+            # by name/id or index.
             for block_type, force_new_attrs in spec.nested_blocks.items():
-                head_blk = _find_nested(resource.blocks, resource.attributes, block_type)
-                base_blk = _find_nested(base.blocks, base.attributes, block_type)
-                if head_blk is None or base_blk is None:
-                    continue  # block absent in one revision; not a value change
-                for attr_name in force_new_attrs:
-                    f = _compare_attr(
-                        file_input.path,
-                        resource.address(),
-                        resource.type,
-                        cloudname.of(base),
-                        attr_name,
-                        block_type,
-                        head_blk.attributes.get(attr_name),
-                        base_blk.attributes.get(attr_name),
-                        severity,
-                        file_input,
-                    )
-                    if f is not None:
-                        findings.append(f)
+                head_blks = _find_all_nested(resource.blocks, resource.attributes, block_type)
+                base_blks = _find_all_nested(base.blocks, base.attributes, block_type)
+                for head_blk, base_blk in _pair_nested_blocks(head_blks, base_blks):
+                    for attr_name in force_new_attrs:
+                        f = _compare_attr(
+                            file_input.path,
+                            resource.address(),
+                            resource.type,
+                            cloudname.of(base),
+                            attr_name,
+                            block_type,
+                            head_blk.attributes.get(attr_name),
+                            base_blk.attributes.get(attr_name),
+                            severity,
+                            file_input,
+                        )
+                        if f is not None:
+                            findings.append(f)
 
         return findings
 
@@ -283,30 +283,63 @@ def _unknown_nested_arguments(
     return findings
 
 
-def _find_nested(
+def _find_all_nested(
     blocks: list[NestedBlock], attributes: dict[str, Attribute], path: str
-) -> NestedBlock | None:
-    """Find the block or object at a dotted path, such as spec.template.metadata.
-
-    A first-level block keeps the first one of its type, as it always has. Below that,
-    and for objects, the path must lead to exactly one block or object at every step:
-    with two `container` blocks, which one changed is not known, and comparing the
-    wrong pair would report a replacement that does not happen.
-    """
+) -> list[NestedBlock]:
+    """Return every block or object matching a dotted path (e.g. spec.template.spec.container)."""
     segments = path.split(".")
-    if len(segments) == 1:
-        block = _find_block(blocks, path)
-        if block is not None:
-            return block
-    current_blocks, current_attributes = blocks, attributes
-    found: NestedBlock | None = None
-    for segment in segments:
-        candidates = [block for block in current_blocks if block.type == segment]
-        attribute = current_attributes.get(segment)
-        if attribute is not None:
-            candidates += attribute.objects
-        if len(candidates) != 1:
-            return None
-        found = candidates[0]
-        current_blocks, current_attributes = found.blocks, found.attributes
-    return found
+    current: list[tuple[list[NestedBlock], dict[str, Attribute]]] = [(blocks, attributes)]
+    matched: list[NestedBlock] = []
+    for index, segment in enumerate(segments):
+        next_level: list[tuple[list[NestedBlock], dict[str, Attribute]]] = []
+        matched = []
+        for cur_blocks, cur_attrs in current:
+            candidates = [block for block in cur_blocks if block.type == segment]
+            attribute = cur_attrs.get(segment)
+            if attribute is not None:
+                candidates += attribute.objects
+            matched.extend(candidates)
+            if index < len(segments) - 1:
+                next_level.extend((c.blocks, c.attributes) for c in candidates)
+        if not matched:
+            return []
+        current = next_level
+    return matched
+
+
+def _block_identity(block: NestedBlock) -> str | None:
+    """Return a stable literal identity (`name` or `id`) for pairing repeated nested blocks."""
+    for field_name in ("name", "id"):
+        attr = block.attributes.get(field_name)
+        if attr is not None and attr.is_literal and attr.raw_value:
+            return f"{field_name}={attr.raw_value}"
+    return None
+
+
+def _pair_nested_blocks(
+    head_blocks: list[NestedBlock], base_blocks: list[NestedBlock]
+) -> list[tuple[NestedBlock, NestedBlock]]:
+    """Pair repeated nested blocks between head and base by identity (`name`/`id`) or index."""
+    if not head_blocks or not base_blocks:
+        return []
+    if len(head_blocks) == 1 and len(base_blocks) == 1:
+        return [(head_blocks[0], base_blocks[0])]
+
+    head_ids = [_block_identity(b) for b in head_blocks]
+    base_ids = [_block_identity(b) for b in base_blocks]
+    if (
+        all(i is not None for i in head_ids)
+        and all(i is not None for i in base_ids)
+        and len(set(head_ids)) == len(head_ids)
+        and len(set(base_ids)) == len(base_ids)
+    ):
+        base_by_id = dict(zip(base_ids, base_blocks, strict=True))
+        return [
+            (head_blk, base_by_id[hid])
+            for hid, head_blk in zip(head_ids, head_blocks, strict=True)
+            if hid in base_by_id
+        ]
+
+    if len(head_blocks) == len(base_blocks):
+        return list(zip(head_blocks, base_blocks, strict=True))
+    return []

@@ -3,6 +3,7 @@
 from .codequality import SEVERITY_TO_CODE_QUALITY, render_code_quality
 from .coverage import TRIAL_URL, UncheckedResources
 from .finding import Category, Finding, Fix, Severity
+from .json_report import finding_fingerprint, render_json
 from .markdown import (
     MARKER,
     SEVERITY_EMOJI,
@@ -57,12 +58,14 @@ __all__ = [
     "category_display",
     "category_title",
     "described_rules",
+    "finding_fingerprint",
     "fix_marker",
     "gitlab_suggestion_body",
     "has_fix_marker",
     "highest_severity",
     "lookup_rule_help",
     "render_code_quality",
+    "render_json",
     "render_markdown",
     "render_rule_docs",
     "render_sarif",

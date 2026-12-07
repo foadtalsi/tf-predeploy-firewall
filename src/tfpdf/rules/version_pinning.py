@@ -122,61 +122,97 @@ def _is_git_source(value: str) -> bool:
 def _check_required_providers(
     path: str, source: bytes, knowledge_base: KnowledgeBase | None
 ) -> list[Finding]:
-    """Flag providers declared without a version constraint."""
+    """Flag providers declared without a version constraint using the HCL AST.
+
+    Reading the AST rather than raw text prevents comments (`# version`) or source strings
+    (`source = "hashicorp/aws-version"`) from satisfying the check.
+    """
     if not source:
         return []
-    text = source.decode("utf-8", errors="replace")
-    found = _required_providers_body(text)
-    if found is None:
+    from .. import hcl
+    from ..hcl.ast import ObjectConsExpr
+
+    try:
+        file, diagnostics = hcl.parse_config(source, path)
+    except RecursionError:
         return []
-    body, start_line = found
+    if diagnostics.has_errors():
+        return []
 
     findings: list[Finding] = []
-    for match in _REQUIRED_PROVIDER_ENTRY.finditer(body):
-        name = match.group(1)
-        entry = match.group(2)
-        if "version" in entry:
+    for block in file.body.blocks:
+        if block.type != "terraform":
             continue
-        findings.append(
-            Finding(
-                file=path,
-                line=start_line + body[: match.start()].count("\n"),
-                category=Category.UNPINNED_VERSION,
-                rule_name="unpinned_version",
-                severity=Severity.MEDIUM,
-                resource="provider." + name,
-                message=(
-                    f'provider "{name}" declares no version constraint — a new major '
-                    "release of it can change or break this configuration with no commit "
-                    "here to explain why"
-                ),
-                suggestion=_pin_suggestion(name, entry, knowledge_base),
-            )
-        )
+        for nested in block.body.blocks:
+            if nested.type != "required_providers":
+                continue
+            for name, attribute in nested.body.attributes.items():
+                expr = attribute.expr
+                if not isinstance(expr, ObjectConsExpr):
+                    continue
+                has_version = False
+                declared_source = ""
+                for item in expr.items:
+                    key_val, key_diag = item.key.value(None)
+                    if key_diag.has_errors() or key_val.type is not hcl.STRING or key_val.is_null():
+                        continue
+                    key_name = key_val.as_string()
+                    if key_name == "version":
+                        has_version = True
+                    elif key_name == "source":
+                        src_val, src_diag = item.value_expr.value(None)
+                        if (
+                            not src_diag.has_errors()
+                            and src_val.type is hcl.STRING
+                            and not src_val.is_null()
+                        ):
+                            declared_source = src_val.as_string()
+                if has_version:
+                    continue
+                findings.append(
+                    Finding(
+                        file=path,
+                        line=attribute.src_range.start.line,
+                        category=Category.UNPINNED_VERSION,
+                        rule_name="unpinned_version",
+                        severity=Severity.MEDIUM,
+                        resource="provider." + name,
+                        message=(
+                            f'provider "{name}" declares no version constraint — a new major '
+                            "release of it can change or break this configuration with no commit "
+                            "here to explain why"
+                        ),
+                        suggestion=_pin_suggestion_from_source(
+                            name, declared_source, knowledge_base
+                        ),
+                    )
+                )
     return findings
 
 
-def _pin_suggestion(name: str, entry: str, knowledge_base: KnowledgeBase | None) -> str:
+def _pin_suggestion_from_source(
+    name: str, declared_source: str, knowledge_base: KnowledgeBase | None
+) -> str:
     """Suggest a provider-pinning block, or return an empty string when unavailable."""
     if knowledge_base is None:
         return ""
-    major = _known_major(name, entry, knowledge_base)
+    major = _known_major_from_source(name, declared_source, knowledge_base)
     if major is None:
         return ""
 
     lines = [f"{name} = {{"]
-    declared = _DECLARED_SOURCE.search(entry)
-    if declared is not None:
-        lines.append(f'  source  = "{declared.group(1)}"')
+    if declared_source:
+        lines.append(f'  source  = "{declared_source}"')
     lines.append(f'  version = "~> {major}.0"')
     lines.append("}")
     return "\n".join(lines)
 
 
-def _known_major(name: str, entry: str, knowledge_base: KnowledgeBase) -> str | None:
+def _known_major_from_source(
+    name: str, declared_source: str, knowledge_base: KnowledgeBase
+) -> str | None:
     """Return the provider's known major version, or None."""
-    declared = _DECLARED_SOURCE.search(entry)
-    address = declared.group(1) if declared is not None else f"hashicorp/{name}"
+    address = declared_source or f"hashicorp/{name}"
     namespace, _, type_ = address.rpartition("/")
     if namespace.lower() != "hashicorp":
         return None
@@ -184,23 +220,3 @@ def _known_major(name: str, entry: str, knowledge_base: KnowledgeBase) -> str | 
         if provider.name == type_:
             return provider.version.split(".")[0] or None
     return None
-
-
-def _required_providers_body(source: str) -> tuple[str, int] | None:
-    """Find required_providers body text and its starting line using balanced braces."""
-    index = source.find("required_providers")
-    if index < 0:
-        return None
-    open_idx = source.find("{", index)
-    if open_idx < 0:
-        return None
-
-    depth = 0
-    for i in range(open_idx, len(source)):
-        if source[i] == "{":
-            depth += 1
-        elif source[i] == "}":
-            depth -= 1
-            if depth == 0:
-                return source[open_idx + 1 : i], source[:open_idx].count("\n") + 1
-    return None  # unbalanced; the HCL parser will report it

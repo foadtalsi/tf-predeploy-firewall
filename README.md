@@ -196,15 +196,10 @@ resources were not checked for unknown arguments or ForceNew changes, and which 
 ## Optional integrations
 
 The local scanner works independently of the hosted service. A license key enables
-extended provider coverage, scan history, and dashboard waivers. Bedrock-generated
-fixes require explicit opt-in and an active **Starter** or **Growth** plan; users
-accept the proposed code in the CLI or GitHub. The cloud backend is a separate project.
-
-[AWS read-only access](docs/cloud-read-access.md) is independent of paid plans. It
-can adjust S3 `force_destroy` and RDS `skip_final_snapshot` findings using whether
-the resource exists, and for buckets whether they hold objects, without reading
-object contents or connecting to a database. Neither integration is required to run
-or contribute to the core.
+extended provider coverage, scan history, and dashboard waivers. AI-generated
+fixes require explicit opt-in and an active **Starter**, **Growth**, or **Scale** plan; users
+accept the proposed code in the CLI or GitHub. The scanner never touches your cloud accounts.
+The cloud backend is a separate project.
 
 ## Read and contribute to the code
 

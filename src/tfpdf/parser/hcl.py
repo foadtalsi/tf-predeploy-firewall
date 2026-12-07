@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import json
+from typing import Any
+
 from .. import hcl
 from ..hcl import Block, EvalContext, HCLParseError, Value
-from ..hcl.ast import Expression, ObjectConsExpr, TupleConsExpr
+from ..hcl.ast import Expression, FunctionCallExpr, ObjectConsExpr, TupleConsExpr
 from ..hcl.pos import Range
 from .model import VALUE_SET_ELSEWHERE, Attribute, Kind, NestedBlock, Resource
 
@@ -88,6 +91,7 @@ def _block_to_resource(
             resource.lifecycle_range = nested.def_range()
             prevent_destroy_attribute = nested.body.attributes.get("prevent_destroy")
             if prevent_destroy_attribute is not None:
+                resource.has_prevent_destroy_attr = True
                 resource.prevent_destroy_range = prevent_destroy_attribute.src_range
                 value, diagnostics = prevent_destroy_attribute.expr.value(context)
                 if not diagnostics.has_errors() and value.type is hcl.BOOL and not value.is_null():
@@ -168,33 +172,116 @@ def _expression_to_attribute(
     return parsed_attribute
 
 
+#: Functions whose literal argument is still an object written in the file. Unwrapping them
+#: lets the credential and schema rules see `container_definitions = jsonencode([...])`, the
+#: canonical ECS/Lambda form, instead of treating the whole value as opaque.
+_TRANSPARENT_ENCODERS = frozenset({"jsonencode", "yamlencode"})
+
+
+def _unwrap_encoders(expression: Expression) -> Expression:
+    """Peel `jsonencode(...)`, `yamlencode(...)` or `templatefile(path, vars)` off literal objects."""
+    while isinstance(expression, FunctionCallExpr):
+        if expression.name in _TRANSPARENT_ENCODERS and expression.args:
+            expression = expression.args[0]
+            continue
+        if expression.name == "templatefile" and len(expression.args) >= 2:
+            expression = expression.args[1]
+            continue
+        break
+    return expression
+
+
+def _json_value_to_block(name: str, obj: dict[object, Any], source_range: Range) -> NestedBlock:
+    """Convert a statically parsed JSON object into a NestedBlock for credential/value rules."""
+    block = NestedBlock(type=name, range=source_range, is_object=True)
+    for key, val in obj.items():
+        if not isinstance(key, str):
+            continue
+        attr = Attribute(name=key, range=source_range)
+        if isinstance(val, dict):
+            attr.objects = [_json_value_to_block(key, val, source_range)]
+        elif isinstance(val, list):
+            nested_objs = [
+                _json_value_to_block(key, item, source_range)
+                for item in val
+                if isinstance(item, dict)
+            ]
+            if nested_objs:
+                attr.objects = nested_objs
+            elif all(isinstance(item, (str, int, float, bool)) for item in val):
+                attr.is_literal = True
+                attr.elements = tuple(
+                    str(item).lower() if isinstance(item, bool) else str(item) for item in val
+                )
+                attr.raw_value = ",".join(attr.elements)
+        elif isinstance(val, bool):
+            attr.is_literal = True
+            attr.raw_value = "true" if val else "false"
+        elif isinstance(val, (str, int, float)):
+            attr.is_literal = True
+            attr.raw_value = str(val)
+        block.attributes[key] = attr
+    return block
+
+
 def _object_values(
     name: str, expression: Expression, context: EvalContext | None
 ) -> list[NestedBlock]:
-    """Read `name = { ... }` or `name = [{ ... }, ...]` as nested blocks named `name`.
+    """Read `name = { ... }`, `name = [{ ... }, ...]`, or transparent encoder calls as nested blocks.
 
-    Anything else (a reference, a function call, a `for` expression, a list that is not
-    only objects) gives an empty list: its fields are not written in the file.
+    Static objects inside a mixed tuple are preserved (marked `partial=True`) rather than
+    discarded alongside dynamic elements.
     """
+    expression = _unwrap_encoders(expression)
+    if (
+        isinstance(expression, FunctionCallExpr)
+        and expression.name == "jsondecode"
+        and expression.args
+    ):
+        arg_val, diag = expression.args[0].value(context)
+        if not diag.has_errors() and arg_val.type is hcl.STRING and not arg_val.is_null():
+            try:
+                decoded = json.loads(cty_value_to_string(arg_val))
+            except ValueError:
+                return []
+            if isinstance(decoded, dict):
+                return [_json_value_to_block(name, decoded, expression.range)]
+            if isinstance(decoded, list):
+                return [
+                    _json_value_to_block(name, item, expression.range)
+                    for item in decoded
+                    if isinstance(item, dict)
+                ]
+        return []
+
+    had_skipped_element = False
     if isinstance(expression, ObjectConsExpr):
         objects = [expression]
-    elif (
-        isinstance(expression, TupleConsExpr)
-        and expression.exprs
-        and all(isinstance(element, ObjectConsExpr) for element in expression.exprs)
-    ):
-        objects = [element for element in expression.exprs if isinstance(element, ObjectConsExpr)]
+    elif isinstance(expression, TupleConsExpr) and expression.exprs:
+        objects = []
+        for element in expression.exprs:
+            unwrapped = _unwrap_encoders(element)
+            if isinstance(unwrapped, ObjectConsExpr):
+                objects.append(unwrapped)
+            else:
+                had_skipped_element = True
+        if not objects:
+            return []
     else:
         return []
     out: list[NestedBlock] = []
     for object_expression in objects:
-        block = NestedBlock(type=name, range=object_expression.range, is_object=True)
+        block = NestedBlock(
+            type=name, range=object_expression.range, is_object=True, partial=had_skipped_element
+        )
         for item in object_expression.items:
             key = _static_key(item.key)
             if key is None:
-                # A key computed at plan time: the object's fields cannot all be named,
-                # so it is not read at all rather than read in part.
-                break
+                # A key computed at plan time cannot be named. Keep the fields that can be
+                # read: dropping the whole object let one computed key hide every literal
+                # credential written beside it.
+                block.partial = True
+                continue
             item_range = Range(
                 filename=item.key.range.filename,
                 start=item.key.range.start,
@@ -203,8 +290,7 @@ def _object_values(
             block.attributes[key] = _expression_to_attribute(
                 key, item.value_expr, item_range, context
             )
-        else:
-            out.append(block)
+        out.append(block)
     return out
 
 

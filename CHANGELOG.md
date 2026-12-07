@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| v1.9.2 | 2026-12-07 | Security audit hardening (16 bypasses fixed), `--format json`, fix re-parse validation, removed AWS `--cloud-read-access` / `boto3` |
 | v1.9.1 | 2026-12-03 | Examples and tests no longer block; secrets judged by value; whole policies read; HCL for-expression newlines |
 | v1.9.0 | 2026-12-03 | Values from `terraform.tfvars`, `*.auto.tfvars` and local module calls; fuzzed readers |
 | v1.8.0 | 2026-12-02 | Security hardening: hostile file names, MCP, ignore and constraint bypasses, signed online packs |
@@ -18,6 +19,32 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.3.1 | 2026-09-19 | Patch release; see below |
 | v1.3.0 | 2026-09-13 | See below |
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
+
+## [v1.9.2] — 2026-12-07
+
+### Removed
+
+- Removed `--cloud-read-access` (`cloudread.py`, `severitycheck.py`) and the optional `boto3`/`botocore` dependency: the scanner is strictly static and never authenticates to or reads customer cloud accounts.
+
+### Security & Detection Fixes (F1–F16)
+
+- Preserve static fields and objects inside dynamic-key objects and mixed tuples (`partial=True`) with an explicit scan note instead of discarding the whole object.
+- Detect literal secrets in name/value pairs (`name = "DB_PASSWORD", value = "..."` in ECS `environment`, Kubernetes `env`, etc.) and inside `jsonencode`, `yamlencode`, `jsondecode`, and `templatefile` calls.
+- Scan nested IAM policies (`inline_policy`) in `iam_wildcard` and strip HCL comments before text fallback.
+- Parse `terraform { required_providers { ... } }` from the HCL AST in `version_pinning` instead of raw text/regex.
+- Prevent `# tf-firewall-ignore: all` from suppressing `incomplete_analysis` / `unparsable_file` (explicit category opt-in still required).
+- Distinguish absent vs. unresolved `prevent_destroy` in `lifecycle` so `prevent_destroy = var.x` no longer emits a duplicate-attribute autofix.
+- Enforce per-file (4 MiB) and total (64 MiB) read limits in `diff/git.py`.
+- Prioritise callers under review before applying `MAX_CALLS_PER_MODULE` and emit a truncation note.
+- Compare repeated nested blocks and arbitrary nesting depth in `changedattrs` and `ForceNewChangeRule`.
+- Flag isolated literal credentials in `variable` defaults, `locals`, and `output` blocks.
+- Return exit code `2` (never `1`) on unexpected internal errors and handle `RecursionError` on base revisions.
+
+### Added
+
+- Native machine-readable `--format json` output with stable fingerprints, notes, suppression counts, and fixes.
+- Re-parse HCL validation on every proposed autofix before emitting it.
+- `--fail-on-baseline-change`, `--require-report`, `--show-suppressed` (plus `# tf-firewall-ignore: cat -- reason`), `--redact`, and `MAX_FINDINGS = 10_000` cap.
 
 ## [v1.9.1] — 2026-12-03
 

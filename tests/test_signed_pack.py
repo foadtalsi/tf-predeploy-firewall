@@ -305,17 +305,6 @@ def test_auto_fix_is_refused_with_a_pack_file(
     assert "--autofix needs the hosted service" in capsys.readouterr().err
 
 
-def test_cloud_read_access_is_refused_with_a_pack_file(
-    signer: Signer, repository: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
-    pack_file = signer.write(tmp_path / "aws.pack.json", signer.document(_tiny_pack()))
-
-    exit_code = _scan(repository, "--pack-file", str(pack_file), "--cloud-read-access")
-
-    assert exit_code == 2
-    assert "--cloud-read-access calls the AWS APIs" in capsys.readouterr().err
-
-
 def test_no_comment_is_posted_with_a_pack_file(
     signer: Signer,
     repository: Path,

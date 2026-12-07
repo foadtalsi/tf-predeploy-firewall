@@ -176,7 +176,6 @@ def scan_case(case_dir: Path) -> list[Finding]:
             "",
             "--baseline",
             "",
-            "--cloud-read-access=false",
         ]
         plan = case_dir / "plan.json"
         if plan.is_file():

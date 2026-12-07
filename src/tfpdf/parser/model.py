@@ -90,6 +90,10 @@ class NestedBlock:
     #: Whether this was written as an object value (`settings = { ... }`) rather than as a
     #: block (`settings { ... }`).
     is_object: bool = False
+    #: True when at least one key could not be read statically, so the block holds only the
+    #: fields that were readable. Dropping the whole block instead made one computed key hide
+    #: every literal credential sitting next to it.
+    partial: bool = False
 
     def walk(self) -> list[NestedBlock]:
         """Return this block and every block nested in it, outermost first."""
@@ -121,6 +125,8 @@ class Resource:
     blocks: list[NestedBlock] = field(default_factory=list)
 
     has_lifecycle_block: bool = False
+    #: True when a `prevent_destroy` attribute is written in lifecycle, even if unresolved.
+    has_prevent_destroy_attr: bool = False
     #: None when prevent_destroy is absent or not a literal bool.
     prevent_destroy_value: bool | None = None
     prevent_destroy_range: Range = field(default_factory=Range)

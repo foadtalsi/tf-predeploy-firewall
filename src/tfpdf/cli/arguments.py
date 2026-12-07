@@ -86,11 +86,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--format",
         default=_env_or("TFPDF_FORMAT", "auto"),
-        choices=("auto", "text", "markdown"),
+        choices=("auto", "text", "markdown", "json"),
         help='how the report is printed to stdout. "auto" (default) picks the compact '
-        "text layout when stdout is a terminal and the PR-comment markdown otherwise, so "
-        "redirecting or piping keeps the format every existing script expects. The PR "
-        "comment, SARIF and Code Quality outputs are unaffected either way.",
+        "text layout when stdout is a terminal and the PR-comment markdown otherwise; "
+        '"json" prints a stable machine-readable JSON document with fingerprints, notes '
+        "and fixes. The PR comment, SARIF and Code Quality outputs are unaffected either way.",
     )
     parser.add_argument(
         "--plan-json",
@@ -98,19 +98,6 @@ def build_parser() -> argparse.ArgumentParser:
         help="path to `terraform show -json <planfile>` output (phase 2: adds "
         "confirmed-replace, drift and blast-radius findings). Optional — this tool never "
         "runs terraform itself; you run the plan, it only reads the file.",
-    )
-    flag_bool(
-        "--cloud-read-access",
-        _env_or("TFPDF_CLOUD_READ_ACCESS", "") == "true",
-        "use the workflow's existing cloud credentials to read whether the resources a "
-        "finding is about already exist, and how much they hold, so severity reflects "
-        "the real account instead of the source alone. Off by default, and the whole "
-        "scanner works without it. Only ever reads (sts:GetCallerIdentity, "
-        "s3:ListObjectsV2, s3:ListObjectVersions, rds:DescribeDBInstances, "
-        "rds:DescribeDBClusters, dynamodb:DescribeTable, ecr:ListImages, "
-        "redshift:DescribeClusters — see "
-        "docs/cloud-read-access.md for the IAM policy); missing or refused "
-        "credentials leave every severity untouched rather than failing the scan.",
     )
     parser.add_argument(
         "--license-key",
@@ -148,6 +135,28 @@ def build_parser() -> argparse.ArgumentParser:
         help="path to a committed baseline file of accepted pre-existing findings. They "
         "stay visible in the PR comment but don't block a merge; anything new does. "
         "Missing file = no baseline.",
+    )
+    flag_bool(
+        "--fail-on-baseline-change",
+        _env_or("TFPDF_FAIL_ON_BASELINE_CHANGE", "") == "true",
+        "exit with code 2 when this pull request modifies the baseline file to accept "
+        "findings that were not accepted at --base-ref.",
+    )
+    flag_bool(
+        "--require-report",
+        _env_or("TFPDF_REQUIRE_REPORT", "") == "true",
+        "exit with code 2 if writing a requested report (--sarif-output, "
+        "--codequality-output) or posting the PR comment fails.",
+    )
+    flag_bool(
+        "--show-suppressed",
+        _env_or("TFPDF_SHOW_SUPPRESSED", "") == "true",
+        "report on stderr how many findings were suppressed by inline or config ignore rules.",
+    )
+    flag_bool(
+        "--redact",
+        _env_or("TFPDF_REDACT", "") == "true",
+        "mask quoted values and raw syntax snippets in finding messages before rendering.",
     )
     parser.add_argument(
         "--write-baseline",

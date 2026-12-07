@@ -122,7 +122,7 @@ def test_an_object_value_is_read_as_a_nested_block() -> None:
     assert objects[0].attributes["action"].raw_value == "block"
 
 
-def test_a_value_that_is_not_only_objects_has_no_objects() -> None:
+def test_a_value_that_is_not_only_objects_preserves_static_objects_as_partial() -> None:
     resource = _resource(
         'resource "x_y" "r" {\n'
         '  names  = ["a", "b"]\n'
@@ -131,13 +131,21 @@ def test_a_value_that_is_not_only_objects_has_no_objects() -> None:
         "}\n"
     )
 
-    assert all(not attribute.objects for attribute in resource.attributes.values())
+    assert resource.attributes["names"].objects == []
+    assert resource.attributes["copied"].objects == []
+    mixed_objects = resource.attributes["mixed"].objects
+    assert len(mixed_objects) == 1
+    assert mixed_objects[0].partial is True
+    assert mixed_objects[0].attributes["a"].raw_value == "1"
 
 
-def test_an_object_with_a_computed_key_is_not_read() -> None:
+def test_an_object_with_a_computed_key_preserves_static_fields_as_partial() -> None:
     resource = _resource('resource "x_y" "r" {\n  settings = { (var.key) = "v", b = 2 }\n}\n')
 
-    assert resource.attributes["settings"].objects == []
+    objects = resource.attributes["settings"].objects
+    assert len(objects) == 1
+    assert objects[0].partial is True
+    assert objects[0].attributes["b"].raw_value == "2"
 
 
 # --- unknown arguments at every depth ---------------------------------------------------------
