@@ -2,8 +2,9 @@
 
 **Périmètre** : `core-py/src/tfpdf` (parseur HCL, AST, moteur de règles, déclaratif, IAM, diff Git, plan JSON, tfvars/Terragrunt, rapports, CLI, licences).
 **Version auditée** : 1.9.1 — Python ≥ 3.11, seule dépendance d'exécution PyYAML.
-**Méthode** : lecture des ~18 k LOC et exécution de scénarios de contournement réels sur le binaire local. `pytest`, `ruff` et `mypy` sont verts (92 fichiers source).
+**Méthode** : lecture des ~18 k LOC et exécution de scénarios de contournement réels sur le binaire local. `pytest`, `ruff` et `mypy` sont verts (93 fichiers source).
 **Date** : décembre 2026.
+**État** : **les 16 failles ont été corrigées dans la v1.9.2** (commit `ea06944`). Les tests de non-régression F1–F16 sont dans `tests/test_audit_f1_f8.py`, `tests/test_audit_f9_f16.py` et `tests/test_improvements.py`.
 
 > **Cadrage** : aucune faille de type RCE, traversée de répertoire, fuite de fichier hors dépôt ni défaut de chaîne d'approvisionnement n'a été trouvée. Le durcissement est sérieux (packs signés Ed25519, `git` en lecture seule, liens symboliques bloqués, rapports assainis, `yaml.safe_load`, parseur embarqué). **Les failles réelles sont des contournements de détection** : un contributeur peut faire passer du Terraform dangereux et obtenir un rapport vide ou incomplet.
 
@@ -11,30 +12,32 @@
 
 ## Synthèse
 
-| # | Constat | Type | Sévérité | Référence |
-|---|---|---|---|---|
-| F1 | Une clé d'objet dynamique fait jeter tout l'objet | Contournement | **Critique** | `parser/hcl.py:190-208` |
-| F2 | Mot de passe nommé comme *valeur* (`name = "DB_PASSWORD"`) jamais vu | Contournement | **Critique** | `rules/declarative.py`, `ruledef/rules.py:135` |
-| F3 | Corps de `jsonencode`/`templatefile` non analysés pour les secrets | Contournement | **Élevée** | `hcl/ast.py:3`, `parser/hcl.py:139-144` |
-| F4 | `iam_wildcard` ne regarde que les attributs de premier niveau (`inline_policy` aveugle) | Contournement | **Élevée** | `rules/iam.py:278-290` |
-| F5 | `version_pinning` en regex : un commentaire ou une chaîne suffit à « épingler » | Contournement | **Élevée** | `rules/version_pinning.py:138,189-206` |
-| F6 | Un `# tf-firewall-ignore: all` supprime le filet `unparsable_file` | Contournement | **Élevée** | `ignore.py:43-45,66` |
-| F7 | `prevent_destroy = var.x` → faux positif **et autofix qui duplique l'attribut** (HCL invalide) | Faux positif + fix cassé | **Élevée** | `rules/lifecycle.py:51-62`, `parser/hcl.py:89-94` |
-| F8 | Lecture de fichiers non bornée (full-repo et `git show`) → DoS mémoire | Disponibilité | **Élevée** | `diff/git.py:145-154,167-170,270-302` |
-| F9 | `MAX_CALLS_PER_MODULE=16` tronque silencieusement | Contournement | Moyenne | `rules/engine.py:76,314` |
-| F10 | Baseline modifiable dans la même PR pour blanchir ses propres findings | Gouvernance | Moyenne | `baseline.py`, `cli/pipeline.py:423-448` |
-| F11 | Diff d'attributs : blocs répétés écrasés + profondeur limitée → drift ForceNew raté | Contournement | Moyenne | `rules/changedattrs.py:20-32` |
-| F12 | `_find_nested` renvoie `None` dès deux blocs du même type → ForceNew sauté | Contournement | Moyenne | `rules/schema_checks.py:286-312` |
-| F13 | Repli texte IAM : `# Action = "*"` en commentaire = faux positif | Faux positif | Moyenne | `rules/iam.py:302-330` |
-| F14 | Secrets isolés dans `variable`/`locals`/`output` non signalés | Contournement | Moyenne | `ruledef/rules.py:42` |
-| F15 | Échec d'écriture SARIF/CodeQuality/commentaire = simple warning (fail-open) | Opérations | Moyenne | `cli/pipeline.py:472-502` |
-| F16 | Exception inattendue → code de sortie 1 = « bloqué » (ambigu) | Robustesse | Faible | `cli/main.py:74-78`, `rules/engine.py:419-423` |
+| # | Constat | Type | Sévérité | Référence | État |
+|---|---|---|---|---|---|
+| F1 | Une clé d'objet dynamique fait jeter tout l'objet | Contournement | **Critique** | `parser/hcl.py:190-208` | ✅ Corrigé |
+| F2 | Mot de passe nommé comme *valeur* (`name = "DB_PASSWORD"`) jamais vu | Contournement | **Critique** | `rules/declarative.py`, `ruledef/rules.py:135` | ✅ Corrigé |
+| F3 | Corps de `jsonencode`/`templatefile` non analysés pour les secrets | Contournement | **Élevée** | `hcl/ast.py:3`, `parser/hcl.py:139-144` | ✅ Corrigé |
+| F4 | `iam_wildcard` ne regarde que les attributs de premier niveau (`inline_policy` aveugle) | Contournement | **Élevée** | `rules/iam.py:278-290` | ✅ Corrigé |
+| F5 | `version_pinning` en regex : un commentaire ou une chaîne suffit à « épingler » | Contournement | **Élevée** | `rules/version_pinning.py:138,189-206` | ✅ Corrigé |
+| F6 | Un `# tf-firewall-ignore: all` supprime le filet `unparsable_file` | Contournement | **Élevée** | `ignore.py:43-45,66` | ✅ Corrigé |
+| F7 | `prevent_destroy = var.x` → faux positif **et autofix qui duplique l'attribut** (HCL invalide) | Faux positif + fix cassé | **Élevée** | `rules/lifecycle.py:51-62`, `parser/hcl.py:89-94` | ✅ Corrigé |
+| F8 | Lecture de fichiers non bornée (full-repo et `git show`) → DoS mémoire | Disponibilité | **Élevée** | `diff/git.py:145-154,167-170,270-302` | ✅ Corrigé |
+| F9 | `MAX_CALLS_PER_MODULE=16` tronque silencieusement | Contournement | Moyenne | `rules/engine.py:76,314` | ✅ Corrigé |
+| F10 | Baseline modifiable dans la même PR pour blanchir ses propres findings | Gouvernance | Moyenne | `baseline.py`, `cli/pipeline.py:423-448` | ✅ Corrigé |
+| F11 | Diff d'attributs : blocs répétés écrasés + profondeur limitée → drift ForceNew raté | Contournement | Moyenne | `rules/changedattrs.py:20-32` | ✅ Corrigé |
+| F12 | `_find_nested` renvoie `None` dès deux blocs du même type → ForceNew sauté | Contournement | Moyenne | `rules/schema_checks.py:286-312` | ✅ Corrigé |
+| F13 | Repli texte IAM : `# Action = "*"` en commentaire = faux positif | Faux positif | Moyenne | `rules/iam.py:302-330` | ✅ Corrigé |
+| F14 | Secrets isolés dans `variable`/`locals`/`output` non signalés | Contournement | Moyenne | `ruledef/rules.py:42` | ✅ Corrigé |
+| F15 | Échec d'écriture SARIF/CodeQuality/commentaire = simple warning (fail-open) | Opérations | Moyenne | `cli/pipeline.py:472-502` | ✅ Corrigé (`--require-report`) |
+| F16 | Exception inattendue → code de sortie 1 = « bloqué » (ambigu) | Robustesse | Faible | `cli/main.py:74-78`, `rules/engine.py:419-423` | ✅ Corrigé |
 
 ---
 
 ## Failles et contournements
 
 ### F1 — Clé d'objet dynamique : tout l'objet disparaît du scan — Critique
+
+> **✅ Corrigé (v1.9.2).** `_object_values` ne s'arrête plus à la première clé non statique : il conserve tous les champs littéraux lisibles et marque le bloc `NestedBlock.partial=True`. `engine.run` ajoute une note « partially analysed » avec le fichier, la ligne et l'adresse du bloc. Test : `test_f1_dynamic_object_key_still_scans_static_siblings_and_emits_note`.
 
 `_object_values` parcourt les items d'un objet et fait `break` à la première clé non statique ; le `else` du `for` n'ajoute alors pas le bloc (`parser/hcl.py:190-208`). L'objet entier — pas seulement la clé — est ignoré.
 
@@ -55,6 +58,8 @@ Vérifié : sans la clé dynamique, `hardcoded_credential` sort ; avec, plus rie
 
 ### F2 — Le nom du secret comme *valeur* n'est jamais reconnu — Critique
 
+> **✅ Corrigé (v1.9.2).** Pour `hardcoded_credential`, `DeclarativeRule` remplace le nom effectif d'un attribut `value` / `val` / `secret_value` par la valeur littérale du champ voisin `name` / `key` / `env_name`. Le motif `{ name = "DB_PASSWORD", value = "..." }` d'ECS et le bloc `env { ... }` de Kubernetes sont donc jugés comme s'ils portaient le nom du secret. `helm_release` est exclu, sa règle dédiée couvrant déjà ce cas. Test : `test_f2_name_value_credential_pair_in_ecs_and_kubernetes`.
+
 La règle `hardcoded_credential` apparie les **noms d'attributs** (`password`, `secret_key`…) et les valeurs sous ces noms. Le motif canonique ECS/Kubernetes/Lambda est l'inverse :
 
 ```hcl
@@ -68,6 +73,8 @@ Ici la clé est `value` : aucune règle ne la regarde. Vérifié : zéro finding
 ---
 
 ### F3 — Les corps de fonctions ne sont jamais lus — Élevée
+
+> **✅ Corrigé (v1.9.2).** `_unwrap_encoders` traverse `jsonencode`, `yamlencode` et `templatefile` pour exposer leur argument littéral, et `_object_values` décode un `jsondecode("...")` littéral. Les objets et tableaux d'objets ainsi obtenus sont rattachés au modèle et vus par les règles de credentials, y compris sous `templatefile`. Test : `test_f3_jsonencode_yamlencode_jsondecode_and_templatefile_secrets`.
 
 Les appels de fonction restent non évalués par choix (`hcl/ast.py:3`). Pour IAM, un repli texte rattrape `jsonencode({...})` ; pour les **secrets**, il n'y a aucun repli :
 
@@ -84,6 +91,8 @@ Vérifié : aucun finding. Même trou pour `yamlencode`, `jsondecode`, `template
 ---
 
 ### F4 — `iam_wildcard` ignore les policies imbriquées — Élevée
+
+> **✅ Corrigé (v1.9.2).** `IAMWildcardRule.check` collecte désormais les attributs de policy de premier niveau **et** ceux de tous les blocs imbriqués via `nested_blocks_with_enclosing(resource)`. La policy d'`inline_policy` est jugée statement par statement comme celle d'`aws_iam_role_policy`. Test : `test_f4_iam_wildcard_detects_nested_inline_policy`.
 
 `IAMWildcardRule.check` n'itère que `resource.attributes` de premier niveau (`rules/iam.py:278-290`) :
 
@@ -102,6 +111,8 @@ Vérifié : aucun finding, alors que la même policy sur `aws_iam_role_policy` (
 ---
 
 ### F5 — `version_pinning` : regex sur texte brut — Élevée
+
+> **✅ Corrigé (v1.9.2).** `_check_required_providers` lit maintenant `terraform { required_providers { ... } }` depuis l'AST (`hcl.parse_config`), parcourt les objets de l'AST et n'accepte comme épinglage que la clé `version` réelle. Un commentaire `# version` ou une chaîne `source = "hashicorp/aws-version"` ne satisfait plus la règle ; le bloc `required_providers` cité dans un commentaire avant le vrai bloc est ignoré. Test : `test_f5_version_pinning_ignores_comments_and_source_strings`.
 
 `_check_required_providers` décode le source en texte, cherche `required_providers` par `str.find`, découpe les accolades à la main, puis teste `if "version" in entry` (`version_pinning.py:138,189-206`). Trois contournements vérifiés :
 
@@ -125,6 +136,8 @@ Les trois cas produisent zéro `unpinned_version`. À comparer avec `providerver
 
 ### F6 — Le filet de sécurité `unparsable_file` est supprimable — Élevée
 
+> **✅ Corrigé (v1.9.2).** `ignore.apply_with_count` protège `incomplete_analysis` (qui porte `unparsable_file`) contre la directive générique `all` : il faut nommer explicitement la catégorie, ce qui constitue l'opt-in. Les suppressions sont comptées (`Result.suppressed_count`) et affichées avec `--show-suppressed`. Une raison peut être ajoutée après `--`. Test : `test_f6_inline_ignore_cannot_suppress_unparsable_file`.
+
 `ignore.parse_comments` associe une directive à sa ligne **et la suivante** (`ignore.py:43-45`) et `apply` ne protège aucune catégorie (`ignore.py:66`). Résultat vérifié :
 
 ```hcl
@@ -141,6 +154,8 @@ resource "aws_s3_bucket" "b" {
 ---
 
 ### F7 — `prevent_destroy` non résolu : faux positif et autofix invalide — Élevée
+
+> **✅ Corrigé (v1.9.2).** `Resource.has_prevent_destroy_attr` distingue désormais l'attribut absent, présent mais non résolu, et littéralement `false`. `MissingLifecycleRule` ne signale plus un `prevent_destroy = var.x` et n'émet aucun fix quand l'attribut existe déjà. En complément, `engine.run` re-parse en mémoire chaque `Fix` proposé (`validate_fix`) et le retire s'il produit du HCL invalide. Test : `test_f7_unresolved_prevent_destroy_does_not_emit_duplicate_autofix`.
 
 `prevent_destroy_value` reste `None` quand l'expression n'est pas littérale (`parser/hcl.py:89-94`), alors que `has_lifecycle_block` vaut `True`. `lifecycle.py:51-62` en déduit « attribut absent » et propose d'**insérer** `prevent_destroy = true`.
 
@@ -163,6 +178,8 @@ Le correctif produit un **attribut dupliqué**, donc du HCL invalide.
 
 ### F8 — Lectures non bornées → déni de service mémoire — Élevée
 
+> **✅ Corrigé (v1.9.2).** `diff/git.py` applique `MAX_FILE_BYTES = 4 MiB` par fichier et `MAX_TOTAL_BYTES = 64 MiB` par parcours complet. `read_worktree_file` vérifie la taille avant de lire ; `show_file` et `_read_at` interrogent `git cat-file -s` avant `git show` ; `_walk` arrête de lire au budget total et consigne un `read_error` explicite au lieu d'ignorer silencieusement. Test : `test_f8_oversized_file_is_refused_without_reading_into_memory`.
+
 `engine._terraform_files` borne à 20 000 fichiers × 4 Mio (et **saute silencieusement** au-delà), mais le chemin principal ne l'utilise pas :
 
 - `diff/git.py:145-154` `read_worktree_file` fait `path.read_bytes()` sans limite ;
@@ -177,6 +194,8 @@ Un fichier `.tf` de plusieurs Go dans une PR (ou un monorepo volumineux) fait gr
 
 ### F9 — `MAX_CALLS_PER_MODULE=16` tronque silencieusement — Moyenne
 
+> **✅ Corrigé (v1.9.2).** Les appelants sont triés en plaçant d'abord ceux qui sont sous revue dans la PR, puis limités à `MAX_CALLS_PER_MODULE`. `ScopeCache.truncated_modules` enregistre les modules tronqués et `Result.notes` émet une note avec le nombre d'appelants. Un appelant de la PR ne peut donc plus être écarté par un nom de dossier. Test : `test_f9_module_caller_cap_prioritises_reviewed_caller_and_emits_note`.
+
 `engine.py:76,314` : `found[:MAX_CALLS_PER_MODULE]` après tri par chemin. Le 17ᵉ appelant d'un module local n'est jamais évalué, **sans note**. Un attaquant nomme son dossier pour passer après les 16 autres.
 
 **Correctif** : émettre une note quand la troncature a lieu, et évaluer au moins les appelants sous revue en priorité.
@@ -184,6 +203,8 @@ Un fichier `.tf` de plusieurs Go dans une PR (ou un monorepo volumineux) fait gr
 ---
 
 ### F10 — Baseline modifiable dans la même PR — Moyenne
+
+> **✅ Corrigé (v1.9.2).** `--fail-on-baseline-change` compare la baseline de la révision de tête à celle de `--base-ref` (lue avec `git show`) : si la PR ajoute une entrée qui accepte un finding du scan courant, le scan sort en code 2. Les entrées exactes et les anciennes clés sont couvertes. Test : `test_f10_fail_on_baseline_change_rejects_self_accepted_finding`.
 
 Le fichier de baseline est versionné et appliqué sans vérifier qu'il a été modifié dans la même PR ; ajouter une entrée pour son propre finding le rend non bloquant (il reste visible, mais le gate passe).
 
@@ -193,6 +214,8 @@ Le fichier de baseline est versionné et appliqué sans vérifier qu'il a été 
 
 ### F11 — Diff d'attributs : blocs répétés et profondeur — Moyenne
 
+> **✅ Corrigé (v1.9.2).** `changedattrs` regroupe les blocs par type dans une liste, les apparie par index et récurse à profondeur arbitraire (`_diff_block_lists`). Les `ingress` répétés et les attributs imbriqués ne sont plus écrasés. Test : `test_f11_changed_attrs_diffs_repeated_blocks_and_deep_nesting`.
+
 `_blocks_by_type` fait `{type: block}` (`changedattrs.py:31-32`) : pour des blocs répétés (`ingress` ×N), seul le **dernier** est comparé. Et la profondeur s'arrête à un niveau (`changedattrs.py:20-26`) alors que `schema_checks` va à profondeur arbitraire.
 
 **Correctif** : comparer chaque bloc par identité/index et descendre à profondeur arbitraire pour les contrôles ForceNew.
@@ -200,6 +223,8 @@ Le fichier de baseline est versionné et appliqué sans vérifier qu'il a été 
 ---
 
 ### F12 — `_find_nested` renvoie `None` dès deux blocs du même type — Moyenne
+
+> **✅ Corrigé (v1.9.2).** `_find_all_nested` retourne tous les blocs correspondant à un chemin pointé, et `_pair_nested_blocks` les apparie par identité littérale (`name` / `id`) quand elle est unique, sinon par index lorsque les deux listes ont la même longueur. Les changements ForceNew dans un `ebs_block_device` répété sont donc détectés. Test : `test_f12_repeated_nested_blocks_still_detect_forcenew_change`.
 
 `schema_checks.py:286-312` : `len(candidates) != 1 → None`, donc les changements ForceNew dans des blocs répétés sont silencieusement sautés (choix documenté, mais sous-signalé).
 
@@ -209,6 +234,8 @@ Le fichier de baseline est versionné et appliqué sans vérifier qu'il a été 
 
 ### F13 — Repli texte IAM : faux positif sur commentaire — Moyenne
 
+> **✅ Corrigé (v1.9.2).** `_strip_hcl_comments` remplace par des espaces les commentaires `#`, `//` et `/* ... */` situés hors chaînes, en conservant les numéros de ligne, avant tout repli texte. Un `# Action = "*"` ne déclenche donc plus `iam_wildcard`. Test : `test_f13_iam_text_fallback_ignores_commented_wildcard`.
+
 Quand la policy n'est pas évaluable, le repli regex lit les commentaires. `# Action = "*"` dans un `jsonencode({ Statement = var.statements })` déclenche un faux positif (vérifié).
 
 **Correctif** : retirer les commentaires avant le repli texte, ou s'appuyer sur les tokens du lexer.
@@ -216,6 +243,8 @@ Quand la policy n'est pas évaluable, le repli regex lit les commentaires. `# Ac
 ---
 
 ### F14 — Secrets isolés dans `variable`/`locals`/`output` — Moyenne
+
+> **✅ Corrigé (v1.9.2).** `_isolated_block_credentials` scanne les `default` de `variable`, les attributs de `locals` et les `value` d'`output` : si le nom correspond au motif credential et que la valeur est un littéral qui n'est ni un placeholder ni un faux positif, un finding `hardcoded_credential` est émis au niveau de la déclaration. Le doublon avec un finding déjà résolu via `var.x` / `local.x` est évité. Test : `test_f14_isolated_secrets_in_variable_locals_and_output_are_flagged`.
 
 `CREDENTIAL_KINDS` vaut `resource/data/module/provider` (`ruledef/rules.py:42`). La valeur est bien résolue **si** elle alimente un attribut au nom credential, mais un secret qui ne fait que transiter (headers, `output`, variable jamais réutilisée) n'est jamais signalé.
 
@@ -225,6 +254,8 @@ Quand la policy n'est pas évaluable, le repli regex lit les commentaires. `# Ac
 
 ### F15 — Publication des rapports en fail-open — Moyenne
 
+> **✅ Corrigé (v1.9.2).** `--require-report` transforme tout échec d'écriture SARIF, Code Quality ou de publication du commentaire de PR en `ConfigError`, donc en code de sortie 2. Sans l'option, le comportement historique (warning) reste disponible pour les pipelines qui ne dépendent pas de ces rapports. Test : `test_f15_require_report_exits_2_when_sarif_write_fails`.
+
 `_publish_reports` n'émet qu'un warning si SARIF/CodeQuality/commentaire échoue (`cli/pipeline.py:472-502`). Un pipeline qui n'enforce que via SARIF peut donc laisser passer une PR.
 
 **Correctif** : code de sortie 2 (erreur de scan) si un rapport demandé n'a pas pu être écrit, ou option `--require-report`.
@@ -232,6 +263,8 @@ Quand la policy n'est pas évaluable, le repli regex lit les commentaires. `# Ac
 ---
 
 ### F16 — Exception inattendue = « bloqué » — Faible
+
+> **✅ Corrigé (v1.9.2).** `cli.main` possède un catch-all : traceback complet sur `stderr` puis `_die(...)`, qui renvoie le code 2 (erreur interne) et non 1 (blocage). Côté analyse, `engine.run` attrape `RecursionError` sur la révision de base et émet `too_complex_file` au lieu de laisser l'exception remonter. Test : `test_f16_unexpected_internal_exception_exits_2_not_1`.
 
 `main` n'attrape que `ConfigError`/`GitError` (`cli/main.py:74-78`) ; une exception interne sort en code 1, identique à « bloqué ». La parsing de la révision de base n'attrape pas `RecursionError` (`rules/engine.py:419-423`).
 
@@ -258,6 +291,8 @@ Quand la policy n'est pas évaluable, le repli regex lit les commentaires. `# Ac
 
 ## Plan d'action recommandé
 
+> **État au 7 décembre 2026** : les actions P0 et P1 ci-dessous sont livrées dans la v1.9.2. Le tableau est conservé comme trace de la priorisation initiale.
+
 | Priorité | Action | Effort | Impact |
 |---|---|---|---|
 | **P0** | Corriger F1 (objet partiel), F4 (IAM imbriqué), F5 (AST `required_providers`), F7 (autofix lifecycle) | 2–4 j | Ferme 4 contournements majeurs |
@@ -269,16 +304,33 @@ Quand la policy n'est pas évaluable, le repli regex lit les commentaires. `# Ac
 
 ### Tests à ajouter en priorité
 
-Chacun reproduit un contournement vérifié :
+Chacun reproduit un contournement vérifié, et tous existent désormais :
 
-- clé dynamique + secret voisin (F1) ;
-- `name = "DB_PASSWORD"` / `value = "..."` (F2) ;
-- `jsonencode` contenant un secret (F3) ;
-- `inline_policy` wildcard (F4) ;
-- `# version` et commentaire avant `terraform` (F5) ;
-- `# tf-firewall-ignore: all` sur HCL cassé (F6) ;
-- `prevent_destroy = var.x` — le fix ne doit pas être proposé (F7) ;
-- budget mémoire sur un fichier volumineux (F8).
+- ✅ clé dynamique + secret voisin (F1) ;
+- ✅ `name = "DB_PASSWORD"` / `value = "..."` (F2) ;
+- ✅ `jsonencode` contenant un secret (F3) ;
+- ✅ `inline_policy` wildcard (F4) ;
+- ✅ `# version` et commentaire avant `terraform` (F5) ;
+- ✅ `# tf-firewall-ignore: all` sur HCL cassé (F6) ;
+- ✅ `prevent_destroy = var.x` — le fix n'est pas proposé (F7) ;
+- ✅ budget mémoire sur un fichier volumineux (F8).
+
+---
+
+## Suivi de correction
+
+**Version** : 1.9.2 — commit `ea06944` (« Release v1.9.2: security audit fixes (F1-F16)… »), 7 décembre 2026.
+
+| Vérification | Résultat |
+|---|---|
+| `pytest` | 819 tests, 0 échec (exécuté avec `python -m pytest -q`) |
+| `ruff check src tests benchmarks` | aucune erreur |
+| `mypy` | aucune erreur (93 fichiers source) |
+| Tests de non-régression F1–F8 | `tests/test_audit_f1_f8.py` (8 tests) |
+| Tests de non-régression F9–F16 | `tests/test_audit_f9_f16.py` (8 tests) |
+| Améliorations liées | `tests/test_improvements.py` (JSON, validation des fixes, suppressions, cap, redaction) |
+
+Les options ajoutées pour les failles de gouvernance et d'opérations sont documentées dans `docs/usage.md` : `--fail-on-baseline-change`, `--require-report`, `--show-suppressed` et `--redact`.
 
 ---
 
