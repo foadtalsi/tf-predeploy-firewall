@@ -50,4 +50,6 @@ RUN pip install --no-cache-dir --require-hashes -r /tmp/image.txt \
 # Git ownership overrides are passed per command in tfpdf.diff.git; a build-time global config
 # would be lost when Actions changes HOME.
 
+LABEL io.modelcontextprotocol.server.name="io.github.foadtalsi/tf-predeploy-firewall"
+
 ENTRYPOINT ["tf-predeploy-firewall"]

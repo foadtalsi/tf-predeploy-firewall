@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| v1.9.4 | 2026-12-07 | Official MCP Registry publication via public `ghcr.io` OCI image (`io.modelcontextprotocol.server.name` label) |
 | v1.9.3 | 2026-12-07 | Official MCP Registry manifest (`server.json`), `tf-predeploy-firewall mcp` subcommand for `uvx`, PyPI & MCP Registry automated release |
 | v1.9.2 | 2026-12-07 | Security audit hardening (16 bypasses fixed), `--format json`, fix re-parse validation, removed AWS `--cloud-read-access` / `boto3` |
 | v1.9.1 | 2026-12-03 | Examples and tests no longer block; secrets judged by value; whole policies read; HCL for-expression newlines |
@@ -20,6 +21,12 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.3.1 | 2026-09-19 | Patch release; see below |
 | v1.3.0 | 2026-09-13 | See below |
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
+
+## [v1.9.4] — 2026-12-07
+
+### Changed
+
+- Publish `io.github.foadtalsi/tf-predeploy-firewall` to the official Model Context Protocol Registry using the public `ghcr.io/foadtalsi/tf-predeploy-firewall` OCI image (added `io.modelcontextprotocol.server.name` Docker label).
 
 ## [v1.9.3] — 2026-12-07
 
