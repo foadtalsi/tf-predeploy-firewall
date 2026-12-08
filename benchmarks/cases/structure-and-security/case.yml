@@ -1,0 +1,127 @@
+description: >
+  Chantiers A + B detectors: hallucinated AWS resource types, duplicate backend/variable blocks,
+  dynamic module sources, missing local module paths, plural modules.* references, exclusive
+  aws_iam_policy_attachment, IAM OIDC trust policies without Condition, AWS example account IDs,
+  hallucinated AWS managed policies, unauthenticated mutating API Gateway methods, timestamp()
+  redeployments, and retired AWS WAF Classic resources.
+expect:
+  - {rule: hallucinated_resource_type, target: aws_alarm.hal_bad_1}
+  - {rule: hallucinated_resource_type, target: aws_eventbridge_rule.hal_bad_2}
+  - {rule: hallucinated_resource_type, target: aws_dynamodb_table_artifact.hal_bad_3}
+  - {rule: hallucinated_resource_type, target: aws_eks_cluster_auth.hal_bad_4}
+  - {rule: hallucinated_resource_type, target: aws_subnet_group.hal_bad_5}
+
+  - {rule: duplicate_block_declaration, target: terraform.backend}
+  - {rule: duplicate_block_declaration, target: var.dup_var_1}
+  - {rule: duplicate_block_declaration, target: var.dup_var_2}
+  - {rule: duplicate_block_declaration, target: var.dup_var_3}
+  - {rule: duplicate_block_declaration, target: var.dup_var_4}
+
+  - {rule: dynamic_module_source, target: module.dyn_bad_1}
+  - {rule: dynamic_module_source, target: module.dyn_bad_2}
+  - {rule: dynamic_module_source, target: module.dyn_bad_3}
+  - {rule: dynamic_module_source, target: module.dyn_bad_4}
+  - {rule: dynamic_module_source, target: module.dyn_bad_5}
+
+  - {rule: missing_local_module_path, target: module.miss_bad_1}
+  - {rule: missing_local_module_path, target: module.miss_bad_2}
+  - {rule: missing_local_module_path, target: module.miss_bad_3}
+  - {rule: missing_local_module_path, target: module.miss_bad_4}
+  - {rule: missing_local_module_path, target: module.miss_bad_5}
+
+  - {rule: invalid_cross_module_reference, target: aws_ssm_parameter.xmod_bad_1}
+  - {rule: invalid_cross_module_reference, target: aws_ssm_parameter.xmod_bad_2}
+  - {rule: invalid_cross_module_reference, target: aws_ssm_parameter.xmod_bad_3}
+  - {rule: invalid_cross_module_reference, target: aws_ssm_parameter.xmod_bad_4}
+  - {rule: invalid_cross_module_reference, target: aws_ssm_parameter.xmod_bad_5}
+
+  - {rule: iam_policy_attachment_exclusive, target: aws_iam_policy_attachment.att_bad_1}
+  - {rule: iam_policy_attachment_exclusive, target: aws_iam_policy_attachment.att_bad_2}
+  - {rule: iam_policy_attachment_exclusive, target: aws_iam_policy_attachment.att_bad_3}
+  - {rule: iam_policy_attachment_exclusive, target: aws_iam_policy_attachment.att_bad_4}
+  - {rule: iam_policy_attachment_exclusive, target: aws_iam_policy_attachment.att_bad_5}
+
+  - {rule: iam_oidc_missing_condition, target: aws_iam_role.oidc_bad_1}
+  - {rule: iam_oidc_missing_condition, target: aws_iam_role.oidc_bad_2}
+  - {rule: iam_oidc_missing_condition, target: aws_iam_role.oidc_bad_3}
+  - {rule: iam_oidc_missing_condition, target: aws_iam_role.oidc_bad_4}
+  - {rule: iam_oidc_missing_condition, target: aws_iam_role.oidc_bad_5}
+
+  - {rule: iam_example_account_id, target: aws_iam_role.exacct_bad_1}
+  - {rule: iam_example_account_id, target: aws_iam_role.exacct_bad_2}
+  - {rule: iam_example_account_id, target: aws_ssm_parameter.exacct_bad_3}
+  - {rule: iam_example_account_id, target: aws_ssm_parameter.exacct_bad_4}
+  - {rule: iam_example_account_id, target: aws_iam_policy.exacct_bad_5}
+
+  - {rule: iam_unknown_aws_managed_policy, target: aws_iam_role_policy_attachment.pol_bad_1}
+  - {rule: iam_unknown_aws_managed_policy, target: aws_iam_role_policy_attachment.pol_bad_2}
+  - {rule: iam_unknown_aws_managed_policy, target: aws_iam_role_policy_attachment.pol_bad_3}
+  - {rule: iam_unknown_aws_managed_policy, target: aws_iam_role_policy_attachment.pol_bad_4}
+  - {rule: iam_unknown_aws_managed_policy, target: aws_iam_role_policy_attachment.pol_bad_5}
+
+  - {rule: api_gateway_no_auth, target: aws_api_gateway_method.apigw_bad_1}
+  - {rule: api_gateway_no_auth, target: aws_api_gateway_method.apigw_bad_2}
+  - {rule: api_gateway_no_auth, target: aws_api_gateway_method.apigw_bad_3}
+  - {rule: api_gateway_no_auth, target: aws_api_gateway_method.apigw_bad_4}
+  - {rule: api_gateway_no_auth, target: aws_api_gateway_method.apigw_bad_5}
+
+  - {rule: api_gateway_timestamp_redeploy, target: aws_api_gateway_deployment.ts_bad_1}
+  - {rule: api_gateway_timestamp_redeploy, target: aws_api_gateway_deployment.ts_bad_2}
+  - {rule: api_gateway_timestamp_redeploy, target: aws_api_gateway_deployment.ts_bad_3}
+  - {rule: api_gateway_timestamp_redeploy, target: aws_api_gateway_deployment.ts_bad_4}
+  - {rule: api_gateway_timestamp_redeploy, target: aws_api_gateway_deployment.ts_bad_5}
+
+  - {rule: deprecated_waf_classic, target: aws_waf_web_acl.waf_bad_1}
+  - {rule: deprecated_waf_classic, target: aws_waf_ip_set.waf_bad_2}
+  - {rule: deprecated_waf_classic, target: aws_waf_rule.waf_bad_3}
+  - {rule: deprecated_waf_classic, target: aws_waf_rate_based_rule.waf_bad_4}
+  - {rule: deprecated_waf_classic, target: aws_wafregional_web_acl.waf_bad_5}
+
+must_not_report:
+  - {rule: hallucinated_resource_type, target: aws_cloudwatch_metric_alarm.hal_ok_1}
+  - {rule: hallucinated_resource_type, target: aws_cloudwatch_event_rule.hal_ok_2}
+  - {rule: hallucinated_resource_type, target: data.aws_eks_cluster_auth.hal_ok_3}
+
+  - {rule: duplicate_block_declaration, target: var.unique_var_1}
+  - {rule: duplicate_block_declaration, target: var.unique_var_2}
+  - {rule: duplicate_block_declaration, target: var.unique_var_3}
+
+  - {rule: dynamic_module_source, target: module.dyn_ok_1}
+  - {rule: dynamic_module_source, target: module.dyn_ok_2}
+  - {rule: dynamic_module_source, target: module.dyn_ok_3}
+
+  - {rule: missing_local_module_path, target: module.miss_ok_1}
+  - {rule: missing_local_module_path, target: module.miss_ok_2}
+  - {rule: missing_local_module_path, target: module.miss_ok_3}
+
+  - {rule: invalid_cross_module_reference, target: aws_ssm_parameter.xmod_ok_1}
+  - {rule: invalid_cross_module_reference, target: aws_ssm_parameter.xmod_ok_2}
+  - {rule: invalid_cross_module_reference, target: aws_ssm_parameter.xmod_ok_3}
+
+  - {rule: iam_policy_attachment_exclusive, target: aws_iam_role_policy_attachment.att_ok_1}
+  - {rule: iam_policy_attachment_exclusive, target: aws_iam_user_policy_attachment.att_ok_2}
+  - {rule: iam_policy_attachment_exclusive, target: aws_iam_group_policy_attachment.att_ok_3}
+
+  - {rule: iam_oidc_missing_condition, target: aws_iam_role.oidc_ok_1}
+  - {rule: iam_oidc_missing_condition, target: aws_iam_role.oidc_ok_2}
+  - {rule: iam_oidc_missing_condition, target: aws_iam_role.oidc_ok_3}
+
+  - {rule: iam_example_account_id, target: aws_iam_role.exacct_ok_1}
+  - {rule: iam_example_account_id, target: aws_ssm_parameter.exacct_ok_2}
+  - {rule: iam_example_account_id, target: aws_ssm_parameter.exacct_ok_3}
+
+  - {rule: iam_unknown_aws_managed_policy, target: aws_iam_role_policy_attachment.pol_ok_1}
+  - {rule: iam_unknown_aws_managed_policy, target: aws_iam_role_policy_attachment.pol_ok_2}
+  - {rule: iam_unknown_aws_managed_policy, target: aws_iam_role_policy_attachment.pol_ok_3}
+
+  - {rule: api_gateway_no_auth, target: aws_api_gateway_method.apigw_ok_1}
+  - {rule: api_gateway_no_auth, target: aws_api_gateway_method.apigw_ok_2}
+  - {rule: api_gateway_no_auth, target: aws_api_gateway_method.apigw_ok_3}
+
+  - {rule: api_gateway_timestamp_redeploy, target: aws_api_gateway_deployment.ts_ok_1}
+  - {rule: api_gateway_timestamp_redeploy, target: aws_api_gateway_deployment.ts_ok_2}
+  - {rule: api_gateway_timestamp_redeploy, target: aws_api_gateway_deployment.ts_ok_3}
+
+  - {rule: deprecated_waf_classic, target: aws_wafv2_web_acl.waf_ok_1}
+  - {rule: deprecated_waf_classic, target: aws_wafv2_ip_set.waf_ok_2}
+  - {rule: deprecated_waf_classic, target: aws_wafv2_web_acl_association.waf_ok_3}

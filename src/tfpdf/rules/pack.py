@@ -39,8 +39,30 @@ from .detectors import (
     UnknownAttributeRule,
     UnpinnedVersionRule,
 )
+from .logic_checks import (
+    AuroraUnsupportedInstanceClassRule,
+    BackupScheduleNameMismatchRule,
+    RouteTableDuplicateDefaultRouteRule,
+    S3InvalidGlacierTransitionRule,
+    SubnetMissingRouteTableAssociationRule,
+    VpcPeeringOverlappingCidrRule,
+)
 from .predicates import CONFIRM_PREDICATES, VALUE_PREDICATES, known_predicates
 from .schema_constraints import ConflictingArgumentsRule, DeprecatedAttributeRule
+from .structure_and_security import (
+    ApiGatewayNoAuthRule,
+    ApiGatewayTimestampRedeployRule,
+    DeprecatedWafClassicRule,
+    DuplicateBlockDeclarationRule,
+    DynamicModuleSourceRule,
+    HallucinatedResourceTypeRule,
+    IamExampleAccountIdRule,
+    IamOidcMissingConditionRule,
+    IamPolicyAttachmentExclusiveRule,
+    IamUnknownAwsManagedPolicyRule,
+    InvalidCrossModuleReferenceRule,
+    MissingLocalModulePathRule,
+)
 from .unresolved import UnresolvedGuardRule, guard_rules
 
 #: The rules this build reaches for by name. The .tfvars and terragrunt
@@ -231,6 +253,42 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
         return DeprecatedAttributeRule()
     if engine == "conflicting_arguments":
         return ConflictingArgumentsRule()
+    if engine == "hallucinated_resource_type":
+        return HallucinatedResourceTypeRule()
+    if engine == "duplicate_block_declaration":
+        return DuplicateBlockDeclarationRule()
+    if engine == "dynamic_module_source":
+        return DynamicModuleSourceRule()
+    if engine == "missing_local_module_path":
+        return MissingLocalModulePathRule()
+    if engine == "invalid_cross_module_reference":
+        return InvalidCrossModuleReferenceRule()
+    if engine == "iam_policy_attachment_exclusive":
+        return IamPolicyAttachmentExclusiveRule()
+    if engine == "iam_oidc_missing_condition":
+        return IamOidcMissingConditionRule()
+    if engine == "iam_example_account_id":
+        return IamExampleAccountIdRule()
+    if engine == "iam_unknown_aws_managed_policy":
+        return IamUnknownAwsManagedPolicyRule()
+    if engine == "api_gateway_no_auth":
+        return ApiGatewayNoAuthRule()
+    if engine == "api_gateway_timestamp_redeploy":
+        return ApiGatewayTimestampRedeployRule()
+    if engine == "deprecated_waf_classic":
+        return DeprecatedWafClassicRule()
+    if engine == "route_table_duplicate_default_route":
+        return RouteTableDuplicateDefaultRouteRule()
+    if engine == "subnet_missing_route_table_association":
+        return SubnetMissingRouteTableAssociationRule()
+    if engine == "vpc_peering_overlapping_cidr":
+        return VpcPeeringOverlappingCidrRule()
+    if engine == "s3_invalid_glacier_transition":
+        return S3InvalidGlacierTransitionRule()
+    if engine == "aurora_unsupported_instance_class":
+        return AuroraUnsupportedInstanceClassRule()
+    if engine == "backup_schedule_name_mismatch":
+        return BackupScheduleNameMismatchRule()
 
     # Plan rules run from the plan, and the file-level rules from the engine and the file
     # scanners, which build those findings themselves.

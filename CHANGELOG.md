@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| v1.11.0 | 2026-12-08 | 18 new structural, hallucinated-resource, IAM/OIDC/API Gateway, WAF Classic, and logical networking/S3/Aurora/Backup rules (100% precision/recall) |
 | v1.10.0 | 2026-12-07 | 19 new AI-generated Terraform bug, cross-resource graph, and schema constraint (`deprecated`/`ConflictsWith`) rules (100% precision/recall benchmark) |
 | v1.9.4 | 2026-12-07 | Official MCP Registry publication via public `ghcr.io` OCI image (`io.modelcontextprotocol.server.name` label) |
 | v1.9.3 | 2026-12-07 | Official MCP Registry manifest (`server.json`), `tf-predeploy-firewall mcp` subcommand for `uvx`, PyPI & MCP Registry automated release |
@@ -22,6 +23,22 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.3.1 | 2026-09-19 | Patch release; see below |
 | v1.3.0 | 2026-09-13 | See below |
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
+
+## [v1.11.0] — 2026-12-08
+
+### Added
+
+- **Structural & hallucinated-resource detectors (5 rules)**:
+  - `hallucinated_resource_type` (`high`): catches non-existent or data-only AWS resource types frequently hallucinated by LLMs (`aws_alarm`, `aws_eventbridge_rule`, `aws_dynamodb_table_artifact`, `aws_codepipeline_*_action`, `aws_mks_configuration_revision`, `aws_subnet_group`, `aws_eks_cluster_auth` declared as `resource`, etc.).
+  - `duplicate_block_declaration` (`high`): flags duplicate `terraform { backend }` or `variable` declarations across sibling `.tf` files in the same module.
+  - `dynamic_module_source` (`high`): flags interpolations (`${...}`) inside `module.source`.
+  - `missing_local_module_path` (`high`): flags local `./` or `../` module source paths that do not exist on disk.
+  - `invalid_cross_module_reference` (`high`): flags plural `modules.<name>.*` typos instead of `module.<name>.*` or input variables.
+- **IAM, OIDC, API Gateway & retired-service security detectors (7 rules)**:
+  - `iam_policy_attachment_exclusive` (`high`), `iam_oidc_missing_condition` (`critical`), `iam_example_account_id` (`high`, `111122223333` / `444455556666`), `iam_unknown_aws_managed_policy` (`high`, e.g. `AmazonEKNodePolicy`), `api_gateway_no_auth` (`high` on mutating HTTP methods), `api_gateway_timestamp_redeploy` (`medium`), and `deprecated_waf_classic` (`high`, retired 2025-09-30).
+- **Logical networking, S3 lifecycle, Aurora & AWS Backup detectors (6 rules)**:
+  - `route_table_duplicate_default_route` (`high`), `subnet_missing_route_table_association` (`medium`), `vpc_peering_overlapping_cidr` (`high`), `s3_invalid_glacier_transition` (`high`, e.g. `GLACIER` → `GLACIER_IR`), `aurora_unsupported_instance_class` (`high`, e.g. `db.t3.small` on Aurora), and `backup_schedule_name_mismatch` (`medium`, `daily` rules scheduled hourly).
+- Labelled benchmark suites (`structure-and-security`, `logic-checks`) achieving 100% precision and 100% recall across all 18 new rules.
 
 ## [v1.10.0] — 2026-12-07
 

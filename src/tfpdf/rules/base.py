@@ -40,6 +40,9 @@ class FileInput:
     module_resources: list[Resource] = field(default_factory=list)
     module_sources: dict[str, bytes] = field(default_factory=dict)
 
+    #: Checkout root directory when scanning a repository, used to verify local module paths.
+    repo_dir: str = ""
+
 
 class Rule(Protocol):
     """A single risk detector."""

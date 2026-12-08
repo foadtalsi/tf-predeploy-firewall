@@ -487,6 +487,7 @@ def run(
             base_source=changed_file.base_content or b"",
             module_resources=module_resources,
             module_sources=module_sources,
+            repo_dir=scopes.repo_dir,
         )
         file_findings: list[Finding] = []
         for rule in ruleset:

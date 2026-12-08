@@ -48,6 +48,24 @@ precision ≥ 95% and recall ≥ 90%.
 | `nat_gateway_missing_igw_depends_on` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `deprecated_attribute` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `conflicting_arguments` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `hallucinated_resource_type` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `duplicate_block_declaration` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `dynamic_module_source` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `missing_local_module_path` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `invalid_cross_module_reference` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `iam_policy_attachment_exclusive` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `iam_oidc_missing_condition` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `iam_example_account_id` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `iam_unknown_aws_managed_policy` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `api_gateway_no_auth` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `api_gateway_timestamp_redeploy` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `deprecated_waf_classic` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `route_table_duplicate_default_route` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `subnet_missing_route_table_association` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `vpc_peering_overlapping_cidr` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `s3_invalid_glacier_transition` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `aurora_unsupported_instance_class` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `backup_schedule_name_mismatch` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `public_data_store` | stable | 2 | 8 | 5 | 8 | 0 | 0 | 100% | 100% |
 | `public_acl` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `s3_public_access_block_disabled` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -103,7 +121,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `unsupported_file_format` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `unresolved_guard_value` | experimental | 2 | 7 | 7 | 7 | 0 | 0 | 100% | 100% |
 
-All rules: 462 positives, 359 near misses, 462 true positives, 0 false positives, 0 false negatives.
+All rules: 552 positives, 413 near misses, 552 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 

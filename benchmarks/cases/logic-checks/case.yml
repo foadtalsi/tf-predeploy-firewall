@@ -1,0 +1,66 @@
+description: >
+  Chantier C logical detectors: duplicate default routes in a single route table, private/data
+  subnets missing route table associations, overlapping VPC peering CIDRs, invalid S3 Glacier
+  lifecycle transitions, unsupported Aurora instance classes, and hourly AWS Backup schedules
+  misnamed as daily/weekly/monthly.
+expect:
+  - {rule: route_table_duplicate_default_route, target: aws_route.rt_bad_1}
+  - {rule: route_table_duplicate_default_route, target: aws_route.rt_bad_2}
+  - {rule: route_table_duplicate_default_route, target: aws_route.rt_bad_3}
+  - {rule: route_table_duplicate_default_route, target: aws_route.rt_bad_4}
+  - {rule: route_table_duplicate_default_route, target: aws_route.rt_bad_5}
+
+  - {rule: subnet_missing_route_table_association, target: aws_subnet.private_bad_1}
+  - {rule: subnet_missing_route_table_association, target: aws_subnet.data_bad_2}
+  - {rule: subnet_missing_route_table_association, target: aws_subnet.db_bad_3}
+  - {rule: subnet_missing_route_table_association, target: aws_subnet.app_bad_4}
+  - {rule: subnet_missing_route_table_association, target: aws_subnet.internal_bad_5}
+
+  - {rule: vpc_peering_overlapping_cidr, target: module.peer_bad_1}
+  - {rule: vpc_peering_overlapping_cidr, target: module.peer_bad_2}
+  - {rule: vpc_peering_overlapping_cidr, target: module.peer_bad_3}
+  - {rule: vpc_peering_overlapping_cidr, target: module.peer_bad_4}
+  - {rule: vpc_peering_overlapping_cidr, target: module.peer_bad_5}
+
+  - {rule: s3_invalid_glacier_transition, target: aws_s3_bucket_lifecycle_configuration.gl_bad_1}
+  - {rule: s3_invalid_glacier_transition, target: aws_s3_bucket_lifecycle_configuration.gl_bad_2}
+  - {rule: s3_invalid_glacier_transition, target: aws_s3_bucket_lifecycle_configuration.gl_bad_3}
+  - {rule: s3_invalid_glacier_transition, target: aws_s3_bucket_lifecycle_configuration.gl_bad_4}
+  - {rule: s3_invalid_glacier_transition, target: aws_s3_bucket_lifecycle_configuration.gl_bad_5}
+
+  - {rule: aurora_unsupported_instance_class, target: aws_rds_cluster_instance.aur_bad_1}
+  - {rule: aurora_unsupported_instance_class, target: aws_rds_cluster_instance.aur_bad_2}
+  - {rule: aurora_unsupported_instance_class, target: aws_rds_cluster_instance.aur_bad_3}
+  - {rule: aurora_unsupported_instance_class, target: aws_rds_cluster_instance.aur_bad_4}
+  - {rule: aurora_unsupported_instance_class, target: module.aur_bad_5}
+
+  - {rule: backup_schedule_name_mismatch, target: aws_backup_plan.bk_bad_1}
+  - {rule: backup_schedule_name_mismatch, target: aws_backup_plan.bk_bad_2}
+  - {rule: backup_schedule_name_mismatch, target: aws_backup_plan.bk_bad_3}
+  - {rule: backup_schedule_name_mismatch, target: aws_backup_plan.bk_bad_4}
+  - {rule: backup_schedule_name_mismatch, target: aws_backup_plan.bk_bad_5}
+
+must_not_report:
+  - {rule: route_table_duplicate_default_route, target: aws_route.rt_ok_1}
+  - {rule: route_table_duplicate_default_route, target: aws_route.rt_ok_2}
+  - {rule: route_table_duplicate_default_route, target: aws_route.rt_ok_3}
+
+  - {rule: subnet_missing_route_table_association, target: aws_subnet.priv_ok_1}
+  - {rule: subnet_missing_route_table_association, target: aws_subnet.private_ok_2}
+  - {rule: subnet_missing_route_table_association, target: aws_subnet.public_ok_3}
+
+  - {rule: vpc_peering_overlapping_cidr, target: module.peer_ok_1}
+  - {rule: vpc_peering_overlapping_cidr, target: module.peer_ok_2}
+  - {rule: vpc_peering_overlapping_cidr, target: module.peer_ok_3}
+
+  - {rule: s3_invalid_glacier_transition, target: aws_s3_bucket_lifecycle_configuration.gl_ok_1}
+  - {rule: s3_invalid_glacier_transition, target: aws_s3_bucket_lifecycle_configuration.gl_ok_2}
+  - {rule: s3_invalid_glacier_transition, target: aws_s3_bucket_lifecycle_configuration.gl_ok_3}
+
+  - {rule: aurora_unsupported_instance_class, target: aws_rds_cluster_instance.aur_ok_1}
+  - {rule: aurora_unsupported_instance_class, target: aws_rds_cluster_instance.aur_ok_2}
+  - {rule: aurora_unsupported_instance_class, target: aws_rds_cluster_instance.aur_ok_3}
+
+  - {rule: backup_schedule_name_mismatch, target: aws_backup_plan.bk_ok_1}
+  - {rule: backup_schedule_name_mismatch, target: aws_backup_plan.bk_ok_2}
+  - {rule: backup_schedule_name_mismatch, target: aws_backup_plan.bk_ok_3}
