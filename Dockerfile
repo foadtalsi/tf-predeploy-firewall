@@ -15,7 +15,7 @@
 # (requirements/*.txt). The image is rebuilt from this file on every run of the Action, in
 # every repository that uses it, so anything left floating would change what those
 # repositories run without a commit here. Dependabot proposes the updates.
-FROM python:3.12-slim-bookworm@sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3a1509accc92a4e24a07258 AS build
+FROM python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 AS build
 WORKDIR /src
 
 COPY requirements/build.txt /tmp/build.txt
@@ -29,7 +29,7 @@ COPY src ./src
 RUN python -m build --wheel --no-isolation --outdir /dist .
 
 
-FROM python:3.12-slim-bookworm@sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3a1509accc92a4e24a07258
+FROM python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
 
 # git is not optional: the scanner reads the diff between two refs from a local
 # checkout, which is why a scan needs no credentials of any kind by default.
