@@ -598,15 +598,13 @@ class DeprecatedWafClassicRule:
 
 # --- 13. hallucinated_iam_condition_or_sso_lockout ------------------------
 
-_HALLUCINATED_S3_PAB_KEY_RE = re.compile(
-    r'"(s3:PublicAccessBlockConfiguration\.[A-Za-z0-9_]+)"'
-)
+_HALLUCINATED_S3_PAB_KEY_RE = re.compile(r'"(s3:PublicAccessBlockConfiguration\.[A-Za-z0-9_]+)"')
 _SSO_MFA_LOCKOUT_RE = re.compile(
     r'BoolIfExists\s*=\s*\{[^}]*"aws:MultiFactorAuthPresent"\s*=\s*"false"',
     re.DOTALL,
 )
 _EC2_IMAGE_ACCOUNT_ARN_RE = re.compile(
-    r'arn:\$\{[^}]+\}:ec2:\$\{[^}]+\}:\$\{[^}]*account_id[^}]*\}:image/\*'
+    r"arn:\$\{[^}]+\}:ec2:\$\{[^}]+\}:\$\{[^}]*account_id[^}]*\}:image/\*"
 )
 
 
@@ -676,7 +674,7 @@ class HallucinatedIamConditionOrSsoLockoutRule:
                         "AWS-owned/EKS-optimized AMIs have an empty account field (`::image/*`), "
                         "so EC2/Karpenter launches using AWS AMIs will fail with UnauthorizedOperation"
                     ),
-                    suggestion='Use `arn:${local.partition}:ec2:${local.region}::image/*` (empty account segment) for AWS-owned AMIs.',
+                    suggestion="Use `arn:${local.partition}:ec2:${local.region}::image/*` (empty account segment) for AWS-owned AMIs.",
                 )
             )
 

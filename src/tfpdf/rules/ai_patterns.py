@@ -585,9 +585,7 @@ def _condition_implies(caller_expr: str, target_cond: str) -> bool:
     return caller_norm == target_norm
 
 
-def _is_guarded_by_enclosing(
-    source: bytes, res: Resource, line: int, target_cond: str
-) -> bool:
+def _is_guarded_by_enclosing(source: bytes, res: Resource, line: int, target_cond: str) -> bool:
     """Return True if `res`'s count, for_each, or an enclosing dynamic block guards `target_cond`."""
     count_attr = res.attributes.get("count")
     if count_attr is not None and _condition_implies(_attr_source(source, count_attr), target_cond):
@@ -755,9 +753,7 @@ class UnknownCountExpressionRule:
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         if not file_input.head_source:
             return []
-        text = "\n".join(
-            _strip_comments(file_input.head_source.decode("utf-8", errors="replace"))
-        )
+        text = "\n".join(_strip_comments(file_input.head_source.decode("utf-8", errors="replace")))
         # Collect locals whose value references a managed resource `.id` or `.arn`.
         unknown_locals: dict[str, str] = {}
         for block_match in re.finditer(r"\blocals\s*\{([^}]*)\}", text, re.DOTALL):

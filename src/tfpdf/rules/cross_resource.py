@@ -646,9 +646,7 @@ class S3ReplicationMissingKmsCriteriaRule:
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         _, sources = _module_context(file_input)
         module_blob = "\n".join(s.decode("utf-8", errors="replace") for s in sources.values())
-        uses_source_kms = (
-            "kms:Decrypt" in module_blob or "source_kms_key" in module_blob
-        )
+        uses_source_kms = "kms:Decrypt" in module_blob or "source_kms_key" in module_blob
         findings: list[Finding] = []
         for res in file_input.head_resources:
             if res.kind != Kind.RESOURCE or res.type != "aws_s3_bucket_replication_configuration":
@@ -669,7 +667,7 @@ class S3ReplicationMissingKmsCriteriaRule:
                     resource=addr,
                     message=(
                         f"{addr} replicates KMS-encrypted buckets without "
-                        "`source_selection_criteria { sse_kms_encrypted_objects { status = \"Enabled\" } }` — "
+                        '`source_selection_criteria { sse_kms_encrypted_objects { status = "Enabled" } }` — '
                         "AWS S3 silently skips replicating all SSE-KMS encrypted objects"
                     ),
                     suggestion='Add `source_selection_criteria { sse_kms_encrypted_objects { status = "Enabled" } }` inside each `rule` block.',

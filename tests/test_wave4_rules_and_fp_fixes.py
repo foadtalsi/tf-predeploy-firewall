@@ -13,7 +13,10 @@ _KB = load_schema()
 
 def _scan_files(files: dict[str, str], tmp_path: Path):
     del tmp_path
-    changed = [ChangedFile(path=rel, head_content=content.encode("utf-8")) for rel, content in files.items()]
+    changed = [
+        ChangedFile(path=rel, head_content=content.encode("utf-8"))
+        for rel, content in files.items()
+    ]
     return run(changed, _KB, default_rules()).findings
 
 

@@ -59,9 +59,7 @@ _BUILTIN_DEPRECATED: dict[str, dict[str, str]] = {
         "bucket": "resource `aws_s3_bucket_object` is deprecated — use `aws_s3_object` instead",
     },
     "aws_redshift_cluster": {
-        "logging": (
-            "removed in AWS provider v5.0 — use standalone `aws_redshift_logging` instead"
-        ),
+        "logging": ("removed in AWS provider v5.0 — use standalone `aws_redshift_logging` instead"),
         "performance_insights_enabled": (
             "not a valid argument of `aws_redshift_cluster` "
             "(Performance Insights is supported on RDS/Aurora, not Redshift)"
@@ -134,18 +132,14 @@ def _attr_rhs(source: bytes, attr: Attribute | None) -> str:
     if attr is None:
         return ""
     if source:
-        span = source[attr.range.start.byte : attr.range.end.byte].decode(
-            "utf-8", errors="replace"
-        )
+        span = source[attr.range.start.byte : attr.range.end.byte].decode("utf-8", errors="replace")
         _, sep, rhs = span.partition("=")
         if sep:
             return rhs.strip()
     return (attr.raw_value or "").strip()
 
 
-def _is_null_guarded_pair(
-    source: bytes, res: Resource, hit: list[str]
-) -> bool:
+def _is_null_guarded_pair(source: bytes, res: Resource, hit: list[str]) -> bool:
     """Return True when conflicting attributes are mutually excluded via `null` ternaries.
 
     In Terraform, setting an argument to `null` is identical to omitting it. Patterns like:
@@ -433,7 +427,8 @@ class InvalidAwsEnumOrTypeRule:
                         continue
                     rhs = _attr_rhs(file_input.head_source, type_attr)
                     is_local = (type_attr.is_literal and type_attr.raw_value == "LOCAL") or (
-                        "cache_type" in rhs and bool(_VAR_LOCAL_CACHE_DEFAULT_RE.search(module_blob))
+                        "cache_type" in rhs
+                        and bool(_VAR_LOCAL_CACHE_DEFAULT_RE.search(module_blob))
                     )
                     if is_local:
                         findings.append(
@@ -482,7 +477,9 @@ _HALLUCINATED_EXPORTED_ATTRS: tuple[tuple[re.Pattern[str], str, str], ...] = (
         "Replace `.arn` with `.id`.",
     ),
     (
-        re.compile(r"\b(aws_api_gateway_rest_api\.[a-zA-Z0-9_-]+(?:\[[^\]]+\])?)\.execute_api_url\b"),
+        re.compile(
+            r"\b(aws_api_gateway_rest_api\.[a-zA-Z0-9_-]+(?:\[[^\]]+\])?)\.execute_api_url\b"
+        ),
         "`aws_api_gateway_rest_api` does not export `.execute_api_url` — use `aws_api_gateway_stage.<name>.invoke_url`",
         "Use `aws_api_gateway_stage.<name>.invoke_url` instead.",
     ),
