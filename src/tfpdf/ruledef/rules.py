@@ -629,6 +629,67 @@ RULES: list[Rule] = [
         severity="medium",
         engine="backup_schedule_name_mismatch",
     ),
+    # High-signal AWS API, lifecycle, exported-attribute & IAM guardrail detectors (Wave 4).
+    Rule(
+        id="invalid_aws_enum_or_type",
+        category="tutorial_pattern",
+        severity="high",
+        engine="invalid_aws_enum_or_type",
+    ),
+    Rule(
+        id="hallucinated_exported_attribute",
+        category="unknown_attribute",
+        severity="high",
+        engine="hallucinated_exported_attribute",
+    ),
+    Rule(
+        id="static_name_with_create_before_destroy",
+        category="tutorial_pattern",
+        severity="high",
+        engine="static_name_with_create_before_destroy",
+    ),
+    Rule(
+        id="vpc_endpoint_service_missing_type",
+        category="tutorial_pattern",
+        severity="high",
+        engine="vpc_endpoint_service_missing_type",
+    ),
+    Rule(
+        id="unsupported_resource_association",
+        category="tutorial_pattern",
+        severity="high",
+        engine="unsupported_resource_association",
+    ),
+    Rule(
+        id="s3_replication_missing_kms_criteria",
+        category="tutorial_pattern",
+        severity="high",
+        engine="s3_replication_missing_kms_criteria",
+    ),
+    Rule(
+        id="waf_cw_logging_missing_resource_policy",
+        category="tutorial_pattern",
+        severity="high",
+        engine="waf_cw_logging_missing_resource_policy",
+    ),
+    Rule(
+        id="unknown_count_expression",
+        category="tutorial_pattern",
+        severity="high",
+        engine="unknown_count_expression",
+    ),
+    Rule(
+        id="one_on_for_each_map_without_distinct",
+        category="tutorial_pattern",
+        severity="high",
+        engine="one_on_for_each_map_without_distinct",
+    ),
+    Rule(
+        id="hallucinated_iam_condition_or_sso_lockout",
+        category="permissive_iam",
+        severity="high",
+        engine="hallucinated_iam_condition_or_sso_lockout",
+    ),
     # Needs per-type pricing and arithmetic against the base revision.
     # ---------------------------------------------------------------------
     # insecure_config — a guard someone explicitly switched off.

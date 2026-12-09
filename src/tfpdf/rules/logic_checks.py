@@ -150,11 +150,12 @@ class SubnetMissingRouteTableAssociationRule:
         for res in resources:
             if res.kind != Kind.RESOURCE or res.type != "aws_route_table_association":
                 continue
-            sub_attr = res.attributes.get("subnet_id")
-            if sub_attr is None:
-                continue
-            for m in _SUBNET_REF_RE.finditer(_attr_text(sources, res, sub_attr)):
-                associated_subnets.add(m.group(1))
+            for attr_name in ("subnet_id", "for_each", "count"):
+                attr = res.attributes.get(attr_name)
+                if attr is None:
+                    continue
+                for m in _SUBNET_REF_RE.finditer(_attr_text(sources, res, attr)):
+                    associated_subnets.add(m.group(1))
 
         findings: list[Finding] = []
         for res in file_input.head_resources:
@@ -428,4 +429,98 @@ class BackupScheduleNameMismatchRule:
                         suggestion="For a daily backup at 03:00 UTC, use `cron(0 3 * * ? *)`.",
                     )
                 )
+        return findings
+
+
+# --- 7. static_name_with_create_before_destroy ----------------------------
+
+_NAME_PREFIX_SUPPORTED_TYPES = frozenset(
+    {
+        "aws_autoscaling_group",
+        "aws_lb_target_group",
+        "aws_launch_template",
+        "aws_security_group",
+        "aws_db_parameter_group",
+        "aws_rds_cluster_parameter_group",
+        "aws_elasticache_parameter_group",
+        "aws_redshift_parameter_group",
+    }
+)
+
+
+class StaticNameCreateBeforeDestroyRule:
+    """Detect static `name` paired with `lifecycle { create_before_destroy = true }`."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        from .cross_resource import _resource_text
+
+        _, sources = _module_context(file_input)
+        findings: list[Finding] = []
+        for res in file_input.head_resources:
+            if res.kind != Kind.RESOURCE or res.type not in _NAME_PREFIX_SUPPORTED_TYPES:
+                continue
+            if "name" not in res.attributes or "name_prefix" in res.attributes:
+                continue
+            text = _resource_text(sources, res)
+            if not re.search(r"\bcreate_before_destroy\s*=\s*true\b", text):
+                continue
+            name_attr = res.attributes["name"]
+            addr = res.address()
+            findings.append(
+                Finding(
+                    file=file_input.path,
+                    line=name_attr.range.start.line or res.def_range.start.line,
+                    category=Category.TUTORIAL_PATTERN,
+                    rule_name="static_name_with_create_before_destroy",
+                    severity=Severity.HIGH,
+                    resource=addr,
+                    message=(
+                        f"{addr} sets a static `name` with `lifecycle {{ create_before_destroy = true }}` — "
+                        "any ForceNew replacement will fail with AlreadyExists / DuplicateName because "
+                        "Terraform tries to create the replacement before destroying the existing resource"
+                    ),
+                    suggestion="Replace `name` with `name_prefix` so replacements get a unique name.",
+                )
+            )
+        return findings
+
+
+# --- 8. vpc_endpoint_service_missing_type ---------------------------------
+
+
+class VpcEndpointServiceMissingTypeRule:
+    """Detect `data.aws_vpc_endpoint_service` querying `service` without `service_type`."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        findings: list[Finding] = []
+        for res in file_input.head_resources:
+            if res.kind != Kind.DATA or res.type != "aws_vpc_endpoint_service":
+                continue
+            if "service" not in res.attributes or "service_type" in res.attributes:
+                continue
+            has_type_filter = any(
+                block.type == "filter"
+                and (name_attr := block.attributes.get("name")) is not None
+                and name_attr.raw_value == "service-type"
+                for block in res.blocks
+            )
+            if has_type_filter:
+                continue
+            addr = res.address()
+            findings.append(
+                Finding(
+                    file=file_input.path,
+                    line=res.def_range.start.line,
+                    category=Category.TUTORIAL_PATTERN,
+                    rule_name="vpc_endpoint_service_missing_type",
+                    severity=Severity.HIGH,
+                    resource=addr,
+                    message=(
+                        f"{addr} queries `service` without `service_type` — AWS exposes both "
+                        "Gateway and Interface VPC Endpoint Services for services like `s3`, "
+                        "causing `multiple VPC Endpoint Services matched` failures at apply time"
+                    ),
+                    suggestion='Add `service_type = "Gateway"` or `service_type = "Interface"`.',
+                )
+            )
         return findings

@@ -83,6 +83,10 @@ class UnresolvedGuardRule:
             for name, attribute, guard_ids in self._unresolved_guards(resource):
                 if _is_computed_by_the_provider(file_input.head_source, attribute):
                     continue
+                if guard_ids == ["iam_document_wildcard_principal"] and _is_arn_template_list(
+                    file_input.head_source, attribute
+                ):
+                    continue
                 expression = expression_text(file_input.head_source, attribute)
                 findings.append(
                     Finding(
@@ -151,3 +155,20 @@ def _is_computed_by_the_provider(source: bytes, attribute: Attribute) -> bool:
     _, _, expression = span.partition("=")
     without_arrows = expression.replace("=>", "")
     return not any(operator in without_arrows for operator in _DERIVING_OPERATORS)
+
+
+def _is_arn_template_list(source: bytes, attribute: Attribute) -> bool:
+    """Return True when an `identifiers` expression only constructs ARN strings (`"arn:..."`),
+    which can never evaluate to the wildcard `"*"`.
+    """
+    span = attribute.range.slice(source).decode("utf-8", errors="replace")
+    _, sep, expression = span.partition("=")
+    if not sep:
+        return False
+    expr = " ".join(expression.split())
+    # Must explicitly construct ARN string literals (e.g. `["arn:${...}:root"]` or
+    # `[for x in ... : "arn:aws:iam::${x}:root"]`), and must not concat an arbitrary
+    # raw principal list alongside it.
+    if '"arn:' not in expr:
+        return False
+    return expr.startswith('["arn:') or expr.startswith("[for ")

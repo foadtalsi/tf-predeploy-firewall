@@ -15,10 +15,12 @@ from .ai_patterns import (
     InvalidPublicEcrUrlRule,
     LocalExecDbOrSecretRule,
     NonsensitiveSecretRule,
+    OneOnForEachMapWithoutDistinctRule,
     RdsStorageNotEncryptedRule,
     RelativeFilePathRule,
     SecretsManagerWildcardRule,
     SgEgressDroppedRule,
+    UnknownCountExpressionRule,
     UnsafeZeroIndexOnConditionalRule,
 )
 from .base import Options, Rule, RuleSet
@@ -30,6 +32,9 @@ from .cross_resource import (
     LbListenerRuleUnstablePriorityRule,
     NatGatewayMissingIgwDependsOnRule,
     S3KmsMissingBucketKeyRule,
+    S3ReplicationMissingKmsCriteriaRule,
+    UnsupportedResourceAssociationRule,
+    WafCwLoggingMissingResourcePolicyRule,
 )
 from .declarative import DeclarativeRule
 from .detectors import (
@@ -44,17 +49,25 @@ from .logic_checks import (
     BackupScheduleNameMismatchRule,
     RouteTableDuplicateDefaultRouteRule,
     S3InvalidGlacierTransitionRule,
+    StaticNameCreateBeforeDestroyRule,
     SubnetMissingRouteTableAssociationRule,
+    VpcEndpointServiceMissingTypeRule,
     VpcPeeringOverlappingCidrRule,
 )
 from .predicates import CONFIRM_PREDICATES, VALUE_PREDICATES, known_predicates
-from .schema_constraints import ConflictingArgumentsRule, DeprecatedAttributeRule
+from .schema_constraints import (
+    ConflictingArgumentsRule,
+    DeprecatedAttributeRule,
+    HallucinatedExportedAttributeRule,
+    InvalidAwsEnumOrTypeRule,
+)
 from .structure_and_security import (
     ApiGatewayNoAuthRule,
     ApiGatewayTimestampRedeployRule,
     DeprecatedWafClassicRule,
     DuplicateBlockDeclarationRule,
     DynamicModuleSourceRule,
+    HallucinatedIamConditionOrSsoLockoutRule,
     HallucinatedResourceTypeRule,
     IamExampleAccountIdRule,
     IamOidcMissingConditionRule,
@@ -289,6 +302,26 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
         return AuroraUnsupportedInstanceClassRule()
     if engine == "backup_schedule_name_mismatch":
         return BackupScheduleNameMismatchRule()
+    if engine == "invalid_aws_enum_or_type":
+        return InvalidAwsEnumOrTypeRule()
+    if engine == "hallucinated_exported_attribute":
+        return HallucinatedExportedAttributeRule()
+    if engine == "static_name_with_create_before_destroy":
+        return StaticNameCreateBeforeDestroyRule()
+    if engine == "vpc_endpoint_service_missing_type":
+        return VpcEndpointServiceMissingTypeRule()
+    if engine == "unsupported_resource_association":
+        return UnsupportedResourceAssociationRule()
+    if engine == "s3_replication_missing_kms_criteria":
+        return S3ReplicationMissingKmsCriteriaRule()
+    if engine == "waf_cw_logging_missing_resource_policy":
+        return WafCwLoggingMissingResourcePolicyRule()
+    if engine == "unknown_count_expression":
+        return UnknownCountExpressionRule()
+    if engine == "one_on_for_each_map_without_distinct":
+        return OneOnForEachMapWithoutDistinctRule()
+    if engine == "hallucinated_iam_condition_or_sso_lockout":
+        return HallucinatedIamConditionOrSsoLockoutRule()
 
     # Plan rules run from the plan, and the file-level rules from the engine and the file
     # scanners, which build those findings themselves.

@@ -419,7 +419,8 @@ class S3KmsMissingBucketKeyRule:
             text = _resource_text(sources, res)
             if '"aws:kms"' not in text and '"aws:kms:dsse"' not in text:
                 continue
-            if re.search(r"\bbucket_key_enabled\s*=\s*true\b", text):
+            bke_match = re.search(r"\bbucket_key_enabled\s*=\s*([^\n#]+)", text)
+            if bke_match is not None and bke_match.group(1).strip() != "false":
                 continue
             addr = res.address()
             findings.append(
@@ -482,6 +483,239 @@ class NatGatewayMissingIgwDependsOnRule:
                         "destroying a public NAT Gateway"
                     ),
                     suggestion="Add `depends_on = [aws_internet_gateway.<name>]` to the aws_nat_gateway block.",
+                )
+            )
+        return findings
+
+
+# --- 8. unsupported_resource_association ----------------------------------
+
+_KNOWN_EKS_ACCESS_POLICIES = frozenset(
+    {
+        "AmazonEKSAdminPolicy",
+        "AmazonEKSAdminViewPolicy",
+        "AmazonEKSClusterAdminPolicy",
+        "AmazonEKSEditPolicy",
+        "AmazonEKSViewPolicy",
+        "AmazonEKSAutoNodePolicy",
+        "AmazonEMRContainersJobExecutionPolicy",
+    }
+)
+_EKS_ACCESS_POLICY_ARN_RE = re.compile(r"eks::aws:cluster-access-policy/([A-Za-z0-9_-]+)")
+
+
+class UnsupportedResourceAssociationRule:
+    """Detect AWS resource associations that the AWS API unconditionally rejects."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        resources, sources = _module_context(file_input)
+        findings: list[Finding] = []
+
+        http_api_names = {
+            r.name
+            for r in resources
+            if r.kind == Kind.RESOURCE
+            and r.type == "aws_apigatewayv2_api"
+            and (proto := r.attributes.get("protocol_type")) is not None
+            and proto.raw_value == "HTTP"
+        }
+        non_standard_eks_entries = {
+            r.name: t.raw_value
+            for r in resources
+            if r.kind == Kind.RESOURCE
+            and r.type == "aws_eks_access_entry"
+            and (t := r.attributes.get("type")) is not None
+            and t.is_literal
+            and t.raw_value != "STANDARD"
+        }
+        has_tgw_vpn = any(
+            r.kind == Kind.RESOURCE
+            and r.type == "aws_vpn_connection"
+            and "transit_gateway_id" in r.attributes
+            for r in resources
+        )
+
+        for res in file_input.head_resources:
+            if res.kind != Kind.RESOURCE:
+                continue
+            addr = res.address()
+
+            # 1. WAFv2 cannot be associated with API Gateway v2 HTTP APIs.
+            if res.type == "aws_wafv2_web_acl_association" and http_api_names:
+                res_arn_attr = res.attributes.get("resource_arn")
+                if res_arn_attr is not None and "aws_apigatewayv2_stage" in _attr_text(
+                    sources, res, res_arn_attr
+                ):
+                    findings.append(
+                        Finding(
+                            file=file_input.path,
+                            line=res.def_range.start.line,
+                            category=Category.TUTORIAL_PATTERN,
+                            rule_name="unsupported_resource_association",
+                            severity=Severity.HIGH,
+                            resource=addr,
+                            message=(
+                                f"{addr} associates a WAFv2 Web ACL with an API Gateway v2 HTTP API "
+                                "stage — AWS WAFv2 only supports REST APIs (v1), ALB, CloudFront, "
+                                "AppSync, and Cognito"
+                            ),
+                            suggestion="Put CloudFront (with WAFv2) in front of the HTTP API, or switch to API Gateway REST API (v1).",
+                        )
+                    )
+
+            # 2. EKS access policy association on non-STANDARD entry or with hallucinated policy ARN.
+            elif res.type == "aws_eks_access_policy_association":
+                pol_attr = res.attributes.get("policy_arn")
+                if pol_attr is not None:
+                    pol_text = _attr_text(sources, res, pol_attr)
+                    m = _EKS_ACCESS_POLICY_ARN_RE.search(pol_text)
+                    if m and m.group(1) not in _KNOWN_EKS_ACCESS_POLICIES:
+                        findings.append(
+                            Finding(
+                                file=file_input.path,
+                                line=pol_attr.range.start.line or res.def_range.start.line,
+                                category=Category.TUTORIAL_PATTERN,
+                                rule_name="unsupported_resource_association",
+                                severity=Severity.HIGH,
+                                resource=addr,
+                                message=(
+                                    f'{addr} references unknown EKS cluster access policy "{m.group(1)}" — '
+                                    "IAM managed policies (like AmazonEKSWorkerNodePolicy) are not EKS access policies"
+                                ),
+                                suggestion="Remove this association for EC2 node entries (AWS grants node permissions automatically) or use a valid EKS cluster access policy.",
+                            )
+                        )
+                princ_attr = res.attributes.get("principal_arn")
+                if princ_attr is not None and non_standard_eks_entries:
+                    princ_text = _attr_text(sources, res, princ_attr)
+                    for entry_name, entry_type in non_standard_eks_entries.items():
+                        if f"aws_eks_access_entry.{entry_name}" in princ_text:
+                            findings.append(
+                                Finding(
+                                    file=file_input.path,
+                                    line=res.def_range.start.line,
+                                    category=Category.TUTORIAL_PATTERN,
+                                    rule_name="unsupported_resource_association",
+                                    severity=Severity.HIGH,
+                                    resource=addr,
+                                    message=(
+                                        f"{addr} associates an EKS access policy with "
+                                        f"`aws_eks_access_entry.{entry_name}` (type `{entry_type}`) — "
+                                        "AWS EKS forbids associating cluster access policies with non-STANDARD access entries"
+                                    ),
+                                    suggestion="Remove `aws_eks_access_policy_association` for node/Fargate access entries.",
+                                )
+                            )
+
+            # 3. aws_vpn_connection_route is unsupported on Transit Gateway VPNs.
+            elif res.type == "aws_vpn_connection_route" and has_tgw_vpn:
+                fe_attr = res.attributes.get("for_each")
+                cnt_attr = res.attributes.get("count")
+                guard_text = (
+                    (_attr_text(sources, res, fe_attr) if fe_attr else "")
+                    + " "
+                    + (_attr_text(sources, res, cnt_attr) if cnt_attr else "")
+                )
+                if "transit_gateway_id" not in guard_text:
+                    findings.append(
+                        Finding(
+                            file=file_input.path,
+                            line=res.def_range.start.line,
+                            category=Category.TUTORIAL_PATTERN,
+                            rule_name="unsupported_resource_association",
+                            severity=Severity.HIGH,
+                            resource=addr,
+                            message=(
+                                f"{addr} creates `aws_vpn_connection_route` in a module that "
+                                "supports Transit Gateway VPNs without guarding `transit_gateway_id == null` — "
+                                "AWS rejects CreateVpnConnectionRoute on Transit Gateway VPN connections"
+                            ),
+                            suggestion="Guard with `var.transit_gateway_id == null` and manage static routes on the TGW route table instead.",
+                        )
+                    )
+
+        return findings
+
+
+# --- 9. s3_replication_missing_kms_criteria -------------------------------
+
+
+class S3ReplicationMissingKmsCriteriaRule:
+    """Detect S3 replication configs with KMS encryption but no `source_selection_criteria`."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        _, sources = _module_context(file_input)
+        module_blob = "\n".join(s.decode("utf-8", errors="replace") for s in sources.values())
+        uses_source_kms = (
+            "kms:Decrypt" in module_blob or "source_kms_key" in module_blob
+        )
+        findings: list[Finding] = []
+        for res in file_input.head_resources:
+            if res.kind != Kind.RESOURCE or res.type != "aws_s3_bucket_replication_configuration":
+                continue
+            text = _resource_text(sources, res)
+            if "replica_kms_key_id" not in text and not uses_source_kms:
+                continue
+            if "sse_kms_encrypted_objects" in text:
+                continue
+            addr = res.address()
+            findings.append(
+                Finding(
+                    file=file_input.path,
+                    line=res.def_range.start.line,
+                    category=Category.TUTORIAL_PATTERN,
+                    rule_name="s3_replication_missing_kms_criteria",
+                    severity=Severity.HIGH,
+                    resource=addr,
+                    message=(
+                        f"{addr} replicates KMS-encrypted buckets without "
+                        "`source_selection_criteria { sse_kms_encrypted_objects { status = \"Enabled\" } }` — "
+                        "AWS S3 silently skips replicating all SSE-KMS encrypted objects"
+                    ),
+                    suggestion='Add `source_selection_criteria { sse_kms_encrypted_objects { status = "Enabled" } }` inside each `rule` block.',
+                )
+            )
+        return findings
+
+
+# --- 10. waf_cw_logging_missing_resource_policy ---------------------------
+
+
+class WafCwLoggingMissingResourcePolicyRule:
+    """Detect WAFv2 logging to CloudWatch Logs without `aws_cloudwatch_log_resource_policy`."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        resources, sources = _module_context(file_input)
+        has_cw_resource_policy = any(
+            r.kind == Kind.RESOURCE and r.type == "aws_cloudwatch_log_resource_policy"
+            for r in resources
+        )
+        if has_cw_resource_policy:
+            return []
+        findings: list[Finding] = []
+        for res in file_input.head_resources:
+            if res.kind != Kind.RESOURCE or res.type != "aws_wafv2_web_acl_logging_configuration":
+                continue
+            dest_attr = res.attributes.get("log_destination_configs")
+            if dest_attr is None:
+                continue
+            if "aws_cloudwatch_log_group" not in _attr_text(sources, res, dest_attr):
+                continue
+            addr = res.address()
+            findings.append(
+                Finding(
+                    file=file_input.path,
+                    line=res.def_range.start.line,
+                    category=Category.TUTORIAL_PATTERN,
+                    rule_name="waf_cw_logging_missing_resource_policy",
+                    severity=Severity.HIGH,
+                    resource=addr,
+                    message=(
+                        f"{addr} sends WAFv2 logs to CloudWatch Logs without an "
+                        "`aws_cloudwatch_log_resource_policy` permitting `delivery.logs.amazonaws.com` — "
+                        "apply will fail with WAFInvalidParameterException"
+                    ),
+                    suggestion="Add an `aws_cloudwatch_log_resource_policy` granting `delivery.logs.amazonaws.com` `logs:CreateLogStream` and `logs:PutLogEvents`.",
                 )
             )
         return findings

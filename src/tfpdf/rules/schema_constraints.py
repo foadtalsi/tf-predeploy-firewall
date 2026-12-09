@@ -7,7 +7,9 @@ AI coding agents frequently violate because of outdated training examples.
 
 from __future__ import annotations
 
-from ..parser import Kind, Resource
+import re
+
+from ..parser import Attribute, Kind, Resource
 from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
 from .base import FileInput
@@ -56,6 +58,25 @@ _BUILTIN_DEPRECATED: dict[str, dict[str, str]] = {
     "aws_s3_bucket_object": {
         "bucket": "resource `aws_s3_bucket_object` is deprecated — use `aws_s3_object` instead",
     },
+    "aws_redshift_cluster": {
+        "logging": (
+            "removed in AWS provider v5.0 — use standalone `aws_redshift_logging` instead"
+        ),
+        "performance_insights_enabled": (
+            "not a valid argument of `aws_redshift_cluster` "
+            "(Performance Insights is supported on RDS/Aurora, not Redshift)"
+        ),
+    },
+    "aws_guardduty_detector": {
+        "datasources": (
+            "deprecated in AWS provider v5 — use `aws_guardduty_detector_feature` resources instead"
+        ),
+    },
+    "aws_kinesis_stream": {
+        "retention_period_hours": (
+            "not a valid argument of `aws_kinesis_stream` — use `retention_period` instead"
+        ),
+    },
 }
 
 #: Resource type -> list of mutually exclusive argument groups (setting 2+ in one group fails validate).
@@ -98,8 +119,60 @@ def _present_names(res: Resource) -> dict[str, int]:
     for name, attr in res.attributes.items():
         present[name] = attr.range.start.line or res.def_range.start.line
     for block in res.blocks:
-        present.setdefault(block.type, block.range.start.line or res.def_range.start.line)
+        line = block.range.start.line or res.def_range.start.line
+        if block.type == "dynamic" and block.labels:
+            present.setdefault(block.labels[0], line)
+        else:
+            present.setdefault(block.type, line)
     return present
+
+
+_NULL_TERNARY_RE = re.compile(r"\?[^:]*\bnull\b|\?[^:]+:\s*null\b")
+
+
+def _attr_rhs(source: bytes, attr: Attribute | None) -> str:
+    if attr is None:
+        return ""
+    if source:
+        span = source[attr.range.start.byte : attr.range.end.byte].decode(
+            "utf-8", errors="replace"
+        )
+        _, sep, rhs = span.partition("=")
+        if sep:
+            return rhs.strip()
+    return (attr.raw_value or "").strip()
+
+
+def _is_null_guarded_pair(
+    source: bytes, res: Resource, hit: list[str]
+) -> bool:
+    """Return True when conflicting attributes are mutually excluded via `null` ternaries.
+
+    In Terraform, setting an argument to `null` is identical to omitting it. Patterns like:
+      manage_master_user_password = var.master_password == null ? true : null
+      master_password             = var.master_password
+    or two complementary `cond ? val : null` / `cond ? null : val` expressions are valid.
+    """
+    rhs_by_name = {n: _attr_rhs(source, res.attributes.get(n)) for n in hit}
+    # Drop any attribute explicitly set to literal `null`.
+    active = [n for n, rhs in rhs_by_name.items() if rhs != "null"]
+    if len(active) < 2:
+        return True
+    if len(active) == 2:
+        a, b = active
+        rhs_a, rhs_b = rhs_by_name[a], rhs_by_name[b]
+        a_null_tern = bool(_NULL_TERNARY_RE.search(rhs_a))
+        b_null_tern = bool(_NULL_TERNARY_RE.search(rhs_b))
+        # Both are ternary expressions with a `null` branch.
+        if a_null_tern and b_null_tern:
+            return True
+        # One is a `null`-branch ternary referencing the other's expression
+        # (e.g. `var.master_password == null ? true : null` paired with `var.master_password`).
+        if a_null_tern and rhs_b and rhs_b in rhs_a:
+            return True
+        if b_null_tern and rhs_a and rhs_a in rhs_b:
+            return True
+    return False
 
 
 class DeprecatedAttributeRule:
@@ -175,6 +248,9 @@ class ConflictingArgumentsRule:
                         hit = [n for n in hit if n != "self"]
                         if len(hit) < 2:
                             continue
+                # Special case: attributes mutually excluded via `null` or `null`-branch ternaries.
+                if _is_null_guarded_pair(file_input.head_source, res, hit):
+                    continue
                 first_line = min(present[n] for n in hit)
                 joined = " and ".join(f"`{n}`" for n in hit)
                 findings.append(
@@ -193,4 +269,322 @@ class ConflictingArgumentsRule:
                         suggestion=f"Remove one of {joined} so only a single conflicting argument is set.",
                     )
                 )
+        return findings
+
+
+# --- 3. invalid_aws_enum_or_type ------------------------------------------
+
+_VALID_EKS_ACCESS_ENTRY_TYPES = frozenset(
+    {
+        "STANDARD",
+        "EC2_LINUX",
+        "EC2_WINDOWS",
+        "FARGATE_LINUX",
+        "HYBRID_LINUX",
+        "HYPERPOD_LINUX",
+    }
+)
+_VALID_DX_PRIVATE_VIF_MTUS = frozenset({"1500", "9001"})
+_VAR_BOOL_DEFAULT_RE = re.compile(
+    r'variable\s+"([^"]+)"\s*\{[^}]*\btype\s*=\s*bool\b[^}]*\}', re.DOTALL
+)
+_VAR_DEFAULT_NUM_RE = re.compile(
+    r'variable\s+"([^"]+)"\s*\{[^}]*\bdefault\s*=\s*(\d+)\b[^}]*\}', re.DOTALL
+)
+_VAR_LOCAL_CACHE_DEFAULT_RE = re.compile(
+    r'cache_type\s*=\s*(?:"LOCAL"|optional\s*\(\s*string\s*,\s*"LOCAL"\s*\))'
+)
+
+
+def _module_source_blob(file_input: FileInput) -> str:
+    parts: list[str] = []
+    if file_input.module_sources:
+        for src in file_input.module_sources.values():
+            parts.append(src.decode("utf-8", errors="replace"))
+    elif file_input.head_source:
+        parts.append(file_input.head_source.decode("utf-8", errors="replace"))
+    return "\n".join(parts)
+
+
+class InvalidAwsEnumOrTypeRule:
+    """Detect invalid AWS provider argument types, enums, and required nested siblings."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        findings: list[Finding] = []
+        module_blob = _module_source_blob(file_input)
+        bool_vars = set(_VAR_BOOL_DEFAULT_RE.findall(module_blob))
+        num_var_defaults = dict(_VAR_DEFAULT_NUM_RE.findall(module_blob))
+
+        for res in file_input.head_resources:
+            if res.kind != Kind.RESOURCE:
+                continue
+            addr = res.address()
+
+            # 1. aws_eks_access_entry.type must be one of AWS's valid entry types (not "EC2").
+            if res.type == "aws_eks_access_entry":
+                type_attr = res.attributes.get("type")
+                if (
+                    type_attr is not None
+                    and type_attr.is_literal
+                    and type_attr.raw_value not in _VALID_EKS_ACCESS_ENTRY_TYPES
+                ):
+                    findings.append(
+                        Finding(
+                            file=file_input.path,
+                            line=type_attr.range.start.line or res.def_range.start.line,
+                            category=Category.TUTORIAL_PATTERN,
+                            rule_name="invalid_aws_enum_or_type",
+                            severity=Severity.HIGH,
+                            resource=addr,
+                            message=(
+                                f'{addr} sets type = "{type_attr.raw_value}", which AWS EKS '
+                                f"rejects — valid values are {sorted(_VALID_EKS_ACCESS_ENTRY_TYPES)}"
+                            ),
+                            suggestion='Use `type = "EC2_LINUX"` for Linux worker nodes or `"STANDARD"` for IAM principals.',
+                        )
+                    )
+
+            # 2. aws_cognito_user_pool.deletion_protection expects "ACTIVE"/"INACTIVE", not bool.
+            elif res.type == "aws_cognito_user_pool":
+                dp_attr = res.attributes.get("deletion_protection")
+                if dp_attr is not None:
+                    rhs = _attr_rhs(file_input.head_source, dp_attr)
+                    is_bool_lit = dp_attr.is_literal and dp_attr.raw_value in ("true", "false")
+                    is_bool_var = rhs.startswith("var.") and rhs[4:] in bool_vars
+                    if is_bool_lit or is_bool_var:
+                        findings.append(
+                            Finding(
+                                file=file_input.path,
+                                line=dp_attr.range.start.line or res.def_range.start.line,
+                                category=Category.TUTORIAL_PATTERN,
+                                rule_name="invalid_aws_enum_or_type",
+                                severity=Severity.HIGH,
+                                resource=addr,
+                                message=(
+                                    f"{addr} passes a boolean to `deletion_protection` — "
+                                    'aws_cognito_user_pool requires string `"ACTIVE"` or `"INACTIVE"`'
+                                ),
+                                suggestion='Set `deletion_protection = var.deletion_protection ? "ACTIVE" : "INACTIVE"`.',
+                            )
+                        )
+
+            # 3. aws_dx_private_virtual_interface.mtu only accepts 1500 or 9001 (8500 is Transit VIF).
+            elif res.type == "aws_dx_private_virtual_interface":
+                mtu_attr = res.attributes.get("mtu")
+                if mtu_attr is not None:
+                    rhs = _attr_rhs(file_input.head_source, mtu_attr)
+                    mtu_val = (
+                        mtu_attr.raw_value
+                        if mtu_attr.is_literal
+                        else (num_var_defaults.get(rhs[4:]) if rhs.startswith("var.") else None)
+                    )
+                    if mtu_val is not None and mtu_val not in _VALID_DX_PRIVATE_VIF_MTUS:
+                        findings.append(
+                            Finding(
+                                file=file_input.path,
+                                line=mtu_attr.range.start.line or res.def_range.start.line,
+                                category=Category.TUTORIAL_PATTERN,
+                                rule_name="invalid_aws_enum_or_type",
+                                severity=Severity.HIGH,
+                                resource=addr,
+                                message=(
+                                    f"{addr} resolves `mtu` to {mtu_val}, which AWS rejects for "
+                                    "Private Virtual Interfaces (only 1500 or 9001 are valid; 8500 "
+                                    "is only valid on Transit VIFs)"
+                                ),
+                                suggestion="Use `mtu = 1500` or `mtu = 9001` for `aws_dx_private_virtual_interface`.",
+                            )
+                        )
+
+            # 4. aws_msk_cluster: `tls` is not a valid attribute inside encryption_in_transit.
+            elif res.type == "aws_msk_cluster":
+                for block in res.blocks:
+                    if block.type != "encryption_info":
+                        continue
+                    for sub in block.blocks:
+                        if sub.type == "encryption_in_transit" and "tls" in sub.attributes:
+                            tls_attr = sub.attributes["tls"]
+                            findings.append(
+                                Finding(
+                                    file=file_input.path,
+                                    line=tls_attr.range.start.line or sub.range.start.line,
+                                    category=Category.UNKNOWN_ATTRIBUTE,
+                                    rule_name="invalid_aws_enum_or_type",
+                                    severity=Severity.HIGH,
+                                    resource=addr,
+                                    message=(
+                                        f'{addr} sets unknown attribute "tls" inside '
+                                        "`encryption_info.encryption_in_transit` — only "
+                                        "`client_broker` and `in_cluster` are valid"
+                                    ),
+                                    suggestion='Remove `tls` and use `client_broker = "TLS"` and `in_cluster = true`.',
+                                )
+                            )
+
+            # 5. aws_codebuild_project: cache { type = "LOCAL" } requires `modes`.
+            elif res.type == "aws_codebuild_project":
+                for block in res.blocks:
+                    if block.type != "cache":
+                        continue
+                    if "modes" in block.attributes:
+                        continue
+                    type_attr = block.attributes.get("type")
+                    if type_attr is None:
+                        continue
+                    rhs = _attr_rhs(file_input.head_source, type_attr)
+                    is_local = (type_attr.is_literal and type_attr.raw_value == "LOCAL") or (
+                        "cache_type" in rhs and bool(_VAR_LOCAL_CACHE_DEFAULT_RE.search(module_blob))
+                    )
+                    if is_local:
+                        findings.append(
+                            Finding(
+                                file=file_input.path,
+                                line=block.range.start.line or res.def_range.start.line,
+                                category=Category.TUTORIAL_PATTERN,
+                                rule_name="invalid_aws_enum_or_type",
+                                severity=Severity.HIGH,
+                                resource=addr,
+                                message=(
+                                    f'{addr} configures `cache` with `type = "LOCAL"` without '
+                                    "`modes` — AWS CodeBuild rejects LOCAL cache unless at least "
+                                    "one local cache mode is specified"
+                                ),
+                                suggestion='Add `modes = ["LOCAL_DOCKER_LAYER_CACHE", "LOCAL_SOURCE_CACHE"]` when `type = "LOCAL"`.',
+                            )
+                        )
+
+        return findings
+
+
+# --- 4. hallucinated_exported_attribute -----------------------------------
+
+#: (regex matching invalid exported attribute reference, message, suggestion)
+_HALLUCINATED_EXPORTED_ATTRS: tuple[tuple[re.Pattern[str], str, str], ...] = (
+    (
+        re.compile(
+            r"\b(aws_apigatewayv2_domain_name\.[a-zA-Z0-9_-]+(?:\[[^\]]+\])?\.domain_name_configuration(?:\[[^\]]+\])?)\.target\b"
+        ),
+        "attribute `.target` does not exist on `aws_apigatewayv2_domain_name.domain_name_configuration` — use `.target_domain_name`",
+        "Replace `.target` with `.target_domain_name`.",
+    ),
+    (
+        re.compile(
+            r"\b(aws_securityhub_standards_subscription\.[a-zA-Z0-9_-]+(?:\[[^\]]+\])?)\.arn\b"
+        ),
+        "`aws_securityhub_standards_subscription` does not export `.arn` — use `.id` (which is the subscription ARN)",
+        "Replace `.arn` with `.id`.",
+    ),
+    (
+        re.compile(
+            r"\b(aws_prometheus_rule_group_namespace\.[a-zA-Z0-9_-]+(?:\[[^\]]+\])?)\.arn\b"
+        ),
+        "`aws_prometheus_rule_group_namespace` does not export `.arn` — use `.id`",
+        "Replace `.arn` with `.id`.",
+    ),
+    (
+        re.compile(r"\b(aws_api_gateway_rest_api\.[a-zA-Z0-9_-]+(?:\[[^\]]+\])?)\.execute_api_url\b"),
+        "`aws_api_gateway_rest_api` does not export `.execute_api_url` — use `aws_api_gateway_stage.<name>.invoke_url`",
+        "Use `aws_api_gateway_stage.<name>.invoke_url` instead.",
+    ),
+    (
+        re.compile(r"\b(aws_sqs_queue\.[a-zA-Z0-9_-]+(?:\[[^\]]+\])?)\.queue_url\b"),
+        "`aws_sqs_queue` does not export `.queue_url` — use `.url`",
+        "Replace `.queue_url` with `.url`.",
+    ),
+    (
+        re.compile(r"\b(aws_rds_cluster\.[a-zA-Z0-9_-]+(?:\[[^\]]+\])?)\.writer_endpoint\b"),
+        "`aws_rds_cluster` does not export `.writer_endpoint` — use `.endpoint`",
+        "Replace `.writer_endpoint` with `.endpoint`.",
+    ),
+    (
+        re.compile(r"\b(aws_s3_bucket\.[a-zA-Z0-9_-]+(?:\[[^\]]+\])?)\.name\b"),
+        "`aws_s3_bucket` does not export `.name` — use `.bucket` or `.id`",
+        "Replace `.name` with `.bucket`.",
+    ),
+)
+
+_FOR_ALIAS_ATTR_RE: tuple[tuple[str, str, str, str], ...] = (
+    (
+        "aws_securityhub_standards_subscription",
+        "arn",
+        "`aws_securityhub_standards_subscription` does not export `.arn` — use `.id`",
+        "Replace `.arn` with `.id`.",
+    ),
+    (
+        "aws_prometheus_rule_group_namespace",
+        "arn",
+        "`aws_prometheus_rule_group_namespace` does not export `.arn` — use `.id`",
+        "Replace `.arn` with `.id`.",
+    ),
+)
+
+_FOR_LOOP_RE = re.compile(
+    r"\bfor\s+(?:[a-zA-Z0-9_]+\s*,\s*)?([a-zA-Z0-9_]+)\s+in\s+((?:aws_[a-z0-9_]+)\.[a-zA-Z0-9_-]+)\s*:"
+)
+
+
+class HallucinatedExportedAttributeRule:
+    """Detect references to non-existent exported attributes on AWS resources (e.g. in outputs.tf)."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        if not file_input.head_source:
+            return []
+        text = file_input.head_source.decode("utf-8", errors="replace")
+        findings: list[Finding] = []
+        reported: set[tuple[int, str]] = set()
+
+        for pattern, msg, suggestion in _HALLUCINATED_EXPORTED_ATTRS:
+            for match in pattern.finditer(text):
+                line = text.count("\n", 0, match.start()) + 1
+                ref = match.group(1)
+                key = (line, ref)
+                if key in reported:
+                    continue
+                reported.add(key)
+                findings.append(
+                    Finding(
+                        file=file_input.path,
+                        line=line,
+                        category=Category.UNKNOWN_ATTRIBUTE,
+                        rule_name="hallucinated_exported_attribute",
+                        severity=Severity.HIGH,
+                        resource=ref,
+                        message=f"{ref}: {msg}",
+                        suggestion=suggestion,
+                    )
+                )
+
+        # Also catch `for k, v in aws_<type>.<name> : ... => v.<bad_attr>` expressions.
+        for loop_match in _FOR_LOOP_RE.finditer(text):
+            val_var = loop_match.group(1)
+            res_addr = loop_match.group(2)
+            res_type = res_addr.split(".", 1)[0]
+            # Inspect the remainder of the for-expression (up to closing `}` or `]`).
+            tail_start = loop_match.end()
+            tail = text[tail_start : tail_start + 240]
+            for bad_type, bad_attr, msg, suggestion in _FOR_ALIAS_ATTR_RE:
+                if res_type != bad_type:
+                    continue
+                attr_match = re.search(rf"\b{re.escape(val_var)}\.{bad_attr}\b", tail)
+                if attr_match is None:
+                    continue
+                abs_pos = tail_start + attr_match.start()
+                line = text.count("\n", 0, abs_pos) + 1
+                key = (line, res_addr)
+                if key in reported:
+                    continue
+                reported.add(key)
+                findings.append(
+                    Finding(
+                        file=file_input.path,
+                        line=line,
+                        category=Category.UNKNOWN_ATTRIBUTE,
+                        rule_name="hallucinated_exported_attribute",
+                        severity=Severity.HIGH,
+                        resource=res_addr,
+                        message=f"{res_addr} (via `{val_var}.{bad_attr}`): {msg}",
+                        suggestion=suggestion,
+                    )
+                )
+
         return findings

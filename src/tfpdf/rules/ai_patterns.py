@@ -477,34 +477,39 @@ class UnsafeZeroIndexOnConditionalRule:
                     )
                 )
 
-        # 2. Resources in this file that declare a conditional count.
-        conditional_addrs: set[str] = set()
-        enclosing_conditional: set[str] = set()
+        # 2. Resources in this file that declare a conditional count, with their guard condition.
+        conditional_guards: dict[str, str] = {}
+        resources_by_addr: dict[str, Resource] = {}
         for res in file_input.head_resources:
             if res.kind != Kind.RESOURCE:
                 continue
+            addr = res.address()
+            resources_by_addr[addr] = res
             count_attr = res.attributes.get("count")
             if count_attr is not None:
                 count_src = _attr_source(file_input.head_source, count_attr)
                 if "?" in count_src or "length(" in count_src:
-                    conditional_addrs.add(res.address())
-                    enclosing_conditional.add(res.address())
+                    conditional_guards[addr] = _extract_guard_condition(count_src)
 
         for match in _RESOURCE_ZERO_INDEX_RE.finditer(cleaned):
             addr = match.group(1)
-            if addr not in conditional_addrs:
+            if addr not in conditional_guards:
                 continue
+            target_cond = conditional_guards[addr]
             line = _line_of_offset(cleaned, match.start())
             key = (line, addr)
             if key in reported:
                 continue
-            enclosing = _resource_at_line(file_input.head_resources, line)
-            # A resource that itself has a conditional count (e.g. s3_bucket_versioning
-            # paired with s3_bucket.shared[0]) is gated by its own count.
-            if enclosing in enclosing_conditional:
+            enclosing_addr = _resource_at_line(file_input.head_resources, line)
+            enclosing_res = resources_by_addr.get(enclosing_addr) if enclosing_addr else None
+            if enclosing_res is not None and _is_guarded_by_enclosing(
+                file_input.head_source, enclosing_res, line, target_cond
+            ):
                 continue
             line_text = lines[line - 1]
-            if "?" in line_text or "try(" in line_text or "one(" in line_text:
+            if "try(" in line_text or "one(" in line_text:
+                continue
+            if "?" in line_text and _ternary_guards_target(line_text, addr, target_cond):
                 continue
             reported.add(key)
             findings.append(
@@ -514,7 +519,7 @@ class UnsafeZeroIndexOnConditionalRule:
                     category=Category.TUTORIAL_PATTERN,
                     rule_name="unsafe_zero_index_on_conditional",
                     severity=Severity.HIGH,
-                    resource=enclosing or addr,
+                    resource=enclosing_addr or addr,
                     message=(
                         f"{addr}[0] indexes a conditional resource without a guard — "
                         "terraform plan/apply will fail with an index-out-of-range error whenever count is 0"
@@ -524,6 +529,122 @@ class UnsafeZeroIndexOnConditionalRule:
             )
 
         return findings
+
+
+_LEN_GT_ZERO_RE = re.compile(r"^length\s*\(\s*([^)]+?)\s*\)\s*(?:>|!=)\s*0$")
+
+
+def _strip_assignment(expr: str) -> str:
+    """Strip leading `<attr> = ` from a full attribute slice."""
+    norm = " ".join(expr.split())
+    if "=" in norm:
+        lhs, _, rhs = norm.partition("=")
+        if (
+            not lhs.endswith(("!", "<", ">"))
+            and not rhs.startswith("=")
+            and re.fullmatch(r"[a-zA-Z0-9_-]+\s*", lhs)
+        ):
+            return rhs.strip()
+    return norm
+
+
+def _norm_expr(expr: str) -> str:
+    return " ".join(_strip_assignment(expr).split()).strip("()")
+
+
+def _extract_guard_condition(expr: str) -> str:
+    """Extract the boolean predicate from `cond ? non_empty : empty` (or the whole expr)."""
+    norm = _norm_expr(expr)
+    if "?" in norm:
+        return _norm_expr(norm.split("?", 1)[0])
+    return norm
+
+
+def _condition_implies(caller_expr: str, target_cond: str) -> bool:
+    """Return True if `caller_expr` (from count/for_each) guarantees `target_cond` holds."""
+    if not caller_expr or not target_cond:
+        return False
+    caller_norm = _norm_expr(caller_expr)
+    target_norm = _norm_expr(target_cond)
+    # 1. Exact or conjunctive match on ternary predicate (`cond ? ... : ...`).
+    if "?" in caller_norm:
+        caller_cond = _extract_guard_condition(caller_norm)
+        if caller_cond == target_norm:
+            return True
+        # e.g., `var.create && var.share_resource` implies `var.create`.
+        conjuncts = [_norm_expr(part) for part in caller_cond.split("&&")]
+        if target_norm in conjuncts:
+            return True
+    # 2. Target is `length(X) > 0` and caller iterates `for_each = X` (or `toset(X)`).
+    len_match = _LEN_GT_ZERO_RE.match(target_norm)
+    if len_match:
+        collection = _norm_expr(len_match.group(1))
+        if caller_norm == collection or caller_norm == f"toset({collection})":
+            return True
+    # 3. Direct equality (e.g. both use `length(var.x)`).
+    return caller_norm == target_norm
+
+
+def _is_guarded_by_enclosing(
+    source: bytes, res: Resource, line: int, target_cond: str
+) -> bool:
+    """Return True if `res`'s count, for_each, or an enclosing dynamic block guards `target_cond`."""
+    count_attr = res.attributes.get("count")
+    if count_attr is not None and _condition_implies(_attr_source(source, count_attr), target_cond):
+        return True
+    for_each_attr = res.attributes.get("for_each")
+    if for_each_attr is not None and _condition_implies(
+        _attr_source(source, for_each_attr), target_cond
+    ):
+        return True
+    # Check enclosing `dynamic` blocks (recursively).
+    # Note: `block.range` covers the block header line, so check whether `line`
+    # appears inside any attribute (or nested block) under the `dynamic` block.
+    stack = list(res.blocks)
+    while stack:
+        block = stack.pop()
+        if block.type == "dynamic":
+            dyn_fe = block.attributes.get("for_each")
+            if (
+                dyn_fe is not None
+                and _block_contains_line(block, line)
+                and _condition_implies(_attr_source(source, dyn_fe), target_cond)
+            ):
+                return True
+        stack.extend(block.blocks)
+    return False
+
+
+def _block_contains_line(block: object, line: int) -> bool:
+    """Return True if `line` falls within any attribute or nested block of `block`."""
+    from ..parser import NestedBlock
+
+    assert isinstance(block, NestedBlock)
+    if block.range.start.line <= line <= block.range.end.line:
+        return True
+    for attr in block.attributes.values():
+        if attr.range.start.line <= line <= attr.range.end.line:
+            return True
+    return any(_block_contains_line(child, line) for child in block.blocks)
+
+
+def _ternary_guards_target(line_text: str, addr: str, target_cond: str) -> bool:
+    """Return True if an inline ternary on `line_text` actually guards `addr[0]`."""
+    cond_part = _norm_expr(line_text.split("?", 1)[0])
+    if addr in cond_part:
+        return True
+    if target_cond and (target_cond in cond_part or cond_part in target_cond):
+        return True
+    # Negated form: target has `x == null ? 1 : 0` and line has `x != null ? x : addr[0]`
+    if target_cond.endswith("== null"):
+        base = target_cond[: -len("== null")].strip()
+        if f"{base} != null" in cond_part:
+            return True
+    if target_cond.endswith("!= null"):
+        base = target_cond[: -len("!= null")].strip()
+        if f"{base} == null" in cond_part:
+            return True
+    return False
 
 
 # --- 9. relative_file_path_without_path_module ----------------------------
@@ -616,4 +737,109 @@ class LocalExecDbOrSecretRule:
                         ),
                     )
                 )
+        return findings
+
+
+# --- 11. unknown_count_expression -----------------------------------------
+
+_LOCAL_ASSIGN_RE = re.compile(r"^\s*([a-zA-Z0-9_-]+)\s*=\s*(.+)$", re.MULTILINE)
+_MANAGED_RES_ATTR_RE = re.compile(
+    r"\b((?:aws|azurerm|google|kubernetes|helm|cloudflare)_[a-z0-9_]+\.[a-zA-Z0-9_-]+)(?:\[[^\]]+\])?\.(?:id|arn)\b"
+)
+_LOCAL_REF_RE = re.compile(r"\blocal\.([a-zA-Z0-9_-]+)\b")
+
+
+class UnknownCountExpressionRule:
+    """Detect `count` expressions that depend on a managed resource's `.id`/`.arn` (unknown at plan)."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        if not file_input.head_source:
+            return []
+        text = "\n".join(
+            _strip_comments(file_input.head_source.decode("utf-8", errors="replace"))
+        )
+        # Collect locals whose value references a managed resource `.id` or `.arn`.
+        unknown_locals: dict[str, str] = {}
+        for block_match in re.finditer(r"\blocals\s*\{([^}]*)\}", text, re.DOTALL):
+            for assign in _LOCAL_ASSIGN_RE.finditer(block_match.group(1)):
+                local_name, rhs = assign.group(1), assign.group(2)
+                m = _MANAGED_RES_ATTR_RE.search(rhs)
+                if m:
+                    unknown_locals[local_name] = m.group(1)
+
+        findings: list[Finding] = []
+        for res in file_input.head_resources:
+            if res.kind != Kind.RESOURCE:
+                continue
+            count_attr = res.attributes.get("count")
+            if count_attr is None:
+                continue
+            count_src = _attr_source(file_input.head_source, count_attr)
+            culprit: str | None = None
+            direct = _MANAGED_RES_ATTR_RE.search(count_src)
+            if direct:
+                culprit = direct.group(0)
+            else:
+                for loc_m in _LOCAL_REF_RE.finditer(count_src):
+                    if loc_m.group(1) in unknown_locals:
+                        culprit = f"local.{loc_m.group(1)} ({unknown_locals[loc_m.group(1)]})"
+                        break
+            if culprit is None:
+                continue
+            addr = res.address()
+            findings.append(
+                Finding(
+                    file=file_input.path,
+                    line=count_attr.range.start.line or res.def_range.start.line,
+                    category=Category.TUTORIAL_PATTERN,
+                    rule_name="unknown_count_expression",
+                    severity=Severity.HIGH,
+                    resource=addr,
+                    message=(
+                        f"{addr} derives `count` from `{culprit}`, which depends on a resource "
+                        "attribute unknown until apply — `terraform plan` will fail with "
+                        "`Invalid count argument`"
+                    ),
+                    suggestion="Compute `count` purely from input variables (e.g. `var.create_gateway || var.dx_gateway_id != null`).",
+                )
+            )
+        return findings
+
+
+# --- 12. one_on_for_each_map_without_distinct -----------------------------
+
+_ONE_VALUES_FOR_RE = re.compile(
+    r"\bone\s*\(\s*values\s*\(\s*\{\s*for\s+[^}]+\bin\s+((?:aws|azurerm|google|kubernetes|helm|cloudflare)_[a-z0-9_]+\.[a-zA-Z0-9_-]+)\s*:",
+    re.DOTALL,
+)
+
+
+class OneOnForEachMapWithoutDistinctRule:
+    """Detect `one(values({ for ... in <for_each_res> : ... }))` without `distinct(...)`."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        if not file_input.head_source:
+            return []
+        cleaned = "\n".join(
+            _strip_comments(file_input.head_source.decode("utf-8", errors="replace"))
+        )
+        findings: list[Finding] = []
+        for match in _ONE_VALUES_FOR_RE.finditer(cleaned):
+            line = _line_of_offset(cleaned, match.start())
+            res_addr = match.group(1)
+            findings.append(
+                Finding(
+                    file=file_input.path,
+                    line=line,
+                    category=Category.TUTORIAL_PATTERN,
+                    rule_name="one_on_for_each_map_without_distinct",
+                    severity=Severity.HIGH,
+                    resource=res_addr,
+                    message=(
+                        f"`one(values({{ for ... in {res_addr} }}))` crashes whenever {res_addr} "
+                        "has 2 or more instances — `one()` requires at most 1 element"
+                    ),
+                    suggestion="Wrap with `distinct(...)`: `one(distinct(values({ ... })))`.",
+                )
+            )
         return findings

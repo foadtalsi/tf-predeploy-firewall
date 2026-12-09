@@ -594,3 +594,90 @@ class DeprecatedWafClassicRule:
                 )
             )
         return findings
+
+
+# --- 13. hallucinated_iam_condition_or_sso_lockout ------------------------
+
+_HALLUCINATED_S3_PAB_KEY_RE = re.compile(
+    r'"(s3:PublicAccessBlockConfiguration\.[A-Za-z0-9_]+)"'
+)
+_SSO_MFA_LOCKOUT_RE = re.compile(
+    r'BoolIfExists\s*=\s*\{[^}]*"aws:MultiFactorAuthPresent"\s*=\s*"false"',
+    re.DOTALL,
+)
+_EC2_IMAGE_ACCOUNT_ARN_RE = re.compile(
+    r'arn:\$\{[^}]+\}:ec2:\$\{[^}]+\}:\$\{[^}]*account_id[^}]*\}:image/\*'
+)
+
+
+class HallucinatedIamConditionOrSsoLockoutRule:
+    """Detect hallucinated IAM condition keys, SSO MFA lockouts, and broken EC2 AMI ARNs."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        if not file_input.head_source:
+            return []
+        text = file_input.head_source.decode("utf-8", errors="replace")
+        findings: list[Finding] = []
+
+        # 1. Hallucinated S3 PublicAccessBlock condition keys (silent no-op in SCPs / policies).
+        for m in _HALLUCINATED_S3_PAB_KEY_RE.finditer(text):
+            line = text.count("\n", 0, m.start()) + 1
+            key_name = m.group(1)
+            findings.append(
+                Finding(
+                    file=file_input.path,
+                    line=line,
+                    category=Category.PERMISSIVE_IAM,
+                    rule_name="hallucinated_iam_condition_or_sso_lockout",
+                    severity=Severity.HIGH,
+                    resource=file_input.path,
+                    message=(
+                        f'IAM condition key "{key_name}" does not exist in AWS S3 — '
+                        "the Deny statement evaluates to false and silently never blocks disabling Public Access Block"
+                    ),
+                    suggestion="Deny `s3:PutAccountPublicAccessBlock` and `s3:PutBucketPublicAccessBlock` directly (scoped via `aws:PrincipalArn` for break-glass exceptions).",
+                )
+            )
+
+        # 2. `BoolIfExists { "aws:MultiFactorAuthPresent" = "false" }` in SSO permission sets locks out all SSO users.
+        if "permission_set" in text or "ssoadmin" in text:
+            for m in _SSO_MFA_LOCKOUT_RE.finditer(text):
+                line = text.count("\n", 0, m.start()) + 1
+                findings.append(
+                    Finding(
+                        file=file_input.path,
+                        line=line,
+                        category=Category.PERMISSIVE_IAM,
+                        rule_name="hallucinated_iam_condition_or_sso_lockout",
+                        severity=Severity.HIGH,
+                        resource=file_input.path,
+                        message=(
+                            '`BoolIfExists: { "aws:MultiFactorAuthPresent" = "false" }` in an '
+                            "IAM Identity Center (SSO) permission set locks out all SSO users — "
+                            "federated SSO sessions do not populate `aws:MultiFactorAuthPresent`"
+                        ),
+                        suggestion="Enforce MFA in IAM Identity Center / your IdP instead of using `aws:MultiFactorAuthPresent` in SSO inline policies.",
+                    )
+                )
+
+        # 3. `arn:...:ec2:<region>:<account_id>:image/*` blocks AWS-owned public AMIs (`::image/*`).
+        for m in _EC2_IMAGE_ACCOUNT_ARN_RE.finditer(text):
+            line = text.count("\n", 0, m.start()) + 1
+            findings.append(
+                Finding(
+                    file=file_input.path,
+                    line=line,
+                    category=Category.PERMISSIVE_IAM,
+                    rule_name="hallucinated_iam_condition_or_sso_lockout",
+                    severity=Severity.MEDIUM,
+                    resource=file_input.path,
+                    message=(
+                        f'IAM resource ARN "{m.group(0)}" includes an account ID on `image/*` — '
+                        "AWS-owned/EKS-optimized AMIs have an empty account field (`::image/*`), "
+                        "so EC2/Karpenter launches using AWS AMIs will fail with UnauthorizedOperation"
+                    ),
+                    suggestion='Use `arn:${local.partition}:ec2:${local.region}::image/*` (empty account segment) for AWS-owned AMIs.',
+                )
+            )
+
+        return findings
