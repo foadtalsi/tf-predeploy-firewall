@@ -8,6 +8,8 @@ silence there means "not checked", not "safe", and this detector says so.
 
 from __future__ import annotations
 
+import re
+
 from .. import cloudname
 from ..parser import Attribute, Resource
 from ..report.finding import Category, Finding, Severity
@@ -83,8 +85,9 @@ class UnresolvedGuardRule:
             for name, attribute, guard_ids in self._unresolved_guards(resource):
                 if _is_computed_by_the_provider(file_input.head_source, attribute):
                     continue
-                if guard_ids == ["iam_document_wildcard_principal"] and _is_arn_template_list(
-                    file_input.head_source, attribute
+                if guard_ids == ["iam_document_wildcard_principal"] and (
+                    _is_arn_template_list(file_input.head_source, attribute)
+                    or _is_service_principal_template_list(file_input.head_source, attribute)
                 ):
                     continue
                 expression = expression_text(file_input.head_source, attribute)
@@ -172,3 +175,26 @@ def _is_arn_template_list(source: bytes, attribute: Attribute) -> bool:
     if '"arn:' not in expr:
         return False
     return expr.startswith('["arn:') or expr.startswith("[for ")
+
+
+#: One AWS service principal written as a string template, such as
+#: `"logs.${local.region}.amazonaws.com"`: whatever the interpolation evaluates to, the result
+#: still ends in `.amazonaws.com`, so it can never be the wildcard `"*"`.
+_SERVICE_PRINCIPAL_TEMPLATE = r'"[a-z0-9.-]*(?:\$\{[^}"]+\}[a-z0-9.-]*)*\.amazonaws\.com(?:\.cn)?"'
+_SERVICE_PRINCIPAL_TEMPLATE_LIST_RE = re.compile(
+    r"\[\s*"
+    + _SERVICE_PRINCIPAL_TEMPLATE
+    + r"(?:\s*,\s*"
+    + _SERVICE_PRINCIPAL_TEMPLATE
+    + r")*\s*,?\s*\]"
+)
+
+
+def _is_service_principal_template_list(source: bytes, attribute: Attribute) -> bool:
+    """Return True when an `identifiers` expression is a list of AWS service principals built
+    from string templates, such as `["logs.${local.region}.amazonaws.com"]`."""
+    span = attribute.range.slice(source).decode("utf-8", errors="replace")
+    _, separator, expression = span.partition("=")
+    if not separator:
+        return False
+    return _SERVICE_PRINCIPAL_TEMPLATE_LIST_RE.fullmatch(" ".join(expression.split())) is not None

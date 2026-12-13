@@ -293,6 +293,9 @@ resource "aws_s3_bucket_replication_configuration" "this" {
     }
   }
 }
+resource "aws_cloudwatch_log_group" "this" {
+  name = "waf-logs"
+}
 resource "aws_wafv2_web_acl_logging_configuration" "this" {
   resource_arn            = "arn:aws:wafv2:eu-west-3:123456789012:regional/webacl/a/1"
   log_destination_configs = [aws_cloudwatch_log_group.this.arn]

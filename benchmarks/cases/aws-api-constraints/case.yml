@@ -1,0 +1,110 @@
+description: >
+  AWS API constraints the provider schema does not express: static RDS parameters applied
+  immediately, infrequent-access transitions before day 30, CloudFront cache keys on a policy
+  that does not cache, Authorization in an origin request policy, schedules on a custom
+  EventBridge bus, raw SNS delivery to protocols without it, execution logging on HTTP API
+  stages, CloudTrail prefixes outside the bucket policy, Cognito MFA without a factor, and
+  WAF logging to a log group without the aws-waf-logs- prefix.
+expect:
+  - {rule: rds_static_parameter_applied_immediately, target: aws_db_parameter_group.pg_bad_1}
+  - {rule: rds_static_parameter_applied_immediately, target: aws_db_parameter_group.pg_bad_2}
+  - {rule: rds_static_parameter_applied_immediately, target: aws_db_parameter_group.pg_bad_3}
+  - {rule: rds_static_parameter_applied_immediately, target: aws_rds_cluster_parameter_group.pg_bad_4}
+  - {rule: rds_static_parameter_applied_immediately, target: aws_db_parameter_group.pg_bad_5}
+
+  - {rule: s3_infrequent_access_transition_too_early, target: aws_s3_bucket_lifecycle_configuration.lc_bad_1}
+  - {rule: s3_infrequent_access_transition_too_early, target: aws_s3_bucket_lifecycle_configuration.lc_bad_2}
+  - {rule: s3_infrequent_access_transition_too_early, target: aws_s3_bucket_lifecycle_configuration.lc_bad_3}
+  - {rule: s3_infrequent_access_transition_too_early, target: aws_s3_bucket_lifecycle_configuration.lc_bad_4}
+  - {rule: s3_infrequent_access_transition_too_early, target: aws_s3_bucket_lifecycle_configuration.lc_bad_5}
+
+  - {rule: cloudfront_cache_key_with_caching_disabled, target: aws_cloudfront_cache_policy.cp_bad_1}
+  - {rule: cloudfront_cache_key_with_caching_disabled, target: aws_cloudfront_cache_policy.cp_bad_2}
+  - {rule: cloudfront_cache_key_with_caching_disabled, target: aws_cloudfront_cache_policy.cp_bad_3}
+  - {rule: cloudfront_cache_key_with_caching_disabled, target: aws_cloudfront_cache_policy.cp_bad_4}
+  - {rule: cloudfront_cache_key_with_caching_disabled, target: aws_cloudfront_cache_policy.cp_bad_5}
+
+  - {rule: cloudfront_origin_request_policy_authorization, target: aws_cloudfront_origin_request_policy.orp_bad_1}
+  - {rule: cloudfront_origin_request_policy_authorization, target: aws_cloudfront_origin_request_policy.orp_bad_2}
+  - {rule: cloudfront_origin_request_policy_authorization, target: aws_cloudfront_origin_request_policy.orp_bad_3}
+  - {rule: cloudfront_origin_request_policy_authorization, target: aws_cloudfront_origin_request_policy.orp_bad_4}
+  - {rule: cloudfront_origin_request_policy_authorization, target: aws_cloudfront_origin_request_policy.orp_bad_5}
+
+  - {rule: eventbridge_schedule_on_custom_bus, target: aws_cloudwatch_event_rule.ev_bad_1}
+  - {rule: eventbridge_schedule_on_custom_bus, target: aws_cloudwatch_event_rule.ev_bad_2}
+  - {rule: eventbridge_schedule_on_custom_bus, target: aws_cloudwatch_event_rule.ev_bad_3}
+  - {rule: eventbridge_schedule_on_custom_bus, target: aws_cloudwatch_event_rule.ev_bad_4}
+  - {rule: eventbridge_schedule_on_custom_bus, target: aws_cloudwatch_event_rule.ev_bad_5}
+
+  - {rule: sns_raw_delivery_unsupported_protocol, target: aws_sns_topic_subscription.sub_bad_1}
+  - {rule: sns_raw_delivery_unsupported_protocol, target: aws_sns_topic_subscription.sub_bad_2}
+  - {rule: sns_raw_delivery_unsupported_protocol, target: aws_sns_topic_subscription.sub_bad_3}
+  - {rule: sns_raw_delivery_unsupported_protocol, target: aws_sns_topic_subscription.sub_bad_4}
+  - {rule: sns_raw_delivery_unsupported_protocol, target: aws_sns_topic_subscription.sub_bad_5}
+
+  - {rule: apigatewayv2_http_stage_execution_logging, target: aws_apigatewayv2_stage.st_bad_1}
+  - {rule: apigatewayv2_http_stage_execution_logging, target: aws_apigatewayv2_stage.st_bad_2}
+  - {rule: apigatewayv2_http_stage_execution_logging, target: aws_apigatewayv2_stage.st_bad_3}
+  - {rule: apigatewayv2_http_stage_execution_logging, target: aws_apigatewayv2_stage.st_bad_4}
+  - {rule: apigatewayv2_http_stage_execution_logging, target: aws_apigatewayv2_stage.st_bad_5}
+
+  - {rule: cloudtrail_prefix_outside_bucket_policy, target: aws_cloudtrail.ct_bad_1}
+  - {rule: cloudtrail_prefix_outside_bucket_policy, target: aws_cloudtrail.ct_bad_2}
+  - {rule: cloudtrail_prefix_outside_bucket_policy, target: aws_cloudtrail.ct_bad_3}
+  - {rule: cloudtrail_prefix_outside_bucket_policy, target: aws_cloudtrail.ct_bad_4}
+  - {rule: cloudtrail_prefix_outside_bucket_policy, target: aws_cloudtrail.ct_bad_5}
+
+  - {rule: cognito_mfa_without_factor, target: aws_cognito_user_pool.mfa_bad_1}
+  - {rule: cognito_mfa_without_factor, target: aws_cognito_user_pool.mfa_bad_2}
+  - {rule: cognito_mfa_without_factor, target: aws_cognito_user_pool.mfa_bad_3}
+  - {rule: cognito_mfa_without_factor, target: aws_cognito_user_pool.mfa_bad_4}
+  - {rule: cognito_mfa_without_factor, target: aws_cognito_user_pool.mfa_bad_5}
+
+  - {rule: waf_cw_logging_missing_resource_policy, target: aws_wafv2_web_acl_logging_configuration.wl_bad_1}
+  - {rule: waf_cw_logging_missing_resource_policy, target: aws_wafv2_web_acl_logging_configuration.wl_bad_2}
+  - {rule: waf_cw_logging_missing_resource_policy, target: aws_wafv2_web_acl_logging_configuration.wl_bad_3}
+  - {rule: waf_cw_logging_missing_resource_policy, target: aws_wafv2_web_acl_logging_configuration.wl_bad_4}
+  - {rule: waf_cw_logging_missing_resource_policy, target: aws_wafv2_web_acl_logging_configuration.wl_bad_5}
+
+must_not_report:
+  - {rule: rds_static_parameter_applied_immediately, target: aws_db_parameter_group.pg_ok_1}
+  - {rule: rds_static_parameter_applied_immediately, target: aws_db_parameter_group.pg_ok_2}
+  - {rule: rds_static_parameter_applied_immediately, target: aws_db_parameter_group.pg_ok_3}
+
+  - {rule: s3_infrequent_access_transition_too_early, target: aws_s3_bucket_lifecycle_configuration.lc_ok_1}
+  - {rule: s3_infrequent_access_transition_too_early, target: aws_s3_bucket_lifecycle_configuration.lc_ok_2}
+  - {rule: s3_infrequent_access_transition_too_early, target: aws_s3_bucket_lifecycle_configuration.lc_ok_3}
+
+  - {rule: cloudfront_cache_key_with_caching_disabled, target: aws_cloudfront_cache_policy.cp_ok_1}
+  - {rule: cloudfront_cache_key_with_caching_disabled, target: aws_cloudfront_cache_policy.cp_ok_2}
+  - {rule: cloudfront_cache_key_with_caching_disabled, target: aws_cloudfront_cache_policy.cp_ok_3}
+
+  - {rule: cloudfront_origin_request_policy_authorization, target: aws_cloudfront_origin_request_policy.orp_ok_1}
+  - {rule: cloudfront_origin_request_policy_authorization, target: aws_cloudfront_origin_request_policy.orp_ok_2}
+  - {rule: cloudfront_origin_request_policy_authorization, target: aws_cloudfront_origin_request_policy.orp_ok_3}
+
+  - {rule: eventbridge_schedule_on_custom_bus, target: aws_cloudwatch_event_rule.ev_ok_1}
+  - {rule: eventbridge_schedule_on_custom_bus, target: aws_cloudwatch_event_rule.ev_ok_2}
+  - {rule: eventbridge_schedule_on_custom_bus, target: aws_cloudwatch_event_rule.ev_ok_3}
+  - {rule: eventbridge_schedule_on_custom_bus, target: aws_cloudwatch_event_rule.ev_ok_4}
+
+  - {rule: sns_raw_delivery_unsupported_protocol, target: aws_sns_topic_subscription.sub_ok_1}
+  - {rule: sns_raw_delivery_unsupported_protocol, target: aws_sns_topic_subscription.sub_ok_2}
+  - {rule: sns_raw_delivery_unsupported_protocol, target: aws_sns_topic_subscription.sub_ok_3}
+  - {rule: sns_raw_delivery_unsupported_protocol, target: aws_sns_topic_subscription.sub_ok_4}
+
+  - {rule: apigatewayv2_http_stage_execution_logging, target: aws_apigatewayv2_stage.st_ok_1}
+  - {rule: apigatewayv2_http_stage_execution_logging, target: aws_apigatewayv2_stage.st_ok_2}
+  - {rule: apigatewayv2_http_stage_execution_logging, target: aws_apigatewayv2_stage.st_ok_3}
+
+  - {rule: cloudtrail_prefix_outside_bucket_policy, target: aws_cloudtrail.ct_ok_1}
+  - {rule: cloudtrail_prefix_outside_bucket_policy, target: aws_cloudtrail.ct_ok_2}
+  - {rule: cloudtrail_prefix_outside_bucket_policy, target: aws_cloudtrail.ct_ok_3}
+
+  - {rule: cognito_mfa_without_factor, target: aws_cognito_user_pool.mfa_ok_1}
+  - {rule: cognito_mfa_without_factor, target: aws_cognito_user_pool.mfa_ok_2}
+  - {rule: cognito_mfa_without_factor, target: aws_cognito_user_pool.mfa_ok_3}
+
+  - {rule: waf_cw_logging_missing_resource_policy, target: aws_wafv2_web_acl_logging_configuration.wl_ok_1}
+  - {rule: waf_cw_logging_missing_resource_policy, target: aws_wafv2_web_acl_logging_configuration.wl_ok_2}
+  - {rule: waf_cw_logging_missing_resource_policy, target: aws_wafv2_web_acl_logging_configuration.wl_ok_3}

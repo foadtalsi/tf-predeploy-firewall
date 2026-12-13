@@ -47,7 +47,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `s3_kms_missing_bucket_key` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `nat_gateway_missing_igw_depends_on` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `deprecated_attribute` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `conflicting_arguments` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `conflicting_arguments` | stable | 1 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
 | `hallucinated_resource_type` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `duplicate_block_declaration` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `dynamic_module_source` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -66,6 +66,36 @@ precision ≥ 95% and recall ≥ 90%.
 | `s3_invalid_glacier_transition` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `aurora_unsupported_instance_class` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `backup_schedule_name_mismatch` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `invalid_aws_enum_or_type` | stable | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| `hallucinated_exported_attribute` | stable | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| `static_name_with_create_before_destroy` | stable | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| `vpc_endpoint_service_missing_type` | stable | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| `unsupported_resource_association` | stable | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| `s3_replication_missing_kms_criteria` | stable | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| `waf_cw_logging_missing_resource_policy` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `unknown_count_expression` | stable | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| `one_on_for_each_map_without_distinct` | stable | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| `hallucinated_iam_condition_or_sso_lockout` | stable | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| `rds_static_parameter_applied_immediately` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `s3_infrequent_access_transition_too_early` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `cloudfront_cache_key_with_caching_disabled` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `cloudfront_origin_request_policy_authorization` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `eventbridge_schedule_on_custom_bus` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
+| `sns_raw_delivery_unsupported_protocol` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
+| `apigatewayv2_http_stage_execution_logging` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `cloudtrail_prefix_outside_bucket_policy` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `cognito_mfa_without_factor` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `kms_key_policy_missing_service_principal` | stable | 1 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
+| `queue_or_topic_policy_missing_publisher` | stable | 1 | 10 | 4 | 10 | 0 | 0 | 100% | 100% |
+| `lambda_missing_invoke_permission` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `cloudfront_spa_error_page_masks_api` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `security_group_inline_and_standalone_rules` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `iam_privilege_escalation_wildcard_roles` | stable | 1 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
+| `apigatewayv2_route_without_authorizer` | stable | 1 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
+| `cognito_user_writable_privilege_attribute` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
+| `cloudfront_origin_http_only` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `iam_write_access_to_cloudtrail_bucket` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
+| `service_principal_without_source_condition` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `public_data_store` | stable | 2 | 8 | 5 | 8 | 0 | 0 | 100% | 100% |
 | `public_acl` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `s3_public_access_block_disabled` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -121,7 +151,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `unsupported_file_format` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `unresolved_guard_value` | experimental | 2 | 7 | 7 | 7 | 0 | 0 | 100% | 100% |
 
-All rules: 552 positives, 413 near misses, 552 true positives, 0 false positives, 0 false negatives.
+All rules: 663 positives, 489 near misses, 663 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 

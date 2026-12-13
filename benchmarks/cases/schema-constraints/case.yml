@@ -22,5 +22,7 @@ must_not_report:
   - {rule: deprecated_attribute, target: aws_db_instance.dep_ok_3}
 
   - {rule: conflicting_arguments, target: aws_db_instance.conf_ok_1}
+  - {rule: conflicting_arguments, target: aws_db_instance.conf_ok_4}
+  - {rule: conflicting_arguments, target: aws_db_instance.conf_ok_5}
   - {rule: conflicting_arguments, target: aws_s3_bucket.conf_ok_2}
   - {rule: conflicting_arguments, target: aws_ecs_service.conf_ok_3}

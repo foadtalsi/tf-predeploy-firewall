@@ -677,43 +677,88 @@ class S3ReplicationMissingKmsCriteriaRule:
 
 
 # --- 10. waf_cw_logging_missing_resource_policy ---------------------------
+#
+# The rule keeps its historical id, but it no longer reports a missing
+# `aws_cloudwatch_log_resource_policy`: WAF writes that resource policy itself when logging is
+# enabled by a caller allowed `logs:PutResourcePolicy`, so its absence is how most working
+# configurations look. What does make the apply fail every time is a destination log group
+# whose name does not start with `aws-waf-logs-`, the prefix WAF requires.
+
+_WAF_LOG_GROUP_REFERENCE_RE = re.compile(r"\baws_cloudwatch_log_group\.([A-Za-z0-9_-]+)\b")
+_WAF_LOG_GROUP_PREFIX = "aws-waf-logs-"
+
+
+def _literal_name_prefix(name_text: str) -> str | None:
+    """Return the part of a quoted name written before any interpolation, or None when the
+    name is not a quoted string (a variable, a function call)."""
+    _, separator, expression = name_text.partition("=")
+    expression = expression.strip() if separator else name_text.strip()
+    if not expression.startswith('"'):
+        return None
+    body = expression[1:]
+    end = len(body)
+    for marker in ("${", '"'):
+        position = body.find(marker)
+        if position != -1:
+            end = min(end, position)
+    return body[:end]
 
 
 class WafCwLoggingMissingResourcePolicyRule:
-    """Detect WAFv2 logging to CloudWatch Logs without `aws_cloudwatch_log_resource_policy`."""
+    """Detect WAFv2 logging to a CloudWatch log group whose name lacks the `aws-waf-logs-`
+    prefix, which WAF rejects."""
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         resources, sources = _module_context(file_input)
-        has_cw_resource_policy = any(
-            r.kind == Kind.RESOURCE and r.type == "aws_cloudwatch_log_resource_policy"
+        log_groups = {
+            r.name: r
             for r in resources
-        )
-        if has_cw_resource_policy:
-            return []
+            if r.kind == Kind.RESOURCE and r.type == "aws_cloudwatch_log_group"
+        }
         findings: list[Finding] = []
         for res in file_input.head_resources:
             if res.kind != Kind.RESOURCE or res.type != "aws_wafv2_web_acl_logging_configuration":
                 continue
-            dest_attr = res.attributes.get("log_destination_configs")
-            if dest_attr is None:
+            destination = res.attributes.get("log_destination_configs")
+            if destination is None:
                 continue
-            if "aws_cloudwatch_log_group" not in _attr_text(sources, res, dest_attr):
-                continue
-            addr = res.address()
-            findings.append(
-                Finding(
-                    file=file_input.path,
-                    line=res.def_range.start.line,
-                    category=Category.TUTORIAL_PATTERN,
-                    rule_name="waf_cw_logging_missing_resource_policy",
-                    severity=Severity.HIGH,
-                    resource=addr,
-                    message=(
-                        f"{addr} sends WAFv2 logs to CloudWatch Logs without an "
-                        "`aws_cloudwatch_log_resource_policy` permitting `delivery.logs.amazonaws.com` — "
-                        "apply will fail with WAFInvalidParameterException"
-                    ),
-                    suggestion="Add an `aws_cloudwatch_log_resource_policy` granting `delivery.logs.amazonaws.com` `logs:CreateLogStream` and `logs:PutLogEvents`.",
+            for match in _WAF_LOG_GROUP_REFERENCE_RE.finditer(
+                _attr_text(sources, res, destination)
+            ):
+                log_group = log_groups.get(match.group(1))
+                if log_group is None:
+                    continue
+                name_attribute = log_group.attributes.get("name")
+                if name_attribute is None:
+                    continue  # name_prefix or a generated name: not checked
+                prefix = _literal_name_prefix(_attr_text(sources, log_group, name_attribute))
+                if prefix is None:
+                    continue
+                written = prefix if prefix else "(an interpolation)"
+                if prefix.startswith(_WAF_LOG_GROUP_PREFIX):
+                    continue
+                if len(prefix) < len(_WAF_LOG_GROUP_PREFIX) and _WAF_LOG_GROUP_PREFIX.startswith(
+                    prefix
+                ):
+                    continue  # the interpolation may complete the prefix
+                addr = res.address()
+                findings.append(
+                    Finding(
+                        file=file_input.path,
+                        line=destination.range.start.line or res.def_range.start.line,
+                        category=Category.TUTORIAL_PATTERN,
+                        rule_name="waf_cw_logging_missing_resource_policy",
+                        severity=Severity.HIGH,
+                        resource=addr,
+                        message=(
+                            f"{addr} sends WAF logs to {log_group.address()}, whose name starts "
+                            f'with "{written}" — WAF only accepts CloudWatch log groups named '
+                            '"aws-waf-logs-…", so the apply fails with WAFInvalidParameterException'
+                        ),
+                        suggestion=(
+                            f'Rename {log_group.address()} to "aws-waf-logs-<name>" (renaming '
+                            "replaces the log group)."
+                        ),
+                    )
                 )
-            )
         return findings

@@ -1,3 +1,4 @@
+variable "skip_snapshot" {}
 # --- 1. deprecated_attribute (5 positives + 3 near misses) ---
 
 resource "aws_iam_role" "dep_bad_1" {
@@ -76,6 +77,20 @@ resource "aws_db_instance" "conf_ok_1" {
   storage_encrypted         = true
   password                  = var.db_pw
   skip_final_snapshot       = false
+  final_snapshot_identifier = "snap-final"
+}
+resource "aws_db_instance" "conf_ok_4" {
+  engine                    = "postgres"
+  storage_encrypted         = true
+  password                  = var.db_pw
+  skip_final_snapshot       = var.skip_snapshot
+  final_snapshot_identifier = "snap-final"
+}
+resource "aws_db_instance" "conf_ok_5" {
+  engine                    = "postgres"
+  storage_encrypted         = true
+  password                  = var.db_pw
+  skip_final_snapshot       = true
   final_snapshot_identifier = "snap-final"
 }
 resource "aws_s3_bucket" "conf_ok_2" {

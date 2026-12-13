@@ -23,6 +23,32 @@ from .ai_patterns import (
     UnknownCountExpressionRule,
     UnsafeZeroIndexOnConditionalRule,
 )
+from .aws_access import (
+    Apigatewayv2RouteWithoutAuthorizerRule,
+    CloudfrontOriginHttpOnlyRule,
+    CognitoUserWritablePrivilegeAttributeRule,
+    IamPrivilegeEscalationWildcardRolesRule,
+    IamWriteAccessToCloudtrailBucketRule,
+    ServicePrincipalWithoutSourceConditionRule,
+)
+from .aws_api_constraints import (
+    Apigatewayv2HttpStageExecutionLoggingRule,
+    CloudfrontCacheKeyWithCachingDisabledRule,
+    CloudfrontOriginRequestPolicyAuthorizationRule,
+    CloudtrailPrefixOutsideBucketPolicyRule,
+    CognitoMfaWithoutFactorRule,
+    EventbridgeScheduleOnCustomBusRule,
+    RdsStaticParameterAppliedImmediatelyRule,
+    S3InfrequentAccessTransitionTooEarlyRule,
+    SnsRawDeliveryUnsupportedProtocolRule,
+)
+from .aws_wiring import (
+    CloudfrontSpaErrorPageMasksApiRule,
+    KmsKeyPolicyMissingServicePrincipalRule,
+    LambdaMissingInvokePermissionRule,
+    QueueOrTopicPolicyMissingPublisherRule,
+    SecurityGroupInlineAndStandaloneRulesRule,
+)
 from .base import Options, Rule, RuleSet
 from .cross_resource import (
     EcsExecutionRoleMissingSecretsRule,
@@ -322,6 +348,46 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
         return OneOnForEachMapWithoutDistinctRule()
     if engine == "hallucinated_iam_condition_or_sso_lockout":
         return HallucinatedIamConditionOrSsoLockoutRule()
+    if engine == "rds_static_parameter_applied_immediately":
+        return RdsStaticParameterAppliedImmediatelyRule()
+    if engine == "s3_infrequent_access_transition_too_early":
+        return S3InfrequentAccessTransitionTooEarlyRule()
+    if engine == "cloudfront_cache_key_with_caching_disabled":
+        return CloudfrontCacheKeyWithCachingDisabledRule()
+    if engine == "cloudfront_origin_request_policy_authorization":
+        return CloudfrontOriginRequestPolicyAuthorizationRule()
+    if engine == "eventbridge_schedule_on_custom_bus":
+        return EventbridgeScheduleOnCustomBusRule()
+    if engine == "sns_raw_delivery_unsupported_protocol":
+        return SnsRawDeliveryUnsupportedProtocolRule()
+    if engine == "apigatewayv2_http_stage_execution_logging":
+        return Apigatewayv2HttpStageExecutionLoggingRule()
+    if engine == "cloudtrail_prefix_outside_bucket_policy":
+        return CloudtrailPrefixOutsideBucketPolicyRule()
+    if engine == "cognito_mfa_without_factor":
+        return CognitoMfaWithoutFactorRule()
+    if engine == "kms_key_policy_missing_service_principal":
+        return KmsKeyPolicyMissingServicePrincipalRule()
+    if engine == "queue_or_topic_policy_missing_publisher":
+        return QueueOrTopicPolicyMissingPublisherRule()
+    if engine == "lambda_missing_invoke_permission":
+        return LambdaMissingInvokePermissionRule()
+    if engine == "cloudfront_spa_error_page_masks_api":
+        return CloudfrontSpaErrorPageMasksApiRule()
+    if engine == "security_group_inline_and_standalone_rules":
+        return SecurityGroupInlineAndStandaloneRulesRule()
+    if engine == "iam_privilege_escalation_wildcard_roles":
+        return IamPrivilegeEscalationWildcardRolesRule()
+    if engine == "apigatewayv2_route_without_authorizer":
+        return Apigatewayv2RouteWithoutAuthorizerRule()
+    if engine == "cognito_user_writable_privilege_attribute":
+        return CognitoUserWritablePrivilegeAttributeRule()
+    if engine == "cloudfront_origin_http_only":
+        return CloudfrontOriginHttpOnlyRule()
+    if engine == "iam_write_access_to_cloudtrail_bucket":
+        return IamWriteAccessToCloudtrailBucketRule()
+    if engine == "service_principal_without_source_condition":
+        return ServicePrincipalWithoutSourceConditionRule()
 
     # Plan rules run from the plan, and the file-level rules from the engine and the file
     # scanners, which build those findings themselves.

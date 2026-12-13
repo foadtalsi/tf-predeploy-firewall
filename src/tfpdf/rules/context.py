@@ -231,13 +231,48 @@ def _list_items(raw_value: str) -> list[str]:
     return [item.strip().strip('"') for item in stripped.split(",") if item.strip().strip('"')]
 
 
+#: Values of a deletion protection argument that switch the protection on.
+_PROTECTION_ON_VALUES = frozenset({"true", "ACTIVE", "ENABLED"})
+
+#: Log groups keeping their events this many days or fewer hold nothing a team relies on for
+#: long: losing one loses at most a month of logs, which the retention would drop anyway.
+SHORT_LOG_RETENTION_DAYS = 30
+
+
 def _adjust_missing_lifecycle(finding: Finding, resource: Resource) -> None:
     for argument in DELETION_PROTECTION_ARGUMENTS:
         attribute = resource.attributes.get(argument)
-        if attribute is not None and attribute.is_literal and attribute.raw_value == "true":
+        if attribute is None:
+            continue
+        if attribute.is_literal and attribute.raw_value in _PROTECTION_ON_VALUES:
             set_severity(
                 finding,
                 Severity.LOW,
-                f"{argument} = true already makes the provider refuse to delete it",
+                f"{argument} = {attribute.raw_value} already makes the provider refuse to delete it",
             )
             return
+        if not attribute.is_literal:
+            # Written as an expression, such as `local.is_prod`: someone decided per environment
+            # whether the provider refuses the deletion, which prevent_destroy cannot do.
+            set_severity(
+                finding,
+                Severity.LOW,
+                f"{argument} is set per environment by an expression, which prevent_destroy "
+                "cannot express",
+            )
+            return
+    if resource.type == "aws_sqs_queue":
+        set_severity(
+            finding,
+            Severity.LOW,
+            "a queue holds messages for 14 days at most, and is recreated empty by the next apply",
+        )
+        return
+    if resource.type == "aws_cloudwatch_log_group":
+        retention = _literal_int(resource.attributes.get("retention_in_days"))
+        if retention is not None and 0 < retention <= SHORT_LOG_RETENTION_DAYS:
+            set_severity(
+                finding,
+                Severity.LOW,
+                f"its events are kept {retention} days, so a deletion loses at most that much",
+            )

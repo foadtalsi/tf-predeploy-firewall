@@ -24,6 +24,41 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.3.0 | 2026-09-13 | See below |
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
 
+## [Unreleased]
+
+### Added
+
+- 20 AWS rules found missing on an AI-written AWS configuration, each measured on five
+  positives and at least three near misses in the benchmark (100% precision and recall):
+  - Apply failures the provider schema does not express: `rds_static_parameter_applied_immediately`,
+    `s3_infrequent_access_transition_too_early`, `cloudfront_cache_key_with_caching_disabled`,
+    `cloudfront_origin_request_policy_authorization`, `eventbridge_schedule_on_custom_bus`,
+    `sns_raw_delivery_unsupported_protocol`, `apigatewayv2_http_stage_execution_logging`,
+    `cloudtrail_prefix_outside_bucket_policy`, `cognito_mfa_without_factor`.
+  - Wiring that applies and then drops every event: `kms_key_policy_missing_service_principal`
+    (SNS/SQS deliveries and CloudFront reading an SSE-KMS bucket),
+    `queue_or_topic_policy_missing_publisher`, `lambda_missing_invoke_permission`,
+    `cloudfront_spa_error_page_masks_api`, `security_group_inline_and_standalone_rules`.
+  - Access wider than intended: `iam_privilege_escalation_wildcard_roles`,
+    `apigatewayv2_route_without_authorizer`, `cognito_user_writable_privilege_attribute`,
+    `cloudfront_origin_http_only`, `iam_write_access_to_cloudtrail_bucket`,
+    `service_principal_without_source_condition`.
+- Cross-resource rules follow references written through `for_each = local.map` and
+  `each.value.field`, the shape most generated configurations use.
+
+### Fixed
+
+- `conflicting_arguments` no longer treats `final_snapshot_identifier` and
+  `skip_final_snapshot` as exclusive: the provider accepts both, and the rule blocked every
+  `skip_final_snapshot = local.is_non_prod` written next to an identifier.
+- `waf_cw_logging_missing_resource_policy` no longer reports a missing
+  `aws_cloudwatch_log_resource_policy`, which WAF creates itself. It now reports what does fail
+  the apply: a destination log group whose name does not start with `aws-waf-logs-`.
+- `unresolved_guard_value` no longer reports a service principal built from a template, such
+  as `"logs.${local.region}.amazonaws.com"`, which can never be a wildcard.
+- `missing_lifecycle` drops to low when deletion protection is set per environment by an
+  expression, on SQS queues, and on log groups keeping 30 days or less, each with its reason.
+
 ## [v1.11.0] — 2026-12-08
 
 ### Added

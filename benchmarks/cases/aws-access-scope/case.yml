@@ -1,0 +1,74 @@
+description: >
+  Access wider than the configuration around it intends: IAM write actions on a wildcard set
+  of roles (self-escalation), HTTP API routes without an authorizer in a module that has
+  authentication, Cognito attributes naming a role or tenant that users may write themselves,
+  CloudFront reaching its origin over plain HTTP, identity policies able to erase the
+  CloudTrail bucket, and service principals allowed to deliver without a source condition.
+expect:
+  - {rule: iam_privilege_escalation_wildcard_roles, target: data.aws_iam_policy_document.esc_bad_1}
+  - {rule: iam_privilege_escalation_wildcard_roles, target: aws_iam_role_policy.esc_bad_2}
+  - {rule: iam_privilege_escalation_wildcard_roles, target: aws_iam_policy.esc_bad_3}
+  - {rule: iam_privilege_escalation_wildcard_roles, target: data.aws_iam_policy_document.esc_bad_4}
+  - {rule: iam_privilege_escalation_wildcard_roles, target: aws_iam_policy.esc_bad_5}
+
+  - {rule: apigatewayv2_route_without_authorizer, target: aws_apigatewayv2_route.rt_bad_1}
+  - {rule: apigatewayv2_route_without_authorizer, target: aws_apigatewayv2_route.rt_bad_2}
+  - {rule: apigatewayv2_route_without_authorizer, target: aws_apigatewayv2_route.rt_bad_3}
+  - {rule: apigatewayv2_route_without_authorizer, target: aws_apigatewayv2_route.rt_bad_4}
+  - {rule: apigatewayv2_route_without_authorizer, target: aws_apigatewayv2_route.rt_bad_5}
+
+  - {rule: cognito_user_writable_privilege_attribute, target: aws_cognito_user_pool.cu_bad_1}
+  - {rule: cognito_user_writable_privilege_attribute, target: aws_cognito_user_pool.cu_bad_2}
+  - {rule: cognito_user_writable_privilege_attribute, target: aws_cognito_user_pool.cu_bad_3}
+  - {rule: cognito_user_writable_privilege_attribute, target: aws_cognito_user_pool.cu_bad_4}
+  - {rule: cognito_user_writable_privilege_attribute, target: aws_cognito_user_pool.cu_bad_5}
+
+  - {rule: cloudfront_origin_http_only, target: aws_cloudfront_distribution.http_bad_1}
+  - {rule: cloudfront_origin_http_only, target: aws_cloudfront_distribution.http_bad_2}
+  - {rule: cloudfront_origin_http_only, target: aws_cloudfront_distribution.http_bad_3}
+  - {rule: cloudfront_origin_http_only, target: aws_cloudfront_distribution.http_bad_4}
+  - {rule: cloudfront_origin_http_only, target: aws_cloudfront_distribution.http_bad_5}
+
+  - {rule: iam_write_access_to_cloudtrail_bucket, target: data.aws_iam_policy_document.tw_bad_1}
+  - {rule: iam_write_access_to_cloudtrail_bucket, target: aws_iam_role_policy.tw_bad_2}
+  - {rule: iam_write_access_to_cloudtrail_bucket, target: data.aws_iam_policy_document.tw_bad_3}
+  - {rule: iam_write_access_to_cloudtrail_bucket, target: aws_iam_policy.tw_bad_4}
+  - {rule: iam_write_access_to_cloudtrail_bucket, target: data.aws_iam_policy_document.tw_bad_5}
+
+  - {rule: service_principal_without_source_condition, target: data.aws_iam_policy_document.sp_bad_1}
+  - {rule: service_principal_without_source_condition, target: data.aws_iam_policy_document.sp_bad_2}
+  - {rule: service_principal_without_source_condition, target: aws_lambda_permission.sp_bad_3}
+  - {rule: service_principal_without_source_condition, target: aws_sns_topic_policy.sp_bad_4}
+  - {rule: service_principal_without_source_condition, target: aws_lambda_permission.sp_bad_5}
+
+must_not_report:
+  - {rule: iam_privilege_escalation_wildcard_roles, target: data.aws_iam_policy_document.esc_ok_1}
+  - {rule: iam_privilege_escalation_wildcard_roles, target: data.aws_iam_policy_document.esc_ok_2}
+  - {rule: iam_privilege_escalation_wildcard_roles, target: data.aws_iam_policy_document.esc_ok_3}
+  - {rule: iam_privilege_escalation_wildcard_roles, target: data.aws_iam_policy_document.esc_ok_4}
+  - {rule: iam_privilege_escalation_wildcard_roles, target: data.aws_iam_policy_document.esc_ok_5}
+
+  - {rule: apigatewayv2_route_without_authorizer, target: aws_apigatewayv2_route.rt_ok_1}
+  - {rule: apigatewayv2_route_without_authorizer, target: aws_apigatewayv2_route.rt_ok_2}
+  - {rule: apigatewayv2_route_without_authorizer, target: aws_apigatewayv2_route.rt_ok_3}
+  - {rule: apigatewayv2_route_without_authorizer, target: aws_apigatewayv2_route.rt_ok_4}
+  - {rule: apigatewayv2_route_without_authorizer, target: aws_apigatewayv2_route.rt_ok_public_module}
+
+  - {rule: cognito_user_writable_privilege_attribute, target: aws_cognito_user_pool.cu_ok_1}
+  - {rule: cognito_user_writable_privilege_attribute, target: aws_cognito_user_pool.cu_ok_2}
+  - {rule: cognito_user_writable_privilege_attribute, target: aws_cognito_user_pool.cu_ok_3}
+  - {rule: cognito_user_writable_privilege_attribute, target: aws_cognito_user_pool.cu_ok_4}
+
+  - {rule: cloudfront_origin_http_only, target: aws_cloudfront_distribution.http_ok_1}
+  - {rule: cloudfront_origin_http_only, target: aws_cloudfront_distribution.http_ok_2}
+  - {rule: cloudfront_origin_http_only, target: aws_cloudfront_distribution.http_ok_3}
+
+  - {rule: iam_write_access_to_cloudtrail_bucket, target: data.aws_iam_policy_document.tw_ok_1}
+  - {rule: iam_write_access_to_cloudtrail_bucket, target: data.aws_iam_policy_document.tw_ok_2}
+  - {rule: iam_write_access_to_cloudtrail_bucket, target: data.aws_iam_policy_document.tw_ok_3}
+  - {rule: iam_write_access_to_cloudtrail_bucket, target: data.aws_iam_policy_document.tw_ok_4}
+
+  - {rule: service_principal_without_source_condition, target: data.aws_iam_policy_document.sp_ok_1}
+  - {rule: service_principal_without_source_condition, target: aws_lambda_permission.sp_ok_2}
+  - {rule: service_principal_without_source_condition, target: data.aws_iam_policy_document.sp_ok_3}
+  - {rule: service_principal_without_source_condition, target: data.aws_iam_policy_document.sp_ok_4}

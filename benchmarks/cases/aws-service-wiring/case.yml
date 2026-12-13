@@ -1,0 +1,66 @@
+description: >
+  Wiring between AWS services that applies cleanly and then drops every event: KMS keys the
+  delivering service may not use, queue and topic policies that refuse the sender, Lambda
+  functions without an invoke permission for their trigger, CloudFront error pages that turn
+  API errors into 200 responses, and security groups mixing inline and standalone rules.
+  The kq_/kt_ targets of the KMS section are also real policy gaps, so the policy rule
+  expects them too.
+expect:
+  - {rule: kms_key_policy_missing_service_principal, target: aws_sns_topic.kt_bad_1}
+  - {rule: kms_key_policy_missing_service_principal, target: aws_sns_topic.kt_bad_2}
+  - {rule: kms_key_policy_missing_service_principal, target: aws_sqs_queue.kq_bad_3}
+  - {rule: kms_key_policy_missing_service_principal, target: aws_sqs_queue.kq_bad_4}
+  - {rule: kms_key_policy_missing_service_principal, target: aws_s3_bucket_server_side_encryption_configuration.kb_bad_5}
+  - {rule: kms_key_policy_missing_service_principal, target: aws_sns_topic.kt_bad_6}
+
+  - {rule: queue_or_topic_policy_missing_publisher, target: aws_sqs_queue.q_bad_1}
+  - {rule: queue_or_topic_policy_missing_publisher, target: aws_sqs_queue.q_bad_2}
+  - {rule: queue_or_topic_policy_missing_publisher, target: aws_sqs_queue.q_bad_3}
+  - {rule: queue_or_topic_policy_missing_publisher, target: aws_sqs_queue.q_bad_4}
+  - {rule: queue_or_topic_policy_missing_publisher, target: aws_sns_topic.t_bad_5}
+  - {rule: queue_or_topic_policy_missing_publisher, target: aws_sqs_queue.kq_bad_3}
+  - {rule: queue_or_topic_policy_missing_publisher, target: aws_sqs_queue.kq_bad_4}
+  - {rule: queue_or_topic_policy_missing_publisher, target: aws_sns_topic.kt_bad_2}
+  - {rule: queue_or_topic_policy_missing_publisher, target: aws_sns_topic.kt_ok_3}
+  - {rule: queue_or_topic_policy_missing_publisher, target: aws_sqs_queue.kq_ok_4}
+
+  - {rule: lambda_missing_invoke_permission, target: aws_cloudwatch_event_target.lp_bad_1}
+  - {rule: lambda_missing_invoke_permission, target: aws_sns_topic_subscription.lp_bad_2}
+  - {rule: lambda_missing_invoke_permission, target: aws_s3_bucket_notification.lp_bad_3}
+  - {rule: lambda_missing_invoke_permission, target: aws_cloudwatch_event_target.lp_bad_4}
+  - {rule: lambda_missing_invoke_permission, target: aws_cloudwatch_log_subscription_filter.lp_bad_5}
+
+  - {rule: cloudfront_spa_error_page_masks_api, target: aws_cloudfront_distribution.spa_bad_1}
+  - {rule: cloudfront_spa_error_page_masks_api, target: aws_cloudfront_distribution.spa_bad_2}
+  - {rule: cloudfront_spa_error_page_masks_api, target: aws_cloudfront_distribution.spa_bad_3}
+  - {rule: cloudfront_spa_error_page_masks_api, target: aws_cloudfront_distribution.spa_bad_4}
+  - {rule: cloudfront_spa_error_page_masks_api, target: aws_cloudfront_distribution.spa_bad_5}
+
+  - {rule: security_group_inline_and_standalone_rules, target: aws_security_group.sg_bad_1}
+  - {rule: security_group_inline_and_standalone_rules, target: aws_security_group.sg_bad_2}
+  - {rule: security_group_inline_and_standalone_rules, target: aws_security_group.sg_bad_3}
+  - {rule: security_group_inline_and_standalone_rules, target: aws_security_group.sg_bad_4}
+  - {rule: security_group_inline_and_standalone_rules, target: aws_security_group.sg_bad_5}
+
+must_not_report:
+  - {rule: kms_key_policy_missing_service_principal, target: aws_sns_topic.kt_ok_1}
+  - {rule: kms_key_policy_missing_service_principal, target: aws_sqs_queue.kq_ok_2}
+  - {rule: kms_key_policy_missing_service_principal, target: aws_sns_topic.kt_ok_3}
+  - {rule: kms_key_policy_missing_service_principal, target: aws_sqs_queue.kq_ok_4}
+
+  - {rule: queue_or_topic_policy_missing_publisher, target: aws_sqs_queue.q_ok_1}
+  - {rule: queue_or_topic_policy_missing_publisher, target: aws_sns_topic.t_ok_2}
+  - {rule: queue_or_topic_policy_missing_publisher, target: aws_sqs_queue.q_ok_3}
+  - {rule: queue_or_topic_policy_missing_publisher, target: aws_sqs_queue.q_ok_4}
+
+  - {rule: lambda_missing_invoke_permission, target: aws_cloudwatch_event_target.lp_ok_1}
+  - {rule: lambda_missing_invoke_permission, target: aws_sns_topic_subscription.lp_ok_2}
+  - {rule: lambda_missing_invoke_permission, target: aws_cloudwatch_event_target.lp_ok_3}
+
+  - {rule: cloudfront_spa_error_page_masks_api, target: aws_cloudfront_distribution.spa_ok_1}
+  - {rule: cloudfront_spa_error_page_masks_api, target: aws_cloudfront_distribution.spa_ok_2}
+  - {rule: cloudfront_spa_error_page_masks_api, target: aws_cloudfront_distribution.spa_ok_3}
+
+  - {rule: security_group_inline_and_standalone_rules, target: aws_security_group.sg_ok_1}
+  - {rule: security_group_inline_and_standalone_rules, target: aws_security_group.sg_ok_2}
+  - {rule: security_group_inline_and_standalone_rules, target: aws_security_group.sg_ok_3}

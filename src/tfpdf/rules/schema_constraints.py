@@ -82,7 +82,10 @@ _BUILTIN_CONFLICTS: dict[str, tuple[tuple[str, ...], ...]] = {
     "aws_db_instance": (
         ("manage_master_user_password", "password"),
         ("identifier", "identifier_prefix"),
-        ("final_snapshot_identifier", "skip_final_snapshot"),
+        # final_snapshot_identifier and skip_final_snapshot are not a ConflictsWith pair in the
+        # provider schema: both may be set, and the identifier is simply unused when the
+        # snapshot is skipped. Listing them here blocked every `skip_final_snapshot =
+        # local.is_non_prod` written next to an identifier, which `terraform validate` accepts.
     ),
     "aws_rds_cluster": (
         ("manage_master_user_password", "master_password"),
@@ -230,11 +233,6 @@ class ConflictingArgumentsRule:
                 hit = [name for name in group if name in present]
                 if len(hit) < 2:
                     continue
-                # Special case: `skip_final_snapshot = false` with `final_snapshot_identifier` is valid!
-                if set(hit) == {"final_snapshot_identifier", "skip_final_snapshot"}:
-                    skip_attr = res.attributes.get("skip_final_snapshot")
-                    if skip_attr is not None and skip_attr.raw_value == "false":
-                        continue
                 # Special case: `self = false` does not conflict with `cidr_blocks`.
                 if "self" in hit:
                     self_attr = res.attributes.get("self")
