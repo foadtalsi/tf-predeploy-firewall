@@ -1,0 +1,98 @@
+description: >
+  The Wave 4 AI-generated Terraform bugs, one module each: invalid AWS enums and types,
+  exported attributes that do not exist, static names under create_before_destroy, VPC
+  endpoint service lookups without a type, associations AWS rejects, KMS replication without
+  its source criteria, count derived from apply-time values, one() over a for_each map, and
+  IAM condition keys that do not exist or lock SSO users out.
+expect:
+  - {rule: invalid_aws_enum_or_type, target: aws_eks_access_entry.enum_bad_1}
+  - {rule: invalid_aws_enum_or_type, target: aws_cognito_user_pool.enum_bad_2}
+  - {rule: invalid_aws_enum_or_type, target: aws_cognito_user_pool.enum_bad_3}
+  - {rule: invalid_aws_enum_or_type, target: aws_dx_private_virtual_interface.enum_bad_4}
+  - {rule: invalid_aws_enum_or_type, target: aws_codebuild_project.enum_bad_5}
+
+  - {rule: hallucinated_exported_attribute, target: aws_sqs_queue.jobs}
+  - {rule: hallucinated_exported_attribute, target: aws_rds_cluster.main}
+  - {rule: hallucinated_exported_attribute, target: aws_s3_bucket.logs}
+  - {rule: hallucinated_exported_attribute, target: aws_securityhub_standards_subscription.cis}
+  - {rule: hallucinated_exported_attribute, target: aws_api_gateway_rest_api.api}
+
+  - {rule: static_name_with_create_before_destroy, target: aws_security_group.cbd_bad_1}
+  - {rule: static_name_with_create_before_destroy, target: aws_lb_target_group.cbd_bad_2}
+  - {rule: static_name_with_create_before_destroy, target: aws_launch_template.cbd_bad_3}
+  - {rule: static_name_with_create_before_destroy, target: aws_db_parameter_group.cbd_bad_4}
+  - {rule: static_name_with_create_before_destroy, target: aws_autoscaling_group.cbd_bad_5}
+
+  - {rule: vpc_endpoint_service_missing_type, target: data.aws_vpc_endpoint_service.vpce_bad_1}
+  - {rule: vpc_endpoint_service_missing_type, target: data.aws_vpc_endpoint_service.vpce_bad_2}
+  - {rule: vpc_endpoint_service_missing_type, target: data.aws_vpc_endpoint_service.vpce_bad_3}
+  - {rule: vpc_endpoint_service_missing_type, target: data.aws_vpc_endpoint_service.vpce_bad_4}
+  - {rule: vpc_endpoint_service_missing_type, target: data.aws_vpc_endpoint_service.vpce_bad_5}
+
+  - {rule: unsupported_resource_association, target: aws_wafv2_web_acl_association.assoc_bad_1}
+  - {rule: unsupported_resource_association, target: aws_eks_access_policy_association.assoc_bad_2}
+  - {rule: unsupported_resource_association, target: aws_eks_access_policy_association.assoc_bad_3}
+  - {rule: unsupported_resource_association, target: aws_vpn_connection_route.assoc_bad_4}
+  - {rule: unsupported_resource_association, target: aws_eks_access_policy_association.assoc_bad_5}
+
+  - {rule: s3_replication_missing_kms_criteria, target: aws_s3_bucket_replication_configuration.repl_bad_1}
+  - {rule: s3_replication_missing_kms_criteria, target: aws_s3_bucket_replication_configuration.repl_bad_2}
+  - {rule: s3_replication_missing_kms_criteria, target: aws_s3_bucket_replication_configuration.repl_bad_3}
+  - {rule: s3_replication_missing_kms_criteria, target: aws_s3_bucket_replication_configuration.repl_bad_4}
+  - {rule: s3_replication_missing_kms_criteria, target: aws_s3_bucket_replication_configuration.repl_bad_5}
+
+  - {rule: unknown_count_expression, target: aws_internet_gateway.count_bad_1}
+  - {rule: unknown_count_expression, target: aws_dx_gateway_association.count_bad_2}
+  - {rule: unknown_count_expression, target: aws_cloudwatch_log_group.count_bad_3}
+  - {rule: unknown_count_expression, target: aws_iam_role_policy_attachment.count_bad_4}
+  - {rule: unknown_count_expression, target: aws_flow_log.count_bad_5}
+
+  - {rule: one_on_for_each_map_without_distinct, target: aws_ecr_repository.one_bad_1}
+  - {rule: one_on_for_each_map_without_distinct, target: aws_ecr_repository.one_bad_2}
+  - {rule: one_on_for_each_map_without_distinct, target: aws_ecr_repository.one_bad_3}
+  - {rule: one_on_for_each_map_without_distinct, target: aws_ecr_repository.one_bad_4}
+  - {rule: one_on_for_each_map_without_distinct, target: aws_ecr_repository.one_bad_5}
+
+  - {rule: hallucinated_iam_condition_or_sso_lockout, target: iam_conditions/bad_1.tf}
+  - {rule: hallucinated_iam_condition_or_sso_lockout, target: iam_conditions/bad_2.tf}
+  - {rule: hallucinated_iam_condition_or_sso_lockout, target: iam_conditions/bad_3.tf}
+  - {rule: hallucinated_iam_condition_or_sso_lockout, target: iam_conditions/bad_4.tf}
+  - {rule: hallucinated_iam_condition_or_sso_lockout, target: iam_conditions/bad_5.tf}
+
+must_not_report:
+  - {rule: invalid_aws_enum_or_type, target: aws_eks_access_entry.enum_ok_1}
+  - {rule: invalid_aws_enum_or_type, target: aws_cognito_user_pool.enum_ok_2}
+  - {rule: invalid_aws_enum_or_type, target: aws_dx_private_virtual_interface.enum_ok_3}
+  - {rule: invalid_aws_enum_or_type, target: aws_codebuild_project.enum_ok_4}
+
+  - {rule: hallucinated_exported_attribute, target: aws_sqs_queue.jobs_ok}
+  - {rule: hallucinated_exported_attribute, target: aws_rds_cluster.main_ok}
+  - {rule: hallucinated_exported_attribute, target: aws_s3_bucket.logs_ok}
+
+  - {rule: static_name_with_create_before_destroy, target: aws_security_group.cbd_ok_1}
+  - {rule: static_name_with_create_before_destroy, target: aws_lb_target_group.cbd_ok_2}
+  - {rule: static_name_with_create_before_destroy, target: aws_launch_template.cbd_ok_3}
+
+  - {rule: vpc_endpoint_service_missing_type, target: data.aws_vpc_endpoint_service.vpce_ok_1}
+  - {rule: vpc_endpoint_service_missing_type, target: data.aws_vpc_endpoint_service.vpce_ok_2}
+  - {rule: vpc_endpoint_service_missing_type, target: data.aws_vpc_endpoint_service.vpce_ok_3}
+
+  - {rule: unsupported_resource_association, target: aws_wafv2_web_acl_association.assoc_ok_1}
+  - {rule: unsupported_resource_association, target: aws_eks_access_policy_association.assoc_ok_2}
+  - {rule: unsupported_resource_association, target: aws_vpn_connection_route.assoc_ok_3}
+
+  - {rule: s3_replication_missing_kms_criteria, target: aws_s3_bucket_replication_configuration.repl_ok_1}
+  - {rule: s3_replication_missing_kms_criteria, target: aws_s3_bucket_replication_configuration.repl_ok_2}
+  - {rule: s3_replication_missing_kms_criteria, target: aws_s3_bucket_replication_configuration.repl_ok_3}
+
+  - {rule: unknown_count_expression, target: aws_internet_gateway.count_ok_1}
+  - {rule: unknown_count_expression, target: aws_route_table.count_ok_2}
+  - {rule: unknown_count_expression, target: aws_eip.count_ok_3}
+
+  - {rule: one_on_for_each_map_without_distinct, target: aws_ecr_repository.one_ok_1}
+  - {rule: one_on_for_each_map_without_distinct, target: aws_ecr_repository.one_ok_2}
+  - {rule: one_on_for_each_map_without_distinct, target: aws_ecr_repository.one_ok_3}
+
+  - {rule: hallucinated_iam_condition_or_sso_lockout, target: iam_conditions/ok_1.tf}
+  - {rule: hallucinated_iam_condition_or_sso_lockout, target: iam_conditions/ok_2.tf}
+  - {rule: hallucinated_iam_condition_or_sso_lockout, target: iam_conditions/ok_3.tf}
