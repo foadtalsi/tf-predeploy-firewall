@@ -168,6 +168,11 @@ RULES: list[Rule] = [
             # Bools and empties are never credentials.
             # manage_master_user_password = true is the opposite of a leak.
             value_not_one_of=["", "true", "false"],
+            # A one-to-three-character value under a credential name is a
+            # placeholder or a test, not a leaked secret: no real credential
+            # material fits in three characters, and reporting it at critical
+            # severity is what gets a scanner switched off.
+            min_length=4,
             # Nor is a value written to be replaced: password = "REPLACE ME".
             value_not_placeholder=True,
             # The name only says where a secret might be; the value must be able to hold
@@ -616,6 +621,13 @@ RULES: list[Rule] = [
         category="tutorial_pattern",
         severity="high",
         engine="s3_invalid_glacier_transition",
+    ),
+    Rule(
+        id="s3_versioning_not_enabled",
+        category="missing_lifecycle",
+        severity="medium",
+        maturity="experimental",
+        engine="s3_versioning_not_enabled",
     ),
     Rule(
         id="aurora_unsupported_instance_class",

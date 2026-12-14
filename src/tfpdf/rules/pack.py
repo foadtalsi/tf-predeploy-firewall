@@ -75,6 +75,7 @@ from .logic_checks import (
     BackupScheduleNameMismatchRule,
     RouteTableDuplicateDefaultRouteRule,
     S3InvalidGlacierTransitionRule,
+    S3VersioningNotEnabledRule,
     StaticNameCreateBeforeDestroyRule,
     SubnetMissingRouteTableAssociationRule,
     VpcEndpointServiceMissingTypeRule,
@@ -324,6 +325,8 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
         return VpcPeeringOverlappingCidrRule()
     if engine == "s3_invalid_glacier_transition":
         return S3InvalidGlacierTransitionRule()
+    if engine == "s3_versioning_not_enabled":
+        return S3VersioningNotEnabledRule()
     if engine == "aurora_unsupported_instance_class":
         return AuroraUnsupportedInstanceClassRule()
     if engine == "backup_schedule_name_mismatch":

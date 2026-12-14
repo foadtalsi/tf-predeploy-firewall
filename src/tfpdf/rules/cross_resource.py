@@ -15,6 +15,59 @@ from ..schema import KnowledgeBase
 from .base import FileInput
 
 
+def _without_comments(text: str) -> str:
+    """Blank HCL comments outside string literals, preserving every byte offset.
+
+    Comments are not code: these slices are searched for references, actions
+    and ARNs, and comment text must neither grant access nor reference
+    resources. String literals (including URLs) are left intact. Each character
+    is replaced in place so parser byte offsets stay valid on the result.
+    """
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    in_str = False
+    in_block_comment = False
+    while i < n:
+        ch = text[i]
+        if in_block_comment:
+            end = text.find("*/", i)
+            if end == -1:
+                out.extend(" " if c not in "\r\n" else c for c in text[i:])
+                break
+            for c in text[i : end + 2]:
+                out.append(" " if c not in "\r\n" else c)
+            i = end + 2
+            in_block_comment = False
+            continue
+        if in_str:
+            out.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out.append(text[i + 1])
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+            i += 1
+            continue
+        if ch == '"':
+            in_str = True
+            out.append(ch)
+            i += 1
+        elif ch == "#" or (ch == "/" and i + 1 < n and text[i + 1] == "/"):
+            while i < n and text[i] not in "\r\n":
+                out.append(" ")
+                i += 1
+        elif ch == "/" and i + 1 < n and text[i + 1] == "*":
+            in_block_comment = True
+            out.append("  ")
+            i += 2
+        else:
+            out.append(ch)
+            i += 1
+    return "".join(out)
+
+
 def _module_context(file_input: FileInput) -> tuple[list[Resource], dict[str, bytes]]:
     """Return all parsed resources and raw sources in the module, falling back to this file."""
     resources = file_input.module_resources or file_input.head_resources
@@ -29,7 +82,7 @@ def _attr_text(sources: dict[str, bytes], res: Resource, attr: Attribute) -> str
     start = attr.range.start.byte
     end = attr.range.end.byte
     if raw and 0 <= start < end <= len(raw):
-        return raw[start:end].decode("utf-8", errors="replace")
+        return _without_comments(raw[start:end].decode("utf-8", errors="replace"))
     return attr.raw_value
 
 
@@ -38,7 +91,7 @@ def _resource_text(sources: dict[str, bytes], res: Resource) -> str:
     raw = sources.get(res.file, b"")
     if not raw:
         return ""
-    text = raw.decode("utf-8", errors="replace")
+    text = _without_comments(raw.decode("utf-8", errors="replace"))
     start = res.def_range.start.byte
     if not (0 <= start < len(text)):
         return ""

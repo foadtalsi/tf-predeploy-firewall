@@ -28,6 +28,42 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 ### Added
 
+- Training corpus `training-terraform/` (114 findings, 78 rules, 0 on the clean
+  reference file): AI-typical Terraform — open security groups, hardcoded secrets,
+  permissive IAM, hallucinated types/attributes, fragile `count`/`[0]`/`one()` logic,
+  and cross-service wiring that applies but never works.
+- New experimental rule `s3_versioning_not_enabled` (`medium`, reports only): buckets
+  without an `Enabled` versioning configuration (logs-style names excluded).
+- `hallucinated_resource_type` now falls back to a documented-type referential
+  (provider docs snapshot in `src/tfpdf/rules/known_aws.py`): typos
+  (`aws_db_instnace`), affixed inventions (`aws_s3_bucket_secure`) and data-only
+  types used as resources (`aws_region`) are reported with a `did you mean`;
+  retired WAF Classic types stay owned by `deprecated_waf_classic`, and unfamiliar
+  real types stay silent.
+- `iam_unknown_aws_managed_policy` suggests the real policy within a typo distance
+  (`AdministartorAccess` → `AdministratorAccess`) and understands the
+  `service-role/` prefix, so correct usages stay silent.
+- `invalid_aws_enum_or_type` validates RDS engines (`postgres-superfast`) and
+  instance classes (`db.t2.tiny`) for `aws_db_instance` / `aws_rds_cluster(_instance)`.
+- `vpc_peering_overlapping_cidr` compares the CIDRs of `aws_vpc` pairs linked by an
+  `aws_vpc_peering_connection`, not just module-call shapes.
+- `route_table_duplicate_default_route` groups inline `route {}` blocks with
+  standalone `aws_route` resources sharing one table.
+- `unknown_count_expression` also flags pure-output attributes (`public_ip`,
+  `endpoint`, …) and `length()` over resources whose own cardinality is dynamic,
+  while data-source references and literally configured values stay silent.
+- Text slices searched for references, actions and ARNs are now comment-blind, so a
+  comment can neither grant access nor reference a resource.
+
+### Fixed
+
+- `apigatewayv2_http_stage_execution_logging` emits one finding per stage instead of
+  one per attribute.
+- `hardcoded_credential` ignores values shorter than 4 characters (`password = "x"`
+  no longer reports at critical severity).
+
+### Added
+
 - 20 AWS rules found missing on an AI-written AWS configuration, each measured on five
   positives and at least three near misses in the benchmark (100% precision and recall):
   - Apply failures the provider schema does not express: `rds_static_parameter_applied_immediately`,

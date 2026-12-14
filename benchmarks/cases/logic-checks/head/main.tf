@@ -315,3 +315,61 @@ resource "aws_backup_plan" "bk_ok_3" {
     schedule  = "cron(0 2 ? * SUN *)"
   }
 }
+
+# --- 1b. duplicate default routes mixing inline and standalone blocks ---
+
+resource "aws_route_table" "rt_inline_6" {
+  vpc_id = aws_vpc.main.id
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.igw.id
+  }
+}
+resource "aws_route" "rt_bad_6" {
+  route_table_id         = aws_route_table.rt_inline_6.id
+  destination_cidr_block = "0.0.0.0/0"
+  gateway_id             = aws_internet_gateway.igw.id
+}
+
+resource "aws_route_table" "rt_inline_ok" {
+  vpc_id = aws_vpc.main.id
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.igw.id
+  }
+}
+resource "aws_route" "rt_ok_4" {
+  route_table_id            = aws_route_table.rt_inline_ok.id
+  destination_cidr_block    = "10.99.0.0/16"
+  vpc_peering_connection_id = aws_vpc_peering_connection.p.id
+}
+
+# --- 3b. overlapping CIDRs on linked aws_vpc resources ---
+
+resource "aws_vpc" "peer_a" { cidr_block = "10.9.0.0/16" }
+resource "aws_vpc" "peer_b" { cidr_block = "10.9.0.0/16" }
+resource "aws_vpc_peering_connection" "peer_bad_6" {
+  vpc_id      = aws_vpc.peer_a.id
+  peer_vpc_id = aws_vpc.peer_b.id
+}
+
+resource "aws_vpc" "peer_c" { cidr_block = "10.10.0.0/16" }
+resource "aws_vpc" "peer_d" { cidr_block = "10.11.0.0/16" }
+resource "aws_vpc_peering_connection" "peer_ok_4" {
+  vpc_id      = aws_vpc.peer_c.id
+  peer_vpc_id = aws_vpc.peer_d.id
+}
+
+# --- 7. s3_versioning_not_enabled (experimental: reports, never blocks) ---
+
+resource "aws_s3_bucket" "ver_bad_1" { bucket = "ver-bad-1" }
+resource "aws_s3_bucket" "ver_bad_2" { bucket = "ver-bad-2" }
+
+resource "aws_s3_bucket" "ver_ok_1" { bucket = "ver-ok-1" }
+resource "aws_s3_bucket_versioning" "ver_ok_1" {
+  bucket = aws_s3_bucket.ver_ok_1.id
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+resource "aws_s3_bucket" "ver_ok_2" { bucket = "app-logs-archive" }

@@ -48,7 +48,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `nat_gateway_missing_igw_depends_on` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `deprecated_attribute` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `conflicting_arguments` | stable | 1 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
-| `hallucinated_resource_type` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `hallucinated_resource_type` | stable | 1 | 8 | 4 | 8 | 0 | 0 | 100% | 100% |
 | `duplicate_block_declaration` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `dynamic_module_source` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `missing_local_module_path` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -56,24 +56,25 @@ precision ≥ 95% and recall ≥ 90%.
 | `iam_policy_attachment_exclusive` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `iam_oidc_missing_condition` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `iam_example_account_id` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `iam_unknown_aws_managed_policy` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `iam_unknown_aws_managed_policy` | stable | 1 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
 | `api_gateway_no_auth` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `api_gateway_timestamp_redeploy` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `deprecated_waf_classic` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `route_table_duplicate_default_route` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `route_table_duplicate_default_route` | stable | 1 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
 | `subnet_missing_route_table_association` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `vpc_peering_overlapping_cidr` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `vpc_peering_overlapping_cidr` | stable | 1 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
 | `s3_invalid_glacier_transition` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `s3_versioning_not_enabled` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
 | `aurora_unsupported_instance_class` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `backup_schedule_name_mismatch` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `invalid_aws_enum_or_type` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
+| `invalid_aws_enum_or_type` | stable | 1 | 8 | 6 | 8 | 0 | 0 | 100% | 100% |
 | `hallucinated_exported_attribute` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `static_name_with_create_before_destroy` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `vpc_endpoint_service_missing_type` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `unsupported_resource_association` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `s3_replication_missing_kms_criteria` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `waf_cw_logging_missing_resource_policy` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `unknown_count_expression` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `unknown_count_expression` | stable | 1 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
 | `one_on_for_each_map_without_distinct` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `hallucinated_iam_condition_or_sso_lockout` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `rds_static_parameter_applied_immediately` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -151,7 +152,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `unsupported_file_format` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `unresolved_guard_value` | experimental | 2 | 7 | 7 | 7 | 0 | 0 | 100% | 100% |
 
-All rules: 708 positives, 517 near misses, 708 true positives, 0 false positives, 0 false negatives.
+All rules: 720 positives, 526 near misses, 720 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 

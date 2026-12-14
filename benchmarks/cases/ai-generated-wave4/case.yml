@@ -10,6 +10,8 @@ expect:
   - {rule: invalid_aws_enum_or_type, target: aws_cognito_user_pool.enum_bad_3}
   - {rule: invalid_aws_enum_or_type, target: aws_dx_private_virtual_interface.enum_bad_4}
   - {rule: invalid_aws_enum_or_type, target: aws_codebuild_project.enum_bad_5}
+  - {rule: invalid_aws_enum_or_type, target: aws_db_instance.enum_bad_6, count: 2}
+  - {rule: invalid_aws_enum_or_type, target: aws_rds_cluster.enum_bad_7}
 
   - {rule: hallucinated_exported_attribute, target: aws_sqs_queue.jobs}
   - {rule: hallucinated_exported_attribute, target: aws_rds_cluster.main}
@@ -46,6 +48,7 @@ expect:
   - {rule: unknown_count_expression, target: aws_cloudwatch_log_group.count_bad_3}
   - {rule: unknown_count_expression, target: aws_iam_role_policy_attachment.count_bad_4}
   - {rule: unknown_count_expression, target: aws_flow_log.count_bad_5}
+  - {rule: unknown_count_expression, target: aws_eip.count_bad_6}
 
   - {rule: one_on_for_each_map_without_distinct, target: aws_ecr_repository.one_bad_1}
   - {rule: one_on_for_each_map_without_distinct, target: aws_ecr_repository.one_bad_2}
@@ -64,6 +67,8 @@ must_not_report:
   - {rule: invalid_aws_enum_or_type, target: aws_cognito_user_pool.enum_ok_2}
   - {rule: invalid_aws_enum_or_type, target: aws_dx_private_virtual_interface.enum_ok_3}
   - {rule: invalid_aws_enum_or_type, target: aws_codebuild_project.enum_ok_4}
+  - {rule: invalid_aws_enum_or_type, target: aws_db_instance.enum_ok_5}
+  - {rule: invalid_aws_enum_or_type, target: aws_rds_cluster.enum_ok_6}
 
   - {rule: hallucinated_exported_attribute, target: aws_sqs_queue.jobs_ok}
   - {rule: hallucinated_exported_attribute, target: aws_rds_cluster.main_ok}
@@ -87,6 +92,7 @@ must_not_report:
 
   - {rule: unknown_count_expression, target: aws_internet_gateway.count_ok_1}
   - {rule: unknown_count_expression, target: aws_route_table.count_ok_2}
+  - {rule: unknown_count_expression, target: aws_eip.count_ok_4}
   - {rule: unknown_count_expression, target: aws_eip.count_ok_3}
 
   - {rule: one_on_for_each_map_without_distinct, target: aws_ecr_repository.one_ok_1}

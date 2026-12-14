@@ -9,6 +9,7 @@ expect:
   - {rule: route_table_duplicate_default_route, target: aws_route.rt_bad_3}
   - {rule: route_table_duplicate_default_route, target: aws_route.rt_bad_4}
   - {rule: route_table_duplicate_default_route, target: aws_route.rt_bad_5}
+  - {rule: route_table_duplicate_default_route, target: aws_route.rt_bad_6}
 
   - {rule: subnet_missing_route_table_association, target: aws_subnet.private_bad_1}
   - {rule: subnet_missing_route_table_association, target: aws_subnet.data_bad_2}
@@ -21,6 +22,7 @@ expect:
   - {rule: vpc_peering_overlapping_cidr, target: module.peer_bad_3}
   - {rule: vpc_peering_overlapping_cidr, target: module.peer_bad_4}
   - {rule: vpc_peering_overlapping_cidr, target: module.peer_bad_5}
+  - {rule: vpc_peering_overlapping_cidr, target: aws_vpc_peering_connection.peer_bad_6}
 
   - {rule: s3_invalid_glacier_transition, target: aws_s3_bucket_lifecycle_configuration.gl_bad_1}
   - {rule: s3_invalid_glacier_transition, target: aws_s3_bucket_lifecycle_configuration.gl_bad_2}
@@ -40,10 +42,14 @@ expect:
   - {rule: backup_schedule_name_mismatch, target: aws_backup_plan.bk_bad_4}
   - {rule: backup_schedule_name_mismatch, target: aws_backup_plan.bk_bad_5}
 
+  - {rule: s3_versioning_not_enabled, target: aws_s3_bucket.ver_bad_1}
+  - {rule: s3_versioning_not_enabled, target: aws_s3_bucket.ver_bad_2}
+
 must_not_report:
   - {rule: route_table_duplicate_default_route, target: aws_route.rt_ok_1}
   - {rule: route_table_duplicate_default_route, target: aws_route.rt_ok_2}
   - {rule: route_table_duplicate_default_route, target: aws_route.rt_ok_3}
+  - {rule: route_table_duplicate_default_route, target: aws_route.rt_ok_4}
 
   - {rule: subnet_missing_route_table_association, target: aws_subnet.priv_ok_1}
   - {rule: subnet_missing_route_table_association, target: aws_subnet.private_ok_2}
@@ -52,6 +58,7 @@ must_not_report:
   - {rule: vpc_peering_overlapping_cidr, target: module.peer_ok_1}
   - {rule: vpc_peering_overlapping_cidr, target: module.peer_ok_2}
   - {rule: vpc_peering_overlapping_cidr, target: module.peer_ok_3}
+  - {rule: vpc_peering_overlapping_cidr, target: aws_vpc_peering_connection.peer_ok_4}
 
   - {rule: s3_invalid_glacier_transition, target: aws_s3_bucket_lifecycle_configuration.gl_ok_1}
   - {rule: s3_invalid_glacier_transition, target: aws_s3_bucket_lifecycle_configuration.gl_ok_2}
@@ -64,3 +71,6 @@ must_not_report:
   - {rule: backup_schedule_name_mismatch, target: aws_backup_plan.bk_ok_1}
   - {rule: backup_schedule_name_mismatch, target: aws_backup_plan.bk_ok_2}
   - {rule: backup_schedule_name_mismatch, target: aws_backup_plan.bk_ok_3}
+
+  - {rule: s3_versioning_not_enabled, target: aws_s3_bucket.ver_ok_1}
+  - {rule: s3_versioning_not_enabled, target: aws_s3_bucket.ver_ok_2}

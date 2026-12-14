@@ -74,3 +74,25 @@ resource "aws_eip" "count_ok_3" {
   count  = local.enabled ? 1 : 0
   domain = "vpc"
 }
+
+resource "aws_subnet" "length_bad" {
+  count      = var.create ? 0 : 2
+  vpc_id     = aws_vpc.main.id
+  cidr_block = "10.0.9.0/24"
+}
+
+resource "aws_eip" "count_bad_6" {
+  count  = length(aws_subnet.length_bad) > 0 ? 1 : 0
+  domain = "vpc"
+}
+
+resource "aws_subnet" "length_ok" {
+  count      = 2
+  vpc_id     = aws_vpc.main.id
+  cidr_block = "10.0.10.0/24"
+}
+
+resource "aws_eip" "count_ok_4" {
+  count  = length(aws_subnet.length_ok) > 0 ? 1 : 0
+  domain = "vpc"
+}

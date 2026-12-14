@@ -277,6 +277,100 @@ _VALID_EKS_ACCESS_ENTRY_TYPES = frozenset(
     }
 )
 _VALID_DX_PRIVATE_VIF_MTUS = frozenset({"1500", "9001"})
+
+#: Engines the AWS provider accepts on a classic RDS instance. `custom-*`
+#: covers the RDS Custom variants (custom-oracle-ee, custom-sqlserver-*).
+_VALID_RDS_INSTANCE_ENGINES = frozenset(
+    {
+        "mysql",
+        "postgres",
+        "mariadb",
+        "oracle-se1",
+        "oracle-se2",
+        "oracle-se",
+        "oracle-ee",
+        "sqlserver-ee",
+        "sqlserver-se",
+        "sqlserver-ex",
+        "sqlserver-web",
+    }
+)
+
+#: Engines the AWS provider accepts on an Aurora/RDS cluster.
+_VALID_RDS_CLUSTER_ENGINES = frozenset(
+    {
+        "aurora-mysql",
+        "aurora-postgresql",
+        "aurora",
+        "mysql",
+        "postgres",
+        "neptune",
+    }
+)
+
+#: Instance-class families the AWS provider accepts (current and previous
+#: generations, so older-but-valid configurations stay silent).
+_VALID_RDS_CLASS_FAMILIES = frozenset(
+    {
+        "t2",
+        "t3",
+        "t4g",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m5d",
+        "m6i",
+        "m6id",
+        "m6in",
+        "m6gd",
+        "m7g",
+        "m7i",
+        "r3",
+        "r4",
+        "r5",
+        "r5b",
+        "r5d",
+        "r5n",
+        "r6g",
+        "r6gd",
+        "r6i",
+        "r7g",
+        "x1",
+        "x1e",
+        "x2g",
+        "x2idn",
+        "z1d",
+    }
+)
+
+#: Instance-class sizes the AWS provider accepts.
+_VALID_RDS_CLASS_SIZES = frozenset(
+    {
+        "nano",
+        "micro",
+        "small",
+        "medium",
+        "large",
+        "xlarge",
+        "metal",
+        "2xlarge",
+        "4xlarge",
+        "6xlarge",
+        "8xlarge",
+        "9xlarge",
+        "10xlarge",
+        "12xlarge",
+        "14xlarge",
+        "16xlarge",
+        "24xlarge",
+        "32xlarge",
+        "48xlarge",
+    }
+)
+
+_RDS_CLASS_SHAPE_RE = re.compile(r"^db\.([a-z0-9]+)\.([a-z0-9]+)$")
 _VAR_BOOL_DEFAULT_RE = re.compile(
     r'variable\s+"([^"]+)"\s*\{[^}]*\btype\s*=\s*bool\b[^}]*\}', re.DOTALL
 )
@@ -443,6 +537,67 @@ class InvalidAwsEnumOrTypeRule:
                                     "one local cache mode is specified"
                                 ),
                                 suggestion='Add `modes = ["LOCAL_DOCKER_LAYER_CACHE", "LOCAL_SOURCE_CACHE"]` when `type = "LOCAL"`.',
+                            )
+                        )
+
+            # 6. RDS engine names: an invented engine fails at apply time.
+            if res.type in ("aws_db_instance", "aws_rds_cluster"):
+                engine_attr = res.attributes.get("engine")
+                if engine_attr is not None and engine_attr.is_literal:
+                    engine = engine_attr.raw_value
+                    valid = (
+                        _VALID_RDS_INSTANCE_ENGINES
+                        if res.type == "aws_db_instance"
+                        else _VALID_RDS_CLUSTER_ENGINES
+                    )
+                    if engine not in valid and not engine.startswith("custom-"):
+                        findings.append(
+                            Finding(
+                                file=file_input.path,
+                                line=engine_attr.range.start.line or res.def_range.start.line,
+                                category=Category.TUTORIAL_PATTERN,
+                                rule_name="invalid_aws_enum_or_type",
+                                severity=Severity.HIGH,
+                                resource=addr,
+                                message=(
+                                    f'{addr} sets engine = "{engine}", which is not a valid '
+                                    f"engine for {res.type} — valid values are "
+                                    f"{sorted(valid)} and the `custom-*` RDS Custom variants"
+                                ),
+                                suggestion=(
+                                    "Use a documented engine (e.g. `postgres`, `mysql`, "
+                                    "`aurora-postgresql`) — verify against the provider docs."
+                                ),
+                            )
+                        )
+
+            # 7. RDS/Aurora instance classes: family and size must both exist.
+            if res.type in ("aws_db_instance", "aws_rds_cluster_instance"):
+                cls_attr = res.attributes.get("instance_class")
+                if cls_attr is not None and cls_attr.is_literal:
+                    cls = cls_attr.raw_value
+                    shape = _RDS_CLASS_SHAPE_RE.match(cls)
+                    if shape is None or (
+                        shape.group(1) not in _VALID_RDS_CLASS_FAMILIES
+                        or shape.group(2) not in _VALID_RDS_CLASS_SIZES
+                    ):
+                        findings.append(
+                            Finding(
+                                file=file_input.path,
+                                line=cls_attr.range.start.line or res.def_range.start.line,
+                                category=Category.TUTORIAL_PATTERN,
+                                rule_name="invalid_aws_enum_or_type",
+                                severity=Severity.HIGH,
+                                resource=addr,
+                                message=(
+                                    f'{addr} sets instance_class = "{cls}", which is not a '
+                                    "valid RDS/Aurora instance class — the apply fails with "
+                                    "InvalidDBInstanceClass"
+                                ),
+                                suggestion=(
+                                    "Use a documented class such as `db.t3.micro`, "
+                                    "`db.t4g.medium`, or a `db.r6g.*` class."
+                                ),
                             )
                         )
 

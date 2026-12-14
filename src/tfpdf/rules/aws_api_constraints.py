@@ -398,6 +398,7 @@ class Apigatewayv2HttpStageExecutionLoggingRule:
             }
             if not apis & http_apis:
                 continue
+            offending: list[tuple[int, str, str]] = []
             for block in resource.blocks:
                 if block.type not in ("default_route_settings", "route_settings"):
                     continue
@@ -407,18 +408,30 @@ class Apigatewayv2HttpStageExecutionLoggingRule:
                         continue
                     if attribute.raw_value in ("OFF", "false"):
                         continue
-                    findings.append(
-                        _finding(
-                            file_input,
-                            resource,
-                            attribute.range.start.line,
-                            "apigatewayv2_http_stage_execution_logging",
-                            f"{resource.address()} sets {name} in {block.type} of an HTTP API — "
-                            "execution logging exists only for WebSocket APIs, so the apply fails "
-                            "with BadRequestException",
-                            f"Remove {name}; HTTP APIs log through access_log_settings.",
+                    offending.append(
+                        (
+                            attribute.range.start.line or resource.def_range.start.line,
+                            block.type,
+                            name,
                         )
                     )
+            if not offending:
+                continue
+            offending.sort()
+            shown = " and ".join(f"`{name}` in {block_type}" for _, block_type, name in offending)
+            remedy = " and ".join(dict.fromkeys(name for _, _, name in offending))
+            findings.append(
+                _finding(
+                    file_input,
+                    resource,
+                    offending[0][0],
+                    "apigatewayv2_http_stage_execution_logging",
+                    f"{resource.address()} sets {shown} of an HTTP API — "
+                    "execution logging exists only for WebSocket APIs, so the apply fails "
+                    "with BadRequestException",
+                    f"Remove {remedy}; HTTP APIs log through access_log_settings.",
+                )
+            )
         return findings
 
 

@@ -88,3 +88,25 @@ resource "aws_codebuild_project" "enum_ok_4" {
     modes = ["LOCAL_DOCKER_LAYER_CACHE", "LOCAL_SOURCE_CACHE"]
   }
 }
+
+resource "aws_db_instance" "enum_bad_6" {
+  identifier     = "enum-bad-6"
+  engine         = "postgres-superfast"
+  instance_class = "db.t2.tiny"
+}
+
+resource "aws_rds_cluster" "enum_bad_7" {
+  cluster_identifier = "enum-bad-7"
+  engine             = "aurora-mysql-superfast"
+}
+
+resource "aws_db_instance" "enum_ok_5" {
+  identifier     = "enum-ok-5"
+  engine         = "postgres"
+  instance_class = "db.t3.micro"
+}
+
+resource "aws_rds_cluster" "enum_ok_6" {
+  cluster_identifier = "enum-ok-6"
+  engine             = "aurora-postgresql"
+}

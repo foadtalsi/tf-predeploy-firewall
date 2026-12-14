@@ -21,31 +21,50 @@ from .cross_resource import _attr_text, _module_context
 
 
 class RouteTableDuplicateDefaultRouteRule:
-    """Detect multiple `0.0.0.0/0` (or `::/0`) routes targeting the same `aws_route_table`."""
+    """Detect multiple `0.0.0.0/0` (or `::/0`) routes targeting the same `aws_route_table`.
+
+    Standalone `aws_route` resources and inline `route {}` blocks inside
+    `aws_route_table` share one route set per table, so duplicates from either
+    form collide the same way.
+    """
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         resources, sources = _module_context(file_input)
         findings: list[Finding] = []
         reported_lines: set[int] = set()
 
-        # Track single-instance routes by (route_table_expr, destination_cidr) across module.
-        routes_by_rt: dict[tuple[str, str], list[tuple[str, str, int]]] = {}
+        # Every default route in the module: (route_table_key, destination) ->
+        # [(file, address, line, inline)]. Inline and standalone entries share
+        # one key per table thanks to normalization.
+        routes_by_rt: dict[tuple[str, str], list[tuple[str, str, int, bool]]] = {}
         for res in resources:
-            if res.kind != Kind.RESOURCE or res.type != "aws_route":
+            if res.kind != Kind.RESOURCE:
                 continue
-            rt_attr = res.attributes.get("route_table_id")
-            dest_attr = res.attributes.get("destination_cidr_block") or res.attributes.get(
-                "destination_ipv6_cidr_block"
-            )
-            if rt_attr is None or dest_attr is None:
-                continue
-            dest = dest_attr.raw_value
-            if dest not in ("0.0.0.0/0", "::/0"):
-                continue
-            rt_text = _attr_text(sources, res, rt_attr).strip()
-            routes_by_rt.setdefault((rt_text, dest), []).append(
-                (res.file, res.address(), res.def_range.start.line)
-            )
+            if res.type == "aws_route_table":
+                table_key = res.address()
+                for block in res.blocks:
+                    if block.type != "route":
+                        continue
+                    dest = _inline_route_destination(block)
+                    if dest is None:
+                        continue
+                    routes_by_rt.setdefault((table_key, dest), []).append(
+                        (res.file, res.address(), block.range.start.line, True)
+                    )
+            elif res.type == "aws_route":
+                rt_attr = res.attributes.get("route_table_id")
+                dest_attr = res.attributes.get("destination_cidr_block") or res.attributes.get(
+                    "destination_ipv6_cidr_block"
+                )
+                if rt_attr is None or dest_attr is None:
+                    continue
+                dest = dest_attr.raw_value
+                if dest not in ("0.0.0.0/0", "::/0"):
+                    continue
+                rt_text = _normalize_table_key(_attr_text(sources, res, rt_attr).strip())
+                routes_by_rt.setdefault((rt_text, dest), []).append(
+                    (res.file, res.address(), res.def_range.start.line, False)
+                )
 
         for res in file_input.head_resources:
             if res.kind != Kind.RESOURCE or res.type != "aws_route":
@@ -59,7 +78,7 @@ class RouteTableDuplicateDefaultRouteRule:
             dest = dest_attr.raw_value
             if dest not in ("0.0.0.0/0", "::/0"):
                 continue
-            rt_text = _attr_text(sources, res, rt_attr).strip()
+            rt_text = _normalize_table_key(_attr_text(sources, res, rt_attr).strip())
             count_attr = res.attributes.get("count")
             addr = res.address()
 
@@ -94,32 +113,72 @@ class RouteTableDuplicateDefaultRouteRule:
                     )
                     continue
 
-            # Case B: 2+ distinct aws_route resources targeting the same RT and same default CIDR.
-            siblings = routes_by_rt.get((rt_text, dest), [])
-            if len(siblings) > 1 and res.def_range.start.line not in reported_lines:
-                first_file, first_addr, first_line = siblings[0]
-                if (file_input.path, addr, res.def_range.start.line) != (
-                    first_file,
-                    first_addr,
-                    first_line,
-                ):
-                    reported_lines.add(res.def_range.start.line)
-                    findings.append(
-                        Finding(
-                            file=file_input.path,
-                            line=res.def_range.start.line,
-                            category=Category.TUTORIAL_PATTERN,
-                            rule_name="route_table_duplicate_default_route",
-                            severity=Severity.HIGH,
-                            resource=addr,
-                            message=(
-                                f'{addr} adds a duplicate "{dest}" route to {rt_text} '
-                                f"(already defined by {first_addr} at {first_file}:{first_line})"
-                            ),
-                            suggestion="Keep a single default route per route table.",
-                        )
+        # Case B: 2+ default routes (inline blocks or standalone resources)
+        # targeting the same table and destination. Each entry past the first
+        # is reported where it is written.
+        for (table_key, dest), siblings in routes_by_rt.items():
+            if len(siblings) < 2:
+                continue
+            first_file, first_addr, first_line, first_inline = siblings[0]
+            first_origin = "inline route block" if first_inline else "standalone route"
+            for file, addr, line, inline in siblings[1:]:
+                if file != file_input.path or line in reported_lines:
+                    continue
+                reported_lines.add(line)
+                if inline == first_inline:
+                    detail = f"(already defined by {first_addr} at {first_file}:{first_line})"
+                else:
+                    origin = "inline route block" if inline else "standalone route"
+                    detail = (
+                        f"({origin}, already defined by {first_addr} at "
+                        f"{first_file}:{first_line} as {first_origin})"
                     )
+                findings.append(
+                    Finding(
+                        file=file_input.path,
+                        line=line,
+                        category=Category.TUTORIAL_PATTERN,
+                        rule_name="route_table_duplicate_default_route",
+                        severity=Severity.HIGH,
+                        resource=addr,
+                        message=(
+                            f'{addr} adds a duplicate "{dest}" route to {table_key} '
+                            f"{detail} — AWS allows only one default route per route "
+                            "table and fails with RouteAlreadyExists"
+                        ),
+                        suggestion="Keep a single default route per route table.",
+                    )
+                )
         return findings
+
+
+def _normalize_table_key(rt_text: str) -> str:
+    """Normalize a route-table reference so inline and standalone routes group together."""
+    text = rt_text.strip().strip('"')
+    _, separator, value = text.partition("=")
+    text = (value.strip() if separator else text).strip('"')
+    if text.endswith(".id"):
+        text = text[: -len(".id")]
+    return text
+
+
+def _inline_route_destination(block: NestedBlock) -> str | None:
+    """The default-route destination of an inline `route {}` block, or None.
+
+    Inline blocks spell the destination `cidr_block`, while standalone
+    `aws_route` resources spell it `destination_cidr_block`.
+    """
+    dest_attr = (
+        block.attributes.get("destination_cidr_block")
+        or block.attributes.get("destination_ipv6_cidr_block")
+        or block.attributes.get("cidr_block")
+        or block.attributes.get("ipv6_cidr_block")
+    )
+    if dest_attr is None or not dest_attr.is_literal:
+        return None
+    if dest_attr.raw_value not in ("0.0.0.0/0", "::/0"):
+        return None
+    return dest_attr.raw_value
 
 
 # --- 2. subnet_missing_route_table_association ----------------------------
@@ -190,7 +249,7 @@ _PEER_CIDR_ATTRS = ("partner_cidr", "peer_cidr", "peering_cidr", "peer_vpc_cidr"
 
 
 class VpcPeeringOverlappingCidrRule:
-    """Detect overlapping `vpc_cidr` and `partner_cidr`/`peer_cidr` values in module calls."""
+    """Detect overlapping VPC CIDRs in peering: module calls and linked `aws_vpc` pairs."""
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         findings: list[Finding] = []
@@ -232,7 +291,68 @@ class VpcPeeringOverlappingCidrRule:
                     suggestion="Use non-overlapping CIDR blocks for peered VPCs.",
                 )
             )
+
+        # Two `aws_vpc` resources linked by an `aws_vpc_peering_connection`
+        # whose CIDR blocks overlap: the classic AI copy-paste of one CIDR block.
+        findings.extend(_overlapping_peered_vpcs(file_input))
         return findings
+
+
+_VPC_REF_RE = re.compile(r"\baws_vpc\.([a-zA-Z0-9_-]+)\b")
+
+
+def _overlapping_peered_vpcs(file_input: FileInput) -> list[Finding]:
+    """Overlapping CIDRs between VPCs joined by a peering connection in this module."""
+    resources, sources = _module_context(file_input)
+    cidrs: dict[str, str] = {}
+    for res in resources:
+        if res.kind != Kind.RESOURCE or res.type != "aws_vpc":
+            continue
+        cidr_attr = res.attributes.get("cidr_block")
+        if cidr_attr is not None and cidr_attr.is_literal:
+            cidrs[res.name] = cidr_attr.raw_value
+    if len(cidrs) < 2:
+        return []
+    findings: list[Finding] = []
+    for res in file_input.head_resources:
+        if res.kind != Kind.RESOURCE or res.type != "aws_vpc_peering_connection":
+            continue
+        sides: list[str] = []
+        for attr_name in ("vpc_id", "peer_vpc_id"):
+            attr = res.attributes.get(attr_name)
+            if attr is None:
+                break
+            refs = _VPC_REF_RE.findall(_attr_text(sources, res, attr))
+            if len(refs) != 1 or refs[0] not in cidrs:
+                break
+            sides.append(cidrs[refs[0]])
+        if len(sides) != 2:
+            continue
+        try:
+            first = ipaddress.ip_network(sides[0], strict=False)
+            second = ipaddress.ip_network(sides[1], strict=False)
+        except ValueError:
+            continue
+        if first.version != second.version or not first.overlaps(second):
+            continue
+        addr = res.address()
+        findings.append(
+            Finding(
+                file=file_input.path,
+                line=res.def_range.start.line,
+                category=Category.TUTORIAL_PATTERN,
+                rule_name="vpc_peering_overlapping_cidr",
+                severity=Severity.HIGH,
+                resource=addr,
+                message=(
+                    f"{addr} peers VPCs with overlapping CIDR blocks "
+                    f'("{sides[0]}" and "{sides[1]}") — AWS rejects peering between '
+                    "overlapping CIDRs and the apply fails"
+                ),
+                suggestion="Use non-overlapping CIDR blocks for peered VPCs.",
+            )
+        )
+    return findings
 
 
 # --- 4. s3_invalid_glacier_transition -------------------------------------
@@ -313,7 +433,89 @@ class S3InvalidGlacierTransitionRule:
         return findings
 
 
-# --- 5. aurora_unsupported_instance_class ---------------------------------
+# --- 4b. s3_versioning_not_enabled ------------------------------------------
+
+_BUCKET_REF_RE = re.compile(r"\baws_s3_bucket\.([a-zA-Z0-9_-]+)\b")
+
+
+class S3VersioningNotEnabledRule:
+    """Detect `aws_s3_bucket` resources with no versioning configuration enabling
+    versioning (experimental: reports, never blocks).
+
+    Unlike `s3_versioning_suspended`, which flags a written decision, this flags
+    an omission — the AWS default is off, and an AI-generated bucket without
+    versioning loses overwritten and deleted objects permanently. Buckets that
+    only hold derived artifacts (logs, state) may still want it off, which is
+    why this stays experimental.
+    """
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        resources, sources = _module_context(file_input)
+        covered: set[str] = set()
+        literal_buckets: set[str] = set()
+        for res in resources:
+            if res.kind != Kind.RESOURCE or res.type != "aws_s3_bucket_versioning":
+                continue
+            enabled = any(
+                block.type == "versioning_configuration"
+                and (status := block.attributes.get("status")) is not None
+                and status.is_literal
+                and status.raw_value == "Enabled"
+                for block in res.blocks
+            )
+            if not enabled:
+                continue
+            bucket_attr = res.attributes.get("bucket")
+            if bucket_attr is None:
+                continue
+            attr_text = _attr_text(sources, res, bucket_attr)
+            for match in _BUCKET_REF_RE.finditer(attr_text):
+                covered.add(match.group(1))
+            if bucket_attr.is_literal and bucket_attr.raw_value:
+                literal_buckets.add(bucket_attr.raw_value)
+        findings: list[Finding] = []
+        for res in file_input.head_resources:
+            if res.kind != Kind.RESOURCE or res.type != "aws_s3_bucket":
+                continue
+            if res.name in covered:
+                continue
+            name_attr = res.attributes.get("bucket")
+            if (
+                name_attr is not None
+                and name_attr.is_literal
+                and name_attr.raw_value in literal_buckets
+            ):
+                continue
+            # A bucket whose name says it holds append-only logs or throwaway
+            # objects is more likely a deliberate no-versioning choice (versioning
+            # would double the storage bill) than an AI omission.
+            bucket_name = (
+                name_attr.raw_value if name_attr is not None and name_attr.is_literal else ""
+            )
+            if re.search(r"(logs?|tmp|temp)", f"{res.name} {bucket_name}", re.IGNORECASE):
+                continue
+            addr = res.address()
+            findings.append(
+                Finding(
+                    file=file_input.path,
+                    line=res.def_range.start.line,
+                    category=Category.MISSING_LIFECYCLE,
+                    rule_name="s3_versioning_not_enabled",
+                    severity=Severity.MEDIUM,
+                    resource=addr,
+                    message=(
+                        f"{addr} has no versioning configuration — overwritten and deleted "
+                        "objects are gone for good, including after a mistaken sync or a "
+                        "compromised key"
+                    ),
+                    suggestion=(
+                        "Add an `aws_s3_bucket_versioning` resource with "
+                        '`status = "Enabled"` for this bucket.'
+                    ),
+                )
+            )
+        return findings
+
 
 _UNSUPPORTED_AURORA_CLASS_RE = re.compile(r"^db\.(?:t2\.\w+|t3\.(?:micro|small))$", re.IGNORECASE)
 _AURORA_CLASS_MODULE_ATTRS = (

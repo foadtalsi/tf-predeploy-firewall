@@ -29,6 +29,7 @@ from ..hcl.ast import (
 )
 from ..parser import Attribute, Kind, NestedBlock, Resource
 from .base import FileInput
+from .cross_resource import _without_comments
 
 #: A reference to a managed resource: `aws_sqs_queue.orders`, optionally followed by a static
 #: instance key, `aws_sqs_queue.this["orders"]`.
@@ -85,11 +86,11 @@ class ModuleGraph:
     # --- text --------------------------------------------------------------
 
     def attribute_text(self, resource: Resource, attribute: Attribute) -> str:
-        """The `name = value` source text of an attribute."""
+        """The `name = value` source text of an attribute, comments blanked."""
         raw = self.sources.get(resource.file, b"")
         start, end = attribute.range.start.byte, attribute.range.end.byte
         if raw and 0 <= start < end <= len(raw):
-            return raw[start:end].decode("utf-8", errors="replace")
+            return _without_comments(raw[start:end].decode("utf-8", errors="replace"))
         return f"{attribute.name} = {attribute.raw_value}"
 
     def value_text(self, resource: Resource, attribute: Attribute) -> str:
@@ -102,12 +103,12 @@ class ModuleGraph:
         raw = self.sources.get(resource.file, b"")
         start, end = block.range.start.byte, block.range.end.byte
         if raw and 0 <= start < end <= len(raw):
-            return raw[start:end].decode("utf-8", errors="replace")
+            return _without_comments(raw[start:end].decode("utf-8", errors="replace"))
         return ""
 
     def resource_text(self, resource: Resource) -> str:
         """The whole source text of a block, from its header to its closing brace."""
-        text = self._texts.get(resource.file, "")
+        text = _without_comments(self._texts.get(resource.file, ""))
         start = resource.def_range.start.byte
         if not (0 <= start < len(text)):
             return ""
@@ -124,12 +125,13 @@ class ModuleGraph:
         if self._locals is None:
             self._locals = {}
             for text in self._texts.values():
-                for match in _LOCALS_BLOCK_RE.finditer(text):
-                    opening = text.find("{", match.start())
-                    closing = _matching_brace(text, opening)
+                cleaned = _without_comments(text)
+                for match in _LOCALS_BLOCK_RE.finditer(cleaned):
+                    opening = cleaned.find("{", match.start())
+                    closing = _matching_brace(cleaned, opening)
                     if closing == -1:
                         continue
-                    _read_local_assignments(text[opening + 1 : closing], self._locals)
+                    _read_local_assignments(cleaned[opening + 1 : closing], self._locals)
         return self._locals.get(name, "")
 
     # --- references ---------------------------------------------------------

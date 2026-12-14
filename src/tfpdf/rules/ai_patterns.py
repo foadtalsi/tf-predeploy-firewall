@@ -744,24 +744,101 @@ _LOCAL_ASSIGN_RE = re.compile(r"^\s*([a-zA-Z0-9_-]+)\s*=\s*(.+)$", re.MULTILINE)
 _MANAGED_RES_ATTR_RE = re.compile(
     r"\b((?:aws|azurerm|google|kubernetes|helm|cloudflare)_[a-z0-9_]+\.[a-zA-Z0-9_-]+)(?:\[[^\]]+\])?\.(?:id|arn)\b"
 )
+#: Any attribute access on a managed resource, except through a data source
+#: (data reads usually resolve at plan time; flagging those would be noise).
+_MANAGED_ANY_ATTR_RE = re.compile(
+    r"(?<!data\.)\b((?:aws|azurerm|google|kubernetes|helm|cloudflare)_[a-z0-9_]+\.[a-zA-Z0-9_-]+)(?:\[[^\]]+\])?\.([a-zA-Z0-9_-]+)\b"
+)
+
+#: Pure-output attributes: never valid inputs, so always unknown until apply
+#: when the resource is created. Kept conservative on purpose: an attribute
+#: that is sometimes configured (availability_zone, port, tags) is NOT listed,
+#: because a literally configured value is known at plan time.
+_UNKNOWN_AT_PLAN_ATTRS = frozenset(
+    {
+        "address",
+        "addresses",
+        "bucket_domain_name",
+        "bucket_regional_domain_name",
+        "canonical_hosted_zone_id",
+        "cluster_endpoint",
+        "console_url",
+        "dns_name",
+        "endpoint",
+        "endpoints",
+        "execution_arn",
+        "fqdn",
+        "hosted_zone_id",
+        "invoke_arn",
+        "invoke_url",
+        "network_interface_id",
+        "primary_network_interface_id",
+        "private_dns",
+        "private_ip",
+        "public_dns",
+        "public_ip",
+        "reader_endpoint",
+        "self_link",
+        "state",
+        "status",
+        "url",
+        "writer_endpoint",
+    }
+)
+#: A bare resource collection inside `length(...)`: `length(aws_subnet.private)`.
+_MANAGED_BARE_REF_RE = re.compile(
+    r"\b((?:aws|azurerm|google|kubernetes|helm|cloudflare)_[a-z0-9_]+\.[a-zA-Z0-9_-]+)(?:\[[^\]]+\])?\b"
+)
+_LENGTH_CALL_RE = re.compile(r"\blength\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)")
 _LOCAL_REF_RE = re.compile(r"\blocal\.([a-zA-Z0-9_-]+)\b")
 
 
+def _managed_target(resources: list[Resource], ref: str) -> Resource | None:
+    """The managed resource `type.name` points at, or None (data, missing, external)."""
+    parts = ref.split(".")
+    if len(parts) < 2:
+        return None
+    for res in resources:
+        if res.kind is Kind.RESOURCE and res.type == parts[0] and res.name == parts[1]:
+            return res
+    return None
+
+
+def _has_dynamic_cardinality(res: Resource) -> bool:
+    """Whether the resource's instance count is unknown at plan time."""
+    count_attr = res.attributes.get("count")
+    if count_attr is not None:
+        # No `count`, or a static literal, means a known cardinality.
+        return not count_attr.is_literal
+    for_each_attr = res.attributes.get("for_each")
+    if for_each_attr is not None:
+        return not for_each_attr.is_literal
+    return False
+
+
 class UnknownCountExpressionRule:
-    """Detect `count` expressions that depend on a managed resource's `.id`/`.arn` (unknown at plan)."""
+    """Detect `count` expressions that depend on values unknown at plan time.
+
+    `.id`/`.arn` references are unknown by construction. Anything else on a
+    managed resource is flagged only when provably unknown: an attribute the
+    target resource does not set literally in this module, or `length()` over
+    a resource whose own cardinality is dynamic. References through `data.`
+    sources and attributes set literally in configuration stay silent.
+    """
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         if not file_input.head_source:
             return []
         text = "\n".join(_strip_comments(file_input.head_source.decode("utf-8", errors="replace")))
-        # Collect locals whose value references a managed resource `.id` or `.arn`.
+        resources = file_input.module_resources or file_input.head_resources
+        # Collect locals whose value references an unknown-at-plan resource value.
         unknown_locals: dict[str, str] = {}
         for block_match in re.finditer(r"\blocals\s*\{([^}]*)\}", text, re.DOTALL):
             for assign in _LOCAL_ASSIGN_RE.finditer(block_match.group(1)):
                 local_name, rhs = assign.group(1), assign.group(2)
-                m = _MANAGED_RES_ATTR_RE.search(rhs)
-                if m:
-                    unknown_locals[local_name] = m.group(1)
+                tainted = _unknown_value_in(rhs, resources)
+                if tainted is not None:
+                    unknown_locals[local_name] = tainted
 
         findings: list[Finding] = []
         for res in file_input.head_resources:
@@ -771,11 +848,8 @@ class UnknownCountExpressionRule:
             if count_attr is None:
                 continue
             count_src = _attr_source(file_input.head_source, count_attr)
-            culprit: str | None = None
-            direct = _MANAGED_RES_ATTR_RE.search(count_src)
-            if direct:
-                culprit = direct.group(0)
-            else:
+            culprit: str | None = _unknown_value_in(count_src, resources)
+            if culprit is None:
                 for loc_m in _LOCAL_REF_RE.finditer(count_src):
                     if loc_m.group(1) in unknown_locals:
                         culprit = f"local.{loc_m.group(1)} ({unknown_locals[loc_m.group(1)]})"
@@ -800,6 +874,25 @@ class UnknownCountExpressionRule:
                 )
             )
         return findings
+
+
+def _unknown_value_in(expr: str, resources: list[Resource]) -> str | None:
+    """The first unknown-at-plan resource value `expr` depends on, or None."""
+    # `.id`/`.arn` are unknown by construction, wherever they appear.
+    direct = _MANAGED_RES_ATTR_RE.search(expr)
+    if direct:
+        return direct.group(0)
+    # Pure-output attributes on a managed resource: never plan-known.
+    for match in _MANAGED_ANY_ATTR_RE.finditer(expr):
+        if match.group(2) in _UNKNOWN_AT_PLAN_ATTRS:
+            return match.group(0)
+    # `length()` over a resource collection of dynamic cardinality.
+    for length_match in _LENGTH_CALL_RE.finditer(expr):
+        for ref_match in _MANAGED_BARE_REF_RE.finditer(length_match.group(1)):
+            target = _managed_target(resources, ref_match.group(1))
+            if target is not None and _has_dynamic_cardinality(target):
+                return f"length({ref_match.group(1)})"
+    return None
 
 
 # --- 12. one_on_for_each_map_without_distinct -----------------------------

@@ -15,6 +15,12 @@ from ..schema import KnowledgeBase
 from .ai_patterns import _line_of_offset, _resource_at_line, _strip_comments
 from .base import FileInput
 from .cross_resource import _attr_text, _module_context
+from .known_aws import (
+    DATA_ONLY_AWS_TYPES,
+    KNOWN_AWS_MANAGED_POLICIES,
+    KNOWN_AWS_RESOURCE_TYPES,
+    closest_known,
+)
 
 # --- 1. hallucinated_resource_type ----------------------------------------
 
@@ -51,6 +57,60 @@ _HALLUCINATED_REF_RE = re.compile(
 )
 
 
+def _resembling_known_type(unknown: str) -> str | None:
+    """A documented type `unknown` closely resembles, or None.
+
+    Only called for `aws_*` types absent from the documented referential, so a
+    provider release newer than the snapshot cannot produce a finding unless the
+    new type also looks like a typo or an affixed variant of a known one.
+    """
+    suggestion = closest_known(unknown, KNOWN_AWS_RESOURCE_TYPES, 3)
+    if suggestion is not None:
+        return suggestion
+    # An affixed variant of a known type: `aws_s3_bucket_secure`,
+    # `aws_db_instance_v2`. Real new types rarely extend a known name by a few
+    # characters, while invented ones do it constantly.
+    for known in KNOWN_AWS_RESOURCE_TYPES:
+        if (
+            len(known) < len(unknown)
+            and unknown.startswith(known + "_")
+            and len(unknown) - len(known) <= 9
+        ):
+            return known
+        if (
+            len(unknown) < len(known)
+            and known.startswith(unknown + "_")
+            and len(known) - len(unknown) <= 10
+        ):
+            return known
+    return None
+
+
+def _guidance_for_unknown_type(res_type: str) -> str | None:
+    """Explain an undocumented `aws_*` type, or None when it looks genuine.
+
+    Types the provider documents are never questioned. A type documented only
+    as a data source is an AI error when used as a managed resource. Retired
+    service families (WAF Classic) are owned by their own rule. Anything else
+    is reported only when it resembles a documented type, so an
+    unfamiliar-but-real type stays silent.
+    """
+    if res_type in KNOWN_AWS_RESOURCE_TYPES:
+        return None
+    if res_type in DATA_ONLY_AWS_TYPES:
+        return 'is a data source only — declare `data "' + res_type + '"` instead of `resource`'
+    if res_type.startswith(("aws_waf_", "aws_wafregional_")):
+        # Retired, not hallucinated: deprecated_waf_classic reports these.
+        return None
+    resembling = _resembling_known_type(res_type)
+    if resembling is None:
+        return None
+    return (
+        f"is not a documented AWS provider type — did you mean `{resembling}`? "
+        "verify against the provider docs"
+    )
+
+
 class HallucinatedResourceTypeRule:
     """Detect non-existent or data-only AWS resource types frequently hallucinated by LLMs."""
 
@@ -61,6 +121,8 @@ class HallucinatedResourceTypeRule:
             if res.kind != Kind.RESOURCE:
                 continue
             guidance = _HALLUCINATED_RESOURCE_TYPES.get(res.type)
+            if guidance is None and res.type.startswith("aws_"):
+                guidance = _guidance_for_unknown_type(res.type)
             if guidance is None:
                 continue
             addr = res.address()
@@ -436,15 +498,20 @@ class IamExampleAccountIdRule:
 # --- 9. iam_unknown_aws_managed_policy ------------------------------------
 
 #: Frequently hallucinated AWS managed policy names -> real AWS managed policy name.
+#: Every key must be a name the provider never ships: a wrong entry here would
+#: flag a real policy, while a missing entry only means "no finding".
 _HALLUCINATED_AWS_MANAGED_POLICIES: dict[str, str] = {
     "AmazonEKNodePolicy": "AmazonEKSWorkerNodePolicy",
     "AmazonEKSNodePolicy": "AmazonEKSWorkerNodePolicy",
     "AmazonEKSClusterAdminPolicy": "AmazonEKSClusterPolicy",
     "AmazonECSTaskExecutionPolicy": "service-role/AmazonECSTaskExecutionRolePolicy",
+    "AmazonECSTaskExecutionRolePolicy": "service-role/AmazonECSTaskExecutionRolePolicy",
     "AmazonS3ReadOnly": "AmazonS3ReadOnlyAccess",
     "AmazonS3Full": "AmazonS3FullAccess",
     "AmazonEC2Full": "AmazonEC2FullAccess",
     "AWSLambdaExecutionRole": "service-role/AWSLambdaBasicExecutionRole",
+    "AWSLambdaBasicExecutionRole": "service-role/AWSLambdaBasicExecutionRole",
+    "AmazonECSFullAccess": "AmazonECS_FullAccess",
     "CloudWatchLogsFull": "CloudWatchLogsFullAccess",
 }
 
@@ -465,7 +532,20 @@ class IamUnknownAwsManagedPolicyRule:
         findings: list[Finding] = []
         for match in _AWS_MANAGED_POLICY_RE.finditer(cleaned):
             pol_name = match.group(1)
+            # `service-role/` is part of the real ARN for service-linked role
+            # policies: a documented name used with its prefix is correct, not
+            # a hallucination missing it.
+            if (
+                "service-role/" in match.group(0)
+                and f"service-role/{pol_name}" in KNOWN_AWS_MANAGED_POLICIES
+            ):
+                continue
             real = _HALLUCINATED_AWS_MANAGED_POLICIES.get(pol_name)
+            if real is None and pol_name not in KNOWN_AWS_MANAGED_POLICIES:
+                # Not a documented policy and not a known hallucination: suggest
+                # only within a typo distance, so an unfamiliar-but-real policy
+                # stays silent.
+                real = closest_known(pol_name, KNOWN_AWS_MANAGED_POLICIES, 2)
             if real is None:
                 continue
             line = _line_of_offset(cleaned, match.start())

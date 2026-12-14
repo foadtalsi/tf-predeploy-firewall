@@ -10,6 +10,9 @@ expect:
   - {rule: hallucinated_resource_type, target: aws_dynamodb_table_artifact.hal_bad_3}
   - {rule: hallucinated_resource_type, target: aws_eks_cluster_auth.hal_bad_4}
   - {rule: hallucinated_resource_type, target: aws_subnet_group.hal_bad_5}
+  - {rule: hallucinated_resource_type, target: aws_db_instnace.hal_bad_6}
+  - {rule: hallucinated_resource_type, target: aws_s3_bucket_secure.hal_bad_7}
+  - {rule: hallucinated_resource_type, target: aws_region.hal_bad_8}
 
   - {rule: duplicate_block_declaration, target: terraform.backend}
   - {rule: duplicate_block_declaration, target: var.dup_var_1}
@@ -58,6 +61,7 @@ expect:
   - {rule: iam_unknown_aws_managed_policy, target: aws_iam_role_policy_attachment.pol_bad_3}
   - {rule: iam_unknown_aws_managed_policy, target: aws_iam_role_policy_attachment.pol_bad_4}
   - {rule: iam_unknown_aws_managed_policy, target: aws_iam_role_policy_attachment.pol_bad_5}
+  - {rule: iam_unknown_aws_managed_policy, target: aws_iam_role_policy_attachment.pol_bad_6}
 
   - {rule: api_gateway_no_auth, target: aws_api_gateway_method.apigw_bad_1}
   - {rule: api_gateway_no_auth, target: aws_api_gateway_method.apigw_bad_2}
@@ -81,6 +85,7 @@ must_not_report:
   - {rule: hallucinated_resource_type, target: aws_cloudwatch_metric_alarm.hal_ok_1}
   - {rule: hallucinated_resource_type, target: aws_cloudwatch_event_rule.hal_ok_2}
   - {rule: hallucinated_resource_type, target: data.aws_eks_cluster_auth.hal_ok_3}
+  - {rule: hallucinated_resource_type, target: aws_backup_plan.hal_ok_4}
 
   - {rule: duplicate_block_declaration, target: var.unique_var_1}
   - {rule: duplicate_block_declaration, target: var.unique_var_2}
@@ -113,6 +118,7 @@ must_not_report:
   - {rule: iam_unknown_aws_managed_policy, target: aws_iam_role_policy_attachment.pol_ok_1}
   - {rule: iam_unknown_aws_managed_policy, target: aws_iam_role_policy_attachment.pol_ok_2}
   - {rule: iam_unknown_aws_managed_policy, target: aws_iam_role_policy_attachment.pol_ok_3}
+  - {rule: iam_unknown_aws_managed_policy, target: aws_iam_role_policy_attachment.pol_ok_4}
 
   - {rule: api_gateway_no_auth, target: aws_api_gateway_method.apigw_ok_1}
   - {rule: api_gateway_no_auth, target: aws_api_gateway_method.apigw_ok_2}

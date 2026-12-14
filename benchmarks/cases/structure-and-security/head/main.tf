@@ -6,9 +6,20 @@ resource "aws_dynamodb_table_artifact" "hal_bad_3" { name = "c" }
 resource "aws_eks_cluster_auth" "hal_bad_4" { name = "d" }
 resource "aws_subnet_group" "hal_bad_5" { name = "e" }
 
+resource "aws_db_instnace" "hal_bad_6" {
+  identifier = "typo"
+}
+resource "aws_s3_bucket_secure" "hal_bad_7" {
+  bucket = "affixed"
+}
+resource "aws_region" "hal_bad_8" {
+  name = "data-only-used-as-resource"
+}
+
 resource "aws_cloudwatch_metric_alarm" "hal_ok_1" { alarm_name = "a" }
 resource "aws_cloudwatch_event_rule" "hal_ok_2" { name = "b" }
 data "aws_eks_cluster_auth" "hal_ok_3" { name = "c" }
+resource "aws_backup_plan" "hal_ok_4" { name = "documented-but-unpacked" }
 
 # --- 2. duplicate_block_declaration (5 positives + 3 near misses in base.tf) ---
 
@@ -191,6 +202,10 @@ resource "aws_iam_role_policy_attachment" "pol_bad_5" {
   role       = "r5"
   policy_arn = "arn:aws:iam::aws:policy/AmazonECSTaskExecutionPolicy"
 }
+resource "aws_iam_role_policy_attachment" "pol_bad_6" {
+  role       = "r6"
+  policy_arn = "arn:aws:iam::aws:policy/AdministartorAccess"
+}
 
 resource "aws_iam_role_policy_attachment" "pol_ok_1" {
   role       = "r1"
@@ -203,6 +218,10 @@ resource "aws_iam_role_policy_attachment" "pol_ok_2" {
 resource "aws_iam_role_policy_attachment" "pol_ok_3" {
   role       = "r3"
   policy_arn = "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"
+}
+resource "aws_iam_role_policy_attachment" "pol_ok_4" {
+  role       = "r4"
+  policy_arn = "arn:aws:iam::aws:policy/AmazonVPCFullAccess"
 }
 
 # --- 10. api_gateway_no_auth (5 positives + 3 near misses) ---
