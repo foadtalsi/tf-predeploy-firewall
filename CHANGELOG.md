@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| v1.12.0 | 2026-12-15 | 31 new rules for AI-written AWS Terraform: apply failures, wiring that drops events, wider access, typo-aware hallucination checks (100% precision/recall) |
 | v1.11.0 | 2026-12-08 | 18 new structural, hallucinated-resource, IAM/OIDC/API Gateway, WAF Classic, and logical networking/S3/Aurora/Backup rules (100% precision/recall) |
 | v1.10.0 | 2026-12-07 | 19 new AI-generated Terraform bug, cross-resource graph, and schema constraint (`deprecated`/`ConflictsWith`) rules (100% precision/recall benchmark) |
 | v1.9.4 | 2026-12-07 | Official MCP Registry publication via public `ghcr.io` OCI image (`io.modelcontextprotocol.server.name` label) |
@@ -26,7 +27,25 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 ## [Unreleased]
 
+## [v1.12.0] — 2026-12-15
+
 ### Added
+
+- Seven rules for AI-written AWS and HCL that applies and then fails, each in the
+  benchmark (100% precision and recall):
+  - `hallucinated_exported_attribute` (`high`): references, such as in `outputs.tf`, to
+    attributes an AWS resource does not export.
+  - `hallucinated_iam_condition_or_sso_lockout` (`high`): invented IAM condition keys,
+    IAM Identity Center MFA settings that lock users out, and malformed EC2 AMI ARNs.
+  - `static_name_with_create_before_destroy` (`high`): a fixed `name` combined with
+    `create_before_destroy = true`, which fails because both copies need the name at once.
+  - `vpc_endpoint_service_missing_type` (`high`): `data.aws_vpc_endpoint_service` looked up by
+    `service` without `service_type`, which matches several services.
+  - `unsupported_resource_association` (`high`): associations the AWS API always rejects.
+  - `s3_replication_missing_kms_criteria` (`high`): replication of KMS-encrypted objects
+    without `source_selection_criteria`, which skips them.
+  - `one_on_for_each_map_without_distinct` (`high`): `one(values({ for ... }))` over a
+    `for_each` resource without `distinct()`, which fails as soon as there are two.
 
 - Training corpus `training-terraform/` (114 findings, 78 rules, 0 on the clean
   reference file): AI-typical Terraform — open security groups, hardcoded secrets,
@@ -55,15 +74,6 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 - Text slices searched for references, actions and ARNs are now comment-blind, so a
   comment can neither grant access nor reference a resource.
 
-### Fixed
-
-- `apigatewayv2_http_stage_execution_logging` emits one finding per stage instead of
-  one per attribute.
-- `hardcoded_credential` ignores values shorter than 4 characters (`password = "x"`
-  no longer reports at critical severity).
-
-### Added
-
 - 20 AWS rules found missing on an AI-written AWS configuration, each measured on five
   positives and at least three near misses in the benchmark (100% precision and recall):
   - Apply failures the provider schema does not express: `rds_static_parameter_applied_immediately`,
@@ -83,6 +93,11 @@ release; see the [usage guide](docs/usage.md) for current behavior.
   `each.value.field`, the shape most generated configurations use.
 
 ### Fixed
+
+- `apigatewayv2_http_stage_execution_logging` emits one finding per stage instead of
+  one per attribute.
+- `hardcoded_credential` ignores values shorter than 4 characters (`password = "x"`
+  no longer reports at critical severity).
 
 - `conflicting_arguments` no longer treats `final_snapshot_identifier` and
   `skip_final_snapshot` as exclusive: the provider accepts both, and the rule blocked every
