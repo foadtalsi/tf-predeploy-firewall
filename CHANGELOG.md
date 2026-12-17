@@ -338,7 +338,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
   `scan_terraform`: it scans a repository's uncommitted, staged or full Terraform, or file
   contents passed in the call with their previous version, and returns the findings, their
   suggested fixes and the block verdict. Standard library only, over stdio. Setup for Claude
-  Code, Cursor and Codex is in `docs/coding-agents.md`.
+  Code, Codex and OpenCode is in `docs/coding-agents.md`.
 - `--autofix-region eu` runs the hosted auto-fix through Bedrock's EU inference profile, so
   the files sent for correction stay in the EU. `us` stays the default.
 - `--autofix-endpoint` and `--autofix-model` request corrections from your own
