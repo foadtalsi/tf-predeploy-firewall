@@ -26,7 +26,7 @@ cd /path/to/your/terraform-repository
 tf-predeploy-firewall --full-repo-scan
 ```
 
-Coding agents (Claude Code, Cursor, Codex and others) can check their own Terraform before
+Coding agents (Claude Code, Codex, OpenCode and others) can check their own Terraform before
 opening a pull request through the bundled MCP server, `tf-predeploy-firewall-mcp`; see
 [Checking Terraform written by coding agents](docs/coding-agents.md).
 

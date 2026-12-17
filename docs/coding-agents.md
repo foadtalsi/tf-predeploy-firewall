@@ -63,38 +63,17 @@ to this repository. Fix every finding at or above the block threshold, or explai
 request why it is intended. Never remove a `prevent_destroy` to make a finding go away.
 ```
 
-## Cursor
+## OpenAI Codex
 
-Add the server in `.cursor/mcp.json` at the repository root (or `~/.cursor/mcp.json` for every
-project):
+Add the server with one command; it is written to `~/.codex/config.toml`, which the Codex CLI,
+desktop app and IDE extension share:
 
-```json
-{
-  "mcpServers": {
-    "tf-predeploy-firewall": {
-      "command": "tf-predeploy-firewall-mcp",
-      "env": { "TFPDF_LICENSE_KEY": "${env:TFPDF_LICENSE_KEY}" }
-    }
-  }
-}
+```sh
+codex mcp add tf-predeploy-firewall --env TFPDF_LICENSE_KEY=your-api-key -- tf-predeploy-firewall-mcp
 ```
 
-and the instruction in a project rule, such as `.cursor/rules/terraform.mdc`:
-
-```markdown
----
-description: Check Terraform changes before proposing them
-globs: ["**/*.tf"]
-alwaysApply: false
----
-Before proposing a change to Terraform, call `scan_terraform` with `repo_dir` set to the
-workspace root. Fix every finding at or above the block threshold, or explain why it is
-intended.
-```
-
-## OpenAI Codex CLI
-
-Add the server to `~/.codex/config.toml`:
+Leave out `--env` to scan with the embedded packs. The resulting entry, if you prefer to write
+it yourself:
 
 ```toml
 [mcp_servers.tf-predeploy-firewall]
@@ -109,6 +88,34 @@ and the instruction to the repository's `AGENTS.md`:
 Before proposing any change to `.tf` files, call the `scan_terraform` tool with `repo_dir` set
 to this repository, and fix every finding at or above the block threshold.
 ```
+
+## OpenCode
+
+Add the server to the project's configuration (add `--global` for every project):
+
+```sh
+opencode mcp add tf-predeploy-firewall -- tf-predeploy-firewall-mcp
+```
+
+The resulting entry in `opencode.jsonc`:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "tf-predeploy-firewall": {
+        "type": "local",
+        "command": ["tf-predeploy-firewall-mcp"]
+      }
+    }
+  }
+}
+```
+
+OpenCode reads the same `AGENTS.md` instruction as Codex. To use a license key, pass
+`TFPDF_LICENSE_KEY` to the server as OpenCode's MCP documentation describes for environment
+variables.
 
 Configuration formats of these agents change between versions; if a key above is not
 recognised, check the agent's own MCP documentation. The server side does not change: it is a
