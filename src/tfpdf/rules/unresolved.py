@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 
 from .. import cloudname
+from ..hcl import to_string
 from ..parser import Attribute, Resource
 from ..report.finding import Category, Finding, Severity
 from ..ruledef import Pack
@@ -18,6 +19,7 @@ from ..ruledef import Rule as RuleSpec
 from ..schema import KnowledgeBase
 from .base import FileInput
 from .declarative import all_nested_blocks, matches_resource
+from .outcomes import SETTABLE_REFERENCE_ROOTS, element_outcomes
 
 #: The categories whose rules judge an explicitly written setting. Credential and tutorial rules
 #: are left out on purpose: `password = var.db_password` is the correct way to write a password,
@@ -32,11 +34,6 @@ GUARD_CATEGORIES = frozenset(
     }
 )
 
-#: Reference roots whose value a person sets or chooses, so an unevaluated guard built from one
-#: of them may well hold the unsafe value. Any other root is another resource, a data source or a
-#: module output: a value the provider computes at apply time, such as an account id or a
-#: service account's member string, never the literal a guard rule looks for.
-SETTABLE_REFERENCE_ROOTS = frozenset({"var", "local", "each", "count", "terraform"})
 
 #: Long expressions are shortened in the message; the line number points at the full text.
 _MAX_EXPRESSION_LENGTH = 60
@@ -73,17 +70,20 @@ def expression_text(source: bytes, attribute: Attribute) -> str:
 class UnresolvedGuardRule:
     """Report each guard attribute whose value is not statically known, once per attribute."""
 
-    __slots__ = ("guards", "severity")
+    __slots__ = ("_guards_by_id", "guards", "severity")
 
     def __init__(self, spec: RuleSpec, guards: list[RuleSpec]) -> None:
         self.severity = Severity(spec.severity)
         self.guards = guards
+        self._guards_by_id = {guard.id: guard for guard in guards}
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         findings: list[Finding] = []
         for resource in file_input.head_resources:
             for name, attribute, guard_ids in self._unresolved_guards(resource):
                 if _is_computed_by_the_provider(file_input.head_source, attribute):
+                    continue
+                if self._every_outcome_is_safe(file_input, attribute, guard_ids):
                     continue
                 if guard_ids == ["iam_document_wildcard_principal"] and (
                     _is_arn_template_list(file_input.head_source, attribute)
@@ -108,6 +108,32 @@ class UnresolvedGuardRule:
                     )
                 )
         return findings
+
+    def _every_outcome_is_safe(
+        self, file_input: FileInput, attribute: Attribute, guard_ids: list[str]
+    ) -> bool:
+        """Tell whether every value the expression can take is readable and none of them is one
+        a guard looks for: a conditional on a variable default, `try()` or `coalesce()` whose
+        branches are literals, variable defaults or values the provider computes.
+        """
+        if attribute.expression is None:
+            return False
+        local_expressions = getattr(file_input.scope, "local_expressions", {})
+        outcomes = element_outcomes(attribute.expression, file_input.scope, local_expressions)
+        if not outcomes or any(outcome.unreadable for outcome in outcomes):
+            return False
+        for outcome in outcomes:
+            if outcome.value is None:
+                continue  # computed by the provider: never a literal a guard looks for
+            text, ok = to_string(outcome.value)
+            if not ok:
+                return False
+            for guard_id in guard_ids:
+                match = self._guards_by_id[guard_id].match
+                assert match is not None and match.value_re is not None
+                if match.value_re.search(text):
+                    return False
+        return True
 
     def _unresolved_guards(self, resource: Resource) -> list[tuple[str, Attribute, list[str]]]:
         """Return each non-literal attribute a guard rule would have judged, with those rules."""

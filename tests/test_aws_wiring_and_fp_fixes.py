@@ -152,7 +152,9 @@ resource "aws_dynamodb_table" "orders" {
     assert "set per environment" in finding.message
 
 
-def test_missing_prevent_destroy_on_queues_and_short_log_groups_is_low(tmp_path: Path) -> None:
+def test_queues_and_log_groups_need_no_prevent_destroy(tmp_path: Path) -> None:
+    """A queue is recreated empty and a log group's retention already decides how long its
+    events matter: neither is asked for prevent_destroy (training scenario 1 review)."""
     findings = _scan(
         {
             "main.tf": """
@@ -171,14 +173,7 @@ resource "aws_cloudwatch_log_group" "audit" {
         },
         tmp_path,
     )
-    severities = {
-        finding.resource: finding.severity for finding in _by_rule(findings, "missing_lifecycle")
-    }
-    assert severities == {
-        "aws_sqs_queue.jobs": Severity.LOW,
-        "aws_cloudwatch_log_group.short": Severity.LOW,
-        "aws_cloudwatch_log_group.audit": Severity.MEDIUM,
-    }
+    assert not _by_rule(findings, "missing_lifecycle")
 
 
 # --- references through locals -------------------------------------------------

@@ -128,9 +128,58 @@ def _resource_text(sources: dict[str, bytes], res: Resource) -> str:
 _ECS_SECRETS_BLOCK_RE = re.compile(r'"?secrets"?\s*[:=]\s*\[', re.IGNORECASE)
 _IAM_ROLE_REF_RE = re.compile(r"\baws_iam_role\.([a-zA-Z0-9_-]+)\b")
 _SECRETS_ACTION_RE = re.compile(
-    r"secretsmanager:(?:GetSecretValue|\*)|ssm:(?:GetParameters|GetParameter|\*)",
+    r"secretsmanager:(?:GetSecretValue|Get\*|\*)|ssm:(?:GetParameters|GetParameter|Get\*|\*)",
     re.IGNORECASE,
 )
+#: AWS managed policies that include secretsmanager:GetSecretValue.
+_MANAGED_POLICIES_READING_SECRETS = ("SecretsManagerReadWrite", "AdministratorAccess")
+#: A policy written elsewhere in the module and pulled in by reference: the `.json` of an
+#: aws_iam_policy_document data source, or the ARN of a customer managed aws_iam_policy.
+_POLICY_REFERENCE_RE = re.compile(
+    r"\b(data\.aws_iam_policy_document|aws_iam_policy)\.([a-zA-Z0-9_-]+)\b"
+)
+
+
+def _role_reference_re(role_name: str) -> re.Pattern[str]:
+    """Match a reference to exactly this role, not to a role whose name merely starts with it."""
+    return re.compile(r"\baws_iam_role\." + re.escape(role_name) + r"(?![a-zA-Z0-9_-])")
+
+
+def _policy_text_with_references(
+    text: str,
+    resources: list[Resource],
+    sources: dict[str, bytes],
+    visited: set[str] | None = None,
+) -> str:
+    """Return `text` followed by the text of every policy it references, recursively.
+
+    A role policy is rarely written inline: `policy = data.aws_iam_policy_document.x.json` is the
+    canonical form, and a policy document can itself merge others through
+    `source_policy_documents`. Following those references is what lets the statements be read.
+    """
+    visited = visited if visited is not None else set()
+    parts = [text]
+    for match in _POLICY_REFERENCE_RE.finditer(text):
+        address = f"{match.group(1)}.{match.group(2)}"
+        if address in visited:
+            continue
+        visited.add(address)
+        kind = Kind.DATA if match.group(1).startswith("data.") else Kind.RESOURCE
+        policy_type = match.group(1).removeprefix("data.")
+        for res in resources:
+            if res.kind == kind and res.type == policy_type and res.name == match.group(2):
+                parts.append(
+                    _policy_text_with_references(
+                        _resource_text(sources, res), resources, sources, visited
+                    )
+                )
+    return "\n".join(parts)
+
+
+def _grants_secrets_read(text: str) -> bool:
+    return bool(_SECRETS_ACTION_RE.search(text)) or any(
+        name in text for name in _MANAGED_POLICIES_READING_SECRETS
+    )
 
 
 def _role_grants_secrets_access(
@@ -138,42 +187,34 @@ def _role_grants_secrets_access(
     resources: list[Resource],
     sources: dict[str, bytes],
 ) -> bool:
-    """Check whether `aws_iam_role.<role_name>` has any inline or attached policy allowing secrets read."""
-    role_ref = f"aws_iam_role.{role_name}"
-    attached_policy_names: set[str] = set()
+    """Check whether `aws_iam_role.<role_name>` has any inline or attached policy allowing secrets
+    read: inline in the role, through aws_iam_role_policy, aws_iam_role_policy_attachment or
+    aws_iam_policy_attachment, written literally, with jsonencode(), or in an
+    aws_iam_policy_document the policy references.
+    """
+    role_reference = _role_reference_re(role_name)
 
     for res in resources:
         if res.kind != Kind.RESOURCE:
             continue
         if res.type == "aws_iam_role" and res.name == role_name:
-            if _SECRETS_ACTION_RE.search(_resource_text(sources, res)):
-                return True
-        elif res.type == "aws_iam_role_policy":
+            # inline_policy blocks and managed_policy_arns live in the role itself.
+            text = _resource_text(sources, res)
+        elif res.type in ("aws_iam_role_policy", "aws_iam_role_policy_attachment"):
             role_attr = res.attributes.get("role")
-            if (
-                role_attr
-                and role_ref in _attr_text(sources, res, role_attr)
-                and _SECRETS_ACTION_RE.search(_resource_text(sources, res))
+            if role_attr is None or not role_reference.search(_attr_text(sources, res, role_attr)):
+                continue
+            text = _resource_text(sources, res)
+        elif res.type == "aws_iam_policy_attachment":
+            roles_attr = res.attributes.get("roles")
+            if roles_attr is None or not role_reference.search(
+                _attr_text(sources, res, roles_attr)
             ):
-                return True
-        elif res.type == "aws_iam_role_policy_attachment":
-            role_attr = res.attributes.get("role")
-            pol_attr = res.attributes.get("policy_arn")
-            if role_attr and role_ref in _attr_text(sources, res, role_attr) and pol_attr:
-                pol_text = _attr_text(sources, res, pol_attr)
-                # Managed AWS policy for SecretsManagerReadWrite or AdministratorAccess.
-                if "SecretsManagerReadWrite" in pol_text or "AdministratorAccess" in pol_text:
-                    return True
-                for m in re.finditer(r"\baws_iam_policy\.([a-zA-Z0-9_-]+)\b", pol_text):
-                    attached_policy_names.add(m.group(1))
-
-    for res in resources:
-        if (
-            res.kind == Kind.RESOURCE
-            and res.type == "aws_iam_policy"
-            and res.name in attached_policy_names
-            and _SECRETS_ACTION_RE.search(_resource_text(sources, res))
-        ):
+                continue
+            text = _resource_text(sources, res)
+        else:
+            continue
+        if _grants_secrets_read(_policy_text_with_references(text, resources, sources)):
             return True
 
     return False

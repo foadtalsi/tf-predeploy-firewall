@@ -137,12 +137,23 @@ def test_missing_lifecycle_is_low_when_deletion_protection_is_on(kb: KnowledgeBa
     source = """resource "aws_db_instance" "orders" {
   identifier          = "orders"
   deletion_protection = true
+  skip_final_snapshot = true
 }
 """
     [finding] = _findings_of(kb, source, "missing_lifecycle")
 
     assert finding.severity == Severity.LOW
     assert "deletion_protection = true" in finding.message
+
+
+def test_missing_lifecycle_is_dropped_when_protected_and_snapshotted(kb: KnowledgeBase) -> None:
+    """Deletion protection plus a final snapshot already make a destroy refused or recoverable."""
+    source = """resource "aws_db_instance" "orders" {
+  identifier          = "orders"
+  deletion_protection = true
+}
+"""
+    assert not _findings_of(kb, source, "missing_lifecycle")
 
 
 def test_contextual_severity_can_be_turned_off(kb: KnowledgeBase) -> None:

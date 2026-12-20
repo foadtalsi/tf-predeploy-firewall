@@ -29,11 +29,19 @@ class Scope(EvalContext):
     reader has to change. A default needs no origin: it sits next to the declaration.
     """
 
-    __slots__ = ("origins",)
+    __slots__ = ("local_expressions", "origins")
 
-    def __init__(self, variables: dict[str, Value], origins: dict[str, str]) -> None:
+    def __init__(
+        self,
+        variables: dict[str, Value],
+        origins: dict[str, str],
+        local_expressions: dict[str, hcl.Expression] | None = None,
+    ) -> None:
         super().__init__(variables)
         self.origins = origins
+        #: Every local's expression, including those that did not evaluate, so an analysis can
+        #: follow `local.x` into the branches of a conditional the evaluator refused.
+        self.local_expressions: dict[str, hcl.Expression] = local_expressions or {}
 
 
 #: The variable files Terraform reads without a `-var-file` flag, in a root module only.
@@ -150,14 +158,14 @@ def build_scope(
 
     locals_ = _evaluate_locals(local_expressions, variables)
 
-    if not locals_ and not variables:
+    if not locals_ and not variables and not local_expressions:
         return None
     context_variables: dict[str, Value] = {}
     if locals_:
         context_variables["local"] = hcl.object_val(locals_)
     if variables:
         context_variables["var"] = hcl.object_val(variables)
-    return Scope(context_variables, origins)
+    return Scope(context_variables, origins, local_expressions)
 
 
 def _evaluate_locals(

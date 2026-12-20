@@ -24,7 +24,7 @@ from ..schema import KnowledgeBase
 from . import incomplete
 from .base import FileInput, Rule, RunOptions
 from .changedattrs import ChangedAttrKey, changed_attrs_for_resource
-from .context import adjust_for_resource_context
+from .context import adjust_for_resource_context, drop_web_ingress_of_public_load_balancers
 from .declarative import nested_blocks_with_enclosing
 from .fix import validate_fix
 from .unresolved import GUARD_CATEGORIES
@@ -421,6 +421,9 @@ def run(
     first_unchecked_location: tuple[str, int] | None = None
     #: (file, address) -> head resource, for the adjustments that read a finding's surroundings.
     resources_by_key: dict[tuple[str, str], Resource] = {}
+    #: file -> the resources and sources of its whole module directory, for the adjustments
+    #: that follow references across files.
+    module_resources_by_file: dict[str, tuple[list[Resource], dict[str, bytes]]] = {}
     partial_objects: list[str] = []
 
     covered_providers = (
@@ -479,6 +482,10 @@ def run(
         module_resources, module_sources = scopes.directory_resources(
             changed_file.path, changed_file.head_content
         )
+        module_resources_by_file[changed_file.path] = (
+            module_resources or head_resources,
+            module_sources or {changed_file.path: changed_file.head_content},
+        )
         file_input = FileInput(
             path=changed_file.path,
             head_resources=head_resources,
@@ -488,6 +495,7 @@ def run(
             module_resources=module_resources,
             module_sources=module_sources,
             repo_dir=scopes.repo_dir,
+            scope=scope,
         )
         file_findings: list[Finding] = []
         for rule in ruleset:
@@ -550,6 +558,9 @@ def run(
     )
 
     if options.contextual_severity:
+        findings = drop_web_ingress_of_public_load_balancers(
+            findings, resources_by_key, module_resources_by_file
+        )
         adjust_for_resource_context(findings, resources_by_key)
 
     notes = drop_findings_the_pinned_provider_contradicts(
@@ -652,6 +663,7 @@ def findings_through_module_calls(
             head_source=file_input.head_source,
             base_resources=file_input.base_resources,
             base_source=file_input.base_source,
+            scope=scope,
         )
         for rule in ruleset:
             for finding in rule.check(call_input, knowledge_base):
@@ -725,10 +737,9 @@ def findings_in_called_modules(
         if not calls:
             continue
         for module_path, source in scopes.module_files(directory).items():
+            module_scope = scopes.for_file(module_path, source)
             try:
-                resources = parse_file_with_context(
-                    module_path, source, scopes.for_file(module_path, source)
-                )
+                resources = parse_file_with_context(module_path, source, module_scope)
             except (HCLParseError, RecursionError):
                 continue
             file_input = FileInput(
@@ -737,6 +748,7 @@ def findings_in_called_modules(
                 head_source=source,
                 base_resources={resource.address(): resource for resource in resources},
                 base_source=source,
+                scope=module_scope,
             )
             own_findings: list[Finding] = []
             for rule in ruleset:
@@ -764,9 +776,10 @@ def note_for_types_without_schema(unchecked_resources_by_type: dict[str, int]) -
     shown = ", ".join(listed[:10]) + (f" and {len(listed) - 10} more" if len(listed) > 10 else "")
     return (
         f"{resource_count} resource(s) of {len(listed)} type(s) are not in the loaded schema "
-        f"packs ({shown}): they were checked for credentials, open CIDRs and your custom rules, "
-        "but NOT for unknown arguments or ForceNew changes. A license key loads the full "
-        "provider schema."
+        f"packs ({shown}): every rule that does not need a schema ran on them (credentials, "
+        "open CIDRs, security and wiring checks, your custom rules), but they were NOT checked "
+        "for unknown arguments or ForceNew changes. A license key loads the full provider "
+        "schema."
     )
 
 

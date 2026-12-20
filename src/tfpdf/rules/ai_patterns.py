@@ -380,13 +380,45 @@ class InvalidPublicEcrUrlRule:
 # --- 7. container_image_latest_tag ----------------------------------------
 
 _IMAGE_LATEST_RE = re.compile(
-    r'(?:"?image"?\s*[:=]\s*|default\s*=\s*)"([^"\s]+:latest)"',
+    r'(?:"?(?P<name>[A-Za-z0-9_]*image)"?\s*[:=]\s*|default\s*=\s*)"(?P<image>[^"\s]+:latest)"',
     re.IGNORECASE,
 )
+_TOP_LEVEL_BLOCK_RE = re.compile(r"^([a-z_]+)\b[^\n]*\{[ \t]*$", re.MULTILINE)
+_COMPARISON_OPERATORS = ("==", "!=")
+
+
+def _enclosing_top_level_block(text: str, offset: int) -> str:
+    """Return the keyword of the top-level block (`locals`, `variable`, ...) around an offset."""
+    keyword = ""
+    for match in _TOP_LEVEL_BLOCK_RE.finditer(text, 0, offset):
+        keyword = match.group(1)
+    return keyword
+
+
+def _local_deploys_its_value(local_name: str, module_texts: list[str]) -> bool:
+    """Tell whether `local.<name>` is used anywhere other than as one side of a comparison.
+
+    A local holding a placeholder image that is only compared against (`var.image ==
+    local.placeholder_image`) never reaches a task definition, so its tag deploys nothing.
+    """
+    reference = re.compile(r"\blocal\." + re.escape(local_name) + r"\b")
+    for text in module_texts:
+        for match in reference.finditer(text):
+            before = text[max(0, match.start() - 4) : match.start()].rstrip()
+            after = text[match.end() : match.end() + 4].lstrip()
+            if before.endswith(_COMPARISON_OPERATORS) or after.startswith(_COMPARISON_OPERATORS):
+                continue
+            return True
+    return False
 
 
 class ContainerImageLatestTagRule:
-    """Detect container image references pinned to `:latest`."""
+    """Detect container image references pinned to `:latest`, once per value.
+
+    A `:latest` image held by a variable default is reported on that default. The same image
+    written again in a local is not reported a second time, and a local that is only compared
+    against is not reported at all.
+    """
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         if not file_input.head_source:
@@ -394,16 +426,32 @@ class ContainerImageLatestTagRule:
         cleaned = "\n".join(
             _strip_comments(file_input.head_source.decode("utf-8", errors="replace"))
         )
+        module_texts = [
+            "\n".join(_strip_comments(source.decode("utf-8", errors="replace")))
+            for source in (
+                file_input.module_sources or {file_input.path: file_input.head_source}
+            ).values()
+        ]
+        images_in_variable_defaults = {
+            match.group("image")
+            for text in module_texts
+            for match in _IMAGE_LATEST_RE.finditer(text)
+            if _enclosing_top_level_block(text, match.start()) == "variable"
+        }
         findings: list[Finding] = []
         for match in _IMAGE_LATEST_RE.finditer(cleaned):
-            image = match.group(1)
+            image = match.group("image")
+            name = match.group("name") or ""
             # For `default = "...:latest"`, make sure it looks like a container image (contains / or registry)
             # or is inside a variable/block mentioning image.
-            line = _line_of_offset(cleaned, match.start(1))
-            if "/" not in image and not match.group(0).lstrip().lower().startswith(
-                ("image", '"image"')
-            ):
+            line = _line_of_offset(cleaned, match.start("image"))
+            if "/" not in image and not name:
                 continue
+            if _enclosing_top_level_block(cleaned, match.start()) == "locals":
+                if image in images_in_variable_defaults:
+                    continue  # reported once, on the variable default
+                if not _local_deploys_its_value(name, module_texts):
+                    continue
             findings.append(
                 Finding(
                     file=file_input.path,

@@ -135,7 +135,7 @@ def _attr_to_attribute(
 def _expression_to_attribute(
     name: str, expression: Expression, source_range: Range, context: EvalContext | None
 ) -> Attribute:
-    parsed_attribute = Attribute(name=name, range=source_range)
+    parsed_attribute = Attribute(name=name, range=source_range, expression=expression)
     parsed_attribute.objects = _object_values(name, expression, context)
 
     # Try the expression on its own first. If that works, the value was written

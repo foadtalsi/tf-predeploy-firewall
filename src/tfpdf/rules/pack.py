@@ -42,6 +42,21 @@ from .aws_api_constraints import (
     S3InfrequentAccessTransitionTooEarlyRule,
     SnsRawDeliveryUnsupportedProtocolRule,
 )
+from .aws_posture import (
+    AccessLoggingMissingRule,
+    CloudfrontDefaultCertificateRule,
+    CognitoDefaultEmailSenderRule,
+    CognitoDeletionProtectionOffRule,
+    DbPasswordInStateRule,
+    EcsContainerNotHardenedRule,
+    EcsExecEnabledRule,
+    LambdaSqsMissingPartialBatchResponseRule,
+    RdsIamAuthDisabledRule,
+    S3CorsWildcardOriginWriteRule,
+    SnsTopicEncryptionRule,
+    SubnetPublicIpOnLaunchRule,
+    WafMissingRule,
+)
 from .aws_wiring import (
     CloudfrontSpaErrorPageMasksApiRule,
     KmsKeyPolicyMissingServicePrincipalRule,
@@ -391,6 +406,35 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
         return IamWriteAccessToCloudtrailBucketRule()
     if engine == "service_principal_without_source_condition":
         return ServicePrincipalWithoutSourceConditionRule()
+    if engine == "s3_cors_wildcard_origin_write":
+        return S3CorsWildcardOriginWriteRule()
+    if engine == "ecs_exec_enabled":
+        return EcsExecEnabledRule()
+    if engine == "db_password_in_state":
+        return DbPasswordInStateRule()
+    if engine == "sns_topic_not_encrypted":
+        return SnsTopicEncryptionRule()
+    if engine == "access_logging_missing":
+        return AccessLoggingMissingRule()
+    if engine == "waf_missing":
+        return WafMissingRule()
+    if engine == "subnet_public_ip_on_launch":
+        return SubnetPublicIpOnLaunchRule()
+    if engine == "ecs_container_not_hardened":
+        return EcsContainerNotHardenedRule()
+    if engine == "cognito_default_email_sender":
+        return CognitoDefaultEmailSenderRule()
+    if engine == "cognito_deletion_protection_off":
+        return CognitoDeletionProtectionOffRule()
+    if engine == "lambda_sqs_missing_partial_batch_response":
+        return LambdaSqsMissingPartialBatchResponseRule()
+    if engine == "cloudfront_default_certificate":
+        return CloudfrontDefaultCertificateRule()
+    if engine == "rds_iam_auth_disabled":
+        return RdsIamAuthDisabledRule()
+    if engine == "sns_aws_managed_key_unusable_by_publisher":
+        # Reported by SnsTopicEncryptionRule, which reads both settings of a topic at once.
+        return None
 
     # Plan rules run from the plan, and the file-level rules from the engine and the file
     # scanners, which build those findings themselves.

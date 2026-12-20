@@ -27,6 +27,41 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 ## [Unreleased]
 
+From the review of training scenario 1 (an ECS, RDS, CloudFront, SQS and Cognito stack),
+kept as a regression fixture in `tests/data/scenarios/scenario1`.
+
+### Fixed
+
+- `ecs_execution_role_missing_secrets_access` follows the policies a role gets by
+  reference: `policy = data.aws_iam_policy_document.x.json`, documents merged through
+  `source_policy_documents`, attached `aws_iam_policy` resources and
+  `aws_iam_policy_attachment`. A role whose name starts with another role's name no
+  longer counts as that role.
+- Port 80 or 443 open to `0.0.0.0/0` on a security group attached to an internet-facing
+  `aws_lb`, `aws_alb` or `aws_elb` is no longer reported. Other ports on the same group are.
+- `missing_lifecycle` no longer asks for `prevent_destroy` where a destroy is already
+  refused or recoverable: SQS queues, CloudWatch log groups, ECR repositories (unless
+  `force_delete = true`), Secrets Manager secrets (unless `recovery_window_in_days = 0`),
+  KMS keys with `deletion_window_in_days`, databases with deletion protection that keep a
+  final snapshot, and versioned S3 buckets without `force_destroy`. Cognito user pools move
+  to `cognito_deletion_protection_off`.
+- `container_image_latest_tag` reports a `:latest` image once, on the variable default
+  that holds it, and not on a local that is only compared against.
+- `unresolved_guard_value` follows conditionals, `try()`, `coalesce()` and locals to the
+  values they can take, and stays silent when none of them can be the unsafe value.
+- The note on resource types outside the schema packs says what ran on them: every rule
+  that does not need a schema.
+
+### Added
+
+- Fourteen `experimental` AWS rules (they report and never block):
+  `s3_cors_wildcard_origin_write`, `db_password_in_state`,
+  `sns_aws_managed_key_unusable_by_publisher` and `cognito_default_email_sender` (medium);
+  `ecs_exec_enabled`, `sns_topic_not_encrypted`, `access_logging_missing`, `waf_missing`,
+  `subnet_public_ip_on_launch`, `ecs_container_not_hardened`,
+  `cognito_deletion_protection_off`, `lambda_sqs_missing_partial_batch_response`,
+  `cloudfront_default_certificate` and `rds_iam_auth_disabled` (low).
+
 ## [v1.12.0] — 2026-12-15
 
 ### Added

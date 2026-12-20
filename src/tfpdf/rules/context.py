@@ -12,7 +12,9 @@ Path-based adjustments (non-production and production directories) live in
 
 from __future__ import annotations
 
-from ..parser import Attribute, NestedBlock, Resource
+import re
+
+from ..parser import Attribute, Kind, NestedBlock, Resource
 from ..report.finding import Finding, Severity
 
 #: Rules reporting a firewall or security group that admits the whole internet.
@@ -97,6 +99,92 @@ def adjust_for_resource_context(
             _adjust_open_ingress(finding, resource)
         elif finding.rule_name == "missing_lifecycle":
             _adjust_missing_lifecycle(finding, resource)
+
+
+#: Load balancer types that carry `security_groups` and an `internal` switch.
+LOAD_BALANCER_TYPES = frozenset({"aws_lb", "aws_alb", "aws_elb"})
+
+#: Rule resources that name the security group they add a rule to.
+_SECURITY_GROUP_RULE_TYPES = frozenset(
+    {"aws_security_group_rule", "aws_vpc_security_group_ingress_rule"}
+)
+_SECURITY_GROUP_REFERENCE_RE = re.compile(r"\baws_security_group\.([a-zA-Z0-9_-]+)\b")
+
+
+def drop_web_ingress_of_public_load_balancers(
+    findings: list[Finding],
+    resources_by_key: dict[tuple[str, str], Resource],
+    module_resources_by_file: dict[str, tuple[list[Resource], dict[str, bytes]]],
+) -> list[Finding]:
+    """Drop open-ingress findings that only open port 80 or 443 on a security group attached to
+    an internet-facing load balancer.
+
+    Admitting the whole internet on the web ports is the purpose of a public load balancer, not a
+    copy-paste accident. Every other port, and the same ports on a group no public load balancer
+    uses, stays reported.
+    """
+    kept: list[Finding] = []
+    for finding in findings:
+        resource = resources_by_key.get((finding.file, finding.resource))
+        module = module_resources_by_file.get(finding.file)
+        if (
+            finding.rule_name in OPEN_INGRESS_RULES
+            and resource is not None
+            and module is not None
+            and _opens_only_a_web_port(resource, finding.line)
+        ):
+            group_name = _security_group_name(resource, module[1])
+            if group_name and _is_attached_to_public_load_balancer(group_name, *module):
+                continue
+        kept.append(finding)
+    return kept
+
+
+def _opens_only_a_web_port(resource: Resource, line: int) -> bool:
+    ports = exposed_ports(resource, line)
+    return isinstance(ports, tuple) and ports[0] == ports[1] and ports[0] in WEB_PORTS
+
+
+def _source_text(sources: dict[str, bytes], resource: Resource, attribute: Attribute) -> str:
+    raw = sources.get(resource.file, b"")
+    start, end = attribute.range.start.byte, attribute.range.end.byte
+    if raw and 0 <= start < end <= len(raw):
+        return raw[start:end].decode("utf-8", errors="replace")
+    return attribute.raw_value
+
+
+def _security_group_name(resource: Resource, sources: dict[str, bytes]) -> str:
+    """Return the local name of the aws_security_group a finding's resource opens."""
+    if resource.type == "aws_security_group":
+        return resource.name
+    if resource.type in _SECURITY_GROUP_RULE_TYPES:
+        attribute = resource.attributes.get("security_group_id")
+        if attribute is not None:
+            match = _SECURITY_GROUP_REFERENCE_RE.search(_source_text(sources, resource, attribute))
+            if match:
+                return match.group(1)
+    return ""
+
+
+def _is_attached_to_public_load_balancer(
+    group_name: str, resources: list[Resource], sources: dict[str, bytes]
+) -> bool:
+    for resource in resources:
+        if resource.kind is not Kind.RESOURCE or resource.type not in LOAD_BALANCER_TYPES:
+            continue
+        internal = resource.attributes.get("internal")
+        # Absent means internet-facing, the provider default. An expression that does not
+        # resolve might make it internal, and an internal balancer has no reason to admit
+        # 0.0.0.0/0, so it is not taken as public.
+        if internal is not None and not (internal.is_literal and internal.raw_value == "false"):
+            continue
+        groups = resource.attributes.get("security_groups")
+        if groups is None:
+            continue
+        referenced = _SECURITY_GROUP_REFERENCE_RE.findall(_source_text(sources, resource, groups))
+        if group_name in referenced:
+            return True
+    return False
 
 
 def _adjust_open_ingress(finding: Finding, resource: Resource) -> None:
@@ -234,10 +322,6 @@ def _list_items(raw_value: str) -> list[str]:
 #: Values of a deletion protection argument that switch the protection on.
 _PROTECTION_ON_VALUES = frozenset({"true", "ACTIVE", "ENABLED"})
 
-#: Log groups keeping their events this many days or fewer hold nothing a team relies on for
-#: long: losing one loses at most a month of logs, which the retention would drop anyway.
-SHORT_LOG_RETENTION_DAYS = 30
-
 
 def _adjust_missing_lifecycle(finding: Finding, resource: Resource) -> None:
     for argument in DELETION_PROTECTION_ARGUMENTS:
@@ -261,18 +345,3 @@ def _adjust_missing_lifecycle(finding: Finding, resource: Resource) -> None:
                 "cannot express",
             )
             return
-    if resource.type == "aws_sqs_queue":
-        set_severity(
-            finding,
-            Severity.LOW,
-            "a queue holds messages for 14 days at most, and is recreated empty by the next apply",
-        )
-        return
-    if resource.type == "aws_cloudwatch_log_group":
-        retention = _literal_int(resource.attributes.get("retention_in_days"))
-        if retention is not None and 0 < retention <= SHORT_LOG_RETENTION_DAYS:
-            set_severity(
-                finding,
-                Severity.LOW,
-                f"its events are kept {retention} days, so a deletion loses at most that much",
-            )

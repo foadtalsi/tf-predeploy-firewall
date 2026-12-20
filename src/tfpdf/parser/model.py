@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import StrEnum
 
-from ..hcl import Range
+from ..hcl import Expression, Range
 
 
 class Kind(StrEnum):
@@ -74,6 +74,9 @@ class Attribute:
     #: attribute's name. Empty for any other value, and for an object with a key
     #: computed at plan time, whose fields cannot all be named.
     objects: list[NestedBlock] = field(default_factory=list)
+    #: The parsed expression, for the analyses that follow a value the evaluator refused, such
+    #: as the branches of a conditional. Not part of the attribute's identity.
+    expression: Expression | None = field(default=None, repr=False, compare=False)
 
 
 @dataclass(slots=True)

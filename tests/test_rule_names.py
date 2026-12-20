@@ -101,7 +101,9 @@ def test_a_declarative_rule_carries_its_pack_id() -> None:
   force_destroy = true
 }
 """
-    findings = _scan(source)
+    findings = [
+        f for f in _scan(source) if f.rule_name in ("s3_force_destroy", "missing_lifecycle")
+    ]
     names = {f.rule_name for f in findings}
 
     assert "s3_force_destroy" in names

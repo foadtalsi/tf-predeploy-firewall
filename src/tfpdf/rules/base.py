@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Protocol
 
+from ..hcl import EvalContext
 from ..parser import Resource
 from ..report.finding import Category, Finding
 from ..schema import KnowledgeBase
@@ -42,6 +43,10 @@ class FileInput:
 
     #: Checkout root directory when scanning a repository, used to verify local module paths.
     repo_dir: str = ""
+
+    #: The directory's evaluation context (variables, locals and the locals' expressions), or
+    #: None when references are not resolved.
+    scope: EvalContext | None = None
 
 
 class Rule(Protocol):
