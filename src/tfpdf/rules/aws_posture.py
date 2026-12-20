@@ -153,7 +153,7 @@ class EcsExecEnabledRule:
                     service,
                     _line(service, service.attributes.get("enable_execute_command")),
                     "ecs_exec_enabled",
-                    Category.PERMISSIVE_IAM,
+                    Category.HARDENING_MISSING,
                     Severity.LOW,
                     f"{service.address()} sets enable_execute_command = true — anyone allowed "
                     "ecs:ExecuteCommand gets an interactive shell in production containers, with "
@@ -538,7 +538,7 @@ class EcsContainerNotHardenedRule:
                     task,
                     _line(task, definitions),
                     "ecs_container_not_hardened",
-                    Category.PERMISSIVE_IAM,
+                    Category.HARDENING_MISSING,
                     Severity.LOW,
                     f"{task.address()} defines containers without {' and without '.join(missing)} "
                     "— code that gets into the container runs as root and can rewrite the "
@@ -745,7 +745,7 @@ class RdsIamAuthDisabledRule:
                     database,
                     _line(database, setting),
                     "rds_iam_auth_disabled",
-                    Category.PERMISSIVE_IAM,
+                    Category.HARDENING_MISSING,
                     Severity.LOW,
                     f"{database.address()} does not enable IAM database authentication, so every "
                     "client logs in with a long-lived password instead of a 15-minute token tied "

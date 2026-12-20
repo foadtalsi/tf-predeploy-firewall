@@ -763,4 +763,58 @@ change. Exclude its directory with `ignore_paths:` scoped to
 
 ---
 
+## hardening_missing
+
+**Hardening not enabled**
+
+A hardening the service offers is left off: a database that accepts only passwords, a shell into running containers, or containers running as root with a writable file system.
+
+### What this means
+
+The resource works, but a protection the service provides for free is not
+switched on:
+
+- `rds_iam_auth_disabled`: a MySQL, MariaDB or PostgreSQL database without
+  `iam_database_authentication_enabled = true`, so every client logs in with a
+  long-lived password.
+- `ecs_exec_enabled`: an ECS service with `enable_execute_command = true`, which
+  gives an interactive shell in its containers to anyone allowed
+  `ecs:ExecuteCommand`.
+- `ecs_container_not_hardened`: an inline container definition without
+  `readonlyRootFilesystem = true` or without a non-root `user`.
+
+### Why it matters
+
+None of these opens anything on its own. Each one decides how far an attacker
+goes once something else has failed: a leaked database password stays valid
+until someone rotates it, a stolen role with `ecs:ExecuteCommand` reads every
+secret in the container's environment, and code injected into a root container
+with a writable file system can rewrite the application. Generated Terraform
+leaves all three at their defaults. The rules are experimental: they are
+reported at `low` and never block.
+
+### How to fix it
+
+```hcl
+resource "aws_db_instance" "db" {
+  iam_database_authentication_enabled = true  # then grant rds-db:connect
+}
+
+resource "aws_ecs_service" "api" {
+  enable_execute_command = false  # turn on per incident
+}
+
+# in each container definition
+readonlyRootFilesystem = true
+user                   = "1000:1000"
+```
+
+### If you disagree
+
+A team that relies on ECS Exec for debugging, or whose image cannot run read-only
+yet, can put `# tf-firewall-ignore: hardening_missing` on the line, or add the
+category to `ignore_rules`.
+
+---
+
 Custom rules defined in your own config get the category `custom:<id>` and are documented by whatever `message:` you give them.

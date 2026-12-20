@@ -177,7 +177,7 @@ RETIRED_SARIF_RULES = frozenset({"cost_impact"})
 #: Rules this scanner added after the port, which the Go oracle never listed. They are appended
 #: after the inherited rules, so no earlier ruleIndex moves, and taken out of the Python output
 #: before the comparison.
-ADDED_SARIF_RULES = frozenset({"incomplete_analysis", "unresolved_value"})
+ADDED_SARIF_RULES = frozenset({"incomplete_analysis", "unresolved_value", "hardening_missing"})
 
 
 #: Findings of rules added after the port that the fixture above triggers, keyed by category,
@@ -185,7 +185,7 @@ ADDED_SARIF_RULES = frozenset({"incomplete_analysis", "unresolved_value"})
 #: taken out of the Python output before comparing; any other difference still fails.
 ADDED_FIXTURE_FINDINGS = frozenset(
     {
-        ("permissive_iam", "main.tf", 5, "does not enable IAM database authentication"),
+        ("hardening_missing", "main.tf", 5, "does not enable IAM database authentication"),
         ("audit_disabled", "main.tf", 30, "has no server access logging"),
     }
 )

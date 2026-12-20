@@ -61,6 +61,10 @@ kept as a regression fixture in `tests/data/scenarios/scenario1`.
   `subnet_public_ip_on_launch`, `ecs_container_not_hardened`,
   `cognito_deletion_protection_off`, `lambda_sqs_missing_partial_batch_response`,
   `cloudfront_default_certificate` and `rds_iam_auth_disabled` (low).
+- A `hardening_missing` category ("Hardening not enabled") for `rds_iam_auth_disabled`,
+  `ecs_exec_enabled` and `ecs_container_not_hardened`, which are not wildcard grants and
+  were labelled "Wildcard IAM policy". Its SARIF rule is appended last, so no earlier
+  `ruleIndex` moves.
 
 ## [v1.12.0] — 2026-12-15
 

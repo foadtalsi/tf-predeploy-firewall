@@ -31,7 +31,7 @@ DATA = Path(__file__).parent / "data"
 #: Categories this scanner added after the port. The Go oracles predate them, so they are taken
 #: out of the generated output before the comparison; everything else must still match. Their
 #: SARIF rules are appended last, so no earlier ruleIndex moves.
-ADDED_CATEGORIES = ("incomplete_analysis", "unresolved_value")
+ADDED_CATEGORIES = ("incomplete_analysis", "unresolved_value", "hardening_missing")
 
 #: Categories whose help text was rewritten after the port, when their rules stopped reporting
 #: placeholders, measured entropy only under secret-like names, and judged IAM statements one by

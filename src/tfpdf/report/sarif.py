@@ -206,6 +206,17 @@ SARIF_RULES: list[SarifRule] = [
         ),
         properties=SarifRuleProperties(tags=["terraform", "coverage"], severity="note"),
     ),
+    SarifRule(
+        id=Category.HARDENING_MISSING,
+        name="HardeningMissing",
+        short_description=SarifMessage(
+            "A hardening the service offers is left off: password-only database logins, a shell "
+            "into running containers, or containers running as root"
+        ),
+        properties=SarifRuleProperties(
+            tags=["terraform", "security", "hardening"], severity="note"
+        ),
+    ),
 ]
 
 

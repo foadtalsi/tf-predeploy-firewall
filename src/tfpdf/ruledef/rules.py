@@ -835,7 +835,7 @@ RULES: list[Rule] = [
     ),
     Rule(
         id="ecs_exec_enabled",
-        category="permissive_iam",
+        category="hardening_missing",
         severity="low",
         maturity="experimental",
         engine="ecs_exec_enabled",
@@ -884,7 +884,7 @@ RULES: list[Rule] = [
     ),
     Rule(
         id="ecs_container_not_hardened",
-        category="permissive_iam",
+        category="hardening_missing",
         severity="low",
         maturity="experimental",
         engine="ecs_container_not_hardened",
@@ -919,7 +919,7 @@ RULES: list[Rule] = [
     ),
     Rule(
         id="rds_iam_auth_disabled",
-        category="permissive_iam",
+        category="hardening_missing",
         severity="low",
         maturity="experimental",
         engine="rds_iam_auth_disabled",
@@ -2683,6 +2683,58 @@ DOCS: list[CategoryDoc] = [
             "A reusable module whose callers own every setting will report these on each\n"
             "change. Exclude its directory with `ignore_paths:` scoped to\n"
             "`unresolved_value`, or add the category to `ignore_rules`."
+        ),
+    ),
+    CategoryDoc(
+        category="hardening_missing",
+        title="Hardening not enabled",
+        full_description="A hardening the service offers is left off: a database that accepts only passwords, a shell into running containers, or containers running as root with a writable file system.",
+        markdown=(
+            "## What this means\n"
+            "\n"
+            "The resource works, but a protection the service provides for free is not\n"
+            "switched on:\n"
+            "\n"
+            "- `rds_iam_auth_disabled`: a MySQL, MariaDB or PostgreSQL database without\n"
+            "  `iam_database_authentication_enabled = true`, so every client logs in with a\n"
+            "  long-lived password.\n"
+            "- `ecs_exec_enabled`: an ECS service with `enable_execute_command = true`, which\n"
+            "  gives an interactive shell in its containers to anyone allowed\n"
+            "  `ecs:ExecuteCommand`.\n"
+            "- `ecs_container_not_hardened`: an inline container definition without\n"
+            "  `readonlyRootFilesystem = true` or without a non-root `user`.\n"
+            "\n"
+            "## Why it matters\n"
+            "\n"
+            "None of these opens anything on its own. Each one decides how far an attacker\n"
+            "goes once something else has failed: a leaked database password stays valid\n"
+            "until someone rotates it, a stolen role with `ecs:ExecuteCommand` reads every\n"
+            "secret in the container's environment, and code injected into a root container\n"
+            "with a writable file system can rewrite the application. Generated Terraform\n"
+            "leaves all three at their defaults. The rules are experimental: they are\n"
+            "reported at `low` and never block.\n"
+            "\n"
+            "## How to fix it\n"
+            "\n"
+            "```hcl\n"
+            'resource "aws_db_instance" "db" {\n'
+            "  iam_database_authentication_enabled = true  # then grant rds-db:connect\n"
+            "}\n"
+            "\n"
+            'resource "aws_ecs_service" "api" {\n'
+            "  enable_execute_command = false  # turn on per incident\n"
+            "}\n"
+            "\n"
+            "# in each container definition\n"
+            "readonlyRootFilesystem = true\n"
+            'user                   = "1000:1000"\n'
+            "```\n"
+            "\n"
+            "## If you disagree\n"
+            "\n"
+            "A team that relies on ECS Exec for debugging, or whose image cannot run read-only\n"
+            "yet, can put `# tf-firewall-ignore: hardening_missing` on the line, or add the\n"
+            "category to `ignore_rules`."
         ),
     ),
 ]

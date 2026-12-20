@@ -64,6 +64,11 @@ class Category(StrEnum):
     INCOMPLETE_ANALYSIS = "incomplete_analysis"
     UNRESOLVED_VALUE = "unresolved_value"
 
+    # A hardening the service offers and the configuration leaves off: password-only database
+    # logins, a shell into running containers, containers running as root. Not a wildcard grant,
+    # so not permissive_iam.
+    HARDENING_MISSING = "hardening_missing"
+
 
 @dataclass(slots=True)
 class Fix:
