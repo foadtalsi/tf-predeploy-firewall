@@ -21,10 +21,13 @@ access when enabled.
 Requires Python 3.11 or later and Git. Install from this repository:
 
 ```sh
-pip install git+https://github.com/foadtalsi/tf-predeploy-firewall@v1
+pipx install "git+https://github.com/foadtalsi/tf-predeploy-firewall@v1"
 cd /path/to/your/terraform-repository
 tf-predeploy-firewall --full-repo-scan
 ```
+
+No pipx yet? `brew install pipx` on macOS, `sudo apt install pipx` on Debian or Ubuntu, or
+`py -m pip install --user pipx` on Windows, then `pipx ensurepath` and open a new terminal.
 
 Coding agents (Claude Code, Codex, OpenCode and others) can check their own Terraform before
 opening a pull request through the bundled MCP server, `tf-predeploy-firewall-mcp`; see

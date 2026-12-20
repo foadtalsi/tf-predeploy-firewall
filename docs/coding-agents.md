@@ -24,7 +24,7 @@ comment. It uses only the Python standard library.
 ## Install
 
 ```sh
-pip install git+https://github.com/foadtalsi/tf-predeploy-firewall@v1
+pipx install "git+https://github.com/foadtalsi/tf-predeploy-firewall@v1"
 ```
 
 This installs `tf-predeploy-firewall` and `tf-predeploy-firewall-mcp`. Without a license key
