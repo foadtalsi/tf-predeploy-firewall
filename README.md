@@ -29,6 +29,19 @@ tf-predeploy-firewall --full-repo-scan
 No pipx yet? `brew install pipx` on macOS, `sudo apt install pipx` on Debian or Ubuntu, or
 `py -m pip install --user pipx` on Windows, then `pipx ensurepath` and open a new terminal.
 
+Pick what to scan, from inside your Terraform repository:
+
+| Command | What it scans |
+|---|---|
+| `tf-predeploy-firewall --uncommitted` | What you have changed and not committed yet, new files included. The one to run while you work. |
+| `tf-predeploy-firewall --staged` | Only what `git add` has staged. Put it in a pre-commit hook, so a secret is caught before it enters the history. |
+| `tf-predeploy-firewall --base-ref main` | Everything your branch changes compared to `main`: what the pull request check will say. |
+| `tf-predeploy-firewall --full-repo-scan` | Every `.tf` file, not only a change. For a first look at an existing repository, or a weekly audit. |
+
+The exit code is 1 when a finding reaches your blocking threshold, so the same line blocks a CI
+job. Add `--plan-json plan.json` (from `terraform show -json`) for three more checks,
+`--format json` for machine-readable output, and `--help` for every option.
+
 Coding agents (Claude Code, Codex, OpenCode and others) can check their own Terraform before
 opening a pull request through the bundled MCP server, `tf-predeploy-firewall-mcp`; see
 [Checking Terraform written by coding agents](docs/coding-agents.md).
