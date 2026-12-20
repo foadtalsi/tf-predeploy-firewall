@@ -21,6 +21,8 @@ from typing import Any
 
 import pytest
 
+from tfpdf.report.markdown import ADVISORY_NOTE
+
 GO_BINARY = os.environ.get("TFPDF_GO_BINARY", "")
 
 pytestmark = pytest.mark.skipif(
@@ -178,6 +180,56 @@ RETIRED_SARIF_RULES = frozenset({"cost_impact"})
 ADDED_SARIF_RULES = frozenset({"incomplete_analysis", "unresolved_value"})
 
 
+#: Findings of rules added after the port that the fixture above triggers, keyed by category,
+#: file, line and a phrase of their message. The Go oracle never had these rules, so they are
+#: taken out of the Python output before comparing; any other difference still fails.
+ADDED_FIXTURE_FINDINGS = frozenset(
+    {
+        ("permissive_iam", "main.tf", 5, "does not enable IAM database authentication"),
+        ("audit_disabled", "main.tf", 30, "has no server access logging"),
+    }
+)
+
+
+def _added(category: str, path: str, line: int, text: str) -> bool:
+    return any(
+        (category, path, line) == (added_category, added_path, added_line) and phrase in text
+        for added_category, added_path, added_line, phrase in ADDED_FIXTURE_FINDINGS
+    )
+
+
+def _without_added_findings(artefact: str, payload: str) -> str:
+    """The Python SARIF or Code Quality output without the findings of rules added after the
+    port, re-encoded the way the scanner writes it (two-space indent, UTF-8 kept)."""
+    if artefact == "sarif.json":
+        document = json.loads(payload)
+        for run in document["runs"]:
+            run["results"] = [
+                result
+                for result in run["results"]
+                if not _added(
+                    result["ruleId"],
+                    result["locations"][0]["physicalLocation"]["artifactLocation"]["uri"],
+                    result["locations"][0]["physicalLocation"]["region"]["startLine"],
+                    result["message"]["text"],
+                )
+            ]
+        return json.dumps(document)
+    if artefact == "cq.json":
+        issues = [
+            issue
+            for issue in json.loads(payload)
+            if not _added(
+                issue["check_name"],
+                issue["location"]["path"],
+                issue["location"]["lines"]["begin"],
+                issue["description"],
+            )
+        ]
+        return json.dumps(issues, indent=2, ensure_ascii=False)
+    return payload
+
+
 #: Rules whose help text was rewritten after the port; see REWRITTEN_HELP in
 #: test_report_parity. Their help is left out of the comparison.
 REWRITTEN_HELP = frozenset(
@@ -253,7 +305,10 @@ def test_machine_readable_output_is_byte_identical(both: Path, artefact: str) ->
     """
     go = _mask_pack_versions((both / f"go.{artefact}").read_text(encoding="utf-8"))
     py = _mask_pack_versions(
-        _without_added_packs((both / f"py.{artefact}").read_text(encoding="utf-8"))
+        _without_added_findings(
+            artefact,
+            _without_added_packs((both / f"py.{artefact}").read_text(encoding="utf-8")),
+        )
     )
     if artefact == "sarif.json":
         # Retired and added rules are the deliberate differences from the Go oracle. Every other
@@ -287,7 +342,20 @@ def test_the_pr_comment_reports_exactly_the_same_findings(both: Path) -> None:
     """Compare report lines as a multiset: historical Go sorting leaves equal file/line ties
     unstable, while Python uses a total sort order.
     """
-    go, py = _rows(both / "go.md"), _rows(both / "py.md")
+    go = _rows(both / "go.md")
+    # The report shows category titles, not ids, so an added finding is recognised by its
+    # place, its message and the advisory note every rule added after the port carries.
+    py = [
+        row
+        for row in _rows(both / "py.md")
+        if not (
+            row[5].endswith(ADVISORY_NOTE.strip())
+            and any(
+                (row[1].strip("`"), int(row[2])) == (path, line) and phrase in row[5]
+                for _, path, line, phrase in ADDED_FIXTURE_FINDINGS
+            )
+        )
+    ]
 
     assert len(go) == len(py)
     assert Counter(go) == Counter(py), "the same findings, exactly"
