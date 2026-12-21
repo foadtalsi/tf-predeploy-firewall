@@ -1,5 +1,7 @@
 # TF Pre-Deploy Firewall
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-foadtalsi-tf-predeploy-firewall-149ff92d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-foadtalsi-tf-predeploy-firewall-149ff92d)
+
 tfpredeployfirewall.com
 
 An open-source scanner that reviews Terraform changes before deployment. It detects
