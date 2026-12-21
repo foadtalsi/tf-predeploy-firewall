@@ -187,6 +187,7 @@ ADDED_FIXTURE_FINDINGS = frozenset(
     {
         ("hardening_missing", "main.tf", 5, "does not enable IAM database authentication"),
         ("audit_disabled", "main.tf", 30, "has no server access logging"),
+        ("unknown_attribute", "main.tf", 5, 'does not set "instance_class"'),
     }
 )
 
@@ -251,6 +252,9 @@ ADDED_BASE_PACKS = {
     "kubernetes": "kubernetes-base",
 }
 
+#: Resource types added to the AWS and Azure base packs after the port, 14 and 2.
+ADDED_BASE_TYPES = 16
+
 _PACK_BANNER = re.compile(r"rule packs \[(.*?)\] \((.*?); (\d+) resource types\)")
 
 
@@ -272,6 +276,7 @@ def _without_added_packs(err: str) -> str:
             entry for entry in found.group(2).split(", ") if entry.split(" ")[0] not in added
         ]
         types = int(found.group(3)) - sum(_shipped_types(provider) for provider in added)
+        types -= ADDED_BASE_TYPES
         return (
             f"rule packs [{' '.join(kept_ids)}] "
             f"({', '.join(kept_versions)}; {types} resource types)"
