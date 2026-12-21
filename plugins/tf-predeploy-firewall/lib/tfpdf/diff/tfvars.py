@@ -31,7 +31,7 @@ def changed_tfvars_files(repo_dir: str, base_ref: str, head_ref: str) -> list[Ch
     seen: set[str] = set()
     files: list[ChangedFile] = []
     for spec in TFVARS_PATHSPECS:
-        for p in _changed_paths_matching(repo_dir, base_ref, head_ref, spec):
+        for p in _changed_paths_matching(repo_dir, base_ref, head_ref, (spec,)):
             if p in seen:
                 continue
             seen.add(p)
@@ -41,13 +41,13 @@ def changed_tfvars_files(repo_dir: str, base_ref: str, head_ref: str) -> list[Ch
 
 def staged_tfvars_files(repo_dir: str) -> list[ChangedFile]:
     """Collect staged variable-file changes."""
-    return _multi_spec(repo_dir, _staged_files)
+    return _multi_spec(repo_dir, lambda directory, spec: _staged_files(directory, (spec,)))
 
 
 def uncommitted_tfvars_files(repo_dir: str, against: str = "HEAD") -> list[ChangedFile]:
     """Collect variable files differing from `against`, including untracked files."""
     return _multi_spec(
-        repo_dir, lambda directory, spec: _uncommitted_files(directory, spec, against)
+        repo_dir, lambda directory, spec: _uncommitted_files(directory, (spec,), against)
     )
 
 

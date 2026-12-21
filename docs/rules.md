@@ -695,7 +695,7 @@ The scanner could not analyse this file, or part of it:
   findings were not reported. The constraint is part of the change under
   review, so this is never accepted silently: list the provider under
   `accept_provider_version_mismatch` in the configuration to accept it.
-- `unsupported_file_format` (high): Terraform JSON syntax (`.tf.json`),
+- `unsupported_file_format` (high): JSON syntax (`.tf.json`, `.tofu.json`),
   which this scanner does not analyse. It blocks like a file that does not
   parse: otherwise writing a resource as JSON would carry it past every
   rule. A repository of generated `.tf.json` files can exclude them with

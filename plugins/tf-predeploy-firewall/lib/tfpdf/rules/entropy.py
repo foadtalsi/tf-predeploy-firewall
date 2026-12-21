@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 
 #: The shortest literal worth measuring. Below this, even a genuinely random
 #: string's entropy estimate is too noisy to accuse anyone over.
@@ -53,28 +54,41 @@ BENIGN_PREFIXES = (
 _WHITESPACE = (" ", "\t", "\n")
 
 
-#: Words that mark a value as a stand-in for a secret rather than a secret. They are looked for in
-#: the value lowercased with everything but letters and digits removed, so "REPLACE ME",
-#: "change_me", "not-a-real" and "your-api-key-here" all match.
+#: Words that mark a value as a stand-in for a secret wherever they appear. They are looked for in
+#: the value lowercased with everything but letters and digits removed, so "change_me" and
+#: "not-a-real" match.
 #:
-#: A weak password written in full (password123, secret, default-password) is not on this
-#: list: it is a real credential in source, however poor.
+#: A weak password written in full (password123, secret, default-password) is on neither list: it
+#: is a real credential in source, however poor.
 PLACEHOLDER_WORDS = (
-    "dummy",
-    "example",
     "placeholder",
-    "replace",
     "changeme",
     "changeit",
+    "replaceme",
     "notareal",
+    "redacted",
+    "xxxx",
+)
+
+#: Ordinary words that mark a stand-in only when they stand alone ("your-api-key-here", "REPLACE
+#: ME"), or when the value has no digit among its letters ("yourpassword"). People also build real
+#: passwords from them: "yourS3cretPassw0rd".
+ORDINARY_PLACEHOLDER_WORDS = (
+    "dummy",
+    "example",
+    "replace",
     "your",
     "insert",
-    "redacted",
     "todo",
     "fake",
     "sample",
-    "xxxx",
 )
+
+#: The ending of the keys the AWS documentation uses.
+_DOCUMENTATION_KEY_ENDINGS = ("EXAMPLE", "EXAMPLEKEY")
+
+_WORD_RE = re.compile(r"[a-z0-9]+")
+_DIGIT_BEFORE_A_LETTER_RE = re.compile(r"[0-9].*[a-z]", re.DOTALL)
 
 #: Characters a masked value is made of: "********", "••••••••".
 _MASK_CHARACTERS = frozenset("*•")
@@ -92,7 +106,15 @@ def looks_like_placeholder(value: str) -> bool:
     if set(stripped) <= _MASK_CHARACTERS:
         return True
     letters_and_digits = "".join(character for character in stripped.lower() if character.isalnum())
-    return any(word in letters_and_digits for word in PLACEHOLDER_WORDS)
+    if any(word in letters_and_digits for word in PLACEHOLDER_WORDS):
+        return True
+    if stripped.endswith(_DOCUMENTATION_KEY_ENDINGS):
+        return True
+    if not set(ORDINARY_PLACEHOLDER_WORDS).isdisjoint(_WORD_RE.findall(stripped.lower())):
+        return True
+    return not _DIGIT_BEFORE_A_LETTER_RE.search(letters_and_digits) and any(
+        word in letters_and_digits for word in ORDINARY_PLACEHOLDER_WORDS
+    )
 
 
 def is_public_by_shape(value: str) -> bool:

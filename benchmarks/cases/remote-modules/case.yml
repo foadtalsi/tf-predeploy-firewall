@@ -1,0 +1,14 @@
+description: Unsafe settings passed to modules whose files are not in the repository.
+expect:
+  - {rule: remote_module_made_public, target: "module.public_database"}
+  - {rule: remote_module_made_public, target: "module.open_bucket"}
+  - {rule: remote_module_made_public, target: "module.ssh_open"}
+  - {rule: remote_module_data_loss, target: "module.public_database"}
+  - {rule: remote_module_data_loss, target: "module.public_database"}
+  - {rule: remote_module_data_loss, target: "module.open_bucket"}
+must_not_report:
+  - {rule: remote_module_made_public, target: "module.private_database"}
+  - {rule: remote_module_made_public, target: "module.web_open"}
+  - {rule: remote_module_data_loss, target: "module.private_database"}
+  - {rule: remote_module_data_loss, target: "module.user"}
+  - {rule: remote_module_data_loss, target: "module.kept_here"}

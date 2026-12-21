@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from .. import hcl, ignore, providerversion
+from ..configfile import is_configuration, without_replaced_files
 from ..hcl import HCLParseError, Value
 from ..hcl.ast import ObjectConsExpr
 from ..parser import (
@@ -145,7 +146,7 @@ class ScopeCache:
         files = self._directory_files(directory, path, head_content)
         found: dict[str, str] = {}
         for file_path, source in sorted(files.items()):
-            if not file_path.endswith(".tf"):
+            if not is_configuration(file_path):
                 continue
             for name, constraint in providerversion.constraints_in(source).items():
                 found.setdefault(name, constraint)
@@ -220,7 +221,7 @@ class ScopeCache:
         files = {
             file_path: source
             for file_path, source in self._directory_files(directory, None, None).items()
-            if file_path.endswith(".tf")
+            if is_configuration(file_path)
         }
         return dict(sorted(files.items()))
 
@@ -253,7 +254,7 @@ class ScopeCache:
         tf_sources: dict[str, bytes] = {}
         all_resources: list[Resource] = []
         for file_path, source in sorted(files.items()):
-            if not file_path.endswith(".tf"):
+            if not is_configuration(file_path):
                 continue
             tf_sources[file_path] = source
             try:
@@ -277,7 +278,7 @@ class ScopeCache:
             files.pop(removed, None)
         if path is not None and head_content is not None:
             files[path] = head_content
-        return files
+        return without_replaced_files(files)
 
     def _read_dir(self, directory: str) -> dict[str, bytes]:
         """Read only this directory's Terraform and auto-loaded variable files; variables and
@@ -340,7 +341,7 @@ class ScopeCache:
                         if not name.startswith(".") and name != "node_modules"
                     )
                     for name in sorted(names):
-                        if not name.endswith(".tf") or len(files) >= _MAX_TERRAFORM_FILES:
+                        if not is_configuration(name) or len(files) >= _MAX_TERRAFORM_FILES:
                             continue
                         full_path = Path(current) / name
                         try:
@@ -353,11 +354,11 @@ class ScopeCache:
                             continue
                         files[full_path.relative_to(repository_root).as_posix()] = source
         for other, content in self._head_by_path.items():
-            if other.endswith(".tf"):
+            if is_configuration(other):
                 files[_normalized(other)] = content
         for removed in self._removed_paths:
             files.pop(_normalized(removed), None)
-        return files
+        return without_replaced_files(files)
 
     def _index_module_calls(self) -> dict[str, list[ModuleCall]]:
         """Find every `module` block whose source is a local directory, by called directory.
@@ -473,7 +474,7 @@ def _calls_of_block(
 
 
 def _is_scope_file(path: str) -> bool:
-    return path.endswith(".tf") or is_auto_tfvars(path)
+    return is_configuration(path) or is_auto_tfvars(path)
 
 
 def _normalized(directory: str) -> str:
@@ -1131,7 +1132,7 @@ def findings_in_called_modules(
     found: list[Finding] = []
     called_directories: set[str] = set()
     for path in sorted(reviewed):
-        if not path.endswith(".tf"):
+        if not is_configuration(path):
             continue
         called_directories.update(scopes.called_directories_of(path))
     for directory in sorted(called_directories - reviewed_directories):

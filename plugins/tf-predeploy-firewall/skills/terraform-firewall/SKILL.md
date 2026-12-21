@@ -1,6 +1,6 @@
 ---
 name: terraform-firewall
-description: Use whenever you write, change or review Terraform (.tf, .tfvars, terragrunt.hcl), and before you commit, push or open a pull request that touches Terraform. Checks the change with the tf-predeploy-firewall scanner and fixes what would block the merge.
+description: Use whenever you write, change or review Terraform or OpenTofu (.tf, .tofu, .tfvars, terragrunt.hcl), and before you commit, push or open a pull request that touches Terraform. Checks the change with the tf-predeploy-firewall scanner and fixes what would block the merge.
 ---
 
 # Checking Terraform before it reaches a pull request

@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 
 from .. import hcl
+from ..configfile import is_configuration
 from ..hcl.ast import (
     ConditionalExpr,
     Expression,
@@ -189,7 +190,7 @@ def _optional_variables(file_input: FileInput) -> frozenset[str]:
     """The module's variables that are null unless the caller sets them, as `var.name`."""
     names: set[str] = set()
     for path, source in file_input.module_sources.items():
-        if not path.endswith(".tf"):
+        if not is_configuration(path):
             continue
         file, diagnostics = hcl.parse_config(source, path)
         if diagnostics.has_errors():

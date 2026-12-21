@@ -98,51 +98,6 @@ def _line_of_offset(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
 
 
-# --- 1. nonsensitive_on_secret --------------------------------------------
-
-_NONSENSITIVE_SECRET_RE = re.compile(
-    r"\bnonsensitive\s*\(\s*([^)]*(?:"
-    r"random_password|aws_secretsmanager_secret_version|aws_ssm_parameter|tls_private_key"
-    r"|password|passwd|secret|private_key|api_key|auth_token|client_secret"
-    r")[^)]*)\)",
-    re.IGNORECASE,
-)
-
-
-class NonsensitiveSecretRule:
-    """Detect `nonsensitive(...)` applied to a secret or password expression."""
-
-    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
-        if not file_input.head_source:
-            return []
-        cleaned = "\n".join(
-            _strip_comments(file_input.head_source.decode("utf-8", errors="replace"))
-        )
-        findings: list[Finding] = []
-        for match in _NONSENSITIVE_SECRET_RE.finditer(cleaned):
-            line = _line_of_offset(cleaned, match.start())
-            expr = match.group(1).strip()
-            findings.append(
-                Finding(
-                    file=file_input.path,
-                    line=line,
-                    category=Category.TUTORIAL_PATTERN,
-                    rule_name="nonsensitive_on_secret",
-                    severity=Severity.CRITICAL,
-                    resource=_resource_at_line(file_input.head_resources, line) or file_input.path,
-                    message=(
-                        f"nonsensitive({expr}) strips Terraform's sensitivity marker from a "
-                        "secret, printing it in clear text in terraform plan output and CI logs"
-                    ),
-                    suggestion=(
-                        "Remove nonsensitive() and keep the value sensitive, or fetch the secret "
-                        "directly at runtime from Secrets Manager / SSM."
-                    ),
-                )
-            )
-        return findings
-
-
 # --- 2. rds_storage_not_encrypted -----------------------------------------
 
 _RDS_TYPES = frozenset({"aws_db_instance", "aws_rds_cluster"})

@@ -152,7 +152,7 @@ def changed_terraform_json(repo_dir: str, mode: Mode) -> list[ChangedFile]:
 
 
 def report_terraform_json(repo_dir: str, mode: Mode) -> list[Finding]:
-    """Report each changed .tf.json file as unanalysed rather than skipping it without a word."""
+    """Report each changed .tf.json or .tofu.json file as unanalysed rather than skipping it without a word."""
     return [
         incomplete.unsupported_file_format(changed_file.path)
         for changed_file in changed_terraform_json(repo_dir, mode)

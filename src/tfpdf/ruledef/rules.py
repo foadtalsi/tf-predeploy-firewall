@@ -2166,6 +2166,22 @@ RULES: list[Rule] = [
         engine="module_call_mismatch",
         maturity="experimental",
     ),
+    # A registry or Git module's files are not in the repository: only what is passed to it can
+    # be judged. A local module's resources are judged themselves, with their callers' values.
+    Rule(
+        id="remote_module_made_public",
+        category="public_exposure",
+        severity="high",
+        engine="remote_module_made_public",
+        maturity="experimental",
+    ),
+    Rule(
+        id="remote_module_data_loss",
+        category="missing_lifecycle",
+        severity="medium",
+        engine="remote_module_data_loss",
+        maturity="experimental",
+    ),
 ]
 
 
@@ -2823,7 +2839,7 @@ DOCS: list[CategoryDoc] = [
             "  findings were not reported. The constraint is part of the change under\n"
             "  review, so this is never accepted silently: list the provider under\n"
             "  `accept_provider_version_mismatch` in the configuration to accept it.\n"
-            "- `unsupported_file_format` (high): Terraform JSON syntax (`.tf.json`),\n"
+            "- `unsupported_file_format` (high): JSON syntax (`.tf.json`, `.tofu.json`),\n"
             "  which this scanner does not analyse. It blocks like a file that does not\n"
             "  parse: otherwise writing a resource as JSON would carry it past every\n"
             "  rule. A repository of generated `.tf.json` files can exclude them with\n"

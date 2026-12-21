@@ -119,7 +119,12 @@ def unparsable_base_file(path: str, error: Exception) -> Finding:
 
 
 def unsupported_file_format(path: str) -> Finding:
-    """Report a Terraform JSON file, which this scanner does not analyse."""
+    """Report a JSON configuration file, which this scanner does not analyse."""
+    syntax = (
+        "OpenTofu JSON syntax (.tofu.json)"
+        if path.endswith(".tofu.json")
+        else "Terraform JSON syntax (.tf.json)"
+    )
     return Finding(
         file=path,
         line=1,
@@ -127,8 +132,5 @@ def unsupported_file_format(path: str) -> Finding:
         rule_name="unsupported_file_format",
         severity=UNSUPPORTED_FILE_FORMAT_SEVERITY,
         resource="-",
-        message=(
-            "Terraform JSON syntax (.tf.json) is not analysed by this scanner — nothing in "
-            "this file was checked"
-        ),
+        message=(f"{syntax} is not analysed by this scanner — nothing in this file was checked"),
     )

@@ -118,6 +118,8 @@ on:
     paths:
       - "**/*.tf"
       - "**/*.tf.json"
+      - "**/*.tofu"
+      - "**/*.tofu.json"
       - "**/*.tfvars"
       - "**/*.tfvars.json"
       - "**/terragrunt.hcl"

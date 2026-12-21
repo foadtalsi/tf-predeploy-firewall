@@ -22,7 +22,6 @@ from .local import (
 from .tfjson import (
     all_terraform_json_files,
     changed_terraform_json_files,
-    is_terraform_json,
     staged_terraform_json_files,
     uncommitted_terraform_json_files,
 )
@@ -46,7 +45,6 @@ __all__ = [
     "changed_terragrunt_files",
     "changed_tfvars_files",
     "deleted_terraform_files",
-    "is_terraform_json",
     "is_tfvars",
     "remote_url",
     "show_file",

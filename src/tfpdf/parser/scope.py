@@ -18,6 +18,7 @@ from collections.abc import Mapping
 from pathlib import PurePosixPath
 
 from .. import hcl
+from ..configfile import is_configuration
 from ..hcl import EvalContext, Value
 
 
@@ -127,7 +128,7 @@ def build_scope(
         if is_auto_tfvars(path):
             tfvars_files.append(path)
             continue
-        if not path.endswith(".tf"):
+        if not is_configuration(path):
             continue
         file, diagnostics = hcl.parse_config(source, path)
         if diagnostics.has_errors():

@@ -8,6 +8,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
+from ..configfile import CONFIGURATION_PATHSPECS, is_configuration
+
 # Directories excluded from full-repository traversal.
 _SKIP_DIRS = frozenset({".git", ".terraform"})
 
@@ -262,7 +264,7 @@ def _build_ref_hint(repo_dir: str, ref: str) -> str:
 
 
 def _changed_paths_matching(
-    repo_dir: str, base_ref: str, head_ref: str, pathspec: str, diff_filter: str = "d"
+    repo_dir: str, base_ref: str, head_ref: str, pathspecs: tuple[str, ...], diff_filter: str = "d"
 ) -> list[str]:
     try:
         # --diff-filter=d leaves out files deleted at head, so every path listed must be
@@ -277,14 +279,14 @@ def _changed_paths_matching(
             f"--diff-filter={diff_filter}",
             f"{base_ref}...{head_ref}",
             "--",
-            pathspec,
+            *pathspecs,
         )
     except GitError as exc:
         raise GitError(f"git diff failed: {exc}") from exc
 
 
 def changed_terraform_files(repo_dir: str, base_ref: str, head_ref: str) -> list[ChangedFile]:
-    """Collect .tf files changed between base_ref and head_ref."""
+    """Collect .tf and .tofu files changed between base_ref and head_ref."""
     _validate_refs(repo_dir, base_ref, head_ref)
 
     # The paths are those that differ from where the branch left its base, so their previous
@@ -292,9 +294,7 @@ def changed_terraform_files(repo_dir: str, base_ref: str, head_ref: str) -> list
     # changes of this branch, undone.
     branch_point = merge_base(repo_dir, base_ref, head_ref)
     files: list[ChangedFile] = []
-    for p in _changed_paths_matching(repo_dir, base_ref, head_ref, "*.tf"):
-        if not p.endswith(".tf"):
-            continue
+    for p in _changed_paths_matching(repo_dir, base_ref, head_ref, CONFIGURATION_PATHSPECS):
         files.append(head_file(repo_dir, head_ref, p, branch_point))
     return files
 
@@ -304,7 +304,7 @@ def changed_terragrunt_files(repo_dir: str, base_ref: str, head_ref: str) -> lis
     _validate_refs(repo_dir, base_ref, head_ref)
 
     files: list[ChangedFile] = []
-    for p in _changed_paths_matching(repo_dir, base_ref, head_ref, "**/terragrunt.hcl"):
+    for p in _changed_paths_matching(repo_dir, base_ref, head_ref, ("**/terragrunt.hcl",)):
         files.append(head_file(repo_dir, head_ref, p))
     return files
 
@@ -327,8 +327,10 @@ def deleted_files(repo_dir: str, ref: str, paths: list[str]) -> list[ChangedFile
 
 
 def deleted_terraform_files(repo_dir: str, base_ref: str, head_ref: str) -> list[ChangedFile]:
-    """Collect the .tf files deleted between base_ref and head_ref."""
-    paths = _changed_paths_matching(repo_dir, base_ref, head_ref, "*.tf", diff_filter="D")
+    """Collect the .tf and .tofu files deleted between base_ref and head_ref."""
+    paths = _changed_paths_matching(
+        repo_dir, base_ref, head_ref, CONFIGURATION_PATHSPECS, diff_filter="D"
+    )
     return deleted_files(repo_dir, merge_base(repo_dir, base_ref, head_ref), paths)
 
 
@@ -374,10 +376,10 @@ def _walk(repo_dir: str, matches: Callable[[Path], bool]) -> list[ChangedFile]:
 
 
 def all_terraform_files(repo_dir: str) -> list[ChangedFile]:
-    """Collect every .tf file with identical base and head contents to avoid artificial ForceNew
+    """Collect every .tf and .tofu file with identical base and head contents to avoid artificial ForceNew
     changes.
     """
-    return _walk(repo_dir, lambda p: p.suffix == ".tf")
+    return _walk(repo_dir, lambda p: is_configuration(p.name))
 
 
 def all_terragrunt_files(repo_dir: str) -> list[ChangedFile]:

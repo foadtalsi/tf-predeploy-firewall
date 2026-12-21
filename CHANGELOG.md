@@ -30,7 +30,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 ### Added
 
-- 19 experimental rules, which report and never block:
+- 21 experimental rules, which report and never block:
   - secrets: `credential_value_vendor_token` (Stripe, Slack, Google, GitLab),
     `credential_value_connection_url`, `credential_value_in_script`;
   - data loss: `stateful_resource_destroyed`, for a stateful resource that is removed, renamed
@@ -42,7 +42,11 @@ release; see the [usage guide](docs/usage.md) for current behavior.
     `iam_service_wildcard`;
   - what `terraform validate` refuses: `missing_required_argument`, `read_only_attribute_set`,
     `unknown_block`, `invalid_argument_type`, `duplicate_declaration`, `undeclared_reference`,
-    `module_call_mismatch`.
+    `module_call_mismatch`;
+  - registry and Git modules, judged on what is passed to them: `remote_module_made_public`,
+    `remote_module_data_loss`.
+- OpenTofu's `.tofu` files are scanned like `.tf` files, and `.tofu.json` files are reported as
+  not analysed. Both were skipped without a word.
 - Common functions, `for` expressions, `each.value`, `count.index` and `dynamic` blocks are
   evaluated when their inputs are known. A list that is only partly known is judged on the
   elements that are, and a script with an interpolation on the text around it.
@@ -76,6 +80,10 @@ release; see the [usage guide](docs/usage.md) for current behavior.
   repositories).
 - `conflicting_arguments` no longer counts an argument that can be null (8 to 0).
 - `credential_value_hex` no longer reports commit hashes and digests stored under those names.
+- `nonsensitive_on_secret` no longer reports a test for an empty secret, nor a parameter that AWS
+  publishes under `/aws/service/`.
+- A real password containing a word such as "your" or "example" is no longer taken for a
+  placeholder.
 - `invalid_aws_enum_or_type` no longer reports an empty engine or instance class.
 
 ## [v1.13.0] - 2026-12-21

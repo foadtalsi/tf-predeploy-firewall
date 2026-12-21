@@ -57,6 +57,8 @@ def _findings(kb: KnowledgeBase, source: str, rule_name: str) -> list[Finding]:
         "fake-password",
         "sample-key",
         "CHANGE_IT",
+        "yourpassword",
+        "examplepassword123",
     ],
 )
 def test_placeholders_are_recognized(value: str) -> None:
@@ -74,6 +76,10 @@ def test_placeholders_are_recognized(value: str) -> None:
         "secret",
         "default-password",
         "my-secret-token",
+        # Ordinary words inside a real password do not make it a placeholder.
+        "yourS3cretPassw0rd!",
+        "Example7Horse9Battery",
+        "mysample4Fq9Zt",
         "",
     ],
 )

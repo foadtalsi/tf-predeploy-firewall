@@ -17,6 +17,7 @@ from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
 from .. import cloudname, hcl, providerversion
+from ..configfile import is_configuration, is_json_configuration, without_replaced_files
 from ..hcl.ast import Block, Body
 from ..hcl.traversal import Traversal, TraverseAttr, TraverseIndex
 from ..parser import Kind, Resource
@@ -220,27 +221,24 @@ class _Declarations:
 
 
 def _parse(path: str, source: bytes) -> Body | None:
-    if not source or not path.endswith(".tf"):
+    if not source or not is_configuration(path):
         return None
     file, diagnostics = hcl.parse_config(source, path)
     return None if diagnostics.has_errors() else file.body
 
 
 def _is_override(path: str) -> bool:
-    stem = PurePosixPath(path).name.removesuffix(".json").removesuffix(".tf")
+    stem = PurePosixPath(path).name.removesuffix(".json").removesuffix(".tf").removesuffix(".tofu")
     return stem == "override" or stem.endswith("_override")
-
-
-_OTHER_FORMATS = (".tf.json", ".tofu", ".tofu.json")
 
 
 def _declarations(sources: dict[str, bytes]) -> _Declarations | None:
     """What a directory's files declare, or None when one of them cannot be read for sure."""
     declarations = _Declarations()
     for path, source in sorted(sources.items()):
-        if path.endswith(_OTHER_FORMATS) or _is_override(path):
+        if is_json_configuration(path) or _is_override(path):
             return None
-        if not path.endswith(".tf") or not source.strip():
+        if not is_configuration(path) or not source.strip():
             continue
         body = _parse(path, source)
         if body is None:
@@ -291,7 +289,7 @@ def _whole_module(file_input: FileInput) -> _Declarations | None:
             names = [file.name for file in directory.iterdir()]
         except OSError:
             return None
-        if any(name.endswith(_OTHER_FORMATS) for name in names):
+        if any(is_json_configuration(name) for name in names):
             return None
     return _declarations(file_input.module_sources)
 
@@ -602,4 +600,4 @@ def _called_module(file_input: FileInput, block: Block) -> _Declarations | None:
             sources[posixpath.join(relative, file.name)] = file.read_bytes()
     except (OSError, ValueError):
         return None
-    return _declarations(sources) if sources else None
+    return _declarations(without_replaced_files(sources)) if sources else None

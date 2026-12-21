@@ -36,7 +36,7 @@ def _scan(
         (repo / path).write_text(content)
     changed = [
         ChangedFile(path=path, head_content=files[path].encode())
-        for path in (reviewed or [name for name in files if name.endswith(".tf")])
+        for path in (reviewed or [name for name in files if name.endswith((".tf", ".tofu"))])
     ]
     return run(changed, kb, default_rules(), RunOptions(repo_dir=str(repo))).findings
 
@@ -284,3 +284,108 @@ def test_a_policy_file_outside_the_repository_is_not_read(
         for index, path in enumerate(("../outside.json", "link.json"))
     )
     assert "iam_wildcard" not in _rules(_scan(kb, repo, {"main.tf": source}))
+
+
+# --- OpenTofu files -------------------------------------------------------
+
+_PUBLIC_DATABASE = 'resource "aws_db_instance" "orders" {\n  publicly_accessible = true\n}\n'
+
+
+def _git(repo: Path, *arguments: str) -> None:
+    subprocess.run(
+        ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *arguments],
+        cwd=repo,
+        check=True,
+        capture_output=True,
+    )
+
+
+@pytest.mark.parametrize("mode", ["--full-repo-scan", "--staged", "--uncommitted", "refs"])
+def test_tofu_files_are_scanned_in_every_mode(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], mode: str
+) -> None:
+    _git(tmp_path, "init", "-q")
+    _git(tmp_path, "commit", "-q", "--allow-empty", "-m", "base")
+    (tmp_path / "main.tofu").write_text(_PUBLIC_DATABASE)
+    (tmp_path / "generated.tofu.json").write_text("{}\n")
+    _git(tmp_path, "add", "-A")
+    options = [mode]
+    if mode == "refs":
+        _git(tmp_path, "commit", "-q", "-m", "head")
+        options = ["--base-ref", "HEAD~1", "--head-ref", "HEAD"]
+    main(["--repo-dir", str(tmp_path), "--format", "json", *options])
+    output = capsys.readouterr().out
+    assert "public_data_store" in output
+    assert "unsupported_file_format" in output
+
+
+def test_a_tofu_file_replaces_the_tf_file_of_the_same_name(
+    kb: KnowledgeBase, tmp_path: Path
+) -> None:
+    declarations = 'variable "size" {}\nlocals {\n  a = var.size\n}\n'
+    files = {"main.tf": declarations, "main.tofu": declarations}
+    found = _rules(_scan(kb, tmp_path, files))
+    assert not found & {"duplicate_declaration", "duplicate_block_declaration"}
+
+
+def test_a_tofu_file_shares_the_values_of_its_directory(kb: KnowledgeBase, tmp_path: Path) -> None:
+    files = {
+        "variables.tofu": 'variable "public" {\n  default = true\n}\n',
+        "main.tf": _PUBLIC_DATABASE.replace("true", "var.public"),
+    }
+    found = _rules(_scan(kb, tmp_path, files))
+    assert "public_data_store" in found
+    assert "undeclared_reference" not in found
+
+
+def test_renaming_a_file_to_tofu_destroys_nothing(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _git(tmp_path, "init", "-q")
+    (tmp_path / "main.tf").write_text(_PUBLIC_DATABASE)
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-q", "-m", "base")
+    _git(tmp_path, "mv", "main.tf", "main.tofu")
+    main(["--repo-dir", str(tmp_path), "--format", "json", "--staged"])
+    output = capsys.readouterr().out
+    assert "public_data_store" in output
+    assert "stateful_resource_destroyed" not in output
+
+
+# --- nonsensitive ---------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("expression", "reported"),
+    [
+        ('nonsensitive(var.client_secret) == "" ? 1 : 0', False),
+        ("null != nonsensitive(var.client_secret) ? 1 : 0", False),
+        ('nonsensitive(var.client_secret != "") ? 1 : 0', False),
+        ("nonsensitive(data.aws_ssm_parameter.image.value)", False),
+        ("nonsensitive(data.aws_ssm_parameter.image_by_system.value)", False),
+        ("nonsensitive(data.aws_ssm_parameter.token.value)", True),
+        ("nonsensitive(data.aws_ssm_parameter.mixed.value)", True),
+        ('nonsensitive(var.client_secret) == "" ? "" : nonsensitive(var.client_secret)', True),
+    ],
+)
+def test_nonsensitive_is_reported_when_it_shows_a_secret(
+    kb: KnowledgeBase, tmp_path: Path, expression: str, reported: bool
+) -> None:
+    source = f"""
+variable "client_secret" {{ sensitive = true }}
+variable "system" {{ default = "a" }}
+locals {{
+  images = {{
+    a = "/aws/service/ami-amazon-linux-latest/a"
+    b = "/aws/service/ami-amazon-linux-latest/b"
+  }}
+  mixed = {{ a = "/aws/service/a", b = "/app/token" }}
+}}
+data "aws_ssm_parameter" "image" {{ name = "/aws/service/ami-amazon-linux-latest/a" }}
+data "aws_ssm_parameter" "image_by_system" {{ name = local.images[var.system] }}
+data "aws_ssm_parameter" "mixed" {{ name = local.mixed[var.system] }}
+data "aws_ssm_parameter" "token" {{ name = "/app/token" }}
+output "result" {{ value = {expression} }}
+"""
+    found = _rules(_scan(kb, tmp_path, {"main.tf": source}))
+    assert ("nonsensitive_on_secret" in found) is reported

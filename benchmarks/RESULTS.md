@@ -184,8 +184,10 @@ precision ≥ 95% and recall ≥ 90%.
 | `duplicate_declaration` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `undeclared_reference` | experimental | 1 | 3 | 2 | 3 | 0 | 0 | 100% | 100% |
 | `module_call_mismatch` | experimental | 1 | 3 | 1 | 3 | 0 | 0 | 100% | 100% |
+| `remote_module_made_public` | experimental | 1 | 3 | 2 | 3 | 0 | 0 | 100% | 100% |
+| `remote_module_data_loss` | experimental | 1 | 3 | 3 | 3 | 0 | 0 | 100% | 100% |
 
-All rules: 761 positives, 563 near misses, 761 true positives, 0 false positives, 0 false negatives.
+All rules: 767 positives, 568 near misses, 767 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 

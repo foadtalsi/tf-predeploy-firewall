@@ -72,7 +72,7 @@ changelog.
 
 The corpus measures the rules on the inputs it contains. Some limits hold for every rule:
 
-- Terraform JSON syntax (`.tf.json`) is not analysed; each such file is reported as
+- Terraform JSON syntax (`.tf.json`, `.tofu.json`) is not analysed; each such file is reported as
   `unsupported_file_format`, which blocks at the default threshold.
 - Values are read from variable defaults, locals, the variable files Terraform loads on its
   own in a root module (`terraform.tfvars`, `*.auto.tfvars` and their JSON forms), and the

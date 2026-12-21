@@ -14,7 +14,6 @@ from .ai_patterns import (
     DuplicateSidInForLoopRule,
     InvalidPublicEcrUrlRule,
     LocalExecDbOrSecretRule,
-    NonsensitiveSecretRule,
     OneOnForEachMapWithoutDistinctRule,
     RdsStorageNotEncryptedRule,
     RelativeFilePathRule,
@@ -107,7 +106,9 @@ from .missing_protection import (
     KmsKeyRotationNotEnabledRule,
     LoadBalancerForwardsHttpRule,
 )
+from .nonsensitive import NonsensitiveSecretRule
 from .predicates import CONFIRM_PREDICATES, VALUE_PREDICATES, known_predicates
+from .remote_module import RemoteModuleDataLossRule, RemoteModuleMadePublicRule
 from .schema_constraints import (
     ConflictingArgumentsRule,
     DeprecatedAttributeRule,
@@ -460,6 +461,10 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
         return IamServiceWildcardRule()
     if engine == "encryption_not_enabled":
         return EncryptionNotEnabledRule()
+    if engine == "remote_module_made_public":
+        return RemoteModuleMadePublicRule()
+    if engine == "remote_module_data_loss":
+        return RemoteModuleDataLossRule()
     if engine == "imds_v1_by_default":
         return ImdsV1ByDefaultRule()
     if engine == "kms_key_rotation_not_enabled":

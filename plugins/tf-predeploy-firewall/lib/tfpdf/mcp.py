@@ -286,7 +286,7 @@ def _finding_view(finding: Finding, threshold: str) -> dict[str, Any]:
 #: The files a call may pass. Only Terraform's own: anything else written into the temporary
 #: repository could be read by Git (a .git/config naming a core.fsmonitor command, a
 #: .gitattributes naming a filter) and run with the user's rights.
-_ACCEPTED_SUFFIXES = (".tf", ".tf.json", ".tfvars", ".tfvars.json", ".hcl")
+_ACCEPTED_SUFFIXES = (".tf", ".tf.json", ".tofu", ".tofu.json", ".tfvars", ".tfvars.json", ".hcl")
 
 
 def _checked_path(raw: str) -> Path:
