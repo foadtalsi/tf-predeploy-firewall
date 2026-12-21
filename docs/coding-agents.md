@@ -110,8 +110,9 @@ is not Terraform, and answers only when the branch would be blocked.
 codex mcp add tf-predeploy-firewall -- uvx --from "git+https://github.com/foadtalsi/tf-predeploy-firewall@v1" tf-predeploy-firewall-mcp
 ```
 
-Add `--env TFPDF_LICENSE_KEY=your-api-key` before `--` for the full provider schemas. The entry
-lands in `~/.codex/config.toml`, which the Codex CLI, desktop app and IDE extension share.
+The entry lands in `~/.codex/config.toml`, which the Codex CLI, desktop app and IDE extension
+share. A key is optional: to use your plan's full provider schemas and waivers, add `--env
+TFPDF_LICENSE_KEY=your-api-key` before `--`.
 
 ### OpenCode
 
@@ -119,8 +120,8 @@ lands in `~/.codex/config.toml`, which the Codex CLI, desktop app and IDE extens
 opencode mcp add tf-predeploy-firewall -- uvx --from "git+https://github.com/foadtalsi/tf-predeploy-firewall@v1" tf-predeploy-firewall-mcp
 ```
 
-Add `--global` for every project. To use a license key, pass `TFPDF_LICENSE_KEY` to the server
-as OpenCode's MCP documentation describes for environment variables.
+Add `--global` for every project. A key is optional: OpenCode passes its own environment to the
+server, so export `TFPDF_LICENSE_KEY` in the shell that starts it.
 
 ### Tell the agent when to scan
 

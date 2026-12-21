@@ -78,6 +78,7 @@ from .cross_resource import (
     WafCwLoggingMissingResourcePolicyRule,
 )
 from .declarative import DeclarativeRule
+from .destroyed import StatefulResourceDestroyedRule
 from .detectors import (
     ForceNewChangeRule,
     IAMWildcardRule,
@@ -95,6 +96,16 @@ from .logic_checks import (
     SubnetMissingRouteTableAssociationRule,
     VpcEndpointServiceMissingTypeRule,
     VpcPeeringOverlappingCidrRule,
+)
+from .missing_protection import (
+    AdministratorAccessGrantedRule,
+    AzureOpenIngressRule,
+    EksPublicEndpointByDefaultRule,
+    EncryptionNotEnabledRule,
+    IamServiceWildcardRule,
+    ImdsV1ByDefaultRule,
+    KmsKeyRotationNotEnabledRule,
+    LoadBalancerForwardsHttpRule,
 )
 from .predicates import CONFIRM_PREDICATES, VALUE_PREDICATES, known_predicates
 from .schema_constraints import (
@@ -119,6 +130,15 @@ from .structure_and_security import (
     MissingLocalModulePathRule,
 )
 from .unresolved import UnresolvedGuardRule, guard_rules
+from .validity import (
+    DuplicateDeclarationRule,
+    InvalidArgumentTypeRule,
+    MissingRequiredArgumentRule,
+    ModuleCallMismatchRule,
+    ReadOnlyAttributeRule,
+    UndeclaredReferenceRule,
+    UnknownBlockRule,
+)
 
 #: The rules this build reaches for by name. The .tfvars and terragrunt
 #: scanners judge a value by exactly the same standard as a resource attribute,
@@ -432,6 +452,38 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
         return CloudfrontDefaultCertificateRule()
     if engine == "rds_iam_auth_disabled":
         return RdsIamAuthDisabledRule()
+    if engine == "azure_nsg_open_to_internet":
+        return AzureOpenIngressRule()
+    if engine == "administrator_access_granted":
+        return AdministratorAccessGrantedRule()
+    if engine == "iam_service_wildcard":
+        return IamServiceWildcardRule()
+    if engine == "encryption_not_enabled":
+        return EncryptionNotEnabledRule()
+    if engine == "imds_v1_by_default":
+        return ImdsV1ByDefaultRule()
+    if engine == "kms_key_rotation_not_enabled":
+        return KmsKeyRotationNotEnabledRule()
+    if engine == "eks_public_endpoint_by_default":
+        return EksPublicEndpointByDefaultRule()
+    if engine == "lb_listener_forwards_http":
+        return LoadBalancerForwardsHttpRule()
+    if engine == "missing_required_argument":
+        return MissingRequiredArgumentRule()
+    if engine == "read_only_attribute_set":
+        return ReadOnlyAttributeRule()
+    if engine == "unknown_block":
+        return UnknownBlockRule()
+    if engine == "invalid_argument_type":
+        return InvalidArgumentTypeRule()
+    if engine == "duplicate_declaration":
+        return DuplicateDeclarationRule()
+    if engine == "undeclared_reference":
+        return UndeclaredReferenceRule()
+    if engine == "module_call_mismatch":
+        return ModuleCallMismatchRule()
+    if engine == "stateful_resource_destroyed":
+        return StatefulResourceDestroyedRule()
     if engine == "sns_aws_managed_key_unusable_by_publisher":
         # Reported by SnsTopicEncryptionRule, which reads both settings of a topic at once.
         return None

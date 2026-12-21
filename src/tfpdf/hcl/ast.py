@@ -1,8 +1,9 @@
 """HCL expression and body nodes with static evaluation.
 
-Function calls deliberately remain unevaluated. Rules such as iam_wildcard
-inspect raw attribute source to cover jsonencode calls and heredocs. Adding
-function evaluation would change rule behavior and requires regression tests.
+Function calls, `for` expressions and splats are evaluated only against an evaluation context,
+and only when everything they read is known. Without a context a value is literal only when it is
+written as one. Encoders such as jsonencode always stay unevaluated: rules such as iam_wildcard
+read their arguments from the source.
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from decimal import InvalidOperation
 
+from . import functions
 from . import values as cty
 from .diagnostics import Diagnostics, error
 from .pos import Range
@@ -475,8 +477,8 @@ class SplatExpr(Expression):
 
 @dataclass(slots=True)
 class FunctionCallExpr(Expression):
-    """An unevaluated function call. Keep its arguments so variables() can still report input
-    references.
+    """A function call, computed when a context is given and every argument is known. Its arguments
+    are kept so variables() can still report input references.
     """
 
     name: str
@@ -485,11 +487,46 @@ class FunctionCallExpr(Expression):
     range: Range = field(default_factory=Range)
 
     def value(self, context: EvalContext | None = None) -> tuple[Value, Diagnostics]:
-        return cty.DYNAMIC_VAL, error(
+        refused = error(
             "Function calls not allowed",
             f"Cannot statically evaluate a call to {self.name!r}.",
             self.range,
         )
+        if context is None:
+            return cty.DYNAMIC_VAL, refused
+        if self.name in ("try", "coalesce"):
+            chosen = None if self.expand_final else self._first_usable_argument(context)
+            return (cty.DYNAMIC_VAL, refused) if chosen is None else (chosen, Diagnostics())
+        if self.name not in functions.FUNCTIONS:
+            return cty.DYNAMIC_VAL, refused
+
+        arguments: list[Value] = []
+        for argument in self.args:
+            argument_value, diagnostics = argument.value(context)
+            if diagnostics.has_errors() or not argument_value.is_wholly_known():
+                return cty.DYNAMIC_VAL, refused
+            arguments.append(argument_value)
+        if self.expand_final:
+            if not arguments or not isinstance(arguments[-1].raw, tuple):
+                return cty.DYNAMIC_VAL, refused
+            arguments = [*arguments[:-1], *arguments[-1].raw]
+        try:
+            return functions.call(self.name, arguments), Diagnostics()
+        except functions.CannotEvaluate:
+            return cty.DYNAMIC_VAL, refused
+
+    def _first_usable_argument(self, context: EvalContext) -> Value | None:
+        """The argument `try` or `coalesce` returns, or None when an earlier argument is unknown:
+        a reference this evaluator cannot resolve may well resolve in Terraform."""
+        for argument in self.args:
+            value, diagnostics = argument.value(context)
+            if diagnostics.has_errors() or not value.is_wholly_known():
+                return None
+            if self.name == "try":
+                return value
+            if not value.is_null() and not (value.type is cty.STRING and value.raw == ""):
+                return value
+        return None
 
     def variables(self) -> list[Traversal]:
         traversals: list[Traversal] = []
@@ -500,7 +537,7 @@ class FunctionCallExpr(Expression):
 
 @dataclass(slots=True)
 class ForExpr(Expression):
-    """A for comprehension, parsed to preserve file structure but not evaluated statically."""
+    """A for comprehension, computed when a context is given and its collection is known."""
 
     collection: Expression
     key_var: str
@@ -513,9 +550,48 @@ class ForExpr(Expression):
     range: Range = field(default_factory=Range)
 
     def value(self, context: EvalContext | None = None) -> tuple[Value, Diagnostics]:
-        return cty.DYNAMIC_VAL, error(
-            "For expressions are not statically evaluable", subject=self.range
-        )
+        refused = error("For expressions are not statically evaluable", subject=self.range)
+        if context is None:
+            return cty.DYNAMIC_VAL, refused
+        collection, diagnostics = self.collection.value(context)
+        if diagnostics.has_errors() or not isinstance(collection.raw, (tuple, dict)):
+            return cty.DYNAMIC_VAL, refused
+        if len(collection.raw) > functions.MAX_ELEMENTS:
+            return cty.DYNAMIC_VAL, refused
+
+        is_set = collection.type.is_set_type()
+        elements: list[Value] = []
+        entries: dict[str, Value] = {}
+        for key, element in collection.element_iterator():
+            if not context.take_iteration():
+                return cty.DYNAMIC_VAL, refused
+            names = {self.value_var: element}
+            if self.key_var:
+                names[self.key_var] = element if is_set else key
+            scope = context.child(names)
+            if self.condition is not None:
+                kept, condition_diagnostics = self.condition.value(scope)
+                if condition_diagnostics.has_errors() or not isinstance(kept.raw, bool):
+                    return cty.DYNAMIC_VAL, refused
+                if not kept.raw:
+                    continue
+            result, result_diagnostics = self.value_expr.value(scope)
+            if result_diagnostics.has_errors() or not result.is_wholly_known():
+                return cty.DYNAMIC_VAL, refused
+            if self.key_expr is None:
+                elements.append(result)
+                continue
+            result_key, key_diagnostics = self.key_expr.value(scope)
+            text, is_primitive = cty.to_string(result_key)
+            if key_diagnostics.has_errors() or not is_primitive:
+                return cty.DYNAMIC_VAL, refused
+            if self.group:
+                earlier = entries.get(text, cty.tuple_val([]))
+                entries[text] = cty.tuple_val([*earlier.raw, result])
+            else:
+                entries[text] = result
+        value = cty.tuple_val(elements) if self.key_expr is None else cty.object_val(entries)
+        return value, Diagnostics()
 
     def variables(self) -> list[Traversal]:
         return self.collection.variables()

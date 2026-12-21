@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import StrEnum
 
-from ..hcl import Expression, Range
+from ..hcl import EvalContext, Expression, Range
 
 
 class Kind(StrEnum):
@@ -65,6 +65,12 @@ class Attribute:
     #: over `raw_value`, the elements joined by commas, would measure the list rather than any
     #: one value in it: fourteen IAM action names joined read as one high-entropy string.
     elements: tuple[str, ...] = ()
+    #: For a list that did not evaluate as a whole, the elements it is sure to hold:
+    #: `["0.0.0.0/0", aws_vpc.main.cidr_block]` holds "0.0.0.0/0" whatever the VPC's range is.
+    certain_elements: tuple[str, ...] = ()
+    #: For a text that did not evaluate as a whole, the pieces written in the file. A script with
+    #: one interpolation still holds the access key written beside it.
+    fragments: tuple[str, ...] = ()
     #: The first name of each reference in a value that did not evaluate: "var", "local",
     #: "each", "data", "module", or a resource type such as "aws_iam_role". Lets a rule tell a
     #: value someone can set (a variable) from one another resource computes at apply time.
@@ -77,6 +83,9 @@ class Attribute:
     #: The parsed expression, for the analyses that follow a value the evaluator refused, such
     #: as the branches of a conditional. Not part of the attribute's identity.
     expression: Expression | None = field(default=None, repr=False, compare=False)
+    #: The scope the expression was evaluated against, which inside a `dynamic` block also holds
+    #: its iterator.
+    context: EvalContext | None = field(default=None, repr=False, compare=False)
 
 
 @dataclass(slots=True)
@@ -144,6 +153,11 @@ class Resource:
     #: has no `provider` argument and uses the default configuration of the
     #: provider its type prefix names.
     provider_reference: str = ""
+
+    #: "count", "for_each", or empty for a single resource.
+    repetition: str = ""
+    #: The keys of its instances, or None when they are not known or it has no repetition.
+    instance_keys: tuple[str, ...] | None = None
 
     def address(self) -> str:
         """Return the canonical Terraform address."""

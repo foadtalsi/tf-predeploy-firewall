@@ -218,6 +218,7 @@ RULES: list[Rule] = [
         message="{location}{attr_q} value matches pattern: {label}{via} — remove from source and use a secret reference",
         match=credential_value_match(
             value_matches="AKIA[A-Z0-9]{16}",
+            judge_written_text=True,
         ),
     ),
     Rule(
@@ -229,6 +230,7 @@ RULES: list[Rule] = [
         message="{location}{attr_q} value matches pattern: {label}{via} — remove from source and use a secret reference",
         match=credential_value_match(
             value_matches="-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",
+            judge_written_text=True,
         ),
     ),
     Rule(
@@ -251,6 +253,68 @@ RULES: list[Rule] = [
         message="{location}{attr_q} value matches pattern: {label}{via} — remove from source and use a secret reference",
         match=credential_value_match(
             value_matches="^(ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{82})$",
+        ),
+    ),
+    # Tokens whose issuer gave them a recognizable prefix. The prefix is what makes them
+    # certain, so they are looked for anywhere in the value, scripts included.
+    Rule(
+        id="credential_value_vendor_token",
+        category="tutorial_pattern",
+        severity="critical",
+        maturity="experimental",
+        group="credential_value",
+        label="Stripe, Slack, Google or GitLab API token",
+        message="{location}{attr_q} value matches pattern: {label}{via} — remove from source and use a secret reference",
+        match=credential_value_match(
+            value_matches=(
+                "\\b(?:sk|rk)_live_[0-9A-Za-z]{20,}"
+                "|\\bxox[abeprs]-[0-9A-Za-z-]{20,}"
+                "|\\bAIza[0-9A-Za-z_-]{35}"
+                "|\\bglpat-[0-9A-Za-z_-]{20,}"
+            ),
+            judge_written_text=True,
+        ),
+    ),
+    # postgres://app:s3cret@db.internal/orders. The user part may be anything; the password is
+    # written out, not interpolated, and the host is not the reader's own machine.
+    Rule(
+        id="credential_value_connection_url",
+        category="tutorial_pattern",
+        severity="critical",
+        maturity="experimental",
+        group="credential_value",
+        label="connection URL with a password",
+        message="{location}{attr_q} value matches pattern: {label}{via} — remove from source and use a secret reference",
+        match=Match(
+            scope="any_attribute",
+            kinds=CREDENTIAL_KINDS,
+            literal=True,
+            min_length=16,
+            value_not_placeholder=True,
+            value_matches=(
+                "(?i)\\b[a-z][a-z0-9+.-]{1,30}://[^\\s:/@\"']{1,128}:[^\\s:/@\"'$<{]{4,256}@"
+                "(?!localhost\\b|127\\.0\\.0\\.1\\b)"
+            ),
+            judge_written_text=True,
+        ),
+    ),
+    # `export DB_PASSWORD=...` in a start-up script. The instance's user data is readable by
+    # everything running on it, and is stored in the state.
+    Rule(
+        id="credential_value_in_script",
+        category="tutorial_pattern",
+        severity="high",
+        maturity="experimental",
+        group="credential_value",
+        label="password or token assigned in a script",
+        message="{location}{attr_q} value matches pattern: {label}{via} — remove from source and read it from a secret manager when the script runs",
+        match=credential_value_match(
+            value_matches=(
+                "(?m)^[ \\t]*(?:export[ \\t]+|set[ \\t]+)?[A-Z][A-Z0-9_]{0,60}"
+                "(?:PASSWORD|PASSWD|SECRET|SECRET_KEY|TOKEN|API_KEY)="
+                "(?:\"[^\"$\\s]{8,}\"|'[^'\\s]{8,}'|[^\"'$\\s`(]{8,})[ \\t]*$"
+            ),
+            judge_written_text=True,
         ),
     ),
     # 40 characters of base64. The character class alone matches any long run
@@ -1961,6 +2025,142 @@ RULES: list[Rule] = [
         category="unresolved_value",
         severity="low",
         engine="unresolved_guard_value",
+        maturity="experimental",
+    ),
+    # Deleting a block, renaming it or changing how it repeats destroys what its address held.
+    # Needs both revisions of the whole directory, which only the engine has.
+    Rule(
+        id="stateful_resource_destroyed",
+        category="force_new_change",
+        severity="high",
+        engine="stateful_resource_destroyed",
+        maturity="experimental",
+    ),
+    # ---------------------------------------------------------------------
+    # Protections left off without a word, and grants written as an ARN. See
+    # rules/missing_protection.py for what is deliberately not reported.
+    # ---------------------------------------------------------------------
+    # Azure's network security rules, standalone and inline. The severity follows the ports.
+    Rule(
+        id="azure_nsg_open_to_internet",
+        category="public_exposure",
+        severity="high",
+        engine="azure_nsg_open_to_internet",
+        maturity="experimental",
+    ),
+    # An AWS managed policy that hands over the account, attached by its ARN.
+    Rule(
+        id="administrator_access_granted",
+        category="permissive_iam",
+        severity="high",
+        engine="administrator_access_granted",
+        maturity="experimental",
+    ),
+    # s3:* on every resource is not Action "*", and still reads every bucket.
+    Rule(
+        id="iam_service_wildcard",
+        category="permissive_iam",
+        severity="medium",
+        engine="iam_service_wildcard",
+        maturity="experimental",
+    ),
+    # Volumes and data stores AWS creates unencrypted when nothing is written.
+    Rule(
+        id="encryption_not_enabled",
+        category="encryption_disabled",
+        severity="medium",
+        engine="encryption_not_enabled",
+        maturity="experimental",
+    ),
+    # The absent form of imds_v1_allowed.
+    Rule(
+        id="imds_v1_by_default",
+        category="public_exposure",
+        severity="medium",
+        engine="imds_v1_by_default",
+        maturity="experimental",
+    ),
+    # The absent form of kms_key_rotation_disabled.
+    Rule(
+        id="kms_key_rotation_not_enabled",
+        category="encryption_disabled",
+        severity="low",
+        engine="kms_key_rotation_not_enabled",
+        maturity="experimental",
+    ),
+    # The absent form of eks_public_endpoint_open.
+    Rule(
+        id="eks_public_endpoint_by_default",
+        category="public_exposure",
+        severity="medium",
+        engine="eks_public_endpoint_by_default",
+        maturity="experimental",
+    ),
+    # A public load balancer serving the application in clear.
+    Rule(
+        id="lb_listener_forwards_http",
+        category="encryption_disabled",
+        severity="medium",
+        engine="lb_listener_forwards_http",
+        maturity="experimental",
+    ),
+    # ---------------------------------------------------------------------
+    # What `terraform validate` refuses, for a review that cannot run it.
+    # ---------------------------------------------------------------------
+    # A resource without an argument its provider requires.
+    Rule(
+        id="missing_required_argument",
+        category="unknown_attribute",
+        severity="high",
+        engine="missing_required_argument",
+        maturity="experimental",
+    ),
+    # An exported attribute, such as arn, written as an argument.
+    Rule(
+        id="read_only_attribute_set",
+        category="unknown_attribute",
+        severity="high",
+        engine="read_only_attribute_set",
+        maturity="experimental",
+    ),
+    # unknown_attribute reads arguments; this reads the blocks beside them.
+    Rule(
+        id="unknown_block",
+        category="unknown_attribute",
+        severity="high",
+        engine="unknown_block",
+        maturity="experimental",
+    ),
+    # Text where the provider takes a number or a bool.
+    Rule(
+        id="invalid_argument_type",
+        category="unknown_attribute",
+        severity="high",
+        engine="invalid_argument_type",
+        maturity="experimental",
+    ),
+    # The same resource, data source, module, output or local declared twice.
+    Rule(
+        id="duplicate_declaration",
+        category="tutorial_pattern",
+        severity="high",
+        engine="duplicate_declaration",
+        maturity="experimental",
+    ),
+    # var.x, local.x, a resource or one of its attributes that does not exist.
+    Rule(
+        id="undeclared_reference",
+        category="unknown_attribute",
+        severity="high",
+        engine="undeclared_reference",
+        maturity="experimental",
+    ),
+    # Inputs and outputs that a module of the repository does not have.
+    Rule(
+        id="module_call_mismatch",
+        category="unknown_attribute",
+        severity="high",
+        engine="module_call_mismatch",
         maturity="experimental",
     ),
 ]

@@ -4,7 +4,15 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .git import ChangedFile, GitError, _git_paths, head_file, read_worktree_file, show_file
+from .git import (
+    ChangedFile,
+    GitError,
+    _git_paths,
+    deleted_files,
+    head_file,
+    read_worktree_file,
+    show_file,
+)
 
 
 def staged_terraform_files(repo_dir: str) -> list[ChangedFile]:
@@ -20,7 +28,15 @@ def staged_terragrunt_files(repo_dir: str) -> list[ChangedFile]:
 def _staged_files(repo_dir: str, pathspec: str) -> list[ChangedFile]:
     try:
         paths = _git_paths(
-            repo_dir, "diff", "--cached", "--name-only", "-z", "--diff-filter=d", "--", pathspec
+            repo_dir,
+            "diff",
+            "--cached",
+            "--name-only",
+            "-z",
+            "--no-renames",
+            "--diff-filter=d",
+            "--",
+            pathspec,
         )
     except GitError as exc:
         raise GitError(f"listing staged files: {exc}") from exc
@@ -55,7 +71,15 @@ def _uncommitted_files(repo_dir: str, pathspec: str, against: str = "HEAD") -> l
     # repository.
     try:
         tracked = _git_paths(
-            repo_dir, "diff", "--name-only", "-z", "--diff-filter=d", against, "--", pathspec
+            repo_dir,
+            "diff",
+            "--name-only",
+            "-z",
+            "--no-renames",
+            "--diff-filter=d",
+            against,
+            "--",
+            pathspec,
         )
     except GitError:
         tracked = []
@@ -80,3 +104,22 @@ def _uncommitted_files(repo_dir: str, pathspec: str, against: str = "HEAD") -> l
             ChangedFile(path=p, head_content=head, base_content=show_file(repo_dir, against, p))
         )
     return files
+
+
+def staged_deleted_terraform_files(repo_dir: str) -> list[ChangedFile]:
+    """Collect the .tf files whose deletion is staged."""
+    return _deleted_since(repo_dir, "HEAD", "--cached")
+
+
+def uncommitted_deleted_terraform_files(repo_dir: str, against: str = "HEAD") -> list[ChangedFile]:
+    """Collect the .tf files present at `against` and absent from the working tree."""
+    return _deleted_since(repo_dir, against)
+
+
+def _deleted_since(repo_dir: str, against: str, *options: str) -> list[ChangedFile]:
+    arguments = ("--name-only", "-z", "--no-renames", "--diff-filter=D", against, "--", "*.tf")
+    try:
+        paths = _git_paths(repo_dir, "diff", *options, *arguments)
+    except GitError:
+        return []  # An empty repository: nothing could be deleted.
+    return deleted_files(repo_dir, against, paths)
