@@ -139,10 +139,6 @@ class Match:
     #: placeholder in source is not a leaked secret.
     value_not_placeholder: bool = False
 
-    #: Also judges the pieces of text written in a value that cannot be evaluated as a whole, such
-    #: as a script with one interpolation. For patterns that recognize a secret on its own.
-    judge_written_text: bool = False
-
     #: Applies to scope: resource_name.
     name_matches: str = ""
 

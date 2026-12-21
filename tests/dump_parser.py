@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from tfpdf.hcl import EvalContext, HCLParseError
+from tfpdf.hcl import HCLParseError
 from tfpdf.parser import build_scope, parse_file_with_context
 from tfpdf.parser.model import Attribute, Resource
 
@@ -72,10 +72,7 @@ def dump_files(paths: list[Path]) -> list[dict[str, object]]:
 
     out: list[dict[str, object]] = []
     for p in paths:
-        scope = build_scope(by_dir[p.parent])
-        # The oracle describes the syntax, so `dynamic` blocks are compared as written: only a
-        # Scope replaces them by the blocks they generate.
-        context = EvalContext(scope.variables) if scope is not None else None
+        context = build_scope(by_dir[p.parent])
         source = by_dir[p.parent][str(p)]
         entry: dict[str, object] = {"file": p.name, "parse_error": "", "resources": []}
         try:

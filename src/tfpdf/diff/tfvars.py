@@ -11,7 +11,6 @@ from .git import (
     _walk,
     _without_base,
     head_file,
-    merge_base,
 )
 from .local import _staged_files, _uncommitted_files
 
@@ -27,7 +26,6 @@ def changed_tfvars_files(repo_dir: str, base_ref: str, head_ref: str) -> list[Ch
     """Collect variable files changed between base_ref and head_ref."""
     _validate_refs(repo_dir, base_ref, head_ref)
 
-    branch_point = merge_base(repo_dir, base_ref, head_ref)
     seen: set[str] = set()
     files: list[ChangedFile] = []
     for spec in TFVARS_PATHSPECS:
@@ -35,7 +33,7 @@ def changed_tfvars_files(repo_dir: str, base_ref: str, head_ref: str) -> list[Ch
             if p in seen:
                 continue
             seen.add(p)
-            files.append(head_file(repo_dir, head_ref, p, branch_point))
+            files.append(head_file(repo_dir, head_ref, p))
     return files
 
 

@@ -36,21 +36,12 @@ class Scope(EvalContext):
         variables: dict[str, Value],
         origins: dict[str, str],
         local_expressions: dict[str, hcl.Expression] | None = None,
-        parent: EvalContext | None = None,
     ) -> None:
-        super().__init__(variables, parent)
+        super().__init__(variables)
         self.origins = origins
         #: Every local's expression, including those that did not evaluate, so an analysis can
         #: follow `local.x` into the branches of a conditional the evaluator refused.
         self.local_expressions: dict[str, hcl.Expression] = local_expressions or {}
-
-    def child(self, variables: dict[str, Value]) -> Scope:
-        """A scope that adds names, such as `each` or the iterator of a `dynamic` block."""
-        return Scope(variables, self.origins, self.local_expressions, parent=self)
-
-    def for_instance(self, variables: dict[str, Value], origins: dict[str, str]) -> Scope:
-        """The scope of one instance of a block with `for_each` or `count`."""
-        return Scope(variables, {**self.origins, **origins}, self.local_expressions, parent=self)
 
 
 #: The variable files Terraform reads without a `-var-file` flag, in a root module only.
@@ -167,7 +158,7 @@ def build_scope(
 
     locals_ = _evaluate_locals(local_expressions, variables)
 
-    if not files_by_path:
+    if not locals_ and not variables and not local_expressions:
         return None
     context_variables: dict[str, Value] = {}
     if locals_:

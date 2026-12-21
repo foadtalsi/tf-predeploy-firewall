@@ -346,7 +346,6 @@ def collect_findings(arguments: argparse.Namespace, config: Config) -> Collected
             # common case, not the exotic one.
             repo_dir=arguments.repo_dir,
             contextual_severity=config.contextual_severity,
-            companion_files=terraformscan.companion_files(arguments.repo_dir, mode),
         ),
     )
     findings = list(result.findings)

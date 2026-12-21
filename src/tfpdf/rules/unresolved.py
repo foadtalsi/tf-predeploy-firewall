@@ -35,59 +35,8 @@ GUARD_CATEGORIES = frozenset(
 )
 
 
-#: The values that admit everyone in a firewall rule's source, on every provider.
-OPEN_SOURCES = frozenset({"0.0.0.0/0", "::/0", "*", "Internet", "Any"})
-
 #: Long expressions are shortened in the message; the line number points at the full text.
 _MAX_EXPRESSION_LENGTH = 60
-
-
-#: Where a value decides who may reach a resource: resource type, block holding the argument
-#: (empty at the top level), and arguments. Everywhere else a CIDR describes a network rather
-#: than admits one.
-_INGRESS_SOURCES: dict[tuple[str, str], tuple[str, ...]] = {
-    ("aws_security_group", "ingress"): ("cidr_blocks", "ipv6_cidr_blocks"),
-    ("aws_security_group_rule", ""): ("cidr_blocks", "ipv6_cidr_blocks"),
-    ("aws_vpc_security_group_ingress_rule", ""): ("cidr_ipv4", "cidr_ipv6"),
-    ("google_compute_firewall", ""): ("source_ranges",),
-    ("azurerm_network_security_rule", ""): ("source_address_prefix", "source_address_prefixes"),
-    ("azurerm_network_security_group", "security_rule"): (
-        "source_address_prefix",
-        "source_address_prefixes",
-    ),
-}
-
-
-def ingress_sources(resource: Resource) -> list[tuple[Attribute, dict[str, Attribute]]]:
-    """The arguments of a firewall rule that name who it admits, each with the arguments written
-    beside it. Rules for outgoing traffic have none."""
-    found: list[tuple[Attribute, dict[str, Attribute]]] = []
-    for (resource_type, block_type), names in _INGRESS_SOURCES.items():
-        if resource.type != resource_type:
-            continue
-        holders = (
-            [block.attributes for block in resource.blocks if block.type == block_type]
-            if block_type
-            else [resource.attributes]
-        )
-        for attributes in holders:
-            if _is_outgoing_or_closed(attributes):
-                continue
-            found.extend((attributes[name], attributes) for name in names if name in attributes)
-    return found
-
-
-def _is_outgoing_or_closed(attributes: dict[str, Attribute]) -> bool:
-    def value(name: str) -> str:
-        attribute = attributes.get(name)
-        return attribute.raw_value.lower() if attribute and attribute.is_literal else ""
-
-    return (
-        value("type") == "egress"
-        or value("direction") in ("egress", "outbound")
-        or value("access") == "deny"
-        or value("disabled") == "true"
-    )
 
 
 def guard_rules(pack: Pack) -> list[RuleSpec]:
@@ -158,47 +107,6 @@ class UnresolvedGuardRule:
                         ),
                     )
                 )
-            findings.extend(self._unread_ingress_sources(file_input, resource))
-        return findings
-
-    def _unread_ingress_sources(self, file_input: FileInput, resource: Resource) -> list[Finding]:
-        """Report who a firewall rule admits when that is not known, or can be everyone."""
-        findings: list[Finding] = []
-        local_expressions = getattr(file_input.scope, "local_expressions", {})
-        for attribute, _ in ingress_sources(resource):
-            if attribute.is_literal or attribute.expression is None:
-                continue
-            if any(element in OPEN_SOURCES for element in attribute.certain_elements):
-                continue  # Reported as open.
-            outcomes = element_outcomes(
-                attribute.expression, attribute.context or file_input.scope, local_expressions
-            )
-            can_be_open = any(
-                outcome.value is not None and to_string(outcome.value)[0] in OPEN_SOURCES
-                for outcome in outcomes
-            )
-            if not can_be_open and not any(outcome.unreadable for outcome in outcomes):
-                continue
-            expression = expression_text(file_input.head_source, attribute)
-            findings.append(
-                Finding(
-                    file=file_input.path,
-                    line=attribute.range.start.line,
-                    category=Category.UNRESOLVED_VALUE,
-                    rule_name="unresolved_guard_value",
-                    cloud_name=cloudname.of(resource),
-                    severity=Severity.MEDIUM if can_be_open else self.severity,
-                    resource=resource.address(),
-                    message=(
-                        f"{attribute.name} = {expression} admits the whole internet in one of "
-                        "its cases — which case applies is only known at plan time"
-                        if can_be_open
-                        else f"{attribute.name} = {expression} could not be evaluated, so whether "
-                        "this rule admits the whole internet was not checked — the setting is "
-                        "unverified, not safe"
-                    ),
-                )
-            )
         return findings
 
     def _every_outcome_is_safe(

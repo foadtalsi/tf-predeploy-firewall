@@ -13,7 +13,6 @@ from ..parser import Attribute, NestedBlock, Resource
 from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
 from .base import FileInput
-from .policyfile import read_policy_file
 
 #: The attributes whose value is an IAM policy document.
 #:
@@ -301,23 +300,7 @@ class IAMWildcardRule:
                 if not body:
                     continue
                 findings.extend(_check_policy_body(file_input.path, resource, attribute, body))
-                policy_file = read_policy_file(file_input, attribute)
-                if policy_file is not None:
-                    findings.extend(
-                        _check_policy_file(file_input.path, resource, attribute, *policy_file)
-                    )
         return findings
-
-
-def _check_policy_file(
-    path: str, resource: Resource, attribute: Attribute, written_path: str, text: str
-) -> list[Finding]:
-    """Judge a policy kept in its own file. The findings point at the argument that loads it."""
-    findings = _check_policy_text(path, resource, attribute, text)
-    for finding in findings:
-        finding.line = attribute.range.start.line
-        finding.message += f" (in {written_path})"
-    return findings
 
 
 def _check_policy_body(

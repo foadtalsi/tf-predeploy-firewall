@@ -2,17 +2,11 @@
 
 from __future__ import annotations
 
-import re
-
 from .. import cloudname, providerversion
 from ..parser import Attribute, Kind, NestedBlock, Resource
 from ..report.finding import Category, Finding, Severity
-from ..ruledef.rules import CREDENTIAL_ATTRIBUTE_NAMES
-from ..schema import ForceNewSpec, KnowledgeBase
+from ..schema import KnowledgeBase
 from .base import FileInput
-
-#: Arguments whose value never appears in a message.
-_CREDENTIAL_NAME_RE = re.compile(CREDENTIAL_ATTRIBUTE_NAMES)
 
 
 class UnknownAttributeRule:
@@ -103,7 +97,6 @@ class ForceNewChangeRule:
                 Severity.CRITICAL if knowledge_base.is_critical(resource.type) else Severity.HIGH
             )
 
-            findings.extend(_added_or_removed(file_input, resource, base, spec, knowledge_base))
             for attr_name in spec.top_level:
                 f = _compare_attr(
                     file_input.path,
@@ -144,61 +137,6 @@ class ForceNewChangeRule:
                             findings.append(f)
 
         return findings
-
-
-#: Values that say the same as writing nothing.
-_SAME_AS_ABSENT = frozenset({"", "false", "0"})
-
-
-def _added_or_removed(
-    file_input: FileInput,
-    resource: Resource,
-    base: Resource,
-    spec: ForceNewSpec,
-    knowledge_base: KnowledgeBase,
-) -> list[Finding]:
-    """Report a ForceNew argument written in only one of the two revisions.
-
-    Medium at most: the default the provider had applied can be the value now written, which only
-    the plan tells. An argument the provider computes when absent is left out for that reason.
-    """
-    provider = providerversion.schema_provider_of(resource.type, resource.provider_reference)
-    constraints = knowledge_base.constraints(resource.type, provider)
-    if constraints is None:
-        return []
-    findings: list[Finding] = []
-    for name in spec.top_level:
-        head_attribute = resource.attributes.get(name)
-        base_attribute = base.attributes.get(name)
-        written = head_attribute or base_attribute
-        if written is None or (head_attribute is not None and base_attribute is not None):
-            continue
-        if name in constraints.computed_when_absent or not written.is_literal:
-            continue
-        if written.raw_value in _SAME_AS_ABSENT:
-            continue
-        change = "is added" if head_attribute is not None else "is removed"
-        findings.append(
-            Finding(
-                file=file_input.path,
-                line=(
-                    head_attribute.range.start.line
-                    if head_attribute is not None
-                    else resource.def_range.start.line
-                ),
-                category=Category.FORCE_NEW_CHANGE,
-                rule_name="force_new_change",
-                severity=Severity.MEDIUM,
-                resource=resource.address(),
-                cloud_name=cloudname.of(base),
-                message=(
-                    f'"{name}" {change} — this attribute is ForceNew on {resource.type}, so '
-                    "unless its value is the one the provider already applied, the resource is "
-                    "destroyed and recreated; check the plan"
-                ),
-            )
-        )
-    return findings
 
 
 def _compare_attr(
@@ -244,11 +182,6 @@ def _compare_attr(
     if head.raw_value == base.raw_value:
         return None
 
-    if _CREDENTIAL_NAME_RE.search(attr_name):
-        change = "changed (the values are not shown)"
-    else:
-        change = f'changed from "{base.raw_value}" to "{head.raw_value}"'
-    set_by = f", set by {head.resolved_from}" if head.resolved_from else ""
     return Finding(
         file=path,
         line=head.range.start.line,
@@ -260,7 +193,7 @@ def _compare_attr(
         # replacement destroys — including when the change is the name itself.
         cloud_name=cloud_name,
         message=(
-            f'"{location}" {change}{set_by} — this '
+            f'"{location}" changed from "{base.raw_value}" to "{head.raw_value}" — this '
             f"attribute is ForceNew on {res_type} and will destroy + recreate the resource "
             "on apply"
         ),
@@ -270,11 +203,10 @@ def _compare_attr(
 def _written_identically(head: Attribute, base: Attribute, file_input: FileInput) -> bool:
     """Check whether an attribute's source text is the same in both revisions, ignoring
     whitespace. False when either revision's source is unavailable."""
-    base_source = file_input.base_sources.get(base.range.filename, file_input.base_source)
-    if not file_input.head_source or not base_source:
+    if not file_input.head_source or not file_input.base_source:
         return False
     head_text = head.range.slice(file_input.head_source)
-    base_text = base.range.slice(base_source)
+    base_text = base.range.slice(file_input.base_source)
     if not head_text or not base_text:
         return False
     return head_text.split() == base_text.split()

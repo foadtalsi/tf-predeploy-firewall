@@ -28,8 +28,6 @@ class ChangedFile:
     #: that cannot be read is reported as unanalysed, never left out: skipping it would let a
     #: file named so that a lookup fails carry anything past the scan.
     read_error: str = ""
-    #: The change deletes the file. Only its base revision means anything.
-    deleted: bool = False
 
 
 # Recognize Git ownership errors so they are not misreported as missing refs.
@@ -262,19 +260,17 @@ def _build_ref_hint(repo_dir: str, ref: str) -> str:
 
 
 def _changed_paths_matching(
-    repo_dir: str, base_ref: str, head_ref: str, pathspec: str, diff_filter: str = "d"
+    repo_dir: str, base_ref: str, head_ref: str, pathspec: str
 ) -> list[str]:
     try:
         # --diff-filter=d leaves out files deleted at head, so every path listed must be
-        # readable there. --diff-filter=D lists only those. A renamed file is listed as one
-        # deleted and one added: --no-renames keeps a user's diff.renames setting out of it.
+        # readable there.
         return _git_paths(
             repo_dir,
             "diff",
             "--name-only",
             "-z",
-            "--no-renames",
-            f"--diff-filter={diff_filter}",
+            "--diff-filter=d",
             f"{base_ref}...{head_ref}",
             "--",
             pathspec,
@@ -287,15 +283,11 @@ def changed_terraform_files(repo_dir: str, base_ref: str, head_ref: str) -> list
     """Collect .tf files changed between base_ref and head_ref."""
     _validate_refs(repo_dir, base_ref, head_ref)
 
-    # The paths are those that differ from where the branch left its base, so their previous
-    # content is read there too. At base_ref itself, what others merged since would read as
-    # changes of this branch, undone.
-    branch_point = merge_base(repo_dir, base_ref, head_ref)
     files: list[ChangedFile] = []
     for p in _changed_paths_matching(repo_dir, base_ref, head_ref, "*.tf"):
         if not p.endswith(".tf"):
             continue
-        files.append(head_file(repo_dir, head_ref, p, branch_point))
+        files.append(head_file(repo_dir, head_ref, p, base_ref))
     return files
 
 
@@ -307,29 +299,6 @@ def changed_terragrunt_files(repo_dir: str, base_ref: str, head_ref: str) -> lis
     for p in _changed_paths_matching(repo_dir, base_ref, head_ref, "**/terragrunt.hcl"):
         files.append(head_file(repo_dir, head_ref, p))
     return files
-
-
-def merge_base(repo_dir: str, base_ref: str, head_ref: str) -> str:
-    """The commit `base...head` compares to, or base_ref when the two share no history."""
-    lines = _git(repo_dir, "merge-base", base_ref, head_ref).stdout.decode().split()
-    return lines[0] if lines else base_ref
-
-
-def deleted_files(repo_dir: str, ref: str, paths: list[str]) -> list[ChangedFile]:
-    """The files a change deletes, with their content at `ref`, the base revision. One whose
-    base cannot be read is left out: there is nothing in it to compare."""
-    files: list[ChangedFile] = []
-    for path in paths:
-        base = _read_at(repo_dir, ref, path)[0]
-        if base is not None:
-            files.append(ChangedFile(path=path, base_content=base, deleted=True))
-    return files
-
-
-def deleted_terraform_files(repo_dir: str, base_ref: str, head_ref: str) -> list[ChangedFile]:
-    """Collect the .tf files deleted between base_ref and head_ref."""
-    paths = _changed_paths_matching(repo_dir, base_ref, head_ref, "*.tf", diff_filter="D")
-    return deleted_files(repo_dir, merge_base(repo_dir, base_ref, head_ref), paths)
 
 
 def _walk(repo_dir: str, matches: Callable[[Path], bool]) -> list[ChangedFile]:

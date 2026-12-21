@@ -222,16 +222,10 @@ def exposed_ports(resource: Resource, line: int) -> tuple[int, int] | str | None
     `line` is the finding's line, which picks the ingress block of an aws_security_group.
     """
     if resource.type == "aws_security_group":
-        # `ingress = [{ ... }]` is the same rule written as an object, and one `dynamic` block
-        # generates several rules on one line: the most serious of them counts.
-        attribute = resource.attributes.get("ingress")
-        written = [*resource.blocks, *(attribute.objects if attribute is not None else ())]
-        opened = [
-            _aws_port_range(block.attributes, "protocol")
-            for block in written
-            if block.type == "ingress" and _block_has_attribute_on_line(block, line)
-        ]
-        return max(opened, key=_seriousness, default=None)
+        for block in resource.blocks:
+            if block.type == "ingress" and _block_has_attribute_on_line(block, line):
+                return _aws_port_range(block.attributes, "protocol")
+        return None
     if resource.type == "aws_security_group_rule":
         return _aws_port_range(resource.attributes, "protocol")
     if resource.type == "aws_vpc_security_group_ingress_rule":
@@ -242,29 +236,7 @@ def exposed_ports(resource: Resource, line: int) -> tuple[int, int] | str | None
 
 
 def _block_has_attribute_on_line(block: NestedBlock, line: int) -> bool:
-    """Whether the block holds the reported argument. A known source that does not open to
-    everyone was not what got reported."""
-    return any(
-        attribute.range.start.line == line
-        and not (attribute.is_literal and "/0" not in attribute.raw_value and attribute.elements)
-        for attribute in block.attributes.values()
-    )
-
-
-def _seriousness(ports: tuple[int, int] | str | None) -> int:
-    """Order port ranges from the least to the most serious to open to everyone. Unknown ports
-    come after web ports: calling them harmless would be a guess."""
-    if ports == "icmp":
-        return 0
-    if isinstance(ports, tuple) and ports[0] == ports[1] and ports[0] in WEB_PORTS:
-        return 1
-    if ports is None:
-        return 2
-    if isinstance(ports, tuple) and not any(
-        ports[0] <= port <= ports[1] for port in SENSITIVE_PORTS
-    ):
-        return 3
-    return 4 if isinstance(ports, tuple) else 5
+    return any(attribute.range.start.line == line for attribute in block.attributes.values())
 
 
 def _literal_int(attribute: Attribute | None) -> int | None:

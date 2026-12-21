@@ -3,15 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Protocol
+from typing import Protocol
 
 from ..hcl import EvalContext
 from ..parser import Resource
 from ..report.finding import Category, Finding
 from ..schema import KnowledgeBase
-
-if TYPE_CHECKING:
-    from ..diff import ChangedFile
 
 
 @dataclass(slots=True)
@@ -38,10 +35,6 @@ class FileInput:
     #: compare expression text with it: an expression written the same way in both revisions
     #: did not change, even when its value cannot be evaluated. Empty when unknown.
     base_source: bytes = b""
-
-    #: The base revision of every file of the directory, by path. A base resource can come from
-    #: another file than this one, when the change moved its block.
-    base_sources: dict[str, bytes] = field(default_factory=dict)
 
     #: All resources parsed across sibling .tf files in the same Terraform module directory,
     #: plus raw source by path, for cross-resource graph checks. Empty when unavailable.
@@ -85,10 +78,6 @@ class RunOptions:
     #: Leaving it empty disables reference resolution entirely; every rule then
     #: behaves exactly as it did before, skipping non-literal values.
     repo_dir: str = ""
-
-    #: The files the change touches besides the scanned ones: the Terraform files it deletes and
-    #: the variable files it edits. They give the base revision its resources and values.
-    companion_files: list[ChangedFile] = field(default_factory=list)
 
     #: Adjust severities to the surrounding configuration: the ports an open firewall rule
     #: exposes, and deletion protection already set on a stateful resource. See
