@@ -75,9 +75,21 @@ def test_tools_list_names_the_scan_tool_with_its_schema() -> None:
     answer = mcp.handle({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
 
     assert answer is not None
-    [tool] = answer["result"]["tools"]
-    assert tool["name"] == "scan_terraform"
-    assert set(tool["inputSchema"]["properties"]) == {"repo_dir", "mode", "files", "base_files"}
+    scan, explain = answer["result"]["tools"]
+    assert scan["name"] == "scan_terraform"
+    assert set(scan["inputSchema"]["properties"]) == {
+        "repo_dir",
+        "mode",
+        "base_ref",
+        "plan_json",
+        "files",
+        "base_files",
+    }
+    assert explain["name"] == "explain_rule"
+    for tool in (scan, explain):
+        assert tool["annotations"]["readOnlyHint"] is True
+        assert tool["annotations"]["destructiveHint"] is False
+        assert "outputSchema" in tool
 
 
 def test_a_notification_gets_no_answer() -> None:
@@ -164,7 +176,11 @@ def test_unchecked_resource_types_are_named() -> None:
         ({"files": "main.tf"}, "list of {path, content}"),
         ({"repo_dir": "/does/not/exist"}, "not a directory"),
         ({"repo_dir": ".", "files": [{"path": "a.tf", "content": ""}]}, "not both"),
-        ({"repo_dir": ".", "mode": "everything"}, "mode must be"),
+        ({"repo_dir": "/", "mode": "everything"}, "mode must be"),
+        ({"repo_dir": "."}, "must be an absolute path"),
+        ({"repo_dir": "relative/dir"}, "must be an absolute path"),
+        ({"files": [{"path": "a.tf", "content": ""}], "plan_json": "plan.json"}, "absolute path"),
+        ({"files": [{"path": "a.tf", "content": ""}], "plan_json": "/no/plan.json"}, "not a file"),
     ],
 )
 def test_arguments_it_cannot_scan_are_tool_errors(arguments: dict[str, Any], message: str) -> None:

@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| v1.13.0 | 2026-12-21 | MCP server checks the whole branch like CI does, exact fixes, `explain_rule`, Claude Code plugin with an after-edit hook; 14 experimental AWS rules |
 | v1.12.0 | 2026-12-15 | 31 new rules for AI-written AWS Terraform: apply failures, wiring that drops events, wider access, typo-aware hallucination checks (100% precision/recall) |
 | v1.11.0 | 2026-12-08 | 18 new structural, hallucinated-resource, IAM/OIDC/API Gateway, WAF Classic, and logical networking/S3/Aurora/Backup rules (100% precision/recall) |
 | v1.10.0 | 2026-12-07 | 19 new AI-generated Terraform bug, cross-resource graph, and schema constraint (`deprecated`/`ConflictsWith`) rules (100% precision/recall benchmark) |
@@ -27,10 +28,56 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 ## [Unreleased]
 
+## [v1.13.0] - 2026-12-21
+
+The MCP server, reviewed as a coding agent uses it, and the rules reviewed against training
+scenario 1.
+
+### MCP server: fixed
+
+- An agent that had committed its work got "0 findings, not blocked" on a branch full of risky
+  Terraform: the server only read uncommitted changes. The default mode is now `branch`,
+  everything the branch changes against its base, committed or not, which is what the pull
+  request will contain. `base_ref` names the base; by default the remote's default branch, then
+  `origin/main`, `origin/master`, `main`, `master`.
+- A relative `repo_dir`, such as `.`, resolved against the server's own directory and reported
+  nothing. It is refused. A directory inside a repository scans the whole repository.
+- The server read `config/default.yml` only, and applied neither the baseline nor the dashboard
+  waivers, so the agent could be blocked where CI let the change through, or the other way
+  round. It now reads `SCANNER_CONFIG` and `TFPDF_BASELINE` against the repository root, and
+  the waivers with a license key, like the CLI in CI.
+- Findings were sorted by file and cut at 200, so a critical one could fall off the list. They
+  come most severe first.
+- An unexpected error ended the server, and the agent lost the tool. It is reported as a failed
+  call and the server keeps running.
+- A client asking for a protocol revision the server does not know got it echoed back. It now
+  gets the server's own.
+
+### MCP server: added
+
+- Each finding says whether it `blocks`, and carries `fix`, an exact edit (file, lines,
+  replacement), when a safe one exists.
+- `explain_rule`: what a rule checks and how to satisfy it.
+- `plan_json` on `scan_terraform`, for the confirmed-replacement, drift and blast-radius checks.
+- The result says what was compared (`scanned`) and how many files were read
+  (`files_scanned`). When nothing was read, a note says it is not an all-clear.
+- Both tools declare that they only read (`readOnlyHint`) and the shape of their result
+  (`outputSchema`), so clients can run them without asking each time.
+- `tf-predeploy-firewall hook`: a Claude Code PostToolUse hook that scans the branch after
+  every Terraform edit and, only when it would be blocked, tells the agent what blocks.
+- A Claude Code plugin and marketplace in this repository: the server (through `uvx`, nothing
+  to install first), the hook and a skill, in one command.
+
+### MCP server: changed
+
+- The rule-pack banner is no longer sent to the agent with every result.
+
+### Rules
+
 From the review of training scenario 1 (an ECS, RDS, CloudFront, SQS and Cognito stack),
 kept as a regression fixture in `tests/data/scenarios/scenario1`.
 
-### Fixed
+#### Fixed
 
 - `ecs_execution_role_missing_secrets_access` follows the policies a role gets by
   reference: `policy = data.aws_iam_policy_document.x.json`, documents merged through
@@ -52,7 +99,7 @@ kept as a regression fixture in `tests/data/scenarios/scenario1`.
 - The note on resource types outside the schema packs says what ran on them: every rule
   that does not need a schema.
 
-### Added
+#### Added
 
 - Fourteen `experimental` AWS rules (they report and never block):
   `s3_cors_wildcard_origin_write`, `db_password_in_state`,

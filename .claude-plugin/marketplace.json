@@ -1,0 +1,12 @@
+{
+  "name": "tf-predeploy-firewall",
+  "description": "Checks the Terraform your coding agent writes before it reaches a pull request.",
+  "owner": { "name": "foadtalsi" },
+  "plugins": [
+    {
+      "name": "tf-predeploy-firewall",
+      "source": "./plugins/tf-predeploy-firewall",
+      "description": "MCP server, an after-edit hook and a skill: Claude checks every Terraform change for deleted data, invented arguments, leaked secrets and deploy failures, and fixes it before the pull request."
+    }
+  ]
+}

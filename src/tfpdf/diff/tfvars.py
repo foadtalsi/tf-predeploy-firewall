@@ -42,9 +42,11 @@ def staged_tfvars_files(repo_dir: str) -> list[ChangedFile]:
     return _multi_spec(repo_dir, _staged_files)
 
 
-def uncommitted_tfvars_files(repo_dir: str) -> list[ChangedFile]:
-    """Collect variable files differing from HEAD, including untracked files."""
-    return _multi_spec(repo_dir, _uncommitted_files)
+def uncommitted_tfvars_files(repo_dir: str, against: str = "HEAD") -> list[ChangedFile]:
+    """Collect variable files differing from `against`, including untracked files."""
+    return _multi_spec(
+        repo_dir, lambda directory, spec: _uncommitted_files(directory, spec, against)
+    )
 
 
 def _multi_spec(

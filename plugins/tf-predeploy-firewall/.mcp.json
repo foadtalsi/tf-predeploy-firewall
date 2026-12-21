@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tf-predeploy-firewall": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/foadtalsi/tf-predeploy-firewall@v1", "tf-predeploy-firewall-mcp"],
+      "env": { "TFPDF_LICENSE_KEY": "${TFPDF_LICENSE_KEY:-}" }
+    }
+  }
+}

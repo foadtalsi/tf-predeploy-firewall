@@ -23,20 +23,23 @@ class Mode:
     full_repo: bool = False
     base_ref: str = "origin/main"
     head_ref: str = "HEAD"
+    #: With `uncommitted`, the commit the working tree is compared to. HEAD by default; the MCP
+    #: server passes where the branch left its base, so committed work is scanned too.
+    uncommitted_against: str = "HEAD"
 
 
 def _select(
     mode: Mode,
     repo_dir: str,
     staged: Callable[[str], list[ChangedFile]],
-    uncommitted: Callable[[str], list[ChangedFile]],
+    uncommitted: Callable[[str, str], list[ChangedFile]],
     full_repo: Callable[[str], list[ChangedFile]],
     ref_diff: Callable[[str, str, str], list[ChangedFile]],
 ) -> list[ChangedFile]:
     if mode.staged:
         return staged(repo_dir)
     if mode.uncommitted:
-        return uncommitted(repo_dir)
+        return uncommitted(repo_dir, mode.uncommitted_against)
     if mode.full_repo:
         return full_repo(repo_dir)
     return ref_diff(repo_dir, mode.base_ref, mode.head_ref)

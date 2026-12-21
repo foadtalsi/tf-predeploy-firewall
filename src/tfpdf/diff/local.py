@@ -33,26 +33,29 @@ def _staged_files(repo_dir: str, pathspec: str) -> list[ChangedFile]:
     return files
 
 
-def uncommitted_terraform_files(repo_dir: str) -> list[ChangedFile]:
-    """Collect .tf files differing from HEAD, including untracked files, using on-disk contents as
-    head.
+def uncommitted_terraform_files(repo_dir: str, against: str = "HEAD") -> list[ChangedFile]:
+    """Collect .tf files differing from `against` (HEAD by default), including untracked files,
+    using on-disk contents as head.
+
+    Against an older commit, such as where a branch left main, the result is everything the
+    branch changes, committed or not.
     """
-    return _uncommitted_files(repo_dir, "*.tf")
+    return _uncommitted_files(repo_dir, "*.tf", against)
 
 
-def uncommitted_terragrunt_files(repo_dir: str) -> list[ChangedFile]:
+def uncommitted_terragrunt_files(repo_dir: str, against: str = "HEAD") -> list[ChangedFile]:
     """Collect working-tree terragrunt.hcl changes using the same semantics as
     uncommitted_terraform_files.
     """
-    return _uncommitted_files(repo_dir, "**/terragrunt.hcl")
+    return _uncommitted_files(repo_dir, "**/terragrunt.hcl", against)
 
 
-def _uncommitted_files(repo_dir: str, pathspec: str) -> list[ChangedFile]:
+def _uncommitted_files(repo_dir: str, pathspec: str, against: str = "HEAD") -> list[ChangedFile]:
     # Collect tracked changes when HEAD exists; untracked-file collection covers an empty
     # repository.
     try:
         tracked = _git_paths(
-            repo_dir, "diff", "--name-only", "-z", "--diff-filter=d", "HEAD", "--", pathspec
+            repo_dir, "diff", "--name-only", "-z", "--diff-filter=d", against, "--", pathspec
         )
     except GitError:
         tracked = []
@@ -74,6 +77,6 @@ def _uncommitted_files(repo_dir: str, pathspec: str) -> list[ChangedFile]:
             files.append(ChangedFile(path=p, read_error=reason))
             continue
         files.append(
-            ChangedFile(path=p, head_content=head, base_content=show_file(repo_dir, "HEAD", p))
+            ChangedFile(path=p, head_content=head, base_content=show_file(repo_dir, against, p))
         )
     return files

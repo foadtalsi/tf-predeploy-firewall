@@ -5,117 +5,132 @@ database on apply: a renamed identifier, a changed engine, a `prevent_destroy` t
 there. The scanner ships an MCP server, `tf-predeploy-firewall-mcp`, so the agent can check its
 own change and fix it before it opens the pull request, instead of a reviewer catching it later.
 
+## Claude Code: one command
+
+```sh
+claude plugin marketplace add foadtalsi/tf-predeploy-firewall
+claude plugin install tf-predeploy-firewall@tf-predeploy-firewall
+```
+
+On Claude Code 2.1.275 or later, `/plugin install tf-predeploy-firewall --marketplace
+foadtalsi/tf-predeploy-firewall` does both. The plugin brings three things:
+
+- the MCP server, started with `uvx`, so nothing else is installed first;
+- a hook that scans the branch after every edit to a Terraform file and, when the change would
+  be blocked, tells Claude what blocks, next to the edit's result. Claude does not have to
+  remember to scan;
+- a skill that tells Claude when to scan, how to apply the fixes, and never to silence a rule.
+
+It needs [uv](https://docs.astral.sh/uv/getting-started/installation/) (`brew install uv`). To
+scan with your plan's full provider schemas, export `TFPDF_LICENSE_KEY` before starting Claude
+Code.
+
 ## What the server offers
 
-One tool, `scan_terraform`. It runs the same checks as the CLI, in one of two ways:
+Two tools, both read-only: they write nothing to the repository and post no comment.
+
+### `scan_terraform`
 
 | Arguments | What is scanned |
 |---|---|
-| `repo_dir` (and `mode`) | A git repository on disk. `mode` is `uncommitted` (default: the working-tree changes against `HEAD`, the change the agent is about to propose), `staged`, or `full` (every `.tf` file). The repository's `config/default.yml` applies when present. |
-| `files` (and `base_files`) | File contents passed in the call, as `{path, content}` objects. With `base_files`, the same paths before the change, ForceNew replacements are detected exactly as on a pull request. |
+| `repo_dir` | A git repository on disk, by absolute path (a directory inside it works too). |
+| `mode` | `branch` (default): everything the branch changes against its base, committed or not, which is what the pull request will contain. `uncommitted`: working-tree changes against `HEAD` only. `staged`: what `git add` has staged. `full`: every Terraform file. |
+| `base_ref` | With `branch`: the branch the pull request targets. By default the remote's default branch, then `origin/main`, `origin/master`, `main`, `master`. |
+| `plan_json` | Absolute path to `terraform show -json <planfile>` output, for the checks only a plan can answer: confirmed replacements, drift, how many resources the apply destroys. |
+| `files`, `base_files` | File contents passed in the call, as `{path, content}` objects, instead of `repo_dir`. With `base_files`, the same paths before the change, replacements are detected exactly as on a pull request. |
 
-The result lists each finding with its severity, rule, file, line, resource, message and, when
-one is safe, a suggested fix. It also says whether the change would be blocked at the block
-threshold, and which resources could not be checked against a provider schema.
+A repository scan uses what the CI check uses, resolved against the repository root: the
+configuration at `SCANNER_CONFIG` (default `config/default.yml`), the baseline at
+`TFPDF_BASELINE` when set, and, with a license key, the waivers granted in the dashboard. The
+agent is blocked by exactly what would block the pull request.
 
-The server reads nothing but what it is given, writes nothing to the repository, and posts no
-comment. It uses only the Python standard library.
+The result says whether the change would be `blocked`, what was compared (`scanned`), how many
+files were read (`files_scanned`) and lists the findings most severe first. Each finding has its
+severity, rule, file, line, resource, message and `blocks`, whether it alone would block the
+merge. When a safe fix exists, `fix` is an exact edit: replace lines `start_line` to `end_line`
+of `file` with `replacement`. `files_scanned: 0` means nothing was checked, and the result says
+so: it is not an all-clear.
 
-## Install
+### `explain_rule`
+
+Pass a finding's `rule`. It returns what the rule checks, why it matters and how to satisfy it,
+so the agent fixes the cause instead of working around the message.
+
+## Install the server yourself
+
+With [uv](https://docs.astral.sh/uv/), the server runs without a separate install step:
+
+```sh
+uvx --from "git+https://github.com/foadtalsi/tf-predeploy-firewall@v1" tf-predeploy-firewall-mcp
+```
+
+Or install it once with pipx, which puts `tf-predeploy-firewall` and
+`tf-predeploy-firewall-mcp` on the PATH:
 
 ```sh
 pipx install "git+https://github.com/foadtalsi/tf-predeploy-firewall@v1"
 ```
 
-This installs `tf-predeploy-firewall` and `tf-predeploy-firewall-mcp`. Without a license key
-the scan uses the embedded packs. With `TFPDF_LICENSE_KEY` set in the server's environment it
-loads the full provider schemas, as the CLI does; with `TFPDF_PACK_FILES` it reads signed packs
-and makes no network call.
+The commands below use `uvx`. With pipx, replace everything after `--` by
+`tf-predeploy-firewall-mcp`.
 
-## Claude Code
-
-Add the server to the project, so everyone working on the repository gets it:
+### Claude Code, without the plugin
 
 ```sh
-claude mcp add --scope project tf-predeploy-firewall -- tf-predeploy-firewall-mcp
+claude mcp add --scope project tf-predeploy-firewall -- uvx --from "git+https://github.com/foadtalsi/tf-predeploy-firewall@v1" tf-predeploy-firewall-mcp
 ```
 
-This writes `.mcp.json` at the repository root. To pass a license key without committing it,
-reference an environment variable:
+This writes `.mcp.json` at the repository root, so everyone working on the repository gets it.
+The after-edit hook goes in `.claude/settings.json`:
 
 ```json
 {
-  "mcpServers": {
-    "tf-predeploy-firewall": {
-      "command": "tf-predeploy-firewall-mcp",
-      "env": { "TFPDF_LICENSE_KEY": "${TFPDF_LICENSE_KEY}" }
-    }
-  }
-}
-```
-
-Then tell the agent when to use it, in `CLAUDE.md`:
-
-```markdown
-## Terraform
-Before proposing any change to `.tf` files, call the `scan_terraform` tool with `repo_dir` set
-to this repository. Fix every finding at or above the block threshold, or explain in the pull
-request why it is intended. Never remove a `prevent_destroy` to make a finding go away.
-```
-
-## OpenAI Codex
-
-Add the server with one command; it is written to `~/.codex/config.toml`, which the Codex CLI,
-desktop app and IDE extension share:
-
-```sh
-codex mcp add tf-predeploy-firewall --env TFPDF_LICENSE_KEY=your-api-key -- tf-predeploy-firewall-mcp
-```
-
-Leave out `--env` to scan with the embedded packs. The resulting entry, if you prefer to write
-it yourself:
-
-```toml
-[mcp_servers.tf-predeploy-firewall]
-command = "tf-predeploy-firewall-mcp"
-env = { TFPDF_LICENSE_KEY = "your-api-key" }
-```
-
-and the instruction to the repository's `AGENTS.md`:
-
-```markdown
-## Terraform
-Before proposing any change to `.tf` files, call the `scan_terraform` tool with `repo_dir` set
-to this repository, and fix every finding at or above the block threshold.
-```
-
-## OpenCode
-
-Add the server to the project's configuration (add `--global` for every project):
-
-```sh
-opencode mcp add tf-predeploy-firewall -- tf-predeploy-firewall-mcp
-```
-
-The resulting entry in `opencode.jsonc`:
-
-```jsonc
-{
-  "$schema": "https://opencode.ai/config.json",
-  "mcp": {
-    "servers": {
-      "tf-predeploy-firewall": {
-        "type": "local",
-        "command": ["tf-predeploy-firewall-mcp"]
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "tf-predeploy-firewall hook", "timeout": 120 }
+        ]
       }
-    }
+    ]
   }
 }
 ```
 
-OpenCode reads the same `AGENTS.md` instruction as Codex. To use a license key, pass
-`TFPDF_LICENSE_KEY` to the server as OpenCode's MCP documentation describes for environment
-variables.
+`tf-predeploy-firewall hook` reads the edit Claude Code passes on stdin, ignores anything that
+is not Terraform, and answers only when the branch would be blocked.
+
+### OpenAI Codex
+
+```sh
+codex mcp add tf-predeploy-firewall -- uvx --from "git+https://github.com/foadtalsi/tf-predeploy-firewall@v1" tf-predeploy-firewall-mcp
+```
+
+Add `--env TFPDF_LICENSE_KEY=your-api-key` before `--` for the full provider schemas. The entry
+lands in `~/.codex/config.toml`, which the Codex CLI, desktop app and IDE extension share.
+
+### OpenCode
+
+```sh
+opencode mcp add tf-predeploy-firewall -- uvx --from "git+https://github.com/foadtalsi/tf-predeploy-firewall@v1" tf-predeploy-firewall-mcp
+```
+
+Add `--global` for every project. To use a license key, pass `TFPDF_LICENSE_KEY` to the server
+as OpenCode's MCP documentation describes for environment variables.
+
+### Tell the agent when to scan
+
+The server sends the agent its instructions when it connects. Agents without the plugin's skill
+follow them better with the same rule in `CLAUDE.md` or `AGENTS.md`:
+
+```markdown
+## Terraform
+After every Terraform edit, and before committing or opening a pull request, call
+`scan_terraform` with `repo_dir` set to this repository. Fix every finding whose `blocks` is
+true, applying its `fix` when it has one, and scan again until `blocked` is false. Never
+silence a rule, edit the baseline or rename a resource to get around a finding.
+```
 
 Configuration formats of these agents change between versions; if a key above is not
 recognised, check the agent's own MCP documentation. The server side does not change: it is a
@@ -126,7 +141,7 @@ command that speaks MCP on stdio.
 The CLI gives the same answer to anything that can run a command:
 
 ```sh
-tf-predeploy-firewall --uncommitted --format markdown
+tf-predeploy-firewall --base-ref main --format markdown
 ```
 
 It exits 1 when a finding reaches the block threshold, 0 otherwise.

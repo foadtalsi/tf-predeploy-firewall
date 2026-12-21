@@ -1,0 +1,17 @@
+{
+  "description": "Scan the branch after every Terraform edit and tell Claude what would block the pull request.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uvx --from git+https://github.com/foadtalsi/tf-predeploy-firewall@v1 tf-predeploy-firewall hook",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}

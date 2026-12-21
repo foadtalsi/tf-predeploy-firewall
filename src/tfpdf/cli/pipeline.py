@@ -298,6 +298,7 @@ def collect_findings(arguments: argparse.Namespace, config: Config) -> Collected
         full_repo=bool(arguments.full_repo_scan),
         base_ref=arguments.base_ref,
         head_ref=arguments.head_ref,
+        uncommitted_against=getattr(arguments, "uncommitted_against", "") or "HEAD",
     )
 
     # The diff runs before the knowledge base loads, because which extended

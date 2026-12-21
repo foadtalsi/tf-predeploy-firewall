@@ -39,9 +39,9 @@ def staged_terraform_json_files(repo_dir: str) -> list[ChangedFile]:
     return _staged_files(repo_dir, TERRAFORM_JSON_PATHSPEC)
 
 
-def uncommitted_terraform_json_files(repo_dir: str) -> list[ChangedFile]:
-    """Collect .tf.json files differing from HEAD, including untracked files."""
-    return _uncommitted_files(repo_dir, TERRAFORM_JSON_PATHSPEC)
+def uncommitted_terraform_json_files(repo_dir: str, against: str = "HEAD") -> list[ChangedFile]:
+    """Collect .tf.json files differing from `against`, including untracked files."""
+    return _uncommitted_files(repo_dir, TERRAFORM_JSON_PATHSPEC, against)
 
 
 def all_terraform_json_files(repo_dir: str) -> list[ChangedFile]:
