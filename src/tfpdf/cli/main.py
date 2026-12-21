@@ -16,14 +16,12 @@ from .arguments import _env_or as _env_or
 from .arguments import build_parser as build_parser
 from .config import ConfigError, load_config, warn_unknown_threshold
 from .dryrun import run_rules_dry_run
-from .forges import (
-    repo_full_name,
-)
 from .goflags import normalize_argv
 from .pipeline import _die, execute_scan, prepare_offline_mode
 from .pipeline import blocked_by as blocked_by
 from .pipeline import load_knowledge_base as load_knowledge_base
 from .pipeline import load_ruleset as load_ruleset
+from .repository import repo_full_name
 
 try:
     VERSION = version("tf-predeploy-firewall")

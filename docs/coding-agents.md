@@ -16,15 +16,17 @@ enabled. Claude Code before 2.1.275 needs two commands instead: `claude plugin m
 foadtalsi/tf-predeploy-firewall`, then `claude plugin install
 tf-predeploy-firewall@tf-predeploy-firewall`. The plugin brings three things:
 
-- the MCP server, started with `uvx`, so nothing else is installed first;
+- the MCP server, whose source is in the plugin, so no package is installed or downloaded;
 - a hook that scans the branch after every edit to a Terraform file and, when the change would
   be blocked, tells Claude what blocks, next to the edit's result. Claude does not have to
   remember to scan;
 - a skill that tells Claude when to scan, how to apply the fixes, and never to silence a rule.
 
-It needs [uv](https://docs.astral.sh/uv/getting-started/installation/) (`brew install uv`). To
-scan with your plan's full provider schemas, export `TFPDF_LICENSE_KEY` before starting Claude
-Code.
+It needs Python 3.11 or later as `python3`. The one Apple ships with its developer tools is older;
+`brew install python` installs a current one. To scan with your plan's full provider schemas and
+your organization's waivers, enter your API key as the plugin's option: `/plugin configure
+tf-predeploy-firewall@tf-predeploy-firewall`. The plugin does not read a `TFPDF_LICENSE_KEY` set
+in your shell.
 
 ## What the server offers
 

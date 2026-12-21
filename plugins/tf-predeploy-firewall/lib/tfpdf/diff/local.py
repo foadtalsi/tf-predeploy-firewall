@@ -1,0 +1,82 @@
+"""Read staged or working-tree changes for local scans before a commit or push."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from .git import ChangedFile, GitError, _git_paths, head_file, read_worktree_file, show_file
+
+
+def staged_terraform_files(repo_dir: str) -> list[ChangedFile]:
+    """Collect staged .tf files with index contents as head and HEAD contents as base."""
+    return _staged_files(repo_dir, "*.tf")
+
+
+def staged_terragrunt_files(repo_dir: str) -> list[ChangedFile]:
+    """Collect staged terragrunt.hcl files using the same semantics as staged_terraform_files."""
+    return _staged_files(repo_dir, "**/terragrunt.hcl")
+
+
+def _staged_files(repo_dir: str, pathspec: str) -> list[ChangedFile]:
+    try:
+        paths = _git_paths(
+            repo_dir, "diff", "--cached", "--name-only", "-z", "--diff-filter=d", "--", pathspec
+        )
+    except GitError as exc:
+        raise GitError(f"listing staged files: {exc}") from exc
+
+    files: list[ChangedFile] = []
+    for p in paths:
+        # An empty ref reads the index, not the working tree, preserving selectively staged
+        # contents. Staged deletions are not listed (--diff-filter=d).
+        files.append(head_file(repo_dir, "", p, "HEAD"))
+    return files
+
+
+def uncommitted_terraform_files(repo_dir: str, against: str = "HEAD") -> list[ChangedFile]:
+    """Collect .tf files differing from `against` (HEAD by default), including untracked files,
+    using on-disk contents as head.
+
+    Against an older commit, such as where a branch left main, the result is everything the
+    branch changes, committed or not.
+    """
+    return _uncommitted_files(repo_dir, "*.tf", against)
+
+
+def uncommitted_terragrunt_files(repo_dir: str, against: str = "HEAD") -> list[ChangedFile]:
+    """Collect working-tree terragrunt.hcl changes using the same semantics as
+    uncommitted_terraform_files.
+    """
+    return _uncommitted_files(repo_dir, "**/terragrunt.hcl", against)
+
+
+def _uncommitted_files(repo_dir: str, pathspec: str, against: str = "HEAD") -> list[ChangedFile]:
+    # Collect tracked changes when HEAD exists; untracked-file collection covers an empty
+    # repository.
+    try:
+        tracked = _git_paths(
+            repo_dir, "diff", "--name-only", "-z", "--diff-filter=d", against, "--", pathspec
+        )
+    except GitError:
+        tracked = []
+
+    # Git diff omits untracked files, so collect them separately while respecting .gitignore.
+    try:
+        untracked = _git_paths(
+            repo_dir, "ls-files", "-z", "--others", "--exclude-standard", "--", pathspec
+        )
+    except GitError as exc:
+        raise GitError(f"listing untracked files: {exc}") from exc
+
+    files: list[ChangedFile] = []
+    root = Path(repo_dir)
+    for p in dict.fromkeys(tracked + untracked):
+        # Deletions are not listed (--diff-filter=d), so a listed file must be readable.
+        head, reason = read_worktree_file(root, p)
+        if head is None:
+            files.append(ChangedFile(path=p, read_error=reason))
+            continue
+        files.append(
+            ChangedFile(path=p, head_content=head, base_content=show_file(repo_dir, against, p))
+        )
+    return files

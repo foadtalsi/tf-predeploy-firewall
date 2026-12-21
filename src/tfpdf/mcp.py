@@ -45,10 +45,10 @@ from typing import Any, TextIO
 from . import ruledef
 from .cli.arguments import build_parser
 from .cli.config import Config, ConfigError, load_config
-from .cli.forges import repo_full_name
 from .cli.goflags import normalize_argv
 from .cli.orgpolicy import apply_waivers
 from .cli.pipeline import _apply_baseline, blocked_by, collect_findings, prepare_offline_mode
+from .cli.repository import repo_full_name
 from .cli.terraformscan import Mode, changed_terraform, changed_terragrunt, changed_tfvars
 from .diff import GitError
 from .report.finding import Finding

@@ -1,0 +1,1363 @@
+{
+ "format_version": 1,
+ "id": "kubernetes-base",
+ "provider": "kubernetes",
+ "provider_version": "3.6.0",
+ "resources": {
+  "kubernetes_stateful_set_v1": {
+   "force_new_nested": {
+    "metadata": [
+     "generate_name",
+     "name",
+     "namespace"
+    ],
+    "spec": [
+     "pod_management_policy",
+     "revision_history_limit",
+     "selector",
+     "service_name",
+     "volume_claim_template"
+    ],
+    "spec.template.metadata": [
+     "generate_name",
+     "name",
+     "namespace"
+    ],
+    "spec.template.spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference": [
+     "match_fields"
+    ],
+    "spec.template.spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference.match_fields": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.template.spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term": [
+     "match_fields"
+    ],
+    "spec.template.spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term.match_fields": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.volume_claim_template.metadata": [
+     "generate_name",
+     "name",
+     "namespace"
+    ],
+    "spec.volume_claim_template.spec": [
+     "access_modes",
+     "selector",
+     "storage_class_name",
+     "volume_mode",
+     "volume_name"
+    ],
+    "spec.volume_claim_template.spec.resources": [
+     "limits"
+    ]
+   },
+   "nested_blocks": {
+    "metadata": [
+     "annotations",
+     "generate_name",
+     "generation",
+     "labels",
+     "name",
+     "namespace",
+     "resource_version",
+     "uid"
+    ],
+    "spec": [
+     "min_ready_seconds",
+     "persistent_volume_claim_retention_policy",
+     "pod_management_policy",
+     "replicas",
+     "revision_history_limit",
+     "selector",
+     "service_name",
+     "template",
+     "update_strategy",
+     "volume_claim_template"
+    ],
+    "spec.persistent_volume_claim_retention_policy": [
+     "when_deleted",
+     "when_scaled"
+    ],
+    "spec.selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.template": [
+     "metadata",
+     "spec"
+    ],
+    "spec.template.metadata": [
+     "annotations",
+     "generate_name",
+     "generation",
+     "labels",
+     "name",
+     "namespace",
+     "resource_version",
+     "uid"
+    ],
+    "spec.template.spec": [
+     "active_deadline_seconds",
+     "affinity",
+     "automount_service_account_token",
+     "container",
+     "dns_config",
+     "dns_policy",
+     "enable_service_links",
+     "host_aliases",
+     "host_ipc",
+     "host_network",
+     "host_pid",
+     "hostname",
+     "image_pull_secrets",
+     "init_container",
+     "node_name",
+     "node_selector",
+     "os",
+     "priority_class_name",
+     "readiness_gate",
+     "restart_policy",
+     "runtime_class_name",
+     "scheduler_name",
+     "security_context",
+     "service_account_name",
+     "share_process_namespace",
+     "subdomain",
+     "termination_grace_period_seconds",
+     "toleration",
+     "topology_spread_constraint",
+     "volume"
+    ],
+    "spec.template.spec.affinity": [
+     "node_affinity",
+     "pod_affinity",
+     "pod_anti_affinity"
+    ],
+    "spec.template.spec.affinity.node_affinity": [
+     "preferred_during_scheduling_ignored_during_execution",
+     "required_during_scheduling_ignored_during_execution"
+    ],
+    "spec.template.spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution": [
+     "preference",
+     "weight"
+    ],
+    "spec.template.spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference": [
+     "match_expressions",
+     "match_fields"
+    ],
+    "spec.template.spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.template.spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference.match_fields": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.template.spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution": [
+     "node_selector_term"
+    ],
+    "spec.template.spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term": [
+     "match_expressions",
+     "match_fields"
+    ],
+    "spec.template.spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.template.spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term.match_fields": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.template.spec.affinity.pod_affinity": [
+     "preferred_during_scheduling_ignored_during_execution",
+     "required_during_scheduling_ignored_during_execution"
+    ],
+    "spec.template.spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution": [
+     "pod_affinity_term",
+     "weight"
+    ],
+    "spec.template.spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term": [
+     "label_selector",
+     "namespace_selector",
+     "namespaces",
+     "topology_key"
+    ],
+    "spec.template.spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.template.spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.template.spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.template.spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.template.spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution": [
+     "label_selector",
+     "namespace_selector",
+     "namespaces",
+     "topology_key"
+    ],
+    "spec.template.spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.label_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.template.spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.label_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.template.spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.namespace_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.template.spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.namespace_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.template.spec.affinity.pod_anti_affinity": [
+     "preferred_during_scheduling_ignored_during_execution",
+     "required_during_scheduling_ignored_during_execution"
+    ],
+    "spec.template.spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution": [
+     "pod_affinity_term",
+     "weight"
+    ],
+    "spec.template.spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term": [
+     "label_selector",
+     "namespace_selector",
+     "namespaces",
+     "topology_key"
+    ],
+    "spec.template.spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.template.spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.template.spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.template.spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.template.spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution": [
+     "label_selector",
+     "namespace_selector",
+     "namespaces",
+     "topology_key"
+    ],
+    "spec.template.spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.label_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.template.spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.label_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.template.spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.namespace_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.template.spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.namespace_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.template.spec.container": [
+     "args",
+     "command",
+     "env",
+     "env_from",
+     "image",
+     "image_pull_policy",
+     "lifecycle",
+     "liveness_probe",
+     "name",
+     "port",
+     "readiness_probe",
+     "resources",
+     "restart_policy",
+     "security_context",
+     "startup_probe",
+     "stdin",
+     "stdin_once",
+     "termination_message_path",
+     "termination_message_policy",
+     "tty",
+     "volume_device",
+     "volume_mount",
+     "working_dir"
+    ],
+    "spec.template.spec.container.env": [
+     "name",
+     "value",
+     "value_from"
+    ],
+    "spec.template.spec.container.env.value_from": [
+     "config_map_key_ref",
+     "field_ref",
+     "resource_field_ref",
+     "secret_key_ref"
+    ],
+    "spec.template.spec.container.env.value_from.config_map_key_ref": [
+     "key",
+     "name",
+     "optional"
+    ],
+    "spec.template.spec.container.env.value_from.field_ref": [
+     "api_version",
+     "field_path"
+    ],
+    "spec.template.spec.container.env.value_from.resource_field_ref": [
+     "container_name",
+     "divisor",
+     "resource"
+    ],
+    "spec.template.spec.container.env.value_from.secret_key_ref": [
+     "key",
+     "name",
+     "optional"
+    ],
+    "spec.template.spec.container.env_from": [
+     "config_map_ref",
+     "prefix",
+     "secret_ref"
+    ],
+    "spec.template.spec.container.env_from.config_map_ref": [
+     "name",
+     "optional"
+    ],
+    "spec.template.spec.container.env_from.secret_ref": [
+     "name",
+     "optional"
+    ],
+    "spec.template.spec.container.lifecycle": [
+     "post_start",
+     "pre_stop"
+    ],
+    "spec.template.spec.container.lifecycle.post_start": [
+     "exec",
+     "http_get",
+     "tcp_socket"
+    ],
+    "spec.template.spec.container.lifecycle.post_start.exec": [
+     "command"
+    ],
+    "spec.template.spec.container.lifecycle.post_start.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.template.spec.container.lifecycle.post_start.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.template.spec.container.lifecycle.post_start.tcp_socket": [
+     "port"
+    ],
+    "spec.template.spec.container.lifecycle.pre_stop": [
+     "exec",
+     "http_get",
+     "tcp_socket"
+    ],
+    "spec.template.spec.container.lifecycle.pre_stop.exec": [
+     "command"
+    ],
+    "spec.template.spec.container.lifecycle.pre_stop.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.template.spec.container.lifecycle.pre_stop.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.template.spec.container.lifecycle.pre_stop.tcp_socket": [
+     "port"
+    ],
+    "spec.template.spec.container.liveness_probe": [
+     "exec",
+     "failure_threshold",
+     "grpc",
+     "http_get",
+     "initial_delay_seconds",
+     "period_seconds",
+     "success_threshold",
+     "tcp_socket",
+     "timeout_seconds"
+    ],
+    "spec.template.spec.container.liveness_probe.exec": [
+     "command"
+    ],
+    "spec.template.spec.container.liveness_probe.grpc": [
+     "port",
+     "service"
+    ],
+    "spec.template.spec.container.liveness_probe.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.template.spec.container.liveness_probe.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.template.spec.container.liveness_probe.tcp_socket": [
+     "port"
+    ],
+    "spec.template.spec.container.port": [
+     "container_port",
+     "host_ip",
+     "host_port",
+     "name",
+     "protocol"
+    ],
+    "spec.template.spec.container.readiness_probe": [
+     "exec",
+     "failure_threshold",
+     "grpc",
+     "http_get",
+     "initial_delay_seconds",
+     "period_seconds",
+     "success_threshold",
+     "tcp_socket",
+     "timeout_seconds"
+    ],
+    "spec.template.spec.container.readiness_probe.exec": [
+     "command"
+    ],
+    "spec.template.spec.container.readiness_probe.grpc": [
+     "port",
+     "service"
+    ],
+    "spec.template.spec.container.readiness_probe.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.template.spec.container.readiness_probe.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.template.spec.container.readiness_probe.tcp_socket": [
+     "port"
+    ],
+    "spec.template.spec.container.resources": [
+     "limits",
+     "requests"
+    ],
+    "spec.template.spec.container.security_context": [
+     "allow_privilege_escalation",
+     "capabilities",
+     "privileged",
+     "read_only_root_filesystem",
+     "run_as_group",
+     "run_as_non_root",
+     "run_as_user",
+     "se_linux_options",
+     "seccomp_profile"
+    ],
+    "spec.template.spec.container.security_context.capabilities": [
+     "add",
+     "drop"
+    ],
+    "spec.template.spec.container.security_context.se_linux_options": [
+     "level",
+     "role",
+     "type",
+     "user"
+    ],
+    "spec.template.spec.container.security_context.seccomp_profile": [
+     "localhost_profile",
+     "type"
+    ],
+    "spec.template.spec.container.startup_probe": [
+     "exec",
+     "failure_threshold",
+     "grpc",
+     "http_get",
+     "initial_delay_seconds",
+     "period_seconds",
+     "success_threshold",
+     "tcp_socket",
+     "timeout_seconds"
+    ],
+    "spec.template.spec.container.startup_probe.exec": [
+     "command"
+    ],
+    "spec.template.spec.container.startup_probe.grpc": [
+     "port",
+     "service"
+    ],
+    "spec.template.spec.container.startup_probe.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.template.spec.container.startup_probe.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.template.spec.container.startup_probe.tcp_socket": [
+     "port"
+    ],
+    "spec.template.spec.container.volume_device": [
+     "device_path",
+     "name"
+    ],
+    "spec.template.spec.container.volume_mount": [
+     "mount_path",
+     "mount_propagation",
+     "name",
+     "read_only",
+     "sub_path",
+     "sub_path_expr"
+    ],
+    "spec.template.spec.dns_config": [
+     "nameservers",
+     "option",
+     "searches"
+    ],
+    "spec.template.spec.dns_config.option": [
+     "name",
+     "value"
+    ],
+    "spec.template.spec.host_aliases": [
+     "hostnames",
+     "ip"
+    ],
+    "spec.template.spec.image_pull_secrets": [
+     "name"
+    ],
+    "spec.template.spec.init_container": [
+     "args",
+     "command",
+     "env",
+     "env_from",
+     "image",
+     "image_pull_policy",
+     "lifecycle",
+     "liveness_probe",
+     "name",
+     "port",
+     "readiness_probe",
+     "resources",
+     "restart_policy",
+     "security_context",
+     "startup_probe",
+     "stdin",
+     "stdin_once",
+     "termination_message_path",
+     "termination_message_policy",
+     "tty",
+     "volume_device",
+     "volume_mount",
+     "working_dir"
+    ],
+    "spec.template.spec.init_container.env": [
+     "name",
+     "value",
+     "value_from"
+    ],
+    "spec.template.spec.init_container.env.value_from": [
+     "config_map_key_ref",
+     "field_ref",
+     "resource_field_ref",
+     "secret_key_ref"
+    ],
+    "spec.template.spec.init_container.env.value_from.config_map_key_ref": [
+     "key",
+     "name",
+     "optional"
+    ],
+    "spec.template.spec.init_container.env.value_from.field_ref": [
+     "api_version",
+     "field_path"
+    ],
+    "spec.template.spec.init_container.env.value_from.resource_field_ref": [
+     "container_name",
+     "divisor",
+     "resource"
+    ],
+    "spec.template.spec.init_container.env.value_from.secret_key_ref": [
+     "key",
+     "name",
+     "optional"
+    ],
+    "spec.template.spec.init_container.env_from": [
+     "config_map_ref",
+     "prefix",
+     "secret_ref"
+    ],
+    "spec.template.spec.init_container.env_from.config_map_ref": [
+     "name",
+     "optional"
+    ],
+    "spec.template.spec.init_container.env_from.secret_ref": [
+     "name",
+     "optional"
+    ],
+    "spec.template.spec.init_container.lifecycle": [
+     "post_start",
+     "pre_stop"
+    ],
+    "spec.template.spec.init_container.lifecycle.post_start": [
+     "exec",
+     "http_get",
+     "tcp_socket"
+    ],
+    "spec.template.spec.init_container.lifecycle.post_start.exec": [
+     "command"
+    ],
+    "spec.template.spec.init_container.lifecycle.post_start.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.template.spec.init_container.lifecycle.post_start.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.template.spec.init_container.lifecycle.post_start.tcp_socket": [
+     "port"
+    ],
+    "spec.template.spec.init_container.lifecycle.pre_stop": [
+     "exec",
+     "http_get",
+     "tcp_socket"
+    ],
+    "spec.template.spec.init_container.lifecycle.pre_stop.exec": [
+     "command"
+    ],
+    "spec.template.spec.init_container.lifecycle.pre_stop.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.template.spec.init_container.lifecycle.pre_stop.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.template.spec.init_container.lifecycle.pre_stop.tcp_socket": [
+     "port"
+    ],
+    "spec.template.spec.init_container.liveness_probe": [
+     "exec",
+     "failure_threshold",
+     "grpc",
+     "http_get",
+     "initial_delay_seconds",
+     "period_seconds",
+     "success_threshold",
+     "tcp_socket",
+     "timeout_seconds"
+    ],
+    "spec.template.spec.init_container.liveness_probe.exec": [
+     "command"
+    ],
+    "spec.template.spec.init_container.liveness_probe.grpc": [
+     "port",
+     "service"
+    ],
+    "spec.template.spec.init_container.liveness_probe.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.template.spec.init_container.liveness_probe.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.template.spec.init_container.liveness_probe.tcp_socket": [
+     "port"
+    ],
+    "spec.template.spec.init_container.port": [
+     "container_port",
+     "host_ip",
+     "host_port",
+     "name",
+     "protocol"
+    ],
+    "spec.template.spec.init_container.readiness_probe": [
+     "exec",
+     "failure_threshold",
+     "grpc",
+     "http_get",
+     "initial_delay_seconds",
+     "period_seconds",
+     "success_threshold",
+     "tcp_socket",
+     "timeout_seconds"
+    ],
+    "spec.template.spec.init_container.readiness_probe.exec": [
+     "command"
+    ],
+    "spec.template.spec.init_container.readiness_probe.grpc": [
+     "port",
+     "service"
+    ],
+    "spec.template.spec.init_container.readiness_probe.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.template.spec.init_container.readiness_probe.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.template.spec.init_container.readiness_probe.tcp_socket": [
+     "port"
+    ],
+    "spec.template.spec.init_container.resources": [
+     "limits",
+     "requests"
+    ],
+    "spec.template.spec.init_container.security_context": [
+     "allow_privilege_escalation",
+     "capabilities",
+     "privileged",
+     "read_only_root_filesystem",
+     "run_as_group",
+     "run_as_non_root",
+     "run_as_user",
+     "se_linux_options",
+     "seccomp_profile"
+    ],
+    "spec.template.spec.init_container.security_context.capabilities": [
+     "add",
+     "drop"
+    ],
+    "spec.template.spec.init_container.security_context.se_linux_options": [
+     "level",
+     "role",
+     "type",
+     "user"
+    ],
+    "spec.template.spec.init_container.security_context.seccomp_profile": [
+     "localhost_profile",
+     "type"
+    ],
+    "spec.template.spec.init_container.startup_probe": [
+     "exec",
+     "failure_threshold",
+     "grpc",
+     "http_get",
+     "initial_delay_seconds",
+     "period_seconds",
+     "success_threshold",
+     "tcp_socket",
+     "timeout_seconds"
+    ],
+    "spec.template.spec.init_container.startup_probe.exec": [
+     "command"
+    ],
+    "spec.template.spec.init_container.startup_probe.grpc": [
+     "port",
+     "service"
+    ],
+    "spec.template.spec.init_container.startup_probe.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.template.spec.init_container.startup_probe.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.template.spec.init_container.startup_probe.tcp_socket": [
+     "port"
+    ],
+    "spec.template.spec.init_container.volume_device": [
+     "device_path",
+     "name"
+    ],
+    "spec.template.spec.init_container.volume_mount": [
+     "mount_path",
+     "mount_propagation",
+     "name",
+     "read_only",
+     "sub_path",
+     "sub_path_expr"
+    ],
+    "spec.template.spec.os": [
+     "name"
+    ],
+    "spec.template.spec.readiness_gate": [
+     "condition_type"
+    ],
+    "spec.template.spec.security_context": [
+     "fs_group",
+     "fs_group_change_policy",
+     "run_as_group",
+     "run_as_non_root",
+     "run_as_user",
+     "se_linux_options",
+     "seccomp_profile",
+     "supplemental_groups",
+     "sysctl",
+     "windows_options"
+    ],
+    "spec.template.spec.security_context.se_linux_options": [
+     "level",
+     "role",
+     "type",
+     "user"
+    ],
+    "spec.template.spec.security_context.seccomp_profile": [
+     "localhost_profile",
+     "type"
+    ],
+    "spec.template.spec.security_context.sysctl": [
+     "name",
+     "value"
+    ],
+    "spec.template.spec.security_context.windows_options": [
+     "gmsa_credential_spec",
+     "gmsa_credential_spec_name",
+     "host_process",
+     "run_as_username"
+    ],
+    "spec.template.spec.toleration": [
+     "effect",
+     "key",
+     "operator",
+     "toleration_seconds",
+     "value"
+    ],
+    "spec.template.spec.topology_spread_constraint": [
+     "label_selector",
+     "match_label_keys",
+     "max_skew",
+     "min_domains",
+     "node_affinity_policy",
+     "node_taints_policy",
+     "topology_key",
+     "when_unsatisfiable"
+    ],
+    "spec.template.spec.topology_spread_constraint.label_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.template.spec.topology_spread_constraint.label_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.template.spec.volume": [
+     "aws_elastic_block_store",
+     "azure_disk",
+     "azure_file",
+     "ceph_fs",
+     "cinder",
+     "config_map",
+     "csi",
+     "downward_api",
+     "empty_dir",
+     "ephemeral",
+     "fc",
+     "flex_volume",
+     "flocker",
+     "gce_persistent_disk",
+     "git_repo",
+     "glusterfs",
+     "host_path",
+     "iscsi",
+     "local",
+     "name",
+     "nfs",
+     "persistent_volume_claim",
+     "photon_persistent_disk",
+     "projected",
+     "quobyte",
+     "rbd",
+     "secret",
+     "vsphere_volume"
+    ],
+    "spec.template.spec.volume.aws_elastic_block_store": [
+     "fs_type",
+     "partition",
+     "read_only",
+     "volume_id"
+    ],
+    "spec.template.spec.volume.azure_disk": [
+     "caching_mode",
+     "data_disk_uri",
+     "disk_name",
+     "fs_type",
+     "kind",
+     "read_only"
+    ],
+    "spec.template.spec.volume.azure_file": [
+     "read_only",
+     "secret_name",
+     "secret_namespace",
+     "share_name"
+    ],
+    "spec.template.spec.volume.ceph_fs": [
+     "monitors",
+     "path",
+     "read_only",
+     "secret_file",
+     "secret_ref",
+     "user"
+    ],
+    "spec.template.spec.volume.ceph_fs.secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.template.spec.volume.cinder": [
+     "fs_type",
+     "read_only",
+     "volume_id"
+    ],
+    "spec.template.spec.volume.config_map": [
+     "default_mode",
+     "items",
+     "name",
+     "optional"
+    ],
+    "spec.template.spec.volume.config_map.items": [
+     "key",
+     "mode",
+     "path"
+    ],
+    "spec.template.spec.volume.csi": [
+     "driver",
+     "fs_type",
+     "node_publish_secret_ref",
+     "read_only",
+     "volume_attributes"
+    ],
+    "spec.template.spec.volume.csi.node_publish_secret_ref": [
+     "name"
+    ],
+    "spec.template.spec.volume.downward_api": [
+     "default_mode",
+     "items"
+    ],
+    "spec.template.spec.volume.downward_api.items": [
+     "field_ref",
+     "mode",
+     "path",
+     "resource_field_ref"
+    ],
+    "spec.template.spec.volume.downward_api.items.field_ref": [
+     "api_version",
+     "field_path"
+    ],
+    "spec.template.spec.volume.downward_api.items.resource_field_ref": [
+     "container_name",
+     "divisor",
+     "resource"
+    ],
+    "spec.template.spec.volume.empty_dir": [
+     "medium",
+     "size_limit"
+    ],
+    "spec.template.spec.volume.ephemeral": [
+     "volume_claim_template"
+    ],
+    "spec.template.spec.volume.ephemeral.volume_claim_template": [
+     "metadata",
+     "spec"
+    ],
+    "spec.template.spec.volume.ephemeral.volume_claim_template.metadata": [
+     "annotations",
+     "labels"
+    ],
+    "spec.template.spec.volume.ephemeral.volume_claim_template.spec": [
+     "access_modes",
+     "resources",
+     "selector",
+     "storage_class_name",
+     "volume_mode",
+     "volume_name"
+    ],
+    "spec.template.spec.volume.ephemeral.volume_claim_template.spec.resources": [
+     "limits",
+     "requests"
+    ],
+    "spec.template.spec.volume.ephemeral.volume_claim_template.spec.selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.template.spec.volume.ephemeral.volume_claim_template.spec.selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.template.spec.volume.fc": [
+     "fs_type",
+     "lun",
+     "read_only",
+     "target_ww_ns"
+    ],
+    "spec.template.spec.volume.flex_volume": [
+     "driver",
+     "fs_type",
+     "options",
+     "read_only",
+     "secret_ref"
+    ],
+    "spec.template.spec.volume.flex_volume.secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.template.spec.volume.flocker": [
+     "dataset_name",
+     "dataset_uuid"
+    ],
+    "spec.template.spec.volume.gce_persistent_disk": [
+     "fs_type",
+     "partition",
+     "pd_name",
+     "read_only"
+    ],
+    "spec.template.spec.volume.git_repo": [
+     "directory",
+     "repository",
+     "revision"
+    ],
+    "spec.template.spec.volume.glusterfs": [
+     "endpoints_name",
+     "path",
+     "read_only"
+    ],
+    "spec.template.spec.volume.host_path": [
+     "path",
+     "type"
+    ],
+    "spec.template.spec.volume.iscsi": [
+     "fs_type",
+     "iqn",
+     "iscsi_interface",
+     "lun",
+     "read_only",
+     "target_portal"
+    ],
+    "spec.template.spec.volume.local": [
+     "path"
+    ],
+    "spec.template.spec.volume.nfs": [
+     "path",
+     "read_only",
+     "server"
+    ],
+    "spec.template.spec.volume.persistent_volume_claim": [
+     "claim_name",
+     "read_only"
+    ],
+    "spec.template.spec.volume.photon_persistent_disk": [
+     "fs_type",
+     "pd_id"
+    ],
+    "spec.template.spec.volume.projected": [
+     "default_mode",
+     "sources"
+    ],
+    "spec.template.spec.volume.projected.sources": [
+     "config_map",
+     "downward_api",
+     "secret",
+     "service_account_token"
+    ],
+    "spec.template.spec.volume.projected.sources.config_map": [
+     "items",
+     "name",
+     "optional"
+    ],
+    "spec.template.spec.volume.projected.sources.config_map.items": [
+     "key",
+     "mode",
+     "path"
+    ],
+    "spec.template.spec.volume.projected.sources.downward_api": [
+     "items"
+    ],
+    "spec.template.spec.volume.projected.sources.downward_api.items": [
+     "field_ref",
+     "mode",
+     "path",
+     "resource_field_ref"
+    ],
+    "spec.template.spec.volume.projected.sources.downward_api.items.field_ref": [
+     "api_version",
+     "field_path"
+    ],
+    "spec.template.spec.volume.projected.sources.downward_api.items.resource_field_ref": [
+     "container_name",
+     "divisor",
+     "resource"
+    ],
+    "spec.template.spec.volume.projected.sources.secret": [
+     "items",
+     "name",
+     "optional"
+    ],
+    "spec.template.spec.volume.projected.sources.secret.items": [
+     "key",
+     "mode",
+     "path"
+    ],
+    "spec.template.spec.volume.projected.sources.service_account_token": [
+     "audience",
+     "expiration_seconds",
+     "path"
+    ],
+    "spec.template.spec.volume.quobyte": [
+     "group",
+     "read_only",
+     "registry",
+     "user",
+     "volume"
+    ],
+    "spec.template.spec.volume.rbd": [
+     "ceph_monitors",
+     "fs_type",
+     "keyring",
+     "rados_user",
+     "rbd_image",
+     "rbd_pool",
+     "read_only",
+     "secret_ref"
+    ],
+    "spec.template.spec.volume.rbd.secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.template.spec.volume.secret": [
+     "default_mode",
+     "items",
+     "optional",
+     "secret_name"
+    ],
+    "spec.template.spec.volume.secret.items": [
+     "key",
+     "mode",
+     "path"
+    ],
+    "spec.template.spec.volume.vsphere_volume": [
+     "fs_type",
+     "volume_path"
+    ],
+    "spec.update_strategy": [
+     "rolling_update",
+     "type"
+    ],
+    "spec.update_strategy.rolling_update": [
+     "partition"
+    ],
+    "spec.volume_claim_template": [
+     "metadata",
+     "spec"
+    ],
+    "spec.volume_claim_template.metadata": [
+     "annotations",
+     "generate_name",
+     "generation",
+     "labels",
+     "name",
+     "namespace",
+     "resource_version",
+     "uid"
+    ],
+    "spec.volume_claim_template.spec": [
+     "access_modes",
+     "resources",
+     "selector",
+     "storage_class_name",
+     "volume_mode",
+     "volume_name"
+    ],
+    "spec.volume_claim_template.spec.resources": [
+     "limits",
+     "requests"
+    ],
+    "spec.volume_claim_template.spec.selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.volume_claim_template.spec.selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ]
+   },
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "metadata",
+    "provider",
+    "provisioner",
+    "spec",
+    "timeouts",
+    "wait_for_rollout"
+   ]
+  },
+  "kubernetes_storage_class": {
+   "force_new_nested": {
+    "metadata": [
+     "generate_name",
+     "name"
+    ]
+   },
+   "force_new_top_level": [
+    "allowed_topologies",
+    "mount_options",
+    "parameters",
+    "storage_provisioner",
+    "volume_binding_mode"
+   ],
+   "nested_blocks": {
+    "allowed_topologies": [
+     "match_label_expressions"
+    ],
+    "allowed_topologies.match_label_expressions": [
+     "key",
+     "values"
+    ],
+    "metadata": [
+     "annotations",
+     "generate_name",
+     "generation",
+     "labels",
+     "name",
+     "resource_version",
+     "uid"
+    ]
+   },
+   "top_level": [
+    "allow_volume_expansion",
+    "allowed_topologies",
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "metadata",
+    "mount_options",
+    "parameters",
+    "provider",
+    "provisioner",
+    "reclaim_policy",
+    "storage_provisioner",
+    "volume_binding_mode"
+   ]
+  },
+  "kubernetes_storage_class_v1": {
+   "force_new_nested": {
+    "metadata": [
+     "generate_name",
+     "name"
+    ]
+   },
+   "force_new_top_level": [
+    "allowed_topologies",
+    "mount_options",
+    "parameters",
+    "storage_provisioner",
+    "volume_binding_mode"
+   ],
+   "nested_blocks": {
+    "allowed_topologies": [
+     "match_label_expressions"
+    ],
+    "allowed_topologies.match_label_expressions": [
+     "key",
+     "values"
+    ],
+    "metadata": [
+     "annotations",
+     "generate_name",
+     "generation",
+     "labels",
+     "name",
+     "resource_version",
+     "uid"
+    ]
+   },
+   "top_level": [
+    "allow_volume_expansion",
+    "allowed_topologies",
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "metadata",
+    "mount_options",
+    "parameters",
+    "provider",
+    "provisioner",
+    "reclaim_policy",
+    "storage_provisioner",
+    "volume_binding_mode"
+   ]
+  }
+ }
+}

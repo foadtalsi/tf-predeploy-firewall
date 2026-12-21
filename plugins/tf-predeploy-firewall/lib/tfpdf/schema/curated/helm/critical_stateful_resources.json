@@ -1,0 +1,6 @@
+{
+  "_comment": "Helm resource types whose destruction loses data that cannot be recovered by re-applying. None: uninstalling a release removes the chart's objects, but the volumes a chart's StatefulSets claim outlive it by default, and reinstalling the release recreates the rest from the same values. A chart that keeps data in a namespace or a volume Terraform manages is covered by the kubernetes list. A replaced helm_release (a changed name or namespace) is still reported as a replacement.",
+
+  "resource_types": [
+  ]
+}

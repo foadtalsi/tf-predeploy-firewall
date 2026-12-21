@@ -1,0 +1,16 @@
+{
+  "_comment": "Cloudflare resource types whose destruction loses data (or DNS control, or credentials other systems hold) that cannot be recovered by re-applying. Same inclusion criterion as the AWS, Azure and Google lists: after `terraform destroy` + `terraform apply`, is the resource's *content* gone? A deleted zone takes every DNS record and setting with it, and adding it back can assign new nameservers that the registrar still points away from; a recreated DNSSEC configuration gets new keys while the registrar keeps the old DS record, which breaks resolution; R2 buckets, KV namespaces, D1 databases, queues and Stream videos hold data written outside Terraform; a recreated tunnel gets a new identity and token, so every cloudflared connector running with the old one stops serving. Rules, records, settings, Workers scripts and other configuration are recreated from the configuration and deliberately do not belong here. Every entry is validated against the provider schema at pack-generation time.",
+
+  "resource_types": [
+    "cloudflare_account",
+    "cloudflare_d1_database",
+    "cloudflare_queue",
+    "cloudflare_r2_bucket",
+    "cloudflare_stream",
+    "cloudflare_workers_for_platforms_dispatch_namespace",
+    "cloudflare_workers_kv_namespace",
+    "cloudflare_zero_trust_tunnel_cloudflared",
+    "cloudflare_zone",
+    "cloudflare_zone_dnssec"
+  ]
+}

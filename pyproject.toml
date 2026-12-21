@@ -67,6 +67,8 @@ addopts = "-q"
 line-length = 100
 target-version = "py311"
 src = ["src", "tests", "benchmarks"]
+# A copy of src/tfpdf and PyYAML, written by tools/build_plugin.py.
+extend-exclude = ["plugins/tf-predeploy-firewall/lib"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RUF"]

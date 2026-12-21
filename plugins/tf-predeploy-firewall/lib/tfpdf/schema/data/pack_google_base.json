@@ -1,0 +1,7549 @@
+{
+ "format_version": 1,
+ "id": "google-base",
+ "provider": "google",
+ "provider_version": "8.12.0",
+ "resources": {
+  "google_artifact_registry_repository": {
+   "critical": true,
+   "force_new_nested": {
+    "maven_config": [
+     "allow_snapshot_overwrites",
+     "version_policy"
+    ],
+    "remote_repository_config": [
+     "apt_repository",
+     "common_repository",
+     "description",
+     "docker_repository",
+     "maven_repository",
+     "no_cache",
+     "npm_repository",
+     "python_repository",
+     "yum_repository"
+    ],
+    "remote_repository_config.apt_repository": [
+     "public_repository"
+    ],
+    "remote_repository_config.apt_repository.public_repository": [
+     "repository_base",
+     "repository_path"
+    ],
+    "remote_repository_config.common_repository": [
+     "uri"
+    ],
+    "remote_repository_config.docker_repository": [
+     "custom_repository",
+     "public_repository"
+    ],
+    "remote_repository_config.docker_repository.custom_repository": [
+     "uri"
+    ],
+    "remote_repository_config.maven_repository": [
+     "custom_repository",
+     "public_repository"
+    ],
+    "remote_repository_config.maven_repository.custom_repository": [
+     "uri"
+    ],
+    "remote_repository_config.npm_repository": [
+     "custom_repository",
+     "public_repository"
+    ],
+    "remote_repository_config.npm_repository.custom_repository": [
+     "uri"
+    ],
+    "remote_repository_config.python_repository": [
+     "custom_repository",
+     "public_repository"
+    ],
+    "remote_repository_config.python_repository.custom_repository": [
+     "uri"
+    ],
+    "remote_repository_config.yum_repository": [
+     "public_repository"
+    ],
+    "remote_repository_config.yum_repository.public_repository": [
+     "repository_base",
+     "repository_path"
+    ]
+   },
+   "force_new_top_level": [
+    "format",
+    "kms_key_name",
+    "location",
+    "mode",
+    "project",
+    "remote_repository_config",
+    "repository_id"
+   ],
+   "nested_blocks": {
+    "cleanup_policies": [
+     "action",
+     "condition",
+     "id",
+     "most_recent_versions"
+    ],
+    "cleanup_policies.condition": [
+     "newer_than",
+     "older_than",
+     "package_name_prefixes",
+     "tag_prefixes",
+     "tag_state",
+     "version_name_prefixes"
+    ],
+    "cleanup_policies.most_recent_versions": [
+     "keep_count",
+     "package_name_prefixes"
+    ],
+    "docker_config": [
+     "immutable_tags"
+    ],
+    "maven_config": [
+     "allow_snapshot_overwrites",
+     "version_policy"
+    ],
+    "platform_logs_config": [
+     "logging_state",
+     "severity_level"
+    ],
+    "remote_repository_config": [
+     "apt_repository",
+     "common_repository",
+     "description",
+     "disable_upstream_validation",
+     "docker_repository",
+     "maven_repository",
+     "no_cache",
+     "npm_repository",
+     "python_repository",
+     "upstream_credentials",
+     "yum_repository"
+    ],
+    "remote_repository_config.apt_repository": [
+     "public_repository"
+    ],
+    "remote_repository_config.apt_repository.public_repository": [
+     "repository_base",
+     "repository_path"
+    ],
+    "remote_repository_config.common_repository": [
+     "uri"
+    ],
+    "remote_repository_config.docker_repository": [
+     "custom_repository",
+     "public_repository"
+    ],
+    "remote_repository_config.docker_repository.custom_repository": [
+     "uri"
+    ],
+    "remote_repository_config.maven_repository": [
+     "custom_repository",
+     "public_repository"
+    ],
+    "remote_repository_config.maven_repository.custom_repository": [
+     "uri"
+    ],
+    "remote_repository_config.no_cache": [],
+    "remote_repository_config.npm_repository": [
+     "custom_repository",
+     "public_repository"
+    ],
+    "remote_repository_config.npm_repository.custom_repository": [
+     "uri"
+    ],
+    "remote_repository_config.python_repository": [
+     "custom_repository",
+     "public_repository"
+    ],
+    "remote_repository_config.python_repository.custom_repository": [
+     "uri"
+    ],
+    "remote_repository_config.upstream_credentials": [
+     "username_password_credentials"
+    ],
+    "remote_repository_config.upstream_credentials.username_password_credentials": [
+     "password_secret_version",
+     "username"
+    ],
+    "remote_repository_config.yum_repository": [
+     "public_repository"
+    ],
+    "remote_repository_config.yum_repository.public_repository": [
+     "repository_base",
+     "repository_path"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ],
+    "virtual_repository_config": [
+     "upstream_policies"
+    ],
+    "virtual_repository_config.upstream_policies": [
+     "id",
+     "priority",
+     "repository"
+    ],
+    "vulnerability_scanning_config": [
+     "enablement_config",
+     "enablement_state",
+     "enablement_state_reason"
+    ]
+   },
+   "top_level": [
+    "cleanup_policies",
+    "cleanup_policy_dry_run",
+    "connection",
+    "count",
+    "create_time",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "disallow_unspecified_mode",
+    "docker_config",
+    "dynamic",
+    "effective_labels",
+    "for_each",
+    "format",
+    "id",
+    "kms_key_name",
+    "labels",
+    "lifecycle",
+    "location",
+    "maven_config",
+    "mode",
+    "name",
+    "platform_logs_config",
+    "project",
+    "provider",
+    "provisioner",
+    "registry_uri",
+    "remote_repository_config",
+    "repository_id",
+    "terraform_labels",
+    "timeouts",
+    "update_time",
+    "virtual_repository_config",
+    "vulnerability_scanning_config"
+   ]
+  },
+  "google_bigquery_dataset": {
+   "critical": true,
+   "force_new_nested": {
+    "external_dataset_reference": [
+     "connection",
+     "external_source"
+    ]
+   },
+   "force_new_top_level": [
+    "dataset_id",
+    "external_dataset_reference",
+    "location",
+    "project"
+   ],
+   "nested_blocks": {
+    "access": [
+     "condition",
+     "dataset",
+     "domain",
+     "group_by_email",
+     "iam_member",
+     "role",
+     "routine",
+     "special_group",
+     "user_by_email",
+     "view"
+    ],
+    "access.condition": [
+     "description",
+     "expression",
+     "location",
+     "title"
+    ],
+    "access.dataset": [
+     "dataset",
+     "target_types"
+    ],
+    "access.dataset.dataset": [
+     "dataset_id",
+     "project_id"
+    ],
+    "access.routine": [
+     "dataset_id",
+     "project_id",
+     "routine_id"
+    ],
+    "access.view": [
+     "dataset_id",
+     "project_id",
+     "table_id"
+    ],
+    "default_encryption_configuration": [
+     "kms_key_name"
+    ],
+    "external_catalog_dataset_options": [
+     "default_storage_location_uri",
+     "parameters"
+    ],
+    "external_dataset_reference": [
+     "connection",
+     "external_source"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "access",
+    "connection",
+    "count",
+    "creation_time",
+    "dataset_id",
+    "default_collation",
+    "default_encryption_configuration",
+    "default_partition_expiration_ms",
+    "default_rounding_mode",
+    "default_table_expiration_ms",
+    "delete_contents_on_destroy",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "effective_labels",
+    "etag",
+    "external_catalog_dataset_options",
+    "external_dataset_reference",
+    "for_each",
+    "friendly_name",
+    "id",
+    "is_case_insensitive",
+    "labels",
+    "last_modified_time",
+    "lifecycle",
+    "location",
+    "max_time_travel_hours",
+    "project",
+    "provider",
+    "provisioner",
+    "resource_tags",
+    "self_link",
+    "storage_billing_model",
+    "terraform_labels",
+    "timeouts"
+   ]
+  },
+  "google_bigquery_table": {
+   "critical": true,
+   "force_new_nested": {
+    "biglake_configuration": [
+     "connection_id",
+     "file_format",
+     "storage_uri",
+     "table_format"
+    ],
+    "external_data_configuration": [
+     "schema"
+    ],
+    "materialized_view": [
+     "allow_non_incremental_definition",
+     "query"
+    ],
+    "range_partitioning": [
+     "field"
+    ],
+    "table_replication_info": [
+     "replication_interval_ms",
+     "source_dataset_id",
+     "source_project_id",
+     "source_table_id"
+    ],
+    "time_partitioning": [
+     "field"
+    ]
+   },
+   "force_new_top_level": [
+    "biglake_configuration",
+    "dataset_id",
+    "encryption_configuration",
+    "project",
+    "schema_foreign_type_info",
+    "table_id",
+    "table_replication_info"
+   ],
+   "nested_blocks": {
+    "biglake_configuration": [
+     "connection_id",
+     "file_format",
+     "storage_uri",
+     "table_format"
+    ],
+    "encryption_configuration": [
+     "kms_key_name",
+     "kms_key_version"
+    ],
+    "external_catalog_table_options": [
+     "connection_id",
+     "parameters",
+     "storage_descriptor"
+    ],
+    "external_catalog_table_options.storage_descriptor": [
+     "input_format",
+     "location_uri",
+     "output_format",
+     "serde_info"
+    ],
+    "external_catalog_table_options.storage_descriptor.serde_info": [
+     "name",
+     "parameters",
+     "serialization_library"
+    ],
+    "external_data_configuration": [
+     "autodetect",
+     "avro_options",
+     "bigtable_options",
+     "compression",
+     "connection_id",
+     "csv_options",
+     "decimal_target_types",
+     "file_set_spec_type",
+     "google_sheets_options",
+     "hive_partitioning_options",
+     "ignore_unknown_values",
+     "json_extension",
+     "json_options",
+     "max_bad_records",
+     "metadata_cache_mode",
+     "object_metadata",
+     "parquet_options",
+     "reference_file_schema_uri",
+     "schema",
+     "source_format",
+     "source_uris"
+    ],
+    "external_data_configuration.avro_options": [
+     "use_avro_logical_types"
+    ],
+    "external_data_configuration.bigtable_options": [
+     "column_family",
+     "ignore_unspecified_column_families",
+     "output_column_families_as_json",
+     "read_rowkey_as_string"
+    ],
+    "external_data_configuration.bigtable_options.column_family": [
+     "column",
+     "encoding",
+     "family_id",
+     "only_read_latest",
+     "type"
+    ],
+    "external_data_configuration.bigtable_options.column_family.column": [
+     "encoding",
+     "field_name",
+     "only_read_latest",
+     "qualifier_encoded",
+     "qualifier_string",
+     "type"
+    ],
+    "external_data_configuration.csv_options": [
+     "allow_jagged_rows",
+     "allow_quoted_newlines",
+     "encoding",
+     "field_delimiter",
+     "quote",
+     "skip_leading_rows",
+     "source_column_match"
+    ],
+    "external_data_configuration.google_sheets_options": [
+     "range",
+     "skip_leading_rows"
+    ],
+    "external_data_configuration.hive_partitioning_options": [
+     "mode",
+     "require_partition_filter",
+     "source_uri_prefix"
+    ],
+    "external_data_configuration.json_options": [
+     "encoding"
+    ],
+    "external_data_configuration.parquet_options": [
+     "enable_list_inference",
+     "enum_as_string"
+    ],
+    "materialized_view": [
+     "allow_non_incremental_definition",
+     "enable_refresh",
+     "query",
+     "refresh_interval_ms"
+    ],
+    "range_partitioning": [
+     "field",
+     "range"
+    ],
+    "range_partitioning.range": [
+     "end",
+     "interval",
+     "start"
+    ],
+    "schema_foreign_type_info": [
+     "type_system"
+    ],
+    "table_constraints": [
+     "foreign_keys",
+     "primary_key"
+    ],
+    "table_constraints.foreign_keys": [
+     "column_references",
+     "name",
+     "referenced_table"
+    ],
+    "table_constraints.foreign_keys.column_references": [
+     "referenced_column",
+     "referencing_column"
+    ],
+    "table_constraints.foreign_keys.referenced_table": [
+     "dataset_id",
+     "project_id",
+     "table_id"
+    ],
+    "table_constraints.primary_key": [
+     "columns"
+    ],
+    "table_replication_info": [
+     "replication_interval_ms",
+     "source_dataset_id",
+     "source_project_id",
+     "source_table_id"
+    ],
+    "time_partitioning": [
+     "expiration_ms",
+     "field",
+     "require_partition_filter",
+     "type"
+    ],
+    "view": [
+     "query",
+     "use_legacy_sql"
+    ]
+   },
+   "top_level": [
+    "biglake_configuration",
+    "clustering",
+    "connection",
+    "count",
+    "creation_time",
+    "dataset_id",
+    "deletion_policy",
+    "deletion_protection",
+    "depends_on",
+    "description",
+    "dynamic",
+    "effective_labels",
+    "encryption_configuration",
+    "etag",
+    "expiration_time",
+    "external_catalog_table_options",
+    "external_data_configuration",
+    "for_each",
+    "friendly_name",
+    "generated_schema_columns",
+    "id",
+    "ignore_auto_generated_schema",
+    "ignore_schema_changes",
+    "labels",
+    "last_modified_time",
+    "lifecycle",
+    "location",
+    "materialized_view",
+    "max_staleness",
+    "num_bytes",
+    "num_long_term_bytes",
+    "num_rows",
+    "project",
+    "provider",
+    "provisioner",
+    "range_partitioning",
+    "require_partition_filter",
+    "resource_tags",
+    "schema",
+    "schema_foreign_type_info",
+    "self_link",
+    "table_constraints",
+    "table_id",
+    "table_metadata_view",
+    "table_replication_info",
+    "terraform_labels",
+    "time_partitioning",
+    "type",
+    "view"
+   ]
+  },
+  "google_cloud_run_v2_service": {
+   "force_new_top_level": [
+    "location",
+    "name",
+    "project",
+    "tags"
+   ],
+   "nested_blocks": {
+    "binary_authorization": [
+     "breakglass_justification",
+     "policy",
+     "use_default"
+    ],
+    "build_config": [
+     "base_image",
+     "enable_automatic_updates",
+     "environment_variables",
+     "function_target",
+     "image_uri",
+     "name",
+     "service_account",
+     "source_location",
+     "worker_pool"
+    ],
+    "conditions": [
+     "execution_reason",
+     "last_transition_time",
+     "message",
+     "reason",
+     "revision_reason",
+     "severity",
+     "state",
+     "type"
+    ],
+    "multi_region_settings": [
+     "multi_region_id",
+     "regions"
+    ],
+    "scaling": [
+     "manual_instance_count",
+     "max_instance_count",
+     "min_instance_count",
+     "scaling_mode"
+    ],
+    "template": [
+     "annotations",
+     "containers",
+     "encryption_key",
+     "execution_environment",
+     "gpu_zonal_redundancy_disabled",
+     "health_check_disabled",
+     "labels",
+     "max_instance_request_concurrency",
+     "node_selector",
+     "revision",
+     "sandboxes",
+     "scaling",
+     "service_account",
+     "session_affinity",
+     "timeout",
+     "volumes",
+     "vpc_access",
+     "workload_identity_config"
+    ],
+    "template.containers": [
+     "args",
+     "base_image_uri",
+     "build_info",
+     "command",
+     "depends_on",
+     "env",
+     "image",
+     "liveness_probe",
+     "name",
+     "ports",
+     "readiness_probe",
+     "resources",
+     "sandbox_launcher",
+     "startup_probe",
+     "volume_mounts",
+     "working_dir"
+    ],
+    "template.containers.build_info": [
+     "function_target",
+     "source_location"
+    ],
+    "template.containers.env": [
+     "name",
+     "value",
+     "value_source"
+    ],
+    "template.containers.env.value_source": [
+     "secret_key_ref"
+    ],
+    "template.containers.env.value_source.secret_key_ref": [
+     "secret",
+     "version"
+    ],
+    "template.containers.liveness_probe": [
+     "failure_threshold",
+     "grpc",
+     "http_get",
+     "initial_delay_seconds",
+     "period_seconds",
+     "tcp_socket",
+     "timeout_seconds"
+    ],
+    "template.containers.liveness_probe.grpc": [
+     "port",
+     "service"
+    ],
+    "template.containers.liveness_probe.http_get": [
+     "http_headers",
+     "path",
+     "port"
+    ],
+    "template.containers.liveness_probe.http_get.http_headers": [
+     "name",
+     "value"
+    ],
+    "template.containers.liveness_probe.tcp_socket": [
+     "port"
+    ],
+    "template.containers.ports": [
+     "container_port",
+     "name"
+    ],
+    "template.containers.readiness_probe": [
+     "failure_threshold",
+     "grpc",
+     "http_get",
+     "period_seconds",
+     "success_threshold",
+     "timeout_seconds"
+    ],
+    "template.containers.readiness_probe.grpc": [
+     "port",
+     "service"
+    ],
+    "template.containers.readiness_probe.http_get": [
+     "path",
+     "port"
+    ],
+    "template.containers.resources": [
+     "cpu_idle",
+     "limits",
+     "startup_cpu_boost"
+    ],
+    "template.containers.startup_probe": [
+     "failure_threshold",
+     "grpc",
+     "http_get",
+     "initial_delay_seconds",
+     "period_seconds",
+     "tcp_socket",
+     "timeout_seconds"
+    ],
+    "template.containers.startup_probe.grpc": [
+     "port",
+     "service"
+    ],
+    "template.containers.startup_probe.http_get": [
+     "http_headers",
+     "path",
+     "port"
+    ],
+    "template.containers.startup_probe.http_get.http_headers": [
+     "name",
+     "value"
+    ],
+    "template.containers.startup_probe.tcp_socket": [
+     "port"
+    ],
+    "template.containers.volume_mounts": [
+     "mount_path",
+     "name",
+     "sub_path"
+    ],
+    "template.node_selector": [
+     "accelerator"
+    ],
+    "template.sandboxes": [
+     "templates"
+    ],
+    "template.sandboxes.templates": [
+     "args",
+     "command",
+     "env",
+     "image",
+     "name",
+     "volume_mounts",
+     "working_dir"
+    ],
+    "template.sandboxes.templates.env": [
+     "name",
+     "value"
+    ],
+    "template.sandboxes.templates.volume_mounts": [
+     "mount_path",
+     "name",
+     "sub_path"
+    ],
+    "template.scaling": [
+     "concurrency_utilization",
+     "cpu_utilization",
+     "max_instance_count",
+     "min_instance_count"
+    ],
+    "template.volumes": [
+     "cloud_sql_instance",
+     "empty_dir",
+     "gcs",
+     "name",
+     "nfs",
+     "secret"
+    ],
+    "template.volumes.cloud_sql_instance": [
+     "instances"
+    ],
+    "template.volumes.empty_dir": [
+     "medium",
+     "size_limit"
+    ],
+    "template.volumes.gcs": [
+     "bucket",
+     "mount_options",
+     "read_only"
+    ],
+    "template.volumes.nfs": [
+     "path",
+     "read_only",
+     "server"
+    ],
+    "template.volumes.secret": [
+     "default_mode",
+     "items",
+     "secret"
+    ],
+    "template.volumes.secret.items": [
+     "mode",
+     "path",
+     "version"
+    ],
+    "template.vpc_access": [
+     "connector",
+     "egress",
+     "network_interfaces"
+    ],
+    "template.vpc_access.network_interfaces": [
+     "network",
+     "subnetwork",
+     "tags"
+    ],
+    "template.workload_identity_config": [
+     "identity",
+     "identity_certificate_enabled",
+     "identity_type"
+    ],
+    "terminal_condition": [
+     "execution_reason",
+     "last_transition_time",
+     "message",
+     "reason",
+     "revision_reason",
+     "severity",
+     "state",
+     "type"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ],
+    "traffic": [
+     "percent",
+     "revision",
+     "tag",
+     "type"
+    ],
+    "traffic_statuses": [
+     "percent",
+     "revision",
+     "tag",
+     "type",
+     "uri"
+    ]
+   },
+   "top_level": [
+    "annotations",
+    "binary_authorization",
+    "build_config",
+    "client",
+    "client_version",
+    "conditions",
+    "connection",
+    "count",
+    "create_time",
+    "creator",
+    "custom_audiences",
+    "default_uri_disabled",
+    "delete_time",
+    "deletion_policy",
+    "deletion_protection",
+    "depends_on",
+    "description",
+    "dynamic",
+    "effective_annotations",
+    "effective_labels",
+    "etag",
+    "expire_time",
+    "for_each",
+    "generation",
+    "iap_enabled",
+    "id",
+    "ingress",
+    "invoker_iam_disabled",
+    "labels",
+    "last_modifier",
+    "latest_created_revision",
+    "latest_ready_revision",
+    "launch_stage",
+    "lifecycle",
+    "location",
+    "multi_region_settings",
+    "name",
+    "observed_generation",
+    "project",
+    "provider",
+    "provisioner",
+    "reconciling",
+    "scaling",
+    "ssh_enabled",
+    "tags",
+    "template",
+    "terminal_condition",
+    "terraform_labels",
+    "timeouts",
+    "traffic",
+    "traffic_statuses",
+    "uid",
+    "update_time",
+    "uri",
+    "urls"
+   ]
+  },
+  "google_cloudfunctions2_function": {
+   "force_new_nested": {
+    "build_config.source.repo_source": [
+     "project_id"
+    ]
+   },
+   "force_new_top_level": [
+    "location",
+    "name",
+    "project"
+   ],
+   "nested_blocks": {
+    "build_config": [
+     "automatic_update_policy",
+     "build",
+     "docker_repository",
+     "entry_point",
+     "environment_variables",
+     "on_deploy_update_policy",
+     "runtime",
+     "service_account",
+     "source",
+     "worker_pool"
+    ],
+    "build_config.automatic_update_policy": [],
+    "build_config.on_deploy_update_policy": [
+     "runtime_version"
+    ],
+    "build_config.source": [
+     "repo_source",
+     "storage_source"
+    ],
+    "build_config.source.repo_source": [
+     "branch_name",
+     "commit_sha",
+     "dir",
+     "invert_regex",
+     "project_id",
+     "repo_name",
+     "tag_name"
+    ],
+    "build_config.source.storage_source": [
+     "bucket",
+     "generation",
+     "object"
+    ],
+    "event_trigger": [
+     "event_filters",
+     "event_type",
+     "pubsub_topic",
+     "retry_policy",
+     "service_account_email",
+     "trigger",
+     "trigger_region"
+    ],
+    "event_trigger.event_filters": [
+     "attribute",
+     "operator",
+     "value"
+    ],
+    "service_config": [
+     "all_traffic_on_latest_revision",
+     "available_cpu",
+     "available_memory",
+     "binary_authorization_policy",
+     "direct_vpc_egress",
+     "direct_vpc_network_interface",
+     "environment_variables",
+     "gcf_uri",
+     "ingress_settings",
+     "max_instance_count",
+     "max_instance_request_concurrency",
+     "min_instance_count",
+     "secret_environment_variables",
+     "secret_volumes",
+     "service",
+     "service_account_email",
+     "timeout_seconds",
+     "uri",
+     "vpc_connector",
+     "vpc_connector_egress_settings"
+    ],
+    "service_config.direct_vpc_network_interface": [
+     "network",
+     "subnetwork",
+     "tags"
+    ],
+    "service_config.secret_environment_variables": [
+     "key",
+     "project_id",
+     "secret",
+     "version"
+    ],
+    "service_config.secret_volumes": [
+     "mount_path",
+     "project_id",
+     "secret",
+     "versions"
+    ],
+    "service_config.secret_volumes.versions": [
+     "path",
+     "version"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "build_config",
+    "connection",
+    "count",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "effective_labels",
+    "environment",
+    "event_trigger",
+    "for_each",
+    "id",
+    "kms_key_name",
+    "labels",
+    "lifecycle",
+    "location",
+    "name",
+    "project",
+    "provider",
+    "provisioner",
+    "service_config",
+    "state",
+    "terraform_labels",
+    "timeouts",
+    "update_time",
+    "url"
+   ]
+  },
+  "google_compute_address": {
+   "force_new_top_level": [
+    "address",
+    "address_type",
+    "description",
+    "ip_collection",
+    "ip_version",
+    "ipv6_endpoint_type",
+    "name",
+    "network",
+    "network_tier",
+    "prefix_length",
+    "project",
+    "purpose",
+    "region",
+    "subnetwork"
+   ],
+   "nested_blocks": {
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "address",
+    "address_id",
+    "address_type",
+    "connection",
+    "count",
+    "creation_timestamp",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "effective_labels",
+    "for_each",
+    "id",
+    "ip_collection",
+    "ip_version",
+    "ipv6_endpoint_type",
+    "label_fingerprint",
+    "labels",
+    "lifecycle",
+    "name",
+    "network",
+    "network_tier",
+    "prefix_length",
+    "project",
+    "provider",
+    "provisioner",
+    "purpose",
+    "region",
+    "self_link",
+    "subnetwork",
+    "terraform_labels",
+    "timeouts",
+    "users"
+   ]
+  },
+  "google_compute_backend_service": {
+   "force_new_nested": {
+    "params": [
+     "resource_manager_tags"
+    ],
+    "tls_settings": [
+     "identity"
+    ]
+   },
+   "force_new_top_level": [
+    "name",
+    "params",
+    "project"
+   ],
+   "nested_blocks": {
+    "backend": [
+     "balancing_mode",
+     "capacity_scaler",
+     "custom_metrics",
+     "description",
+     "group",
+     "max_connections",
+     "max_connections_per_endpoint",
+     "max_connections_per_instance",
+     "max_rate",
+     "max_rate_per_endpoint",
+     "max_rate_per_instance",
+     "max_utilization",
+     "preference"
+    ],
+    "backend.custom_metrics": [
+     "dry_run",
+     "max_utilization",
+     "name"
+    ],
+    "cdn_policy": [
+     "bypass_cache_on_request_headers",
+     "cache_key_policy",
+     "cache_mode",
+     "client_ttl",
+     "default_ttl",
+     "max_ttl",
+     "negative_caching",
+     "negative_caching_policy",
+     "request_coalescing",
+     "serve_while_stale",
+     "signed_url_cache_max_age_sec"
+    ],
+    "cdn_policy.bypass_cache_on_request_headers": [
+     "header_name"
+    ],
+    "cdn_policy.cache_key_policy": [
+     "include_host",
+     "include_http_headers",
+     "include_named_cookies",
+     "include_protocol",
+     "include_query_string",
+     "query_string_blacklist",
+     "query_string_whitelist"
+    ],
+    "cdn_policy.negative_caching_policy": [
+     "code",
+     "ttl"
+    ],
+    "circuit_breakers": [
+     "max_connections",
+     "max_pending_requests",
+     "max_requests",
+     "max_requests_per_connection",
+     "max_retries"
+    ],
+    "consistent_hash": [
+     "http_cookie",
+     "http_header_name",
+     "minimum_ring_size"
+    ],
+    "consistent_hash.http_cookie": [
+     "name",
+     "path",
+     "ttl"
+    ],
+    "consistent_hash.http_cookie.ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "custom_metrics": [
+     "dry_run",
+     "name"
+    ],
+    "iap": [
+     "enabled",
+     "oauth2_client_id",
+     "oauth2_client_id_wo",
+     "oauth2_client_id_wo_version",
+     "oauth2_client_secret",
+     "oauth2_client_secret_sha256",
+     "oauth2_client_secret_wo",
+     "oauth2_client_secret_wo_version"
+    ],
+    "locality_lb_policies": [
+     "custom_policy",
+     "policy"
+    ],
+    "locality_lb_policies.custom_policy": [
+     "data",
+     "name"
+    ],
+    "locality_lb_policies.policy": [
+     "name"
+    ],
+    "log_config": [
+     "enable",
+     "optional_fields",
+     "optional_mode",
+     "request_headers",
+     "response_headers",
+     "sample_rate"
+    ],
+    "log_config.request_headers": [
+     "header_name"
+    ],
+    "log_config.response_headers": [
+     "header_name"
+    ],
+    "max_stream_duration": [
+     "nanos",
+     "seconds"
+    ],
+    "outlier_detection": [
+     "base_ejection_time",
+     "consecutive_errors",
+     "consecutive_gateway_failure",
+     "enforcing_consecutive_errors",
+     "enforcing_consecutive_gateway_failure",
+     "enforcing_success_rate",
+     "interval",
+     "max_ejection_percent",
+     "success_rate_minimum_hosts",
+     "success_rate_request_volume",
+     "success_rate_stdev_factor"
+    ],
+    "outlier_detection.base_ejection_time": [
+     "nanos",
+     "seconds"
+    ],
+    "outlier_detection.interval": [
+     "nanos",
+     "seconds"
+    ],
+    "params": [
+     "resource_manager_tags"
+    ],
+    "security_settings": [
+     "aws_v4_authentication",
+     "client_tls_policy",
+     "subject_alt_names"
+    ],
+    "security_settings.aws_v4_authentication": [
+     "access_key",
+     "access_key_id",
+     "access_key_version",
+     "origin_region"
+    ],
+    "strong_session_affinity_cookie": [
+     "name",
+     "path",
+     "ttl"
+    ],
+    "strong_session_affinity_cookie.ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ],
+    "tls_settings": [
+     "authentication_config",
+     "identity",
+     "sni",
+     "subject_alt_names"
+    ],
+    "tls_settings.subject_alt_names": [
+     "dns_name",
+     "uniform_resource_identifier"
+    ]
+   },
+   "top_level": [
+    "affinity_cookie_ttl_sec",
+    "backend",
+    "cdn_policy",
+    "circuit_breakers",
+    "compression_mode",
+    "connection",
+    "connection_draining_timeout_sec",
+    "consistent_hash",
+    "count",
+    "creation_timestamp",
+    "custom_metrics",
+    "custom_request_headers",
+    "custom_response_headers",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "edge_security_policy",
+    "enable_cdn",
+    "external_managed_migration_state",
+    "external_managed_migration_testing_percentage",
+    "fingerprint",
+    "for_each",
+    "generated_id",
+    "health_checks",
+    "iap",
+    "id",
+    "ip_address_selection_policy",
+    "lifecycle",
+    "load_balancing_scheme",
+    "locality_lb_policies",
+    "locality_lb_policy",
+    "log_config",
+    "max_stream_duration",
+    "name",
+    "outlier_detection",
+    "params",
+    "port_name",
+    "project",
+    "protocol",
+    "provider",
+    "provisioner",
+    "security_policy",
+    "security_settings",
+    "self_link",
+    "service_lb_policy",
+    "session_affinity",
+    "strong_session_affinity_cookie",
+    "timeout_sec",
+    "timeouts",
+    "tls_settings"
+   ]
+  },
+  "google_compute_disk": {
+   "critical": true,
+   "force_new_nested": {
+    "async_primary_disk": [
+     "disk"
+    ],
+    "disk_encryption_key": [
+     "kms_key_service_account",
+     "raw_key",
+     "raw_key_wo_version",
+     "rsa_encrypted_key",
+     "rsa_encrypted_key_wo_version"
+    ],
+    "guest_os_features": [
+     "type"
+    ],
+    "params": [
+     "resource_manager_tags"
+    ],
+    "source_image_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account",
+     "raw_key"
+    ],
+    "source_snapshot_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account",
+     "raw_key"
+    ]
+   },
+   "force_new_top_level": [
+    "architecture",
+    "async_primary_disk",
+    "description",
+    "enable_confidential_compute",
+    "guest_os_features",
+    "image",
+    "licenses",
+    "name",
+    "params",
+    "physical_block_size_bytes",
+    "project",
+    "snapshot",
+    "source_disk",
+    "source_image_encryption_key",
+    "source_instant_snapshot",
+    "source_snapshot_encryption_key",
+    "source_storage_object",
+    "storage_pool",
+    "type",
+    "zone"
+   ],
+   "nested_blocks": {
+    "async_primary_disk": [
+     "disk"
+    ],
+    "disk_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account",
+     "raw_key",
+     "raw_key_wo",
+     "raw_key_wo_version",
+     "rsa_encrypted_key",
+     "rsa_encrypted_key_wo",
+     "rsa_encrypted_key_wo_version",
+     "sha256"
+    ],
+    "guest_os_features": [
+     "type"
+    ],
+    "params": [
+     "resource_manager_tags"
+    ],
+    "source_image_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account",
+     "raw_key",
+     "sha256"
+    ],
+    "source_snapshot_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account",
+     "raw_key",
+     "sha256"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "access_mode",
+    "architecture",
+    "async_primary_disk",
+    "connection",
+    "count",
+    "create_snapshot_before_destroy",
+    "create_snapshot_before_destroy_prefix",
+    "creation_timestamp",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "disk_encryption_key",
+    "disk_id",
+    "dynamic",
+    "effective_labels",
+    "enable_confidential_compute",
+    "for_each",
+    "guest_os_features",
+    "id",
+    "image",
+    "label_fingerprint",
+    "labels",
+    "last_attach_timestamp",
+    "last_detach_timestamp",
+    "licenses",
+    "lifecycle",
+    "name",
+    "params",
+    "physical_block_size_bytes",
+    "project",
+    "provider",
+    "provisioned_iops",
+    "provisioned_throughput",
+    "provisioner",
+    "self_link",
+    "size",
+    "snapshot",
+    "source_disk",
+    "source_disk_id",
+    "source_image_encryption_key",
+    "source_image_id",
+    "source_instant_snapshot",
+    "source_instant_snapshot_id",
+    "source_snapshot_encryption_key",
+    "source_snapshot_id",
+    "source_storage_object",
+    "storage_pool",
+    "terraform_labels",
+    "timeouts",
+    "type",
+    "users",
+    "zone"
+   ]
+  },
+  "google_compute_firewall": {
+   "force_new_top_level": [
+    "direction",
+    "name",
+    "params",
+    "project"
+   ],
+   "nested_blocks": {
+    "allow": [
+     "ports",
+     "protocol"
+    ],
+    "deny": [
+     "ports",
+     "protocol"
+    ],
+    "log_config": [
+     "metadata"
+    ],
+    "params": [
+     "resource_manager_tags"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "allow",
+    "connection",
+    "count",
+    "creation_timestamp",
+    "deletion_policy",
+    "deny",
+    "depends_on",
+    "description",
+    "destination_ranges",
+    "direction",
+    "disabled",
+    "dynamic",
+    "enable_logging",
+    "firewall_id",
+    "for_each",
+    "id",
+    "lifecycle",
+    "log_config",
+    "name",
+    "network",
+    "params",
+    "priority",
+    "project",
+    "provider",
+    "provisioner",
+    "self_link",
+    "source_ranges",
+    "source_service_accounts",
+    "source_tags",
+    "target_service_accounts",
+    "target_tags",
+    "timeouts"
+   ]
+  },
+  "google_compute_forwarding_rule": {
+   "force_new_nested": {
+    "service_directory_registrations": [
+     "namespace",
+     "service"
+    ]
+   },
+   "force_new_top_level": [
+    "all_ports",
+    "backend_service",
+    "description",
+    "ip_address",
+    "ip_collection",
+    "ip_protocol",
+    "ip_version",
+    "is_mirroring_collector",
+    "load_balancing_scheme",
+    "name",
+    "network",
+    "network_tier",
+    "no_automate_dns_zone",
+    "port_range",
+    "ports",
+    "project",
+    "region",
+    "service_directory_registrations",
+    "service_label",
+    "source_ip_ranges",
+    "subnetwork"
+   ],
+   "nested_blocks": {
+    "service_directory_registrations": [
+     "namespace",
+     "service"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "all_ports",
+    "allow_global_access",
+    "allow_psc_global_access",
+    "backend_service",
+    "base_forwarding_rule",
+    "connection",
+    "count",
+    "creation_timestamp",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "effective_labels",
+    "for_each",
+    "forwarding_rule_id",
+    "id",
+    "ip_address",
+    "ip_collection",
+    "ip_protocol",
+    "ip_version",
+    "is_mirroring_collector",
+    "label_fingerprint",
+    "labels",
+    "lifecycle",
+    "load_balancing_scheme",
+    "name",
+    "network",
+    "network_tier",
+    "no_automate_dns_zone",
+    "port_range",
+    "ports",
+    "project",
+    "provider",
+    "provisioner",
+    "psc_connection_id",
+    "psc_connection_status",
+    "recreate_closed_psc",
+    "region",
+    "self_link",
+    "service_directory_registrations",
+    "service_label",
+    "service_name",
+    "source_ip_ranges",
+    "subnetwork",
+    "target",
+    "terraform_labels",
+    "timeouts"
+   ]
+  },
+  "google_compute_global_address": {
+   "force_new_top_level": [
+    "address",
+    "address_type",
+    "description",
+    "ip_version",
+    "name",
+    "network",
+    "prefix_length",
+    "project",
+    "purpose"
+   ],
+   "nested_blocks": {
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "address",
+    "address_type",
+    "connection",
+    "count",
+    "creation_timestamp",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "effective_labels",
+    "for_each",
+    "id",
+    "ip_version",
+    "label_fingerprint",
+    "labels",
+    "lifecycle",
+    "name",
+    "network",
+    "prefix_length",
+    "project",
+    "provider",
+    "provisioner",
+    "purpose",
+    "self_link",
+    "terraform_labels",
+    "timeouts"
+   ]
+  },
+  "google_compute_global_forwarding_rule": {
+   "force_new_nested": {
+    "metadata_filters": [
+     "filter_labels",
+     "filter_match_criteria"
+    ],
+    "metadata_filters.filter_labels": [
+     "name",
+     "value"
+    ],
+    "service_directory_registrations": [
+     "namespace",
+     "service_directory_region"
+    ]
+   },
+   "force_new_top_level": [
+    "backend_service",
+    "description",
+    "ip_address",
+    "ip_addresses",
+    "ip_protocol",
+    "ip_version",
+    "metadata_filters",
+    "name",
+    "network",
+    "network_tier",
+    "no_automate_dns_zone",
+    "port_range",
+    "project",
+    "service_directory_registrations",
+    "source_ip_ranges",
+    "subnetwork"
+   ],
+   "nested_blocks": {
+    "metadata_filters": [
+     "filter_labels",
+     "filter_match_criteria"
+    ],
+    "metadata_filters.filter_labels": [
+     "name",
+     "value"
+    ],
+    "service_directory_registrations": [
+     "namespace",
+     "service_directory_region"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "backend_service",
+    "base_forwarding_rule",
+    "connection",
+    "count",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "effective_labels",
+    "external_managed_backend_bucket_migration_state",
+    "external_managed_backend_bucket_migration_testing_percentage",
+    "for_each",
+    "forwarding_rule_id",
+    "id",
+    "ip_address",
+    "ip_addresses",
+    "ip_protocol",
+    "ip_version",
+    "label_fingerprint",
+    "labels",
+    "lifecycle",
+    "load_balancing_scheme",
+    "metadata_filters",
+    "name",
+    "network",
+    "network_tier",
+    "no_automate_dns_zone",
+    "port_range",
+    "project",
+    "provider",
+    "provisioner",
+    "psc_connection_id",
+    "psc_connection_status",
+    "self_link",
+    "service_directory_registrations",
+    "source_ip_ranges",
+    "subnetwork",
+    "target",
+    "terraform_labels",
+    "timeouts"
+   ]
+  },
+  "google_compute_health_check": {
+   "force_new_top_level": [
+    "name",
+    "project"
+   ],
+   "nested_blocks": {
+    "grpc_health_check": [
+     "grpc_service_name",
+     "port",
+     "port_name",
+     "port_specification"
+    ],
+    "grpc_tls_health_check": [
+     "grpc_service_name",
+     "port",
+     "port_specification"
+    ],
+    "http2_health_check": [
+     "host",
+     "port",
+     "port_name",
+     "port_specification",
+     "proxy_header",
+     "request_path",
+     "response"
+    ],
+    "http_health_check": [
+     "host",
+     "port",
+     "port_name",
+     "port_specification",
+     "proxy_header",
+     "request_path",
+     "response"
+    ],
+    "https_health_check": [
+     "host",
+     "port",
+     "port_name",
+     "port_specification",
+     "proxy_header",
+     "request_path",
+     "response"
+    ],
+    "log_config": [
+     "enable"
+    ],
+    "ssl_health_check": [
+     "port",
+     "port_name",
+     "port_specification",
+     "proxy_header",
+     "request",
+     "response"
+    ],
+    "tcp_health_check": [
+     "port",
+     "port_name",
+     "port_specification",
+     "proxy_header",
+     "request",
+     "response"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "check_interval_sec",
+    "connection",
+    "count",
+    "creation_timestamp",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "for_each",
+    "grpc_health_check",
+    "grpc_tls_health_check",
+    "healthy_threshold",
+    "http2_health_check",
+    "http_health_check",
+    "https_health_check",
+    "id",
+    "lifecycle",
+    "log_config",
+    "name",
+    "project",
+    "provider",
+    "provisioner",
+    "self_link",
+    "source_regions",
+    "ssl_health_check",
+    "tcp_health_check",
+    "timeout_sec",
+    "timeouts",
+    "type",
+    "unhealthy_threshold"
+   ]
+  },
+  "google_compute_instance": {
+   "force_new_nested": {
+    "advanced_machine_features": [
+     "enable_uefi_networking"
+    ],
+    "attached_disk": [
+     "force_attach"
+    ],
+    "boot_disk": [
+     "device_name",
+     "disk_encryption_key_raw",
+     "disk_encryption_key_rsa",
+     "disk_encryption_service_account",
+     "force_attach",
+     "guest_os_features",
+     "initialize_params",
+     "kms_key_self_link",
+     "mode",
+     "source"
+    ],
+    "boot_disk.initialize_params": [
+     "architecture",
+     "enable_confidential_compute",
+     "image",
+     "replica_zones",
+     "resource_manager_tags",
+     "resource_policies",
+     "snapshot",
+     "storage_pool",
+     "type"
+    ],
+    "boot_disk.initialize_params.source_image_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account",
+     "raw_key",
+     "rsa_encrypted_key"
+    ],
+    "boot_disk.initialize_params.source_snapshot_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account",
+     "raw_key",
+     "rsa_encrypted_key"
+    ],
+    "guest_accelerator": [
+     "count",
+     "type"
+    ],
+    "instance_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account"
+    ],
+    "network_interface": [
+     "enable_vpc_scoped_dns",
+     "network_attachment",
+     "nic_type",
+     "queue_count",
+     "service_class_id",
+     "vlan"
+    ],
+    "network_interface.ipv6_access_config": [
+     "external_ipv6",
+     "external_ipv6_prefix_length",
+     "name"
+    ],
+    "network_performance_config": [
+     "total_egress_bandwidth_tier"
+    ],
+    "reservation_affinity": [
+     "specific_reservation",
+     "type"
+    ],
+    "reservation_affinity.specific_reservation": [
+     "key",
+     "values"
+    ],
+    "scheduling": [
+     "local_ssd_recovery_timeout",
+     "max_run_duration",
+     "on_instance_stop_action",
+     "preemptible",
+     "provisioning_model",
+     "termination_time"
+    ],
+    "scheduling.local_ssd_recovery_timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "scheduling.max_run_duration": [
+     "nanos",
+     "seconds"
+    ],
+    "scheduling.on_instance_stop_action": [
+     "discard_local_ssd"
+    ],
+    "scratch_disk": [
+     "size"
+    ],
+    "workload_identity_config": [
+     "identity",
+     "identity_certificate_enabled"
+    ]
+   },
+   "force_new_top_level": [
+    "boot_disk",
+    "confidential_instance_config",
+    "guest_accelerator",
+    "hostname",
+    "instance_encryption_key",
+    "key_revocation_action_type",
+    "name",
+    "network_interface",
+    "network_performance_config",
+    "params",
+    "project",
+    "reservation_affinity",
+    "scratch_disk",
+    "zone"
+   ],
+   "nested_blocks": {
+    "advanced_machine_features": [
+     "enable_nested_virtualization",
+     "enable_uefi_networking",
+     "performance_monitoring_unit",
+     "threads_per_core",
+     "turbo_mode",
+     "visible_core_count"
+    ],
+    "attached_disk": [
+     "device_name",
+     "disk_encryption_key_raw",
+     "disk_encryption_key_rsa",
+     "disk_encryption_key_sha256",
+     "disk_encryption_service_account",
+     "force_attach",
+     "kms_key_self_link",
+     "mode",
+     "source"
+    ],
+    "boot_disk": [
+     "auto_delete",
+     "device_name",
+     "disk_encryption_key_raw",
+     "disk_encryption_key_rsa",
+     "disk_encryption_key_sha256",
+     "disk_encryption_service_account",
+     "force_attach",
+     "guest_os_features",
+     "initialize_params",
+     "interface",
+     "kms_key_self_link",
+     "mode",
+     "source"
+    ],
+    "boot_disk.initialize_params": [
+     "architecture",
+     "enable_confidential_compute",
+     "image",
+     "labels",
+     "provisioned_iops",
+     "provisioned_throughput",
+     "replica_zones",
+     "resource_manager_tags",
+     "resource_policies",
+     "size",
+     "snapshot",
+     "source_image_encryption_key",
+     "source_snapshot_encryption_key",
+     "storage_pool",
+     "type"
+    ],
+    "boot_disk.initialize_params.source_image_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account",
+     "raw_key",
+     "rsa_encrypted_key",
+     "sha256"
+    ],
+    "boot_disk.initialize_params.source_snapshot_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account",
+     "raw_key",
+     "rsa_encrypted_key",
+     "sha256"
+    ],
+    "confidential_instance_config": [
+     "confidential_instance_type",
+     "enable_confidential_compute"
+    ],
+    "guest_accelerator": [
+     "count",
+     "type"
+    ],
+    "instance_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account",
+     "sha256"
+    ],
+    "network_interface": [
+     "access_config",
+     "alias_ip_range",
+     "enable_vpc_scoped_dns",
+     "igmp_query",
+     "internal_ipv6_prefix_length",
+     "ipv6_access_config",
+     "ipv6_access_type",
+     "ipv6_address",
+     "name",
+     "network",
+     "network_attachment",
+     "network_ip",
+     "nic_type",
+     "parent_nic_name",
+     "queue_count",
+     "service_class_id",
+     "stack_type",
+     "subnetwork",
+     "subnetwork_project",
+     "vlan"
+    ],
+    "network_interface.access_config": [
+     "nat_ip",
+     "network_tier",
+     "public_ptr_domain_name"
+    ],
+    "network_interface.alias_ip_range": [
+     "ip_cidr_range",
+     "subnetwork_range_name"
+    ],
+    "network_interface.ipv6_access_config": [
+     "external_ipv6",
+     "external_ipv6_prefix_length",
+     "name",
+     "network_tier",
+     "public_ptr_domain_name"
+    ],
+    "network_performance_config": [
+     "total_egress_bandwidth_tier"
+    ],
+    "params": [
+     "resource_manager_tags"
+    ],
+    "reservation_affinity": [
+     "specific_reservation",
+     "type"
+    ],
+    "reservation_affinity.specific_reservation": [
+     "key",
+     "values"
+    ],
+    "scheduling": [
+     "automatic_restart",
+     "availability_domain",
+     "host_error_timeout_seconds",
+     "instance_termination_action",
+     "local_ssd_recovery_timeout",
+     "max_run_duration",
+     "min_node_cpus",
+     "node_affinities",
+     "on_host_maintenance",
+     "on_instance_stop_action",
+     "preemptible",
+     "preemption_notice_duration",
+     "provisioning_model",
+     "termination_time"
+    ],
+    "scheduling.local_ssd_recovery_timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "scheduling.max_run_duration": [
+     "nanos",
+     "seconds"
+    ],
+    "scheduling.node_affinities": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "scheduling.on_instance_stop_action": [
+     "discard_local_ssd"
+    ],
+    "scheduling.preemption_notice_duration": [
+     "nanos",
+     "seconds"
+    ],
+    "scratch_disk": [
+     "device_name",
+     "interface",
+     "size"
+    ],
+    "service_account": [
+     "email",
+     "scopes"
+    ],
+    "shielded_instance_config": [
+     "enable_integrity_monitoring",
+     "enable_secure_boot",
+     "enable_vtpm"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ],
+    "workload_identity_config": [
+     "identity",
+     "identity_certificate_enabled"
+    ]
+   },
+   "top_level": [
+    "advanced_machine_features",
+    "allow_stopping_for_update",
+    "attached_disk",
+    "boot_disk",
+    "can_ip_forward",
+    "confidential_instance_config",
+    "connection",
+    "count",
+    "cpu_platform",
+    "creation_timestamp",
+    "current_status",
+    "deletion_policy",
+    "deletion_protection",
+    "depends_on",
+    "description",
+    "desired_status",
+    "dynamic",
+    "effective_labels",
+    "enable_display",
+    "for_each",
+    "guest_accelerator",
+    "hostname",
+    "id",
+    "instance_encryption_key",
+    "instance_id",
+    "key_revocation_action_type",
+    "label_fingerprint",
+    "labels",
+    "lifecycle",
+    "machine_type",
+    "metadata",
+    "metadata_fingerprint",
+    "metadata_startup_script",
+    "min_cpu_platform",
+    "name",
+    "network_interface",
+    "network_performance_config",
+    "params",
+    "project",
+    "provider",
+    "provisioner",
+    "reservation_affinity",
+    "resource_policies",
+    "scheduling",
+    "scratch_disk",
+    "self_link",
+    "service_account",
+    "shielded_instance_config",
+    "tags",
+    "tags_fingerprint",
+    "terraform_labels",
+    "timeouts",
+    "workload_identity_config",
+    "zone"
+   ]
+  },
+  "google_compute_instance_template": {
+   "force_new_nested": {
+    "advanced_machine_features": [
+     "enable_nested_virtualization",
+     "enable_uefi_networking",
+     "performance_monitoring_unit",
+     "threads_per_core",
+     "visible_core_count"
+    ],
+    "confidential_instance_config": [
+     "confidential_instance_type",
+     "enable_confidential_compute"
+    ],
+    "disk": [
+     "architecture",
+     "auto_delete",
+     "boot",
+     "device_name",
+     "disk_encryption_key",
+     "disk_name",
+     "disk_size_gb",
+     "disk_type",
+     "guest_os_features",
+     "interface",
+     "labels",
+     "mode",
+     "provisioned_iops",
+     "provisioned_throughput",
+     "resource_manager_tags",
+     "resource_policies",
+     "source",
+     "source_image",
+     "source_image_encryption_key",
+     "source_snapshot",
+     "source_snapshot_encryption_key",
+     "storage_pool",
+     "type"
+    ],
+    "disk.disk_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account"
+    ],
+    "disk.source_image_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account",
+     "raw_key",
+     "rsa_encrypted_key"
+    ],
+    "disk.source_snapshot_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account",
+     "raw_key",
+     "rsa_encrypted_key"
+    ],
+    "guest_accelerator": [
+     "count",
+     "type"
+    ],
+    "network_interface": [
+     "access_config",
+     "alias_ip_range",
+     "enable_vpc_scoped_dns",
+     "internal_ipv6_prefix_length",
+     "ipv6_access_config",
+     "ipv6_access_type",
+     "ipv6_address",
+     "name",
+     "network",
+     "network_attachment",
+     "network_ip",
+     "nic_type",
+     "queue_count",
+     "service_class_id",
+     "stack_type",
+     "subnetwork",
+     "subnetwork_project",
+     "vlan"
+    ],
+    "network_interface.access_config": [
+     "nat_ip",
+     "network_tier",
+     "public_ptr_domain_name"
+    ],
+    "network_interface.alias_ip_range": [
+     "ip_cidr_range",
+     "subnetwork_range_name"
+    ],
+    "network_interface.ipv6_access_config": [
+     "external_ipv6",
+     "external_ipv6_prefix_length",
+     "name",
+     "network_tier",
+     "public_ptr_domain_name"
+    ],
+    "network_performance_config": [
+     "total_egress_bandwidth_tier"
+    ],
+    "reservation_affinity": [
+     "specific_reservation",
+     "type"
+    ],
+    "reservation_affinity.specific_reservation": [
+     "key",
+     "values"
+    ],
+    "scheduling": [
+     "automatic_restart",
+     "availability_domain",
+     "host_error_timeout_seconds",
+     "instance_termination_action",
+     "local_ssd_recovery_timeout",
+     "max_run_duration",
+     "min_node_cpus",
+     "node_affinities",
+     "on_host_maintenance",
+     "on_instance_stop_action",
+     "preemptible",
+     "provisioning_model",
+     "termination_time"
+    ],
+    "scheduling.local_ssd_recovery_timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "scheduling.max_run_duration": [
+     "nanos",
+     "seconds"
+    ],
+    "scheduling.on_instance_stop_action": [
+     "discard_local_ssd"
+    ],
+    "service_account": [
+     "email",
+     "scopes"
+    ],
+    "shielded_instance_config": [
+     "enable_integrity_monitoring",
+     "enable_secure_boot",
+     "enable_vtpm"
+    ],
+    "workload_identity_config": [
+     "identity",
+     "identity_certificate_enabled"
+    ]
+   },
+   "force_new_top_level": [
+    "advanced_machine_features",
+    "can_ip_forward",
+    "confidential_instance_config",
+    "creation_timestamp",
+    "description",
+    "disk",
+    "effective_labels",
+    "guest_accelerator",
+    "instance_description",
+    "key_revocation_action_type",
+    "machine_type",
+    "metadata",
+    "metadata_fingerprint",
+    "metadata_startup_script",
+    "min_cpu_platform",
+    "name",
+    "name_prefix",
+    "network_interface",
+    "network_performance_config",
+    "numeric_id",
+    "project",
+    "region",
+    "reservation_affinity",
+    "resource_manager_tags",
+    "resource_policies",
+    "scheduling",
+    "self_link",
+    "self_link_unique",
+    "service_account",
+    "shielded_instance_config",
+    "tags",
+    "tags_fingerprint",
+    "workload_identity_config"
+   ],
+   "nested_blocks": {
+    "advanced_machine_features": [
+     "enable_nested_virtualization",
+     "enable_uefi_networking",
+     "performance_monitoring_unit",
+     "threads_per_core",
+     "turbo_mode",
+     "visible_core_count"
+    ],
+    "confidential_instance_config": [
+     "confidential_instance_type",
+     "enable_confidential_compute"
+    ],
+    "disk": [
+     "architecture",
+     "auto_delete",
+     "boot",
+     "device_name",
+     "disk_encryption_key",
+     "disk_name",
+     "disk_size_gb",
+     "disk_type",
+     "guest_os_features",
+     "interface",
+     "labels",
+     "mode",
+     "provisioned_iops",
+     "provisioned_throughput",
+     "resource_manager_tags",
+     "resource_policies",
+     "source",
+     "source_image",
+     "source_image_encryption_key",
+     "source_snapshot",
+     "source_snapshot_encryption_key",
+     "storage_pool",
+     "type"
+    ],
+    "disk.disk_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account"
+    ],
+    "disk.source_image_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account",
+     "raw_key",
+     "rsa_encrypted_key"
+    ],
+    "disk.source_snapshot_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account",
+     "raw_key",
+     "rsa_encrypted_key"
+    ],
+    "guest_accelerator": [
+     "count",
+     "type"
+    ],
+    "network_interface": [
+     "access_config",
+     "alias_ip_range",
+     "enable_vpc_scoped_dns",
+     "igmp_query",
+     "internal_ipv6_prefix_length",
+     "ipv6_access_config",
+     "ipv6_access_type",
+     "ipv6_address",
+     "name",
+     "network",
+     "network_attachment",
+     "network_ip",
+     "nic_type",
+     "parent_nic_name",
+     "queue_count",
+     "service_class_id",
+     "stack_type",
+     "subnetwork",
+     "subnetwork_project",
+     "vlan"
+    ],
+    "network_interface.access_config": [
+     "nat_ip",
+     "network_tier",
+     "public_ptr_domain_name"
+    ],
+    "network_interface.alias_ip_range": [
+     "ip_cidr_range",
+     "subnetwork_range_name"
+    ],
+    "network_interface.ipv6_access_config": [
+     "external_ipv6",
+     "external_ipv6_prefix_length",
+     "name",
+     "network_tier",
+     "public_ptr_domain_name"
+    ],
+    "network_performance_config": [
+     "total_egress_bandwidth_tier"
+    ],
+    "reservation_affinity": [
+     "specific_reservation",
+     "type"
+    ],
+    "reservation_affinity.specific_reservation": [
+     "key",
+     "values"
+    ],
+    "scheduling": [
+     "automatic_restart",
+     "availability_domain",
+     "host_error_timeout_seconds",
+     "instance_termination_action",
+     "local_ssd_recovery_timeout",
+     "max_run_duration",
+     "min_node_cpus",
+     "node_affinities",
+     "on_host_maintenance",
+     "on_instance_stop_action",
+     "preemptible",
+     "preemption_notice_duration",
+     "provisioning_model",
+     "termination_time"
+    ],
+    "scheduling.local_ssd_recovery_timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "scheduling.max_run_duration": [
+     "nanos",
+     "seconds"
+    ],
+    "scheduling.node_affinities": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "scheduling.on_instance_stop_action": [
+     "discard_local_ssd"
+    ],
+    "scheduling.preemption_notice_duration": [
+     "nanos",
+     "seconds"
+    ],
+    "service_account": [
+     "email",
+     "scopes"
+    ],
+    "shielded_instance_config": [
+     "enable_integrity_monitoring",
+     "enable_secure_boot",
+     "enable_vtpm"
+    ],
+    "timeouts": [
+     "create",
+     "delete"
+    ],
+    "workload_identity_config": [
+     "identity",
+     "identity_certificate_enabled"
+    ]
+   },
+   "top_level": [
+    "advanced_machine_features",
+    "can_ip_forward",
+    "confidential_instance_config",
+    "connection",
+    "count",
+    "creation_timestamp",
+    "depends_on",
+    "description",
+    "disk",
+    "dynamic",
+    "effective_labels",
+    "for_each",
+    "guest_accelerator",
+    "id",
+    "instance_description",
+    "key_revocation_action_type",
+    "labels",
+    "lifecycle",
+    "machine_type",
+    "metadata",
+    "metadata_fingerprint",
+    "metadata_startup_script",
+    "min_cpu_platform",
+    "name",
+    "name_prefix",
+    "network_interface",
+    "network_performance_config",
+    "numeric_id",
+    "project",
+    "provider",
+    "provisioner",
+    "region",
+    "reservation_affinity",
+    "resource_manager_tags",
+    "resource_policies",
+    "scheduling",
+    "self_link",
+    "self_link_unique",
+    "service_account",
+    "shielded_instance_config",
+    "tags",
+    "tags_fingerprint",
+    "terraform_labels",
+    "timeouts",
+    "workload_identity_config"
+   ]
+  },
+  "google_compute_managed_ssl_certificate": {
+   "force_new_nested": {
+    "managed": [
+     "domains"
+    ]
+   },
+   "force_new_top_level": [
+    "description",
+    "managed",
+    "name",
+    "project",
+    "type"
+   ],
+   "nested_blocks": {
+    "managed": [
+     "domains"
+    ],
+    "timeouts": [
+     "create",
+     "delete"
+    ]
+   },
+   "top_level": [
+    "certificate_id",
+    "connection",
+    "count",
+    "creation_timestamp",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "expire_time",
+    "for_each",
+    "id",
+    "lifecycle",
+    "managed",
+    "name",
+    "project",
+    "provider",
+    "provisioner",
+    "self_link",
+    "subject_alternative_names",
+    "timeouts",
+    "type"
+   ]
+  },
+  "google_compute_network": {
+   "force_new_nested": {
+    "params": [
+     "resource_manager_tags"
+    ]
+   },
+   "force_new_top_level": [
+    "auto_create_subnetworks",
+    "description",
+    "internal_ipv6_range",
+    "name",
+    "network_profile",
+    "params",
+    "project"
+   ],
+   "nested_blocks": {
+    "params": [
+     "resource_manager_tags"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "auto_create_subnetworks",
+    "bgp_always_compare_med",
+    "bgp_best_path_selection_mode",
+    "bgp_inter_region_cost",
+    "connection",
+    "count",
+    "delete_bgp_always_compare_med",
+    "delete_default_routes_on_create",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "enable_ula_internal_ipv6",
+    "for_each",
+    "gateway_ipv4",
+    "id",
+    "internal_ipv6_range",
+    "lifecycle",
+    "mtu",
+    "name",
+    "network_firewall_policy_enforcement_order",
+    "network_id",
+    "network_profile",
+    "numeric_id",
+    "params",
+    "project",
+    "provider",
+    "provisioner",
+    "routing_mode",
+    "self_link",
+    "timeouts"
+   ]
+  },
+  "google_compute_region_instance_group_manager": {
+   "force_new_nested": {
+    "target_size_policy": [
+     "mode"
+    ]
+   },
+   "force_new_top_level": [
+    "base_instance_name",
+    "description",
+    "distribution_policy_zones",
+    "name",
+    "project",
+    "region"
+   ],
+   "nested_blocks": {
+    "all_instances_config": [
+     "labels",
+     "metadata"
+    ],
+    "auto_healing_policies": [
+     "health_check",
+     "initial_delay_sec"
+    ],
+    "instance_flexibility_policy": [
+     "instance_selections"
+    ],
+    "instance_flexibility_policy.instance_selections": [
+     "disks",
+     "machine_types",
+     "min_cpu_platform",
+     "name",
+     "rank"
+    ],
+    "instance_flexibility_policy.instance_selections.disks": [
+     "architecture",
+     "auto_delete",
+     "boot",
+     "device_name",
+     "disk_encryption_key",
+     "disk_name",
+     "disk_size_gb",
+     "disk_type",
+     "guest_os_features",
+     "interface",
+     "labels",
+     "mode",
+     "provisioned_iops",
+     "provisioned_throughput",
+     "resource_manager_tags",
+     "resource_policies",
+     "source",
+     "source_image",
+     "source_image_encryption_key",
+     "source_snapshot",
+     "source_snapshot_encryption_key",
+     "type"
+    ],
+    "instance_flexibility_policy.instance_selections.disks.disk_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account",
+     "raw_key",
+     "rsa_encrypted_key"
+    ],
+    "instance_flexibility_policy.instance_selections.disks.labels": [
+     "key",
+     "value"
+    ],
+    "instance_flexibility_policy.instance_selections.disks.resource_manager_tags": [
+     "key",
+     "value"
+    ],
+    "instance_flexibility_policy.instance_selections.disks.source_image_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account",
+     "raw_key",
+     "rsa_encrypted_key"
+    ],
+    "instance_flexibility_policy.instance_selections.disks.source_snapshot_encryption_key": [
+     "kms_key_self_link",
+     "kms_key_service_account",
+     "raw_key",
+     "rsa_encrypted_key"
+    ],
+    "instance_lifecycle_policy": [
+     "default_action_on_failure",
+     "force_update_on_repair",
+     "on_failed_health_check",
+     "on_repair"
+    ],
+    "instance_lifecycle_policy.on_repair": [
+     "allow_changing_zone"
+    ],
+    "named_port": [
+     "name",
+     "port"
+    ],
+    "resource_policies": [
+     "workload_policy"
+    ],
+    "standby_policy": [
+     "initial_delay_sec",
+     "mode"
+    ],
+    "stateful_disk": [
+     "delete_rule",
+     "device_name"
+    ],
+    "stateful_external_ip": [
+     "delete_rule",
+     "interface_name"
+    ],
+    "stateful_internal_ip": [
+     "delete_rule",
+     "interface_name"
+    ],
+    "status": [
+     "all_instances_config",
+     "is_stable",
+     "stateful",
+     "version_target"
+    ],
+    "status.all_instances_config": [
+     "current_revision",
+     "effective"
+    ],
+    "status.stateful": [
+     "has_stateful_config",
+     "per_instance_configs"
+    ],
+    "status.stateful.per_instance_configs": [
+     "all_effective"
+    ],
+    "status.version_target": [
+     "is_reached"
+    ],
+    "target_size_policy": [
+     "mode"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ],
+    "update_policy": [
+     "instance_redistribution_type",
+     "max_surge_fixed",
+     "max_surge_percent",
+     "max_unavailable_fixed",
+     "max_unavailable_percent",
+     "minimal_action",
+     "most_disruptive_allowed_action",
+     "replacement_method",
+     "type"
+    ],
+    "version": [
+     "instance_template",
+     "name",
+     "target_size"
+    ],
+    "version.target_size": [
+     "fixed",
+     "percent"
+    ]
+   },
+   "top_level": [
+    "all_instances_config",
+    "auto_healing_policies",
+    "base_instance_name",
+    "connection",
+    "count",
+    "creation_timestamp",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "distribution_policy_target_shape",
+    "distribution_policy_zones",
+    "dynamic",
+    "fingerprint",
+    "for_each",
+    "id",
+    "instance_flexibility_policy",
+    "instance_group",
+    "instance_group_manager_id",
+    "instance_lifecycle_policy",
+    "lifecycle",
+    "list_managed_instances_results",
+    "name",
+    "named_port",
+    "project",
+    "provider",
+    "provisioner",
+    "region",
+    "resource_policies",
+    "self_link",
+    "standby_policy",
+    "stateful_disk",
+    "stateful_external_ip",
+    "stateful_internal_ip",
+    "status",
+    "target_pools",
+    "target_size",
+    "target_size_policy",
+    "target_stopped_size",
+    "target_suspended_size",
+    "timeouts",
+    "update_policy",
+    "version",
+    "wait_for_instances",
+    "wait_for_instances_status"
+   ]
+  },
+  "google_compute_router": {
+   "force_new_top_level": [
+    "encrypted_interconnect_router",
+    "name",
+    "ncc_gateway",
+    "network",
+    "params",
+    "project",
+    "region"
+   ],
+   "nested_blocks": {
+    "bgp": [
+     "advertise_mode",
+     "advertised_groups",
+     "advertised_ip_ranges",
+     "asn",
+     "identifier_range",
+     "keepalive_interval"
+    ],
+    "bgp.advertised_ip_ranges": [
+     "description",
+     "range"
+    ],
+    "md5_authentication_keys": [
+     "key",
+     "name"
+    ],
+    "params": [
+     "resource_manager_tags"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "bgp",
+    "connection",
+    "count",
+    "creation_timestamp",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "encrypted_interconnect_router",
+    "for_each",
+    "id",
+    "lifecycle",
+    "md5_authentication_keys",
+    "name",
+    "ncc_gateway",
+    "network",
+    "params",
+    "project",
+    "provider",
+    "provisioner",
+    "region",
+    "router_id",
+    "self_link",
+    "timeouts"
+   ]
+  },
+  "google_compute_router_nat": {
+   "force_new_top_level": [
+    "endpoint_types",
+    "initial_nat_ips",
+    "name",
+    "project",
+    "region",
+    "router",
+    "type"
+   ],
+   "nested_blocks": {
+    "log_config": [
+     "enable",
+     "filter"
+    ],
+    "nat64_subnetwork": [
+     "name"
+    ],
+    "rules": [
+     "action",
+     "description",
+     "match",
+     "rule_number"
+    ],
+    "rules.action": [
+     "source_nat_active_ips",
+     "source_nat_active_ranges",
+     "source_nat_drain_ips",
+     "source_nat_drain_ranges"
+    ],
+    "subnetwork": [
+     "name",
+     "secondary_ip_range_names",
+     "source_ip_ranges_to_nat"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "auto_network_tier",
+    "connection",
+    "count",
+    "deletion_policy",
+    "depends_on",
+    "drain_nat_ips",
+    "dynamic",
+    "enable_dynamic_port_allocation",
+    "enable_endpoint_independent_mapping",
+    "endpoint_types",
+    "for_each",
+    "icmp_idle_timeout_sec",
+    "id",
+    "initial_nat_ips",
+    "lifecycle",
+    "log_config",
+    "max_ports_per_vm",
+    "min_ports_per_vm",
+    "name",
+    "nat64_subnetwork",
+    "nat_ip_allocate_option",
+    "nat_ips",
+    "project",
+    "provider",
+    "provisioner",
+    "region",
+    "router",
+    "rules",
+    "source_subnetwork_ip_ranges_to_nat",
+    "source_subnetwork_ip_ranges_to_nat64",
+    "subnetwork",
+    "tcp_established_idle_timeout_sec",
+    "tcp_time_wait_timeout_sec",
+    "tcp_transitory_idle_timeout_sec",
+    "timeouts",
+    "type",
+    "udp_idle_timeout_sec"
+   ]
+  },
+  "google_compute_subnetwork": {
+   "force_new_nested": {
+    "params": [
+     "resource_manager_tags"
+    ]
+   },
+   "force_new_top_level": [
+    "description",
+    "internal_ipv6_prefix",
+    "name",
+    "network",
+    "params",
+    "project",
+    "region",
+    "reserved_internal_range",
+    "resolve_subnet_mask"
+   ],
+   "nested_blocks": {
+    "log_config": [
+     "aggregation_interval",
+     "filter_expr",
+     "flow_sampling",
+     "metadata",
+     "metadata_fields"
+    ],
+    "params": [
+     "resource_manager_tags"
+    ],
+    "secondary_ip_range": [
+     "ip_cidr_range",
+     "range_name",
+     "reserved_internal_range"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "allow_subnet_cidr_routes_overlap",
+    "connection",
+    "count",
+    "creation_timestamp",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "external_ipv6_prefix",
+    "fingerprint",
+    "for_each",
+    "gateway_address",
+    "id",
+    "internal_ipv6_prefix",
+    "ip_cidr_range",
+    "ip_collection",
+    "ipv6_access_type",
+    "ipv6_cidr_range",
+    "ipv6_gce_endpoint",
+    "lifecycle",
+    "log_config",
+    "name",
+    "network",
+    "params",
+    "private_ip_google_access",
+    "private_ipv6_google_access",
+    "project",
+    "provider",
+    "provisioner",
+    "purpose",
+    "region",
+    "reserved_internal_range",
+    "resolve_subnet_mask",
+    "role",
+    "secondary_ip_range",
+    "self_link",
+    "send_secondary_ip_range_if_empty",
+    "stack_type",
+    "state",
+    "subnetwork_id",
+    "timeouts"
+   ]
+  },
+  "google_compute_url_map": {
+   "force_new_top_level": [
+    "name",
+    "project"
+   ],
+   "nested_blocks": {
+    "default_custom_error_response_policy": [
+     "error_response_rule",
+     "error_service"
+    ],
+    "default_custom_error_response_policy.error_response_rule": [
+     "match_response_codes",
+     "override_response_code",
+     "path"
+    ],
+    "default_route_action": [
+     "cache_policy",
+     "cors_policy",
+     "fault_injection_policy",
+     "image_optimization_policy",
+     "max_stream_duration",
+     "request_mirror_policy",
+     "retry_policy",
+     "timeout",
+     "url_rewrite",
+     "weighted_backend_services"
+    ],
+    "default_route_action.cache_policy": [
+     "cache_bypass_request_header_names",
+     "cache_key_policy",
+     "cache_mode",
+     "client_ttl",
+     "default_ttl",
+     "max_ttl",
+     "negative_caching",
+     "negative_caching_policy",
+     "request_coalescing",
+     "serve_while_stale"
+    ],
+    "default_route_action.cache_policy.cache_key_policy": [
+     "excluded_query_parameters",
+     "include_host",
+     "include_protocol",
+     "include_query_string",
+     "included_cookie_names",
+     "included_header_names",
+     "included_query_parameters"
+    ],
+    "default_route_action.cache_policy.client_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.cache_policy.default_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.cache_policy.max_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.cache_policy.negative_caching_policy": [
+     "code",
+     "ttl"
+    ],
+    "default_route_action.cache_policy.negative_caching_policy.ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.cache_policy.serve_while_stale": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.cors_policy": [
+     "allow_credentials",
+     "allow_headers",
+     "allow_methods",
+     "allow_origin_regexes",
+     "allow_origins",
+     "disabled",
+     "expose_headers",
+     "max_age"
+    ],
+    "default_route_action.fault_injection_policy": [
+     "abort",
+     "delay"
+    ],
+    "default_route_action.fault_injection_policy.abort": [
+     "http_status",
+     "percentage"
+    ],
+    "default_route_action.fault_injection_policy.delay": [
+     "fixed_delay",
+     "percentage"
+    ],
+    "default_route_action.fault_injection_policy.delay.fixed_delay": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.image_optimization_policy": [
+     "query_parameter_interpretation"
+    ],
+    "default_route_action.max_stream_duration": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.request_mirror_policy": [
+     "backend_service",
+     "mirror_percent"
+    ],
+    "default_route_action.retry_policy": [
+     "num_retries",
+     "per_try_timeout",
+     "retry_conditions"
+    ],
+    "default_route_action.retry_policy.per_try_timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.url_rewrite": [
+     "host_rewrite",
+     "path_prefix_rewrite"
+    ],
+    "default_route_action.weighted_backend_services": [
+     "backend_service",
+     "header_action",
+     "weight"
+    ],
+    "default_route_action.weighted_backend_services.header_action": [
+     "request_headers_to_add",
+     "request_headers_to_remove",
+     "response_headers_to_add",
+     "response_headers_to_remove"
+    ],
+    "default_route_action.weighted_backend_services.header_action.request_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "default_route_action.weighted_backend_services.header_action.response_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "default_url_redirect": [
+     "host_redirect",
+     "https_redirect",
+     "path_redirect",
+     "prefix_redirect",
+     "redirect_response_code",
+     "strip_query"
+    ],
+    "header_action": [
+     "request_headers_to_add",
+     "request_headers_to_remove",
+     "response_headers_to_add",
+     "response_headers_to_remove"
+    ],
+    "header_action.request_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "header_action.response_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "host_rule": [
+     "description",
+     "hosts",
+     "path_matcher"
+    ],
+    "path_matcher": [
+     "default_custom_error_response_policy",
+     "default_route_action",
+     "default_service",
+     "default_url_redirect",
+     "description",
+     "header_action",
+     "name",
+     "path_rule",
+     "route_rules"
+    ],
+    "path_matcher.default_custom_error_response_policy": [
+     "error_response_rule",
+     "error_service"
+    ],
+    "path_matcher.default_custom_error_response_policy.error_response_rule": [
+     "match_response_codes",
+     "override_response_code",
+     "path"
+    ],
+    "path_matcher.default_route_action": [
+     "cache_policy",
+     "cors_policy",
+     "fault_injection_policy",
+     "image_optimization_policy",
+     "max_stream_duration",
+     "request_mirror_policy",
+     "retry_policy",
+     "timeout",
+     "url_rewrite",
+     "weighted_backend_services"
+    ],
+    "path_matcher.default_route_action.cache_policy": [
+     "cache_bypass_request_header_names",
+     "cache_key_policy",
+     "cache_mode",
+     "client_ttl",
+     "default_ttl",
+     "max_ttl",
+     "negative_caching",
+     "negative_caching_policy",
+     "request_coalescing",
+     "serve_while_stale"
+    ],
+    "path_matcher.default_route_action.cache_policy.cache_key_policy": [
+     "excluded_query_parameters",
+     "include_host",
+     "include_protocol",
+     "include_query_string",
+     "included_cookie_names",
+     "included_header_names",
+     "included_query_parameters"
+    ],
+    "path_matcher.default_route_action.cache_policy.client_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.cache_policy.default_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.cache_policy.max_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.cache_policy.negative_caching_policy": [
+     "code",
+     "ttl"
+    ],
+    "path_matcher.default_route_action.cache_policy.negative_caching_policy.ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.cache_policy.serve_while_stale": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.cors_policy": [
+     "allow_credentials",
+     "allow_headers",
+     "allow_methods",
+     "allow_origin_regexes",
+     "allow_origins",
+     "disabled",
+     "expose_headers",
+     "max_age"
+    ],
+    "path_matcher.default_route_action.fault_injection_policy": [
+     "abort",
+     "delay"
+    ],
+    "path_matcher.default_route_action.fault_injection_policy.abort": [
+     "http_status",
+     "percentage"
+    ],
+    "path_matcher.default_route_action.fault_injection_policy.delay": [
+     "fixed_delay",
+     "percentage"
+    ],
+    "path_matcher.default_route_action.fault_injection_policy.delay.fixed_delay": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.image_optimization_policy": [
+     "query_parameter_interpretation"
+    ],
+    "path_matcher.default_route_action.max_stream_duration": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.request_mirror_policy": [
+     "backend_service",
+     "mirror_percent"
+    ],
+    "path_matcher.default_route_action.retry_policy": [
+     "num_retries",
+     "per_try_timeout",
+     "retry_conditions"
+    ],
+    "path_matcher.default_route_action.retry_policy.per_try_timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.url_rewrite": [
+     "host_rewrite",
+     "path_prefix_rewrite"
+    ],
+    "path_matcher.default_route_action.weighted_backend_services": [
+     "backend_service",
+     "header_action",
+     "weight"
+    ],
+    "path_matcher.default_route_action.weighted_backend_services.header_action": [
+     "request_headers_to_add",
+     "request_headers_to_remove",
+     "response_headers_to_add",
+     "response_headers_to_remove"
+    ],
+    "path_matcher.default_route_action.weighted_backend_services.header_action.request_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.default_route_action.weighted_backend_services.header_action.response_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.default_url_redirect": [
+     "host_redirect",
+     "https_redirect",
+     "path_redirect",
+     "prefix_redirect",
+     "redirect_response_code",
+     "strip_query"
+    ],
+    "path_matcher.header_action": [
+     "request_headers_to_add",
+     "request_headers_to_remove",
+     "response_headers_to_add",
+     "response_headers_to_remove"
+    ],
+    "path_matcher.header_action.request_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.header_action.response_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.path_rule": [
+     "custom_error_response_policy",
+     "paths",
+     "route_action",
+     "service",
+     "url_redirect"
+    ],
+    "path_matcher.path_rule.custom_error_response_policy": [
+     "error_response_rule",
+     "error_service"
+    ],
+    "path_matcher.path_rule.custom_error_response_policy.error_response_rule": [
+     "match_response_codes",
+     "override_response_code",
+     "path"
+    ],
+    "path_matcher.path_rule.route_action": [
+     "cache_policy",
+     "cors_policy",
+     "fault_injection_policy",
+     "image_optimization_policy",
+     "max_stream_duration",
+     "request_mirror_policy",
+     "retry_policy",
+     "timeout",
+     "url_rewrite",
+     "weighted_backend_services"
+    ],
+    "path_matcher.path_rule.route_action.cache_policy": [
+     "cache_bypass_request_header_names",
+     "cache_key_policy",
+     "cache_mode",
+     "client_ttl",
+     "default_ttl",
+     "max_ttl",
+     "negative_caching",
+     "negative_caching_policy",
+     "request_coalescing",
+     "serve_while_stale"
+    ],
+    "path_matcher.path_rule.route_action.cache_policy.cache_key_policy": [
+     "excluded_query_parameters",
+     "include_host",
+     "include_protocol",
+     "include_query_string",
+     "included_cookie_names",
+     "included_header_names",
+     "included_query_parameters"
+    ],
+    "path_matcher.path_rule.route_action.cache_policy.client_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.cache_policy.default_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.cache_policy.max_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.cache_policy.negative_caching_policy": [
+     "code",
+     "ttl"
+    ],
+    "path_matcher.path_rule.route_action.cache_policy.negative_caching_policy.ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.cache_policy.serve_while_stale": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.cors_policy": [
+     "allow_credentials",
+     "allow_headers",
+     "allow_methods",
+     "allow_origin_regexes",
+     "allow_origins",
+     "disabled",
+     "expose_headers",
+     "max_age"
+    ],
+    "path_matcher.path_rule.route_action.fault_injection_policy": [
+     "abort",
+     "delay"
+    ],
+    "path_matcher.path_rule.route_action.fault_injection_policy.abort": [
+     "http_status",
+     "percentage"
+    ],
+    "path_matcher.path_rule.route_action.fault_injection_policy.delay": [
+     "fixed_delay",
+     "percentage"
+    ],
+    "path_matcher.path_rule.route_action.fault_injection_policy.delay.fixed_delay": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.image_optimization_policy": [
+     "query_parameter_interpretation"
+    ],
+    "path_matcher.path_rule.route_action.max_stream_duration": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.request_mirror_policy": [
+     "backend_service",
+     "mirror_percent"
+    ],
+    "path_matcher.path_rule.route_action.retry_policy": [
+     "num_retries",
+     "per_try_timeout",
+     "retry_conditions"
+    ],
+    "path_matcher.path_rule.route_action.retry_policy.per_try_timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.url_rewrite": [
+     "host_rewrite",
+     "path_prefix_rewrite"
+    ],
+    "path_matcher.path_rule.route_action.weighted_backend_services": [
+     "backend_service",
+     "header_action",
+     "weight"
+    ],
+    "path_matcher.path_rule.route_action.weighted_backend_services.header_action": [
+     "request_headers_to_add",
+     "request_headers_to_remove",
+     "response_headers_to_add",
+     "response_headers_to_remove"
+    ],
+    "path_matcher.path_rule.route_action.weighted_backend_services.header_action.request_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.path_rule.route_action.weighted_backend_services.header_action.response_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.path_rule.url_redirect": [
+     "host_redirect",
+     "https_redirect",
+     "path_redirect",
+     "prefix_redirect",
+     "redirect_response_code",
+     "strip_query"
+    ],
+    "path_matcher.route_rules": [
+     "custom_error_response_policy",
+     "header_action",
+     "match_rules",
+     "priority",
+     "route_action",
+     "service",
+     "url_redirect"
+    ],
+    "path_matcher.route_rules.custom_error_response_policy": [
+     "error_response_rule",
+     "error_service"
+    ],
+    "path_matcher.route_rules.custom_error_response_policy.error_response_rule": [
+     "match_response_codes",
+     "override_response_code",
+     "path"
+    ],
+    "path_matcher.route_rules.header_action": [
+     "request_headers_to_add",
+     "request_headers_to_remove",
+     "response_headers_to_add",
+     "response_headers_to_remove"
+    ],
+    "path_matcher.route_rules.header_action.request_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.route_rules.header_action.response_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.route_rules.match_rules": [
+     "full_path_match",
+     "header_matches",
+     "ignore_case",
+     "metadata_filters",
+     "path_template_match",
+     "prefix_match",
+     "query_parameter_matches",
+     "regex_match"
+    ],
+    "path_matcher.route_rules.match_rules.header_matches": [
+     "exact_match",
+     "header_name",
+     "invert_match",
+     "prefix_match",
+     "present_match",
+     "range_match",
+     "regex_match",
+     "suffix_match"
+    ],
+    "path_matcher.route_rules.match_rules.header_matches.range_match": [
+     "range_end",
+     "range_start"
+    ],
+    "path_matcher.route_rules.match_rules.metadata_filters": [
+     "filter_labels",
+     "filter_match_criteria"
+    ],
+    "path_matcher.route_rules.match_rules.metadata_filters.filter_labels": [
+     "name",
+     "value"
+    ],
+    "path_matcher.route_rules.match_rules.query_parameter_matches": [
+     "exact_match",
+     "name",
+     "present_match",
+     "regex_match"
+    ],
+    "path_matcher.route_rules.route_action": [
+     "cache_policy",
+     "cors_policy",
+     "fault_injection_policy",
+     "image_optimization_policy",
+     "max_stream_duration",
+     "request_mirror_policy",
+     "retry_policy",
+     "timeout",
+     "url_rewrite",
+     "weighted_backend_services"
+    ],
+    "path_matcher.route_rules.route_action.cache_policy": [
+     "cache_bypass_request_header_names",
+     "cache_key_policy",
+     "cache_mode",
+     "client_ttl",
+     "default_ttl",
+     "max_ttl",
+     "negative_caching",
+     "negative_caching_policy",
+     "request_coalescing",
+     "serve_while_stale"
+    ],
+    "path_matcher.route_rules.route_action.cache_policy.cache_key_policy": [
+     "excluded_query_parameters",
+     "include_host",
+     "include_protocol",
+     "include_query_string",
+     "included_cookie_names",
+     "included_header_names",
+     "included_query_parameters"
+    ],
+    "path_matcher.route_rules.route_action.cache_policy.client_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.cache_policy.default_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.cache_policy.max_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.cache_policy.negative_caching_policy": [
+     "code",
+     "ttl"
+    ],
+    "path_matcher.route_rules.route_action.cache_policy.negative_caching_policy.ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.cache_policy.serve_while_stale": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.cors_policy": [
+     "allow_credentials",
+     "allow_headers",
+     "allow_methods",
+     "allow_origin_regexes",
+     "allow_origins",
+     "disabled",
+     "expose_headers",
+     "max_age"
+    ],
+    "path_matcher.route_rules.route_action.fault_injection_policy": [
+     "abort",
+     "delay"
+    ],
+    "path_matcher.route_rules.route_action.fault_injection_policy.abort": [
+     "http_status",
+     "percentage"
+    ],
+    "path_matcher.route_rules.route_action.fault_injection_policy.delay": [
+     "fixed_delay",
+     "percentage"
+    ],
+    "path_matcher.route_rules.route_action.fault_injection_policy.delay.fixed_delay": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.image_optimization_policy": [
+     "query_parameter_interpretation"
+    ],
+    "path_matcher.route_rules.route_action.max_stream_duration": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.request_mirror_policy": [
+     "backend_service",
+     "mirror_percent"
+    ],
+    "path_matcher.route_rules.route_action.retry_policy": [
+     "num_retries",
+     "per_try_timeout",
+     "retry_conditions"
+    ],
+    "path_matcher.route_rules.route_action.retry_policy.per_try_timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.url_rewrite": [
+     "host_rewrite",
+     "path_prefix_rewrite",
+     "path_template_rewrite",
+     "regex_rewrite"
+    ],
+    "path_matcher.route_rules.route_action.url_rewrite.regex_rewrite": [
+     "path_pattern",
+     "path_substitution"
+    ],
+    "path_matcher.route_rules.route_action.weighted_backend_services": [
+     "backend_service",
+     "header_action",
+     "weight"
+    ],
+    "path_matcher.route_rules.route_action.weighted_backend_services.header_action": [
+     "request_headers_to_add",
+     "request_headers_to_remove",
+     "response_headers_to_add",
+     "response_headers_to_remove"
+    ],
+    "path_matcher.route_rules.route_action.weighted_backend_services.header_action.request_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.route_rules.route_action.weighted_backend_services.header_action.response_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.route_rules.url_redirect": [
+     "host_redirect",
+     "https_redirect",
+     "path_redirect",
+     "prefix_redirect",
+     "redirect_response_code",
+     "strip_query"
+    ],
+    "test": [
+     "description",
+     "expected_output_url",
+     "expected_redirect_response_code",
+     "headers",
+     "host",
+     "path",
+     "service"
+    ],
+    "test.headers": [
+     "name",
+     "value"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "connection",
+    "count",
+    "creation_timestamp",
+    "default_custom_error_response_policy",
+    "default_route_action",
+    "default_service",
+    "default_url_redirect",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "fingerprint",
+    "for_each",
+    "header_action",
+    "host_rule",
+    "id",
+    "lifecycle",
+    "map_id",
+    "name",
+    "path_matcher",
+    "project",
+    "provider",
+    "provisioner",
+    "self_link",
+    "test",
+    "timeouts"
+   ]
+  },
+  "google_container_cluster": {
+   "force_new_nested": {
+    "cluster_autoscaling.auto_provisioning_defaults": [
+     "boot_disk_kms_key"
+    ],
+    "confidential_nodes": [
+     "confidential_instance_type",
+     "enabled"
+    ],
+    "ip_allocation_policy": [
+     "cluster_ipv4_cidr_block",
+     "cluster_secondary_range_name",
+     "pod_cidr_overprovision_config",
+     "services_ipv4_cidr_block",
+     "services_secondary_range_name"
+    ],
+    "master_auth": [
+     "client_certificate_config"
+    ],
+    "master_auth.client_certificate_config": [
+     "issue_client_certificate"
+    ],
+    "node_config": [
+     "advanced_machine_features",
+     "boot_disk_kms_key",
+     "enable_confidential_storage",
+     "ephemeral_storage_local_ssd_config",
+     "flex_start",
+     "local_nvme_ssd_block_config",
+     "local_ssd_count",
+     "local_ssd_encryption_mode",
+     "max_run_duration",
+     "metadata",
+     "min_cpu_platform",
+     "node_group",
+     "oauth_scopes",
+     "preemptible",
+     "reservation_affinity",
+     "sandbox_config",
+     "secondary_boot_disks",
+     "service_account",
+     "shielded_instance_config",
+     "sole_tenant_config",
+     "spot"
+    ],
+    "node_config.advanced_machine_features": [
+     "enable_nested_virtualization",
+     "threads_per_core"
+    ],
+    "node_config.confidential_nodes": [
+     "confidential_instance_type"
+    ],
+    "node_config.ephemeral_storage_local_ssd_config": [
+     "data_cache_count",
+     "local_ssd_count"
+    ],
+    "node_config.guest_accelerator": [
+     "count",
+     "gpu_partition_size",
+     "type"
+    ],
+    "node_config.local_nvme_ssd_block_config": [
+     "local_ssd_count"
+    ],
+    "node_config.reservation_affinity": [
+     "consume_reservation_type",
+     "key",
+     "values"
+    ],
+    "node_config.secondary_boot_disks": [
+     "disk_image",
+     "mode"
+    ],
+    "node_config.shielded_instance_config": [
+     "enable_integrity_monitoring",
+     "enable_secure_boot"
+    ],
+    "node_config.sole_tenant_config": [
+     "node_affinity"
+    ],
+    "node_config.sole_tenant_config.node_affinity": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "private_cluster_config": [
+     "master_ipv4_cidr_block",
+     "private_endpoint_subnetwork"
+    ],
+    "schedule_upgrade_config": [
+     "enabled"
+    ],
+    "user_managed_keys_config": [
+     "aggregation_ca",
+     "cluster_ca",
+     "etcd_api_ca",
+     "etcd_peer_ca"
+    ]
+   },
+   "force_new_top_level": [
+    "cluster_ipv4_cidr",
+    "confidential_nodes",
+    "datapath_provider",
+    "dataplane_optimization_mode",
+    "default_max_pods_per_node",
+    "description",
+    "enable_autopilot",
+    "enable_kubernetes_alpha",
+    "enable_tpu",
+    "initial_node_count",
+    "ip_allocation_policy",
+    "location",
+    "name",
+    "network",
+    "networking_mode",
+    "node_config",
+    "node_pool",
+    "project",
+    "schedule_upgrade_config",
+    "subnetwork"
+   ],
+   "nested_blocks": {
+    "addons_config": [
+     "agent_sandbox_config",
+     "cloudrun_config",
+     "config_connector_config",
+     "dns_cache_config",
+     "gce_persistent_disk_csi_driver_config",
+     "gcp_filestore_csi_driver_config",
+     "gcs_fuse_csi_driver_config",
+     "gke_backup_agent_config",
+     "high_scale_checkpointing_config",
+     "horizontal_pod_autoscaling",
+     "http_load_balancing",
+     "lustre_csi_driver_config",
+     "network_policy_config",
+     "node_readiness_config",
+     "parallelstore_csi_driver_config",
+     "pod_snapshot_config",
+     "ray_operator_config",
+     "slice_controller_config",
+     "slurm_operator_config",
+     "stateful_ha_config"
+    ],
+    "addons_config.agent_sandbox_config": [
+     "enabled"
+    ],
+    "addons_config.cloudrun_config": [
+     "disabled",
+     "load_balancer_type"
+    ],
+    "addons_config.config_connector_config": [
+     "enabled"
+    ],
+    "addons_config.dns_cache_config": [
+     "enabled"
+    ],
+    "addons_config.gce_persistent_disk_csi_driver_config": [
+     "enabled"
+    ],
+    "addons_config.gcp_filestore_csi_driver_config": [
+     "enabled"
+    ],
+    "addons_config.gcs_fuse_csi_driver_config": [
+     "enabled"
+    ],
+    "addons_config.gke_backup_agent_config": [
+     "enabled"
+    ],
+    "addons_config.high_scale_checkpointing_config": [
+     "enabled"
+    ],
+    "addons_config.horizontal_pod_autoscaling": [
+     "disabled"
+    ],
+    "addons_config.http_load_balancing": [
+     "disabled"
+    ],
+    "addons_config.lustre_csi_driver_config": [
+     "disable_multi_nic",
+     "enable_legacy_lustre_port",
+     "enabled"
+    ],
+    "addons_config.network_policy_config": [
+     "disabled"
+    ],
+    "addons_config.node_readiness_config": [
+     "enabled"
+    ],
+    "addons_config.parallelstore_csi_driver_config": [
+     "enabled"
+    ],
+    "addons_config.pod_snapshot_config": [
+     "enabled"
+    ],
+    "addons_config.ray_operator_config": [
+     "enabled",
+     "ray_cluster_logging_config",
+     "ray_cluster_monitoring_config"
+    ],
+    "addons_config.ray_operator_config.ray_cluster_logging_config": [
+     "enabled"
+    ],
+    "addons_config.ray_operator_config.ray_cluster_monitoring_config": [
+     "enabled"
+    ],
+    "addons_config.slice_controller_config": [
+     "enabled"
+    ],
+    "addons_config.slurm_operator_config": [
+     "enabled"
+    ],
+    "addons_config.stateful_ha_config": [
+     "enabled"
+    ],
+    "anonymous_authentication_config": [
+     "mode"
+    ],
+    "authenticator_groups_config": [
+     "security_group"
+    ],
+    "autopilot_cluster_policy_config": [
+     "no_standard_node_pools",
+     "no_system_impersonation",
+     "no_system_mutation",
+     "no_unsafe_webhooks"
+    ],
+    "binary_authorization": [
+     "enabled",
+     "evaluation_mode"
+    ],
+    "cluster_autoscaling": [
+     "auto_provisioning_defaults",
+     "auto_provisioning_locations",
+     "autoscaling_profile",
+     "default_compute_class_enabled",
+     "enabled",
+     "resource_limits"
+    ],
+    "cluster_autoscaling.auto_provisioning_defaults": [
+     "boot_disk_kms_key",
+     "disk_size",
+     "disk_type",
+     "image_type",
+     "management",
+     "min_cpu_platform",
+     "oauth_scopes",
+     "service_account",
+     "shielded_instance_config",
+     "upgrade_settings"
+    ],
+    "cluster_autoscaling.auto_provisioning_defaults.management": [
+     "auto_repair",
+     "auto_upgrade",
+     "upgrade_options"
+    ],
+    "cluster_autoscaling.auto_provisioning_defaults.management.upgrade_options": [
+     "auto_upgrade_start_time",
+     "description"
+    ],
+    "cluster_autoscaling.auto_provisioning_defaults.shielded_instance_config": [
+     "enable_integrity_monitoring",
+     "enable_secure_boot"
+    ],
+    "cluster_autoscaling.auto_provisioning_defaults.upgrade_settings": [
+     "blue_green_settings",
+     "max_surge",
+     "max_unavailable",
+     "strategy"
+    ],
+    "cluster_autoscaling.auto_provisioning_defaults.upgrade_settings.blue_green_settings": [
+     "node_pool_soak_duration",
+     "standard_rollout_policy"
+    ],
+    "cluster_autoscaling.auto_provisioning_defaults.upgrade_settings.blue_green_settings.standard_rollout_policy": [
+     "batch_node_count",
+     "batch_percentage",
+     "batch_soak_duration"
+    ],
+    "cluster_autoscaling.resource_limits": [
+     "maximum",
+     "minimum",
+     "resource_type"
+    ],
+    "confidential_nodes": [
+     "confidential_instance_type",
+     "enabled"
+    ],
+    "control_plane_endpoints_config": [
+     "dns_endpoint_config",
+     "ip_endpoints_config"
+    ],
+    "control_plane_endpoints_config.dns_endpoint_config": [
+     "allow_external_traffic",
+     "enable_k8s_certs_via_dns",
+     "enable_k8s_tokens_via_dns",
+     "endpoint"
+    ],
+    "control_plane_endpoints_config.ip_endpoints_config": [
+     "enabled"
+    ],
+    "cost_management_config": [
+     "enabled"
+    ],
+    "database_encryption": [
+     "key_name",
+     "state"
+    ],
+    "default_snat_status": [
+     "disabled"
+    ],
+    "dns_config": [
+     "additive_vpc_scope_dns_domain",
+     "cluster_dns",
+     "cluster_dns_domain",
+     "cluster_dns_scope"
+    ],
+    "enable_k8s_beta_apis": [
+     "enabled_apis"
+    ],
+    "enterprise_config": [
+     "cluster_tier",
+     "desired_tier"
+    ],
+    "fleet": [
+     "membership",
+     "membership_id",
+     "membership_location",
+     "membership_type",
+     "pre_registered",
+     "project"
+    ],
+    "gateway_api_config": [
+     "channel"
+    ],
+    "gke_auto_upgrade_config": [
+     "patch_mode"
+    ],
+    "identity_service_config": [
+     "enabled"
+    ],
+    "ip_allocation_policy": [
+     "additional_ip_ranges_config",
+     "additional_pod_ranges_config",
+     "auto_ipam_config",
+     "cluster_ipv4_cidr_block",
+     "cluster_secondary_range_name",
+     "network_tier_config",
+     "pod_cidr_overprovision_config",
+     "services_ipv4_cidr_block",
+     "services_secondary_range_name",
+     "stack_type"
+    ],
+    "ip_allocation_policy.additional_ip_ranges_config": [
+     "pod_ipv4_range_names",
+     "status",
+     "subnetwork"
+    ],
+    "ip_allocation_policy.additional_pod_ranges_config": [
+     "pod_range_names"
+    ],
+    "ip_allocation_policy.auto_ipam_config": [
+     "enabled"
+    ],
+    "ip_allocation_policy.network_tier_config": [
+     "network_tier"
+    ],
+    "ip_allocation_policy.pod_cidr_overprovision_config": [
+     "disabled"
+    ],
+    "logging_config": [
+     "enable_components"
+    ],
+    "maintenance_policy": [
+     "daily_maintenance_window",
+     "disruption_budget",
+     "maintenance_exclusion",
+     "recurring_maintenance_window",
+     "recurring_window"
+    ],
+    "maintenance_policy.daily_maintenance_window": [
+     "duration",
+     "start_time"
+    ],
+    "maintenance_policy.disruption_budget": [
+     "last_disruption_time",
+     "last_minor_version_disruption_time",
+     "minor_version_disruption_interval",
+     "patch_version_disruption_interval"
+    ],
+    "maintenance_policy.maintenance_exclusion": [
+     "end_time",
+     "exclusion_name",
+     "exclusion_options",
+     "start_time"
+    ],
+    "maintenance_policy.maintenance_exclusion.exclusion_options": [
+     "end_time_behavior",
+     "scope"
+    ],
+    "maintenance_policy.recurring_maintenance_window": [
+     "delay_until",
+     "recurrence",
+     "window_duration",
+     "window_start_time"
+    ],
+    "maintenance_policy.recurring_maintenance_window.delay_until": [
+     "day",
+     "month",
+     "year"
+    ],
+    "maintenance_policy.recurring_maintenance_window.window_start_time": [
+     "hours",
+     "minutes",
+     "seconds"
+    ],
+    "maintenance_policy.recurring_window": [
+     "end_time",
+     "recurrence",
+     "start_time"
+    ],
+    "managed_opentelemetry_config": [
+     "scope"
+    ],
+    "master_auth": [
+     "client_certificate",
+     "client_certificate_config",
+     "client_key",
+     "cluster_ca_certificate"
+    ],
+    "master_auth.client_certificate_config": [
+     "issue_client_certificate"
+    ],
+    "master_authorized_networks_config": [
+     "cidr_blocks",
+     "gcp_public_cidrs_access_enabled",
+     "private_endpoint_enforcement_enabled"
+    ],
+    "master_authorized_networks_config.cidr_blocks": [
+     "cidr_block",
+     "display_name"
+    ],
+    "mesh_certificates": [
+     "enable_certificates"
+    ],
+    "monitoring_config": [
+     "advanced_datapath_observability_config",
+     "enable_components",
+     "managed_prometheus"
+    ],
+    "monitoring_config.advanced_datapath_observability_config": [
+     "enable_metrics",
+     "enable_relay"
+    ],
+    "monitoring_config.managed_prometheus": [
+     "auto_monitoring_config",
+     "enabled"
+    ],
+    "monitoring_config.managed_prometheus.auto_monitoring_config": [
+     "scope"
+    ],
+    "network_performance_config": [
+     "total_egress_bandwidth_tier"
+    ],
+    "network_policy": [
+     "enabled",
+     "provider"
+    ],
+    "node_config": [
+     "advanced_machine_features",
+     "boot_disk",
+     "boot_disk_kms_key",
+     "confidential_nodes",
+     "containerd_config",
+     "disk_size_gb",
+     "disk_type",
+     "effective_taints",
+     "enable_confidential_storage",
+     "ephemeral_storage_local_ssd_config",
+     "fast_socket",
+     "flex_start",
+     "gcfs_config",
+     "gpudirect_strategy",
+     "guest_accelerator",
+     "gvnic",
+     "image_type",
+     "kubelet_config",
+     "labels",
+     "linux_node_config",
+     "local_nvme_ssd_block_config",
+     "local_ssd_count",
+     "local_ssd_encryption_mode",
+     "logging_variant",
+     "machine_type",
+     "max_run_duration",
+     "metadata",
+     "min_cpu_platform",
+     "node_group",
+     "node_image_config",
+     "oauth_scopes",
+     "preemptible",
+     "reservation_affinity",
+     "resource_labels",
+     "resource_manager_tags",
+     "sandbox_config",
+     "secondary_boot_disks",
+     "service_account",
+     "shielded_instance_config",
+     "sole_tenant_config",
+     "spot",
+     "storage_pools",
+     "tags",
+     "taint",
+     "taint_config",
+     "windows_node_config",
+     "workload_metadata_config"
+    ],
+    "node_config.advanced_machine_features": [
+     "enable_nested_virtualization",
+     "performance_monitoring_unit",
+     "threads_per_core"
+    ],
+    "node_config.boot_disk": [
+     "disk_type",
+     "provisioned_iops",
+     "provisioned_throughput",
+     "size_gb"
+    ],
+    "node_config.confidential_nodes": [
+     "confidential_instance_type",
+     "enabled"
+    ],
+    "node_config.containerd_config": [
+     "private_registry_access_config",
+     "registry_hosts",
+     "writable_cgroups"
+    ],
+    "node_config.containerd_config.private_registry_access_config": [
+     "certificate_authority_domain_config",
+     "enabled"
+    ],
+    "node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config": [
+     "fqdns",
+     "gcp_secret_manager_certificate_config"
+    ],
+    "node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config.gcp_secret_manager_certificate_config": [
+     "secret_uri"
+    ],
+    "node_config.containerd_config.registry_hosts": [
+     "hosts",
+     "server"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts": [
+     "ca",
+     "capabilities",
+     "client",
+     "dial_timeout",
+     "header",
+     "host",
+     "override_path"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.ca": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.client": [
+     "cert",
+     "key"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.client.cert": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.client.key": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.header": [
+     "key",
+     "value"
+    ],
+    "node_config.containerd_config.writable_cgroups": [
+     "enabled"
+    ],
+    "node_config.effective_taints": [
+     "effect",
+     "key",
+     "value"
+    ],
+    "node_config.ephemeral_storage_local_ssd_config": [
+     "data_cache_count",
+     "local_ssd_count"
+    ],
+    "node_config.fast_socket": [
+     "enabled"
+    ],
+    "node_config.gcfs_config": [
+     "enabled"
+    ],
+    "node_config.guest_accelerator": [
+     "count",
+     "gpu_driver_installation_config",
+     "gpu_partition_size",
+     "gpu_sharing_config",
+     "type"
+    ],
+    "node_config.guest_accelerator.gpu_driver_installation_config": [
+     "gpu_driver_version"
+    ],
+    "node_config.guest_accelerator.gpu_sharing_config": [
+     "gpu_sharing_strategy",
+     "max_shared_clients_per_gpu"
+    ],
+    "node_config.gvnic": [
+     "enabled"
+    ],
+    "node_config.kubelet_config": [
+     "allowed_unsafe_sysctls",
+     "container_log_max_files",
+     "container_log_max_size",
+     "cpu_cfs_quota",
+     "cpu_cfs_quota_period",
+     "cpu_manager_policy",
+     "crash_loop_back_off",
+     "eviction_max_pod_grace_period_seconds",
+     "eviction_minimum_reclaim",
+     "eviction_soft",
+     "eviction_soft_grace_period",
+     "image_gc_high_threshold_percent",
+     "image_gc_low_threshold_percent",
+     "image_maximum_gc_age",
+     "image_minimum_gc_age",
+     "insecure_kubelet_readonly_port_enabled",
+     "max_parallel_image_pulls",
+     "memory_manager",
+     "pod_pids_limit",
+     "shutdown_grace_period_critical_pods_seconds",
+     "shutdown_grace_period_seconds",
+     "single_process_oom_kill",
+     "topology_manager"
+    ],
+    "node_config.kubelet_config.crash_loop_back_off": [
+     "max_container_restart_period"
+    ],
+    "node_config.kubelet_config.eviction_minimum_reclaim": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_config.kubelet_config.eviction_soft": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_config.kubelet_config.eviction_soft_grace_period": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_config.kubelet_config.memory_manager": [
+     "policy"
+    ],
+    "node_config.kubelet_config.topology_manager": [
+     "policy",
+     "scope"
+    ],
+    "node_config.linux_node_config": [
+     "accurate_time_config",
+     "cgroup_mode",
+     "custom_node_init",
+     "hugepages_config",
+     "node_kernel_module_loading",
+     "swap_config",
+     "sysctls",
+     "transparent_hugepage_defrag",
+     "transparent_hugepage_enabled"
+    ],
+    "node_config.linux_node_config.accurate_time_config": [
+     "enable_ptp_kvm_time_sync"
+    ],
+    "node_config.linux_node_config.custom_node_init": [
+     "init_script"
+    ],
+    "node_config.linux_node_config.custom_node_init.init_script": [
+     "gcp_secret_manager_secret_uri",
+     "gcs_generation",
+     "gcs_uri"
+    ],
+    "node_config.linux_node_config.hugepages_config": [
+     "hugepage_size_1g",
+     "hugepage_size_2m"
+    ],
+    "node_config.linux_node_config.node_kernel_module_loading": [
+     "policy"
+    ],
+    "node_config.linux_node_config.swap_config": [
+     "boot_disk_profile",
+     "dedicated_local_ssd_profile",
+     "enabled",
+     "encryption_config",
+     "ephemeral_local_ssd_profile"
+    ],
+    "node_config.linux_node_config.swap_config.boot_disk_profile": [
+     "swap_size_gib",
+     "swap_size_percent"
+    ],
+    "node_config.linux_node_config.swap_config.dedicated_local_ssd_profile": [
+     "disk_count"
+    ],
+    "node_config.linux_node_config.swap_config.encryption_config": [
+     "disabled"
+    ],
+    "node_config.linux_node_config.swap_config.ephemeral_local_ssd_profile": [
+     "swap_size_gib",
+     "swap_size_percent"
+    ],
+    "node_config.local_nvme_ssd_block_config": [
+     "local_ssd_count"
+    ],
+    "node_config.node_image_config": [
+     "image",
+     "image_project"
+    ],
+    "node_config.reservation_affinity": [
+     "consume_reservation_type",
+     "key",
+     "values"
+    ],
+    "node_config.sandbox_config": [
+     "type"
+    ],
+    "node_config.secondary_boot_disks": [
+     "disk_image",
+     "mode"
+    ],
+    "node_config.shielded_instance_config": [
+     "enable_integrity_monitoring",
+     "enable_secure_boot"
+    ],
+    "node_config.sole_tenant_config": [
+     "min_node_cpus",
+     "node_affinity"
+    ],
+    "node_config.sole_tenant_config.node_affinity": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "node_config.taint": [
+     "effect",
+     "key",
+     "value"
+    ],
+    "node_config.taint_config": [
+     "architecture_taint_behavior"
+    ],
+    "node_config.windows_node_config": [
+     "osversion"
+    ],
+    "node_config.workload_metadata_config": [
+     "mode"
+    ],
+    "node_creation_config": [
+     "node_creation_mode"
+    ],
+    "node_pool": [
+     "autoscaling",
+     "best_effort_provisioning",
+     "ignore_node_count_changes",
+     "initial_node_count",
+     "instance_group_urls",
+     "maintenance_policy",
+     "managed_instance_group_urls",
+     "management",
+     "max_pods_per_node",
+     "name",
+     "name_prefix",
+     "network_config",
+     "node_config",
+     "node_count",
+     "node_drain_config",
+     "node_locations",
+     "placement_policy",
+     "queued_provisioning",
+     "upgrade_settings",
+     "version"
+    ],
+    "node_pool.autoscaling": [
+     "location_policy",
+     "max_node_count",
+     "min_node_count",
+     "total_max_node_count",
+     "total_min_node_count"
+    ],
+    "node_pool.best_effort_provisioning": [
+     "enabled",
+     "min_provision_nodes"
+    ],
+    "node_pool.maintenance_policy": [
+     "exclusion_until_end_of_support"
+    ],
+    "node_pool.maintenance_policy.exclusion_until_end_of_support": [
+     "enabled",
+     "end_time",
+     "start_time"
+    ],
+    "node_pool.management": [
+     "auto_repair",
+     "auto_upgrade"
+    ],
+    "node_pool.network_config": [
+     "accelerator_network_profile",
+     "additional_node_network_configs",
+     "additional_pod_network_configs",
+     "create_pod_range",
+     "enable_private_nodes",
+     "network_performance_config",
+     "pod_cidr_overprovision_config",
+     "pod_ipv4_cidr_block",
+     "pod_range",
+     "subnetwork"
+    ],
+    "node_pool.network_config.additional_node_network_configs": [
+     "network",
+     "subnetwork"
+    ],
+    "node_pool.network_config.additional_pod_network_configs": [
+     "max_pods_per_node",
+     "secondary_pod_range",
+     "subnetwork"
+    ],
+    "node_pool.network_config.network_performance_config": [
+     "total_egress_bandwidth_tier"
+    ],
+    "node_pool.network_config.pod_cidr_overprovision_config": [
+     "disabled"
+    ],
+    "node_pool.node_config": [
+     "advanced_machine_features",
+     "boot_disk",
+     "boot_disk_kms_key",
+     "confidential_nodes",
+     "containerd_config",
+     "disk_size_gb",
+     "disk_type",
+     "effective_taints",
+     "enable_confidential_storage",
+     "ephemeral_storage_local_ssd_config",
+     "fast_socket",
+     "flex_start",
+     "gcfs_config",
+     "gpudirect_strategy",
+     "guest_accelerator",
+     "gvnic",
+     "image_type",
+     "kubelet_config",
+     "labels",
+     "linux_node_config",
+     "local_nvme_ssd_block_config",
+     "local_ssd_count",
+     "local_ssd_encryption_mode",
+     "logging_variant",
+     "machine_type",
+     "max_run_duration",
+     "metadata",
+     "min_cpu_platform",
+     "node_group",
+     "node_image_config",
+     "oauth_scopes",
+     "preemptible",
+     "reservation_affinity",
+     "resource_labels",
+     "resource_manager_tags",
+     "sandbox_config",
+     "secondary_boot_disks",
+     "service_account",
+     "shielded_instance_config",
+     "sole_tenant_config",
+     "spot",
+     "storage_pools",
+     "tags",
+     "taint",
+     "taint_config",
+     "windows_node_config",
+     "workload_metadata_config"
+    ],
+    "node_pool.node_config.advanced_machine_features": [
+     "enable_nested_virtualization",
+     "performance_monitoring_unit",
+     "threads_per_core"
+    ],
+    "node_pool.node_config.boot_disk": [
+     "disk_type",
+     "provisioned_iops",
+     "provisioned_throughput",
+     "size_gb"
+    ],
+    "node_pool.node_config.confidential_nodes": [
+     "confidential_instance_type",
+     "enabled"
+    ],
+    "node_pool.node_config.containerd_config": [
+     "private_registry_access_config",
+     "registry_hosts",
+     "writable_cgroups"
+    ],
+    "node_pool.node_config.containerd_config.private_registry_access_config": [
+     "certificate_authority_domain_config",
+     "enabled"
+    ],
+    "node_pool.node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config": [
+     "fqdns",
+     "gcp_secret_manager_certificate_config"
+    ],
+    "node_pool.node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config.gcp_secret_manager_certificate_config": [
+     "secret_uri"
+    ],
+    "node_pool.node_config.containerd_config.registry_hosts": [
+     "hosts",
+     "server"
+    ],
+    "node_pool.node_config.containerd_config.registry_hosts.hosts": [
+     "ca",
+     "capabilities",
+     "client",
+     "dial_timeout",
+     "header",
+     "host",
+     "override_path"
+    ],
+    "node_pool.node_config.containerd_config.registry_hosts.hosts.ca": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_pool.node_config.containerd_config.registry_hosts.hosts.client": [
+     "cert",
+     "key"
+    ],
+    "node_pool.node_config.containerd_config.registry_hosts.hosts.client.cert": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_pool.node_config.containerd_config.registry_hosts.hosts.client.key": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_pool.node_config.containerd_config.registry_hosts.hosts.header": [
+     "key",
+     "value"
+    ],
+    "node_pool.node_config.containerd_config.writable_cgroups": [
+     "enabled"
+    ],
+    "node_pool.node_config.effective_taints": [
+     "effect",
+     "key",
+     "value"
+    ],
+    "node_pool.node_config.ephemeral_storage_local_ssd_config": [
+     "data_cache_count",
+     "local_ssd_count"
+    ],
+    "node_pool.node_config.fast_socket": [
+     "enabled"
+    ],
+    "node_pool.node_config.gcfs_config": [
+     "enabled"
+    ],
+    "node_pool.node_config.guest_accelerator": [
+     "count",
+     "gpu_driver_installation_config",
+     "gpu_partition_size",
+     "gpu_sharing_config",
+     "type"
+    ],
+    "node_pool.node_config.guest_accelerator.gpu_driver_installation_config": [
+     "gpu_driver_version"
+    ],
+    "node_pool.node_config.guest_accelerator.gpu_sharing_config": [
+     "gpu_sharing_strategy",
+     "max_shared_clients_per_gpu"
+    ],
+    "node_pool.node_config.gvnic": [
+     "enabled"
+    ],
+    "node_pool.node_config.kubelet_config": [
+     "allowed_unsafe_sysctls",
+     "container_log_max_files",
+     "container_log_max_size",
+     "cpu_cfs_quota",
+     "cpu_cfs_quota_period",
+     "cpu_manager_policy",
+     "crash_loop_back_off",
+     "eviction_max_pod_grace_period_seconds",
+     "eviction_minimum_reclaim",
+     "eviction_soft",
+     "eviction_soft_grace_period",
+     "image_gc_high_threshold_percent",
+     "image_gc_low_threshold_percent",
+     "image_maximum_gc_age",
+     "image_minimum_gc_age",
+     "insecure_kubelet_readonly_port_enabled",
+     "max_parallel_image_pulls",
+     "memory_manager",
+     "pod_pids_limit",
+     "shutdown_grace_period_critical_pods_seconds",
+     "shutdown_grace_period_seconds",
+     "single_process_oom_kill",
+     "topology_manager"
+    ],
+    "node_pool.node_config.kubelet_config.crash_loop_back_off": [
+     "max_container_restart_period"
+    ],
+    "node_pool.node_config.kubelet_config.eviction_minimum_reclaim": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_pool.node_config.kubelet_config.eviction_soft": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_pool.node_config.kubelet_config.eviction_soft_grace_period": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_pool.node_config.kubelet_config.memory_manager": [
+     "policy"
+    ],
+    "node_pool.node_config.kubelet_config.topology_manager": [
+     "policy",
+     "scope"
+    ],
+    "node_pool.node_config.linux_node_config": [
+     "accurate_time_config",
+     "cgroup_mode",
+     "custom_node_init",
+     "hugepages_config",
+     "node_kernel_module_loading",
+     "swap_config",
+     "sysctls",
+     "transparent_hugepage_defrag",
+     "transparent_hugepage_enabled"
+    ],
+    "node_pool.node_config.linux_node_config.accurate_time_config": [
+     "enable_ptp_kvm_time_sync"
+    ],
+    "node_pool.node_config.linux_node_config.custom_node_init": [
+     "init_script"
+    ],
+    "node_pool.node_config.linux_node_config.custom_node_init.init_script": [
+     "gcp_secret_manager_secret_uri",
+     "gcs_generation",
+     "gcs_uri"
+    ],
+    "node_pool.node_config.linux_node_config.hugepages_config": [
+     "hugepage_size_1g",
+     "hugepage_size_2m"
+    ],
+    "node_pool.node_config.linux_node_config.node_kernel_module_loading": [
+     "policy"
+    ],
+    "node_pool.node_config.linux_node_config.swap_config": [
+     "boot_disk_profile",
+     "dedicated_local_ssd_profile",
+     "enabled",
+     "encryption_config",
+     "ephemeral_local_ssd_profile"
+    ],
+    "node_pool.node_config.linux_node_config.swap_config.boot_disk_profile": [
+     "swap_size_gib",
+     "swap_size_percent"
+    ],
+    "node_pool.node_config.linux_node_config.swap_config.dedicated_local_ssd_profile": [
+     "disk_count"
+    ],
+    "node_pool.node_config.linux_node_config.swap_config.encryption_config": [
+     "disabled"
+    ],
+    "node_pool.node_config.linux_node_config.swap_config.ephemeral_local_ssd_profile": [
+     "swap_size_gib",
+     "swap_size_percent"
+    ],
+    "node_pool.node_config.local_nvme_ssd_block_config": [
+     "local_ssd_count"
+    ],
+    "node_pool.node_config.node_image_config": [
+     "image",
+     "image_project"
+    ],
+    "node_pool.node_config.reservation_affinity": [
+     "consume_reservation_type",
+     "key",
+     "values"
+    ],
+    "node_pool.node_config.sandbox_config": [
+     "type"
+    ],
+    "node_pool.node_config.secondary_boot_disks": [
+     "disk_image",
+     "mode"
+    ],
+    "node_pool.node_config.shielded_instance_config": [
+     "enable_integrity_monitoring",
+     "enable_secure_boot"
+    ],
+    "node_pool.node_config.sole_tenant_config": [
+     "min_node_cpus",
+     "node_affinity"
+    ],
+    "node_pool.node_config.sole_tenant_config.node_affinity": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "node_pool.node_config.taint": [
+     "effect",
+     "key",
+     "value"
+    ],
+    "node_pool.node_config.taint_config": [
+     "architecture_taint_behavior"
+    ],
+    "node_pool.node_config.windows_node_config": [
+     "osversion"
+    ],
+    "node_pool.node_config.workload_metadata_config": [
+     "mode"
+    ],
+    "node_pool.node_drain_config": [
+     "grace_termination_duration",
+     "pdb_timeout_duration",
+     "respect_pdb_during_node_pool_deletion"
+    ],
+    "node_pool.placement_policy": [
+     "policy_name",
+     "tpu_topology",
+     "type"
+    ],
+    "node_pool.queued_provisioning": [
+     "enabled"
+    ],
+    "node_pool.upgrade_settings": [
+     "blue_green_settings",
+     "max_surge",
+     "max_unavailable",
+     "strategy"
+    ],
+    "node_pool.upgrade_settings.blue_green_settings": [
+     "node_pool_soak_duration",
+     "standard_rollout_policy"
+    ],
+    "node_pool.upgrade_settings.blue_green_settings.standard_rollout_policy": [
+     "batch_node_count",
+     "batch_percentage",
+     "batch_soak_duration"
+    ],
+    "node_pool_auto_config": [
+     "linux_node_config",
+     "network_tags",
+     "node_kubelet_config",
+     "resource_manager_tags"
+    ],
+    "node_pool_auto_config.linux_node_config": [
+     "cgroup_mode",
+     "node_kernel_module_loading"
+    ],
+    "node_pool_auto_config.linux_node_config.node_kernel_module_loading": [
+     "policy"
+    ],
+    "node_pool_auto_config.network_tags": [
+     "tags"
+    ],
+    "node_pool_auto_config.node_kubelet_config": [
+     "insecure_kubelet_readonly_port_enabled"
+    ],
+    "node_pool_defaults": [
+     "node_config_defaults"
+    ],
+    "node_pool_defaults.node_config_defaults": [
+     "containerd_config",
+     "gcfs_config",
+     "insecure_kubelet_readonly_port_enabled",
+     "logging_variant"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config": [
+     "private_registry_access_config",
+     "registry_hosts",
+     "writable_cgroups"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.private_registry_access_config": [
+     "certificate_authority_domain_config",
+     "enabled"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.private_registry_access_config.certificate_authority_domain_config": [
+     "fqdns",
+     "gcp_secret_manager_certificate_config"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.private_registry_access_config.certificate_authority_domain_config.gcp_secret_manager_certificate_config": [
+     "secret_uri"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts": [
+     "hosts",
+     "server"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts": [
+     "ca",
+     "capabilities",
+     "client",
+     "dial_timeout",
+     "header",
+     "host",
+     "override_path"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts.ca": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts.client": [
+     "cert",
+     "key"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts.client.cert": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts.client.key": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts.header": [
+     "key",
+     "value"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.writable_cgroups": [
+     "enabled"
+    ],
+    "node_pool_defaults.node_config_defaults.gcfs_config": [
+     "enabled"
+    ],
+    "notification_config": [
+     "pubsub"
+    ],
+    "notification_config.pubsub": [
+     "enabled",
+     "filter",
+     "topic"
+    ],
+    "notification_config.pubsub.filter": [
+     "event_type"
+    ],
+    "pod_autoscaling": [
+     "hpa_profile"
+    ],
+    "private_cluster_config": [
+     "enable_private_endpoint",
+     "enable_private_nodes",
+     "master_global_access_config",
+     "master_ipv4_cidr_block",
+     "peering_name",
+     "private_endpoint",
+     "private_endpoint_subnetwork",
+     "public_endpoint"
+    ],
+    "private_cluster_config.master_global_access_config": [
+     "enabled"
+    ],
+    "rbac_binding_config": [
+     "enable_insecure_binding_system_authenticated",
+     "enable_insecure_binding_system_unauthenticated"
+    ],
+    "release_channel": [
+     "channel"
+    ],
+    "resource_usage_export_config": [
+     "bigquery_destination",
+     "enable_network_egress_metering",
+     "enable_resource_consumption_metering"
+    ],
+    "resource_usage_export_config.bigquery_destination": [
+     "dataset_id"
+    ],
+    "rollback_safe_upgrade": [
+     "control_plane_soak_duration"
+    ],
+    "schedule_upgrade_config": [
+     "enabled"
+    ],
+    "secret_manager_config": [
+     "enabled",
+     "rotation_config"
+    ],
+    "secret_manager_config.rotation_config": [
+     "enabled",
+     "rotation_interval"
+    ],
+    "secret_sync_config": [
+     "enabled",
+     "rotation_config"
+    ],
+    "secret_sync_config.rotation_config": [
+     "enabled",
+     "rotation_interval"
+    ],
+    "security_posture_config": [
+     "mode",
+     "vulnerability_mode"
+    ],
+    "service_external_ips_config": [
+     "enabled"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ],
+    "user_managed_keys_config": [
+     "aggregation_ca",
+     "cluster_ca",
+     "control_plane_disk_encryption_key",
+     "control_plane_disk_encryption_key_versions",
+     "etcd_api_ca",
+     "etcd_peer_ca",
+     "gkeops_etcd_backup_encryption_key",
+     "service_account_signing_keys",
+     "service_account_verification_keys"
+    ],
+    "vertical_pod_autoscaling": [
+     "enabled"
+    ],
+    "workload_identity_config": [
+     "workload_pool"
+    ]
+   },
+   "top_level": [
+    "addons_config",
+    "allow_net_admin",
+    "anonymous_authentication_config",
+    "authenticator_groups_config",
+    "autopilot_cluster_policy_config",
+    "autopilot_privileged_admission",
+    "binary_authorization",
+    "cluster_autoscaling",
+    "cluster_ipv4_cidr",
+    "confidential_nodes",
+    "connection",
+    "control_plane_endpoints_config",
+    "cost_management_config",
+    "count",
+    "database_encryption",
+    "datapath_provider",
+    "dataplane_optimization_mode",
+    "default_max_pods_per_node",
+    "default_snat_status",
+    "deletion_policy",
+    "deletion_protection",
+    "depends_on",
+    "description",
+    "desired_emulated_version",
+    "disable_l4_lb_firewall_reconciliation",
+    "dns_config",
+    "dynamic",
+    "effective_labels",
+    "emulated_version",
+    "enable_autopilot",
+    "enable_cilium_clusterwide_network_policy",
+    "enable_fqdn_network_policy",
+    "enable_intranode_visibility",
+    "enable_k8s_beta_apis",
+    "enable_kubernetes_alpha",
+    "enable_l4_ilb_subsetting",
+    "enable_legacy_abac",
+    "enable_multi_networking",
+    "enable_shielded_nodes",
+    "enable_tpu",
+    "endpoint",
+    "enterprise_config",
+    "fleet",
+    "for_each",
+    "gateway_api_config",
+    "gke_auto_upgrade_config",
+    "id",
+    "identity_service_config",
+    "ignore_node_count_changes",
+    "in_transit_encryption_config",
+    "initial_node_count",
+    "ip_allocation_policy",
+    "label_fingerprint",
+    "lifecycle",
+    "location",
+    "logging_config",
+    "logging_service",
+    "maintenance_policy",
+    "managed_opentelemetry_config",
+    "master_auth",
+    "master_authorized_networks_config",
+    "master_version",
+    "mesh_certificates",
+    "min_master_version",
+    "monitoring_config",
+    "monitoring_service",
+    "name",
+    "network",
+    "network_performance_config",
+    "network_policy",
+    "networking_mode",
+    "node_config",
+    "node_creation_config",
+    "node_locations",
+    "node_pool",
+    "node_pool_auto_config",
+    "node_pool_defaults",
+    "node_version",
+    "notification_config",
+    "operation",
+    "pod_autoscaling",
+    "private_cluster_config",
+    "private_ipv6_google_access",
+    "project",
+    "provider",
+    "provisioner",
+    "rbac_binding_config",
+    "release_channel",
+    "remove_default_node_pool",
+    "resource_labels",
+    "resource_usage_export_config",
+    "rollback_safe_upgrade",
+    "schedule_upgrade_config",
+    "secret_manager_config",
+    "secret_sync_config",
+    "security_posture_config",
+    "self_link",
+    "service_external_ips_config",
+    "services_ipv4_cidr",
+    "skip_node_pool_refresh",
+    "subnetwork",
+    "terraform_labels",
+    "timeouts",
+    "tpu_ipv4_cidr_block",
+    "user_managed_keys_config",
+    "vertical_pod_autoscaling",
+    "workload_identity_config"
+   ]
+  },
+  "google_container_node_pool": {
+   "force_new_nested": {
+    "best_effort_provisioning": [
+     "enabled",
+     "min_provision_nodes"
+    ],
+    "network_config": [
+     "accelerator_network_profile",
+     "additional_node_network_configs",
+     "additional_pod_network_configs",
+     "create_pod_range",
+     "pod_cidr_overprovision_config",
+     "pod_ipv4_cidr_block",
+     "pod_range",
+     "subnetwork"
+    ],
+    "network_config.additional_node_network_configs": [
+     "network",
+     "subnetwork"
+    ],
+    "network_config.additional_pod_network_configs": [
+     "max_pods_per_node",
+     "secondary_pod_range",
+     "subnetwork"
+    ],
+    "node_config": [
+     "advanced_machine_features",
+     "boot_disk_kms_key",
+     "enable_confidential_storage",
+     "ephemeral_storage_local_ssd_config",
+     "flex_start",
+     "local_nvme_ssd_block_config",
+     "local_ssd_count",
+     "local_ssd_encryption_mode",
+     "max_run_duration",
+     "metadata",
+     "min_cpu_platform",
+     "node_group",
+     "oauth_scopes",
+     "preemptible",
+     "reservation_affinity",
+     "sandbox_config",
+     "secondary_boot_disks",
+     "service_account",
+     "shielded_instance_config",
+     "sole_tenant_config",
+     "spot"
+    ],
+    "node_config.advanced_machine_features": [
+     "enable_nested_virtualization",
+     "threads_per_core"
+    ],
+    "node_config.confidential_nodes": [
+     "confidential_instance_type"
+    ],
+    "node_config.ephemeral_storage_local_ssd_config": [
+     "data_cache_count",
+     "local_ssd_count"
+    ],
+    "node_config.guest_accelerator": [
+     "count",
+     "gpu_partition_size",
+     "type"
+    ],
+    "node_config.local_nvme_ssd_block_config": [
+     "local_ssd_count"
+    ],
+    "node_config.reservation_affinity": [
+     "consume_reservation_type",
+     "key",
+     "values"
+    ],
+    "node_config.secondary_boot_disks": [
+     "disk_image",
+     "mode"
+    ],
+    "node_config.shielded_instance_config": [
+     "enable_integrity_monitoring",
+     "enable_secure_boot"
+    ],
+    "node_config.sole_tenant_config": [
+     "node_affinity"
+    ],
+    "node_config.sole_tenant_config.node_affinity": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "placement_policy": [
+     "policy_name"
+    ],
+    "queued_provisioning": [
+     "enabled"
+    ]
+   },
+   "force_new_top_level": [
+    "best_effort_provisioning",
+    "cluster",
+    "initial_node_count",
+    "location",
+    "max_pods_per_node",
+    "name",
+    "name_prefix",
+    "node_config",
+    "placement_policy",
+    "project",
+    "queued_provisioning"
+   ],
+   "nested_blocks": {
+    "autoscaling": [
+     "location_policy",
+     "max_node_count",
+     "min_node_count",
+     "total_max_node_count",
+     "total_min_node_count"
+    ],
+    "best_effort_provisioning": [
+     "enabled",
+     "min_provision_nodes"
+    ],
+    "maintenance_policy": [
+     "exclusion_until_end_of_support"
+    ],
+    "maintenance_policy.exclusion_until_end_of_support": [
+     "enabled",
+     "end_time",
+     "start_time"
+    ],
+    "management": [
+     "auto_repair",
+     "auto_upgrade"
+    ],
+    "network_config": [
+     "accelerator_network_profile",
+     "additional_node_network_configs",
+     "additional_pod_network_configs",
+     "create_pod_range",
+     "enable_private_nodes",
+     "network_performance_config",
+     "pod_cidr_overprovision_config",
+     "pod_ipv4_cidr_block",
+     "pod_range",
+     "subnetwork"
+    ],
+    "network_config.additional_node_network_configs": [
+     "network",
+     "subnetwork"
+    ],
+    "network_config.additional_pod_network_configs": [
+     "max_pods_per_node",
+     "secondary_pod_range",
+     "subnetwork"
+    ],
+    "network_config.network_performance_config": [
+     "total_egress_bandwidth_tier"
+    ],
+    "network_config.pod_cidr_overprovision_config": [
+     "disabled"
+    ],
+    "node_config": [
+     "advanced_machine_features",
+     "boot_disk",
+     "boot_disk_kms_key",
+     "confidential_nodes",
+     "containerd_config",
+     "disk_size_gb",
+     "disk_type",
+     "effective_taints",
+     "enable_confidential_storage",
+     "ephemeral_storage_local_ssd_config",
+     "fast_socket",
+     "flex_start",
+     "gcfs_config",
+     "gpudirect_strategy",
+     "guest_accelerator",
+     "gvnic",
+     "image_type",
+     "kubelet_config",
+     "labels",
+     "linux_node_config",
+     "local_nvme_ssd_block_config",
+     "local_ssd_count",
+     "local_ssd_encryption_mode",
+     "logging_variant",
+     "machine_type",
+     "max_run_duration",
+     "metadata",
+     "min_cpu_platform",
+     "node_group",
+     "node_image_config",
+     "oauth_scopes",
+     "preemptible",
+     "reservation_affinity",
+     "resource_labels",
+     "resource_manager_tags",
+     "sandbox_config",
+     "secondary_boot_disks",
+     "service_account",
+     "shielded_instance_config",
+     "sole_tenant_config",
+     "spot",
+     "storage_pools",
+     "tags",
+     "taint",
+     "taint_config",
+     "windows_node_config",
+     "workload_metadata_config"
+    ],
+    "node_config.advanced_machine_features": [
+     "enable_nested_virtualization",
+     "performance_monitoring_unit",
+     "threads_per_core"
+    ],
+    "node_config.boot_disk": [
+     "disk_type",
+     "provisioned_iops",
+     "provisioned_throughput",
+     "size_gb"
+    ],
+    "node_config.confidential_nodes": [
+     "confidential_instance_type",
+     "enabled"
+    ],
+    "node_config.containerd_config": [
+     "private_registry_access_config",
+     "registry_hosts",
+     "writable_cgroups"
+    ],
+    "node_config.containerd_config.private_registry_access_config": [
+     "certificate_authority_domain_config",
+     "enabled"
+    ],
+    "node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config": [
+     "fqdns",
+     "gcp_secret_manager_certificate_config"
+    ],
+    "node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config.gcp_secret_manager_certificate_config": [
+     "secret_uri"
+    ],
+    "node_config.containerd_config.registry_hosts": [
+     "hosts",
+     "server"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts": [
+     "ca",
+     "capabilities",
+     "client",
+     "dial_timeout",
+     "header",
+     "host",
+     "override_path"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.ca": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.client": [
+     "cert",
+     "key"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.client.cert": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.client.key": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.header": [
+     "key",
+     "value"
+    ],
+    "node_config.containerd_config.writable_cgroups": [
+     "enabled"
+    ],
+    "node_config.effective_taints": [
+     "effect",
+     "key",
+     "value"
+    ],
+    "node_config.ephemeral_storage_local_ssd_config": [
+     "data_cache_count",
+     "local_ssd_count"
+    ],
+    "node_config.fast_socket": [
+     "enabled"
+    ],
+    "node_config.gcfs_config": [
+     "enabled"
+    ],
+    "node_config.guest_accelerator": [
+     "count",
+     "gpu_driver_installation_config",
+     "gpu_partition_size",
+     "gpu_sharing_config",
+     "type"
+    ],
+    "node_config.guest_accelerator.gpu_driver_installation_config": [
+     "gpu_driver_version"
+    ],
+    "node_config.guest_accelerator.gpu_sharing_config": [
+     "gpu_sharing_strategy",
+     "max_shared_clients_per_gpu"
+    ],
+    "node_config.gvnic": [
+     "enabled"
+    ],
+    "node_config.kubelet_config": [
+     "allowed_unsafe_sysctls",
+     "container_log_max_files",
+     "container_log_max_size",
+     "cpu_cfs_quota",
+     "cpu_cfs_quota_period",
+     "cpu_manager_policy",
+     "crash_loop_back_off",
+     "eviction_max_pod_grace_period_seconds",
+     "eviction_minimum_reclaim",
+     "eviction_soft",
+     "eviction_soft_grace_period",
+     "image_gc_high_threshold_percent",
+     "image_gc_low_threshold_percent",
+     "image_maximum_gc_age",
+     "image_minimum_gc_age",
+     "insecure_kubelet_readonly_port_enabled",
+     "max_parallel_image_pulls",
+     "memory_manager",
+     "pod_pids_limit",
+     "shutdown_grace_period_critical_pods_seconds",
+     "shutdown_grace_period_seconds",
+     "single_process_oom_kill",
+     "topology_manager"
+    ],
+    "node_config.kubelet_config.crash_loop_back_off": [
+     "max_container_restart_period"
+    ],
+    "node_config.kubelet_config.eviction_minimum_reclaim": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_config.kubelet_config.eviction_soft": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_config.kubelet_config.eviction_soft_grace_period": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_config.kubelet_config.memory_manager": [
+     "policy"
+    ],
+    "node_config.kubelet_config.topology_manager": [
+     "policy",
+     "scope"
+    ],
+    "node_config.linux_node_config": [
+     "accurate_time_config",
+     "cgroup_mode",
+     "custom_node_init",
+     "hugepages_config",
+     "node_kernel_module_loading",
+     "swap_config",
+     "sysctls",
+     "transparent_hugepage_defrag",
+     "transparent_hugepage_enabled"
+    ],
+    "node_config.linux_node_config.accurate_time_config": [
+     "enable_ptp_kvm_time_sync"
+    ],
+    "node_config.linux_node_config.custom_node_init": [
+     "init_script"
+    ],
+    "node_config.linux_node_config.custom_node_init.init_script": [
+     "gcp_secret_manager_secret_uri",
+     "gcs_generation",
+     "gcs_uri"
+    ],
+    "node_config.linux_node_config.hugepages_config": [
+     "hugepage_size_1g",
+     "hugepage_size_2m"
+    ],
+    "node_config.linux_node_config.node_kernel_module_loading": [
+     "policy"
+    ],
+    "node_config.linux_node_config.swap_config": [
+     "boot_disk_profile",
+     "dedicated_local_ssd_profile",
+     "enabled",
+     "encryption_config",
+     "ephemeral_local_ssd_profile"
+    ],
+    "node_config.linux_node_config.swap_config.boot_disk_profile": [
+     "swap_size_gib",
+     "swap_size_percent"
+    ],
+    "node_config.linux_node_config.swap_config.dedicated_local_ssd_profile": [
+     "disk_count"
+    ],
+    "node_config.linux_node_config.swap_config.encryption_config": [
+     "disabled"
+    ],
+    "node_config.linux_node_config.swap_config.ephemeral_local_ssd_profile": [
+     "swap_size_gib",
+     "swap_size_percent"
+    ],
+    "node_config.local_nvme_ssd_block_config": [
+     "local_ssd_count"
+    ],
+    "node_config.node_image_config": [
+     "image",
+     "image_project"
+    ],
+    "node_config.reservation_affinity": [
+     "consume_reservation_type",
+     "key",
+     "values"
+    ],
+    "node_config.sandbox_config": [
+     "type"
+    ],
+    "node_config.secondary_boot_disks": [
+     "disk_image",
+     "mode"
+    ],
+    "node_config.shielded_instance_config": [
+     "enable_integrity_monitoring",
+     "enable_secure_boot"
+    ],
+    "node_config.sole_tenant_config": [
+     "min_node_cpus",
+     "node_affinity"
+    ],
+    "node_config.sole_tenant_config.node_affinity": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "node_config.taint": [
+     "effect",
+     "key",
+     "value"
+    ],
+    "node_config.taint_config": [
+     "architecture_taint_behavior"
+    ],
+    "node_config.windows_node_config": [
+     "osversion"
+    ],
+    "node_config.workload_metadata_config": [
+     "mode"
+    ],
+    "node_drain_config": [
+     "grace_termination_duration",
+     "pdb_timeout_duration",
+     "respect_pdb_during_node_pool_deletion"
+    ],
+    "placement_policy": [
+     "policy_name",
+     "tpu_topology",
+     "type"
+    ],
+    "queued_provisioning": [
+     "enabled"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ],
+    "upgrade_settings": [
+     "blue_green_settings",
+     "max_surge",
+     "max_unavailable",
+     "strategy"
+    ],
+    "upgrade_settings.blue_green_settings": [
+     "node_pool_soak_duration",
+     "standard_rollout_policy"
+    ],
+    "upgrade_settings.blue_green_settings.standard_rollout_policy": [
+     "batch_node_count",
+     "batch_percentage",
+     "batch_soak_duration"
+    ]
+   },
+   "top_level": [
+    "autoscaling",
+    "best_effort_provisioning",
+    "cluster",
+    "connection",
+    "count",
+    "deletion_policy",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "ignore_node_count_changes",
+    "initial_node_count",
+    "instance_group_urls",
+    "lifecycle",
+    "location",
+    "maintenance_policy",
+    "managed_instance_group_urls",
+    "management",
+    "max_pods_per_node",
+    "name",
+    "name_prefix",
+    "network_config",
+    "node_config",
+    "node_count",
+    "node_drain_config",
+    "node_locations",
+    "operation",
+    "placement_policy",
+    "project",
+    "provider",
+    "provisioner",
+    "queued_provisioning",
+    "timeouts",
+    "upgrade_settings",
+    "version"
+   ]
+  },
+  "google_dns_managed_zone": {
+   "critical": true,
+   "force_new_top_level": [
+    "dns_name",
+    "name",
+    "project",
+    "visibility"
+   ],
+   "nested_blocks": {
+    "cloud_logging_config": [
+     "enable_logging"
+    ],
+    "dnssec_config": [
+     "default_key_specs",
+     "kind",
+     "non_existence",
+     "state"
+    ],
+    "dnssec_config.default_key_specs": [
+     "algorithm",
+     "key_length",
+     "key_type",
+     "kind"
+    ],
+    "forwarding_config": [
+     "outbound_endpoints",
+     "target_name_servers"
+    ],
+    "forwarding_config.outbound_endpoints": [
+     "name"
+    ],
+    "forwarding_config.target_name_servers": [
+     "domain_name",
+     "forwarding_path",
+     "ipv4_address",
+     "ipv6_address"
+    ],
+    "peering_config": [
+     "target_network"
+    ],
+    "peering_config.target_network": [
+     "network_url"
+    ],
+    "private_visibility_config": [
+     "gke_clusters",
+     "networks"
+    ],
+    "private_visibility_config.gke_clusters": [
+     "gke_cluster_name"
+    ],
+    "private_visibility_config.networks": [
+     "network_url"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "cloud_logging_config",
+    "connection",
+    "count",
+    "creation_time",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dns_name",
+    "dnssec_config",
+    "dynamic",
+    "effective_labels",
+    "for_each",
+    "force_destroy",
+    "forwarding_config",
+    "id",
+    "labels",
+    "lifecycle",
+    "managed_zone_id",
+    "name",
+    "name_servers",
+    "peering_config",
+    "private_visibility_config",
+    "project",
+    "provider",
+    "provisioner",
+    "terraform_labels",
+    "timeouts",
+    "visibility"
+   ]
+  },
+  "google_dns_record_set": {
+   "force_new_nested": {
+    "routing_policy": [
+     "health_check"
+    ]
+   },
+   "force_new_top_level": [
+    "managed_zone",
+    "name",
+    "project"
+   ],
+   "nested_blocks": {
+    "routing_policy": [
+     "enable_geo_fencing",
+     "geo",
+     "health_check",
+     "primary_backup",
+     "wrr"
+    ],
+    "routing_policy.geo": [
+     "health_checked_targets",
+     "location",
+     "rrdatas"
+    ],
+    "routing_policy.geo.health_checked_targets": [
+     "external_endpoints",
+     "internal_load_balancers"
+    ],
+    "routing_policy.geo.health_checked_targets.internal_load_balancers": [
+     "ip_address",
+     "ip_protocol",
+     "load_balancer_type",
+     "network_url",
+     "port",
+     "project",
+     "region"
+    ],
+    "routing_policy.primary_backup": [
+     "backup_geo",
+     "enable_geo_fencing_for_backups",
+     "primary",
+     "trickle_ratio"
+    ],
+    "routing_policy.primary_backup.backup_geo": [
+     "health_checked_targets",
+     "location",
+     "rrdatas"
+    ],
+    "routing_policy.primary_backup.backup_geo.health_checked_targets": [
+     "external_endpoints",
+     "internal_load_balancers"
+    ],
+    "routing_policy.primary_backup.backup_geo.health_checked_targets.internal_load_balancers": [
+     "ip_address",
+     "ip_protocol",
+     "load_balancer_type",
+     "network_url",
+     "port",
+     "project",
+     "region"
+    ],
+    "routing_policy.primary_backup.primary": [
+     "external_endpoints",
+     "internal_load_balancers"
+    ],
+    "routing_policy.primary_backup.primary.internal_load_balancers": [
+     "ip_address",
+     "ip_protocol",
+     "load_balancer_type",
+     "network_url",
+     "port",
+     "project",
+     "region"
+    ],
+    "routing_policy.wrr": [
+     "health_checked_targets",
+     "rrdatas",
+     "weight"
+    ],
+    "routing_policy.wrr.health_checked_targets": [
+     "external_endpoints",
+     "internal_load_balancers"
+    ],
+    "routing_policy.wrr.health_checked_targets.internal_load_balancers": [
+     "ip_address",
+     "ip_protocol",
+     "load_balancer_type",
+     "network_url",
+     "port",
+     "project",
+     "region"
+    ]
+   },
+   "top_level": [
+    "connection",
+    "count",
+    "deletion_policy",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "managed_zone",
+    "name",
+    "project",
+    "provider",
+    "provisioner",
+    "routing_policy",
+    "rrdatas",
+    "ttl",
+    "type"
+   ]
+  },
+  "google_kms_crypto_key": {
+   "critical": true,
+   "force_new_nested": {
+    "version_template": [
+     "protection_level"
+    ]
+   },
+   "force_new_top_level": [
+    "crypto_key_backend",
+    "destroy_scheduled_duration",
+    "import_only",
+    "key_ring",
+    "name",
+    "purpose"
+   ],
+   "nested_blocks": {
+    "primary": [
+     "name",
+     "state"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ],
+    "version_template": [
+     "algorithm",
+     "protection_level"
+    ]
+   },
+   "top_level": [
+    "connection",
+    "count",
+    "crypto_key_backend",
+    "deletion_policy",
+    "depends_on",
+    "destroy_scheduled_duration",
+    "dynamic",
+    "effective_labels",
+    "for_each",
+    "id",
+    "import_only",
+    "key_ring",
+    "labels",
+    "lifecycle",
+    "name",
+    "primary",
+    "provider",
+    "provisioner",
+    "purpose",
+    "rotation_period",
+    "skip_initial_version_creation",
+    "terraform_labels",
+    "timeouts",
+    "version_template"
+   ]
+  },
+  "google_kms_key_ring": {
+   "critical": true,
+   "force_new_top_level": [
+    "location",
+    "name",
+    "project"
+   ],
+   "nested_blocks": {
+    "timeouts": [
+     "create",
+     "delete"
+    ]
+   },
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "location",
+    "name",
+    "project",
+    "provider",
+    "provisioner",
+    "timeouts"
+   ]
+  },
+  "google_project_iam_binding": {
+   "force_new_nested": {
+    "condition": [
+     "description",
+     "expression",
+     "title"
+    ]
+   },
+   "force_new_top_level": [
+    "condition",
+    "project",
+    "role"
+   ],
+   "nested_blocks": {
+    "condition": [
+     "description",
+     "expression",
+     "title"
+    ]
+   },
+   "top_level": [
+    "condition",
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "etag",
+    "for_each",
+    "id",
+    "lifecycle",
+    "members",
+    "project",
+    "provider",
+    "provisioner",
+    "role"
+   ]
+  },
+  "google_project_iam_member": {
+   "force_new_nested": {
+    "condition": [
+     "description",
+     "expression",
+     "title"
+    ]
+   },
+   "force_new_top_level": [
+    "condition",
+    "member",
+    "project",
+    "role"
+   ],
+   "nested_blocks": {
+    "condition": [
+     "description",
+     "expression",
+     "title"
+    ]
+   },
+   "top_level": [
+    "condition",
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "etag",
+    "for_each",
+    "id",
+    "lifecycle",
+    "member",
+    "project",
+    "provider",
+    "provisioner",
+    "role"
+   ]
+  },
+  "google_pubsub_subscription": {
+   "critical": true,
+   "force_new_top_level": [
+    "enable_message_ordering",
+    "filter",
+    "name",
+    "project",
+    "tags",
+    "topic"
+   ],
+   "nested_blocks": {
+    "bigquery_config": [
+     "drop_unknown_fields",
+     "service_account_email",
+     "table",
+     "use_table_schema",
+     "use_topic_schema",
+     "write_metadata"
+    ],
+    "bigtable_config": [
+     "app_profile_id",
+     "column_family_mapping",
+     "service_account_email",
+     "state",
+     "table",
+     "write_metadata"
+    ],
+    "bigtable_config.column_family_mapping": [
+     "delimited_key",
+     "row_key_schema"
+    ],
+    "bigtable_config.column_family_mapping.delimited_key": [
+     "delimiter",
+     "key_fields"
+    ],
+    "bigtable_config.column_family_mapping.row_key_schema": [],
+    "cloud_storage_config": [
+     "avro_config",
+     "bucket",
+     "filename_datetime_format",
+     "filename_prefix",
+     "filename_suffix",
+     "max_bytes",
+     "max_duration",
+     "max_messages",
+     "service_account_email",
+     "state",
+     "text_config"
+    ],
+    "cloud_storage_config.avro_config": [
+     "use_topic_schema",
+     "write_metadata"
+    ],
+    "cloud_storage_config.text_config": [
+     "state"
+    ],
+    "dead_letter_policy": [
+     "dead_letter_topic",
+     "max_delivery_attempts"
+    ],
+    "expiration_policy": [
+     "ttl"
+    ],
+    "message_transforms": [
+     "ai_inference",
+     "compression",
+     "disabled",
+     "javascript_udf"
+    ],
+    "message_transforms.ai_inference": [
+     "endpoint",
+     "service_account_email",
+     "unstructured_inference"
+    ],
+    "message_transforms.ai_inference.unstructured_inference": [
+     "parameters"
+    ],
+    "message_transforms.compression": [
+     "compression_algorithm",
+     "compression_mode"
+    ],
+    "message_transforms.javascript_udf": [
+     "code",
+     "function_name"
+    ],
+    "push_config": [
+     "attributes",
+     "no_wrapper",
+     "oidc_token",
+     "push_endpoint"
+    ],
+    "push_config.no_wrapper": [
+     "write_metadata"
+    ],
+    "push_config.oidc_token": [
+     "audience",
+     "service_account_email"
+    ],
+    "retry_policy": [
+     "maximum_backoff",
+     "minimum_backoff"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "ack_deadline_seconds",
+    "bigquery_config",
+    "bigtable_config",
+    "cloud_storage_config",
+    "connection",
+    "count",
+    "dead_letter_policy",
+    "deletion_policy",
+    "depends_on",
+    "dynamic",
+    "effective_labels",
+    "enable_exactly_once_delivery",
+    "enable_message_ordering",
+    "expiration_policy",
+    "filter",
+    "for_each",
+    "id",
+    "labels",
+    "lifecycle",
+    "message_retention_duration",
+    "message_transforms",
+    "name",
+    "project",
+    "provider",
+    "provisioner",
+    "push_config",
+    "retain_acked_messages",
+    "retry_policy",
+    "tags",
+    "terraform_labels",
+    "timeouts",
+    "topic"
+   ]
+  },
+  "google_pubsub_topic": {
+   "force_new_top_level": [
+    "name",
+    "project",
+    "tags"
+   ],
+   "nested_blocks": {
+    "ingestion_data_source_settings": [
+     "aws_kinesis",
+     "aws_msk",
+     "azure_event_hubs",
+     "cloud_storage",
+     "confluent_cloud",
+     "platform_logs_settings"
+    ],
+    "ingestion_data_source_settings.aws_kinesis": [
+     "aws_role_arn",
+     "consumer_arn",
+     "gcp_service_account",
+     "stream_arn"
+    ],
+    "ingestion_data_source_settings.aws_msk": [
+     "aws_role_arn",
+     "cluster_arn",
+     "gcp_service_account",
+     "topic"
+    ],
+    "ingestion_data_source_settings.azure_event_hubs": [
+     "client_id",
+     "event_hub",
+     "gcp_service_account",
+     "namespace",
+     "resource_group",
+     "subscription_id",
+     "tenant_id"
+    ],
+    "ingestion_data_source_settings.cloud_storage": [
+     "avro_format",
+     "bucket",
+     "match_glob",
+     "minimum_object_create_time",
+     "pubsub_avro_format",
+     "text_format"
+    ],
+    "ingestion_data_source_settings.cloud_storage.avro_format": [],
+    "ingestion_data_source_settings.cloud_storage.pubsub_avro_format": [],
+    "ingestion_data_source_settings.cloud_storage.text_format": [
+     "delimiter"
+    ],
+    "ingestion_data_source_settings.confluent_cloud": [
+     "bootstrap_server",
+     "cluster_id",
+     "gcp_service_account",
+     "identity_pool_id",
+     "topic"
+    ],
+    "ingestion_data_source_settings.platform_logs_settings": [
+     "severity"
+    ],
+    "message_storage_policy": [
+     "allowed_persistence_regions",
+     "enforce_in_transit"
+    ],
+    "message_transforms": [
+     "ai_inference",
+     "compression",
+     "disabled",
+     "javascript_udf"
+    ],
+    "message_transforms.ai_inference": [
+     "endpoint",
+     "service_account_email",
+     "unstructured_inference"
+    ],
+    "message_transforms.ai_inference.unstructured_inference": [
+     "parameters"
+    ],
+    "message_transforms.compression": [
+     "compression_algorithm",
+     "compression_mode"
+    ],
+    "message_transforms.javascript_udf": [
+     "code",
+     "function_name"
+    ],
+    "schema_settings": [
+     "encoding",
+     "first_revision_id",
+     "last_revision_id",
+     "schema"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "connection",
+    "count",
+    "deletion_policy",
+    "depends_on",
+    "dynamic",
+    "effective_labels",
+    "for_each",
+    "id",
+    "ingestion_data_source_settings",
+    "kms_key_name",
+    "labels",
+    "lifecycle",
+    "message_retention_duration",
+    "message_storage_policy",
+    "message_transforms",
+    "name",
+    "project",
+    "provider",
+    "provisioner",
+    "schema_settings",
+    "tags",
+    "terraform_labels",
+    "timeouts"
+   ]
+  },
+  "google_redis_instance": {
+   "critical": true,
+   "force_new_top_level": [
+    "alternative_location_id",
+    "authorized_network",
+    "connect_mode",
+    "customer_managed_key",
+    "location_id",
+    "name",
+    "project",
+    "region",
+    "reserved_ip_range",
+    "tier",
+    "transit_encryption_mode"
+   ],
+   "nested_blocks": {
+    "maintenance_policy": [
+     "create_time",
+     "description",
+     "update_time",
+     "weekly_maintenance_window"
+    ],
+    "maintenance_policy.weekly_maintenance_window": [
+     "day",
+     "duration",
+     "start_time"
+    ],
+    "maintenance_policy.weekly_maintenance_window.start_time": [
+     "hours",
+     "minutes",
+     "nanos",
+     "seconds"
+    ],
+    "maintenance_schedule": [
+     "end_time",
+     "schedule_deadline_time",
+     "start_time"
+    ],
+    "nodes": [
+     "id",
+     "zone"
+    ],
+    "persistence_config": [
+     "persistence_mode",
+     "rdb_next_snapshot_time",
+     "rdb_snapshot_period",
+     "rdb_snapshot_start_time"
+    ],
+    "server_ca_certs": [
+     "cert",
+     "create_time",
+     "expire_time",
+     "serial_number",
+     "sha1_fingerprint"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "alternative_location_id",
+    "auth_enabled",
+    "auth_string",
+    "authorized_network",
+    "connect_mode",
+    "connection",
+    "count",
+    "create_time",
+    "current_location_id",
+    "customer_managed_key",
+    "deletion_policy",
+    "deletion_protection",
+    "depends_on",
+    "display_name",
+    "dynamic",
+    "effective_labels",
+    "effective_reserved_ip_range",
+    "for_each",
+    "host",
+    "id",
+    "labels",
+    "lifecycle",
+    "location_id",
+    "maintenance_policy",
+    "maintenance_schedule",
+    "maintenance_version",
+    "memory_size_gb",
+    "name",
+    "nodes",
+    "persistence_config",
+    "persistence_iam_identity",
+    "port",
+    "project",
+    "provider",
+    "provisioner",
+    "read_endpoint",
+    "read_endpoint_port",
+    "read_replicas_mode",
+    "redis_configs",
+    "redis_version",
+    "region",
+    "replica_count",
+    "reserved_ip_range",
+    "secondary_ip_range",
+    "server_ca_certs",
+    "terraform_labels",
+    "tier",
+    "timeouts",
+    "transit_encryption_mode"
+   ]
+  },
+  "google_secret_manager_secret": {
+   "critical": true,
+   "force_new_nested": {
+    "replication": [
+     "auto",
+     "user_managed"
+    ],
+    "replication.user_managed": [
+     "replicas"
+    ],
+    "replication.user_managed.replicas": [
+     "location"
+    ]
+   },
+   "force_new_top_level": [
+    "project",
+    "replication",
+    "secret_id",
+    "secret_type",
+    "tags"
+   ],
+   "nested_blocks": {
+    "replication": [
+     "auto",
+     "user_managed"
+    ],
+    "replication.auto": [
+     "customer_managed_encryption"
+    ],
+    "replication.auto.customer_managed_encryption": [
+     "kms_key_name"
+    ],
+    "replication.user_managed": [
+     "replicas"
+    ],
+    "replication.user_managed.replicas": [
+     "customer_managed_encryption",
+     "location"
+    ],
+    "replication.user_managed.replicas.customer_managed_encryption": [
+     "kms_key_name"
+    ],
+    "rotation": [
+     "next_rotation_time",
+     "rotation_period"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ],
+    "topics": [
+     "name"
+    ]
+   },
+   "top_level": [
+    "annotations",
+    "connection",
+    "count",
+    "create_time",
+    "deletion_policy",
+    "deletion_protection",
+    "depends_on",
+    "dynamic",
+    "effective_annotations",
+    "effective_labels",
+    "expire_time",
+    "for_each",
+    "id",
+    "labels",
+    "lifecycle",
+    "name",
+    "project",
+    "provider",
+    "provisioner",
+    "replication",
+    "rotation",
+    "secret_id",
+    "secret_type",
+    "tags",
+    "terraform_labels",
+    "timeouts",
+    "topics",
+    "ttl",
+    "version_aliases",
+    "version_destroy_ttl"
+   ]
+  },
+  "google_secret_manager_secret_version": {
+   "force_new_top_level": [
+    "is_secret_data_base64",
+    "project",
+    "secret",
+    "secret_data",
+    "secret_data_wo_version"
+   ],
+   "nested_blocks": {
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "connection",
+    "count",
+    "create_time",
+    "deletion_policy",
+    "depends_on",
+    "destroy_time",
+    "dynamic",
+    "enabled",
+    "for_each",
+    "id",
+    "is_secret_data_base64",
+    "lifecycle",
+    "name",
+    "project",
+    "provider",
+    "provisioner",
+    "secret",
+    "secret_data",
+    "secret_data_wo",
+    "secret_data_wo_version",
+    "timeouts",
+    "version"
+   ]
+  },
+  "google_service_account": {
+   "force_new_top_level": [
+    "account_id",
+    "project"
+   ],
+   "nested_blocks": {
+    "timeouts": [
+     "create"
+    ]
+   },
+   "top_level": [
+    "account_id",
+    "connection",
+    "count",
+    "create_ignore_already_exists",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "disabled",
+    "display_name",
+    "dynamic",
+    "email",
+    "for_each",
+    "id",
+    "lifecycle",
+    "member",
+    "name",
+    "project",
+    "provider",
+    "provisioner",
+    "timeouts",
+    "unique_id"
+   ]
+  },
+  "google_service_account_key": {
+   "force_new_top_level": [
+    "keepers",
+    "key_algorithm",
+    "name",
+    "private_key_type",
+    "public_key",
+    "public_key_data",
+    "public_key_type",
+    "service_account_id"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "deletion_policy",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "keepers",
+    "key_algorithm",
+    "lifecycle",
+    "name",
+    "private_key",
+    "private_key_type",
+    "provider",
+    "provisioner",
+    "public_key",
+    "public_key_data",
+    "public_key_type",
+    "service_account_id",
+    "valid_after",
+    "valid_before"
+   ]
+  },
+  "google_sql_database": {
+   "critical": true,
+   "force_new_top_level": [
+    "instance",
+    "name",
+    "project"
+   ],
+   "nested_blocks": {
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "charset",
+    "collation",
+    "connection",
+    "count",
+    "deletion_policy",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "instance",
+    "lifecycle",
+    "name",
+    "project",
+    "provider",
+    "provisioner",
+    "self_link",
+    "timeouts"
+   ]
+  },
+  "google_sql_database_instance": {
+   "critical": true,
+   "force_new_nested": {
+    "replica_configuration": [
+     "ca_certificate",
+     "client_certificate",
+     "client_key",
+     "connect_retry_interval",
+     "dump_file_path",
+     "failover_target",
+     "master_heartbeat_period",
+     "password",
+     "ssl_cipher",
+     "username",
+     "verify_server_certificate"
+    ],
+    "settings": [
+     "collation"
+    ]
+   },
+   "force_new_top_level": [
+    "encryption_confidential_mode",
+    "encryption_key_name",
+    "name",
+    "project",
+    "region"
+   ],
+   "nested_blocks": {
+    "blue_green_deployment": [
+     "active_environment",
+     "delete_old_source_on_destroy",
+     "deployment_name",
+     "description",
+     "old_source_instance_connection_name",
+     "old_source_instance_name",
+     "target_database_version",
+     "target_instance_connection_name",
+     "target_instance_ip_addresses",
+     "target_instance_name"
+    ],
+    "blue_green_deployment.target_instance_ip_addresses": [
+     "ip_address",
+     "time_to_retire",
+     "type"
+    ],
+    "clone": [
+     "allocated_ip_range",
+     "database_names",
+     "point_in_time",
+     "preferred_zone",
+     "source_instance_deletion_time",
+     "source_instance_name",
+     "source_project"
+    ],
+    "dns_names": [
+     "connection_type",
+     "dns_scope",
+     "name"
+    ],
+    "ip_address": [
+     "ip_address",
+     "time_to_retire",
+     "type"
+    ],
+    "point_in_time_restore_context": [
+     "allocated_ip_range",
+     "datasource",
+     "point_in_time",
+     "preferred_zone",
+     "region",
+     "target_instance"
+    ],
+    "replica_configuration": [
+     "ca_certificate",
+     "cascadable_replica",
+     "client_certificate",
+     "client_key",
+     "connect_retry_interval",
+     "dump_file_path",
+     "failover_target",
+     "master_heartbeat_period",
+     "password",
+     "ssl_cipher",
+     "username",
+     "verify_server_certificate"
+    ],
+    "replication_cluster": [
+     "dr_replica",
+     "failover_dr_replica_name",
+     "psa_write_endpoint"
+    ],
+    "restore_backup_context": [
+     "backup_run_id",
+     "instance_id",
+     "project"
+    ],
+    "server_ca_cert": [
+     "cert",
+     "common_name",
+     "create_time",
+     "expiration_time",
+     "sha1_fingerprint"
+    ],
+    "settings": [
+     "activation_policy",
+     "active_directory_config",
+     "advanced_machine_features",
+     "auto_upgrade_enabled",
+     "availability_type",
+     "backup_configuration",
+     "collation",
+     "connection_pool_config",
+     "connector_enforcement",
+     "data_api_access",
+     "data_cache_config",
+     "data_disk_provisioned_iops",
+     "data_disk_provisioned_throughput",
+     "database_flags",
+     "deletion_protection_enabled",
+     "deny_maintenance_period",
+     "disk_autoresize",
+     "disk_autoresize_limit",
+     "disk_size",
+     "disk_type",
+     "edition",
+     "effective_availability_type",
+     "enable_dataplex_integration",
+     "enable_google_ml_integration",
+     "entraid_config",
+     "final_backup_config",
+     "insights_config",
+     "ip_configuration",
+     "location_preference",
+     "maintenance_window",
+     "password_validation_policy",
+     "pricing_plan",
+     "read_pool_auto_scale_config",
+     "replication_lag_max_seconds",
+     "retain_backups_on_delete",
+     "sql_server_audit_config",
+     "tier",
+     "time_zone",
+     "user_labels",
+     "version"
+    ],
+    "settings.active_directory_config": [
+     "admin_credential_secret_name",
+     "dns_servers",
+     "domain",
+     "mode",
+     "organizational_unit"
+    ],
+    "settings.advanced_machine_features": [
+     "threads_per_core"
+    ],
+    "settings.backup_configuration": [
+     "backup_retention_settings",
+     "backup_tier",
+     "binary_log_enabled",
+     "enabled",
+     "location",
+     "point_in_time_recovery_enabled",
+     "start_time",
+     "transaction_log_retention_days"
+    ],
+    "settings.backup_configuration.backup_retention_settings": [
+     "retained_backups",
+     "retention_unit"
+    ],
+    "settings.connection_pool_config": [
+     "connection_pooling_enabled",
+     "flags"
+    ],
+    "settings.connection_pool_config.flags": [
+     "name",
+     "value"
+    ],
+    "settings.data_cache_config": [
+     "data_cache_enabled"
+    ],
+    "settings.database_flags": [
+     "name",
+     "value"
+    ],
+    "settings.deny_maintenance_period": [
+     "end_date",
+     "start_date",
+     "time"
+    ],
+    "settings.entraid_config": [
+     "application_id",
+     "tenant_id"
+    ],
+    "settings.final_backup_config": [
+     "enabled",
+     "retention_days"
+    ],
+    "settings.insights_config": [
+     "enhanced_query_insights_enabled",
+     "query_insights_enabled",
+     "query_plans_per_minute",
+     "query_string_length",
+     "record_application_tags",
+     "record_client_address"
+    ],
+    "settings.ip_configuration": [
+     "allocated_ip_range",
+     "authorized_networks",
+     "custom_subject_alternative_names",
+     "enable_private_path_for_google_cloud_services",
+     "ipv4_enabled",
+     "private_network",
+     "psc_config",
+     "server_ca_mode",
+     "server_ca_pool",
+     "server_certificate_rotation_mode",
+     "ssl_mode"
+    ],
+    "settings.ip_configuration.authorized_networks": [
+     "expiration_time",
+     "name",
+     "value"
+    ],
+    "settings.ip_configuration.psc_config": [
+     "allowed_consumer_projects",
+     "network_attachment_uri",
+     "psc_auto_connection_policy_enabled",
+     "psc_auto_connections",
+     "psc_auto_dns_enabled",
+     "psc_enabled",
+     "psc_write_endpoint_dns_enabled"
+    ],
+    "settings.ip_configuration.psc_config.psc_auto_connections": [
+     "consumer_network",
+     "consumer_network_status",
+     "consumer_service_project_id",
+     "instance_auto_dns_status",
+     "ip_address",
+     "service_connection_policy",
+     "service_connection_policy_creation_result",
+     "status",
+     "write_endpoint_auto_dns_status"
+    ],
+    "settings.location_preference": [
+     "follow_gae_application",
+     "secondary_zone",
+     "zone"
+    ],
+    "settings.maintenance_window": [
+     "day",
+     "hour",
+     "update_track"
+    ],
+    "settings.password_validation_policy": [
+     "complexity",
+     "disallow_username_substring",
+     "enable_password_policy",
+     "min_length",
+     "password_change_interval",
+     "reuse_interval"
+    ],
+    "settings.read_pool_auto_scale_config": [
+     "disable_scale_in",
+     "enabled",
+     "max_node_count",
+     "min_node_count",
+     "scale_in_cooldown_seconds",
+     "scale_out_cooldown_seconds",
+     "target_metrics"
+    ],
+    "settings.read_pool_auto_scale_config.target_metrics": [
+     "metric",
+     "target_value"
+    ],
+    "settings.sql_server_audit_config": [
+     "bucket",
+     "retention_interval",
+     "upload_interval"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "available_maintenance_versions",
+    "backupdr_backup",
+    "blue_green_deployment",
+    "clone",
+    "connection",
+    "connection_name",
+    "count",
+    "database_center_integration",
+    "database_version",
+    "deletion_policy",
+    "deletion_protection",
+    "depends_on",
+    "dns_name",
+    "dns_names",
+    "dynamic",
+    "encryption_confidential_mode",
+    "encryption_key_name",
+    "enforce_new_sql_network_architecture",
+    "final_backup_description",
+    "first_ip_address",
+    "for_each",
+    "id",
+    "include_replicas_for_major_version_upgrade",
+    "instance_type",
+    "ip_address",
+    "lifecycle",
+    "maintenance_version",
+    "master_instance_name",
+    "name",
+    "node_count",
+    "point_in_time_restore_context",
+    "private_ip_address",
+    "project",
+    "provider",
+    "provisioner",
+    "psc_service_attachment_link",
+    "public_ip_address",
+    "region",
+    "replica_configuration",
+    "replica_names",
+    "replication_cluster",
+    "restore_backup_context",
+    "root_password",
+    "root_password_wo",
+    "root_password_wo_version",
+    "self_link",
+    "server_ca_cert",
+    "service_account_email_address",
+    "settings",
+    "switch_transaction_logs_to_cloud_storage_enabled",
+    "timeouts"
+   ]
+  },
+  "google_sql_user": {
+   "force_new_top_level": [
+    "host",
+    "iam_email",
+    "instance",
+    "name",
+    "project",
+    "type"
+   ],
+   "nested_blocks": {
+    "password_policy": [
+     "allowed_failed_attempts",
+     "enable_failed_attempts_check",
+     "enable_password_verification",
+     "password_expiration_duration",
+     "status"
+    ],
+    "password_policy.status": [
+     "locked",
+     "password_expiration_time"
+    ],
+    "sql_server_user_details": [
+     "disabled",
+     "server_roles"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "top_level": [
+    "connection",
+    "count",
+    "database_roles",
+    "deletion_policy",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "host",
+    "iam_email",
+    "id",
+    "instance",
+    "lifecycle",
+    "name",
+    "password",
+    "password_policy",
+    "password_wo",
+    "password_wo_version",
+    "project",
+    "provider",
+    "provisioner",
+    "sql_server_user_details",
+    "timeouts",
+    "type"
+   ]
+  },
+  "google_storage_bucket": {
+   "critical": true,
+   "force_new_nested": {
+    "custom_placement_config": [
+     "data_locations"
+    ],
+    "hierarchical_namespace": [
+     "enabled"
+    ]
+   },
+   "force_new_top_level": [
+    "enable_object_retention",
+    "hierarchical_namespace",
+    "location",
+    "name",
+    "project"
+   ],
+   "nested_blocks": {
+    "autoclass": [
+     "enabled",
+     "terminal_storage_class"
+    ],
+    "cors": [
+     "max_age_seconds",
+     "method",
+     "origin",
+     "response_header"
+    ],
+    "custom_placement_config": [
+     "data_locations"
+    ],
+    "encryption": [
+     "customer_managed_encryption_enforcement_config",
+     "customer_supplied_encryption_enforcement_config",
+     "default_kms_key_name",
+     "google_managed_encryption_enforcement_config"
+    ],
+    "encryption.customer_managed_encryption_enforcement_config": [
+     "effective_time",
+     "restriction_mode"
+    ],
+    "encryption.customer_supplied_encryption_enforcement_config": [
+     "effective_time",
+     "restriction_mode"
+    ],
+    "encryption.google_managed_encryption_enforcement_config": [
+     "effective_time",
+     "restriction_mode"
+    ],
+    "hierarchical_namespace": [
+     "enabled"
+    ],
+    "ip_filter": [
+     "allow_all_service_agent_access",
+     "allow_cross_org_vpcs",
+     "mode",
+     "public_network_source",
+     "vpc_network_sources"
+    ],
+    "ip_filter.public_network_source": [
+     "allowed_ip_cidr_ranges"
+    ],
+    "ip_filter.vpc_network_sources": [
+     "allowed_ip_cidr_ranges",
+     "network"
+    ],
+    "lifecycle_rule": [
+     "action",
+     "condition"
+    ],
+    "lifecycle_rule.action": [
+     "storage_class",
+     "type"
+    ],
+    "lifecycle_rule.condition": [
+     "age",
+     "created_before",
+     "custom_time_before",
+     "days_since_custom_time",
+     "days_since_noncurrent_time",
+     "matches_prefix",
+     "matches_storage_class",
+     "matches_suffix",
+     "noncurrent_time_before",
+     "num_newer_versions",
+     "send_age_if_zero",
+     "send_days_since_custom_time_if_zero",
+     "send_days_since_noncurrent_time_if_zero",
+     "send_num_newer_versions_if_zero",
+     "size_above_bytes",
+     "size_below_bytes",
+     "with_state"
+    ],
+    "logging": [
+     "log_bucket",
+     "log_object_prefix"
+    ],
+    "retention_policy": [
+     "is_locked",
+     "retention_period"
+    ],
+    "soft_delete_policy": [
+     "effective_time",
+     "retention_duration_seconds"
+    ],
+    "timeouts": [
+     "create",
+     "read",
+     "update"
+    ],
+    "versioning": [
+     "enabled"
+    ],
+    "website": [
+     "main_page_suffix",
+     "not_found_page"
+    ]
+   },
+   "top_level": [
+    "autoclass",
+    "connection",
+    "cors",
+    "count",
+    "custom_placement_config",
+    "default_event_based_hold",
+    "deletion_policy",
+    "depends_on",
+    "dynamic",
+    "effective_labels",
+    "enable_object_retention",
+    "encryption",
+    "for_each",
+    "force_destroy",
+    "hierarchical_namespace",
+    "id",
+    "ip_filter",
+    "labels",
+    "lifecycle",
+    "lifecycle_rule",
+    "location",
+    "logging",
+    "name",
+    "project",
+    "project_number",
+    "provider",
+    "provisioner",
+    "public_access_prevention",
+    "requester_pays",
+    "retention_policy",
+    "rpo",
+    "self_link",
+    "soft_delete_policy",
+    "storage_class",
+    "terraform_labels",
+    "time_created",
+    "timeouts",
+    "uniform_bucket_level_access",
+    "updated",
+    "url",
+    "versioning",
+    "website"
+   ]
+  },
+  "google_storage_bucket_iam_member": {
+   "force_new_nested": {
+    "condition": [
+     "description",
+     "expression",
+     "title"
+    ]
+   },
+   "force_new_top_level": [
+    "bucket",
+    "condition",
+    "member",
+    "role"
+   ],
+   "nested_blocks": {
+    "condition": [
+     "description",
+     "expression",
+     "title"
+    ],
+    "timeouts": [
+     "create"
+    ]
+   },
+   "top_level": [
+    "bucket",
+    "condition",
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "etag",
+    "for_each",
+    "id",
+    "lifecycle",
+    "member",
+    "provider",
+    "provisioner",
+    "role",
+    "timeouts"
+   ]
+  }
+ }
+}

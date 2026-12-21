@@ -1,0 +1,12 @@
+{
+  "_comment": "Kubernetes resource types whose destruction loses data that cannot be recovered by re-applying. Same inclusion criterion as the AWS, Azure and Google lists: after `terraform destroy` + `terraform apply`, is the resource's *content* gone? Deleting a namespace deletes every object in it, including what other tools and Helm charts put there; deleting a PersistentVolumeClaim or a PersistentVolume deletes the volume's data whenever the reclaim policy is Delete, the default for dynamically provisioned volumes. Workloads (Deployment, StatefulSet, DaemonSet, Service, ConfigMap, Secret) are recreated from the configuration and deliberately do not belong here; a StatefulSet's volumes outlive it by default. Every entry is validated against the provider schema at pack-generation time.",
+
+  "resource_types": [
+    "kubernetes_namespace",
+    "kubernetes_namespace_v1",
+    "kubernetes_persistent_volume",
+    "kubernetes_persistent_volume_claim",
+    "kubernetes_persistent_volume_claim_v1",
+    "kubernetes_persistent_volume_v1"
+  ]
+}

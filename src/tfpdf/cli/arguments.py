@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import os
 
-from .forges import default_base_ref, default_post_comment
+from .repository import default_base_ref, default_post_comment
 
 _LICENSE_API_BASE_DEFAULT = "https://api.tfpredeployfirewall.com"
 

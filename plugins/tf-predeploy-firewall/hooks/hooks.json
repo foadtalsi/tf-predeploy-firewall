@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --from git+https://github.com/foadtalsi/tf-predeploy-firewall@v1 tf-predeploy-firewall hook",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hook.py\"",
             "timeout": 120
           }
         ]

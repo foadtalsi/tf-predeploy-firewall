@@ -292,8 +292,12 @@ def parse_pack(fp: IO[bytes] | bytes) -> _LoadedPack:
         decompressed = gzip.decompress(raw)
     except (OSError, EOFError) as exc:
         raise PackError(f"pack is not gzip: {exc}") from exc
+    return _parse_document(decompressed)
+
+
+def _parse_document(content: bytes) -> _LoadedPack:
     try:
-        document = json.loads(decompressed)
+        document = json.loads(content)
     except json.JSONDecodeError as exc:
         raise PackError(f"decoding pack: {exc}") from exc
     if not isinstance(document, dict):
@@ -312,10 +316,16 @@ def load() -> KnowledgeBase:
     """Load embedded schema coverage, also used when no extended pack is available."""
     packs: list[_LoadedPack] = []
     data_dir = resources.files(__package__).joinpath("data")
-    names = sorted(pack.name for pack in data_dir.iterdir() if pack.name.endswith(".json.gz"))
+    # The wheel ships gzipped packs. The Claude Code plugin ships the same packs as plain JSON, so
+    # that everything it contains can be read; a large provider is split across several files,
+    # each a pack of its own covering different resource types.
+    names = sorted(
+        pack.name for pack in data_dir.iterdir() if pack.name.endswith((".json.gz", ".json"))
+    )
     for name in names:
         try:
-            packs.append(parse_pack(data_dir.joinpath(name).read_bytes()))
+            content = data_dir.joinpath(name).read_bytes()
+            packs.append(parse_pack(content) if name.endswith(".gz") else _parse_document(content))
         except PackError as exc:
             # A shipped pack that doesn't parse is a broken build, not a
             # degraded one — it was checked in, so fail loudly at load rather

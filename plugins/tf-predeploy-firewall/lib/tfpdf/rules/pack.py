@@ -1,0 +1,495 @@
+"""Connect rule-pack definitions to executable detectors."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from functools import lru_cache
+
+from .. import ruledef
+from ..ruledef import Pack, RulePackError
+from ..ruledef import Rule as RuleSpec
+from .ai_patterns import (
+    ContainerImageLatestTagRule,
+    DuplicateSidInForLoopRule,
+    InvalidPublicEcrUrlRule,
+    LocalExecDbOrSecretRule,
+    NonsensitiveSecretRule,
+    OneOnForEachMapWithoutDistinctRule,
+    RdsStorageNotEncryptedRule,
+    RelativeFilePathRule,
+    SecretsManagerWildcardRule,
+    SgEgressDroppedRule,
+    UnknownCountExpressionRule,
+    UnsafeZeroIndexOnConditionalRule,
+)
+from .aws_access import (
+    Apigatewayv2RouteWithoutAuthorizerRule,
+    CloudfrontOriginHttpOnlyRule,
+    CognitoUserWritablePrivilegeAttributeRule,
+    IamPrivilegeEscalationWildcardRolesRule,
+    IamWriteAccessToCloudtrailBucketRule,
+    ServicePrincipalWithoutSourceConditionRule,
+)
+from .aws_api_constraints import (
+    Apigatewayv2HttpStageExecutionLoggingRule,
+    CloudfrontCacheKeyWithCachingDisabledRule,
+    CloudfrontOriginRequestPolicyAuthorizationRule,
+    CloudtrailPrefixOutsideBucketPolicyRule,
+    CognitoMfaWithoutFactorRule,
+    EventbridgeScheduleOnCustomBusRule,
+    RdsStaticParameterAppliedImmediatelyRule,
+    S3InfrequentAccessTransitionTooEarlyRule,
+    SnsRawDeliveryUnsupportedProtocolRule,
+)
+from .aws_posture import (
+    AccessLoggingMissingRule,
+    CloudfrontDefaultCertificateRule,
+    CognitoDefaultEmailSenderRule,
+    CognitoDeletionProtectionOffRule,
+    DbPasswordInStateRule,
+    EcsContainerNotHardenedRule,
+    EcsExecEnabledRule,
+    LambdaSqsMissingPartialBatchResponseRule,
+    RdsIamAuthDisabledRule,
+    S3CorsWildcardOriginWriteRule,
+    SnsTopicEncryptionRule,
+    SubnetPublicIpOnLaunchRule,
+    WafMissingRule,
+)
+from .aws_wiring import (
+    CloudfrontSpaErrorPageMasksApiRule,
+    KmsKeyPolicyMissingServicePrincipalRule,
+    LambdaMissingInvokePermissionRule,
+    QueueOrTopicPolicyMissingPublisherRule,
+    SecurityGroupInlineAndStandaloneRulesRule,
+)
+from .base import Options, Rule, RuleSet
+from .cross_resource import (
+    EcsExecutionRoleMissingSecretsRule,
+    EcsSecretValueFromJsonRule,
+    EcsServiceMissingListenerDependsOnRule,
+    KmsPolicyHardcodedRoleArnRule,
+    LbListenerRuleUnstablePriorityRule,
+    NatGatewayMissingIgwDependsOnRule,
+    S3KmsMissingBucketKeyRule,
+    S3ReplicationMissingKmsCriteriaRule,
+    UnsupportedResourceAssociationRule,
+    WafCwLoggingMissingResourcePolicyRule,
+)
+from .declarative import DeclarativeRule
+from .detectors import (
+    ForceNewChangeRule,
+    IAMWildcardRule,
+    MissingLifecycleRule,
+    UnknownAttributeRule,
+    UnpinnedVersionRule,
+)
+from .logic_checks import (
+    AuroraUnsupportedInstanceClassRule,
+    BackupScheduleNameMismatchRule,
+    RouteTableDuplicateDefaultRouteRule,
+    S3InvalidGlacierTransitionRule,
+    S3VersioningNotEnabledRule,
+    StaticNameCreateBeforeDestroyRule,
+    SubnetMissingRouteTableAssociationRule,
+    VpcEndpointServiceMissingTypeRule,
+    VpcPeeringOverlappingCidrRule,
+)
+from .predicates import CONFIRM_PREDICATES, VALUE_PREDICATES, known_predicates
+from .schema_constraints import (
+    ConflictingArgumentsRule,
+    DeprecatedAttributeRule,
+    HallucinatedExportedAttributeRule,
+    InvalidAwsEnumOrTypeRule,
+)
+from .structure_and_security import (
+    ApiGatewayNoAuthRule,
+    ApiGatewayTimestampRedeployRule,
+    DeprecatedWafClassicRule,
+    DuplicateBlockDeclarationRule,
+    DynamicModuleSourceRule,
+    HallucinatedIamConditionOrSsoLockoutRule,
+    HallucinatedResourceTypeRule,
+    IamExampleAccountIdRule,
+    IamOidcMissingConditionRule,
+    IamPolicyAttachmentExclusiveRule,
+    IamUnknownAwsManagedPolicyRule,
+    InvalidCrossModuleReferenceRule,
+    MissingLocalModulePathRule,
+)
+from .unresolved import UnresolvedGuardRule, guard_rules
+
+#: The rules this build reaches for by name. The .tfvars and terragrunt
+#: scanners judge a value by exactly the same standard as a resource attribute,
+#: and they do it by reading these definitions rather than by re-declaring the
+#: patterns — two divergent definitions of "looks like a secret" would be a bug
+#: waiting to happen.
+REQUIRED_IDS = ("hardcoded_credential", "open_cidr", "credential_value_entropy")
+
+CREDENTIAL_VALUE_GROUP = "credential_value"
+
+
+class BrokenBuildError(RuntimeError):
+    """An unusable built-in pack. Stop rather than report success without running rules."""
+
+
+@dataclass(slots=True, frozen=True)
+class _PackRefs:
+    pack: Pack
+    credential_name: re.Pattern[str] | None
+    credential_values: tuple[RuleSpec, ...]
+    open_cidr: str
+
+
+def builtin_pack_source() -> bytes:
+    """Return the built-in pack as YAML."""
+    return ruledef.builtin_yaml()
+
+
+@lru_cache(maxsize=1)
+def _load_builtin() -> _PackRefs:
+    try:
+        pack = ruledef.builtin()
+        pack.require_ids(*REQUIRED_IDS)
+        _validate_predicates(pack)
+        if not pack.group(CREDENTIAL_VALUE_GROUP):
+            raise RulePackError(f"rule pack defines no {CREDENTIAL_VALUE_GROUP!r} group")
+    except (RulePackError, OSError) as exc:
+        raise BrokenBuildError(f"tf-predeploy-firewall: {exc}") from exc
+
+    credential = pack.by_id("hardcoded_credential")
+    open_cidr = pack.by_id("open_cidr")
+    assert credential is not None and credential.match is not None  # require_ids
+    assert open_cidr is not None and open_cidr.match is not None
+
+    values = tuple(
+        rule
+        for rule in pack.group(CREDENTIAL_VALUE_GROUP)
+        if rule.match and rule.match.value_re is not None
+    )
+
+    return _PackRefs(
+        pack=pack,
+        credential_name=credential.match.attr_name_re,
+        credential_values=values,
+        open_cidr=open_cidr.match.value_contains,
+    )
+
+
+def builtin_pack() -> Pack:
+    """Return the pack shipped with this version."""
+    return _load_builtin().pack
+
+
+def _validate_predicates(p: Pack) -> None:
+    """Reject predicates unsupported by this scanner version."""
+    confirm, value = known_predicates()
+    for rule in p.rules:
+        if rule.match is None:
+            continue
+        if rule.match.confirm and rule.match.confirm not in CONFIRM_PREDICATES:
+            raise RulePackError(
+                f"rule {rule.id!r} names unknown confirm predicate {rule.match.confirm!r} "
+                f"(available: {', '.join(confirm)})"
+            )
+        if rule.match.predicate and rule.match.predicate not in VALUE_PREDICATES:
+            raise RulePackError(
+                f"rule {rule.id!r} names unknown predicate {rule.match.predicate!r} "
+                f"(available: {', '.join(value)})"
+            )
+
+
+@dataclass(slots=True, frozen=True)
+class _BuiltRule:
+    """An executable rule paired with its declaration for metadata-based filtering."""
+
+    rule: Rule
+    #: The definition, or a group's first member.
+    spec: RuleSpec
+
+
+def _build_rules(p: Pack) -> list[_BuiltRule]:
+    out: list[_BuiltRule] = []
+    emitted: set[str] = set()
+
+    for spec in p.rules:
+        if spec.group:
+            if spec.group in emitted:
+                continue  # the whole group was emitted with its first member
+            emitted.add(spec.group)
+            group = p.group(spec.group)
+            first = group[0]
+            assert first.match is not None  # index() rejects a non-declarative member
+            out.append(
+                _BuiltRule(rule=DeclarativeRule(specs=group, scope=first.match.scope), spec=first)
+            )
+        elif spec.match is not None:
+            out.append(
+                _BuiltRule(rule=DeclarativeRule(specs=[spec], scope=spec.match.scope), spec=spec)
+            )
+        elif spec.engine == "unresolved_guard_value":
+            # The one engine built from other rules: it reports what the guard rules of this
+            # same pack could not evaluate.
+            out.append(_BuiltRule(rule=UnresolvedGuardRule(spec, guard_rules(p)), spec=spec))
+        else:
+            rule = _compiled_engine(spec)
+            if rule is not None:
+                out.append(_BuiltRule(rule=rule, spec=spec))
+    return out
+
+
+def from_pack(p: Pack) -> list[Rule]:
+    """Build rules in pack order, combining declarative alternatives into first-match groups."""
+    return [b.rule for b in _build_rules(p)]
+
+
+def default_rules(opts: Options | None = None) -> list[Rule]:
+    """Return the built-in rules in pack order."""
+    return from_pack(builtin_pack())
+
+
+def rules_for_category(p: Pack, category: str) -> Rule:
+    """Combine every rule in a category into one detector."""
+    out = RuleSet(b.rule for b in _build_rules(p) if b.spec.category == category)
+    if not out:
+        raise RulePackError(f"pack defines no runnable rules for category {category!r}")
+    return out
+
+
+def _compiled_engine(spec: RuleSpec) -> Rule | None:
+    """Build a static detector, returning None for plan rules and disabled rules."""
+    engine = spec.engine
+    if engine == "unknown_attribute":
+        return UnknownAttributeRule()
+    if engine == "force_new_change":
+        return ForceNewChangeRule()
+    if engine == "missing_lifecycle":
+        return MissingLifecycleRule()
+    if engine == "unpinned_version":
+        return UnpinnedVersionRule()
+    if engine == "iam_wildcard":
+        return IAMWildcardRule()
+    if engine == "nonsensitive_on_secret":
+        return NonsensitiveSecretRule()
+    if engine == "rds_storage_not_encrypted":
+        return RdsStorageNotEncryptedRule()
+    if engine == "sg_egress_dropped":
+        return SgEgressDroppedRule()
+    if engine == "duplicate_sid_in_for_loop":
+        return DuplicateSidInForLoopRule()
+    if engine == "secretsmanager_wildcard_without_dash":
+        return SecretsManagerWildcardRule()
+    if engine == "invalid_public_ecr_url":
+        return InvalidPublicEcrUrlRule()
+    if engine == "container_image_latest_tag":
+        return ContainerImageLatestTagRule()
+    if engine == "unsafe_zero_index_on_conditional":
+        return UnsafeZeroIndexOnConditionalRule()
+    if engine == "relative_file_path_without_path_module":
+        return RelativeFilePathRule()
+    if engine == "local_exec_db_or_secret":
+        return LocalExecDbOrSecretRule()
+    if engine == "ecs_execution_role_missing_secrets_access":
+        return EcsExecutionRoleMissingSecretsRule()
+    if engine == "ecs_secret_valuefrom_missing_json_key":
+        return EcsSecretValueFromJsonRule()
+    if engine == "ecs_service_missing_listener_depends_on":
+        return EcsServiceMissingListenerDependsOnRule()
+    if engine == "kms_policy_hardcoded_role_arn":
+        return KmsPolicyHardcodedRoleArnRule()
+    if engine == "lb_listener_rule_unstable_priority":
+        return LbListenerRuleUnstablePriorityRule()
+    if engine == "s3_kms_missing_bucket_key":
+        return S3KmsMissingBucketKeyRule()
+    if engine == "nat_gateway_missing_igw_depends_on":
+        return NatGatewayMissingIgwDependsOnRule()
+    if engine == "deprecated_attribute":
+        return DeprecatedAttributeRule()
+    if engine == "conflicting_arguments":
+        return ConflictingArgumentsRule()
+    if engine == "hallucinated_resource_type":
+        return HallucinatedResourceTypeRule()
+    if engine == "duplicate_block_declaration":
+        return DuplicateBlockDeclarationRule()
+    if engine == "dynamic_module_source":
+        return DynamicModuleSourceRule()
+    if engine == "missing_local_module_path":
+        return MissingLocalModulePathRule()
+    if engine == "invalid_cross_module_reference":
+        return InvalidCrossModuleReferenceRule()
+    if engine == "iam_policy_attachment_exclusive":
+        return IamPolicyAttachmentExclusiveRule()
+    if engine == "iam_oidc_missing_condition":
+        return IamOidcMissingConditionRule()
+    if engine == "iam_example_account_id":
+        return IamExampleAccountIdRule()
+    if engine == "iam_unknown_aws_managed_policy":
+        return IamUnknownAwsManagedPolicyRule()
+    if engine == "api_gateway_no_auth":
+        return ApiGatewayNoAuthRule()
+    if engine == "api_gateway_timestamp_redeploy":
+        return ApiGatewayTimestampRedeployRule()
+    if engine == "deprecated_waf_classic":
+        return DeprecatedWafClassicRule()
+    if engine == "route_table_duplicate_default_route":
+        return RouteTableDuplicateDefaultRouteRule()
+    if engine == "subnet_missing_route_table_association":
+        return SubnetMissingRouteTableAssociationRule()
+    if engine == "vpc_peering_overlapping_cidr":
+        return VpcPeeringOverlappingCidrRule()
+    if engine == "s3_invalid_glacier_transition":
+        return S3InvalidGlacierTransitionRule()
+    if engine == "s3_versioning_not_enabled":
+        return S3VersioningNotEnabledRule()
+    if engine == "aurora_unsupported_instance_class":
+        return AuroraUnsupportedInstanceClassRule()
+    if engine == "backup_schedule_name_mismatch":
+        return BackupScheduleNameMismatchRule()
+    if engine == "invalid_aws_enum_or_type":
+        return InvalidAwsEnumOrTypeRule()
+    if engine == "hallucinated_exported_attribute":
+        return HallucinatedExportedAttributeRule()
+    if engine == "static_name_with_create_before_destroy":
+        return StaticNameCreateBeforeDestroyRule()
+    if engine == "vpc_endpoint_service_missing_type":
+        return VpcEndpointServiceMissingTypeRule()
+    if engine == "unsupported_resource_association":
+        return UnsupportedResourceAssociationRule()
+    if engine == "s3_replication_missing_kms_criteria":
+        return S3ReplicationMissingKmsCriteriaRule()
+    if engine == "waf_cw_logging_missing_resource_policy":
+        return WafCwLoggingMissingResourcePolicyRule()
+    if engine == "unknown_count_expression":
+        return UnknownCountExpressionRule()
+    if engine == "one_on_for_each_map_without_distinct":
+        return OneOnForEachMapWithoutDistinctRule()
+    if engine == "hallucinated_iam_condition_or_sso_lockout":
+        return HallucinatedIamConditionOrSsoLockoutRule()
+    if engine == "rds_static_parameter_applied_immediately":
+        return RdsStaticParameterAppliedImmediatelyRule()
+    if engine == "s3_infrequent_access_transition_too_early":
+        return S3InfrequentAccessTransitionTooEarlyRule()
+    if engine == "cloudfront_cache_key_with_caching_disabled":
+        return CloudfrontCacheKeyWithCachingDisabledRule()
+    if engine == "cloudfront_origin_request_policy_authorization":
+        return CloudfrontOriginRequestPolicyAuthorizationRule()
+    if engine == "eventbridge_schedule_on_custom_bus":
+        return EventbridgeScheduleOnCustomBusRule()
+    if engine == "sns_raw_delivery_unsupported_protocol":
+        return SnsRawDeliveryUnsupportedProtocolRule()
+    if engine == "apigatewayv2_http_stage_execution_logging":
+        return Apigatewayv2HttpStageExecutionLoggingRule()
+    if engine == "cloudtrail_prefix_outside_bucket_policy":
+        return CloudtrailPrefixOutsideBucketPolicyRule()
+    if engine == "cognito_mfa_without_factor":
+        return CognitoMfaWithoutFactorRule()
+    if engine == "kms_key_policy_missing_service_principal":
+        return KmsKeyPolicyMissingServicePrincipalRule()
+    if engine == "queue_or_topic_policy_missing_publisher":
+        return QueueOrTopicPolicyMissingPublisherRule()
+    if engine == "lambda_missing_invoke_permission":
+        return LambdaMissingInvokePermissionRule()
+    if engine == "cloudfront_spa_error_page_masks_api":
+        return CloudfrontSpaErrorPageMasksApiRule()
+    if engine == "security_group_inline_and_standalone_rules":
+        return SecurityGroupInlineAndStandaloneRulesRule()
+    if engine == "iam_privilege_escalation_wildcard_roles":
+        return IamPrivilegeEscalationWildcardRolesRule()
+    if engine == "apigatewayv2_route_without_authorizer":
+        return Apigatewayv2RouteWithoutAuthorizerRule()
+    if engine == "cognito_user_writable_privilege_attribute":
+        return CognitoUserWritablePrivilegeAttributeRule()
+    if engine == "cloudfront_origin_http_only":
+        return CloudfrontOriginHttpOnlyRule()
+    if engine == "iam_write_access_to_cloudtrail_bucket":
+        return IamWriteAccessToCloudtrailBucketRule()
+    if engine == "service_principal_without_source_condition":
+        return ServicePrincipalWithoutSourceConditionRule()
+    if engine == "s3_cors_wildcard_origin_write":
+        return S3CorsWildcardOriginWriteRule()
+    if engine == "ecs_exec_enabled":
+        return EcsExecEnabledRule()
+    if engine == "db_password_in_state":
+        return DbPasswordInStateRule()
+    if engine == "sns_topic_not_encrypted":
+        return SnsTopicEncryptionRule()
+    if engine == "access_logging_missing":
+        return AccessLoggingMissingRule()
+    if engine == "waf_missing":
+        return WafMissingRule()
+    if engine == "subnet_public_ip_on_launch":
+        return SubnetPublicIpOnLaunchRule()
+    if engine == "ecs_container_not_hardened":
+        return EcsContainerNotHardenedRule()
+    if engine == "cognito_default_email_sender":
+        return CognitoDefaultEmailSenderRule()
+    if engine == "cognito_deletion_protection_off":
+        return CognitoDeletionProtectionOffRule()
+    if engine == "lambda_sqs_missing_partial_batch_response":
+        return LambdaSqsMissingPartialBatchResponseRule()
+    if engine == "cloudfront_default_certificate":
+        return CloudfrontDefaultCertificateRule()
+    if engine == "rds_iam_auth_disabled":
+        return RdsIamAuthDisabledRule()
+    if engine == "sns_aws_managed_key_unusable_by_publisher":
+        # Reported by SnsTopicEncryptionRule, which reads both settings of a topic at once.
+        return None
+
+    # Plan rules run from the plan, and the file-level rules from the engine and the file
+    # scanners, which build those findings themselves.
+    if engine in (
+        "confirmed_replace",
+        "unexpected_drift",
+        "large_blast_radius",
+        "unparsable_file",
+        "unparsable_base_file",
+        "unreadable_file",
+        "schema_version_mismatch",
+        "unsupported_file_format",
+    ):
+        return None
+
+    raise RulePackError(f"rule {spec.id!r} names unknown engine {spec.engine!r}")
+
+
+# --- the shared value vocabulary -----------------------------------------
+
+
+def is_credential_attr_name(name: str) -> bool:
+    """Check whether an attribute name suggests credentials, such as password, api_key, or token."""
+    pattern = _load_builtin().credential_name
+    return pattern is not None and pattern.search(name) is not None
+
+
+def match_credential_value_pattern(value: str) -> tuple[str, bool]:
+    """Match a value against known credential formats. Return (pattern label, True), or ("",
+    False).
+    """
+    from .entropy import byte_len
+
+    for spec in _load_builtin().credential_values:
+        matcher = spec.match
+        assert matcher is not None and matcher.value_re is not None  # filtered at load
+        if matcher.min_length > 0 and byte_len(value) < matcher.min_length:
+            continue
+        found = matcher.value_re.search(value)
+        if found is None or not found.group(0):
+            continue
+        if matcher.confirm and not CONFIRM_PREDICATES[matcher.confirm](found.group(0)):
+            continue
+        return spec.label, True
+    return "", False
+
+
+def is_secret_like_attr_name(name: str) -> bool:
+    """Check whether a name is one the entropy fallback measures, read from its rule definition."""
+    entropy = _load_builtin().pack.by_id("credential_value_entropy")
+    assert entropy is not None and entropy.match is not None
+    pattern = entropy.match.attr_name_re
+    return pattern is not None and pattern.search(name) is not None
+
+
+def is_open_cidr(value: str) -> bool:
+    """Check whether a value matches the pack's unrestricted CIDR pattern."""
+    return value == _load_builtin().open_cidr

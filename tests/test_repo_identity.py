@@ -10,8 +10,8 @@ from pathlib import Path
 import pytest
 
 from httpstub import Request, Response, StubServer
-from tfpdf.cli.forges import _repo_path_from_remote_url, repo_full_name
 from tfpdf.cli.orgpolicy import report_usage
+from tfpdf.cli.repository import _repo_path_from_remote_url, repo_full_name
 from tfpdf.report.finding import Category, Finding, Severity
 
 # Clear CI identity variables so tests actually exercise the Git-remote fallback.

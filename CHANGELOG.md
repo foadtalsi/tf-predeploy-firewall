@@ -28,6 +28,13 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 ## [Unreleased]
 
+### Changed
+
+- The Claude Code plugin (1.13.1) carries the scanner's source and starts it with `python3`,
+  version 3.11 or later. It no longer needs uv and downloads nothing when it starts. The API key of
+  a paid plan is now an option of the plugin, no longer read from the shell's `TFPDF_LICENSE_KEY`.
+- The MCP server no longer loads the code that publishes to GitHub and GitLab.
+
 ## [v1.13.0] - 2026-12-21
 
 The MCP server, reviewed as a coding agent uses it, and the rules reviewed against training

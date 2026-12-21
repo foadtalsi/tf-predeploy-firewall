@@ -22,11 +22,6 @@ from ..rules import Rule, sprint
 from ..rules.changedattrs import ChangedAttrKey
 from . import pathcontext, terraformscan
 from .config import Config, ConfigError, load_custom_rules
-from .forges import (
-    post_suggestions,
-    post_to_pr,
-    request_second_reviewer_if_critical,
-)
 from .orgpolicy import apply_waivers, report_usage
 
 
@@ -530,6 +525,9 @@ def _publish_reports(
         )
 
     if post_comment:
+        # Loaded only to publish: a local scan never touches the GitHub or GitLab clients.
+        from .forges import post_suggestions, post_to_pr, request_second_reviewer_if_critical
+
         try:
             post_to_pr(body)
         except Exception as exc:
