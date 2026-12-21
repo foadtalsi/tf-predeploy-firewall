@@ -2220,7 +2220,7 @@ def closest_known(name: str, candidates: set[str] | frozenset[str], cap: int) ->
     """
     best: str | None = None
     best_key: tuple[int, int] | None = None
-    for candidate in candidates:
+    for candidate in sorted(candidates):
         if best_key is not None and abs(len(candidate) - len(name)) > best_key[0]:
             continue
         dist = levenshtein_capped(name, candidate, cap if best_key is None else best_key[0])

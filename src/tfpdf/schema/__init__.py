@@ -3,6 +3,7 @@
 from .loader import (
     PACK_FORMAT_VERSION,
     REGISTRY_NAMESPACE,
+    Constraints,
     Coverage,
     ForceNewSpec,
     KnowledgeBase,
@@ -17,6 +18,7 @@ from .loader import (
 __all__ = [
     "PACK_FORMAT_VERSION",
     "REGISTRY_NAMESPACE",
+    "Constraints",
     "Coverage",
     "ForceNewSpec",
     "KnowledgeBase",

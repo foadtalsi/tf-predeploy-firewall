@@ -56,6 +56,21 @@ def changed_terraform(repo_dir: str, mode: Mode) -> list[ChangedFile]:
     )
 
 
+def companion_files(repo_dir: str, mode: Mode) -> list[ChangedFile]:
+    """The files that decide what a change destroys without being scanned themselves: the
+    Terraform files it deletes, and the variable files Terraform loads on its own."""
+    deleted = _select(
+        mode,
+        repo_dir,
+        diff.staged_deleted_terraform_files,
+        diff.uncommitted_deleted_terraform_files,
+        lambda _: [],
+        diff.deleted_terraform_files,
+    )
+    variables = [] if mode.full_repo else changed_tfvars(repo_dir, mode)
+    return deleted + [changed for changed in variables if not changed.read_error]
+
+
 def changed_terragrunt(repo_dir: str, mode: Mode) -> list[ChangedFile]:
     return _select(
         mode,

@@ -5,6 +5,16 @@
  "provider_version": "8.12.0",
  "resources": {
   "google_artifact_registry_repository": {
+   "booleans": [
+    "cleanup_policy_dry_run",
+    "disallow_unspecified_mode"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "location",
+    "project"
+   ],
    "critical": true,
    "force_new_nested": {
     "maven_config": [
@@ -192,6 +202,18 @@
      "enablement_state_reason"
     ]
    },
+   "read_only": [
+    "create_time",
+    "effective_labels",
+    "name",
+    "registry_uri",
+    "terraform_labels",
+    "update_time"
+   ],
+   "required": [
+    "format",
+    "repository_id"
+   ],
    "top_level": [
     "cleanup_policies",
     "cleanup_policy_dry_run",
@@ -230,6 +252,18 @@
    ]
   },
   "google_bigquery_dataset": {
+   "booleans": [
+    "delete_contents_on_destroy",
+    "is_case_insensitive"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "is_case_insensitive",
+    "max_time_travel_hours",
+    "project",
+    "storage_billing_model"
+   ],
    "critical": true,
    "force_new_nested": {
     "external_dataset_reference": [
@@ -297,6 +331,21 @@
      "update"
     ]
    },
+   "numbers": [
+    "default_partition_expiration_ms",
+    "default_table_expiration_ms"
+   ],
+   "read_only": [
+    "creation_time",
+    "effective_labels",
+    "etag",
+    "last_modified_time",
+    "self_link",
+    "terraform_labels"
+   ],
+   "required": [
+    "dataset_id"
+   ],
    "top_level": [
     "access",
     "connection",
@@ -337,6 +386,19 @@
    ]
   },
   "google_bigquery_table": {
+   "booleans": [
+    "deletion_protection",
+    "ignore_auto_generated_schema",
+    "require_partition_filter"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "expiration_time",
+    "id",
+    "max_staleness",
+    "project",
+    "schema"
+   ],
    "critical": true,
    "force_new_nested": {
     "biglake_configuration": [
@@ -529,6 +591,27 @@
      "use_legacy_sql"
     ]
    },
+   "numbers": [
+    "expiration_time"
+   ],
+   "read_only": [
+    "creation_time",
+    "effective_labels",
+    "etag",
+    "generated_schema_columns",
+    "last_modified_time",
+    "location",
+    "num_bytes",
+    "num_long_term_bytes",
+    "num_rows",
+    "self_link",
+    "terraform_labels",
+    "type"
+   ],
+   "required": [
+    "dataset_id",
+    "table_id"
+   ],
    "top_level": [
     "biglake_configuration",
     "clustering",
@@ -582,6 +665,20 @@
    ]
   },
   "google_cloud_run_v2_service": {
+   "booleans": [
+    "default_uri_disabled",
+    "deletion_protection",
+    "iap_enabled",
+    "invoker_iam_disabled",
+    "ssh_enabled"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "ingress",
+    "launch_stage",
+    "project"
+   ],
    "force_new_top_level": [
     "location",
     "name",
@@ -868,6 +965,34 @@
      "uri"
     ]
    },
+   "read_only": [
+    "conditions",
+    "create_time",
+    "creator",
+    "delete_time",
+    "effective_annotations",
+    "effective_labels",
+    "etag",
+    "expire_time",
+    "generation",
+    "last_modifier",
+    "latest_created_revision",
+    "latest_ready_revision",
+    "observed_generation",
+    "reconciling",
+    "terminal_condition",
+    "terraform_labels",
+    "traffic_statuses",
+    "uid",
+    "update_time",
+    "uri",
+    "urls"
+   ],
+   "required": [
+    "location",
+    "name",
+    "template"
+   ],
    "top_level": [
     "annotations",
     "binary_authorization",
@@ -927,6 +1052,11 @@
    ]
   },
   "google_cloudfunctions2_function": {
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "project"
+   ],
    "force_new_nested": {
     "build_config.source.repo_source": [
      "project_id"
@@ -1035,6 +1165,18 @@
      "update"
     ]
    },
+   "read_only": [
+    "effective_labels",
+    "environment",
+    "state",
+    "terraform_labels",
+    "update_time",
+    "url"
+   ],
+   "required": [
+    "location",
+    "name"
+   ],
    "top_level": [
     "build_config",
     "connection",
@@ -1065,6 +1207,17 @@
    ]
   },
   "google_compute_address": {
+   "computed_when_absent": [
+    "address",
+    "deletion_policy",
+    "id",
+    "network_tier",
+    "prefix_length",
+    "project",
+    "purpose",
+    "region",
+    "subnetwork"
+   ],
    "force_new_top_level": [
     "address",
     "address_type",
@@ -1088,6 +1241,21 @@
      "update"
     ]
    },
+   "numbers": [
+    "prefix_length"
+   ],
+   "read_only": [
+    "address_id",
+    "creation_timestamp",
+    "effective_labels",
+    "label_fingerprint",
+    "self_link",
+    "terraform_labels",
+    "users"
+   ],
+   "required": [
+    "name"
+   ],
    "top_level": [
     "address",
     "address_id",
@@ -1125,6 +1293,18 @@
    ]
   },
   "google_compute_backend_service": {
+   "booleans": [
+    "enable_cdn"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "port_name",
+    "project",
+    "protocol",
+    "session_affinity",
+    "timeout_sec"
+   ],
    "force_new_nested": {
     "params": [
      "resource_manager_tags"
@@ -1312,6 +1492,21 @@
      "uniform_resource_identifier"
     ]
    },
+   "numbers": [
+    "affinity_cookie_ttl_sec",
+    "connection_draining_timeout_sec",
+    "external_managed_migration_testing_percentage",
+    "timeout_sec"
+   ],
+   "read_only": [
+    "creation_timestamp",
+    "fingerprint",
+    "generated_id",
+    "self_link"
+   ],
+   "required": [
+    "name"
+   ],
    "top_level": [
     "affinity_cookie_ttl_sec",
     "backend",
@@ -1367,6 +1562,23 @@
    ]
   },
   "google_compute_disk": {
+   "booleans": [
+    "create_snapshot_before_destroy",
+    "enable_confidential_compute"
+   ],
+   "computed_when_absent": [
+    "access_mode",
+    "deletion_policy",
+    "enable_confidential_compute",
+    "id",
+    "licenses",
+    "physical_block_size_bytes",
+    "project",
+    "provisioned_iops",
+    "provisioned_throughput",
+    "size",
+    "zone"
+   ],
    "critical": true,
    "force_new_nested": {
     "async_primary_disk": [
@@ -1457,6 +1669,30 @@
      "update"
     ]
    },
+   "numbers": [
+    "physical_block_size_bytes",
+    "provisioned_iops",
+    "provisioned_throughput",
+    "size"
+   ],
+   "read_only": [
+    "creation_timestamp",
+    "disk_id",
+    "effective_labels",
+    "label_fingerprint",
+    "last_attach_timestamp",
+    "last_detach_timestamp",
+    "self_link",
+    "source_disk_id",
+    "source_image_id",
+    "source_instant_snapshot_id",
+    "source_snapshot_id",
+    "terraform_labels",
+    "users"
+   ],
+   "required": [
+    "name"
+   ],
    "top_level": [
     "access_mode",
     "architecture",
@@ -1513,6 +1749,18 @@
    ]
   },
   "google_compute_firewall": {
+   "booleans": [
+    "disabled",
+    "enable_logging"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "destination_ranges",
+    "direction",
+    "enable_logging",
+    "id",
+    "project"
+   ],
    "force_new_top_level": [
     "direction",
     "name",
@@ -1540,6 +1788,18 @@
      "update"
     ]
    },
+   "numbers": [
+    "priority"
+   ],
+   "read_only": [
+    "creation_timestamp",
+    "firewall_id",
+    "self_link"
+   ],
+   "required": [
+    "name",
+    "network"
+   ],
    "top_level": [
     "allow",
     "connection",
@@ -1576,6 +1836,27 @@
    ]
   },
   "google_compute_forwarding_rule": {
+   "booleans": [
+    "all_ports",
+    "allow_global_access",
+    "allow_psc_global_access",
+    "is_mirroring_collector",
+    "no_automate_dns_zone",
+    "recreate_closed_psc"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "ip_address",
+    "ip_protocol",
+    "ip_version",
+    "network",
+    "network_tier",
+    "port_range",
+    "project",
+    "region",
+    "subnetwork"
+   ],
    "force_new_nested": {
     "service_directory_registrations": [
      "namespace",
@@ -1616,6 +1897,21 @@
      "update"
     ]
    },
+   "read_only": [
+    "base_forwarding_rule",
+    "creation_timestamp",
+    "effective_labels",
+    "forwarding_rule_id",
+    "label_fingerprint",
+    "psc_connection_id",
+    "psc_connection_status",
+    "self_link",
+    "service_name",
+    "terraform_labels"
+   ],
+   "required": [
+    "name"
+   ],
    "top_level": [
     "all_ports",
     "allow_global_access",
@@ -1667,6 +1963,13 @@
    ]
   },
   "google_compute_global_address": {
+   "computed_when_absent": [
+    "address",
+    "deletion_policy",
+    "id",
+    "prefix_length",
+    "project"
+   ],
    "force_new_top_level": [
     "address",
     "address_type",
@@ -1685,6 +1988,19 @@
      "update"
     ]
    },
+   "numbers": [
+    "prefix_length"
+   ],
+   "read_only": [
+    "creation_timestamp",
+    "effective_labels",
+    "label_fingerprint",
+    "self_link",
+    "terraform_labels"
+   ],
+   "required": [
+    "name"
+   ],
    "top_level": [
     "address",
     "address_type",
@@ -1715,6 +2031,20 @@
    ]
   },
   "google_compute_global_forwarding_rule": {
+   "booleans": [
+    "no_automate_dns_zone"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "ip_address",
+    "ip_addresses",
+    "ip_protocol",
+    "network",
+    "network_tier",
+    "project",
+    "subnetwork"
+   ],
    "force_new_nested": {
     "metadata_filters": [
      "filter_labels",
@@ -1766,6 +2096,22 @@
      "update"
     ]
    },
+   "numbers": [
+    "external_managed_backend_bucket_migration_testing_percentage"
+   ],
+   "read_only": [
+    "base_forwarding_rule",
+    "effective_labels",
+    "forwarding_rule_id",
+    "label_fingerprint",
+    "psc_connection_id",
+    "psc_connection_status",
+    "self_link",
+    "terraform_labels"
+   ],
+   "required": [
+    "name"
+   ],
    "top_level": [
     "backend_service",
     "base_forwarding_rule",
@@ -1810,6 +2156,11 @@
    ]
   },
   "google_compute_health_check": {
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "project"
+   ],
    "force_new_top_level": [
     "name",
     "project"
@@ -1878,6 +2229,20 @@
      "update"
     ]
    },
+   "numbers": [
+    "check_interval_sec",
+    "healthy_threshold",
+    "timeout_sec",
+    "unhealthy_threshold"
+   ],
+   "read_only": [
+    "creation_timestamp",
+    "self_link",
+    "type"
+   ],
+   "required": [
+    "name"
+   ],
    "top_level": [
     "check_interval_sec",
     "connection",
@@ -1912,6 +2277,19 @@
    ]
   },
   "google_compute_instance": {
+   "booleans": [
+    "allow_stopping_for_update",
+    "can_ip_forward",
+    "deletion_protection",
+    "enable_display"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "min_cpu_platform",
+    "project",
+    "zone"
+   ],
    "force_new_nested": {
     "advanced_machine_features": [
      "enable_uefi_networking"
@@ -2220,6 +2598,24 @@
      "identity_certificate_enabled"
     ]
    },
+   "read_only": [
+    "cpu_platform",
+    "creation_timestamp",
+    "current_status",
+    "effective_labels",
+    "instance_id",
+    "label_fingerprint",
+    "metadata_fingerprint",
+    "self_link",
+    "tags_fingerprint",
+    "terraform_labels"
+   ],
+   "required": [
+    "boot_disk",
+    "machine_type",
+    "name",
+    "network_interface"
+   ],
    "top_level": [
     "advanced_machine_features",
     "allow_stopping_for_update",
@@ -2278,6 +2674,16 @@
    ]
   },
   "google_compute_instance_template": {
+   "booleans": [
+    "can_ip_forward"
+   ],
+   "computed_when_absent": [
+    "id",
+    "name",
+    "name_prefix",
+    "project",
+    "region"
+   ],
    "force_new_nested": {
     "advanced_machine_features": [
      "enable_nested_virtualization",
@@ -2618,6 +3024,20 @@
      "identity_certificate_enabled"
     ]
    },
+   "read_only": [
+    "creation_timestamp",
+    "effective_labels",
+    "metadata_fingerprint",
+    "numeric_id",
+    "self_link",
+    "self_link_unique",
+    "tags_fingerprint",
+    "terraform_labels"
+   ],
+   "required": [
+    "disk",
+    "machine_type"
+   ],
    "top_level": [
     "advanced_machine_features",
     "can_ip_forward",
@@ -2667,6 +3087,11 @@
    ]
   },
   "google_compute_managed_ssl_certificate": {
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "project"
+   ],
    "force_new_nested": {
     "managed": [
      "domains"
@@ -2688,6 +3113,13 @@
      "delete"
     ]
    },
+   "read_only": [
+    "certificate_id",
+    "creation_timestamp",
+    "expire_time",
+    "self_link",
+    "subject_alternative_names"
+   ],
    "top_level": [
     "certificate_id",
     "connection",
@@ -2713,6 +3145,24 @@
    ]
   },
   "google_compute_network": {
+   "booleans": [
+    "auto_create_subnetworks",
+    "bgp_always_compare_med",
+    "delete_bgp_always_compare_med",
+    "delete_default_routes_on_create",
+    "enable_ula_internal_ipv6"
+   ],
+   "computed_when_absent": [
+    "bgp_always_compare_med",
+    "bgp_best_path_selection_mode",
+    "bgp_inter_region_cost",
+    "deletion_policy",
+    "id",
+    "internal_ipv6_range",
+    "mtu",
+    "project",
+    "routing_mode"
+   ],
    "force_new_nested": {
     "params": [
      "resource_manager_tags"
@@ -2737,6 +3187,18 @@
      "update"
     ]
    },
+   "numbers": [
+    "mtu"
+   ],
+   "read_only": [
+    "gateway_ipv4",
+    "network_id",
+    "numeric_id",
+    "self_link"
+   ],
+   "required": [
+    "name"
+   ],
    "top_level": [
     "auto_create_subnetworks",
     "bgp_always_compare_med",
@@ -2772,6 +3234,20 @@
    ]
   },
   "google_compute_region_instance_group_manager": {
+   "booleans": [
+    "wait_for_instances"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "distribution_policy_target_shape",
+    "distribution_policy_zones",
+    "id",
+    "project",
+    "region",
+    "target_size",
+    "target_stopped_size",
+    "target_suspended_size"
+   ],
    "force_new_nested": {
     "target_size_policy": [
      "mode"
@@ -2935,6 +3411,24 @@
      "percent"
     ]
    },
+   "numbers": [
+    "target_size",
+    "target_stopped_size",
+    "target_suspended_size"
+   ],
+   "read_only": [
+    "creation_timestamp",
+    "fingerprint",
+    "instance_group",
+    "instance_group_manager_id",
+    "self_link",
+    "status"
+   ],
+   "required": [
+    "base_instance_name",
+    "name",
+    "version"
+   ],
    "top_level": [
     "all_instances_config",
     "auto_healing_policies",
@@ -2983,6 +3477,15 @@
    ]
   },
   "google_compute_router": {
+   "booleans": [
+    "encrypted_interconnect_router"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "project",
+    "region"
+   ],
    "force_new_top_level": [
     "encrypted_interconnect_router",
     "name",
@@ -3018,6 +3521,14 @@
      "update"
     ]
    },
+   "read_only": [
+    "creation_timestamp",
+    "router_id",
+    "self_link"
+   ],
+   "required": [
+    "name"
+   ],
    "top_level": [
     "bgp",
     "connection",
@@ -3046,6 +3557,23 @@
    ]
   },
   "google_compute_router_nat": {
+   "booleans": [
+    "enable_dynamic_port_allocation",
+    "enable_endpoint_independent_mapping"
+   ],
+   "computed_when_absent": [
+    "auto_network_tier",
+    "deletion_policy",
+    "drain_nat_ips",
+    "enable_dynamic_port_allocation",
+    "enable_endpoint_independent_mapping",
+    "endpoint_types",
+    "id",
+    "min_ports_per_vm",
+    "nat_ips",
+    "project",
+    "region"
+   ],
    "force_new_top_level": [
     "endpoint_types",
     "initial_nat_ips",
@@ -3086,6 +3614,20 @@
      "update"
     ]
    },
+   "numbers": [
+    "icmp_idle_timeout_sec",
+    "max_ports_per_vm",
+    "min_ports_per_vm",
+    "tcp_established_idle_timeout_sec",
+    "tcp_time_wait_timeout_sec",
+    "tcp_transitory_idle_timeout_sec",
+    "udp_idle_timeout_sec"
+   ],
+   "required": [
+    "name",
+    "router",
+    "source_subnetwork_ip_ranges_to_nat"
+   ],
    "top_level": [
     "auto_network_tier",
     "connection",
@@ -3127,6 +3669,25 @@
    ]
   },
   "google_compute_subnetwork": {
+   "booleans": [
+    "allow_subnet_cidr_routes_overlap",
+    "private_ip_google_access",
+    "send_secondary_ip_range_if_empty"
+   ],
+   "computed_when_absent": [
+    "allow_subnet_cidr_routes_overlap",
+    "deletion_policy",
+    "external_ipv6_prefix",
+    "id",
+    "internal_ipv6_prefix",
+    "ip_cidr_range",
+    "private_ip_google_access",
+    "private_ipv6_google_access",
+    "project",
+    "purpose",
+    "region",
+    "stack_type"
+   ],
    "force_new_nested": {
     "params": [
      "resource_manager_tags"
@@ -3165,6 +3726,20 @@
      "update"
     ]
    },
+   "read_only": [
+    "creation_timestamp",
+    "fingerprint",
+    "gateway_address",
+    "ipv6_cidr_range",
+    "ipv6_gce_endpoint",
+    "self_link",
+    "state",
+    "subnetwork_id"
+   ],
+   "required": [
+    "name",
+    "network"
+   ],
    "top_level": [
     "allow_subnet_cidr_routes_overlap",
     "connection",
@@ -3210,6 +3785,11 @@
    ]
   },
   "google_compute_url_map": {
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "project"
+   ],
    "force_new_top_level": [
     "name",
     "project"
@@ -3954,6 +4534,15 @@
      "update"
     ]
    },
+   "read_only": [
+    "creation_timestamp",
+    "fingerprint",
+    "map_id",
+    "self_link"
+   ],
+   "required": [
+    "name"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -3984,6 +4573,43 @@
    ]
   },
   "google_container_cluster": {
+   "booleans": [
+    "allow_net_admin",
+    "deletion_protection",
+    "disable_l4_lb_firewall_reconciliation",
+    "enable_autopilot",
+    "enable_cilium_clusterwide_network_policy",
+    "enable_fqdn_network_policy",
+    "enable_intranode_visibility",
+    "enable_kubernetes_alpha",
+    "enable_l4_ilb_subsetting",
+    "enable_legacy_abac",
+    "enable_multi_networking",
+    "enable_shielded_nodes",
+    "enable_tpu",
+    "ignore_node_count_changes",
+    "remove_default_node_pool",
+    "skip_node_pool_refresh"
+   ],
+   "computed_when_absent": [
+    "autopilot_privileged_admission",
+    "cluster_ipv4_cidr",
+    "datapath_provider",
+    "default_max_pods_per_node",
+    "deletion_policy",
+    "enable_intranode_visibility",
+    "enable_l4_ilb_subsetting",
+    "id",
+    "location",
+    "logging_service",
+    "monitoring_service",
+    "networking_mode",
+    "node_locations",
+    "node_version",
+    "private_ipv6_google_access",
+    "project",
+    "subnetwork"
+   ],
    "force_new_nested": {
     "cluster_autoscaling.auto_provisioning_defaults": [
      "boot_disk_kms_key"
@@ -5329,6 +5955,25 @@
      "workload_pool"
     ]
    },
+   "numbers": [
+    "default_max_pods_per_node",
+    "initial_node_count"
+   ],
+   "read_only": [
+    "effective_labels",
+    "emulated_version",
+    "endpoint",
+    "label_fingerprint",
+    "master_version",
+    "operation",
+    "self_link",
+    "services_ipv4_cidr",
+    "terraform_labels",
+    "tpu_ipv4_cidr_block"
+   ],
+   "required": [
+    "name"
+   ],
    "top_level": [
     "addons_config",
     "allow_net_admin",
@@ -5440,6 +6085,22 @@
    ]
   },
   "google_container_node_pool": {
+   "booleans": [
+    "ignore_node_count_changes"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "initial_node_count",
+    "location",
+    "max_pods_per_node",
+    "name",
+    "name_prefix",
+    "node_count",
+    "node_locations",
+    "project",
+    "version"
+   ],
    "force_new_nested": {
     "best_effort_provisioning": [
      "enabled",
@@ -5932,6 +6593,19 @@
      "batch_soak_duration"
     ]
    },
+   "numbers": [
+    "initial_node_count",
+    "max_pods_per_node",
+    "node_count"
+   ],
+   "read_only": [
+    "instance_group_urls",
+    "managed_instance_group_urls",
+    "operation"
+   ],
+   "required": [
+    "cluster"
+   ],
    "top_level": [
     "autoscaling",
     "best_effort_provisioning",
@@ -5971,6 +6645,14 @@
    ]
   },
   "google_dns_managed_zone": {
+   "booleans": [
+    "force_destroy"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "project"
+   ],
    "critical": true,
    "force_new_top_level": [
     "dns_name",
@@ -6029,6 +6711,17 @@
      "update"
     ]
    },
+   "read_only": [
+    "creation_time",
+    "effective_labels",
+    "managed_zone_id",
+    "name_servers",
+    "terraform_labels"
+   ],
+   "required": [
+    "dns_name",
+    "name"
+   ],
    "top_level": [
     "cloud_logging_config",
     "connection",
@@ -6061,6 +6754,11 @@
    ]
   },
   "google_dns_record_set": {
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "project"
+   ],
    "force_new_nested": {
     "routing_policy": [
      "health_check"
@@ -6153,6 +6851,14 @@
      "region"
     ]
    },
+   "numbers": [
+    "ttl"
+   ],
+   "required": [
+    "managed_zone",
+    "name",
+    "type"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -6174,6 +6880,17 @@
    ]
   },
   "google_kms_crypto_key": {
+   "booleans": [
+    "import_only",
+    "skip_initial_version_creation"
+   ],
+   "computed_when_absent": [
+    "crypto_key_backend",
+    "deletion_policy",
+    "destroy_scheduled_duration",
+    "id",
+    "import_only"
+   ],
    "critical": true,
    "force_new_nested": {
     "version_template": [
@@ -6203,6 +6920,15 @@
      "protection_level"
     ]
    },
+   "read_only": [
+    "effective_labels",
+    "primary",
+    "terraform_labels"
+   ],
+   "required": [
+    "key_ring",
+    "name"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -6230,7 +6956,60 @@
     "version_template"
    ]
   },
+  "google_kms_crypto_key_iam_member": {
+   "computed_when_absent": [
+    "id"
+   ],
+   "force_new_nested": {
+    "condition": [
+     "description",
+     "expression",
+     "title"
+    ]
+   },
+   "force_new_top_level": [
+    "condition",
+    "crypto_key_id",
+    "member",
+    "role"
+   ],
+   "nested_blocks": {
+    "condition": [
+     "description",
+     "expression",
+     "title"
+    ]
+   },
+   "read_only": [
+    "etag"
+   ],
+   "required": [
+    "crypto_key_id",
+    "member",
+    "role"
+   ],
+   "top_level": [
+    "condition",
+    "connection",
+    "count",
+    "crypto_key_id",
+    "depends_on",
+    "dynamic",
+    "etag",
+    "for_each",
+    "id",
+    "lifecycle",
+    "member",
+    "provider",
+    "provisioner",
+    "role"
+   ]
+  },
   "google_kms_key_ring": {
+   "computed_when_absent": [
+    "id",
+    "project"
+   ],
    "critical": true,
    "force_new_top_level": [
     "location",
@@ -6243,6 +7022,10 @@
      "delete"
     ]
    },
+   "required": [
+    "location",
+    "name"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -6259,7 +7042,160 @@
     "timeouts"
    ]
   },
+  "google_network_connectivity_spoke": {
+   "computed_when_absent": [
+    "deletion_policy",
+    "group",
+    "id",
+    "project"
+   ],
+   "force_new_nested": {
+    "gateway": [
+     "ip_range_reservations"
+    ],
+    "gateway.ip_range_reservations": [
+     "ip_range"
+    ],
+    "linked_interconnect_attachments": [
+     "site_to_site_data_transfer",
+     "uris"
+    ],
+    "linked_producer_vpc_network": [
+     "network",
+     "peering"
+    ],
+    "linked_router_appliance_instances": [
+     "site_to_site_data_transfer"
+    ],
+    "linked_vpc_network": [
+     "uri"
+    ],
+    "linked_vpn_tunnels": [
+     "site_to_site_data_transfer",
+     "uris"
+    ]
+   },
+   "force_new_top_level": [
+    "gateway",
+    "group",
+    "hub",
+    "linked_producer_vpc_network",
+    "location",
+    "name",
+    "project"
+   ],
+   "nested_blocks": {
+    "gateway": [
+     "capacity",
+     "ip_range_reservations",
+     "routers"
+    ],
+    "gateway.ip_range_reservations": [
+     "ip_range"
+    ],
+    "linked_interconnect_attachments": [
+     "exclude_export_ranges",
+     "exclude_import_ranges",
+     "include_export_ranges",
+     "include_import_ranges",
+     "site_to_site_data_transfer",
+     "uris"
+    ],
+    "linked_producer_vpc_network": [
+     "exclude_export_ranges",
+     "include_export_ranges",
+     "network",
+     "peering",
+     "producer_network"
+    ],
+    "linked_router_appliance_instances": [
+     "exclude_export_ranges",
+     "exclude_import_ranges",
+     "include_export_ranges",
+     "include_import_ranges",
+     "instances",
+     "site_to_site_data_transfer"
+    ],
+    "linked_router_appliance_instances.instances": [
+     "ip_address",
+     "virtual_machine"
+    ],
+    "linked_vpc_network": [
+     "exclude_export_ranges",
+     "include_export_ranges",
+     "uri"
+    ],
+    "linked_vpn_tunnels": [
+     "exclude_export_ranges",
+     "exclude_import_ranges",
+     "include_export_ranges",
+     "include_import_ranges",
+     "site_to_site_data_transfer",
+     "uris"
+    ],
+    "reasons": [
+     "code",
+     "message",
+     "user_details"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "read_only": [
+    "create_time",
+    "effective_labels",
+    "reasons",
+    "state",
+    "terraform_labels",
+    "unique_id",
+    "update_time"
+   ],
+   "required": [
+    "hub",
+    "location",
+    "name"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "create_time",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "effective_labels",
+    "for_each",
+    "gateway",
+    "group",
+    "hub",
+    "id",
+    "labels",
+    "lifecycle",
+    "linked_interconnect_attachments",
+    "linked_producer_vpc_network",
+    "linked_router_appliance_instances",
+    "linked_vpc_network",
+    "linked_vpn_tunnels",
+    "location",
+    "name",
+    "project",
+    "provider",
+    "provisioner",
+    "reasons",
+    "state",
+    "terraform_labels",
+    "timeouts",
+    "unique_id",
+    "update_time"
+   ]
+  },
   "google_project_iam_binding": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "condition": [
      "description",
@@ -6279,6 +7215,14 @@
      "title"
     ]
    },
+   "read_only": [
+    "etag"
+   ],
+   "required": [
+    "members",
+    "project",
+    "role"
+   ],
    "top_level": [
     "condition",
     "connection",
@@ -6297,6 +7241,9 @@
    ]
   },
   "google_project_iam_member": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "condition": [
      "description",
@@ -6317,6 +7264,14 @@
      "title"
     ]
    },
+   "read_only": [
+    "etag"
+   ],
+   "required": [
+    "member",
+    "project",
+    "role"
+   ],
    "top_level": [
     "condition",
     "connection",
@@ -6335,6 +7290,17 @@
    ]
   },
   "google_pubsub_subscription": {
+   "booleans": [
+    "enable_exactly_once_delivery",
+    "enable_message_ordering",
+    "retain_acked_messages"
+   ],
+   "computed_when_absent": [
+    "ack_deadline_seconds",
+    "deletion_policy",
+    "id",
+    "project"
+   ],
    "critical": true,
    "force_new_top_level": [
     "enable_message_ordering",
@@ -6442,6 +7408,17 @@
      "update"
     ]
    },
+   "numbers": [
+    "ack_deadline_seconds"
+   ],
+   "read_only": [
+    "effective_labels",
+    "terraform_labels"
+   ],
+   "required": [
+    "name",
+    "topic"
+   ],
    "top_level": [
     "ack_deadline_seconds",
     "bigquery_config",
@@ -6478,6 +7455,11 @@
    ]
   },
   "google_pubsub_topic": {
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "project"
+   ],
    "force_new_top_level": [
     "name",
     "project",
@@ -6574,6 +7556,13 @@
      "update"
     ]
    },
+   "read_only": [
+    "effective_labels",
+    "terraform_labels"
+   ],
+   "required": [
+    "name"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -6601,6 +7590,25 @@
    ]
   },
   "google_redis_instance": {
+   "booleans": [
+    "auth_enabled",
+    "deletion_protection"
+   ],
+   "computed_when_absent": [
+    "alternative_location_id",
+    "authorized_network",
+    "deletion_policy",
+    "id",
+    "location_id",
+    "maintenance_version",
+    "project",
+    "read_replicas_mode",
+    "redis_version",
+    "region",
+    "replica_count",
+    "reserved_ip_range",
+    "secondary_ip_range"
+   ],
    "critical": true,
    "force_new_top_level": [
     "alternative_location_id",
@@ -6661,6 +7669,30 @@
      "update"
     ]
    },
+   "numbers": [
+    "memory_size_gb",
+    "replica_count"
+   ],
+   "read_only": [
+    "auth_string",
+    "create_time",
+    "current_location_id",
+    "effective_labels",
+    "effective_reserved_ip_range",
+    "host",
+    "maintenance_schedule",
+    "nodes",
+    "persistence_iam_identity",
+    "port",
+    "read_endpoint",
+    "read_endpoint_port",
+    "server_ca_certs",
+    "terraform_labels"
+   ],
+   "required": [
+    "memory_size_gb",
+    "name"
+   ],
    "top_level": [
     "alternative_location_id",
     "auth_enabled",
@@ -6714,6 +7746,15 @@
    ]
   },
   "google_secret_manager_secret": {
+   "booleans": [
+    "deletion_protection"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "expire_time",
+    "id",
+    "project"
+   ],
    "critical": true,
    "force_new_nested": {
     "replication": [
@@ -6768,6 +7809,17 @@
      "name"
     ]
    },
+   "read_only": [
+    "create_time",
+    "effective_annotations",
+    "effective_labels",
+    "name",
+    "terraform_labels"
+   ],
+   "required": [
+    "replication",
+    "secret_id"
+   ],
    "top_level": [
     "annotations",
     "connection",
@@ -6802,6 +7854,15 @@
    ]
   },
   "google_secret_manager_secret_version": {
+   "booleans": [
+    "enabled",
+    "is_secret_data_base64"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "project"
+   ],
    "force_new_top_level": [
     "is_secret_data_base64",
     "project",
@@ -6816,6 +7877,15 @@
      "update"
     ]
    },
+   "read_only": [
+    "create_time",
+    "destroy_time",
+    "name",
+    "version"
+   ],
+   "required": [
+    "secret"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -6842,6 +7912,15 @@
    ]
   },
   "google_service_account": {
+   "booleans": [
+    "create_ignore_already_exists",
+    "disabled"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "project"
+   ],
    "force_new_top_level": [
     "account_id",
     "project"
@@ -6851,6 +7930,15 @@
      "create"
     ]
    },
+   "read_only": [
+    "email",
+    "member",
+    "name",
+    "unique_id"
+   ],
+   "required": [
+    "account_id"
+   ],
    "top_level": [
     "account_id",
     "connection",
@@ -6876,6 +7964,10 @@
    ]
   },
   "google_service_account_key": {
+   "computed_when_absent": [
+    "deletion_policy",
+    "id"
+   ],
    "force_new_top_level": [
     "keepers",
     "key_algorithm",
@@ -6884,6 +7976,16 @@
     "public_key",
     "public_key_data",
     "public_key_type",
+    "service_account_id"
+   ],
+   "read_only": [
+    "name",
+    "private_key",
+    "public_key",
+    "valid_after",
+    "valid_before"
+   ],
+   "required": [
     "service_account_id"
    ],
    "top_level": [
@@ -6910,7 +8012,60 @@
     "valid_before"
    ]
   },
+  "google_service_networking_connection": {
+   "booleans": [
+    "update_on_creation_fail"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "id"
+   ],
+   "force_new_top_level": [
+    "network",
+    "service"
+   ],
+   "nested_blocks": {
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "read_only": [
+    "peering"
+   ],
+   "required": [
+    "network",
+    "reserved_peering_ranges",
+    "service"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "deletion_policy",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "network",
+    "peering",
+    "provider",
+    "provisioner",
+    "reserved_peering_ranges",
+    "service",
+    "timeouts",
+    "update_on_creation_fail"
+   ]
+  },
   "google_sql_database": {
+   "computed_when_absent": [
+    "charset",
+    "collation",
+    "deletion_policy",
+    "id",
+    "project"
+   ],
    "critical": true,
    "force_new_top_level": [
     "instance",
@@ -6924,6 +8079,13 @@
      "update"
     ]
    },
+   "read_only": [
+    "self_link"
+   ],
+   "required": [
+    "instance",
+    "name"
+   ],
    "top_level": [
     "charset",
     "collation",
@@ -6945,6 +8107,28 @@
    ]
   },
   "google_sql_database_instance": {
+   "booleans": [
+    "deletion_protection",
+    "encryption_confidential_mode",
+    "enforce_new_sql_network_architecture",
+    "include_replicas_for_major_version_upgrade",
+    "switch_transaction_logs_to_cloud_storage_enabled"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "encryption_confidential_mode",
+    "encryption_key_name",
+    "enforce_new_sql_network_architecture",
+    "id",
+    "instance_type",
+    "maintenance_version",
+    "master_instance_name",
+    "name",
+    "node_count",
+    "project",
+    "region",
+    "replica_names"
+   ],
    "critical": true,
    "force_new_nested": {
     "replica_configuration": [
@@ -7229,6 +8413,26 @@
      "update"
     ]
    },
+   "numbers": [
+    "node_count"
+   ],
+   "read_only": [
+    "available_maintenance_versions",
+    "connection_name",
+    "dns_name",
+    "dns_names",
+    "first_ip_address",
+    "ip_address",
+    "private_ip_address",
+    "psc_service_attachment_link",
+    "public_ip_address",
+    "self_link",
+    "server_ca_cert",
+    "service_account_email_address"
+   ],
+   "required": [
+    "database_version"
+   ],
    "top_level": [
     "available_maintenance_versions",
     "backupdr_backup",
@@ -7284,6 +8488,12 @@
    ]
   },
   "google_sql_user": {
+   "computed_when_absent": [
+    "deletion_policy",
+    "host",
+    "id",
+    "project"
+   ],
    "force_new_top_level": [
     "host",
     "iam_email",
@@ -7314,6 +8524,17 @@
      "update"
     ]
    },
+   "numbers": [
+    "password_wo_version"
+   ],
+   "read_only": [
+    "iam_email",
+    "sql_server_user_details"
+   ],
+   "required": [
+    "instance",
+    "name"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -7341,6 +8562,21 @@
    ]
   },
   "google_storage_bucket": {
+   "booleans": [
+    "default_event_based_hold",
+    "enable_object_retention",
+    "force_destroy",
+    "requester_pays",
+    "uniform_bucket_level_access"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "project",
+    "public_access_prevention",
+    "rpo",
+    "uniform_bucket_level_access"
+   ],
    "critical": true,
    "force_new_nested": {
     "custom_placement_config": [
@@ -7458,6 +8694,19 @@
      "not_found_page"
     ]
    },
+   "read_only": [
+    "effective_labels",
+    "project_number",
+    "self_link",
+    "terraform_labels",
+    "time_created",
+    "updated",
+    "url"
+   ],
+   "required": [
+    "location",
+    "name"
+   ],
    "top_level": [
     "autoclass",
     "connection",
@@ -7503,7 +8752,62 @@
     "website"
    ]
   },
+  "google_storage_bucket_iam_binding": {
+   "computed_when_absent": [
+    "id"
+   ],
+   "force_new_nested": {
+    "condition": [
+     "description",
+     "expression",
+     "title"
+    ]
+   },
+   "force_new_top_level": [
+    "bucket",
+    "condition",
+    "role"
+   ],
+   "nested_blocks": {
+    "condition": [
+     "description",
+     "expression",
+     "title"
+    ],
+    "timeouts": [
+     "create"
+    ]
+   },
+   "read_only": [
+    "etag"
+   ],
+   "required": [
+    "bucket",
+    "members",
+    "role"
+   ],
+   "top_level": [
+    "bucket",
+    "condition",
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "etag",
+    "for_each",
+    "id",
+    "lifecycle",
+    "members",
+    "provider",
+    "provisioner",
+    "role",
+    "timeouts"
+   ]
+  },
   "google_storage_bucket_iam_member": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "condition": [
      "description",
@@ -7527,6 +8831,14 @@
      "create"
     ]
    },
+   "read_only": [
+    "etag"
+   ],
+   "required": [
+    "bucket",
+    "member",
+    "role"
+   ],
    "top_level": [
     "bucket",
     "condition",

@@ -1,0 +1,286 @@
+"""What the scanner used to miss, or to report wrongly, because of how the Terraform was written.
+
+benchmarks/cases holds the labelled configurations for each rule. These tests hold what a case
+cannot: the same configuration in several forms, a repository with history, and the findings that
+must not come back.
+"""
+
+from __future__ import annotations
+
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from tfpdf import hcl
+from tfpdf.cli.main import main
+from tfpdf.diff import ChangedFile
+from tfpdf.hcl.diagnostics import error
+from tfpdf.parser import build_scope, parse_file_with_context
+from tfpdf.report.finding import Finding
+from tfpdf.rules import RunOptions, default_rules, run
+from tfpdf.schema import KnowledgeBase
+from tfpdf.schema import load as load_schema
+
+
+@pytest.fixture(scope="module")
+def kb() -> KnowledgeBase:
+    return load_schema()
+
+
+def _scan(
+    kb: KnowledgeBase, repo: Path, files: dict[str, str], reviewed: list[str] | None = None
+) -> list[Finding]:
+    for path, content in files.items():
+        (repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (repo / path).write_text(content)
+    changed = [
+        ChangedFile(path=path, head_content=files[path].encode())
+        for path in (reviewed or [name for name in files if name.endswith(".tf")])
+    ]
+    return run(changed, kb, default_rules(), RunOptions(repo_dir=str(repo))).findings
+
+
+def _rules(findings: list[Finding]) -> set[str]:
+    return {finding.rule_name for finding in findings}
+
+
+# --- values ---------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("expression", "expected"),
+    [
+        ('concat(["a"], ["b"])', "a,b"),
+        ('join("-", ["a", "b"])', "a-b"),
+        ('format("%s-%d", "a", 7)', "a-7"),
+        ('tobool("true")', "true"),
+        ('[for name in ["a", "b"] : upper(name)]', "A,B"),
+        ('lookup({ a = "x" }, "a", "y")', "x"),
+        ('merge({ a = "x" }, { a = "y" })["a"]', "y"),
+        ('coalesce("", "fallback")', "fallback"),
+    ],
+)
+def test_common_functions_are_evaluated(expression: str, expected: str) -> None:
+    source = f'resource "x_y" "z" {{\n  a = {expression}\n}}\n'.encode()
+    resources = parse_file_with_context("main.tf", source, build_scope({"main.tf": source}))
+    attribute = resources[0].attributes["a"]
+    assert attribute.is_literal
+    assert attribute.raw_value == expected
+
+
+def test_a_file_is_parsed_once_and_its_diagnostics_are_not_shared() -> None:
+    first, first_diagnostics = hcl.parse_config(b"a = 1\n", "once.tf")
+    first_diagnostics.append(error("added by a caller")[0])
+    second, second_diagnostics = hcl.parse_config(b"a = 1\n", "once.tf")
+    assert second is first
+    assert not second_diagnostics
+
+
+def test_two_generated_blocks_give_one_finding(kb: KnowledgeBase, tmp_path: Path) -> None:
+    source = (
+        'resource "aws_security_group" "web" {\n'
+        '  dynamic "ingress" {\n'
+        "    for_each = [22, 3389]\n"
+        "    content {\n"
+        "      from_port   = ingress.value\n"
+        "      to_port     = ingress.value\n"
+        '      protocol    = "tcp"\n'
+        '      cidr_blocks = ["0.0.0.0/0"]\n'
+        "    }\n  }\n}\n"
+    )
+    found = [f for f in _scan(kb, tmp_path, {"main.tf": source}) if "open_cidr" in f.rule_name]
+    assert [finding.severity for finding in found] == ["critical"]
+
+
+# --- modules --------------------------------------------------------------
+
+
+def test_a_called_module_is_judged_with_all_its_files(kb: KnowledgeBase, tmp_path: Path) -> None:
+    """The versioning sits in another file of the module: reading one file alone reported it
+    missing as soon as the module had a caller."""
+    files = {
+        "main.tf": 'module "storage" {\n  source = "./storage"\n}\n',
+        "storage/bucket.tf": 'resource "aws_s3_bucket" "data" {\n  bucket = "acme-orders"\n}\n',
+        "storage/versioning.tf": (
+            'resource "aws_s3_bucket_versioning" "data" {\n'
+            "  bucket = aws_s3_bucket.data.id\n"
+            '  versioning_configuration {\n    status = "Enabled"\n  }\n}\n'
+        ),
+    }
+    assert "s3_versioning_not_enabled" not in _rules(_scan(kb, tmp_path, files))
+
+
+def test_a_value_is_followed_through_two_modules(kb: KnowledgeBase, tmp_path: Path) -> None:
+    files = {
+        "main.tf": 'module "app" {\n  source = "./app"\n  public = true\n}\n',
+        "app/main.tf": (
+            'variable "public" {}\nmodule "db" {\n  source = "../db"\n  public = var.public\n}\n'
+        ),
+        "db/main.tf": (
+            'variable "public" {\n  default = false\n}\n'
+            'resource "aws_db_instance" "db" {\n  publicly_accessible = var.public\n}\n'
+        ),
+    }
+    assert "public_data_store" in _rules(_scan(kb, tmp_path, files, reviewed=["main.tf"]))
+
+
+# --- the history of the repository ----------------------------------------
+
+
+def _git(repo: Path, *arguments: str) -> None:
+    subprocess.run(["git", *arguments], cwd=repo, check=True, capture_output=True)
+
+
+def _commit(repo: Path, files: dict[str, str | None], message: str) -> None:
+    for path, content in files.items():
+        if content is None:
+            (repo / path).unlink()
+        else:
+            (repo / path).write_text(content)
+    _git(repo, "add", "-A")
+    _git(repo, "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", message)
+
+
+def _scan_branch(repo: Path, capsys: pytest.CaptureFixture[str]) -> str:
+    main(["--repo-dir", str(repo), "--base-ref", "main", "--format", "json"])
+    return capsys.readouterr().out
+
+
+DATABASE = (
+    'variable "engine" {}\n'
+    'resource "aws_db_instance" "orders" {\n'
+    "  engine         = var.engine\n"
+    '  instance_class = "db.t4g.micro"\n'
+    "}\n"
+)
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> Path:
+    _git(tmp_path, "init", "-q", "-b", "main")
+    _commit(tmp_path, {"main.tf": DATABASE, "terraform.tfvars": 'engine = "mysql"\n'}, "base")
+    _git(tmp_path, "checkout", "-qb", "change")
+    return tmp_path
+
+
+def test_a_replacement_caused_by_a_variable_file_is_reported(
+    repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _commit(repo, {"terraform.tfvars": 'engine = "postgres"\n'}, "switch engine")
+    output = _scan_branch(repo, capsys)
+    assert "force_new_change" in output
+    assert "terraform.tfvars" in output
+
+
+def test_a_deleted_file_reports_the_database_it_held(
+    repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _commit(repo, {"main.tf": None, "other.tf": "locals {\n  a = 1\n}\n"}, "remove")
+    assert "stateful_resource_destroyed" in _scan_branch(repo, capsys)
+
+
+def test_what_main_gained_since_the_branch_is_not_seen_as_removed(
+    repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The base is where the branch started, not where main is now."""
+    _commit(repo, {"main.tf": DATABASE + "locals {\n  a = 1\n}\n"}, "unrelated")
+    _git(repo, "checkout", "-q", "main")
+    _commit(repo, {"main.tf": DATABASE + DATABASE.partition("\n")[2].replace("orders", "new")}, "m")
+    _git(repo, "checkout", "-q", "change")
+    assert "stateful_resource_destroyed" not in _scan_branch(repo, capsys)
+
+
+# --- an argument added or removed -----------------------------------------
+
+
+def _table(extra: str) -> bytes:
+    return (
+        'resource "aws_dynamodb_table" "t" {\n  name = "t"\n  hash_key = "id"\n' + extra + "}\n"
+    ).encode()
+
+
+@pytest.mark.parametrize(
+    ("head", "base"), [('  range_key = "at"\n', ""), ("", '  range_key = "at"\n')]
+)
+def test_a_force_new_argument_added_or_removed_is_medium(
+    kb: KnowledgeBase, tmp_path: Path, head: str, base: str
+) -> None:
+    changed = ChangedFile(path="main.tf", head_content=_table(head), base_content=_table(base))
+    (tmp_path / "main.tf").write_bytes(_table(head))
+    findings = run([changed], kb, default_rules(), RunOptions(repo_dir=str(tmp_path))).findings
+    assert [f.severity for f in findings if f.rule_name == "force_new_change"] == ["medium"]
+
+
+# --- found by scanning public repositories --------------------------------
+
+GROUP = (
+    'variable "create" {\n  type = bool\n}\n'
+    'variable "create_group" {\n  type = bool\n}\n'
+    'variable "rules" {\n  type = map(any)\n}\n'
+    "locals {\n  create_group = var.create && var.create_group\n}\n"
+    'resource "aws_security_group" "this" {\n  count = local.create_group ? 1 : 0\n}\n'
+    'resource "aws_vpc_security_group_egress_rule" "this" {\n'
+)
+
+
+@pytest.mark.parametrize(
+    "repetition",
+    [
+        "for_each = { for k, v in var.rules : k => v if local.create_group }",
+        "count = var.create && var.create_group ? 1 : 0",
+    ],
+)
+def test_an_index_under_the_same_condition_is_not_reported(
+    kb: KnowledgeBase, tmp_path: Path, repetition: str
+) -> None:
+    source = GROUP + f"  {repetition}\n  security_group_id = aws_security_group.this[0].id\n}}\n"
+    findings = _scan(kb, tmp_path, {"main.tf": source})
+    assert "unsafe_zero_index_on_conditional" not in _rules(findings)
+
+
+@pytest.mark.parametrize("repetition", ["", "count = var.create ? 1 : 0"])
+def test_an_index_under_a_weaker_condition_is_reported(
+    kb: KnowledgeBase, tmp_path: Path, repetition: str
+) -> None:
+    source = GROUP + f"  {repetition}\n  security_group_id = aws_security_group.this[0].id\n}}\n"
+    findings = _scan(kb, tmp_path, {"main.tf": source})
+    assert "unsafe_zero_index_on_conditional" in _rules(findings)
+
+
+def test_exclusive_arguments_a_module_passes_through_do_not_conflict(
+    kb: KnowledgeBase, tmp_path: Path
+) -> None:
+    source = (
+        'variable "rules" {\n  type = map(any)\n}\n'
+        'resource "aws_security_group_rule" "this" {\n'
+        "  for_each                 = var.rules\n"
+        "  cidr_blocks              = try(each.value.cidr_blocks, null)\n"
+        "  source_security_group_id = try(each.value.source_id, null)\n"
+        "}\n"
+    )
+    assert "conflicting_arguments" not in _rules(_scan(kb, tmp_path, {"main.tf": source}))
+
+
+@pytest.mark.parametrize("extra", ["broken.tf", "main_override.tf", "more.tf.json"])
+def test_nothing_is_called_undeclared_when_a_file_cannot_be_read(
+    kb: KnowledgeBase, tmp_path: Path, extra: str
+) -> None:
+    (tmp_path / extra).write_text("variable {{{\n" if extra == "broken.tf" else "{}\n")
+    source = 'output "a" {\n  value = var.elsewhere\n}\n'
+    assert "undeclared_reference" not in _rules(_scan(kb, tmp_path, {"main.tf": source}))
+
+
+def test_a_policy_file_outside_the_repository_is_not_read(
+    kb: KnowledgeBase, tmp_path: Path
+) -> None:
+    policy = '{"Statement": [{"Effect": "Allow", "Action": "*", "Resource": "*"}]}'
+    (tmp_path / "outside.json").write_text(policy)
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / "link.json").symlink_to(tmp_path / "outside.json")
+    source = "".join(
+        f'resource "aws_iam_policy" "p{index}" {{\n  policy = file("{path}")\n}}\n'
+        for index, path in enumerate(("../outside.json", "link.json"))
+    )
+    assert "iam_wildcard" not in _rules(_scan(kb, repo, {"main.tf": source}))

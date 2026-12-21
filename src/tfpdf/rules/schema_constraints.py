@@ -9,6 +9,15 @@ from __future__ import annotations
 
 import re
 
+from .. import hcl
+from ..hcl.ast import (
+    ConditionalExpr,
+    Expression,
+    FunctionCallExpr,
+    LiteralValueExpr,
+    ParenthesesExpr,
+    ScopeTraversalExpr,
+)
 from ..parser import Attribute, Kind, Resource
 from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
@@ -142,7 +151,64 @@ def _attr_rhs(source: bytes, attr: Attribute | None) -> str:
     return (attr.raw_value or "").strip()
 
 
-def _is_null_guarded_pair(source: bytes, res: Resource, hit: list[str]) -> bool:
+def _may_be_absent(attribute: Attribute | None, optional_variables: frozenset[str]) -> bool:
+    """Whether an argument can turn out null, which is the same as not writing it.
+
+    True for a value that evaluates to null or to an empty text, and for one passed through
+    from `each.value` or `try(..., null)` that is not known.
+    """
+    if attribute is None:
+        return False
+    if attribute.is_literal:
+        return attribute.raw_value == "" and not attribute.elements and not attribute.objects
+    return _may_be_null(attribute.expression, optional_variables)
+
+
+def _may_be_null(expression: Expression | None, optional_variables: frozenset[str]) -> bool:
+    if isinstance(expression, ParenthesesExpr):
+        return _may_be_null(expression.wrapped, optional_variables)
+    if isinstance(expression, LiteralValueExpr):
+        return expression.value_.is_null()
+    if isinstance(expression, FunctionCallExpr):
+        return expression.name in ("try", "lookup")
+    if isinstance(expression, ConditionalExpr):
+        return _may_be_null(expression.true_result, optional_variables) or _may_be_null(
+            expression.false_result, optional_variables
+        )
+    if not isinstance(expression, ScopeTraversalExpr):
+        return False
+    traversal = expression.traversal
+    return traversal.root_name == "each" or (
+        traversal.root_name == "var"
+        and len(traversal) == 2
+        and traversal.render() in optional_variables
+    )
+
+
+def _optional_variables(file_input: FileInput) -> frozenset[str]:
+    """The module's variables that are null unless the caller sets them, as `var.name`."""
+    names: set[str] = set()
+    for path, source in file_input.module_sources.items():
+        if not path.endswith(".tf"):
+            continue
+        file, diagnostics = hcl.parse_config(source, path)
+        if diagnostics.has_errors():
+            continue
+        for block in file.body.blocks_of_type("variable"):
+            default = block.body.attributes.get("default")
+            if (
+                block.labels
+                and default is not None
+                and isinstance(default.expr, LiteralValueExpr)
+                and default.expr.value_.is_null()
+            ):
+                names.add(f"var.{block.labels[0]}")
+    return frozenset(names)
+
+
+def _is_null_guarded_pair(
+    source: bytes, res: Resource, hit: list[str], optional_variables: frozenset[str]
+) -> bool:
     """Return True when conflicting attributes are mutually excluded via `null` ternaries.
 
     In Terraform, setting an argument to `null` is identical to omitting it. Patterns like:
@@ -151,8 +217,13 @@ def _is_null_guarded_pair(source: bytes, res: Resource, hit: list[str]) -> bool:
     or two complementary `cond ? val : null` / `cond ? null : val` expressions are valid.
     """
     rhs_by_name = {n: _attr_rhs(source, res.attributes.get(n)) for n in hit}
-    # Drop any attribute explicitly set to literal `null`.
-    active = [n for n, rhs in rhs_by_name.items() if rhs != "null"]
+    # Drop any attribute set to `null`, or whose value may be `null`: a reusable module passes
+    # every argument through and leaves the unused ones null.
+    active = [
+        n
+        for n, rhs in rhs_by_name.items()
+        if rhs != "null" and not _may_be_absent(res.attributes.get(n), optional_variables)
+    ]
     if len(active) < 2:
         return True
     if len(active) == 2:
@@ -241,7 +312,9 @@ class ConflictingArgumentsRule:
                         if len(hit) < 2:
                             continue
                 # Special case: attributes mutually excluded via `null` or `null`-branch ternaries.
-                if _is_null_guarded_pair(file_input.head_source, res, hit):
+                if _is_null_guarded_pair(
+                    file_input.head_source, res, hit, _optional_variables(file_input)
+                ):
                     continue
                 first_line = min(present[n] for n in hit)
                 joined = " and ".join(f"`{n}`" for n in hit)
@@ -543,7 +616,7 @@ class InvalidAwsEnumOrTypeRule:
             # 6. RDS engine names: an invented engine fails at apply time.
             if res.type in ("aws_db_instance", "aws_rds_cluster"):
                 engine_attr = res.attributes.get("engine")
-                if engine_attr is not None and engine_attr.is_literal:
+                if engine_attr is not None and engine_attr.is_literal and engine_attr.raw_value:
                     engine = engine_attr.raw_value
                     valid = (
                         _VALID_RDS_INSTANCE_ENGINES
@@ -574,7 +647,7 @@ class InvalidAwsEnumOrTypeRule:
             # 7. RDS/Aurora instance classes: family and size must both exist.
             if res.type in ("aws_db_instance", "aws_rds_cluster_instance"):
                 cls_attr = res.attributes.get("instance_class")
-                if cls_attr is not None and cls_attr.is_literal:
+                if cls_attr is not None and cls_attr.is_literal and cls_attr.raw_value:
                     cls = cls_attr.raw_value
                     shape = _RDS_CLASS_SHAPE_RE.match(cls)
                     if shape is None or (

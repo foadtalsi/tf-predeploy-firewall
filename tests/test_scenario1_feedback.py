@@ -490,9 +490,8 @@ def test_a_guard_whose_every_outcome_is_safe_is_not_unresolved(
             '"*"',
             "var.undeclared_flag ? aws_iam_openid_connect_provider.github[0].arn : var.existing_arn",
         ),
-        ('"*"', "coalesce(var.existing_arn, aws_iam_openid_connect_provider.github[0].arn)"),
         # A function the analysis does not follow.
-        ('""', "lower(var.existing_arn)"),
+        ('""', 'regex(".*", var.existing_arn)'),
     ],
 )
 def test_a_guard_with_an_unsafe_or_unreadable_outcome_stays_unresolved(
@@ -503,6 +502,15 @@ def test_a_guard_with_an_unsafe_or_unreadable_outcome_stays_unresolved(
         tmp_path,
     )
     assert _by_rule(findings, "unresolved_guard_value")
+
+
+def test_a_coalesce_that_returns_the_wildcard_is_judged(tmp_path: Path) -> None:
+    expression = "coalesce(var.existing_arn, aws_iam_openid_connect_provider.github[0].arn)"
+    findings = _scan(
+        {"main.tf": _OIDC.format(create="true", existing='"*"', expression=expression)}, tmp_path
+    )
+    assert _by_rule(findings, "iam_document_wildcard_principal")
+    assert not _by_rule(findings, "unresolved_guard_value")
 
 
 # --- 7. s3_cors_wildcard_origin_write ------------------------------------------------------------

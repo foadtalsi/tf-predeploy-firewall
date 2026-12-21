@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import functools
+import ipaddress
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .. import cloudname
 from ..parser import VALUE_SET_ELSEWHERE, Attribute, Kind, NestedBlock, Resource
@@ -120,10 +121,11 @@ class DeclarativeRule:
                     if sibling is not None and sibling.is_literal and sibling.raw_value:
                         effective_name = sibling.raw_value
                         break
-            bits, ok = matches_attr(matcher, effective_name, location.attribute)
-            if not ok:
-                continue
-            return self._finding(file_input, spec, resource, location, bits)
+            for attribute in judged_forms(matcher, location.attribute):
+                bits, ok = matches_attr(matcher, effective_name, attribute)
+                if ok:
+                    found = replace(location, attribute=attribute)
+                    return self._finding(file_input, spec, resource, found, bits)
         return None
 
     def _check_resource_name(self, file_input: FileInput, resource: Resource) -> Finding | None:
@@ -305,6 +307,72 @@ def matches_resource(m: Match, res: Resource) -> bool:
     return True
 
 
+def judged_forms(m: Match, attribute: Attribute) -> list[Attribute]:
+    """The attribute itself, or, when its value is not known as a whole, the parts of it that are
+    certain: a list's known elements, and the text written in a script."""
+    if attribute.is_literal or m.literal is not True:
+        return [attribute]
+    parts: list[Attribute] = []
+    if m.value_contains and attribute.certain_elements:
+        elements = attribute.certain_elements
+        parts.append(
+            replace(attribute, is_literal=True, raw_value=",".join(elements), elements=elements)
+        )
+    if m.judge_written_text:
+        parts.extend(
+            replace(attribute, is_literal=True, raw_value=text) for text in attribute.fragments
+        )
+    return parts
+
+
+#: The notations of "every address", which a list can also spell in halves.
+_EVERY_ADDRESS = {
+    "0.0.0.0/0": ipaddress.ip_network("0.0.0.0/0"),
+    "::/0": ipaddress.ip_network("::/0"),
+}
+
+
+def contains_value(attribute: Attribute, wanted: str) -> bool:
+    """Whether the value contains a text. For "0.0.0.0/0" and "::/0", ranges that add up to every
+    address count: some providers refuse the /0 notation, and 0.0.0.0/1 with 128.0.0.0/1 is the
+    usual way around it."""
+    if wanted in attribute.raw_value:
+        return True
+    everything = _EVERY_ADDRESS.get(wanted)
+    if everything is None or len(attribute.elements) < 2:
+        return False
+    v4: list[ipaddress.IPv4Network] = []
+    v6: list[ipaddress.IPv6Network] = []
+    for element in attribute.elements:
+        try:
+            network = ipaddress.ip_network(element, strict=False)
+        except ValueError:
+            continue
+        if isinstance(network, ipaddress.IPv4Network):
+            v4.append(network)
+        else:
+            v6.append(network)
+    collapsed = [*ipaddress.collapse_addresses(v4), *ipaddress.collapse_addresses(v6)]
+    return everything in collapsed
+
+
+#: How much text after a match is read to tell whether it is a placeholder.
+_PLACEHOLDER_WINDOW = 64
+
+
+def _is_placeholder(m: Match, value: str) -> bool:
+    """Whether the value was written to be replaced. In a text of several lines, only the matched
+    line and what follows it closely are read: a script that says "example" in a comment can still
+    hold a real key."""
+    if m.value_re is not None and "\n" in value.strip():
+        found = m.value_re.search(value)
+        if found is not None:
+            return looks_like_placeholder(
+                value[found.start() : found.end() + _PLACEHOLDER_WINDOW].split("\n\n")[0]
+            )
+    return looks_like_placeholder(value)
+
+
 def matches_attr(m: Match, name: str, attribute: Attribute) -> tuple[float, bool]:
     """Apply attribute conditions and return any predicate measurement used in the message."""
     if m.literal is not None and m.literal != attribute.is_literal:
@@ -325,11 +393,11 @@ def matches_attr(m: Match, name: str, attribute: Attribute) -> tuple[float, bool
     # substring.
     if m.value_not_public and is_public_by_shape(attribute.raw_value):
         return 0.0, False
-    if m.value_not_placeholder and looks_like_placeholder(attribute.raw_value):
+    if m.value_not_placeholder and _is_placeholder(m, attribute.raw_value):
         return 0.0, False
     if m.value_not_one_of and attribute.raw_value in m.value_not_one_of:
         return 0.0, False
-    if m.value_contains and m.value_contains not in attribute.raw_value:
+    if m.value_contains and not contains_value(attribute, m.value_contains):
         return 0.0, False
     if m.value_re is not None:
         found = m.value_re.search(attribute.raw_value)

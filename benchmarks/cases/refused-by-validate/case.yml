@@ -1,0 +1,24 @@
+description: Configurations terraform validate refuses, and valid ones that look alike.
+expect:
+  - {rule: missing_required_argument, target: "aws_lambda_function.no_role"}
+  - {rule: missing_required_argument, target: "aws_subnet.no_vpc"}
+  - {rule: read_only_attribute_set, target: "aws_sqs_queue.sets_arn"}
+  - {rule: unknown_block, target: "aws_instance.misspelled"}
+  - {rule: invalid_argument_type, target: "aws_db_instance.wrong_types"}
+  - {rule: invalid_argument_type, target: "aws_db_instance.wrong_types"}
+  - {rule: duplicate_declaration, target: "aws_sqs_queue.twice"}
+  - {rule: undeclared_reference, target: "aws_sqs_queue.reads_missing"}
+  - {rule: undeclared_reference, target: "aws_sqs_queue.reads_missing"}
+  - {rule: undeclared_reference, target: "aws_sqs_queue.reads_missing"}
+  - {rule: module_call_mismatch, target: "module.queue"}
+  - {rule: module_call_mismatch, target: "module.queue"}
+  - {rule: module_call_mismatch, target: "module.queue"}
+must_not_report:
+  - {rule: missing_required_argument, target: "aws_dynamodb_table.generated_block"}
+  - {rule: read_only_attribute_set, target: "aws_sqs_queue.valid"}
+  - {rule: unknown_block, target: "aws_instance.valid"}
+  - {rule: invalid_argument_type, target: "aws_db_instance.quoted"}
+  - {rule: duplicate_declaration, target: "aws_sqs_queue.valid"}
+  - {rule: undeclared_reference, target: "aws_sqs_queue.valid"}
+  - {rule: undeclared_reference, target: "aws_instance.valid"}
+  - {rule: module_call_mismatch, target: "module.valid"}

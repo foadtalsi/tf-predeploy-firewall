@@ -5,6 +5,12 @@
  "provider_version": "3.6.0",
  "resources": {
   "kubernetes_stateful_set_v1": {
+   "booleans": [
+    "wait_for_rollout"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -1239,6 +1245,10 @@
      "update"
     ]
    },
+   "required": [
+    "metadata",
+    "spec"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -1256,6 +1266,12 @@
    ]
   },
   "kubernetes_storage_class": {
+   "booleans": [
+    "allow_volume_expansion"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -1287,6 +1303,10 @@
      "uid"
     ]
    },
+   "required": [
+    "metadata",
+    "storage_provisioner"
+   ],
    "top_level": [
     "allow_volume_expansion",
     "allowed_topologies",
@@ -1308,6 +1328,12 @@
    ]
   },
   "kubernetes_storage_class_v1": {
+   "booleans": [
+    "allow_volume_expansion"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -1339,6 +1365,10 @@
      "uid"
     ]
    },
+   "required": [
+    "metadata",
+    "storage_provisioner"
+   ],
    "top_level": [
     "allow_volume_expansion",
     "allowed_topologies",

@@ -5,6 +5,58 @@
  "provider_version": "3.3.0",
  "resources": {
   "helm_release": {
+   "booleans": [
+    "atomic",
+    "cleanup_on_fail",
+    "create_namespace",
+    "dependency_update",
+    "devel",
+    "disable_crd_hooks",
+    "disable_openapi_validation",
+    "disable_webhooks",
+    "force_update",
+    "lint",
+    "pass_credentials",
+    "recreate_pods",
+    "render_subchart_notes",
+    "replace",
+    "reset_values",
+    "reuse_values",
+    "skip_crds",
+    "take_ownership",
+    "upgrade_install",
+    "verify",
+    "wait",
+    "wait_for_jobs"
+   ],
+   "computed_when_absent": [
+    "atomic",
+    "cleanup_on_fail",
+    "create_namespace",
+    "dependency_update",
+    "description",
+    "disable_crd_hooks",
+    "disable_openapi_validation",
+    "disable_webhooks",
+    "force_update",
+    "lint",
+    "max_history",
+    "namespace",
+    "pass_credentials",
+    "recreate_pods",
+    "render_subchart_notes",
+    "replace",
+    "reset_values",
+    "reuse_values",
+    "skip_crds",
+    "take_ownership",
+    "timeout",
+    "upgrade_install",
+    "verify",
+    "version",
+    "wait",
+    "wait_for_jobs"
+   ],
    "force_new_top_level": [
     "name",
     "namespace"
@@ -52,6 +104,22 @@
      "update"
     ]
    },
+   "numbers": [
+    "max_history",
+    "set_wo_revision",
+    "timeout"
+   ],
+   "read_only": [
+    "id",
+    "manifest",
+    "metadata",
+    "resources",
+    "status"
+   ],
+   "required": [
+    "chart",
+    "name"
+   ],
    "top_level": [
     "atomic",
     "chart",

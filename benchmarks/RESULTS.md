@@ -13,20 +13,23 @@ precision ≥ 95% and recall ≥ 90%.
 
 | Rule | Maturity | Cases | Positives | Near misses | TP | FP | FN | Precision | Recall |
 |---|---|---|---|---|---|---|---|---|---|
-| `hardcoded_credential` | stable | 1 | 10 | 23 | 10 | 0 | 0 | 100% | 100% |
-| `credential_value_aws_access_key` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
+| `hardcoded_credential` | stable | 2 | 11 | 23 | 11 | 0 | 0 | 100% | 100% |
+| `credential_value_aws_access_key` | stable | 2 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
 | `credential_value_pem` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `credential_value_jwt` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `credential_value_github_token` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `credential_value_vendor_token` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `credential_value_connection_url` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
+| `credential_value_in_script` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `credential_value_aws_secret_key` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
-| `credential_value_hex` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
+| `credential_value_hex` | stable | 2 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
 | `credential_value_entropy` | stable | 1 | 5 | 7 | 5 | 0 | 0 | 100% | 100% |
-| `open_cidr` | stable | 2 | 5 | 9 | 5 | 0 | 0 | 100% | 100% |
-| `open_cidr_in_block` | stable | 2 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
+| `open_cidr` | stable | 3 | 6 | 10 | 6 | 0 | 0 | 100% | 100% |
+| `open_cidr_in_block` | stable | 3 | 9 | 8 | 9 | 0 | 0 | 100% | 100% |
 | `placeholder_resource_name` | stable | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
 | `placeholder_attribute_value` | stable | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
 | `unknown_attribute` | stable | 3 | 17 | 13 | 17 | 0 | 0 | 100% | 100% |
-| `force_new_change` | stable | 2 | 13 | 10 | 13 | 0 | 0 | 100% | 100% |
+| `force_new_change` | stable | 3 | 14 | 11 | 14 | 0 | 0 | 100% | 100% |
 | `missing_lifecycle` | stable | 2 | 15 | 12 | 15 | 0 | 0 | 100% | 100% |
 | `unpinned_version` | stable | 1 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
 | `nonsensitive_on_secret` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -120,7 +123,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `weak_tls_policy` | stable | 1 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
 | `audit_logging_disabled` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `skip_final_snapshot` | stable | 2 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
-| `iam_wildcard` | stable | 2 | 11 | 10 | 11 | 0 | 0 | 100% | 100% |
+| `iam_wildcard` | stable | 3 | 12 | 11 | 12 | 0 | 0 | 100% | 100% |
 | `iam_document_wildcard_action` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `iam_document_wildcard_principal` | stable | 1 | 5 | 6 | 5 | 0 | 0 | 100% | 100% |
 | `s3_force_destroy` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -164,9 +167,25 @@ precision ≥ 95% and recall ≥ 90%.
 | `unreadable_file` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `schema_version_mismatch` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `unsupported_file_format` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `unresolved_guard_value` | experimental | 2 | 7 | 7 | 7 | 0 | 0 | 100% | 100% |
+| `unresolved_guard_value` | experimental | 3 | 8 | 8 | 8 | 0 | 0 | 100% | 100% |
+| `stateful_resource_destroyed` | experimental | 1 | 4 | 4 | 4 | 0 | 0 | 100% | 100% |
+| `azure_nsg_open_to_internet` | experimental | 1 | 2 | 3 | 2 | 0 | 0 | 100% | 100% |
+| `administrator_access_granted` | experimental | 1 | 2 | 1 | 2 | 0 | 0 | 100% | 100% |
+| `iam_service_wildcard` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
+| `encryption_not_enabled` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
+| `imds_v1_by_default` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `kms_key_rotation_not_enabled` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `eks_public_endpoint_by_default` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `lb_listener_forwards_http` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
+| `missing_required_argument` | experimental | 1 | 2 | 1 | 2 | 0 | 0 | 100% | 100% |
+| `read_only_attribute_set` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `unknown_block` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `invalid_argument_type` | experimental | 1 | 2 | 1 | 2 | 0 | 0 | 100% | 100% |
+| `duplicate_declaration` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `undeclared_reference` | experimental | 1 | 3 | 2 | 3 | 0 | 0 | 100% | 100% |
+| `module_call_mismatch` | experimental | 1 | 3 | 1 | 3 | 0 | 0 | 100% | 100% |
 
-All rules: 720 positives, 526 near misses, 720 true positives, 0 false positives, 0 false negatives.
+All rules: 761 positives, 563 near misses, 761 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 

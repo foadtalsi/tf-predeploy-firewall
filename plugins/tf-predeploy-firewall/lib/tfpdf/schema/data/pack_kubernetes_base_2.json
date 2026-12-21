@@ -5,6 +5,12 @@
  "provider_version": "3.6.0",
  "resources": {
   "kubernetes_job": {
+   "booleans": [
+    "wait_for_completion"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "nested_blocks": {
     "metadata": [
      "annotations",
@@ -1160,6 +1166,10 @@
      "update"
     ]
    },
+   "required": [
+    "metadata",
+    "spec"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -1177,6 +1187,12 @@
    ]
   },
   "kubernetes_job_v1": {
+   "booleans": [
+    "wait_for_completion"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "nested_blocks": {
     "metadata": [
      "annotations",
@@ -2332,6 +2348,10 @@
      "update"
     ]
    },
+   "required": [
+    "metadata",
+    "spec"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -2349,6 +2369,9 @@
    ]
   },
   "kubernetes_limit_range_v1": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -2379,6 +2402,9 @@
      "type"
     ]
    },
+   "required": [
+    "metadata"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -2394,6 +2420,9 @@
    ]
   },
   "kubernetes_manifest": {
+   "computed_when_absent": [
+    "object"
+   ],
    "nested_blocks": {
     "field_manager": [
      "force_conflicts",
@@ -2417,6 +2446,9 @@
      "fields"
     ]
    },
+   "required": [
+    "manifest"
+   ],
    "top_level": [
     "computed_fields",
     "connection",
@@ -2436,6 +2468,12 @@
    ]
   },
   "kubernetes_namespace": {
+   "booleans": [
+    "wait_for_default_service_account"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "critical": true,
    "force_new_nested": {
     "metadata": [
@@ -2457,6 +2495,9 @@
      "delete"
     ]
    },
+   "required": [
+    "metadata"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -2473,6 +2514,12 @@
    ]
   },
   "kubernetes_namespace_v1": {
+   "booleans": [
+    "wait_for_default_service_account"
+   ],
+   "computed_when_absent": [
+    "wait_for_default_service_account"
+   ],
    "critical": true,
    "force_new_nested": {
     "metadata": [
@@ -2494,6 +2541,9 @@
      "delete"
     ]
    },
+   "read_only": [
+    "id"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -2510,6 +2560,9 @@
    ]
   },
   "kubernetes_network_policy": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -2616,6 +2669,10 @@
      "values"
     ]
    },
+   "required": [
+    "metadata",
+    "spec"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -2631,6 +2688,9 @@
    ]
   },
   "kubernetes_network_policy_v1": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -2737,6 +2797,10 @@
      "values"
     ]
    },
+   "required": [
+    "metadata",
+    "spec"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -2752,6 +2816,9 @@
    ]
   },
   "kubernetes_persistent_volume": {
+   "computed_when_absent": [
+    "id"
+   ],
    "critical": true,
    "force_new_nested": {
     "metadata": [
@@ -2989,6 +3056,10 @@
      "create"
     ]
    },
+   "required": [
+    "metadata",
+    "spec"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -3005,6 +3076,12 @@
    ]
   },
   "kubernetes_persistent_volume_claim": {
+   "booleans": [
+    "wait_until_bound"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "critical": true,
    "force_new_nested": {
     "metadata": [
@@ -3059,6 +3136,10 @@
      "create"
     ]
    },
+   "required": [
+    "metadata",
+    "spec"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -3076,6 +3157,12 @@
    ]
   },
   "kubernetes_persistent_volume_claim_v1": {
+   "booleans": [
+    "wait_until_bound"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "critical": true,
    "force_new_nested": {
     "metadata": [
@@ -3130,6 +3217,10 @@
      "create"
     ]
    },
+   "required": [
+    "metadata",
+    "spec"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -3147,6 +3238,9 @@
    ]
   },
   "kubernetes_persistent_volume_v1": {
+   "computed_when_absent": [
+    "id"
+   ],
    "critical": true,
    "force_new_nested": {
     "metadata": [
@@ -3384,6 +3478,10 @@
      "create"
     ]
    },
+   "required": [
+    "metadata",
+    "spec"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -3400,6 +3498,9 @@
    ]
   },
   "kubernetes_pod": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -4524,6 +4625,10 @@
      "delete"
     ]
    },
+   "required": [
+    "metadata",
+    "spec"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -4541,6 +4646,9 @@
    ]
   },
   "kubernetes_pod_disruption_budget_v1": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -4582,6 +4690,10 @@
      "values"
     ]
    },
+   "required": [
+    "metadata",
+    "spec"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -4597,6 +4709,9 @@
    ]
   },
   "kubernetes_pod_v1": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -5721,6 +5836,10 @@
      "delete"
     ]
    },
+   "required": [
+    "metadata",
+    "spec"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -5738,6 +5857,14 @@
    ]
   },
   "kubernetes_priority_class_v1": {
+   "booleans": [
+    "global_default"
+   ],
+   "computed_when_absent": [
+    "description",
+    "global_default",
+    "preemption_policy"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -5759,6 +5886,15 @@
      "uid"
     ]
    },
+   "numbers": [
+    "value"
+   ],
+   "read_only": [
+    "id"
+   ],
+   "required": [
+    "value"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -5777,6 +5913,9 @@
    ]
   },
   "kubernetes_resource_quota_v1": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -5816,6 +5955,9 @@
      "update"
     ]
    },
+   "required": [
+    "metadata"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -5832,6 +5974,9 @@
    ]
   },
   "kubernetes_role": {
+   "computed_when_absent": [
+    "id"
+   ],
    "nested_blocks": {
     "metadata": [
      "annotations",
@@ -5850,6 +5995,10 @@
      "verbs"
     ]
    },
+   "required": [
+    "metadata",
+    "rule"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -5865,6 +6014,9 @@
    ]
   },
   "kubernetes_role_binding": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "role_ref": [
      "api_group",
@@ -5898,6 +6050,11 @@
      "namespace"
     ]
    },
+   "required": [
+    "metadata",
+    "role_ref",
+    "subject"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -5947,6 +6104,9 @@
      "namespace"
     ]
    },
+   "read_only": [
+    "id"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -5988,6 +6148,9 @@
      "verbs"
     ]
    },
+   "read_only": [
+    "id"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -6003,6 +6166,14 @@
    ]
   },
   "kubernetes_secret": {
+   "booleans": [
+    "immutable",
+    "wait_for_service_account_token"
+   ],
+   "computed_when_absent": [
+    "data",
+    "id"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -6028,6 +6199,13 @@
      "create"
     ]
    },
+   "numbers": [
+    "binary_data_wo_revision",
+    "data_wo_revision"
+   ],
+   "required": [
+    "metadata"
+   ],
    "top_level": [
     "binary_data",
     "binary_data_wo",
@@ -6052,6 +6230,14 @@
    ]
   },
   "kubernetes_secret_v1": {
+   "booleans": [
+    "immutable",
+    "wait_for_service_account_token"
+   ],
+   "computed_when_absent": [
+    "data",
+    "id"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -6077,6 +6263,13 @@
      "create"
     ]
    },
+   "numbers": [
+    "binary_data_wo_revision",
+    "data_wo_revision"
+   ],
+   "required": [
+    "metadata"
+   ],
    "top_level": [
     "binary_data",
     "binary_data_wo",
@@ -6101,6 +6294,12 @@
    ]
   },
   "kubernetes_service": {
+   "booleans": [
+    "wait_for_load_balancer"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -6175,6 +6374,13 @@
      "create"
     ]
    },
+   "read_only": [
+    "status"
+   ],
+   "required": [
+    "metadata",
+    "spec"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -6193,6 +6399,12 @@
    ]
   },
   "kubernetes_service_account": {
+   "booleans": [
+    "automount_service_account_token"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -6221,6 +6433,12 @@
      "create"
     ]
    },
+   "read_only": [
+    "default_secret_name"
+   ],
+   "required": [
+    "metadata"
+   ],
    "top_level": [
     "automount_service_account_token",
     "connection",
@@ -6240,6 +6458,12 @@
    ]
   },
   "kubernetes_service_account_v1": {
+   "booleans": [
+    "automount_service_account_token"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -6268,6 +6492,12 @@
      "create"
     ]
    },
+   "read_only": [
+    "default_secret_name"
+   ],
+   "required": [
+    "metadata"
+   ],
    "top_level": [
     "automount_service_account_token",
     "connection",
@@ -6287,6 +6517,12 @@
    ]
   },
   "kubernetes_service_v1": {
+   "booleans": [
+    "wait_for_load_balancer"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -6361,6 +6597,13 @@
      "create"
     ]
    },
+   "read_only": [
+    "status"
+   ],
+   "required": [
+    "metadata",
+    "spec"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -6379,6 +6622,12 @@
    ]
   },
   "kubernetes_stateful_set": {
+   "booleans": [
+    "wait_for_rollout"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "metadata": [
      "generate_name",
@@ -7613,6 +7862,10 @@
      "update"
     ]
    },
+   "required": [
+    "metadata",
+    "spec"
+   ],
    "top_level": [
     "connection",
     "count",

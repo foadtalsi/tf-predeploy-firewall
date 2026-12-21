@@ -80,6 +80,11 @@ The corpus measures the rules on the inputs it contains. Some limits hold for ev
   from a named `-var-file`, the command line, a `TF_VAR_` variable, a registry or Git module,
   or another resource are not known before plan. A guard set from one of those is reported as
   `unresolved_value`, which is experimental and never blocks.
+- Functions that read the clock, the network, random data or a file are not evaluated, nor are
+  the encoders and regular expressions. Only IAM policies are followed into the file they load.
+- The checks that mirror `terraform validate` cover the top-level arguments of the resource
+  types in the loaded packs. Unknown functions, dependency cycles and the arguments of data
+  sources are left to `terraform validate`.
 - Only the built-in provider packs (AWS, Azure, Google Cloud, Kubernetes, Helm and Cloudflare)
   give schema-based checks
   (`unknown_attribute`, `force_new_change`, `missing_lifecycle`). Other providers get value

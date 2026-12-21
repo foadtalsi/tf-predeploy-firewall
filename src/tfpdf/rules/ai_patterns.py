@@ -6,6 +6,7 @@ raw HCL source of a file (no Terraform binary or cloud credentials required).
 
 from __future__ import annotations
 
+import functools
 import re
 
 from ..parser import Attribute, Kind, Resource
@@ -19,6 +20,12 @@ from .base import FileInput
 def _strip_comments(source: str) -> list[str]:
     """Return 1-indexed lines (as a 0-indexed list) with HCL comments blanked out,
     preserving line count so regex match line numbers stay exact."""
+    return list(_lines_without_comments(source))
+
+
+@functools.lru_cache(maxsize=256)
+def _lines_without_comments(source: str) -> tuple[str, ...]:
+    """Kept per content: many rules read the same file this way."""
     out: list[str] = []
     in_block_comment = False
     for raw_line in source.splitlines():
@@ -63,7 +70,7 @@ def _strip_comments(source: str) -> list[str]:
                 result.append(ch)
                 i += 1
         out.append("".join(result))
-    return out
+    return tuple(out)
 
 
 def _resource_at_line(resources: list[Resource], line: int) -> str:
@@ -478,6 +485,9 @@ _RESOURCE_ZERO_INDEX_RE = re.compile(
 )
 
 
+_GUARDED_VALUE_RE = re.compile(r"\bvalue\s*=\s*(?:try|one|can)\(")
+
+
 class UnsafeZeroIndexOnConditionalRule:
     """Detect unguarded `[0]` indexing on conditional (`count = ... ? 1 : 0`) resources or in outputs."""
 
@@ -505,6 +515,8 @@ class UnsafeZeroIndexOnConditionalRule:
                 line_text = lines[line - 1]
                 if "?" in line_text or "try(" in line_text or "one(" in line_text:
                     continue
+                if _GUARDED_VALUE_RE.search(body, 0, idx_match.start()):
+                    continue  # The guard opens on an earlier line.
                 key = (line, addr)
                 if key in reported:
                     continue
@@ -528,11 +540,12 @@ class UnsafeZeroIndexOnConditionalRule:
         # 2. Resources in this file that declare a conditional count, with their guard condition.
         conditional_guards: dict[str, str] = {}
         resources_by_addr: dict[str, Resource] = {}
+        local_texts = _local_texts(file_input)
         for res in file_input.head_resources:
-            if res.kind != Kind.RESOURCE:
-                continue
             addr = res.address()
             resources_by_addr[addr] = res
+            if res.kind != Kind.RESOURCE:
+                continue
             count_attr = res.attributes.get("count")
             if count_attr is not None:
                 count_src = _attr_source(file_input.head_source, count_attr)
@@ -550,8 +563,15 @@ class UnsafeZeroIndexOnConditionalRule:
                 continue
             enclosing_addr = _resource_at_line(file_input.head_resources, line)
             enclosing_res = resources_by_addr.get(enclosing_addr) if enclosing_addr else None
-            if enclosing_res is not None and _is_guarded_by_enclosing(
-                file_input.head_source, enclosing_res, line, target_cond
+            if enclosing_res is not None and (
+                _is_guarded_by_enclosing(file_input.head_source, enclosing_res, line, target_cond)
+                or _repeats_under(
+                    file_input.head_source,
+                    enclosing_res,
+                    _argument_text(file_input.head_source, enclosing_res, line) or lines[line - 1],
+                    target_cond,
+                    local_texts,
+                )
             ):
                 continue
             line_text = lines[line - 1]
@@ -631,6 +651,84 @@ def _condition_implies(caller_expr: str, target_cond: str) -> bool:
             return True
     # 3. Direct equality (e.g. both use `length(var.x)`).
     return caller_norm == target_norm
+
+
+_LOCAL_REFERENCE_RE = re.compile(r"\blocal\.([A-Za-z0-9_-]+)")
+_MAX_LOCAL_EXPANSIONS = 5
+
+
+def _local_texts(file_input: FileInput) -> dict[str, str]:
+    """Each local's expression as written, by name."""
+    expressions = getattr(file_input.scope, "local_expressions", {})
+    texts: dict[str, str] = {}
+    for name, expression in expressions.items():
+        source = file_input.module_sources.get(expression.range.filename, file_input.head_source)
+        texts[name] = _norm_expr(
+            source[expression.range.start.byte : expression.range.end.byte].decode(
+                "utf-8", errors="replace"
+            )
+        )
+    return texts
+
+
+def _expanded(expression: str, local_texts: dict[str, str]) -> str:
+    """An expression followed by those of the locals it reads, so that a condition kept in a
+    local is seen."""
+    text = expression
+    for _ in range(_MAX_LOCAL_EXPANSIONS):
+        names = set(_LOCAL_REFERENCE_RE.findall(text))
+        added = [local_texts.pop(name) for name in sorted(names) if name in local_texts]
+        if not added:
+            break
+        text = " ; ".join([text, *added])
+    return text
+
+
+def _argument_text(source: bytes, res: Resource, line: int) -> str:
+    """The whole argument written around a line, which can start many lines above it."""
+    for attribute in res.attributes.values():
+        if attribute.range.start.line <= line <= attribute.range.end.line:
+            return attribute.range.slice(source).decode("utf-8", errors="replace")
+    return ""
+
+
+def _repeats_under(
+    source: bytes, res: Resource, argument: str, target_cond: str, local_texts: dict[str, str]
+) -> bool:
+    """Whether the block that reads `addr[0]` is itself repeated under the target's condition:
+    `count = local.create_subnets ? 3 : 0` where `create_subnets = var.create && ...`, or
+    `for_each = { for k, v in var.rules : k => v if local.create_group }`. A condition on the
+    argument itself counts too."""
+    if not target_cond:
+        return False
+    repetition = res.attributes.get("count") or res.attributes.get("for_each")
+    guards = _norm_expr(_attr_source(source, repetition)) if repetition is not None else ""
+    if "?" in argument:
+        guards += " ; " + _norm_expr(argument.partition("=")[2].split("?", 1)[0])
+    return _guarantees(_expanded(guards, dict(local_texts)), target_cond, local_texts, 0)
+
+
+def _guarantees(guards: str, condition: str, local_texts: dict[str, str], depth: int) -> bool:
+    """Whether every part of a condition is written in the guards, directly or through the local
+    that holds it."""
+    for part in condition.split("&&"):
+        wanted = _norm_expr(part).strip("() ")
+        if _mentions(guards, wanted):
+            continue
+        name = wanted.removeprefix("local.")
+        written = local_texts.get(name) if name != wanted else None
+        if written is None or depth >= _MAX_LOCAL_EXPANSIONS:
+            return False
+        if not _guarantees(guards, written, local_texts, depth + 1):
+            return False
+    return True
+
+
+def _mentions(expression: str, condition: str) -> bool:
+    """Whether a condition is written in an expression, other than negated."""
+    return bool(
+        condition and re.search(rf"(?<![\w.!-]){re.escape(condition)}(?![\w-])", expression)
+    )
 
 
 def _is_guarded_by_enclosing(source: bytes, res: Resource, line: int, target_cond: str) -> bool:

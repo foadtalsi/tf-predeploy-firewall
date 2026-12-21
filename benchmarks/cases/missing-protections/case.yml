@@ -1,0 +1,29 @@
+description: Protections left off without a word, open Azure rules and wide grants, with the protected configurations beside them.
+expect:
+  - {rule: azure_nsg_open_to_internet, target: "azurerm_network_security_rule.anywhere"}
+  - {rule: azure_nsg_open_to_internet, target: "azurerm_network_security_rule.internet_tag"}
+  - {rule: administrator_access_granted, target: "aws_iam_role_policy_attachment.admin"}
+  - {rule: administrator_access_granted, target: "aws_iam_role_policy_attachment.admin_by_partition"}
+  - {rule: iam_service_wildcard, target: "aws_iam_role_policy.all_s3"}
+  - {rule: iam_wildcard, target: "aws_iam_role_policy.from_file"}
+  - {rule: encryption_not_enabled, target: "aws_ebs_volume.plain"}
+  - {rule: encryption_not_enabled, target: "aws_efs_file_system.plain"}
+  - {rule: imds_v1_by_default, target: "aws_instance.plain"}
+  - {rule: kms_key_rotation_not_enabled, target: "aws_kms_key.plain"}
+  - {rule: eks_public_endpoint_by_default, target: "aws_eks_cluster.plain"}
+  - {rule: lb_listener_forwards_http, target: "aws_lb_listener.plain"}
+must_not_report:
+  - {rule: azure_nsg_open_to_internet, target: "azurerm_network_security_rule.office"}
+  - {rule: azure_nsg_open_to_internet, target: "azurerm_network_security_rule.denied"}
+  - {rule: azure_nsg_open_to_internet, target: "azurerm_network_security_rule.outgoing"}
+  - {rule: administrator_access_granted, target: "aws_iam_role_policy_attachment.read_only"}
+  - {rule: iam_service_wildcard, target: "aws_iam_role_policy.one_bucket"}
+  - {rule: iam_service_wildcard, target: "aws_iam_role_policy.named_actions"}
+  - {rule: iam_wildcard, target: "aws_iam_role_policy.from_narrow_file"}
+  - {rule: encryption_not_enabled, target: "aws_ebs_volume.encrypted"}
+  - {rule: encryption_not_enabled, target: "aws_ebs_volume.restored"}
+  - {rule: imds_v1_by_default, target: "aws_instance.hardened"}
+  - {rule: kms_key_rotation_not_enabled, target: "aws_kms_key.signing"}
+  - {rule: eks_public_endpoint_by_default, target: "aws_eks_cluster.private"}
+  - {rule: lb_listener_forwards_http, target: "aws_lb_listener.redirect"}
+  - {rule: lb_listener_forwards_http, target: "aws_lb_listener.internal"}

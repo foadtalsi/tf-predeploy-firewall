@@ -4,19 +4,23 @@ from __future__ import annotations
 
 import os
 import posixpath
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 from .. import hcl, ignore, providerversion
-from ..hcl import EvalContext, HCLParseError, Value
+from ..hcl import HCLParseError, Value
+from ..hcl.ast import ObjectConsExpr
 from ..parser import (
     Kind,
     Resource,
+    Scope,
     build_scope,
+    instance_scopes,
     is_auto_tfvars,
     parse_file,
     parse_file_with_context,
+    parse_instances,
     type_from_address,
 )
 from ..report.finding import Finding
@@ -26,7 +30,13 @@ from .base import FileInput, Rule, RunOptions
 from .changedattrs import ChangedAttrKey, changed_attrs_for_resource
 from .context import adjust_for_resource_context, drop_web_ingress_of_public_load_balancers
 from .declarative import nested_blocks_with_enclosing
+from .destroyed import (
+    DirectoryRevision,
+    StatefulResourceDestroyedRule,
+    destroyed_resources,
+)
 from .fix import validate_fix
+from .schema_checks import ForceNewChangeRule
 from .unresolved import GUARD_CATEGORIES
 
 if TYPE_CHECKING:
@@ -60,13 +70,20 @@ class ModuleCall:
     label: str
     #: `envs/prod/main.tf:12`, where the block starts.
     location: str
-    #: The file holding the block, to know whether the call itself is under review.
+    #: The file holding the block, to know whether the call itself is under review. When the
+    #: calling directory is itself a module, the file of the outermost call, where the values
+    #: come from.
     caller_path: str
     #: The values of the arguments the call passes, keyed by variable name.
     values: dict[str, Value]
     #: The arguments the call passes whose value is not known before plan.
     unknown: frozenset[str]
+    #: Every file the call goes through, from the outermost caller to the block itself.
+    through: tuple[str, ...] = ()
 
+
+#: Modules calling modules are followed this deep.
+_MAX_MODULE_DEPTH = 5
 
 #: Arguments of a `module` block that Terraform reads itself rather than passing to the module.
 _MODULE_META_ARGUMENTS = frozenset(
@@ -92,18 +109,28 @@ class ScopeCache:
         "_dir_resources_by_directory",
         "_head_by_path",
         "_module_scopes",
+        "_removed_paths",
+        "_revision_by_directory",
         "_scope_by_directory",
         "repo_dir",
         "truncated_modules",
     )
 
-    def __init__(self, repo_dir: str, head_by_path: dict[str, bytes] | None = None) -> None:
+    def __init__(
+        self,
+        repo_dir: str,
+        head_by_path: dict[str, bytes] | None = None,
+        removed_paths: frozenset[str] = frozenset(),
+    ) -> None:
         self.repo_dir = repo_dir
-        self._scope_by_directory: dict[str, EvalContext | None] = {}
+        #: Files on disk that this revision does not have.
+        self._removed_paths = removed_paths
+        self._revision_by_directory: dict[str, DirectoryRevision] = {}
+        self._scope_by_directory: dict[str, Scope | None] = {}
         self._constraints_by_directory: dict[str, dict[str, str]] = {}
         self._dir_resources_by_directory: dict[str, tuple[list[Resource], dict[str, bytes]]] = {}
         self._calls_by_directory: dict[str, list[ModuleCall]] | None = None
-        self._module_scopes: dict[tuple[str, str], EvalContext | None] = {}
+        self._module_scopes: dict[tuple[str, str, str], Scope | None] = {}
         self.truncated_modules: dict[str, int] = {}
         # All scanned files, indexed by path, so constraints in sibling versions.tf files work
         # even without repo_dir.
@@ -125,7 +152,7 @@ class ScopeCache:
         self._constraints_by_directory[directory] = found
         return found
 
-    def for_file(self, path: str, head_content: bytes | None) -> EvalContext | None:
+    def for_file(self, path: str, head_content: bytes | None) -> Scope | None:
         """Build and cache a directory's scope as a root module, preferring supplied contents
         over disk. Return None without repo_dir.
         """
@@ -154,8 +181,18 @@ class ScopeCache:
         return {
             directory
             for directory, calls in self._calls_by_directory.items()
-            if any(_normalized(call.caller_path) == normalized for call in calls)
+            if any(normalized in map(_normalized, call.through) for call in calls)
         }
+
+    def changed_directories(self) -> set[str]:
+        """The directories holding a file whose content this revision was given."""
+        return {str(Path(path).parent) for path in self._head_by_path}
+
+    def all_module_calls(self) -> dict[str, list[ModuleCall]]:
+        """Every local module directory of the repository, with the calls to it."""
+        if self._calls_by_directory is None:
+            self._calls_by_directory = self._index_module_calls()
+        return self._calls_by_directory
 
     def module_calls_of_directory(self, directory: str) -> list[ModuleCall]:
         """The local `module` blocks that call this directory."""
@@ -165,10 +202,10 @@ class ScopeCache:
 
     def for_module_call(
         self, path: str, head_content: bytes | None, call: ModuleCall
-    ) -> EvalContext | None:
+    ) -> Scope | None:
         """Build the scope of the directory holding this file as `call` instantiates it."""
         directory = str(Path(path).parent)
-        key = (directory, call.location)
+        key = (directory, call.label, call.location)
         if key not in self._module_scopes:
             self._module_scopes[key] = build_scope(
                 self._directory_files(directory, path, head_content),
@@ -186,6 +223,22 @@ class ScopeCache:
             if file_path.endswith(".tf")
         }
         return dict(sorted(files.items()))
+
+    def directory_revision(self, directory: str) -> DirectoryRevision:
+        """A directory's resources, evaluated against its scope as a root module, and sources."""
+        cached = self._revision_by_directory.get(directory)
+        if cached is not None:
+            return cached
+        revision = DirectoryRevision(sources=self.module_files(directory))
+        for path, source in revision.sources.items():
+            try:
+                revision.resources.extend(
+                    parse_file_with_context(path, source, self.for_file(path, None))
+                )
+            except (HCLParseError, RecursionError):
+                continue
+        self._revision_by_directory[directory] = revision
+        return revision
 
     def directory_resources(
         self, path: str, head_content: bytes | None
@@ -220,6 +273,8 @@ class ScopeCache:
         for other, content in self._head_by_path.items():
             if str(Path(other).parent) == directory and _is_scope_file(other):
                 files[other] = content
+        for removed in self._removed_paths:
+            files.pop(removed, None)
         if path is not None and head_content is not None:
             files[path] = head_content
         return files
@@ -300,11 +355,17 @@ class ScopeCache:
         for other, content in self._head_by_path.items():
             if other.endswith(".tf"):
                 files[_normalized(other)] = content
+        for removed in self._removed_paths:
+            files.pop(_normalized(removed), None)
         return files
 
     def _index_module_calls(self) -> dict[str, list[ModuleCall]]:
-        """Find every `module` block whose source is a local directory, by called directory."""
-        calls: dict[str, list[ModuleCall]] = {}
+        """Find every `module` block whose source is a local directory, by called directory.
+
+        A module that calls another one is followed: the values its own callers pass reach the
+        inner module too.
+        """
+        blocks: list[tuple[str, hcl.Block, str]] = []
         for caller_path, source in sorted(self._terraform_files().items()):
             if b"module" not in source:
                 continue
@@ -314,38 +375,38 @@ class ScopeCache:
                 continue
             if diagnostics.has_errors():
                 continue
-            caller_scope: EvalContext | None = None
             for block in file.body.blocks:
                 if block.type != "module" or len(block.labels) != 1:
                     continue
                 target = _local_module_directory(caller_path, block)
-                if target is None:
-                    continue
-                if caller_scope is None:
-                    caller_scope = self.for_file(caller_path, self._head_by_path.get(caller_path))
-                values: dict[str, Value] = {}
-                unknown: set[str] = set()
-                for name, attribute in block.body.attributes.items():
-                    if name in _MODULE_META_ARGUMENTS:
+                if target is not None:
+                    blocks.append((caller_path, block, target))
+
+        calls: dict[str, list[ModuleCall]] = {}
+        level: list[tuple[str, ModuleCall]] = []
+        for caller_path, block, target in blocks:
+            scope = self.for_file(caller_path, self._head_by_path.get(caller_path))
+            for call in _calls_of_block(caller_path, block, scope, None):
+                calls.setdefault(target, []).append(call)
+                level.append((target, call))
+
+        blocks_by_directory: dict[str, list[tuple[str, hcl.Block, str]]] = {}
+        for caller_path, block, target in blocks:
+            directory = _normalized(str(Path(caller_path).parent))
+            blocks_by_directory.setdefault(directory, []).append((caller_path, block, target))
+        for _ in range(_MAX_MODULE_DEPTH - 1):
+            next_level: list[tuple[str, ModuleCall]] = []
+            for directory, outer in level:
+                for caller_path, block, target in blocks_by_directory.get(directory, []):
+                    if len(calls[target]) >= _MAX_INDEXED_CALLS_PER_MODULE:
                         continue
-                    try:
-                        value, value_diagnostics = attribute.expr.value(caller_scope)
-                    except RecursionError:
-                        unknown.add(name)
-                        continue
-                    if value_diagnostics.has_errors() or not value.is_wholly_known():
-                        unknown.add(name)
-                    else:
-                        values[name] = value
-                calls.setdefault(target, []).append(
-                    ModuleCall(
-                        label=f"module.{block.labels[0]}",
-                        location=f"{caller_path}:{block.def_range().start.line}",
-                        caller_path=caller_path,
-                        values=values,
-                        unknown=frozenset(unknown),
+                    scope = self.for_module_call(
+                        caller_path, self._head_by_path.get(caller_path), outer
                     )
-                )
+                    for call in _calls_of_block(caller_path, block, scope, outer):
+                        calls[target].append(call)
+                        next_level.append((target, call))
+            level = next_level
         reviewed_paths = {_normalized(path) for path in self._head_by_path}
         bounded: dict[str, list[ModuleCall]] = {}
         for directory, found in calls.items():
@@ -354,7 +415,7 @@ class ScopeCache:
             ordered = sorted(
                 found,
                 key=lambda call: (
-                    _normalized(call.caller_path) not in reviewed_paths,
+                    reviewed_paths.isdisjoint(map(_normalized, call.through)),
                     call.caller_path,
                     call.location,
                 ),
@@ -363,6 +424,52 @@ class ScopeCache:
                 self.truncated_modules[directory] = len(ordered)
             bounded[directory] = ordered[:MAX_CALLS_PER_MODULE]
         return bounded
+
+
+#: While indexing, so that modules calling modules cannot multiply without end.
+_MAX_INDEXED_CALLS_PER_MODULE = 256
+
+
+def _calls_of_block(
+    caller_path: str, block: hcl.Block, scope: Scope | None, outer: ModuleCall | None
+) -> list[ModuleCall]:
+    """The calls a `module` block makes in one scope: one, or one per instance when it has a
+    known `for_each` its arguments read."""
+    scopes: dict[str, Scope | None] = {"": scope}
+    if scope is not None:
+        instances = instance_scopes(block, scope)
+        if instances:
+            scopes = {f"[{key}]": instance for key, instance in instances.items()}
+
+    calls: list[ModuleCall] = []
+    for suffix, instance_scope in scopes.items():
+        values: dict[str, Value] = {}
+        unknown: set[str] = set()
+        for name, attribute in block.body.attributes.items():
+            if name in _MODULE_META_ARGUMENTS:
+                continue
+            try:
+                value, value_diagnostics = attribute.expr.value(instance_scope)
+            except RecursionError:
+                unknown.add(name)
+                continue
+            if value_diagnostics.has_errors() or not value.is_wholly_known():
+                unknown.add(name)
+            else:
+                values[name] = value
+        label = f"module.{block.labels[0]}{suffix}"
+        location = f"{caller_path}:{block.def_range().start.line}"
+        calls.append(
+            ModuleCall(
+                label=label if outer is None else f"{outer.label}.{label}",
+                location=location if outer is None else outer.location,
+                caller_path=caller_path if outer is None else outer.caller_path,
+                values=values,
+                unknown=frozenset(unknown),
+                through=(caller_path,) if outer is None else (*outer.through, caller_path),
+            )
+        )
+    return calls
 
 
 def _is_scope_file(path: str) -> bool:
@@ -432,10 +539,7 @@ def run(
         else set()
     )
 
-    scopes = ScopeCache(
-        options.repo_dir,
-        {f.path: f.head_content for f in files},
-    )
+    scopes, base_scopes = _revisions(files, options)
 
     for changed_file in files:
         if changed_file.read_error:
@@ -466,18 +570,21 @@ def run(
             continue
 
         base_resources_by_address: dict[str, Resource] = {}
+        base_sources: dict[str, bytes] = {}
         if changed_file.base_content is not None:
-            # The base revision is parsed without a scope: it exists only to
-            # answer "did this attribute's value change", and resolving it
-            # against the *head* directory's locals would compare a before
-            # value to an after scope.
             try:
-                for resource in parse_file(changed_file.path, changed_file.base_content):
+                for resource in _parse_base(changed_file, scopes, base_scopes):
                     base_resources_by_address[resource.address()] = resource
             except HCLParseError as parse_error:
                 findings.append(incomplete.unparsable_base_file(changed_file.path, parse_error))
             except RecursionError:
                 findings.append(incomplete.too_complex_file(changed_file.path))
+        if base_scopes is not None:
+            # A block the change moved here from another file is the same resource.
+            base_revision = base_scopes.directory_revision(str(Path(changed_file.path).parent))
+            base_sources = base_revision.sources
+            for resource in base_revision.resources:
+                base_resources_by_address.setdefault(resource.address(), resource)
 
         module_resources, module_sources = scopes.directory_resources(
             changed_file.path, changed_file.head_content
@@ -492,6 +599,7 @@ def run(
             head_source=changed_file.head_content,
             base_resources=base_resources_by_address,
             base_source=changed_file.base_content or b"",
+            base_sources=base_sources,
             module_resources=module_resources,
             module_sources=module_sources,
             repo_dir=scopes.repo_dir,
@@ -500,6 +608,7 @@ def run(
         file_findings: list[Finding] = []
         for rule in ruleset:
             file_findings.extend(rule.check(file_input, knowledge_base))
+        file_findings = with_instance_findings(file_input, file_findings, knowledge_base, ruleset)
         through_calls = findings_through_module_calls(
             scopes,
             changed_file.path,
@@ -557,6 +666,16 @@ def run(
         findings_in_called_modules(scopes, files, knowledge_base, ruleset, inline_by_file)
     )
 
+    if base_scopes is not None:
+        already_reported = {_finding_key(finding) for finding in findings}
+        for finding in [
+            *replacements_through_values(scopes, base_scopes, files, knowledge_base, ruleset),
+            *resources_the_change_destroys(scopes, base_scopes, files, knowledge_base, ruleset),
+        ]:
+            if _finding_key(finding) not in already_reported:
+                already_reported.add(_finding_key(finding))
+                findings.append(finding)
+
     if options.contextual_severity:
         findings = drop_web_ingress_of_public_load_balancers(
             findings, resources_by_key, module_resources_by_file
@@ -593,7 +712,7 @@ def run(
         )
 
     retained_findings, suppressed_count = ignore.apply_with_count(
-        findings, inline_by_file, options.global_ignore
+        _without_repeats(findings), inline_by_file, options.global_ignore
     )
 
     # Validate every proposed Fix by applying it in memory and re-parsing HCL so we never
@@ -629,6 +748,287 @@ def run(
     )
 
 
+def _revisions(
+    files: list[ChangedFile], options: RunOptions
+) -> tuple[ScopeCache, ScopeCache | None]:
+    """The repository after the change and before it. Before is None when nothing differs, as in
+    a full scan, or when the files come without their previous content."""
+    head: dict[str, bytes] = {}
+    base: dict[str, bytes] = {}
+    only_in_head: set[str] = set()
+    only_in_base: set[str] = set()
+    is_comparison = False
+    for changed_file in [*files, *options.companion_files]:
+        if changed_file.read_error:
+            continue
+        if changed_file.deleted:
+            only_in_base.add(changed_file.path)
+        else:
+            head[changed_file.path] = changed_file.head_content
+        if changed_file.base_content is None:
+            only_in_head.add(changed_file.path)
+        else:
+            base[changed_file.path] = changed_file.base_content
+            is_comparison = is_comparison or (
+                changed_file.deleted or changed_file.base_content != changed_file.head_content
+            )
+    # A new variable file changes the values of a directory that existed before it.
+    is_comparison = is_comparison or any(is_auto_tfvars(path) for path in only_in_head)
+    scopes = ScopeCache(options.repo_dir, head, frozenset(only_in_base))
+    if not is_comparison:
+        return scopes, None
+    return scopes, ScopeCache(options.repo_dir, base, frozenset(only_in_head))
+
+
+def _parse_base(
+    changed_file: ChangedFile, scopes: ScopeCache, base_scopes: ScopeCache | None
+) -> list[Resource]:
+    """Read a file's previous revision with the values of the revision it is compared in.
+
+    A root module is read with its own previous values, so a new default or a new line in
+    terraform.tfvars shows as the change it is. A module that is called from this repository is
+    read with the current ones: its callers decide its values, and what they pass is compared
+    call by call in replacements_through_values.
+    """
+    assert changed_file.base_content is not None
+    is_called = bool(scopes.module_calls_for(changed_file.path))
+    if base_scopes is None or is_called:
+        scope = scopes.for_file(changed_file.path, changed_file.head_content)
+    else:
+        scope = base_scopes.for_file(changed_file.path, changed_file.base_content)
+    return parse_file_with_context(changed_file.path, changed_file.base_content, scope)
+
+
+def with_instance_findings(
+    file_input: FileInput,
+    already_found: list[Finding],
+    knowledge_base: KnowledgeBase | None,
+    ruleset: list[Rule],
+) -> list[Finding]:
+    """Add what the rules find in each instance of a block with a known `for_each` or `count`,
+    and drop the values reported as unreadable that every instance made readable."""
+    if not isinstance(file_input.scope, Scope):
+        return already_found
+    try:
+        instances_by_address = parse_instances(
+            file_input.path, file_input.head_source, file_input.scope
+        )
+    except (HCLParseError, RecursionError):
+        return already_found
+    if not instances_by_address:
+        return already_found
+    instance_input = replace(
+        file_input,
+        head_resources=[
+            instance
+            for instances in instances_by_address.values()
+            for instance in instances.values()
+        ],
+        base_resources={},
+    )
+    instance_findings: list[Finding] = []
+    for rule in ruleset:
+        instance_findings.extend(rule.check(instance_input, knowledge_base))
+
+    still_unreadable = {
+        _finding_key(finding)
+        for finding in instance_findings
+        if str(finding.category) == "unresolved_value"
+    }
+    findings = [
+        finding
+        for finding in already_found
+        if str(finding.category) != "unresolved_value"
+        or finding.resource not in instances_by_address
+        or _finding_key(finding) in still_unreadable
+    ]
+    seen = {_finding_key(finding) for finding in already_found}
+    for finding in instance_findings:
+        if finding.resource in instances_by_address and _finding_key(finding) not in seen:
+            seen.add(_finding_key(finding))
+            findings.append(finding)
+    return findings
+
+
+def replacements_through_values(
+    scopes: ScopeCache,
+    base_scopes: ScopeCache,
+    files: list[ChangedFile],
+    knowledge_base: KnowledgeBase | None,
+    ruleset: list[Rule],
+) -> list[Finding]:
+    """Find the resources a change replaces without touching their block: through a variable
+    file, a default, a local, an entry of `for_each`, or an argument of a module call."""
+    if not any(isinstance(rule, ForceNewChangeRule) for rule in ruleset):
+        return []
+    reviewed = {changed_file.path for changed_file in files}
+    changed_directories = {_normalized(directory) for directory in scopes.changed_directories()}
+    changed_directories |= {
+        _normalized(directory) for directory in base_scopes.changed_directories()
+    }
+    found: list[Finding] = []
+
+    calls_by_directory = scopes.all_module_calls()
+    base_calls_by_directory = base_scopes.all_module_calls()
+    for directory in sorted(changed_directories - set(calls_by_directory)):
+        for path, source in scopes.module_files(directory).items():
+            found.extend(
+                _replacements_in_file(
+                    path,
+                    source,
+                    scopes.for_file(path, None),
+                    base_scopes.for_file(path, None),
+                    base_scopes.module_files(directory),
+                    knowledge_base,
+                    instances_only=path in reviewed,
+                )
+            )
+
+    for directory, calls in sorted(calls_by_directory.items()):
+        base_calls = {
+            (call.label, call.caller_path): call
+            for call in base_calls_by_directory.get(directory, [])
+        }
+        for call in calls:
+            base_call = base_calls.get((call.label, call.caller_path))
+            if base_call is None:
+                continue
+            if (
+                directory not in changed_directories
+                and call.unknown == base_call.unknown
+                and call.values == base_call.values
+            ):
+                continue
+            for path, source in scopes.module_files(directory).items():
+                for finding in _replacements_in_file(
+                    path,
+                    source,
+                    scopes.for_module_call(path, None, call),
+                    base_scopes.for_module_call(path, None, base_call),
+                    base_scopes.module_files(directory),
+                    knowledge_base,
+                ):
+                    finding.value_set_in = call.caller_path
+                    finding.message += f" (in {call.label}, called from {call.location})"
+                    found.append(finding)
+    return found
+
+
+def _replacements_in_file(
+    path: str,
+    source: bytes,
+    scope: Scope | None,
+    base_scope: Scope | None,
+    base_sources: dict[str, bytes],
+    knowledge_base: KnowledgeBase | None,
+    instances_only: bool = False,
+) -> list[Finding]:
+    """The ForceNew changes of one file between two scopes, instance by instance."""
+    base_by_address: dict[str, Resource] = {}
+    base_instances: dict[str, dict[str, Resource]] = {}
+    try:
+        for base_path, base_source in base_sources.items():
+            for resource in parse_file_with_context(base_path, base_source, base_scope):
+                base_by_address[resource.address()] = resource
+            if base_scope is not None:
+                base_instances.update(parse_instances(base_path, base_source, base_scope))
+        resources = parse_file_with_context(path, source, scope)
+        instances = parse_instances(path, source, scope) if scope is not None else {}
+    except (HCLParseError, RecursionError):
+        return []
+
+    pairs: list[tuple[Resource, Resource]] = []
+    for resource in resources:
+        base_resource = base_by_address.get(resource.address())
+        if base_resource is not None and not instances_only:
+            pairs.append((resource, base_resource))
+    for address, instances_by_key in instances.items():
+        for key, instance in instances_by_key.items():
+            base_instance = base_instances.get(address, {}).get(key)
+            if base_instance is not None:
+                pairs.append((instance, base_instance))
+
+    rule = ForceNewChangeRule()
+    findings: list[Finding] = []
+    for resource, base_resource in pairs:
+        pair_input = FileInput(
+            path=path,
+            head_resources=[resource],
+            head_source=source,
+            base_resources={resource.address(): base_resource},
+            base_source=base_sources.get(path, b""),
+            base_sources=base_sources,
+            scope=scope,
+        )
+        findings.extend(rule.check(pair_input, knowledge_base))
+    return findings
+
+
+def resources_the_change_destroys(
+    scopes: ScopeCache,
+    base_scopes: ScopeCache,
+    files: list[ChangedFile],
+    knowledge_base: KnowledgeBase | None,
+    ruleset: list[Rule],
+) -> list[Finding]:
+    """Compare each changed directory with its previous revision, for the stateful resources that
+    no longer have an address in it."""
+    if not any(isinstance(rule, StatefulResourceDestroyedRule) for rule in ruleset):
+        return []
+    directories = sorted(scopes.changed_directories() | base_scopes.changed_directories())
+    unreadable = {
+        str(Path(changed_file.path).parent)
+        for changed_file in files
+        if changed_file.read_error or not _parses(changed_file.path, changed_file.head_content)
+    }
+    created: dict[str, set[str]] = {
+        directory: set(scopes.directory_revision(directory).by_address())
+        - set(base_scopes.directory_revision(directory).by_address())
+        for directory in directories
+    }
+    findings: list[Finding] = []
+    for directory in directories:
+        if directory in unreadable:
+            # A resource in a file that does not parse is not gone.
+            continue
+        created_elsewhere = frozenset(
+            address
+            for other, addresses in created.items()
+            if other != directory
+            for address in addresses
+        )
+        findings.extend(
+            destroyed_resources(
+                base_scopes.directory_revision(directory),
+                scopes.directory_revision(directory),
+                knowledge_base,
+                created_elsewhere,
+            )
+        )
+    return findings
+
+
+def _parses(path: str, source: bytes) -> bool:
+    try:
+        _, diagnostics = hcl.parse_config(source, path)
+    except RecursionError:
+        return False
+    return not diagnostics.has_errors()
+
+
+def _without_repeats(findings: list[Finding]) -> list[Finding]:
+    """Drop a finding that says exactly what another one says: two blocks generated by the same
+    `dynamic` block break a rule on the same line."""
+    seen: set[tuple[object, ...]] = set()
+    kept: list[Finding] = []
+    for finding in findings:
+        identity = (*_finding_key(finding), finding.message)
+        if identity not in seen:
+            seen.add(identity)
+            kept.append(finding)
+    return kept
+
+
 def _finding_key(finding: Finding) -> tuple[str, str, str, int, str]:
     return (finding.rule_name, str(finding.category), finding.file, finding.line, finding.resource)
 
@@ -661,27 +1061,33 @@ def findings_through_module_calls(
             path=file_input.path,
             head_resources=resources,
             head_source=file_input.head_source,
-            base_resources=file_input.base_resources,
-            base_source=file_input.base_source,
+            # No base revision: compared with the module's own defaults, every value the call
+            # passes would read as a change. replacements_through_values compares the two
+            # revisions of the call.
+            module_resources=file_input.module_resources,
+            module_sources=file_input.module_sources,
+            repo_dir=file_input.repo_dir,
             scope=scope,
         )
+        call_findings: list[Finding] = []
         for rule in ruleset:
-            for finding in rule.check(call_input, knowledge_base):
-                # A call that passes a value computed by another resource leaves the setting
-                # unevaluated; the module's own evaluation already says what it could not check.
-                if str(finding.category) == "unresolved_value":
-                    continue
-                key = _finding_key(finding)
-                if key in seen:
-                    continue
-                seen.add(key)
-                finding.value_set_in = call.caller_path
-                if call.location not in finding.message:
-                    finding.message = (
-                        f"{finding.message} (with the values {call.label} passes in "
-                        f"{call.location})"
-                    )
-                found.append(finding)
+            call_findings.extend(rule.check(call_input, knowledge_base))
+        call_findings = with_instance_findings(call_input, call_findings, knowledge_base, ruleset)
+        for finding in call_findings:
+            # A call that passes a value computed by another resource leaves the setting
+            # unevaluated; the module's own evaluation already says what it could not check.
+            if str(finding.category) == "unresolved_value":
+                continue
+            key = _finding_key(finding)
+            if key in seen:
+                continue
+            seen.add(key)
+            finding.value_set_in = call.caller_path
+            if call.location not in finding.message:
+                finding.message = (
+                    f"{finding.message} (with the values {call.label} passes in {call.location})"
+                )
+            found.append(finding)
     return found
 
 
@@ -732,7 +1138,7 @@ def findings_in_called_modules(
         calls = [
             call
             for call in scopes.module_calls_of_directory(directory)
-            if call.caller_path in reviewed
+            if not reviewed.isdisjoint(call.through)
         ]
         if not calls:
             continue
@@ -742,17 +1148,20 @@ def findings_in_called_modules(
                 resources = parse_file_with_context(module_path, source, module_scope)
             except (HCLParseError, RecursionError):
                 continue
+            module_resources, module_sources = scopes.directory_resources(module_path, source)
             file_input = FileInput(
                 path=module_path,
                 head_resources=resources,
                 head_source=source,
-                base_resources={resource.address(): resource for resource in resources},
-                base_source=source,
+                module_resources=module_resources,
+                module_sources=module_sources,
+                repo_dir=scopes.repo_dir,
                 scope=module_scope,
             )
             own_findings: list[Finding] = []
             for rule in ruleset:
                 own_findings.extend(rule.check(file_input, knowledge_base))
+            own_findings = with_instance_findings(file_input, own_findings, knowledge_base, ruleset)
             new_findings = findings_through_module_calls(
                 scopes,
                 module_path,
@@ -785,7 +1194,16 @@ def note_for_types_without_schema(unchecked_resources_by_type: dict[str, int]) -
 
 # Only schema-derived checks depend on provider version. Value checks must still run with older
 # provider pins.
-SCHEMA_DERIVED_RULES = frozenset({"unknown_attribute", "force_new_change"})
+SCHEMA_DERIVED_RULES = frozenset(
+    {
+        "unknown_attribute",
+        "force_new_change",
+        "missing_required_argument",
+        "read_only_attribute_set",
+        "unknown_block",
+        "invalid_argument_type",
+    }
+)
 
 
 def drop_findings_the_pinned_provider_contradicts(
@@ -896,6 +1314,16 @@ def _isolated_block_credentials(
     already_reported_refs = " ".join(f.message for f in existing_findings)
 
     def _is_secret_literal(name: str, expr: hcl.Expression) -> str | None:
+        if isinstance(expr, ObjectConsExpr):
+            # default = { username = "app", password = "..." }
+            for item in expr.items:
+                key, key_diagnostics = item.key.value(None)
+                if key_diagnostics.has_errors() or key.type is not hcl.STRING or key.is_null():
+                    continue
+                nested = _is_secret_literal(key.as_string(), item.value_expr)
+                if nested:
+                    return nested
+            return None
         if not cred_re.search(name) or skip_re.search(name):
             return None
         val, diag = expr.value(None)

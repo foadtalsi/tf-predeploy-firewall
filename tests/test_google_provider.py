@@ -82,7 +82,7 @@ def test_the_free_google_pack_ships_exactly_the_curated_types(kb: schema.Knowled
     assert shipped["provider"] == "google"
     assert shipped["id"] == "google-base"
     assert sorted(shipped["resources"]) == sorted(curated)
-    assert len(curated) == 42
+    assert len(curated) == 46
     assert all(entry.get("top_level") for entry in shipped["resources"].values())
 
     assert kb.coverage().version_of("google") == shipped["provider_version"]

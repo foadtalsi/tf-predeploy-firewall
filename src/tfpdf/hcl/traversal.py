@@ -142,17 +142,30 @@ def _index(collection: Value, step: TraverseIndex) -> Value | None:
 
 
 class EvalContext:
-    """A scope for resolving references. There is deliberately no function table; rules inspect
-    unevaluated calls through their source ranges.
+    """A scope for resolving references. Evaluating against one, even empty, also computes the
+    functions listed in `tfpdf.hcl.functions`; evaluating without one never does.
     """
 
-    __slots__ = ("parent", "variables")
+    __slots__ = ("_iterations_left", "parent", "variables")
+
+    #: How many `for` iterations one scope pays for, all expressions together. Nested `for`
+    #: expressions multiply, and a file must not be able to make the scan run for hours.
+    MAX_ITERATIONS = 100_000
 
     def __init__(
         self, variables: dict[str, Value] | None = None, parent: EvalContext | None = None
     ) -> None:
         self.variables: dict[str, Value] = variables or {}
         self.parent = parent
+        self._iterations_left = self.MAX_ITERATIONS
+
+    def take_iteration(self) -> bool:
+        """Count one `for` iteration against the outermost scope. False once it has none left."""
+        root: EvalContext = self
+        while root.parent is not None:
+            root = root.parent
+        root._iterations_left -= 1
+        return root._iterations_left >= 0
 
     def lookup(self, name: str) -> Value | None:
         context: EvalContext | None = self

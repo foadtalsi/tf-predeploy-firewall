@@ -1,0 +1,605 @@
+"""Configurations Terraform refuses, reported before anything runs `terraform validate`.
+
+`validate` needs the providers installed and the modules downloaded, which a review of a pull
+request often does not have. These checks read the same facts from the schema packs and from the
+module's own files: arguments that must be there, arguments that cannot be set, names nothing
+declares, and calls that do not match the module they call.
+
+Each check says nothing when a file of the module cannot be read, is written in JSON or overrides
+another one: a declaration could be there. They start `experimental`, so they never block.
+"""
+
+from __future__ import annotations
+
+import posixpath
+from collections.abc import Iterator
+from dataclasses import dataclass, field
+from pathlib import Path, PurePosixPath
+
+from .. import cloudname, hcl, providerversion
+from ..hcl.ast import Block, Body
+from ..hcl.traversal import Traversal, TraverseAttr, TraverseIndex
+from ..parser import Kind, Resource
+from ..report.finding import Category, Finding, Severity
+from ..schema import Constraints, KnowledgeBase, ResourceSchema
+from .base import FileInput
+from .known_aws import closest_known
+
+# --- against the provider's schema ----------------------------------------
+
+
+@dataclass(slots=True)
+class _Judged:
+    """A managed resource with its block as written and what its provider says about the type."""
+
+    resource: Resource
+    block: Block
+    schema: ResourceSchema
+    constraints: Constraints
+
+
+def _judged_resources(
+    file_input: FileInput, knowledge_base: KnowledgeBase | None
+) -> Iterator[_Judged]:
+    body = _parse(file_input.path, file_input.head_source)
+    if knowledge_base is None or body is None:
+        return
+    blocks = {
+        tuple(block.labels): block
+        for block in body.blocks
+        if block.type == "resource" and len(block.labels) == 2
+    }
+    for resource in file_input.head_resources:
+        block = blocks.get((resource.type, resource.name))
+        if resource.kind is not Kind.RESOURCE or block is None:
+            continue
+        provider = providerversion.schema_provider_of(resource.type, resource.provider_reference)
+        schema = knowledge_base.resource_schema(resource.type, provider)
+        constraints = knowledge_base.constraints(resource.type, provider)
+        if schema is not None and constraints is not None:
+            yield _Judged(resource, block, schema, constraints)
+
+
+def _written_blocks(block: Block) -> Iterator[tuple[str, int]]:
+    """The type and line of each nested block, a `dynamic` one counting as what it generates."""
+    for nested in block.body.blocks:
+        name = nested.labels[0] if nested.type == "dynamic" and nested.labels else nested.type
+        yield name, nested.def_range().start.line
+
+
+class MissingRequiredArgumentRule:
+    """A resource without an argument or block its provider requires."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        findings: list[Finding] = []
+        for judged in _judged_resources(file_input, knowledge_base):
+            written = {
+                *judged.block.body.attributes,
+                *(n for n, _ in _written_blocks(judged.block)),
+            }
+            missing = [name for name in judged.constraints.required if name not in written]
+            if not missing:
+                continue
+            names = ", ".join(f'"{name}"' for name in missing)
+            findings.append(
+                _schema_finding(
+                    file_input,
+                    judged.resource,
+                    judged.resource.def_range.start.line,
+                    "missing_required_argument",
+                    f"{judged.resource.address()} does not set {names}, which "
+                    f"{judged.resource.type} requires — terraform validate refuses it",
+                )
+            )
+        return findings
+
+
+class ReadOnlyAttributeRule:
+    """An attribute the provider computes, written as if it could be chosen."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        return [
+            _schema_finding(
+                file_input,
+                judged.resource,
+                attribute.src_range.start.line,
+                "read_only_attribute_set",
+                f'"{name}" on {judged.resource.type} is computed by the provider and cannot be '
+                "set — terraform validate refuses it",
+            )
+            for judged in _judged_resources(file_input, knowledge_base)
+            for name, attribute in judged.block.body.attributes.items()
+            if name in judged.constraints.read_only
+        ]
+
+
+class UnknownBlockRule:
+    """A block at the top of a resource that its type does not have."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        findings: list[Finding] = []
+        for judged in _judged_resources(file_input, knowledge_base):
+            allowed = set(judged.schema.top_level)
+            for name, line in _written_blocks(judged.block):
+                if name in allowed:
+                    continue
+                closest = closest_known(name, allowed, 2)
+                hint = f', did you mean "{closest}"?' if closest else ""
+                findings.append(
+                    _schema_finding(
+                        file_input,
+                        judged.resource,
+                        line,
+                        "unknown_block",
+                        f'block "{name}" is not a known block of {judged.resource.type}{hint} — '
+                        "terraform validate refuses it",
+                    )
+                )
+        return findings
+
+
+class InvalidArgumentTypeRule:
+    """Text where the provider wants a number or a bool."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        findings: list[Finding] = []
+        for judged in _judged_resources(file_input, knowledge_base):
+            for name, attribute in judged.block.body.attributes.items():
+                # Read as written: a value that comes from a variable is that variable's doing.
+                value, diagnostics = attribute.expr.value(None)
+                if diagnostics.has_errors() or value.is_null() or value.type is not hcl.STRING:
+                    continue
+                text = value.as_string()
+                if name in judged.constraints.numbers and not _is_number(text):
+                    wanted = "a number"
+                elif name in judged.constraints.booleans and text not in _BOOLEAN_TEXTS:
+                    wanted = "true or false"
+                else:
+                    continue
+                findings.append(
+                    _schema_finding(
+                        file_input,
+                        judged.resource,
+                        attribute.src_range.start.line,
+                        "invalid_argument_type",
+                        f'"{name}" on {judged.resource.type} takes {wanted}, not "{text[:60]}" — '
+                        "terraform validate refuses it",
+                    )
+                )
+        return findings
+
+
+#: The texts Terraform converts to a bool.
+_BOOLEAN_TEXTS = frozenset({"true", "false", "1", "0"})
+
+
+def _is_number(text: str) -> bool:
+    try:
+        float(text)
+    except ValueError:
+        return False
+    return text.strip() == text and text.lower().lstrip("+-") not in ("nan", "inf", "infinity")
+
+
+def _schema_finding(
+    file_input: FileInput, resource: Resource, line: int, rule_name: str, message: str
+) -> Finding:
+    return Finding(
+        file=file_input.path,
+        line=line,
+        category=Category.UNKNOWN_ATTRIBUTE,
+        rule_name=rule_name,
+        severity=Severity.HIGH,
+        resource=resource.address(),
+        cloud_name=cloudname.of(resource),
+        message=message,
+    )
+
+
+# --- against the module's own files ---------------------------------------
+
+
+@dataclass(slots=True)
+class _Declarations:
+    """Every name a module directory declares, with the place of its first declaration."""
+
+    names: dict[str, tuple[str, int]] = field(default_factory=dict)
+    #: The later declarations of a name already declared: address, file, line.
+    repeated: list[tuple[str, str, int]] = field(default_factory=list)
+    #: The provider a resource names in its `provider` argument, by address.
+    provider_references: dict[str, str] = field(default_factory=dict)
+    variables: dict[str, Block] = field(default_factory=dict)
+    outputs: set[str] = field(default_factory=set)
+    modules: dict[str, Block] = field(default_factory=dict)
+
+    def add(self, address: str, path: str, line: int) -> None:
+        if address in self.names:
+            self.repeated.append((address, path, line))
+        else:
+            self.names[address] = (path, line)
+
+
+def _parse(path: str, source: bytes) -> Body | None:
+    if not source or not path.endswith(".tf"):
+        return None
+    file, diagnostics = hcl.parse_config(source, path)
+    return None if diagnostics.has_errors() else file.body
+
+
+def _is_override(path: str) -> bool:
+    stem = PurePosixPath(path).name.removesuffix(".json").removesuffix(".tf")
+    return stem == "override" or stem.endswith("_override")
+
+
+_OTHER_FORMATS = (".tf.json", ".tofu", ".tofu.json")
+
+
+def _declarations(sources: dict[str, bytes]) -> _Declarations | None:
+    """What a directory's files declare, or None when one of them cannot be read for sure."""
+    declarations = _Declarations()
+    for path, source in sorted(sources.items()):
+        if path.endswith(_OTHER_FORMATS) or _is_override(path):
+            return None
+        if not path.endswith(".tf") or not source.strip():
+            continue
+        body = _parse(path, source)
+        if body is None:
+            return None
+        for block in body.blocks:
+            _declare(declarations, path, block)
+    return declarations
+
+
+def _declare(declarations: _Declarations, path: str, block: Block) -> None:
+    line = block.def_range().start.line
+    labels = block.labels
+    if block.type in ("resource", "data", "ephemeral") and len(labels) == 2:
+        prefix = "" if block.type == "resource" else f"{block.type}."
+        address = f"{prefix}{labels[0]}.{labels[1]}"
+        declarations.add(address, path, line)
+        provider = block.body.attributes.get("provider")
+        if provider is not None:
+            roots = [traversal.root_name for traversal in provider.expr.variables()]
+            declarations.provider_references[address] = roots[0] if roots else ""
+    elif block.type == "variable" and len(labels) == 1:
+        # A repeated variable is duplicate_block_declaration's to report.
+        declarations.names.setdefault(f"var.{labels[0]}", (path, line))
+        declarations.variables.setdefault(labels[0], block)
+    elif block.type == "output" and len(labels) == 1:
+        declarations.add(f"output.{labels[0]}", path, line)
+        declarations.outputs.add(labels[0])
+    elif block.type == "module" and len(labels) == 1:
+        declarations.add(f"module.{labels[0]}", path, line)
+        declarations.modules.setdefault(labels[0], block)
+    elif block.type == "locals":
+        for name, attribute in block.body.attributes.items():
+            declarations.add(f"local.{name}", path, attribute.src_range.start.line)
+    elif block.type == "check":
+        for nested in block.body.blocks:
+            if nested.type == "data":
+                _declare(declarations, path, nested)
+
+
+def _whole_module(file_input: FileInput) -> _Declarations | None:
+    """What the directory of the file under review declares, or None when that is not certain."""
+    if file_input.path not in file_input.module_sources:
+        return None
+    if file_input.repo_dir:
+        # The engine reads .tf files only; a declaration can sit in the other formats.
+        directory = Path(file_input.repo_dir) / Path(file_input.path).parent
+        try:
+            names = [file.name for file in directory.iterdir()]
+        except OSError:
+            return None
+        if any(name.endswith(_OTHER_FORMATS) for name in names):
+            return None
+    return _declarations(file_input.module_sources)
+
+
+class DuplicateDeclarationRule:
+    """Two resources, data sources, modules, outputs or locals with the same name."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        declarations = _whole_module(file_input)
+        if declarations is None:
+            return []
+        findings: list[Finding] = []
+        for address, path, line in declarations.repeated:
+            if path != file_input.path:
+                continue
+            first_path, first_line = declarations.names[address]
+            findings.append(
+                Finding(
+                    file=path,
+                    line=line,
+                    category=Category.TUTORIAL_PATTERN,
+                    rule_name="duplicate_declaration",
+                    severity=Severity.HIGH,
+                    resource=address,
+                    message=(
+                        f"{address} is already declared at {first_path}:{first_line} — "
+                        "Terraform refuses two declarations of the same name in a module"
+                    ),
+                )
+            )
+        return findings
+
+
+#: Blocks whose references name what is not in the configuration on purpose, or is not looked up
+#: there: an old address, a type.
+_SKIPPED_BLOCKS = frozenset({"moved", "removed", "import", "terraform"})
+#: Arguments that hold names relative to something else.
+_SKIPPED_ARGUMENTS = frozenset({"ignore_changes", "provider", "providers", "type"})
+
+
+class UndeclaredReferenceRule:
+    """A reference to a name, or an attribute, that does not exist."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        body = _parse(file_input.path, file_input.head_source)
+        declarations = _whole_module(file_input)
+        if body is None or declarations is None:
+            return []
+        findings: list[Finding] = []
+        reported: set[str] = set()
+        for owner, traversal in _references(body):
+            problem = _problem_with(traversal, declarations, knowledge_base)
+            if problem is None:
+                continue
+            subject, message = problem
+            if subject in reported:
+                continue  # Once per file: the declaration is what is missing.
+            reported.add(subject)
+            findings.append(
+                Finding(
+                    file=file_input.path,
+                    line=traversal.range.start.line,
+                    category=Category.UNKNOWN_ATTRIBUTE,
+                    rule_name="undeclared_reference",
+                    severity=Severity.HIGH,
+                    resource=owner,
+                    message=message,
+                )
+            )
+        return findings
+
+
+def _references(body: Body) -> Iterator[tuple[str, Traversal]]:
+    """Every reference in a file with the address of the block that makes it."""
+    for block in body.blocks:
+        if block.type in _SKIPPED_BLOCKS:
+            continue
+        prefix = {"resource": "", "variable": "var.", "locals": "local"}.get(
+            block.type, f"{block.type}."
+        )
+        owner = prefix + ".".join(block.labels)
+        # In a `variable` block, `type = object({ name = string })` reads like references.
+        for traversal in _references_in(block, frozenset()):
+            yield owner, traversal
+
+
+def _references_in(block: Block, iterators: frozenset[str]) -> Iterator[Traversal]:
+    if block.type == "dynamic" and block.labels:
+        named = block.body.attributes.get("iterator")
+        names = [t.root_name for t in named.expr.variables()] if named is not None else []
+        iterators |= {names[0] if names else block.labels[0]}
+    for name, attribute in block.body.attributes.items():
+        if name == "iterator" and block.type == "dynamic":
+            continue
+        if name in _SKIPPED_ARGUMENTS and (name != "type" or block.type == "variable"):
+            continue
+        for traversal in attribute.expr.variables():
+            if traversal.root_name not in iterators:
+                yield traversal
+    for nested in block.body.blocks:
+        yield from _references_in(nested, iterators)
+
+
+_PROVIDER_PREFIXES = ("aws_", "azurerm_", "google_", "kubernetes_", "cloudflare_")
+
+
+def _problem_with(
+    traversal: Traversal, declarations: _Declarations, knowledge_base: KnowledgeBase | None
+) -> tuple[str, str] | None:
+    """What a reference names that does not exist, and how to say it. None when it is fine, or
+    when it is not certain."""
+    steps = [step.name for step in traversal[1:] if isinstance(step, TraverseAttr)]
+    root = traversal.root_name
+    if root in ("var", "local", "module"):
+        if len(traversal) < 2 or not isinstance(traversal[1], TraverseAttr):
+            return None
+        address = f"{root}.{steps[0]}"
+        expected = 2
+    elif root in ("data", "ephemeral"):
+        if len(traversal) < 3 or not all(isinstance(s, TraverseAttr) for s in traversal[1:3]):
+            return None
+        address = f"{root}.{steps[0]}.{steps[1]}"
+        expected = 3
+    elif "_" in root and len(traversal) >= 2 and isinstance(traversal[1], TraverseAttr):
+        # Every resource type holds an underscore. Another name can hold one too, which is why
+        # only a well-known provider's prefix, or a type used in this module, is taken for a type.
+        is_type = root.startswith(_PROVIDER_PREFIXES) or any(
+            name.startswith(f"{root}.") for name in declarations.names
+        )
+        if not is_type:
+            return None
+        address = f"{root}.{steps[0]}"
+        expected = 2
+    else:
+        return None
+
+    if address not in declarations.names:
+        same_kind = {
+            n for n in declarations.names if n.rpartition(".")[0] == address.rpartition(".")[0]
+        }
+        closest = closest_known(address, same_kind, 2)
+        hint = f" — did you mean {closest}?" if closest else ""
+        return address, f"{address} is not declared in this module{hint}, so the plan fails"
+
+    if root in ("var", "local", "module", "data", "ephemeral") or knowledge_base is None:
+        return None
+    return _unknown_exported_attribute(traversal, expected, address, declarations, knowledge_base)
+
+
+def _unknown_exported_attribute(
+    traversal: Traversal,
+    position: int,
+    address: str,
+    declarations: _Declarations,
+    knowledge_base: KnowledgeBase,
+) -> tuple[str, str] | None:
+    """`aws_db_instance.main.endpont`: the resource exists, the attribute does not."""
+    if position < len(traversal) and isinstance(traversal[position], TraverseIndex):
+        position += 1
+    step = traversal[position] if position < len(traversal) else None
+    if not isinstance(step, TraverseAttr):
+        return None
+    resource_type = address.partition(".")[0]
+    provider = providerversion.schema_provider_of(
+        resource_type, declarations.provider_references.get(address, "")
+    )
+    schema = knowledge_base.resource_schema(resource_type, provider)
+    if schema is None or step.name in schema.top_level or step.name == "id":
+        return None
+    closest = closest_known(step.name, set(schema.top_level), 2)
+    hint = f", did you mean {closest}?" if closest else ""
+    return (
+        f"{address}.{step.name}",
+        f"{address}.{step.name} does not exist: {resource_type} has no attribute "
+        f'"{step.name}"{hint} — the plan fails',
+    )
+
+
+# --- against the modules it calls -----------------------------------------
+
+#: Arguments of a `module` block that are Terraform's own.
+_MODULE_ARGUMENTS = frozenset({"count", "depends_on", "for_each", "providers", "source", "version"})
+_MAX_MODULE_FILES = 200
+_MAX_MODULE_FILE_BYTES = 1024 * 1024
+
+
+class ModuleCallMismatchRule:
+    """A call to a module of the repository that does not match its variables and outputs."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        body = _parse(file_input.path, file_input.head_source)
+        if body is None or not file_input.repo_dir:
+            return []
+        called: dict[str, _Declarations] = {}
+        own = _whole_module(file_input)
+        findings: list[Finding] = []
+
+        def report(name: str, line: int, message: str) -> None:
+            findings.append(
+                Finding(
+                    file=file_input.path,
+                    line=line,
+                    category=Category.UNKNOWN_ATTRIBUTE,
+                    rule_name="module_call_mismatch",
+                    severity=Severity.HIGH,
+                    resource=f"module.{name}",
+                    message=message,
+                )
+            )
+
+        for name, block in (own.modules if own is not None else {}).items():
+            declarations = _called_module(file_input, block)
+            if declarations is not None:
+                called[name] = declarations
+        for block in body.blocks:
+            if block.type != "module" or len(block.labels) != 1:
+                continue
+            name = block.labels[0]
+            declarations = called.get(name)
+            if declarations is None:
+                continue
+            for argument, attribute in block.body.attributes.items():
+                if argument in _MODULE_ARGUMENTS or argument in declarations.variables:
+                    continue
+                closest = closest_known(argument, set(declarations.variables), 2)
+                hint = f', did you mean "{closest}"?' if closest else ""
+                report(
+                    name,
+                    attribute.src_range.start.line,
+                    f'module.{name} is passed "{argument}", which the module does not declare as '
+                    f"a variable{hint} — terraform validate refuses it",
+                )
+            missing = [
+                variable
+                for variable, declared in declarations.variables.items()
+                if "default" not in declared.body.attributes
+                and variable not in block.body.attributes
+            ]
+            if missing:
+                names = ", ".join(f'"{variable}"' for variable in missing)
+                report(
+                    name,
+                    block.def_range().start.line,
+                    f"module.{name} does not pass {names}, which the module declares without a "
+                    "default — terraform validate refuses it",
+                )
+
+        reported: set[str] = set()
+        for _, traversal in _references(body):
+            output = _module_output(traversal)
+            if output is None or output[0] not in called or ".".join(output) in reported:
+                continue
+            name, output_name = output
+            if output_name in called[name].outputs:
+                continue
+            reported.add(".".join(output))
+            closest = closest_known(output_name, called[name].outputs, 2)
+            hint = f", did you mean {closest}?" if closest else ""
+            report(
+                name,
+                traversal.range.start.line,
+                f"module.{name}.{output_name} does not exist: the module has no output "
+                f'"{output_name}"{hint} — the plan fails',
+            )
+        return findings
+
+
+def _module_output(traversal: Traversal) -> tuple[str, str] | None:
+    """The module and output a reference names: module.a.b, module.a[0].b or module.a["k"].b."""
+    if traversal.root_name != "module" or len(traversal) < 3:
+        return None
+    name = traversal[1]
+    position = 3 if isinstance(traversal[2], TraverseIndex) else 2
+    output = traversal[position] if position < len(traversal) else None
+    if not isinstance(name, TraverseAttr) or not isinstance(output, TraverseAttr):
+        return None
+    return name.name, output.name
+
+
+def _called_module(file_input: FileInput, block: Block) -> _Declarations | None:
+    """The declarations of the local directory a `module` block calls."""
+    source = block.body.attributes.get("source")
+    if source is None:
+        return None
+    value, diagnostics = source.expr.value(None)
+    if diagnostics.has_errors() or value.is_null() or value.type is not hcl.STRING:
+        return None
+    written = value.as_string()
+    if not written.startswith(("./", "../")):
+        return None
+    try:
+        root = Path(file_input.repo_dir).resolve()
+        directory = (root / Path(file_input.path).parent / written).resolve()
+        if not directory.is_relative_to(root) or not directory.is_dir():
+            return None  # missing_local_module_path reports it.
+        relative = directory.relative_to(root).as_posix()
+        sources: dict[str, bytes] = {}
+        for file in sorted(directory.iterdir()):
+            if ".tf" not in file.suffixes and ".tofu" not in file.suffixes:
+                continue
+            if (
+                len(sources) >= _MAX_MODULE_FILES
+                or not file.resolve().is_relative_to(root)
+                or not file.is_file()
+                or file.stat().st_size > _MAX_MODULE_FILE_BYTES
+            ):
+                return None
+            sources[posixpath.join(relative, file.name)] = file.read_bytes()
+    except (OSError, ValueError):
+        return None
+    return _declarations(sources) if sources else None

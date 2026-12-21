@@ -53,6 +53,7 @@ _MATCH_KEYS = (
     "value_not_one_of",
     "value_not_public",
     "value_not_placeholder",
+    "judge_written_text",
     "name_matches",
     "confirm",
     "predicate",

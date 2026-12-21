@@ -150,6 +150,9 @@ def _outcomes(
             local_expression = local_expressions.get(name)
             if local_expression is not None:
                 return _outcomes(local_expression, context, local_expressions, depth + 1)
+        if context is not None and context.lookup(root) is not None:
+            # The iterator of a `dynamic` block: chosen by the configuration, not computed.
+            return [_UNREADABLE]
         if root and root not in SETTABLE_REFERENCE_ROOTS and root != "path":
             return [_COMPUTED]
         return [_UNREADABLE]

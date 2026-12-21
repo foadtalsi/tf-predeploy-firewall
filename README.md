@@ -172,7 +172,7 @@ why; see [contextual severity](docs/usage.md#contextual-severity).
 Static analysis has limits. Unresolved expressions are not guessed. Schema checks
 cover the resource types in the loaded packs: the scanner embeds packs for AWS, Azure
 (`azurerm`), Google Cloud (`google`), Kubernetes (`kubernetes`), Helm (`helm`) and Cloudflare
-(`cloudflare`), each describing a **subset** of the provider's resource types (about 40 per
+(`cloudflare`), each describing a **subset** of the provider's resource types (40 to 53 per
 provider, and Helm's single `helm_release`; the scan's first log line prints the exact count).
 Nested arguments are checked at every depth: deep in a Kubernetes pod template, and inside
 object values such as Cloudflare's `rules = [{ ... }]`, where Terraform itself may drop an

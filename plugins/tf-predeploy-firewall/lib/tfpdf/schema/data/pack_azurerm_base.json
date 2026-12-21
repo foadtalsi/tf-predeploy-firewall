@@ -5,6 +5,14 @@
  "provider_version": "5.6.0",
  "resources": {
   "azurerm_application_gateway": {
+   "booleans": [
+    "fips_enabled",
+    "force_firewall_policy_association",
+    "http2_enabled"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_top_level": [
     "name"
    ],
@@ -334,6 +342,19 @@
      "selector_match_operator"
     ]
    },
+   "read_only": [
+    "private_endpoint_connection"
+   ],
+   "required": [
+    "backend_address_pool",
+    "frontend_ip_configuration",
+    "frontend_port",
+    "gateway_ip_configuration",
+    "location",
+    "name",
+    "resource_group_name",
+    "sku"
+   ],
    "top_level": [
     "autoscale_configuration",
     "backend",
@@ -384,6 +405,18 @@
    ]
   },
   "azurerm_application_insights": {
+   "booleans": [
+    "daily_data_cap_notifications_enabled",
+    "force_customer_storage_for_profiler",
+    "internet_ingestion_enabled",
+    "internet_query_enabled",
+    "ip_masking_enabled",
+    "local_authentication_enabled"
+   ],
+   "computed_when_absent": [
+    "id",
+    "workspace_id"
+   ],
    "critical": true,
    "force_new_top_level": [
     "application_type",
@@ -397,6 +430,22 @@
      "update"
     ]
    },
+   "numbers": [
+    "daily_data_cap_in_gb",
+    "retention_in_days",
+    "sampling_percentage"
+   ],
+   "read_only": [
+    "app_id",
+    "connection_string",
+    "instrumentation_key"
+   ],
+   "required": [
+    "application_type",
+    "location",
+    "name",
+    "resource_group_name"
+   ],
    "top_level": [
     "app_id",
     "application_type",
@@ -429,6 +478,18 @@
    ]
   },
   "azurerm_bastion_host": {
+   "booleans": [
+    "copy_paste_enabled",
+    "file_copy_enabled",
+    "ip_connect_enabled",
+    "kerberos_enabled",
+    "session_recording_enabled",
+    "shareable_link_enabled",
+    "tunneling_enabled"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "ip_configuration": [
      "name",
@@ -454,6 +515,18 @@
      "update"
     ]
    },
+   "numbers": [
+    "scale_units"
+   ],
+   "read_only": [
+    "dns_name",
+    "private_only_enabled"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name"
+   ],
    "top_level": [
     "connection",
     "copy_paste_enabled",
@@ -486,6 +559,21 @@
    ]
   },
   "azurerm_container_registry": {
+   "booleans": [
+    "admin_enabled",
+    "anonymous_pull_enabled",
+    "azuread_authentication_as_arm_policy_enabled",
+    "data_endpoint_enabled",
+    "export_policy_enabled",
+    "network_rule_bypass_for_tasks_enabled",
+    "public_network_access_enabled",
+    "quarantine_policy_enabled",
+    "zone_redundancy_enabled"
+   ],
+   "computed_when_absent": [
+    "id",
+    "network_rule_set"
+   ],
    "critical": true,
    "force_new_top_level": [
     "name",
@@ -523,6 +611,21 @@
      "update"
     ]
    },
+   "numbers": [
+    "retention_policy_in_days"
+   ],
+   "read_only": [
+    "admin_password",
+    "admin_username",
+    "data_endpoint_host_names",
+    "login_server"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name",
+    "sku"
+   ],
    "top_level": [
     "admin_enabled",
     "admin_password",
@@ -562,6 +665,24 @@
    ]
   },
   "azurerm_cosmosdb_account": {
+   "booleans": [
+    "access_key_metadata_writes_enabled",
+    "analytical_storage_enabled",
+    "automatic_failover_enabled",
+    "burst_capacity_enabled",
+    "free_tier_enabled",
+    "is_virtual_network_filter_enabled",
+    "local_authentication_enabled",
+    "multiple_write_locations_enabled",
+    "network_acl_bypass_for_azure_services",
+    "partition_merge_enabled",
+    "public_network_access_enabled"
+   ],
+   "computed_when_absent": [
+    "create_mode",
+    "id",
+    "mongo_server_version"
+   ],
    "critical": true,
    "force_new_nested": {
     "restore": [
@@ -654,6 +775,31 @@
      "ignore_missing_vnet_service_endpoint"
     ]
    },
+   "read_only": [
+    "endpoint",
+    "primary_key",
+    "primary_mongodb_connection_string",
+    "primary_readonly_key",
+    "primary_readonly_mongodb_connection_string",
+    "primary_readonly_sql_connection_string",
+    "primary_sql_connection_string",
+    "read_endpoints",
+    "secondary_key",
+    "secondary_mongodb_connection_string",
+    "secondary_readonly_key",
+    "secondary_readonly_mongodb_connection_string",
+    "secondary_readonly_sql_connection_string",
+    "secondary_sql_connection_string",
+    "write_endpoints"
+   ],
+   "required": [
+    "consistency_policy",
+    "geo_location",
+    "location",
+    "name",
+    "offer_type",
+    "resource_group_name"
+   ],
    "top_level": [
     "access_key_metadata_writes_enabled",
     "analytical_storage",
@@ -717,6 +863,9 @@
    ]
   },
   "azurerm_dns_zone": {
+   "computed_when_absent": [
+    "id"
+   ],
    "critical": true,
    "force_new_top_level": [
     "name"
@@ -741,6 +890,15 @@
      "update"
     ]
    },
+   "read_only": [
+    "max_number_of_record_sets",
+    "name_servers",
+    "number_of_record_sets"
+   ],
+   "required": [
+    "name",
+    "resource_group_name"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -762,6 +920,10 @@
    ]
   },
   "azurerm_eventhub": {
+   "computed_when_absent": [
+    "id",
+    "message_retention"
+   ],
    "critical": true,
    "force_new_nested": {
     "retention_description": [
@@ -801,6 +963,18 @@
      "update"
     ]
    },
+   "numbers": [
+    "message_retention",
+    "partition_count"
+   ],
+   "read_only": [
+    "partition_ids"
+   ],
+   "required": [
+    "name",
+    "namespace_id",
+    "partition_count"
+   ],
    "top_level": [
     "capture_description",
     "connection",
@@ -823,6 +997,15 @@
    ]
   },
   "azurerm_eventhub_namespace": {
+   "booleans": [
+    "auto_inflate_enabled",
+    "local_authentication_enabled",
+    "public_network_access_enabled"
+   ],
+   "computed_when_absent": [
+    "id",
+    "network_rulesets"
+   ],
    "critical": true,
    "force_new_top_level": [
     "dedicated_cluster_id",
@@ -857,6 +1040,24 @@
      "update"
     ]
    },
+   "numbers": [
+    "capacity",
+    "maximum_throughput_units"
+   ],
+   "read_only": [
+    "default_primary_connection_string",
+    "default_primary_connection_string_alias",
+    "default_primary_key",
+    "default_secondary_connection_string",
+    "default_secondary_connection_string_alias",
+    "default_secondary_key"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name",
+    "sku"
+   ],
    "top_level": [
     "auto_inflate_enabled",
     "capacity",
@@ -891,6 +1092,14 @@
    ]
   },
   "azurerm_firewall": {
+   "booleans": [
+    "dns_proxy_enabled"
+   ],
+   "computed_when_absent": [
+    "dns_proxy_enabled",
+    "id",
+    "threat_intel_mode"
+   ],
    "force_new_nested": {
     "ip_configuration": [
      "subnet_id"
@@ -930,6 +1139,13 @@
      "virtual_hub_id"
     ]
    },
+   "required": [
+    "location",
+    "name",
+    "resource_group_name",
+    "sku_name",
+    "sku_tier"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -959,6 +1175,18 @@
    ]
   },
   "azurerm_key_vault": {
+   "booleans": [
+    "enabled_for_deployment",
+    "enabled_for_disk_encryption",
+    "enabled_for_template_deployment",
+    "public_network_access_enabled",
+    "purge_protection_enabled",
+    "rbac_authorization_enabled"
+   ],
+   "computed_when_absent": [
+    "access_policy",
+    "id"
+   ],
    "critical": true,
    "force_new_top_level": [
     "name"
@@ -986,6 +1214,20 @@
      "update"
     ]
    },
+   "numbers": [
+    "soft_delete_retention_days"
+   ],
+   "read_only": [
+    "vault_uri"
+   ],
+   "required": [
+    "location",
+    "name",
+    "rbac_authorization_enabled",
+    "resource_group_name",
+    "sku_name",
+    "tenant_id"
+   ],
    "top_level": [
     "access_policy",
     "connection",
@@ -1015,7 +1257,141 @@
     "vault_uri"
    ]
   },
+  "azurerm_key_vault_access_policy": {
+   "computed_when_absent": [
+    "id"
+   ],
+   "force_new_top_level": [
+    "application_id",
+    "object_id",
+    "tenant_id"
+   ],
+   "nested_blocks": {
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ]
+   },
+   "required": [
+    "key_vault_id",
+    "object_id",
+    "tenant_id"
+   ],
+   "top_level": [
+    "application_id",
+    "certificate_permissions",
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "key_permissions",
+    "key_vault_id",
+    "lifecycle",
+    "object_id",
+    "provider",
+    "provisioner",
+    "secret_permissions",
+    "storage_permissions",
+    "tenant_id",
+    "timeouts"
+   ]
+  },
+  "azurerm_key_vault_key": {
+   "computed_when_absent": [
+    "curve",
+    "id"
+   ],
+   "force_new_top_level": [
+    "curve",
+    "key_size",
+    "key_type",
+    "name",
+    "release_policy"
+   ],
+   "nested_blocks": {
+    "release_policy": [
+     "immutable",
+     "json"
+    ],
+    "rotation_policy": [
+     "automatic",
+     "expire_after",
+     "notify_before_expiry"
+    ],
+    "rotation_policy.automatic": [
+     "time_after_creation",
+     "time_before_expiry"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ]
+   },
+   "numbers": [
+    "key_size"
+   ],
+   "read_only": [
+    "e",
+    "n",
+    "public_key_openssh",
+    "public_key_pem",
+    "resource_id",
+    "resource_versionless_id",
+    "version",
+    "versionless_id",
+    "x",
+    "y"
+   ],
+   "required": [
+    "key_opts",
+    "key_type",
+    "key_vault_id",
+    "name"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "curve",
+    "depends_on",
+    "dynamic",
+    "e",
+    "expiration_date",
+    "for_each",
+    "id",
+    "key_opts",
+    "key_size",
+    "key_type",
+    "key_vault_id",
+    "lifecycle",
+    "n",
+    "name",
+    "not_before_date",
+    "provider",
+    "provisioner",
+    "public_key_openssh",
+    "public_key_pem",
+    "release_policy",
+    "resource_id",
+    "resource_versionless_id",
+    "rotation_policy",
+    "tags",
+    "timeouts",
+    "version",
+    "versionless_id",
+    "x",
+    "y"
+   ]
+  },
   "azurerm_key_vault_secret": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_top_level": [
     "name"
    ],
@@ -1027,6 +1403,19 @@
      "update"
     ]
    },
+   "numbers": [
+    "value_wo_version"
+   ],
+   "read_only": [
+    "resource_id",
+    "resource_versionless_id",
+    "version",
+    "versionless_id"
+   ],
+   "required": [
+    "key_vault_id",
+    "name"
+   ],
    "top_level": [
     "connection",
     "content_type",
@@ -1054,6 +1443,27 @@
    ]
   },
   "azurerm_kubernetes_cluster": {
+   "booleans": [
+    "ai_toolchain_operator_enabled",
+    "azure_policy_enabled",
+    "cost_analysis_enabled",
+    "http_application_routing_enabled",
+    "image_cleaner_enabled",
+    "local_account_disabled",
+    "oidc_issuer_enabled",
+    "open_service_mesh_enabled",
+    "private_cluster_enabled",
+    "private_cluster_public_fqdn_enabled",
+    "role_based_access_control_enabled",
+    "run_command_enabled",
+    "workload_identity_enabled"
+   ],
+   "computed_when_absent": [
+    "id",
+    "kubernetes_version",
+    "node_resource_group",
+    "private_dns_zone_id"
+   ],
    "force_new_nested": {
     "kubelet_identity": [
      "client_id",
@@ -1473,6 +1883,29 @@
      "vertical_pod_autoscaler_enabled"
     ]
    },
+   "numbers": [
+    "image_cleaner_interval_hours"
+   ],
+   "read_only": [
+    "current_kubernetes_version",
+    "fqdn",
+    "http_application_routing_zone_name",
+    "kube_admin_config",
+    "kube_admin_config_raw",
+    "kube_config",
+    "kube_config_raw",
+    "node_resource_group_id",
+    "oidc_issuer_url",
+    "portal_fqdn",
+    "private_fqdn"
+   ],
+   "required": [
+    "default_node_pool",
+    "location",
+    "name",
+    "node_provisioning_profile",
+    "resource_group_name"
+   ],
    "top_level": [
     "aci_connector_linux",
     "ai_toolchain_operator_enabled",
@@ -1557,6 +1990,9 @@
    ]
   },
   "azurerm_lb": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_top_level": [
     "name",
     "sku",
@@ -1585,6 +2021,15 @@
      "update"
     ]
    },
+   "read_only": [
+    "private_ip_address",
+    "private_ip_addresses"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -1609,6 +2054,25 @@
    ]
   },
   "azurerm_linux_function_app": {
+   "booleans": [
+    "builtin_logging_enabled",
+    "client_certificate_enabled",
+    "content_share_force_disabled",
+    "enabled",
+    "end_to_end_tls_encryption_enabled",
+    "ftp_publish_basic_authentication_enabled",
+    "https_only",
+    "public_network_access_enabled",
+    "storage_uses_managed_identity",
+    "virtual_network_backup_restore_enabled",
+    "vnet_image_pull_enabled",
+    "webdeploy_publish_basic_authentication_enabled"
+   ],
+   "computed_when_absent": [
+    "id",
+    "key_vault_reference_identity_id",
+    "zip_deploy_file"
+   ],
    "force_new_top_level": [
     "name"
    ],
@@ -1910,6 +2374,27 @@
      "update"
     ]
    },
+   "numbers": [
+    "daily_memory_time_quota"
+   ],
+   "read_only": [
+    "custom_domain_verification_id",
+    "default_hostname",
+    "hosting_environment_id",
+    "kind",
+    "outbound_ip_address_list",
+    "outbound_ip_addresses",
+    "possible_outbound_ip_address_list",
+    "possible_outbound_ip_addresses",
+    "site_credential"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name",
+    "service_plan_id",
+    "site_config"
+   ],
    "top_level": [
     "app_settings",
     "auth_settings",
@@ -1969,6 +2454,26 @@
    ]
   },
   "azurerm_linux_virtual_machine": {
+   "booleans": [
+    "allow_extension_operations",
+    "bypass_platform_safety_checks_on_user_schedule_enabled",
+    "disable_password_authentication",
+    "encryption_at_host_enabled",
+    "provision_vm_agent",
+    "secure_boot_enabled",
+    "vtpm_enabled"
+   ],
+   "computed_when_absent": [
+    "allow_extension_operations",
+    "computer_name",
+    "disable_password_authentication",
+    "disk_controller_type",
+    "id",
+    "os_managed_disk_id",
+    "patch_assessment_mode",
+    "patch_mode",
+    "provision_vm_agent"
+   ],
    "force_new_top_level": [
     "admin_password",
     "admin_username",
@@ -2060,6 +2565,26 @@
      "update"
     ]
    },
+   "numbers": [
+    "max_bid_price",
+    "platform_fault_domain"
+   ],
+   "read_only": [
+    "private_ip_address",
+    "private_ip_addresses",
+    "public_ip_address",
+    "public_ip_addresses",
+    "virtual_machine_id",
+    "vm_agent_platform_updates_enabled"
+   ],
+   "required": [
+    "location",
+    "name",
+    "network_interface_ids",
+    "os_disk",
+    "resource_group_name",
+    "size"
+   ],
    "top_level": [
     "additional_capabilities",
     "admin_password",
@@ -2129,6 +2654,23 @@
    ]
   },
   "azurerm_linux_web_app": {
+   "booleans": [
+    "client_affinity_enabled",
+    "client_certificate_enabled",
+    "enabled",
+    "end_to_end_tls_encryption_enabled",
+    "ftp_publish_basic_authentication_enabled",
+    "https_only",
+    "public_network_access_enabled",
+    "virtual_network_backup_restore_enabled",
+    "vnet_image_pull_enabled",
+    "webdeploy_publish_basic_authentication_enabled"
+   ],
+   "computed_when_absent": [
+    "id",
+    "key_vault_reference_identity_id",
+    "zip_deploy_file"
+   ],
    "force_new_top_level": [
     "name"
    ],
@@ -2482,6 +3024,24 @@
      "update"
     ]
    },
+   "read_only": [
+    "custom_domain_verification_id",
+    "default_hostname",
+    "hosting_environment_id",
+    "kind",
+    "outbound_ip_address_list",
+    "outbound_ip_addresses",
+    "possible_outbound_ip_address_list",
+    "possible_outbound_ip_addresses",
+    "site_credential"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name",
+    "service_plan_id",
+    "site_config"
+   ],
    "top_level": [
     "app_settings",
     "auth_settings",
@@ -2535,6 +3095,17 @@
    ]
   },
   "azurerm_log_analytics_workspace": {
+   "booleans": [
+    "allow_resource_only_permissions",
+    "cmk_for_query_forced",
+    "immediate_data_purge_on_30_days_enabled",
+    "local_authentication_enabled"
+   ],
+   "computed_when_absent": [
+    "id",
+    "retention_in_days",
+    "sku"
+   ],
    "critical": true,
    "force_new_top_level": [
     "name"
@@ -2553,6 +3124,21 @@
      "update"
     ]
    },
+   "numbers": [
+    "daily_quota_gb",
+    "reservation_capacity_in_gb_per_day",
+    "retention_in_days"
+   ],
+   "read_only": [
+    "primary_shared_key",
+    "secondary_shared_key",
+    "workspace_id"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name"
+   ],
    "top_level": [
     "allow_resource_only_permissions",
     "cmk_for_query_forced",
@@ -2586,6 +3172,25 @@
    ]
   },
   "azurerm_managed_disk": {
+   "booleans": [
+    "on_demand_bursting_enabled",
+    "optimized_frequent_attach_enabled",
+    "performance_plus_enabled",
+    "public_network_access_enabled",
+    "trusted_launch_enabled"
+   ],
+   "computed_when_absent": [
+    "disk_iops_read_only",
+    "disk_iops_read_write",
+    "disk_mbps_read_only",
+    "disk_mbps_read_write",
+    "disk_size_gb",
+    "id",
+    "logical_sector_size",
+    "max_shares",
+    "source_uri",
+    "tier"
+   ],
    "critical": true,
    "force_new_top_level": [
     "create_option",
@@ -2623,6 +3228,23 @@
      "update"
     ]
    },
+   "numbers": [
+    "disk_iops_read_only",
+    "disk_iops_read_write",
+    "disk_mbps_read_only",
+    "disk_mbps_read_write",
+    "disk_size_gb",
+    "logical_sector_size",
+    "max_shares",
+    "upload_size_bytes"
+   ],
+   "required": [
+    "create_option",
+    "location",
+    "name",
+    "resource_group_name",
+    "storage_account_type"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -2672,6 +3294,32 @@
    ]
   },
   "azurerm_mssql_database": {
+   "booleans": [
+    "geo_backup_enabled",
+    "ledger_enabled",
+    "read_scale",
+    "transparent_data_encryption_enabled",
+    "transparent_data_encryption_key_automatic_rotation_enabled",
+    "zone_redundant"
+   ],
+   "computed_when_absent": [
+    "auto_pause_delay_in_minutes",
+    "collation",
+    "creation_source_database_id",
+    "id",
+    "ledger_enabled",
+    "license_type",
+    "maintenance_configuration_name",
+    "max_size_gb",
+    "min_capacity",
+    "read_replica_count",
+    "read_scale",
+    "restore_point_in_time",
+    "sample_name",
+    "secondary_type",
+    "sku_name",
+    "zone_redundant"
+   ],
    "critical": true,
    "force_new_top_level": [
     "collation",
@@ -2722,6 +3370,16 @@
      "update"
     ]
    },
+   "numbers": [
+    "auto_pause_delay_in_minutes",
+    "max_size_gb",
+    "min_capacity",
+    "read_replica_count"
+   ],
+   "required": [
+    "name",
+    "server_id"
+   ],
    "top_level": [
     "auto_pause_delay_in_minutes",
     "collation",
@@ -2771,6 +3429,16 @@
    ]
   },
   "azurerm_mssql_server": {
+   "booleans": [
+    "express_vulnerability_assessment_enabled",
+    "outbound_network_restriction_enabled",
+    "public_network_access_enabled"
+   ],
+   "computed_when_absent": [
+    "administrator_login",
+    "id",
+    "primary_user_assigned_identity_id"
+   ],
    "critical": true,
    "force_new_top_level": [
     "administrator_login",
@@ -2797,6 +3465,19 @@
      "update"
     ]
    },
+   "numbers": [
+    "administrator_login_password_wo_version"
+   ],
+   "read_only": [
+    "fully_qualified_domain_name",
+    "restorable_dropped_database_ids"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name",
+    "version"
+   ],
    "top_level": [
     "administrator_login",
     "administrator_login_password",
@@ -2831,6 +3512,18 @@
    ]
   },
   "azurerm_mysql_flexible_server": {
+   "booleans": [
+    "geo_redundant_backup_enabled"
+   ],
+   "computed_when_absent": [
+    "administrator_login",
+    "id",
+    "public_network_access",
+    "replication_role",
+    "sku_name",
+    "version",
+    "zone"
+   ],
    "critical": true,
    "force_new_top_level": [
     "administrator_login",
@@ -2876,6 +3569,19 @@
      "update"
     ]
    },
+   "numbers": [
+    "administrator_password_wo_version",
+    "backup_retention_days"
+   ],
+   "read_only": [
+    "fqdn",
+    "replica_capacity"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name"
+   ],
    "top_level": [
     "administrator_login",
     "administrator_password",
@@ -2917,6 +3623,9 @@
    ]
   },
   "azurerm_nat_gateway": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_top_level": [
     "name",
     "sku_name",
@@ -2930,6 +3639,17 @@
      "update"
     ]
    },
+   "numbers": [
+    "idle_timeout_in_minutes"
+   ],
+   "read_only": [
+    "resource_guid"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -2952,6 +3672,13 @@
    ]
   },
   "azurerm_network_interface": {
+   "booleans": [
+    "accelerated_networking_enabled",
+    "ip_forwarding_enabled"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_top_level": [
     "name"
    ],
@@ -2973,6 +3700,20 @@
      "update"
     ]
    },
+   "read_only": [
+    "applied_dns_servers",
+    "internal_domain_name_suffix",
+    "mac_address",
+    "private_ip_address",
+    "private_ip_addresses",
+    "virtual_machine_id"
+   ],
+   "required": [
+    "ip_configuration",
+    "location",
+    "name",
+    "resource_group_name"
+   ],
    "top_level": [
     "accelerated_networking_enabled",
     "applied_dns_servers",
@@ -3005,6 +3746,10 @@
    ]
   },
   "azurerm_network_security_group": {
+   "computed_when_absent": [
+    "id",
+    "security_rule"
+   ],
    "force_new_top_level": [
     "name"
    ],
@@ -3034,6 +3779,11 @@
      "update"
     ]
    },
+   "required": [
+    "location",
+    "name",
+    "resource_group_name"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -3053,6 +3803,23 @@
    ]
   },
   "azurerm_postgresql_flexible_server": {
+   "booleans": [
+    "auto_grow_enabled",
+    "geo_redundant_backup_enabled",
+    "public_network_access_enabled"
+   ],
+   "computed_when_absent": [
+    "administrator_login",
+    "backup_retention_days",
+    "id",
+    "private_dns_zone_id",
+    "sku_name",
+    "storage_iops",
+    "storage_mb",
+    "storage_throughput",
+    "storage_tier",
+    "version"
+   ],
    "critical": true,
    "force_new_nested": {
     "cluster": [
@@ -3107,6 +3874,21 @@
      "update"
     ]
    },
+   "numbers": [
+    "administrator_password_wo_version",
+    "backup_retention_days",
+    "storage_iops",
+    "storage_mb",
+    "storage_throughput"
+   ],
+   "read_only": [
+    "fqdn"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name"
+   ],
    "top_level": [
     "administrator_login",
     "administrator_password",
@@ -3154,6 +3936,9 @@
    ]
   },
   "azurerm_private_dns_zone": {
+   "computed_when_absent": [
+    "id"
+   ],
    "critical": true,
    "force_new_top_level": [
     "name",
@@ -3179,6 +3964,16 @@
      "update"
     ]
    },
+   "read_only": [
+    "max_number_of_record_sets",
+    "max_number_of_virtual_network_links",
+    "max_number_of_virtual_network_links_with_registration",
+    "number_of_record_sets"
+   ],
+   "required": [
+    "name",
+    "resource_group_name"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -3201,6 +3996,9 @@
    ]
   },
   "azurerm_private_endpoint": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_nested": {
     "ip_configuration": [
      "member_name",
@@ -3270,6 +4068,18 @@
      "update"
     ]
    },
+   "read_only": [
+    "custom_dns_configs",
+    "network_interface",
+    "private_dns_zone_configs"
+   ],
+   "required": [
+    "location",
+    "name",
+    "private_service_connection",
+    "resource_group_name",
+    "subnet_id"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -3297,6 +4107,9 @@
    ]
   },
   "azurerm_public_ip": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_top_level": [
     "ip_tags",
     "ip_version",
@@ -3313,6 +4126,19 @@
      "update"
     ]
    },
+   "numbers": [
+    "idle_timeout_in_minutes"
+   ],
+   "read_only": [
+    "fqdn",
+    "ip_address"
+   ],
+   "required": [
+    "allocation_method",
+    "location",
+    "name",
+    "resource_group_name"
+   ],
    "top_level": [
     "allocation_method",
     "connection",
@@ -3347,6 +4173,17 @@
    ]
   },
   "azurerm_redis_cache": {
+   "booleans": [
+    "access_keys_authentication_enabled",
+    "non_ssl_port_enabled",
+    "public_network_access_enabled"
+   ],
+   "computed_when_absent": [
+    "id",
+    "private_static_ip_address",
+    "replicas_per_master",
+    "replicas_per_primary"
+   ],
    "critical": true,
    "force_new_top_level": [
     "name",
@@ -3391,6 +4228,29 @@
      "update"
     ]
    },
+   "numbers": [
+    "capacity",
+    "replicas_per_master",
+    "replicas_per_primary",
+    "shard_count"
+   ],
+   "read_only": [
+    "hostname",
+    "port",
+    "primary_access_key",
+    "primary_connection_string",
+    "secondary_access_key",
+    "secondary_connection_string",
+    "ssl_port"
+   ],
+   "required": [
+    "capacity",
+    "family",
+    "location",
+    "name",
+    "resource_group_name",
+    "sku_name"
+   ],
    "top_level": [
     "access_keys_authentication_enabled",
     "capacity",
@@ -3434,6 +4294,9 @@
    ]
   },
   "azurerm_resource_group": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_top_level": [
     "managed_by"
    ],
@@ -3445,6 +4308,10 @@
      "update"
     ]
    },
+   "required": [
+    "location",
+    "name"
+   ],
    "top_level": [
     "connection",
     "count",
@@ -3463,6 +4330,18 @@
    ]
   },
   "azurerm_role_assignment": {
+   "booleans": [
+    "skip_service_principal_aad_check"
+   ],
+   "computed_when_absent": [
+    "condition_version",
+    "id",
+    "name",
+    "principal_type",
+    "role_definition_id",
+    "role_definition_name",
+    "skip_service_principal_aad_check"
+   ],
    "force_new_top_level": [
     "delegated_managed_identity_resource_id",
     "name",
@@ -3480,6 +4359,10 @@
      "update"
     ]
    },
+   "required": [
+    "principal_id",
+    "scope"
+   ],
    "top_level": [
     "condition",
     "condition_version",
@@ -3505,6 +4388,16 @@
    ]
   },
   "azurerm_service_plan": {
+   "booleans": [
+    "per_site_scaling_enabled",
+    "premium_plan_auto_scale_enabled",
+    "zone_balancing_enabled"
+   ],
+   "computed_when_absent": [
+    "id",
+    "maximum_elastic_worker_count",
+    "worker_count"
+   ],
    "force_new_top_level": [
     "name",
     "os_type"
@@ -3517,6 +4410,21 @@
      "update"
     ]
    },
+   "numbers": [
+    "maximum_elastic_worker_count",
+    "worker_count"
+   ],
+   "read_only": [
+    "kind",
+    "reserved"
+   ],
+   "required": [
+    "location",
+    "name",
+    "os_type",
+    "resource_group_name",
+    "sku_name"
+   ],
    "top_level": [
     "app_service_environment_id",
     "connection",
@@ -3545,6 +4453,13 @@
    ]
   },
   "azurerm_servicebus_namespace": {
+   "booleans": [
+    "local_auth_enabled",
+    "public_network_access_enabled"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "critical": true,
    "force_new_nested": {
     "customer_managed_key": [
@@ -3585,6 +4500,23 @@
      "update"
     ]
    },
+   "numbers": [
+    "capacity",
+    "premium_messaging_partitions"
+   ],
+   "read_only": [
+    "default_primary_connection_string",
+    "default_primary_key",
+    "default_secondary_connection_string",
+    "default_secondary_key",
+    "endpoint"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name",
+    "sku"
+   ],
    "top_level": [
     "capacity",
     "connection",
@@ -3617,6 +4549,27 @@
    ]
   },
   "azurerm_storage_account": {
+   "booleans": [
+    "allow_nested_items_to_be_public",
+    "cross_tenant_replication_enabled",
+    "default_to_oauth_authentication",
+    "https_traffic_only_enabled",
+    "infrastructure_encryption_enabled",
+    "is_hns_enabled",
+    "large_file_share_enabled",
+    "local_user_enabled",
+    "nfsv3_enabled",
+    "public_network_access_enabled",
+    "sftp_enabled",
+    "shared_access_key_enabled"
+   ],
+   "computed_when_absent": [
+    "access_tier",
+    "id",
+    "large_file_share_enabled",
+    "public_network_access",
+    "public_network_access_enabled"
+   ],
    "critical": true,
    "force_new_top_level": [
     "account_tier",
@@ -3740,6 +4693,89 @@
      "update"
     ]
    },
+   "read_only": [
+    "account_replication_type_migrating_to",
+    "account_replication_type_migration_in_progress",
+    "primary_access_key",
+    "primary_blob_connection_string",
+    "primary_blob_endpoint",
+    "primary_blob_host",
+    "primary_blob_internet_endpoint",
+    "primary_blob_internet_host",
+    "primary_blob_microsoft_endpoint",
+    "primary_blob_microsoft_host",
+    "primary_connection_string",
+    "primary_dfs_endpoint",
+    "primary_dfs_host",
+    "primary_dfs_internet_endpoint",
+    "primary_dfs_internet_host",
+    "primary_dfs_microsoft_endpoint",
+    "primary_dfs_microsoft_host",
+    "primary_file_endpoint",
+    "primary_file_host",
+    "primary_file_internet_endpoint",
+    "primary_file_internet_host",
+    "primary_file_microsoft_endpoint",
+    "primary_file_microsoft_host",
+    "primary_location",
+    "primary_queue_endpoint",
+    "primary_queue_host",
+    "primary_queue_microsoft_endpoint",
+    "primary_queue_microsoft_host",
+    "primary_table_endpoint",
+    "primary_table_host",
+    "primary_table_microsoft_endpoint",
+    "primary_table_microsoft_host",
+    "primary_web_endpoint",
+    "primary_web_host",
+    "primary_web_internet_endpoint",
+    "primary_web_internet_host",
+    "primary_web_microsoft_endpoint",
+    "primary_web_microsoft_host",
+    "secondary_access_key",
+    "secondary_blob_connection_string",
+    "secondary_blob_endpoint",
+    "secondary_blob_host",
+    "secondary_blob_internet_endpoint",
+    "secondary_blob_internet_host",
+    "secondary_blob_microsoft_endpoint",
+    "secondary_blob_microsoft_host",
+    "secondary_connection_string",
+    "secondary_dfs_endpoint",
+    "secondary_dfs_host",
+    "secondary_dfs_internet_endpoint",
+    "secondary_dfs_internet_host",
+    "secondary_dfs_microsoft_endpoint",
+    "secondary_dfs_microsoft_host",
+    "secondary_file_endpoint",
+    "secondary_file_host",
+    "secondary_file_internet_endpoint",
+    "secondary_file_internet_host",
+    "secondary_file_microsoft_endpoint",
+    "secondary_file_microsoft_host",
+    "secondary_location",
+    "secondary_queue_endpoint",
+    "secondary_queue_host",
+    "secondary_queue_microsoft_endpoint",
+    "secondary_queue_microsoft_host",
+    "secondary_table_endpoint",
+    "secondary_table_host",
+    "secondary_table_microsoft_endpoint",
+    "secondary_table_microsoft_host",
+    "secondary_web_endpoint",
+    "secondary_web_host",
+    "secondary_web_internet_endpoint",
+    "secondary_web_internet_host",
+    "secondary_web_microsoft_endpoint",
+    "secondary_web_microsoft_host"
+   ],
+   "required": [
+    "account_replication_type",
+    "account_tier",
+    "location",
+    "name",
+    "resource_group_name"
+   ],
    "top_level": [
     "access_tier",
     "account_kind",
@@ -3866,6 +4902,14 @@
    ]
   },
   "azurerm_storage_container": {
+   "booleans": [
+    "encryption_scope_override_enabled"
+   ],
+   "computed_when_absent": [
+    "default_encryption_scope",
+    "id",
+    "metadata"
+   ],
    "critical": true,
    "force_new_top_level": [
     "default_encryption_scope",
@@ -3881,6 +4925,15 @@
      "update"
     ]
    },
+   "read_only": [
+    "has_immutability_policy",
+    "has_legal_hold",
+    "url"
+   ],
+   "required": [
+    "name",
+    "storage_account_id"
+   ],
    "top_level": [
     "connection",
     "container_access_type",
@@ -3904,6 +4957,13 @@
    ]
   },
   "azurerm_subnet": {
+   "booleans": [
+    "default_outbound_access_enabled",
+    "private_link_service_network_policies_enabled"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_top_level": [
     "name",
     "virtual_network_name"
@@ -3933,6 +4993,19 @@
      "update"
     ]
    },
+   "numbers": [
+    "network_security_group_id_wo_version",
+    "route_table_id_wo_version"
+   ],
+   "read_only": [
+    "network_security_group_id",
+    "route_table_id"
+   ],
+   "required": [
+    "name",
+    "resource_group_name",
+    "virtual_network_name"
+   ],
    "top_level": [
     "address_prefixes",
     "connection",
@@ -3965,6 +5038,9 @@
    ]
   },
   "azurerm_user_assigned_identity": {
+   "computed_when_absent": [
+    "id"
+   ],
    "force_new_top_level": [
     "name"
    ],
@@ -3976,6 +5052,16 @@
      "update"
     ]
    },
+   "read_only": [
+    "client_id",
+    "principal_id",
+    "tenant_id"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name"
+   ],
    "top_level": [
     "client_id",
     "connection",
@@ -3998,6 +5084,11 @@
    ]
   },
   "azurerm_virtual_network": {
+   "computed_when_absent": [
+    "dns_servers",
+    "id",
+    "subnet"
+   ],
    "force_new_top_level": [
     "name"
    ],
@@ -4046,6 +5137,17 @@
      "update"
     ]
    },
+   "numbers": [
+    "flow_timeout_in_minutes"
+   ],
+   "read_only": [
+    "guid"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name"
+   ],
    "top_level": [
     "address_space",
     "bgp_community",
@@ -4075,6 +5177,23 @@
    ]
   },
   "azurerm_virtual_network_gateway": {
+   "booleans": [
+    "active_active",
+    "bgp_enabled",
+    "bgp_route_translation_for_nat_enabled",
+    "dns_forwarding_enabled",
+    "ip_sec_replay_protection_enabled",
+    "private_ip_address_enabled",
+    "remote_vnet_traffic_enabled",
+    "virtual_wan_traffic_enabled"
+   ],
+   "computed_when_absent": [
+    "active_active",
+    "generation",
+    "id",
+    "maximum_scale_unit",
+    "minimum_scale_unit"
+   ],
    "force_new_top_level": [
     "generation",
     "ip_configuration",
@@ -4165,6 +5284,18 @@
      "policy_group_names"
     ]
    },
+   "numbers": [
+    "maximum_scale_unit",
+    "minimum_scale_unit"
+   ],
+   "required": [
+    "ip_configuration",
+    "location",
+    "name",
+    "resource_group_name",
+    "sku",
+    "type"
+   ],
    "top_level": [
     "active_active",
     "bgp_enabled",
@@ -4204,6 +5335,28 @@
    ]
   },
   "azurerm_windows_virtual_machine": {
+   "booleans": [
+    "allow_extension_operations",
+    "automatic_updates_enabled",
+    "bypass_platform_safety_checks_on_user_schedule_enabled",
+    "encryption_at_host_enabled",
+    "hotpatching_enabled",
+    "provision_vm_agent",
+    "secure_boot_enabled",
+    "vtpm_enabled"
+   ],
+   "computed_when_absent": [
+    "allow_extension_operations",
+    "automatic_updates_enabled",
+    "computer_name",
+    "disk_controller_type",
+    "hotpatching_enabled",
+    "id",
+    "os_managed_disk_id",
+    "patch_assessment_mode",
+    "patch_mode",
+    "provision_vm_agent"
+   ],
    "force_new_top_level": [
     "admin_password",
     "admin_username",
@@ -4301,6 +5454,26 @@
      "protocol"
     ]
    },
+   "numbers": [
+    "max_bid_price",
+    "platform_fault_domain"
+   ],
+   "read_only": [
+    "private_ip_address",
+    "private_ip_addresses",
+    "public_ip_address",
+    "public_ip_addresses",
+    "virtual_machine_id",
+    "vm_agent_platform_updates_enabled"
+   ],
+   "required": [
+    "location",
+    "name",
+    "network_interface_ids",
+    "os_disk",
+    "resource_group_name",
+    "size"
+   ],
    "top_level": [
     "additional_capabilities",
     "additional_unattend_content",
@@ -4373,6 +5546,23 @@
    ]
   },
   "azurerm_windows_web_app": {
+   "booleans": [
+    "client_affinity_enabled",
+    "client_certificate_enabled",
+    "enabled",
+    "end_to_end_tls_encryption_enabled",
+    "ftp_publish_basic_authentication_enabled",
+    "https_only",
+    "public_network_access_enabled",
+    "virtual_network_backup_restore_enabled",
+    "virtual_network_image_pull_enabled",
+    "webdeploy_publish_basic_authentication_enabled"
+   ],
+   "computed_when_absent": [
+    "id",
+    "key_vault_reference_identity_id",
+    "zip_deploy_file"
+   ],
    "force_new_top_level": [
     "name"
    ],
@@ -4753,6 +5943,24 @@
      "update"
     ]
    },
+   "read_only": [
+    "custom_domain_verification_id",
+    "default_hostname",
+    "hosting_environment_id",
+    "kind",
+    "outbound_ip_address_list",
+    "outbound_ip_addresses",
+    "possible_outbound_ip_address_list",
+    "possible_outbound_ip_addresses",
+    "site_credential"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name",
+    "service_plan_id",
+    "site_config"
+   ],
    "top_level": [
     "app_settings",
     "auth_settings",

@@ -28,12 +28,55 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 ## [Unreleased]
 
+### Added
+
+- 19 experimental rules, which report and never block:
+  - secrets: `credential_value_vendor_token` (Stripe, Slack, Google, GitLab),
+    `credential_value_connection_url`, `credential_value_in_script`;
+  - data loss: `stateful_resource_destroyed`, for a stateful resource that is removed, renamed
+    without a `moved` block, or changed from `count` to `for_each`;
+  - protections left off: `encryption_not_enabled`, `imds_v1_by_default`,
+    `kms_key_rotation_not_enabled`, `eks_public_endpoint_by_default`,
+    `lb_listener_forwards_http`;
+  - access: `azure_nsg_open_to_internet`, `administrator_access_granted`,
+    `iam_service_wildcard`;
+  - what `terraform validate` refuses: `missing_required_argument`, `read_only_attribute_set`,
+    `unknown_block`, `invalid_argument_type`, `duplicate_declaration`, `undeclared_reference`,
+    `module_call_mismatch`.
+- Common functions, `for` expressions, `each.value`, `count.index` and `dynamic` blocks are
+  evaluated when their inputs are known. A list that is only partly known is judged on the
+  elements that are, and a script with an interpolation on the text around it.
+- `unresolved_guard_value` covers the sources of firewall rules, and says when one of the
+  possible values is the whole internet.
+- Values are followed through nested local modules, up to five levels.
+- IAM policies loaded with `file()` or `templatefile()` from the repository are read.
+- The built-in packs describe 20 more resource types (AWS 53, Azure 43, Google Cloud 46), and
+  record required, computed, numeric and boolean arguments.
+
 ### Changed
 
+- `force_new_change` sees a value changed in a variable default, a local or a variable file, a
+  resource moved to another file, and, at medium severity, an argument added or removed.
+- 0.0.0.0/1 with 128.0.0.0/1 counts as 0.0.0.0/0.
+- A file is parsed once per scan. The largest of 13 public repositories went from 30 to 14
+  seconds.
 - The Claude Code plugin (1.13.1) carries the scanner's source and starts it with `python3`,
   version 3.11 or later. It no longer needs uv and downloads nothing when it starts. The API key of
   a paid plan is now an option of the plugin, no longer read from the shell's `TFPDF_LICENSE_KEY`.
 - The MCP server no longer loads the code that publishes to GitHub and GitLab.
+
+### Fixed
+
+- The files of a local module were judged one by one once the module had a caller, so a bucket
+  whose versioning sat in another file was reported as unversioned.
+- The base revision was read at the tip of the base branch instead of the merge base, so what
+  the base branch gained since looked removed by the change.
+- `unsafe_zero_index_on_conditional` no longer reports a block repeated under the same
+  condition, written in a local or in a `for_each` filter (103 to 10 findings on those 13
+  repositories).
+- `conflicting_arguments` no longer counts an argument that can be null (8 to 0).
+- `credential_value_hex` no longer reports commit hashes and digests stored under those names.
+- `invalid_aws_enum_or_type` no longer reports an empty engine or instance class.
 
 ## [v1.13.0] - 2026-12-21
 

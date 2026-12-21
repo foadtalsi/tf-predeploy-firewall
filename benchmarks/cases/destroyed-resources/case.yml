@@ -1,0 +1,13 @@
+description: Stateful resources a change removes, renames or readdresses, and the ways of doing so that keep them.
+expect:
+  - {rule: stateful_resource_destroyed, target: "aws_dynamodb_table.removed"}
+  - {rule: stateful_resource_destroyed, target: "aws_dynamodb_table.renamed"}
+  - {rule: stateful_resource_destroyed, target: "aws_dynamodb_table.readdressed"}
+  - {rule: stateful_resource_destroyed, target: "aws_dynamodb_table.in_deleted_file"}
+  - {rule: force_new_change, target: "aws_db_instance.engine_by_variable"}
+must_not_report:
+  - {rule: stateful_resource_destroyed, target: "aws_dynamodb_table.moved_new"}
+  - {rule: stateful_resource_destroyed, target: "aws_dynamodb_table.forgotten"}
+  - {rule: stateful_resource_destroyed, target: "aws_dynamodb_table.other_file"}
+  - {rule: stateful_resource_destroyed, target: "aws_dynamodb_table.kept"}
+  - {rule: force_new_change, target: "aws_db_instance.class_by_variable"}

@@ -58,6 +58,21 @@ class ResourceSchema:
 
 
 @dataclass(slots=True)
+class Constraints:
+    """What a provider demands of a resource type's top-level arguments."""
+
+    #: Arguments and blocks the resource is refused without.
+    required: list[str] = field(default_factory=list)
+    #: Attributes the provider computes and a configuration cannot set.
+    read_only: list[str] = field(default_factory=list)
+    #: Arguments the provider fills in when they are not written.
+    computed_when_absent: list[str] = field(default_factory=list)
+    #: Arguments that hold a number, and those that hold a bool.
+    numbers: list[str] = field(default_factory=list)
+    booleans: list[str] = field(default_factory=list)
+
+
+@dataclass(slots=True)
 class _PackResource:
     """A resource entry in the on-disk pack format."""
 
@@ -70,6 +85,8 @@ class _PackResource:
     deprecated_top_level: dict[str, str] = field(default_factory=dict)
     #: Optional mutually exclusive top-level argument groups (ConflictsWith).
     conflicts_with: list[list[str]] = field(default_factory=list)
+    #: None in a pack generated before these were recorded, which says nothing about the type.
+    constraints: Constraints | None = None
 
 
 class _LoadedPack:
@@ -115,7 +132,17 @@ def _decode_resource(raw: Any) -> _PackResource:
             str(k): str(v) for k, v in (raw.get("deprecated_top_level") or {}).items()
         },
         conflicts_with=[list(g) for g in (raw.get("conflicts_with") or [])],
+        constraints=_decode_constraints(raw),
     )
+
+
+_CONSTRAINT_FIELDS = ("required", "read_only", "computed_when_absent", "numbers", "booleans")
+
+
+def _decode_constraints(raw: dict[str, Any]) -> Constraints | None:
+    if not any(name in raw for name in _CONSTRAINT_FIELDS):
+        return None
+    return Constraints(**{name: list(raw.get(name) or []) for name in _CONSTRAINT_FIELDS})
 
 
 @dataclass(slots=True, frozen=True)
@@ -201,6 +228,16 @@ class KnowledgeBase:
         return ForceNewSpec(
             top_level=resource.force_new_top_level, nested_blocks=resource.force_new_nested
         )
+
+    def constraints(self, r_type: str, provider: str = "") -> Constraints | None:
+        """Return what the provider demands of a type's top-level arguments, or None when no
+        loaded pack records it. A pack without them does not hide an earlier one that has them."""
+        wanted = provider or provider_of(r_type)
+        for pack in reversed(self._packs):
+            resource = pack.resource(r_type) if pack.provider == wanted else None
+            if resource is not None and resource.constraints is not None:
+                return resource.constraints
+        return None
 
     def is_critical(self, r_type: str) -> bool:
         """Check whether the resource type is stateful and should have prevent_destroy protection.

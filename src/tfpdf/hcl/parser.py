@@ -8,6 +8,7 @@ parse_config returns diagnostics; parser.parse_file rejects files with errors.
 
 from __future__ import annotations
 
+import functools
 from decimal import Decimal, InvalidOperation
 
 from . import values as cty
@@ -750,6 +751,21 @@ def parse_config(
     Callers requiring a valid whole file must check has_errors().
     """
     raw = source.encode("utf-8") if isinstance(source, str) else source
+    if start is not None:
+        return _parse_config(raw, filename, start)
+    file, diagnostics = _parse_whole_file(raw, filename)
+    return file, Diagnostics(diagnostics)
+
+
+@functools.lru_cache(maxsize=512)
+def _parse_whole_file(raw: bytes, filename: str) -> tuple[File, Diagnostics]:
+    """Parse a file once per content. A scan reads the same file for its own resources, for its
+    directory's scope, for every rule that looks across files and for every call to its module.
+    Nothing changes a parsed tree, so all of them can share it."""
+    return _parse_config(raw, filename, None)
+
+
+def _parse_config(raw: bytes, filename: str, start: Pos | None) -> tuple[File, Diagnostics]:
     lexer = Lexer(raw, filename, start)
     tokens = lexer.tokens()
     p = Parser(tokens, filename)

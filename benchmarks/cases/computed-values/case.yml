@@ -1,0 +1,24 @@
+description: Openings and secrets written through functions, dynamic blocks, loops and partly known values, and the narrow forms beside them.
+expect:
+  - {rule: open_cidr_in_block, target: "aws_security_group.mixed"}
+  - {rule: open_cidr_in_block, target: "aws_security_group.concatenated"}
+  - {rule: open_cidr_in_block, target: "aws_security_group.halves"}
+  - {rule: open_cidr_in_block, target: "aws_security_group.generated"}
+  - {rule: open_cidr, target: "aws_security_group_rule.each"}
+  - {rule: unresolved_guard_value, target: "aws_security_group.conditional"}
+  - {rule: credential_value_aws_access_key, target: "aws_instance.script_key"}
+  - {rule: credential_value_connection_url, target: "aws_lambda_function.url"}
+  - {rule: credential_value_vendor_token, target: "aws_lambda_function.token"}
+  - {rule: credential_value_in_script, target: "aws_instance.script_password"}
+  - {rule: hardcoded_credential, target: "aws_db_instance.formatted"}
+must_not_report:
+  - {rule: open_cidr_in_block, target: "aws_security_group.mixed_private"}
+  - {rule: open_cidr_in_block, target: "aws_security_group.half"}
+  - {rule: open_cidr_in_block, target: "aws_security_group.generated_private"}
+  - {rule: open_cidr, target: "aws_security_group_rule.each_private"}
+  - {rule: unresolved_guard_value, target: "aws_security_group.conditional_private"}
+  - {rule: credential_value_connection_url, target: "aws_lambda_function.url_reference"}
+  - {rule: credential_value_connection_url, target: "aws_lambda_function.url_local"}
+  - {rule: credential_value_in_script, target: "aws_instance.script_reference"}
+  - {rule: credential_value_vendor_token, target: "aws_lambda_function.test_token"}
+  - {rule: credential_value_hex, target: "aws_s3_bucket.commit_tag"}
