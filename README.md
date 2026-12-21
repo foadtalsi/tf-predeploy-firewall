@@ -46,8 +46,8 @@ Coding agents (Claude Code, Codex, OpenCode and others) can check their own Terr
 opening a pull request through the bundled MCP server, `tf-predeploy-firewall-mcp`. In Claude
 Code, one command adds the server, a hook that scans after every Terraform edit, and a skill:
 
-```
-/plugin install tf-predeploy-firewall --marketplace foadtalsi/tf-predeploy-firewall
+```sh
+claude plugin install tf-predeploy-firewall --marketplace foadtalsi/tf-predeploy-firewall
 ```
 
 See [Checking Terraform written by coding agents](docs/coding-agents.md) for Codex, OpenCode

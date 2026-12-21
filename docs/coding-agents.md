@@ -8,12 +8,13 @@ own change and fix it before it opens the pull request, instead of a reviewer ca
 ## Claude Code: one command
 
 ```sh
-claude plugin marketplace add foadtalsi/tf-predeploy-firewall
-claude plugin install tf-predeploy-firewall@tf-predeploy-firewall
+claude plugin install tf-predeploy-firewall --marketplace foadtalsi/tf-predeploy-firewall
 ```
 
-On Claude Code 2.1.275 or later, `/plugin install tf-predeploy-firewall --marketplace
-foadtalsi/tf-predeploy-firewall` does both. The plugin brings three things:
+Run it in a terminal, then open a new Claude Code session; `claude plugin list` shows it as
+enabled. Claude Code before 2.1.275 needs two commands instead: `claude plugin marketplace add
+foadtalsi/tf-predeploy-firewall`, then `claude plugin install
+tf-predeploy-firewall@tf-predeploy-firewall`. The plugin brings three things:
 
 - the MCP server, started with `uvx`, so nothing else is installed first;
 - a hook that scans the branch after every edit to a Terraform file and, when the change would
