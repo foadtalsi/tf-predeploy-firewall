@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| v1.14.0 | 2026-12-22 | 38 experimental rules (data loss, open access, what Terraform and AWS refuse), computed values and local modules read, credentials in backends, far fewer false blocks |
 | v1.13.0 | 2026-12-21 | MCP server checks the whole branch like CI does, exact fixes, `explain_rule`, Claude Code plugin with an after-edit hook; 14 experimental AWS rules |
 | v1.12.0 | 2026-12-15 | 31 new rules for AI-written AWS Terraform: apply failures, wiring that drops events, wider access, typo-aware hallucination checks (100% precision/recall) |
 | v1.11.0 | 2026-12-08 | 18 new structural, hallucinated-resource, IAM/OIDC/API Gateway, WAF Classic, and logical networking/S3/Aurora/Backup rules (100% precision/recall) |
@@ -27,6 +28,13 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
 
 ## [Unreleased]
+
+## [v1.14.0] - 2026-12-22
+
+The scanner reads values it used to skip, reports what Terraform and AWS refuse, and blocks less
+often by mistake. Two changes are visible on upgrade: an access key or a private key left in a
+local, a variable default, an output or a backend now blocks, and a deprecated argument that the
+provider still accepts no longer does.
 
 ### Added
 
@@ -78,7 +86,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 - 0.0.0.0/1 with 128.0.0.0/1 counts as 0.0.0.0/0.
 - A file is parsed once per scan. The largest of 13 public repositories went from 30 to 14
   seconds.
-- The Claude Code plugin (1.13.1) carries the scanner's source and starts it with `python3`,
+- The Claude Code plugin carries the scanner's source and starts it with `python3`,
   version 3.11 or later. It no longer needs uv and downloads nothing when it starts. The API key of
   a paid plan is now an option of the plugin, no longer read from the shell's `TFPDF_LICENSE_KEY`.
 - The MCP server no longer loads the code that publishes to GitHub and GitLab.
