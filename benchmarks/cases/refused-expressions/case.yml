@@ -1,0 +1,16 @@
+description: Expressions Terraform refuses, each beside one it accepts.
+expect:
+  - {rule: unknown_function_call, target: locals}
+  - {rule: dependency_cycle, target: local.first}
+  - {rule: loop_value_outside_loop, target: locals}
+  - {rule: loop_value_outside_loop, target: aws_iam_user.no_count}
+  - {rule: invalid_for_each_type, target: aws_iam_user.listed}
+  - {rule: invalid_variable_default, target: var.retries}
+  - {rule: sensitive_output_not_marked, target: output.token}
+must_not_report:
+  - {rule: dependency_cycle, target: local.third}
+  - {rule: unknown_function_call, target: aws_iam_user.set}
+  - {rule: loop_value_outside_loop, target: aws_iam_user.counted}
+  - {rule: invalid_for_each_type, target: aws_iam_user.set}
+  - {rule: invalid_variable_default, target: var.replicas}
+  - {rule: sensitive_output_not_marked, target: output.token_marked}

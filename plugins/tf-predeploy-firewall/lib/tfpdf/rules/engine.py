@@ -625,6 +625,7 @@ def run(
             repo_dir=scopes.repo_dir,
             scope=scope,
             provider_constraints=scopes.provider_constraints_for(changed_file.path),
+            is_called_module=bool(scopes.module_calls_for(changed_file.path)),
         )
         file_findings: list[Finding] = []
         for rule in ruleset:
@@ -1106,6 +1107,7 @@ def findings_through_module_calls(
             repo_dir=file_input.repo_dir,
             scope=scope,
             provider_constraints=file_input.provider_constraints,
+            is_called_module=True,
         )
         call_findings: list[Finding] = []
         for rule in ruleset:

@@ -58,6 +58,9 @@ class FileInput:
     #: The version constraint of each provider the module pins, such as {"aws": "~> 5.0"}.
     provider_constraints: dict[str, str] = field(default_factory=dict)
 
+    #: Whether a `module` block of the repository calls the directory.
+    is_called_module: bool = False
+
 
 class Rule(Protocol):
     """A single risk detector."""

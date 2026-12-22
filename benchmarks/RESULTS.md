@@ -185,6 +185,15 @@ precision ≥ 95% and recall ≥ 90%.
 | `duplicate_declaration` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `undeclared_reference` | experimental | 1 | 3 | 2 | 3 | 0 | 0 | 100% | 100% |
 | `module_call_mismatch` | experimental | 1 | 3 | 1 | 3 | 0 | 0 | 100% | 100% |
+| `unknown_function_call` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `dependency_cycle` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `invalid_for_each_type` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `loop_value_outside_loop` | experimental | 1 | 2 | 1 | 2 | 0 | 0 | 100% | 100% |
+| `invalid_variable_default` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `sensitive_output_not_marked` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `dynamodb_key_attribute_mismatch` | experimental | 1 | 2 | 1 | 2 | 0 | 0 | 100% | 100% |
+| `subnet_range_conflict` | experimental | 1 | 2 | 1 | 2 | 0 | 0 | 100% | 100% |
+| `aws_limit_exceeded` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `iam_oidc_any_repository` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
 | `lambda_permission_for_anyone` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
 | `ecs_privileged_container` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
@@ -195,7 +204,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `remote_module_made_public` | experimental | 1 | 3 | 2 | 3 | 0 | 0 | 100% | 100% |
 | `remote_module_data_loss` | experimental | 1 | 3 | 3 | 3 | 0 | 0 | 100% | 100% |
 
-All rules: 787 positives, 596 near misses, 787 true positives, 0 false positives, 0 false negatives.
+All rules: 799 positives, 605 near misses, 799 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 

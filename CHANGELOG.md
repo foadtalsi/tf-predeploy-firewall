@@ -30,7 +30,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 ### Added
 
-- 29 experimental rules, which report and never block:
+- 38 experimental rules, which report and never block:
   - secrets: `credential_value_vendor_token` (Stripe, Slack, Google, GitLab),
     `credential_value_connection_url`, `credential_value_in_script`, `credential_in_environment`
     (`PG_PASS`, `JWT_SIGNING`), `ssm_parameter_exposes_secret`;
@@ -45,7 +45,12 @@ release; see the [usage guide](docs/usage.md) for current behavior.
     `ecs_privileged_container`, `azure_database_open_to_internet`, `azure_owner_role_granted`;
   - what `terraform validate` refuses: `missing_required_argument`, `read_only_attribute_set`,
     `unknown_block`, `invalid_argument_type`, `duplicate_declaration`, `undeclared_reference`,
-    `module_call_mismatch`;
+    `module_call_mismatch`, `unknown_function_call`, `dependency_cycle`, `invalid_for_each_type`,
+    `loop_value_outside_loop` (`count.index` without `count`), `invalid_variable_default`,
+    `sensitive_output_not_marked`;
+  - what AWS refuses, some of it only once the apply has started:
+    `dynamodb_key_attribute_mismatch`, `subnet_range_conflict` (outside the VPC, or overlapping
+    another subnet), `aws_limit_exceeded`;
   - registry and Git modules, judged on what is passed to them: `remote_module_made_public`,
     `remote_module_data_loss`.
 - OpenTofu's `.tofu` files are scanned like `.tf` files, and `.tofu.json` files are reported as

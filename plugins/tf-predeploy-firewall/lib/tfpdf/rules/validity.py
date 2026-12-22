@@ -42,7 +42,7 @@ class _Judged:
 def _judged_resources(
     file_input: FileInput, knowledge_base: KnowledgeBase | None
 ) -> Iterator[_Judged]:
-    body = _parse(file_input.path, file_input.head_source)
+    body = parse_body(file_input.path, file_input.head_source)
     if knowledge_base is None or body is None:
         return
     blocks = {
@@ -201,7 +201,7 @@ def _schema_finding(
 
 
 @dataclass(slots=True)
-class _Declarations:
+class Declarations:
     """Every name a module directory declares, with the place of its first declaration."""
 
     names: dict[str, tuple[str, int]] = field(default_factory=dict)
@@ -220,7 +220,7 @@ class _Declarations:
             self.names[address] = (path, line)
 
 
-def _parse(path: str, source: bytes) -> Body | None:
+def parse_body(path: str, source: bytes) -> Body | None:
     if not source or not is_configuration(path):
         return None
     file, diagnostics = hcl.parse_config(source, path)
@@ -232,15 +232,15 @@ def _is_override(path: str) -> bool:
     return stem == "override" or stem.endswith("_override")
 
 
-def _declarations(sources: dict[str, bytes]) -> _Declarations | None:
+def _declarations(sources: dict[str, bytes]) -> Declarations | None:
     """What a directory's files declare, or None when one of them cannot be read for sure."""
-    declarations = _Declarations()
+    declarations = Declarations()
     for path, source in sorted(sources.items()):
         if is_json_configuration(path) or _is_override(path):
             return None
         if not is_configuration(path) or not source.strip():
             continue
-        body = _parse(path, source)
+        body = parse_body(path, source)
         if body is None:
             return None
         for block in body.blocks:
@@ -248,7 +248,7 @@ def _declarations(sources: dict[str, bytes]) -> _Declarations | None:
     return declarations
 
 
-def _declare(declarations: _Declarations, path: str, block: Block) -> None:
+def _declare(declarations: Declarations, path: str, block: Block) -> None:
     line = block.def_range().start.line
     labels = block.labels
     if block.type in ("resource", "data", "ephemeral") and len(labels) == 2:
@@ -278,7 +278,7 @@ def _declare(declarations: _Declarations, path: str, block: Block) -> None:
                 _declare(declarations, path, nested)
 
 
-def _whole_module(file_input: FileInput) -> _Declarations | None:
+def whole_module(file_input: FileInput) -> Declarations | None:
     """What the directory of the file under review declares, or None when that is not certain."""
     if file_input.path not in file_input.module_sources:
         return None
@@ -298,7 +298,7 @@ class DuplicateDeclarationRule:
     """Two resources, data sources, modules, outputs or locals with the same name."""
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
-        declarations = _whole_module(file_input)
+        declarations = whole_module(file_input)
         if declarations is None:
             return []
         findings: list[Finding] = []
@@ -334,8 +334,8 @@ class UndeclaredReferenceRule:
     """A reference to a name, or an attribute, that does not exist."""
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
-        body = _parse(file_input.path, file_input.head_source)
-        declarations = _whole_module(file_input)
+        body = parse_body(file_input.path, file_input.head_source)
+        declarations = whole_module(file_input)
         if body is None or declarations is None:
             return []
         findings: list[Finding] = []
@@ -372,11 +372,11 @@ def _references(body: Body) -> Iterator[tuple[str, Traversal]]:
         )
         owner = prefix + ".".join(block.labels)
         # In a `variable` block, `type = object({ name = string })` reads like references.
-        for traversal in _references_in(block, frozenset()):
+        for traversal in references_in(block, frozenset()):
             yield owner, traversal
 
 
-def _references_in(block: Block, iterators: frozenset[str]) -> Iterator[Traversal]:
+def references_in(block: Block, iterators: frozenset[str]) -> Iterator[Traversal]:
     if block.type == "dynamic" and block.labels:
         named = block.body.attributes.get("iterator")
         names = [t.root_name for t in named.expr.variables()] if named is not None else []
@@ -390,14 +390,14 @@ def _references_in(block: Block, iterators: frozenset[str]) -> Iterator[Traversa
             if traversal.root_name not in iterators:
                 yield traversal
     for nested in block.body.blocks:
-        yield from _references_in(nested, iterators)
+        yield from references_in(nested, iterators)
 
 
 _PROVIDER_PREFIXES = ("aws_", "azurerm_", "google_", "kubernetes_", "cloudflare_")
 
 
 def _problem_with(
-    traversal: Traversal, declarations: _Declarations, knowledge_base: KnowledgeBase | None
+    traversal: Traversal, declarations: Declarations, knowledge_base: KnowledgeBase | None
 ) -> tuple[str, str] | None:
     """What a reference names that does not exist, and how to say it. None when it is fine, or
     when it is not certain."""
@@ -443,7 +443,7 @@ def _unknown_exported_attribute(
     traversal: Traversal,
     position: int,
     address: str,
-    declarations: _Declarations,
+    declarations: Declarations,
     knowledge_base: KnowledgeBase,
 ) -> tuple[str, str] | None:
     """`aws_db_instance.main.endpont`: the resource exists, the attribute does not."""
@@ -480,11 +480,11 @@ class ModuleCallMismatchRule:
     """A call to a module of the repository that does not match its variables and outputs."""
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
-        body = _parse(file_input.path, file_input.head_source)
+        body = parse_body(file_input.path, file_input.head_source)
         if body is None or not file_input.repo_dir:
             return []
-        called: dict[str, _Declarations] = {}
-        own = _whole_module(file_input)
+        called: dict[str, Declarations] = {}
+        own = whole_module(file_input)
         findings: list[Finding] = []
 
         def report(name: str, line: int, message: str) -> None:
@@ -569,7 +569,7 @@ def _module_output(traversal: Traversal) -> tuple[str, str] | None:
     return name.name, output.name
 
 
-def _called_module(file_input: FileInput, block: Block) -> _Declarations | None:
+def _called_module(file_input: FileInput, block: Block) -> Declarations | None:
     """The declarations of the local directory a `module` block calls."""
     source = block.body.attributes.get("source")
     if source is None:

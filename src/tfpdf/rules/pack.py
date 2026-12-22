@@ -56,6 +56,11 @@ from .aws_posture import (
     SubnetPublicIpOnLaunchRule,
     WafMissingRule,
 )
+from .aws_refusals import (
+    AwsLimitExceededRule,
+    DynamodbKeyAttributeMismatchRule,
+    SubnetRangeConflictRule,
+)
 from .aws_wiring import (
     CloudfrontSpaErrorPageMasksApiRule,
     KmsKeyPolicyMissingServicePrincipalRule,
@@ -84,6 +89,14 @@ from .detectors import (
     MissingLifecycleRule,
     UnknownAttributeRule,
     UnpinnedVersionRule,
+)
+from .expression_validity import (
+    DependencyCycleRule,
+    InvalidForEachTypeRule,
+    InvalidVariableDefaultRule,
+    LoopValueOutsideLoopRule,
+    SensitiveOutputNotMarkedRule,
+    UnknownFunctionCallRule,
 )
 from .logic_checks import (
     AuroraUnsupportedInstanceClassRule,
@@ -481,6 +494,24 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
         return AzureOwnerRoleGrantedRule()
     if engine == "ssm_parameter_exposes_secret":
         return SsmParameterExposesSecretRule()
+    if engine == "unknown_function_call":
+        return UnknownFunctionCallRule()
+    if engine == "dependency_cycle":
+        return DependencyCycleRule()
+    if engine == "invalid_for_each_type":
+        return InvalidForEachTypeRule()
+    if engine == "loop_value_outside_loop":
+        return LoopValueOutsideLoopRule()
+    if engine == "invalid_variable_default":
+        return InvalidVariableDefaultRule()
+    if engine == "sensitive_output_not_marked":
+        return SensitiveOutputNotMarkedRule()
+    if engine == "dynamodb_key_attribute_mismatch":
+        return DynamodbKeyAttributeMismatchRule()
+    if engine == "subnet_range_conflict":
+        return SubnetRangeConflictRule()
+    if engine == "aws_limit_exceeded":
+        return AwsLimitExceededRule()
     if engine == "remote_module_made_public":
         return RemoteModuleMadePublicRule()
     if engine == "remote_module_data_loss":

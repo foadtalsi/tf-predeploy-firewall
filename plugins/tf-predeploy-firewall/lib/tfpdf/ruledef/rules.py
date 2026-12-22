@@ -2214,6 +2214,71 @@ RULES: list[Rule] = [
         engine="module_call_mismatch",
         maturity="experimental",
     ),
+    # Expressions Terraform refuses.
+    Rule(
+        id="unknown_function_call",
+        category="unknown_attribute",
+        severity="high",
+        engine="unknown_function_call",
+        maturity="experimental",
+    ),
+    Rule(
+        id="dependency_cycle",
+        category="unknown_attribute",
+        severity="high",
+        engine="dependency_cycle",
+        maturity="experimental",
+    ),
+    Rule(
+        id="invalid_for_each_type",
+        category="unknown_attribute",
+        severity="high",
+        engine="invalid_for_each_type",
+        maturity="experimental",
+    ),
+    Rule(
+        id="loop_value_outside_loop",
+        category="unknown_attribute",
+        severity="high",
+        engine="loop_value_outside_loop",
+        maturity="experimental",
+    ),
+    Rule(
+        id="invalid_variable_default",
+        category="unknown_attribute",
+        severity="high",
+        engine="invalid_variable_default",
+        maturity="experimental",
+    ),
+    Rule(
+        id="sensitive_output_not_marked",
+        category="unknown_attribute",
+        severity="high",
+        engine="sensitive_output_not_marked",
+        maturity="experimental",
+    ),
+    # Values AWS refuses, some of them only once the apply has started.
+    Rule(
+        id="dynamodb_key_attribute_mismatch",
+        category="tutorial_pattern",
+        severity="high",
+        engine="dynamodb_key_attribute_mismatch",
+        maturity="experimental",
+    ),
+    Rule(
+        id="subnet_range_conflict",
+        category="tutorial_pattern",
+        severity="high",
+        engine="subnet_range_conflict",
+        maturity="experimental",
+    ),
+    Rule(
+        id="aws_limit_exceeded",
+        category="tutorial_pattern",
+        severity="high",
+        engine="aws_limit_exceeded",
+        maturity="experimental",
+    ),
     # Access that works, applies without an error and answers strangers.
     Rule(
         id="iam_oidc_any_repository",

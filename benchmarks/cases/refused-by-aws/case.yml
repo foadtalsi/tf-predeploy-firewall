@@ -1,0 +1,11 @@
+description: Values AWS refuses when they are applied, each beside one it accepts.
+expect:
+  - {rule: subnet_range_conflict, target: aws_subnet.outside}
+  - {rule: subnet_range_conflict, target: aws_subnet.same_range}
+  - {rule: dynamodb_key_attribute_mismatch, target: aws_dynamodb_table.undeclared_key}
+  - {rule: dynamodb_key_attribute_mismatch, target: aws_dynamodb_table.unused_attribute}
+  - {rule: aws_limit_exceeded, target: aws_lambda_function.too_long}
+must_not_report:
+  - {rule: subnet_range_conflict, target: aws_subnet.inside}
+  - {rule: dynamodb_key_attribute_mismatch, target: aws_dynamodb_table.indexed}
+  - {rule: aws_limit_exceeded, target: aws_lambda_function.longest}
