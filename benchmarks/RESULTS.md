@@ -19,21 +19,22 @@ precision ≥ 95% and recall ≥ 90%.
 | `credential_value_jwt` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `credential_value_github_token` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `credential_value_vendor_token` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
-| `credential_value_connection_url` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
+| `credential_value_connection_url` | experimental | 2 | 2 | 3 | 2 | 0 | 0 | 100% | 100% |
 | `credential_value_in_script` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `credential_value_aws_secret_key` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `credential_value_hex` | stable | 2 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
 | `credential_value_entropy` | stable | 1 | 5 | 7 | 5 | 0 | 0 | 100% | 100% |
+| `credential_in_environment` | experimental | 1 | 2 | 1 | 2 | 0 | 0 | 100% | 100% |
 | `open_cidr` | stable | 3 | 6 | 11 | 6 | 0 | 0 | 100% | 100% |
 | `open_cidr_in_block` | stable | 3 | 9 | 10 | 9 | 0 | 0 | 100% | 100% |
 | `placeholder_resource_name` | stable | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
 | `placeholder_attribute_value` | stable | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
 | `unknown_attribute` | stable | 3 | 17 | 13 | 17 | 0 | 0 | 100% | 100% |
 | `force_new_change` | stable | 3 | 14 | 11 | 14 | 0 | 0 | 100% | 100% |
-| `missing_lifecycle` | stable | 2 | 15 | 12 | 15 | 0 | 0 | 100% | 100% |
+| `missing_lifecycle` | stable | 3 | 16 | 13 | 16 | 0 | 0 | 100% | 100% |
 | `unpinned_version` | stable | 1 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
 | `nonsensitive_on_secret` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `rds_storage_not_encrypted` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `rds_storage_not_encrypted` | stable | 2 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
 | `sg_egress_dropped` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `duplicate_sid_in_for_loop` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `secretsmanager_wildcard_without_dash` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -122,7 +123,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `encryption_in_transit_disabled` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `weak_tls_policy` | stable | 1 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
 | `audit_logging_disabled` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `skip_final_snapshot` | stable | 2 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
+| `skip_final_snapshot` | stable | 3 | 7 | 5 | 7 | 0 | 0 | 100% | 100% |
 | `iam_wildcard` | stable | 3 | 15 | 13 | 15 | 0 | 0 | 100% | 100% |
 | `iam_document_wildcard_action` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `iam_document_wildcard_principal` | stable | 1 | 5 | 6 | 5 | 0 | 0 | 100% | 100% |
@@ -149,7 +150,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `cloudflare_access_bypass` | experimental | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `open_ipv6_cidr` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
 | `open_ipv6_cidr_in_block` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
-| `backups_disabled` | experimental | 1 | 2 | 1 | 2 | 0 | 0 | 100% | 100% |
+| `backups_disabled` | experimental | 2 | 3 | 2 | 3 | 0 | 0 | 100% | 100% |
 | `point_in_time_recovery_disabled` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `s3_versioning_suspended` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `kms_key_rotation_disabled` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
@@ -171,7 +172,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `stateful_resource_destroyed` | experimental | 1 | 4 | 4 | 4 | 0 | 0 | 100% | 100% |
 | `azure_nsg_open_to_internet` | experimental | 1 | 2 | 3 | 2 | 0 | 0 | 100% | 100% |
 | `administrator_access_granted` | experimental | 1 | 2 | 1 | 2 | 0 | 0 | 100% | 100% |
-| `iam_service_wildcard` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
+| `iam_service_wildcard` | experimental | 2 | 1 | 3 | 1 | 0 | 0 | 100% | 100% |
 | `encryption_not_enabled` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
 | `imds_v1_by_default` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `kms_key_rotation_not_enabled` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
@@ -184,10 +185,17 @@ precision ≥ 95% and recall ≥ 90%.
 | `duplicate_declaration` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `undeclared_reference` | experimental | 1 | 3 | 2 | 3 | 0 | 0 | 100% | 100% |
 | `module_call_mismatch` | experimental | 1 | 3 | 1 | 3 | 0 | 0 | 100% | 100% |
+| `iam_oidc_any_repository` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
+| `lambda_permission_for_anyone` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
+| `ecs_privileged_container` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `azure_database_open_to_internet` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
+| `azure_owner_role_granted` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
+| `ssm_parameter_exposes_secret` | experimental | 1 | 2 | 4 | 2 | 0 | 0 | 100% | 100% |
+| `image_or_snapshot_shared_with_everyone` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
 | `remote_module_made_public` | experimental | 1 | 3 | 2 | 3 | 0 | 0 | 100% | 100% |
 | `remote_module_data_loss` | experimental | 1 | 3 | 3 | 3 | 0 | 0 | 100% | 100% |
 
-All rules: 769 positives, 574 near misses, 769 true positives, 0 false positives, 0 false negatives.
+All rules: 787 positives, 596 near misses, 787 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 

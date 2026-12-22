@@ -125,6 +125,14 @@ def test_a_resource_holding_a_named_block_is_skipped() -> None:
     assert matched == ["google_compute_firewall.allow", "google_compute_firewall.nested"]
 
 
+def test_every_match_condition_survives_the_yaml_export() -> None:
+    """A condition the loader forgets silently widens or narrows a rule of a YAML pack."""
+    exported = ruledef.load(ruledef.toyaml.to_yaml(ruledef.builtin()))
+    assert [rule.match for rule in exported.rules] == [
+        rule.match for rule in ruledef.builtin().rules
+    ]
+
+
 def test_skip_when_resource_contains_survives_the_yaml_export() -> None:
     pack = ruledef.load(_FIREWALL_PACK)
     match = ruledef.load(ruledef.toyaml.to_yaml(pack)).rules[0].match

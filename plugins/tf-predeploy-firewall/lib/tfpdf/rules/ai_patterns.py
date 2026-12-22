@@ -11,8 +11,10 @@ import re
 
 from ..parser import Attribute, Kind, Resource
 from ..report.finding import Category, Finding, Severity
+from ..ruledef.rules import REPLICA_ARGUMENTS
 from ..schema import KnowledgeBase
 from .base import FileInput
+from .declarative import is_certainly_set
 from .guards import conditions_of_reads
 
 # --- Helpers --------------------------------------------------------------
@@ -117,6 +119,9 @@ class RdsStorageNotEncryptedRule:
                 continue
             # Restoring from an encrypted snapshot or providing a KMS key implies encryption.
             if "snapshot_identifier" in res.attributes or "kms_key_id" in res.attributes:
+                continue
+            # A replica takes the encryption of the database it follows, which is judged itself.
+            if any(is_certainly_set(res.attributes.get(name)) for name in REPLICA_ARGUMENTS):
                 continue
             addr = res.address()
             findings.append(

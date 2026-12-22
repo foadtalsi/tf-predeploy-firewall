@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 from .. import hcl, ignore, providerversion
 from ..configfile import is_configuration, without_replaced_files
 from ..hcl import HCLParseError, Value
-from ..hcl.ast import ObjectConsExpr
+from ..hcl.ast import ObjectConsExpr, TupleConsExpr
 from ..parser import (
     Kind,
     Resource,
@@ -24,6 +24,7 @@ from ..parser import (
     parse_instances,
     type_from_address,
 )
+from ..parser.partial import literal_fragments
 from ..providerversion import ProviderPin
 from ..report.finding import Finding
 from ..schema import KnowledgeBase
@@ -1333,6 +1334,15 @@ def _provider_the_finding_judges(
     return providerversion.provider_of(resource_type)
 
 
+def _written_texts(expression: hcl.Expression) -> list[str]:
+    """Every text written in a value, those inside objects and lists included."""
+    if isinstance(expression, ObjectConsExpr):
+        return [text for item in expression.items for text in _written_texts(item.value_expr)]
+    if isinstance(expression, TupleConsExpr):
+        return [text for item in expression.exprs for text in _written_texts(item)]
+    return list(literal_fragments(expression))
+
+
 def _isolated_block_credentials(
     path: str, source: bytes, existing_findings: list[Finding]
 ) -> list[Finding]:
@@ -1343,6 +1353,7 @@ def _isolated_block_credentials(
     from ..report.finding import Category, Severity
     from ..ruledef.rules import CREDENTIAL_ATTRIBUTE_NAMES, NOT_A_CREDENTIAL_DESPITE_NAME
     from .entropy import could_be_a_secret, looks_like_placeholder
+    from .pack import recognized_credential_in_text
 
     if not source:
         return []
@@ -1381,6 +1392,27 @@ def _isolated_block_credentials(
         _, ok = could_be_a_secret(raw)
         return raw if ok else None
 
+    def _recognized_formats(address: str, attribute: hcl.Attribute) -> list[Finding]:
+        """A key or a URL with a password, whatever the name it is kept under."""
+        for text in _written_texts(attribute.expr):
+            spec = recognized_credential_in_text(text)
+            if spec is not None:
+                return [
+                    Finding(
+                        file=path,
+                        line=attribute.src_range.start.line,
+                        category=Category(spec.category),
+                        rule_name=spec.id,
+                        severity=Severity(spec.severity),
+                        resource=address,
+                        message=(
+                            f"{address} holds a value that matches pattern: {spec.label} — remove "
+                            "from source and use a secret reference"
+                        ),
+                    )
+                ]
+        return []
+
     found: list[Finding] = []
     for block in file.body.blocks:
         if block.type == "variable" and len(block.labels) == 1:
@@ -1403,6 +1435,8 @@ def _isolated_block_credentials(
                         ),
                     )
                 )
+            elif default_attr is not None:
+                found.extend(_recognized_formats(f"variable.{var_name}", default_attr))
         elif block.type == "locals":
             for local_name, attr in block.body.attributes.items():
                 if f"local.{local_name}" in already_reported_refs:
@@ -1422,6 +1456,8 @@ def _isolated_block_credentials(
                             ),
                         )
                     )
+                else:
+                    found.extend(_recognized_formats(f"local.{local_name}", attr))
         elif block.type == "output" and len(block.labels) == 1:
             out_name = block.labels[0]
             value_attr = block.body.attributes.get("value")

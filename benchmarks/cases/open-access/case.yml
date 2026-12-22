@@ -1,0 +1,42 @@
+description: Access handed to strangers and secrets kept under unusual names, with the narrow form of each beside it.
+expect:
+  - {rule: iam_oidc_any_repository, target: data.aws_iam_policy_document.github_any_repository}
+  - {rule: iam_oidc_any_repository, target: aws_iam_role.github_audience_only}
+  - {rule: lambda_permission_for_anyone, target: aws_lambda_permission.anyone}
+  - {rule: image_or_snapshot_shared_with_everyone, target: aws_ami_launch_permission.everyone}
+  - {rule: image_or_snapshot_shared_with_everyone, target: aws_db_snapshot.everyone}
+  - {rule: ecs_privileged_container, target: aws_ecs_task_definition.privileged}
+  - {rule: azure_database_open_to_internet, target: azurerm_mssql_firewall_rule.everyone}
+  - {rule: azure_database_open_to_internet, target: azurerm_postgresql_flexible_server_firewall_rule.nearly_everyone}
+  - {rule: azure_owner_role_granted, target: azurerm_role_assignment.subscription_owner}
+  - {rule: credential_value_connection_url, target: local.database}
+  - {rule: ssm_parameter_exposes_secret, target: aws_ssm_parameter.plain_password}
+  - {rule: ssm_parameter_exposes_secret, target: aws_ssm_parameter.written_password}
+  - {rule: credential_in_environment, target: aws_lambda_function.written_environment, count: 2}
+  - {rule: skip_final_snapshot, target: aws_db_instance.maybe_replica}
+  - {rule: backups_disabled, target: aws_db_instance.maybe_replica}
+  - {rule: rds_storage_not_encrypted, target: aws_db_instance.maybe_replica}
+  - {rule: missing_lifecycle, target: aws_db_instance.maybe_replica}
+must_not_report:
+  - {rule: rds_storage_not_encrypted, target: aws_db_instance.replica}
+  - {rule: iam_oidc_any_repository, target: data.aws_iam_policy_document.github_one_owner}
+  - {rule: iam_oidc_any_repository, target: aws_iam_role.github_by_owner_claim}
+  - {rule: lambda_permission_for_anyone, target: aws_lambda_permission.organization}
+  - {rule: lambda_permission_for_anyone, target: aws_lambda_permission.api_gateway}
+  - {rule: image_or_snapshot_shared_with_everyone, target: aws_ami_launch_permission.one_account}
+  - {rule: image_or_snapshot_shared_with_everyone, target: aws_db_snapshot.one_account}
+  - {rule: ecs_privileged_container, target: aws_ecs_task_definition.unprivileged}
+  - {rule: azure_database_open_to_internet, target: azurerm_mssql_firewall_rule.azure_services}
+  - {rule: azure_database_open_to_internet, target: azurerm_mssql_firewall_rule.office}
+  - {rule: azure_owner_role_granted, target: azurerm_role_assignment.group_owner}
+  - {rule: azure_owner_role_granted, target: azurerm_role_assignment.subscription_reader}
+  - {rule: credential_value_connection_url, target: local.public_site}
+  - {rule: ssm_parameter_exposes_secret, target: aws_ssm_parameter.encrypted_password}
+  - {rule: ssm_parameter_exposes_secret, target: aws_ssm_parameter.set_by_hand}
+  - {rule: ssm_parameter_exposes_secret, target: aws_ssm_parameter.secret_address}
+  - {rule: ssm_parameter_exposes_secret, target: aws_ssm_parameter.host}
+  - {rule: credential_in_environment, target: aws_lambda_function.referenced_environment}
+  - {rule: iam_service_wildcard, target: data.aws_iam_policy_document.key}
+  - {rule: skip_final_snapshot, target: aws_db_instance.replica}
+  - {rule: backups_disabled, target: aws_db_instance.replica}
+  - {rule: missing_lifecycle, target: aws_db_instance.replica}

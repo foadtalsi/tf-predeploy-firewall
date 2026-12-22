@@ -107,6 +107,13 @@ from .missing_protection import (
     LoadBalancerForwardsHttpRule,
 )
 from .nonsensitive import NonsensitiveSecretRule
+from .open_access import (
+    AzureDatabaseOpenToInternetRule,
+    AzureOwnerRoleGrantedRule,
+    EcsPrivilegedContainerRule,
+    IamOidcAnyRepositoryRule,
+    LambdaPermissionForAnyoneRule,
+)
 from .predicates import CONFIRM_PREDICATES, VALUE_PREDICATES, known_predicates
 from .remote_module import RemoteModuleDataLossRule, RemoteModuleMadePublicRule
 from .schema_constraints import (
@@ -115,6 +122,7 @@ from .schema_constraints import (
     HallucinatedExportedAttributeRule,
     InvalidAwsEnumOrTypeRule,
 )
+from .ssm_secret import SsmParameterExposesSecretRule
 from .structure_and_security import (
     ApiGatewayNoAuthRule,
     ApiGatewayTimestampRedeployRule,
@@ -461,6 +469,18 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
         return IamServiceWildcardRule()
     if engine == "encryption_not_enabled":
         return EncryptionNotEnabledRule()
+    if engine == "iam_oidc_any_repository":
+        return IamOidcAnyRepositoryRule()
+    if engine == "lambda_permission_for_anyone":
+        return LambdaPermissionForAnyoneRule()
+    if engine == "ecs_privileged_container":
+        return EcsPrivilegedContainerRule()
+    if engine == "azure_database_open_to_internet":
+        return AzureDatabaseOpenToInternetRule()
+    if engine == "azure_owner_role_granted":
+        return AzureOwnerRoleGrantedRule()
+    if engine == "ssm_parameter_exposes_secret":
+        return SsmParameterExposesSecretRule()
     if engine == "remote_module_made_public":
         return RemoteModuleMadePublicRule()
     if engine == "remote_module_data_loss":
@@ -537,6 +557,25 @@ def match_credential_value_pattern(value: str) -> tuple[str, bool]:
             continue
         return spec.label, True
     return "", False
+
+
+def recognized_credential_in_text(text: str) -> RuleSpec | None:
+    """The rule for a credential format that is certain wherever it is written: a key with its
+    issuer's prefix, or a URL with a password. Formats that need the argument's name to mean
+    anything, such as a run of hexadecimal, are left out."""
+    from .declarative import is_placeholder
+
+    for spec in _load_builtin().credential_values:
+        matcher = spec.match
+        assert matcher is not None and matcher.value_re is not None  # filtered at load
+        if (
+            matcher.judge_written_text
+            and len(text) >= matcher.min_length
+            and matcher.value_re.search(text)
+            and not is_placeholder(matcher, text)
+        ):
+            return spec
+    return None
 
 
 def is_secret_like_attr_name(name: str) -> bool:

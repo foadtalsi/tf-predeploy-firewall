@@ -26,13 +26,13 @@ from .policyfile import read_policy_file
 from .unresolved import OPEN_SOURCES, ingress_sources
 
 
-def _value(holder: Resource | NestedBlock, name: str) -> str | None:
+def value(holder: Resource | NestedBlock, name: str) -> str | None:
     """An argument's known value, or None when it is absent or not known."""
     attribute = holder.attributes.get(name)
     return attribute.raw_value if attribute is not None and attribute.is_literal else None
 
 
-def _values(attribute: Attribute | None) -> list[str]:
+def values(attribute: Attribute | None) -> list[str]:
     """Every value a list or single argument is sure to hold."""
     if attribute is None:
         return []
@@ -41,13 +41,13 @@ def _values(attribute: Attribute | None) -> list[str]:
     return list(attribute.certain_elements)
 
 
-def _managed(file_input: FileInput, *types: str) -> Iterator[Resource]:
+def managed(file_input: FileInput, *types: str) -> Iterator[Resource]:
     for resource in file_input.head_resources:
         if resource.kind is Kind.RESOURCE and resource.type in types:
             yield resource
 
 
-def _finding(
+def finding(
     file_input: FileInput,
     resource: Resource,
     line: int,
@@ -78,16 +78,16 @@ class AzureOpenIngressRule:
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         findings: list[Finding] = []
-        for resource in _managed(
+        for resource in managed(
             file_input, "azurerm_network_security_rule", "azurerm_network_security_group"
         ):
             for source, arguments in ingress_sources(resource):
-                opened = [value for value in _values(source) if value in OPEN_SOURCES]
+                opened = [value for value in values(source) if value in OPEN_SOURCES]
                 if not opened:
                     continue
                 severity, ports = _azure_ports(arguments)
                 findings.append(
-                    _finding(
+                    finding(
                         file_input,
                         resource,
                         source.range.start.line,
@@ -107,7 +107,7 @@ def _azure_ports(arguments: dict[str, Attribute]) -> tuple[Severity, str]:
     protocol = arguments.get("protocol")
     if protocol is not None and protocol.is_literal and protocol.raw_value.lower() == "icmp":
         return Severity.LOW, "ICMP only"
-    written = _values(arguments.get("destination_port_range")) + _values(
+    written = values(arguments.get("destination_port_range")) + values(
         arguments.get("destination_port_ranges")
     )
     if not written:
@@ -159,20 +159,20 @@ class AdministratorAccessGrantedRule:
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         findings: list[Finding] = []
-        for resource in _managed(file_input, *_ATTACHED_POLICY_ARGUMENTS):
+        for resource in managed(file_input, *_ATTACHED_POLICY_ARGUMENTS):
             attribute = resource.attributes.get(_ATTACHED_POLICY_ARGUMENTS[resource.type])
             if attribute is None:
                 continue
             # "arn:${data.aws_partition.current.partition}:iam::aws:policy/..." is not known as
             # a whole, but the end of it is written in the file.
-            texts = [*_values(attribute), *("arn:aws" + text for text in attribute.fragments)]
+            texts = [*values(attribute), *("arn:aws" + text for text in attribute.fragments)]
             match = next(
                 (found for text in texts if (found := _ADMINISTRATOR_POLICY_RE.search(text))), None
             )
             if match is None:
                 continue
             findings.append(
-                _finding(
+                finding(
                     file_input,
                     resource,
                     attribute.range.start.line,
@@ -214,7 +214,7 @@ class IamServiceWildcardRule:
                     continue
                 shown = ", ".join(f"{service}:*" for service in dict.fromkeys(granted))
                 findings.append(
-                    _finding(
+                    finding(
                         file_input,
                         resource,
                         line,
@@ -233,17 +233,21 @@ class IamServiceWildcardRule:
 def _allowed(
     file_input: FileInput, resource: Resource
 ) -> Iterator[tuple[int, list[str], list[str]]]:
-    """The line, actions and resources of each Allow statement without a condition."""
+    """The line, actions and resources of each Allow statement without a condition.
+
+    A statement that names a principal belongs to the policy of one resource, where Resource "*"
+    means that resource: `kms:*` for the account is the key policy AWS recommends.
+    """
     if resource.type == "aws_iam_policy_document":
         for block in resource.blocks:
-            if block.type != "statement" or _value(block, "effect") == "Deny":
+            if block.type != "statement" or value(block, "effect") == "Deny":
                 continue
-            if any(child.type == "condition" for child in block.blocks):
+            if any(child.type in ("condition", "principals") for child in block.blocks):
                 continue
             yield (
                 block.range.start.line,
-                _values(block.attributes.get("actions")),
-                _values(block.attributes.get("resources")),
+                values(block.attributes.get("actions")),
+                values(block.attributes.get("resources")),
             )
         return
     holders: list[Resource | NestedBlock] = [resource, *resource.blocks]
@@ -260,12 +264,14 @@ def _allowed(
                     yield attribute.range.start.line, *_granted(statement)
             policy_file = read_policy_file(file_input, attribute)
             written = policy_file[1] if policy_file is not None else attribute.raw_value
-            for statement_json in _json_statements(written):
-                if statement_json.get("Effect") == "Allow" and "Condition" not in statement_json:
+            for statement_json in json_statements(written):
+                if statement_json.get("Effect") == "Allow" and not (
+                    {"Condition", "Principal"} & statement_json.keys()
+                ):
                     yield (
                         attribute.range.start.line,
-                        _as_list(statement_json.get("Action")),
-                        _as_list(statement_json.get("Resource")),
+                        as_list(statement_json.get("Action")),
+                        as_list(statement_json.get("Resource")),
                     )
 
 
@@ -274,19 +280,21 @@ def _statement_objects(attribute: Attribute) -> Iterator[NestedBlock]:
     for document in attribute.objects:
         statements = document.attributes.get("Statement")
         for statement in statements.objects if statements is not None else []:
-            if _value(statement, "Effect") == "Allow" and "Condition" not in statement.attributes:
+            if value(statement, "Effect") == "Allow" and not (
+                {"Condition", "Principal"} & statement.attributes.keys()
+            ):
                 yield statement
 
 
 def _granted(statement: NestedBlock) -> tuple[list[str], list[str]]:
     """The actions and resources of a statement."""
     return (
-        _values(statement.attributes.get("Action")),
-        _values(statement.attributes.get("Resource")),
+        values(statement.attributes.get("Action")),
+        values(statement.attributes.get("Resource")),
     )
 
 
-def _json_statements(text: str) -> list[dict[str, object]]:
+def json_statements(text: str) -> list[dict[str, object]]:
     try:
         document = json.loads(text)
     except (ValueError, RecursionError):
@@ -299,7 +307,7 @@ def _json_statements(text: str) -> list[dict[str, object]]:
     return [statement for statement in statements if isinstance(statement, dict)]
 
 
-def _as_list(value: object) -> list[str]:
+def as_list(value: object) -> list[str]:
     return [str(element) for element in value] if isinstance(value, list) else [str(value or "")]
 
 
@@ -325,11 +333,11 @@ class EncryptionNotEnabledRule:
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         encrypts_volumes_by_default = any(
             resource.type == "aws_ebs_encryption_by_default"
-            and _value(resource, "enabled") != "false"
+            and value(resource, "enabled") != "false"
             for resource in file_input.module_resources or file_input.head_resources
         )
         findings: list[Finding] = []
-        for resource in _managed(file_input, *_ENCRYPTION_ARGUMENTS):
+        for resource in managed(file_input, *_ENCRYPTION_ARGUMENTS):
             argument = _ENCRYPTION_ARGUMENTS[resource.type]
             if argument in resource.attributes:
                 continue  # Written: encryption_at_rest_disabled judges the value.
@@ -337,14 +345,14 @@ class EncryptionNotEnabledRule:
                 continue
             if resource.type == "aws_ebs_volume" and encrypts_volumes_by_default:
                 continue
-            if _value(resource, "engine") == "valkey":
+            if value(resource, "engine") == "valkey":
                 continue  # Encrypted at rest by default.
             findings.append(
                 self._report(file_input, resource, resource.def_range.start.line, argument)
             )
         if encrypts_volumes_by_default:
             return findings
-        for resource in _managed(file_input, "aws_instance"):
+        for resource in managed(file_input, "aws_instance"):
             for block in resource.blocks:
                 if block.type not in _VOLUME_BLOCKS or "encrypted" in block.attributes:
                     continue
@@ -361,7 +369,7 @@ class EncryptionNotEnabledRule:
     @staticmethod
     def _report(file_input: FileInput, resource: Resource, line: int, argument: str) -> Finding:
         name = argument.rpartition(".")[2]
-        return _finding(
+        return finding(
             file_input,
             resource,
             line,
@@ -389,17 +397,17 @@ class ImdsV1ByDefaultRule:
         )
         if required_by_default:
             return findings
-        for resource in _managed(file_input, "aws_instance", "aws_launch_template"):
+        for resource in managed(file_input, "aws_instance", "aws_launch_template"):
             if "launch_template" in {block.type for block in resource.blocks}:
                 continue
             options = [block for block in resource.blocks if block.type == "metadata_options"]
             if any(
-                "http_tokens" in block.attributes or _value(block, "http_endpoint") == "disabled"
+                "http_tokens" in block.attributes or value(block, "http_endpoint") == "disabled"
                 for block in options
             ):
                 continue  # Written: imds_v1_allowed judges the value.
             findings.append(
-                _finding(
+                finding(
                     file_input,
                     resource,
                     resource.def_range.start.line,
@@ -420,11 +428,11 @@ class KmsKeyRotationNotEnabledRule:
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         findings: list[Finding] = []
-        for resource in _managed(file_input, "aws_kms_key"):
+        for resource in managed(file_input, "aws_kms_key"):
             if "enable_key_rotation" in resource.attributes:
                 continue  # Written: kms_key_rotation_disabled judges the value.
             if any(
-                name in resource.attributes and _value(resource, name) != default
+                name in resource.attributes and value(resource, name) != default
                 for name, default in (
                     ("customer_master_key_spec", "SYMMETRIC_DEFAULT"),
                     ("key_usage", "ENCRYPT_DECRYPT"),
@@ -434,7 +442,7 @@ class KmsKeyRotationNotEnabledRule:
             if "custom_key_store_id" in resource.attributes:
                 continue
             findings.append(
-                _finding(
+                finding(
                     file_input,
                     resource,
                     resource.def_range.start.line,
@@ -454,7 +462,7 @@ class EksPublicEndpointByDefaultRule:
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         findings: list[Finding] = []
-        for resource in _managed(file_input, "aws_eks_cluster"):
+        for resource in managed(file_input, "aws_eks_cluster"):
             for block in resource.blocks:
                 if block.type != "vpc_config":
                     continue
@@ -464,7 +472,7 @@ class EksPublicEndpointByDefaultRule:
                 if "public_access_cidrs" in block.attributes:
                     continue  # Written: eks_public_endpoint_open judges the value.
                 findings.append(
-                    _finding(
+                    finding(
                         file_input,
                         resource,
                         block.range.start.line,
@@ -493,12 +501,12 @@ class LoadBalancerForwardsHttpRule:
             for resource in file_input.module_resources or file_input.head_resources
             if resource.kind is Kind.RESOURCE
             and resource.type in ("aws_lb", "aws_alb")
-            and _value(resource, "load_balancer_type") in (None, "application")
-            and ("internal" not in resource.attributes or _value(resource, "internal") == "false")
+            and value(resource, "load_balancer_type") in (None, "application")
+            and ("internal" not in resource.attributes or value(resource, "internal") == "false")
         }
-        for resource in _managed(file_input, "aws_lb_listener", "aws_alb_listener"):
+        for resource in managed(file_input, "aws_lb_listener", "aws_alb_listener"):
             protocol = resource.attributes.get("protocol")
-            if protocol is None or _value(resource, "protocol") != "HTTP":
+            if protocol is None or value(resource, "protocol") != "HTTP":
                 continue
             balancer = resource.attributes.get("load_balancer_arn")
             if balancer is None:
@@ -508,13 +516,13 @@ class LoadBalancerForwardsHttpRule:
             if reference is None or reference.group(1) not in public_names:
                 continue
             forwards = any(
-                block.type == "default_action" and _value(block, "type") == "forward"
+                block.type == "default_action" and value(block, "type") == "forward"
                 for block in resource.blocks
             )
             if not forwards:
                 continue
             findings.append(
-                _finding(
+                finding(
                     file_input,
                     resource,
                     protocol.range.start.line,

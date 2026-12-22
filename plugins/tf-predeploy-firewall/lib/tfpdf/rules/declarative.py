@@ -109,7 +109,7 @@ class DeclarativeRule:
                 continue
             effective_name = location.name
             if (
-                spec.id == "hardcoded_credential"
+                spec.id in ("hardcoded_credential", "credential_in_environment")
                 and location.block is not None
                 and location.name in ("value", "val", "secret_value")
                 and resource.type != "helm_release"
@@ -300,11 +300,24 @@ def matches_resource(m: Match, res: Resource) -> bool:
         return False
     if not _literals_match(m.only_when_attribute_matches, res.attributes):
         return False
+    if any(is_certainly_set(res.attributes.get(name)) for name in m.skip_when_attribute_set):
+        return False
     for name, value in m.skip_when_attribute_equals.items():
         attribute = res.attributes.get(name)
         if attribute is not None and attribute.is_literal and attribute.raw_value == value:
             return False
     return True
+
+
+def is_certainly_set(attribute: Attribute | None) -> bool:
+    """Whether an argument has a value: one that is written, or one another resource or module
+    gives. A variable, or anything computed from one, may be null."""
+    if attribute is None:
+        return False
+    if attribute.is_literal:
+        return attribute.raw_value != ""
+    roots = set(attribute.reference_roots)
+    return bool(roots) and not roots & {"var", "local", "each"}
 
 
 def judged_forms(m: Match, attribute: Attribute) -> list[Attribute]:
@@ -360,7 +373,7 @@ def contains_value(attribute: Attribute, wanted: str) -> bool:
 _PLACEHOLDER_WINDOW = 64
 
 
-def _is_placeholder(m: Match, value: str) -> bool:
+def is_placeholder(m: Match, value: str) -> bool:
     """Whether the value was written to be replaced. In a text of several lines, only the matched
     line and what follows it closely are read: a script that says "example" in a comment can still
     hold a real key."""
@@ -393,7 +406,7 @@ def matches_attr(m: Match, name: str, attribute: Attribute) -> tuple[float, bool
     # substring.
     if m.value_not_public and is_public_by_shape(attribute.raw_value):
         return 0.0, False
-    if m.value_not_placeholder and _is_placeholder(m, attribute.raw_value):
+    if m.value_not_placeholder and is_placeholder(m, attribute.raw_value):
         return 0.0, False
     if m.value_not_one_of and attribute.raw_value in m.value_not_one_of:
         return 0.0, False

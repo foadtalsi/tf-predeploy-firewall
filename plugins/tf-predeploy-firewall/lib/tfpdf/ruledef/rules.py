@@ -36,6 +36,10 @@ SECRET_REFERENCE_BLOCKS = [
     "secret",
 ]
 
+# What makes a database a replica of another. AWS takes no final snapshot of a read replica, and
+# its data is in the database it follows.
+REPLICA_ARGUMENTS = ["replicate_source_db", "replication_source_identifier"]
+
 # The kinds of block the credential rules read. Provider configuration blocks are among
 # them because static keys written there are a leak like any other; no other built-in
 # rule looks at a provider block.
@@ -371,6 +375,31 @@ RULES: list[Rule] = [
         match=credential_value_match(
             attr_name_matches=SECRET_LIKE_NAMES,
             predicate="looks_like_secret",
+        ),
+    ),
+    # PG_PASS and JWT_SIGNING_KEY name a credential in ways no provider argument does. Capitals are
+    # how environment variables are written, and what keeps `encryption_key`, a KMS key's ARN on
+    # many AWS resources, out. Last in the group, so a recognized format is named first.
+    Rule(
+        id="credential_in_environment",
+        category="tutorial_pattern",
+        severity="high",
+        maturity="experimental",
+        group="credential_value",
+        message="{location}{attr_q} gives an environment variable named like a credential a value written in the source{via} — read it from a secret manager when the program starts",
+        match=Match(
+            scope="any_attribute",
+            kinds=CREDENTIAL_KINDS,
+            attr_name_matches=(
+                "^(?:[A-Z0-9]+_)*(?:PASS|PGPASS|JWT_SIGNING|SIGNING_KEY|JWT_KEY|ENCRYPTION_KEY"
+                "|SESSION_KEY|MASTER_KEY)$"
+            ),
+            literal=True,
+            value_not_one_of=["", "true", "false"],
+            min_length=6,
+            value_not_public=True,
+            value_not_placeholder=True,
+            predicate="could_be_a_secret",
         ),
     ),
     # ---------------------------------------------------------------------
@@ -1273,6 +1302,7 @@ RULES: list[Rule] = [
                 "aws_neptune_cluster",
                 "aws_redshift_cluster",
             ],
+            skip_when_attribute_set=REPLICA_ARGUMENTS,
             attr_names=["skip_final_snapshot"],
             literal=True,
             value_matches="^true$",
@@ -1821,6 +1851,7 @@ RULES: list[Rule] = [
         match=Match(
             scope="attribute",
             resource_types=["aws_db_instance", "aws_rds_cluster"],
+            skip_when_attribute_set=REPLICA_ARGUMENTS,
             attr_names=["backup_retention_period"],
             literal=True,
             value_matches="^0$",
@@ -2182,6 +2213,69 @@ RULES: list[Rule] = [
         severity="high",
         engine="module_call_mismatch",
         maturity="experimental",
+    ),
+    # Access that works, applies without an error and answers strangers.
+    Rule(
+        id="iam_oidc_any_repository",
+        category="permissive_iam",
+        severity="high",
+        engine="iam_oidc_any_repository",
+        maturity="experimental",
+    ),
+    Rule(
+        id="lambda_permission_for_anyone",
+        category="public_exposure",
+        severity="high",
+        engine="lambda_permission_for_anyone",
+        maturity="experimental",
+    ),
+    Rule(
+        id="ecs_privileged_container",
+        category="permissive_iam",
+        severity="high",
+        engine="ecs_privileged_container",
+        maturity="experimental",
+    ),
+    Rule(
+        id="azure_database_open_to_internet",
+        category="public_exposure",
+        severity="high",
+        engine="azure_database_open_to_internet",
+        maturity="experimental",
+    ),
+    Rule(
+        id="azure_owner_role_granted",
+        category="permissive_iam",
+        severity="high",
+        engine="azure_owner_role_granted",
+        maturity="experimental",
+    ),
+    Rule(
+        id="ssm_parameter_exposes_secret",
+        category="tutorial_pattern",
+        severity="high",
+        engine="ssm_parameter_exposes_secret",
+        maturity="experimental",
+    ),
+    Rule(
+        id="image_or_snapshot_shared_with_everyone",
+        category="public_exposure",
+        severity="high",
+        maturity="experimental",
+        message='{attr} includes "all" on {resource} — every AWS account can copy it and read what is on its disk, credentials included; list the accounts that need it',
+        match=Match(
+            scope="attribute",
+            resource_types=[
+                "aws_ami_launch_permission",
+                "aws_db_snapshot",
+                "aws_db_snapshot_copy",
+                "aws_db_cluster_snapshot",
+                "aws_rds_cluster_snapshot_copy",
+            ],
+            attr_names=["group", "shared_accounts"],
+            literal=True,
+            value_matches="(^|,)all(,|$)",
+        ),
     ),
     # A registry or Git module's files are not in the repository: only what is passed to it can
     # be judged. A local module's resources are judged themselves, with their callers' values.
@@ -2762,6 +2856,15 @@ DOCS: list[CategoryDoc] = [
             '  StringEquals = { "aws:PrincipalOrgID" = "o-example" }\n'
             "}\n"
             "```\n"
+            "\n"
+            "A role that GitHub Actions assumes needs a condition on\n"
+            "`token.actions.githubusercontent.com:sub` naming the owner and the repository:\n"
+            "`repo:acme/infrastructure:*`. Checking the audience alone, or accepting\n"
+            "`repo:*`, lets a workflow in anyone's repository assume it.\n"
+            "\n"
+            "On Azure, grant the role the work needs on the resource group it works in.\n"
+            "`Owner` and `User Access Administrator` on a subscription let their holder\n"
+            "grant every other role.\n"
             "\n"
             "On Google Cloud, replace `roles/owner` and `roles/editor` with the predefined\n"
             "roles the member needs, and keep `enable_legacy_abac` off: RBAC is what\n"

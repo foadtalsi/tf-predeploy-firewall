@@ -7,8 +7,10 @@ import re
 from .. import cloudname
 from ..parser import Attribute, Kind, Resource
 from ..report.finding import Category, Finding, Fix, Severity
+from ..ruledef.rules import REPLICA_ARGUMENTS
 from ..schema import KnowledgeBase
 from .base import FileInput
+from .declarative import is_certainly_set
 from .fix import as_fix, insert_into_block, replace_attr_line
 
 
@@ -155,6 +157,9 @@ def recoverable_without_prevent_destroy(resource: Resource, file_input: FileInpu
         # AWS schedules a key's deletion 7 to 30 days ahead and it can be cancelled until then.
         # A written deletion_window_in_days shows that window was chosen.
         return "deletion_window_in_days" in resource.attributes
+    if any(is_certainly_set(resource.attributes.get(name)) for name in REPLICA_ARGUMENTS):
+        # A read replica holds a copy. The data is in the database it follows.
+        return True
     if resource.type in _FINAL_SNAPSHOT_TYPES:
         protected = any(
             _literal(resource.attributes.get(name)) == "true"

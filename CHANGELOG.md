@@ -30,16 +30,19 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 ### Added
 
-- 21 experimental rules, which report and never block:
+- 29 experimental rules, which report and never block:
   - secrets: `credential_value_vendor_token` (Stripe, Slack, Google, GitLab),
-    `credential_value_connection_url`, `credential_value_in_script`;
+    `credential_value_connection_url`, `credential_value_in_script`, `credential_in_environment`
+    (`PG_PASS`, `JWT_SIGNING`), `ssm_parameter_exposes_secret`;
   - data loss: `stateful_resource_destroyed`, for a stateful resource that is removed, renamed
     without a `moved` block, or changed from `count` to `for_each`;
   - protections left off: `encryption_not_enabled`, `imds_v1_by_default`,
     `kms_key_rotation_not_enabled`, `eks_public_endpoint_by_default`,
     `lb_listener_forwards_http`;
   - access: `azure_nsg_open_to_internet`, `administrator_access_granted`,
-    `iam_service_wildcard`;
+    `iam_service_wildcard`, `iam_oidc_any_repository` (a role any GitHub repository can assume),
+    `lambda_permission_for_anyone`, `image_or_snapshot_shared_with_everyone`,
+    `ecs_privileged_container`, `azure_database_open_to_internet`, `azure_owner_role_granted`;
   - what `terraform validate` refuses: `missing_required_argument`, `read_only_attribute_set`,
     `unknown_block`, `invalid_argument_type`, `duplicate_declaration`, `undeclared_reference`,
     `module_call_mismatch`;
@@ -53,6 +56,9 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 - `unresolved_guard_value` covers the sources of firewall rules, and says when one of the
   possible values is the whole internet.
 - Values are followed through nested local modules, up to five levels.
+- A key with a recognized format, or a URL with a password, is reported in a local, a variable
+  default or an output even when no resource of the file reads it. The access key and private key
+  rules are stable, so they block there too.
 - IAM policies kept in a local, whole or in part, are read by every policy rule.
 - IAM policies loaded with `file()` or `templatefile()` from the repository are read.
 - The built-in packs describe 20 more resource types (AWS 53, Azure 43, Google Cloud 46), and
@@ -91,6 +97,11 @@ release; see the [usage guide](docs/usage.md) for current behavior.
   against the newest schema.
 - `deprecated_attribute` no longer reports an argument that is only deprecated in a later version
   than the one the module accepts, such as `vpc = true` on `aws_eip` under `~> 4.60`.
+- A read replica of a database is no longer reported for its final snapshot, backups, storage
+  encryption or `prevent_destroy`: its data and its encryption are those of the source.
+- `iam_service_wildcard` no longer reports a statement that names a principal, such as `kms:*` in a
+  key policy, where Resource "*" means that key.
+- A custom rule pack in YAML can use `judge_written_text`, which was ignored.
 - `conflicting_arguments` no longer counts an argument that can be null (8 to 0).
 - `credential_value_hex` no longer reports commit hashes and digests stored under those names.
 - `nonsensitive_on_secret` no longer reports a test for an empty secret, nor a parameter that AWS

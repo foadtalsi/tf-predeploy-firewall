@@ -462,3 +462,149 @@ resource "aws_iam_policy" "loop" {
 }
 """
     assert "iam_wildcard" not in _rules(_scan(kb, tmp_path, {"main.tf": source}))
+
+
+# --- access open to strangers ---------------------------------------------
+
+GITHUB_SUBJECT = "token.actions.githubusercontent.com:sub"
+GITHUB_AUDIENCE = "token.actions.githubusercontent.com:aud"
+
+
+@pytest.mark.parametrize(
+    ("condition", "reported"),
+    [
+        (f'StringLike = {{ "{GITHUB_SUBJECT}" = "repo:*" }}', True),
+        (f'StringLike = {{ "{GITHUB_SUBJECT}" = ["repo:acme/app:*", "*"] }}', True),
+        (f'StringLike = {{ "{GITHUB_SUBJECT}" = "repo:acme*/app:*" }}', True),
+        (f'StringEquals = {{ "{GITHUB_AUDIENCE}" = "sts.amazonaws.com" }}', True),
+        (f'StringLike = {{ "{GITHUB_SUBJECT}" = "repo:acme/*" }}', False),
+        # StringEquals takes the star literally, so this admits nobody.
+        (f'StringEquals = {{ "{GITHUB_SUBJECT}" = "repo:*" }}', False),
+        (f'StringLike = {{ "{GITHUB_SUBJECT}" = var.subject }}', False),
+        ('StringLike = { "${var.issuer}:sub" = "repo:acme/*" }', False),
+        ('StringEquals = { "gitlab.com:aud" = "https://gitlab.com" }', False),
+    ],
+)
+def test_a_github_trust_open_to_any_repository(
+    kb: KnowledgeBase, tmp_path: Path, condition: str, reported: bool
+) -> None:
+    statement = f"""{{
+    Effect    = "Allow"
+    Action    = "sts:AssumeRoleWithWebIdentity"
+    Principal = {{ Federated = "arn:aws:iam::493827165034:oidc-provider/x" }}
+    Condition = {{ {condition} }}
+  }}"""
+    variables = 'variable "subject" {}\nvariable "issuer" {}\n'
+    in_place = f"""{variables}resource "aws_iam_role" "deploy" {{
+  assume_role_policy = jsonencode({{ Statement = [{statement}] }})
+}}
+"""
+    in_a_local = f"""{variables}locals {{
+  trust = {{ Statement = [{statement}] }}
+}}
+resource "aws_iam_role" "deploy" {{
+  assume_role_policy = jsonencode(local.trust)
+}}
+"""
+    for source in (in_place, in_a_local):
+        rules = _rules(_scan(kb, tmp_path, {"main.tf": source}))
+        assert ("iam_oidc_any_repository" in rules) is reported
+
+
+def test_a_github_trust_written_as_json_is_read(kb: KnowledgeBase, tmp_path: Path) -> None:
+    source = """resource "aws_iam_role" "deploy" {
+  assume_role_policy = <<-EOT
+    {"Statement": [{"Effect": "Allow", "Action": "sts:AssumeRoleWithWebIdentity",
+      "Principal": {"Federated": "arn:aws:iam::493827165034:oidc-provider/x"},
+      "Condition": {"StringLike": {"token.actions.githubusercontent.com:sub": "repo:*"}}}]}
+  EOT
+}
+"""
+    assert "iam_oidc_any_repository" in _rules(_scan(kb, tmp_path, {"main.tf": source}))
+
+
+@pytest.mark.parametrize(
+    ("scope", "reported"),
+    [
+        ('"/subscriptions/${data.azurerm_client_config.current.subscription_id}"', True),
+        ("local.subscription", True),
+        ('"/providers/Microsoft.Management/managementGroups/platform"', True),
+        ('"/subscriptions/${var.subscription}/resourceGroups/app"', False),
+        ("var.scope", False),
+    ],
+)
+def test_an_azure_owner_of_a_whole_subscription(
+    kb: KnowledgeBase, tmp_path: Path, scope: str, reported: bool
+) -> None:
+    source = f"""locals {{
+  subscription = data.azurerm_subscription.current.id
+}}
+resource "azurerm_role_assignment" "owner" {{
+  scope                = {scope}
+  role_definition_name = "Owner"
+  principal_id         = "x"
+}}
+"""
+    rules = _rules(_scan(kb, tmp_path, {"main.tf": source}))
+    assert ("azure_owner_role_granted" in rules) is reported
+
+
+# --- secrets no resource reads --------------------------------------------
+
+
+def test_a_recognized_secret_is_found_wherever_it_is_kept(
+    kb: KnowledgeBase, tmp_path: Path
+) -> None:
+    source = """locals {
+  services = {
+    orders = ["postgres://app:Winter-Harbor-2291@${var.host}/orders"]
+  }
+  template = "postgres://app:${var.word}@db.internal/orders"
+  local_db = "postgres://app:Winter-Harbor-2291@localhost/orders"
+  document = "postgres://app:changeme@db.internal/orders"
+}
+
+variable "queue" {
+  default = "amqps://app:Winter-Harbor-2291@mq.internal:5671"
+}
+"""
+    findings = _scan(kb, tmp_path, {"main.tf": source})
+    urls = [f.resource for f in findings if f.rule_name == "credential_value_connection_url"]
+    assert sorted(urls) == ["local.services", "variable.queue"]
+
+
+def test_a_secret_in_a_local_is_reported_once(kb: KnowledgeBase, tmp_path: Path) -> None:
+    source = """locals {
+  url = "postgres://app:Winter-Harbor-2291@db.internal/orders"
+}
+
+resource "aws_lambda_function" "orders" {
+  environment {
+    variables = { DATABASE = local.url }
+  }
+}
+"""
+    findings = _scan(kb, tmp_path, {"main.tf": source})
+    assert [f.rule_name for f in findings].count("credential_value_connection_url") == 1
+
+
+@pytest.mark.parametrize(
+    ("name", "reported"),
+    [
+        ('"/${var.environment}/db/password"', True),
+        ('"/prod/db/ApiKey"', True),
+        ('"/prod/db/password_length"', False),
+        ("var.name", False),
+    ],
+)
+def test_a_parameter_is_a_secret_by_its_name(
+    kb: KnowledgeBase, tmp_path: Path, name: str, reported: bool
+) -> None:
+    source = f"""resource "aws_ssm_parameter" "stored" {{
+  name  = {name}
+  type  = "String"
+  value = var.stored
+}}
+"""
+    rules = _rules(_scan(kb, tmp_path, {"main.tf": source}))
+    assert ("ssm_parameter_exposes_secret" in rules) is reported

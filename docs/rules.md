@@ -497,6 +497,15 @@ Condition = {
 }
 ```
 
+A role that GitHub Actions assumes needs a condition on
+`token.actions.githubusercontent.com:sub` naming the owner and the repository:
+`repo:acme/infrastructure:*`. Checking the audience alone, or accepting
+`repo:*`, lets a workflow in anyone's repository assume it.
+
+On Azure, grant the role the work needs on the resource group it works in.
+`Owner` and `User Access Administrator` on a subscription let their holder
+grant every other role.
+
 On Google Cloud, replace `roles/owner` and `roles/editor` with the predefined
 roles the member needs, and keep `enable_legacy_abac` off: RBAC is what
 authorizes requests in a current GKE cluster.

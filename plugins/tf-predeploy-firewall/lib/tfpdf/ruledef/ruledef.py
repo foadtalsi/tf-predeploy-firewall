@@ -91,6 +91,10 @@ class Match:
     #: Skips a resource when any of these top-level attributes is set to exactly this literal
     #: value, such as `type = "egress"` on a security group rule.
     skip_when_attribute_equals: dict[str, str] = field(default_factory=dict)
+    #: Skips a resource when any of these top-level arguments certainly has a value, whatever it
+    #: is, such as `replicate_source_db` on a database that is a replica. One that may be null,
+    #: because a variable sets it, does not count.
+    skip_when_attribute_set: list[str] = field(default_factory=list)
     #: Skips a nested attribute when a block enclosing it has one of these attributes set to
     #: exactly this literal value, such as `effect = "Deny"` on a policy statement.
     skip_when_block_attribute_equals: dict[str, str] = field(default_factory=dict)
@@ -467,6 +471,7 @@ def _match_from_dict(d: dict[str, Any]) -> Match:
             str(name): str(value)
             for name, value in (d.get("skip_when_attribute_equals") or {}).items()
         },
+        skip_when_attribute_set=_as_str_list(d.get("skip_when_attribute_set")),
         skip_when_block_attribute_equals={
             str(name): str(value)
             for name, value in (d.get("skip_when_block_attribute_equals") or {}).items()
@@ -494,6 +499,7 @@ def _match_from_dict(d: dict[str, Any]) -> Match:
         value_not_one_of=_as_str_list(d.get("value_not_one_of")),
         value_not_public=bool(d.get("value_not_public", False)),
         value_not_placeholder=bool(d.get("value_not_placeholder", False)),
+        judge_written_text=bool(d.get("judge_written_text", False)),
         name_matches=str(d.get("name_matches", "")),
         confirm=str(d.get("confirm", "")),
         predicate=str(d.get("predicate", "")),
