@@ -24,8 +24,8 @@ precision ≥ 95% and recall ≥ 90%.
 | `credential_value_aws_secret_key` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `credential_value_hex` | stable | 2 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
 | `credential_value_entropy` | stable | 1 | 5 | 7 | 5 | 0 | 0 | 100% | 100% |
-| `open_cidr` | stable | 3 | 6 | 10 | 6 | 0 | 0 | 100% | 100% |
-| `open_cidr_in_block` | stable | 3 | 9 | 8 | 9 | 0 | 0 | 100% | 100% |
+| `open_cidr` | stable | 3 | 6 | 11 | 6 | 0 | 0 | 100% | 100% |
+| `open_cidr_in_block` | stable | 3 | 9 | 10 | 9 | 0 | 0 | 100% | 100% |
 | `placeholder_resource_name` | stable | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
 | `placeholder_attribute_value` | stable | 1 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
 | `unknown_attribute` | stable | 3 | 17 | 13 | 17 | 0 | 0 | 100% | 100% |
@@ -77,7 +77,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `unsupported_resource_association` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `s3_replication_missing_kms_criteria` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `waf_cw_logging_missing_resource_policy` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `unknown_count_expression` | stable | 1 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
+| `unknown_count_expression` | stable | 1 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
 | `one_on_for_each_map_without_distinct` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `hallucinated_iam_condition_or_sso_lockout` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `rds_static_parameter_applied_immediately` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -123,7 +123,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `weak_tls_policy` | stable | 1 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
 | `audit_logging_disabled` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `skip_final_snapshot` | stable | 2 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
-| `iam_wildcard` | stable | 3 | 12 | 11 | 12 | 0 | 0 | 100% | 100% |
+| `iam_wildcard` | stable | 3 | 15 | 13 | 15 | 0 | 0 | 100% | 100% |
 | `iam_document_wildcard_action` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `iam_document_wildcard_principal` | stable | 1 | 5 | 6 | 5 | 0 | 0 | 100% | 100% |
 | `s3_force_destroy` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -187,7 +187,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `remote_module_made_public` | experimental | 1 | 3 | 2 | 3 | 0 | 0 | 100% | 100% |
 | `remote_module_data_loss` | experimental | 1 | 3 | 3 | 3 | 0 | 0 | 100% | 100% |
 
-All rules: 767 positives, 568 near misses, 767 true positives, 0 false positives, 0 false negatives.
+All rules: 769 positives, 574 near misses, 769 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 

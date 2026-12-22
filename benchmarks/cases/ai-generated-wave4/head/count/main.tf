@@ -75,14 +75,15 @@ resource "aws_eip" "count_ok_3" {
   domain = "vpc"
 }
 
-resource "aws_subnet" "length_bad" {
+resource "aws_subnet" "length_conditional" {
   count      = var.create ? 0 : 2
   vpc_id     = aws_vpc.main.id
   cidr_block = "10.0.9.0/24"
 }
 
-resource "aws_eip" "count_bad_6" {
-  count  = length(aws_subnet.length_bad) > 0 ? 1 : 0
+# The number of instances is known while planning, even when it depends on a condition.
+resource "aws_eip" "count_ok_5" {
+  count  = length(aws_subnet.length_conditional) > 0 ? 1 : 0
   domain = "vpc"
 }
 

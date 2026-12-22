@@ -13,6 +13,7 @@ from ..parser import Attribute, NestedBlock, Resource
 from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
 from .base import FileInput
+from .localtext import module_sources, with_locals_written_out, without_comments, written_locals
 from .policyfile import read_policy_file
 
 #: The attributes whose value is an IAM policy document.
@@ -279,6 +280,7 @@ class IAMWildcardRule:
         from .declarative import nested_blocks_with_enclosing
 
         findings: list[Finding] = []
+        locals_by_name = written_locals(module_sources(file_input))
         for resource in file_input.head_resources:
             # Sorted, not raw dict order: findings are compared against a golden
             # file, and source order would make that file rewrite itself when
@@ -300,7 +302,11 @@ class IAMWildcardRule:
                 )
                 if not body:
                     continue
-                findings.extend(_check_policy_body(file_input.path, resource, attribute, body))
+                findings.extend(
+                    _check_policy_with_locals(
+                        file_input.path, resource, attribute, body, locals_by_name
+                    )
+                )
                 policy_file = read_policy_file(file_input, attribute)
                 if policy_file is not None:
                     findings.extend(
@@ -317,6 +323,31 @@ def _check_policy_file(
     for finding in findings:
         finding.line = attribute.range.start.line
         finding.message += f" (in {written_path})"
+    return findings
+
+
+def _check_policy_with_locals(
+    path: str,
+    resource: Resource,
+    attribute: Attribute,
+    body: str,
+    locals_by_name: dict[str, str],
+) -> list[Finding]:
+    """Judge a policy with its locals written out: `jsonencode(local.document)` grants what the
+    document says. What is only visible through a local is reported on the argument that uses it.
+    """
+    as_written = _check_policy_body(path, resource, attribute, body)
+    written_out = with_locals_written_out(body, locals_by_name)
+    if written_out == body:
+        return as_written
+    line_by_message = {finding.message: finding.line for finding in as_written}
+    findings = _check_policy_body(path, resource, attribute, written_out)
+    for finding in findings:
+        if finding.message in line_by_message:
+            finding.line = line_by_message[finding.message]
+        else:
+            finding.line = attribute.range.start.line
+            finding.message += " (through a local)"
     return findings
 
 
@@ -399,48 +430,6 @@ def _check_policy_body(
     return [finding for finding in (action_finding, principal_finding) if finding is not None]
 
 
-def _strip_hcl_comments(body: str) -> str:
-    """Replace HCL comments (`#`, `//`, `/* ... */`) outside quoted strings with spaces,
-    preserving newlines so line-offset calculations remain exact."""
-    out: list[str] = []
-    i = 0
-    n = len(body)
-    in_string = False
-    while i < n:
-        ch = body[i]
-        if in_string:
-            out.append(ch)
-            if ch == "\\" and i + 1 < n:
-                out.append(body[i + 1])
-                i += 2
-                continue
-            if ch == '"':
-                in_string = False
-            i += 1
-            continue
-        if ch == '"':
-            in_string = True
-            out.append(ch)
-            i += 1
-        elif ch == "#" or (ch == "/" and i + 1 < n and body[i + 1] == "/"):
-            while i < n and body[i] != "\n":
-                out.append(" ")
-                i += 1
-        elif ch == "/" and i + 1 < n and body[i + 1] == "*":
-            out.append("  ")
-            i += 2
-            while i < n and not (body[i] == "*" and i + 1 < n and body[i + 1] == "/"):
-                out.append("\n" if body[i] == "\n" else " ")
-                i += 1
-            if i + 1 < n:
-                out.append("  ")
-                i += 2
-        else:
-            out.append(ch)
-            i += 1
-    return "".join(out)
-
-
 def _check_policy_text(
     path: str, resource: Resource, attribute: Attribute, body: str
 ) -> list[Finding]:
@@ -449,7 +438,7 @@ def _check_policy_text(
     Comments are stripped before scanning so `# Action = "*"` never causes a false positive.
     Each wildcard is judged within the statement holding it, found by its braces: a Deny or a
     Condition there clears it, and one in another statement does not."""
-    body = _strip_hcl_comments(body)
+    body = without_comments(body)
     findings: list[Finding] = []
 
     for pattern, not_action in ((_WILDCARD_ACTION_RE, False), (_NOT_ACTION_RE, True)):

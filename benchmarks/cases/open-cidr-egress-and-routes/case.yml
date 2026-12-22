@@ -8,3 +8,6 @@ must_not_report:
   - {rule: open_cidr_in_block, target: aws_route_table.public}
   - {rule: open_cidr, target: module.app_security_group}
   - {rule: open_cidr, target: module.network}
+  - {rule: open_cidr, target: aws_network_acl_rule.deny_all}
+  - {rule: open_cidr_in_block, target: aws_network_acl.closed}
+  - {rule: open_cidr_in_block, target: aws_default_network_acl.as_created}

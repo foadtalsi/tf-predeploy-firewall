@@ -13,6 +13,7 @@ from ..parser import Attribute, Kind, Resource
 from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
 from .base import FileInput
+from .guards import conditions_of_reads
 
 # --- Helpers --------------------------------------------------------------
 
@@ -526,7 +527,9 @@ class UnsafeZeroIndexOnConditionalRule:
                     _argument_text(file_input.head_source, enclosing_res, line) or lines[line - 1],
                     target_cond,
                     local_texts,
+                    conditions_of_reads(file_input.head_source, file_input.path, addr, line),
                 )
+                or _repeats_over(file_input.head_source, enclosing_res, addr)
             ):
                 continue
             line_text = lines[line - 1]
@@ -647,20 +650,49 @@ def _argument_text(source: bytes, res: Resource, line: int) -> str:
     return ""
 
 
+def _repeats_over(source: bytes, res: Resource, addr: str) -> bool:
+    """Whether a block has one instance per instance of the target, or none when the target has
+    none: `count = length(aws_eip.nat)`, `for_each = aws_eip.nat`."""
+    repetition = res.attributes.get("count") or res.attributes.get("for_each")
+    if repetition is None:
+        return False
+    target = re.escape(addr)
+    count = rf"length\(\s*{target}(?:(?:\[\*\]|\.\*)[\w.]*)?\s*\)"
+    written = _strip_assignment(_attr_source(source, repetition))
+    return bool(
+        re.fullmatch(rf"{count}|{target}|{count} (?:>|!=) 0 \? .+ : 0", written)
+        or re.match(rf"\{{ ?for [\w, ]+ in {target} :", written)
+    )
+
+
 def _repeats_under(
-    source: bytes, res: Resource, argument: str, target_cond: str, local_texts: dict[str, str]
+    source: bytes,
+    res: Resource,
+    argument: str,
+    target_cond: str,
+    local_texts: dict[str, str],
+    conditions_by_read: list[list[str]],
 ) -> bool:
     """Whether the block that reads `addr[0]` is itself repeated under the target's condition:
     `count = local.create_subnets ? 3 : 0` where `create_subnets = var.create && ...`, or
     `for_each = { for k, v in var.rules : k => v if local.create_group }`. A condition on the
-    argument itself counts too."""
+    argument itself counts too, and so do those of the conditionals and `dynamic` blocks around
+    each read."""
     if not target_cond:
         return False
     repetition = res.attributes.get("count") or res.attributes.get("for_each")
     guards = _norm_expr(_attr_source(source, repetition)) if repetition is not None else ""
     if "?" in argument:
         guards += " ; " + _norm_expr(argument.partition("=")[2].split("?", 1)[0])
-    return _guarantees(_expanded(guards, dict(local_texts)), target_cond, local_texts, 0)
+    return all(
+        _guarantees(
+            _expanded(" ; ".join([guards, *conditions]), dict(local_texts)),
+            target_cond,
+            local_texts,
+            0,
+        )
+        for conditions in conditions_by_read or [[]]
+    )
 
 
 def _guarantees(guards: str, condition: str, local_texts: dict[str, str], depth: int) -> bool:
@@ -886,35 +918,14 @@ _UNKNOWN_AT_PLAN_ATTRS = frozenset(
         "writer_endpoint",
     }
 )
-#: A bare resource collection inside `length(...)`: `length(aws_subnet.private)`.
-_MANAGED_BARE_REF_RE = re.compile(
-    r"\b((?:aws|azurerm|google|kubernetes|helm|cloudflare)_[a-z0-9_]+\.[a-zA-Z0-9_-]+)(?:\[[^\]]+\])?\b"
+#: How many instances a resource has: `length(aws_subnet.private)`, `length(aws_subnet.private[*].id)`
+#: or `length(aws_subnet.private.*.id)`. Terraform knows it while planning, whatever the values of
+#: the instances are. When the resource's own `count` is unknown, the plan fails there.
+_INSTANCE_COUNT_RE = re.compile(
+    r"\blength\s*\(\s*(?:aws|azurerm|google|kubernetes|helm|cloudflare)_[a-z0-9_]+\.[a-zA-Z0-9_-]+"
+    r"(?:(?:\[\*\]|\.\*)[a-zA-Z0-9_.-]*)?\s*\)"
 )
-_LENGTH_CALL_RE = re.compile(r"\blength\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)")
 _LOCAL_REF_RE = re.compile(r"\blocal\.([a-zA-Z0-9_-]+)\b")
-
-
-def _managed_target(resources: list[Resource], ref: str) -> Resource | None:
-    """The managed resource `type.name` points at, or None (data, missing, external)."""
-    parts = ref.split(".")
-    if len(parts) < 2:
-        return None
-    for res in resources:
-        if res.kind is Kind.RESOURCE and res.type == parts[0] and res.name == parts[1]:
-            return res
-    return None
-
-
-def _has_dynamic_cardinality(res: Resource) -> bool:
-    """Whether the resource's instance count is unknown at plan time."""
-    count_attr = res.attributes.get("count")
-    if count_attr is not None:
-        # No `count`, or a static literal, means a known cardinality.
-        return not count_attr.is_literal
-    for_each_attr = res.attributes.get("for_each")
-    if for_each_attr is not None:
-        return not for_each_attr.is_literal
-    return False
 
 
 class UnknownCountExpressionRule:
@@ -922,8 +933,8 @@ class UnknownCountExpressionRule:
 
     `.id`/`.arn` references are unknown by construction. Anything else on a
     managed resource is flagged only when provably unknown: an attribute the
-    target resource does not set literally in this module, or `length()` over
-    a resource whose own cardinality is dynamic. References through `data.`
+    target resource does not set literally in this module. The number of
+    instances of a resource is known while planning. References through `data.`
     sources and attributes set literally in configuration stay silent.
     """
 
@@ -931,13 +942,12 @@ class UnknownCountExpressionRule:
         if not file_input.head_source:
             return []
         text = "\n".join(_strip_comments(file_input.head_source.decode("utf-8", errors="replace")))
-        resources = file_input.module_resources or file_input.head_resources
         # Collect locals whose value references an unknown-at-plan resource value.
         unknown_locals: dict[str, str] = {}
         for block_match in re.finditer(r"\blocals\s*\{([^}]*)\}", text, re.DOTALL):
             for assign in _LOCAL_ASSIGN_RE.finditer(block_match.group(1)):
                 local_name, rhs = assign.group(1), assign.group(2)
-                tainted = _unknown_value_in(rhs, resources)
+                tainted = _unknown_value_in(rhs)
                 if tainted is not None:
                     unknown_locals[local_name] = tainted
 
@@ -949,7 +959,7 @@ class UnknownCountExpressionRule:
             if count_attr is None:
                 continue
             count_src = _attr_source(file_input.head_source, count_attr)
-            culprit: str | None = _unknown_value_in(count_src, resources)
+            culprit: str | None = _unknown_value_in(count_src)
             if culprit is None:
                 for loc_m in _LOCAL_REF_RE.finditer(count_src):
                     if loc_m.group(1) in unknown_locals:
@@ -977,8 +987,9 @@ class UnknownCountExpressionRule:
         return findings
 
 
-def _unknown_value_in(expr: str, resources: list[Resource]) -> str | None:
+def _unknown_value_in(expr: str) -> str | None:
     """The first unknown-at-plan resource value `expr` depends on, or None."""
+    expr = _INSTANCE_COUNT_RE.sub("0", expr)
     # `.id`/`.arn` are unknown by construction, wherever they appear.
     direct = _MANAGED_RES_ATTR_RE.search(expr)
     if direct:
@@ -987,12 +998,6 @@ def _unknown_value_in(expr: str, resources: list[Resource]) -> str | None:
     for match in _MANAGED_ANY_ATTR_RE.finditer(expr):
         if match.group(2) in _UNKNOWN_AT_PLAN_ATTRS:
             return match.group(0)
-    # `length()` over a resource collection of dynamic cardinality.
-    for length_match in _LENGTH_CALL_RE.finditer(expr):
-        for ref_match in _MANAGED_BARE_REF_RE.finditer(length_match.group(1)):
-            target = _managed_target(resources, ref_match.group(1))
-            if target is not None and _has_dynamic_cardinality(target):
-                return f"length({ref_match.group(1)})"
     return None
 
 

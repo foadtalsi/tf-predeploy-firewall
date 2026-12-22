@@ -3,14 +3,18 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
+from pathlib import PurePosixPath
 
 from .hcl import STRING, Value, parse_config
+from .hcl.ast import Attribute, Body
+
+#: Where `terraform init` records the provider versions it selected.
+LOCK_FILE_NAME = ".terraform.lock.hcl"
 
 # A missing comparison operator means equality, as in Terraform's "3.1.0" constraint.
 _TERM = re.compile(r"^\s*(>=|<=|!=|~>|>|<|=)?\s*v?([0-9]+(?:\.[0-9]+)*)\s*$")
-
-# Match both provider object declarations and legacy name = "version" declarations.
 
 
 def parse_version(text: str) -> tuple[int, ...]:
@@ -81,6 +85,105 @@ def allows(constraint: str, version: str) -> bool:
         return True
     candidate = parse_version(version)
     return all(term.allows(candidate) for term in terms)
+
+
+def allows_major_or_later(constraint: str, major: int) -> bool:
+    """Whether a constraint accepts any version from `major`.0.0 on.
+
+    The versions worth trying are those the constraint names, the first of that major version,
+    and one later than every version named."""
+    terms = parse_constraint(constraint)
+    if not terms:
+        return True
+    named = [term.version for term in terms]
+    latest = (max(version[0] for version in named) + 1, 0, 0)
+    candidates = [*named, (major, 0, 0), (major, 9999, 0), max(latest, (major, 0, 0))]
+    return any(
+        _compare(candidate, (major,)) >= 0 and all(term.allows(candidate) for term in terms)
+        for candidate in candidates
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class ProviderPin:
+    """The versions of a provider a configuration accepts, and where that is written."""
+
+    constraint: str
+    origins: tuple[str, ...]
+
+
+def merged_pins(pins: Iterable[dict[str, ProviderPin]]) -> dict[str, ProviderPin]:
+    """Every pin of every source. Terraform applies them together, so they are joined."""
+    merged: dict[str, ProviderPin] = {}
+    for source_pins in pins:
+        for name, pin in source_pins.items():
+            known = merged.get(name)
+            if known is None:
+                merged[name] = pin
+            elif pin.constraint not in known.constraint.split(", "):
+                merged[name] = ProviderPin(
+                    f"{known.constraint}, {pin.constraint}",
+                    tuple(dict.fromkeys((*known.origins, *pin.origins))),
+                )
+    return merged
+
+
+def pins_in(path: str, source: bytes) -> dict[str, ProviderPin]:
+    """The provider versions one file asks for: its required_providers entries and the older
+    `version` argument of its provider blocks, or, for a lock file, the versions selected."""
+    if PurePosixPath(path).name == LOCK_FILE_NAME:
+        return _pins(_locked_versions(source), LOCK_FILE_NAME)
+    return merged_pins(
+        [
+            _pins(constraints_in(source), "required_providers"),
+            _pins(_provider_block_versions(source), "a provider block"),
+        ]
+    )
+
+
+def _pins(constraints: dict[str, str], origin: str) -> dict[str, ProviderPin]:
+    return {name: ProviderPin(text, (origin,)) for name, text in constraints.items()}
+
+
+def _parsed_body(source: bytes) -> Body | None:
+    try:
+        file, diagnostics = parse_config(source)
+    except RecursionError:
+        return None
+    return None if diagnostics.has_errors() else file.body
+
+
+def _literal_text(attribute: Attribute | None) -> str:
+    if attribute is None:
+        return ""
+    value, diagnostics = attribute.expr.value(None)
+    if diagnostics.has_errors() or value.is_null() or value.type is not STRING:
+        return ""
+    return value.as_string()
+
+
+def _provider_block_versions(source: bytes) -> dict[str, str]:
+    """`provider "aws" { version = "~> 3.0" }`, how versions were pinned before Terraform 0.13
+    and still accepted."""
+    body = _parsed_body(source)
+    versions: dict[str, str] = {}
+    for block in body.blocks_of_type("provider") if body is not None else []:
+        version = _literal_text(block.body.attributes.get("version"))
+        if block.labels and version:
+            versions.setdefault(block.labels[0], version)
+    return versions
+
+
+def _locked_versions(source: bytes) -> dict[str, str]:
+    """`provider "registry.terraform.io/hashicorp/aws" { version = "5.31.0" }`, by the last part
+    of the address, which is the provider's name in nearly every configuration."""
+    body = _parsed_body(source)
+    versions: dict[str, str] = {}
+    for block in body.blocks_of_type("provider") if body is not None else []:
+        version = _literal_text(block.body.attributes.get("version"))
+        if block.labels and version:
+            versions.setdefault(block.labels[0].rpartition("/")[2], version)
+    return versions
 
 
 def constraints_in(source: bytes) -> dict[str, str]:

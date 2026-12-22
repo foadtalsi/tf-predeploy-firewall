@@ -19,6 +19,7 @@ from .local import (
     uncommitted_terraform_files,
     uncommitted_terragrunt_files,
 )
+from .lockfile import changed_lock_files, staged_lock_files, uncommitted_lock_files
 from .tfjson import (
     all_terraform_json_files,
     changed_terraform_json_files,
@@ -40,6 +41,7 @@ __all__ = [
     "all_terraform_json_files",
     "all_terragrunt_files",
     "all_tfvars_files",
+    "changed_lock_files",
     "changed_terraform_files",
     "changed_terraform_json_files",
     "changed_terragrunt_files",
@@ -49,11 +51,13 @@ __all__ = [
     "remote_url",
     "show_file",
     "staged_deleted_terraform_files",
+    "staged_lock_files",
     "staged_terraform_files",
     "staged_terraform_json_files",
     "staged_terragrunt_files",
     "staged_tfvars_files",
     "uncommitted_deleted_terraform_files",
+    "uncommitted_lock_files",
     "uncommitted_terraform_files",
     "uncommitted_terraform_json_files",
     "uncommitted_terragrunt_files",

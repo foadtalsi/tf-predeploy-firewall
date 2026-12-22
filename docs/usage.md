@@ -85,16 +85,18 @@ full provider schemas.
 ### Provider versions
 
 Each pack describes one provider release: the scan's first log line names it (for example
-`cloudflare 5.29.0`). When a directory's `required_providers` constraint excludes that
-release, the unknown-argument and ForceNew findings for that provider are dropped with a
+`cloudflare 5.29.0`). The version a directory uses is read from `required_providers`, from the
+`version` of its `provider` blocks and from `.terraform.lock.hcl`; a local module also follows the
+root module that calls it. When that excludes the pack's release, the unknown-argument and ForceNew findings for that provider are dropped with a
 warning rather than judged against a schema the repository does not use; every other rule
 still runs. This matters most for Cloudflare, whose v5 provider renamed and restructured most
 resources: a repository on v4 should pin `version = "~> 4.0"`. A constraint such as
 `>= 4.0` allows v5, so `terraform init` installs v5 and v4 arguments are reported, as
 Terraform itself would reject them.
 
-The constraint is part of the change under review, so dropping those findings is never silent:
-the scan reports a `schema_version_mismatch` finding, which blocks. When the version is right,
+Dropping those findings is never silent: the scan reports a `schema_version_mismatch` finding.
+It blocks when the change under review sets the version, which would otherwise be a way to switch
+the checks off, and only informs when the version was already there. When the version is right,
 for a repository that stays on Cloudflare v4 for instance, accept it in the configuration:
 
 ```yaml

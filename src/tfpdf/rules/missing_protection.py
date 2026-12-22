@@ -21,6 +21,7 @@ from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
 from .base import FileInput
 from .context import SENSITIVE_PORTS, WEB_PORTS
+from .localtext import attribute_with_locals_written_out
 from .policyfile import read_policy_file
 from .unresolved import OPEN_SOURCES, ingress_sources
 
@@ -251,18 +252,12 @@ def _allowed(
             attribute = holder.attributes.get(name)
             if attribute is None:
                 continue
-            for document in attribute.objects:
-                statements = document.attributes.get("Statement")
-                for statement in statements.objects if statements is not None else []:
-                    if _value(statement, "Effect") != "Allow":
-                        continue
-                    if "Condition" in statement.attributes:
-                        continue
-                    yield (
-                        statement.range.start.line,
-                        _values(statement.attributes.get("Action")),
-                        _values(statement.attributes.get("Resource")),
-                    )
+            for statement in _statement_objects(attribute):
+                yield statement.range.start.line, *_granted(statement)
+            written_out = attribute_with_locals_written_out(file_input, attribute)
+            if written_out is not None:
+                for statement in _statement_objects(written_out):
+                    yield attribute.range.start.line, *_granted(statement)
             policy_file = read_policy_file(file_input, attribute)
             written = policy_file[1] if policy_file is not None else attribute.raw_value
             for statement_json in _json_statements(written):
@@ -272,6 +267,23 @@ def _allowed(
                         _as_list(statement_json.get("Action")),
                         _as_list(statement_json.get("Resource")),
                     )
+
+
+def _statement_objects(attribute: Attribute) -> Iterator[NestedBlock]:
+    """The Allow statements without a condition of a policy written as an object."""
+    for document in attribute.objects:
+        statements = document.attributes.get("Statement")
+        for statement in statements.objects if statements is not None else []:
+            if _value(statement, "Effect") == "Allow" and "Condition" not in statement.attributes:
+                yield statement
+
+
+def _granted(statement: NestedBlock) -> tuple[list[str], list[str]]:
+    """The actions and resources of a statement."""
+    return (
+        _values(statement.attributes.get("Action")),
+        _values(statement.attributes.get("Resource")),
+    )
 
 
 def _json_statements(text: str) -> list[dict[str, object]]:

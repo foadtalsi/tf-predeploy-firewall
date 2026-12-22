@@ -30,6 +30,7 @@ from ..hcl.ast import (
 from ..parser import Attribute, Kind, NestedBlock, Resource
 from .base import FileInput
 from .cross_resource import _without_comments
+from .localtext import with_locals_written_out, written_locals
 
 #: A reference to a managed resource: `aws_sqs_queue.orders`, optionally followed by a static
 #: instance key, `aws_sqs_queue.this["orders"]`.
@@ -70,6 +71,7 @@ class ModuleGraph:
             path: raw.decode("utf-8", errors="replace") for path, raw in self.sources.items()
         }
         self._locals: dict[str, str] | None = None
+        self._written_locals: dict[str, str] | None = None
 
     # --- resources -------------------------------------------------------
 
@@ -133,6 +135,12 @@ class ModuleGraph:
                         continue
                     _read_local_assignments(cleaned[opening + 1 : closing], self._locals)
         return self._locals.get(name, "")
+
+    def with_locals_written_out(self, text: str) -> str:
+        """`text` with each `local.name` replaced by what the module assigns to it."""
+        if self._written_locals is None:
+            self._written_locals = written_locals(self.sources)
+        return with_locals_written_out(text, self._written_locals)
 
     # --- references ---------------------------------------------------------
 
@@ -209,7 +217,7 @@ class ModuleGraph:
         attribute = resource.attributes.get(name)
         if attribute is None:
             return ""
-        value = self.value_text(resource, attribute)
+        value = self.with_locals_written_out(self.value_text(resource, attribute))
         documents = _POLICY_DOCUMENT_REFERENCE_RE.findall(value)
         if documents:
             texts = []
@@ -238,13 +246,15 @@ class ModuleGraph:
         for attribute in resource.attributes.values():
             if attribute.name not in ("policy", "inline_policy", "assume_role_policy"):
                 continue
-            found.extend(
-                _jsonencode_statements(
-                    self.attribute_text(resource, attribute),
-                    resource,
-                    attribute.range.start.line or resource.def_range.start.line,
-                )
-            )
+            text = self.attribute_text(resource, attribute)
+            written_out = self.with_locals_written_out(text)
+            line = attribute.range.start.line or resource.def_range.start.line
+            statements = _jsonencode_statements(written_out, resource, line)
+            if written_out != text:
+                # A line counted in the written-out text is not a line of the file.
+                for statement in statements:
+                    statement.line = line
+            found.extend(statements)
         return found
 
     def _document_statement(self, resource: Resource, block: NestedBlock) -> Statement:

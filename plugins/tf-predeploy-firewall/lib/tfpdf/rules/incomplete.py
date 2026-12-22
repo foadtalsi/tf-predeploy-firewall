@@ -8,12 +8,16 @@ of these is a finding of its own. Their definitions in ruledef/rules.py carry th
 from __future__ import annotations
 
 from ..hcl import HCLParseError
+from ..providerversion import ProviderPin
 from ..report.finding import Category, Finding, Severity
 
 #: Blocks at the default threshold. A file Terraform itself rejects cannot be applied, so blocking
 #: it costs nothing; a file Terraform accepts and this parser rejects is a parser defect, and
 #: blocking is what makes it visible instead of silently unscanned.
 UNPARSABLE_FILE_SEVERITY = Severity.HIGH
+
+#: The repository pinned this version before the change, so nobody is hiding anything with it.
+UNCHANGED_VERSION_SEVERITY = Severity.MEDIUM
 
 #: The head revision was analysed; only the comparison with the base revision, which ForceNew
 #: detection needs, is missing.
@@ -80,21 +84,31 @@ def too_complex_file(path: str) -> Finding:
 
 
 def schema_version_mismatch(
-    path: str, provider: str, constraint: str, version: str, dropped: int
+    path: str, provider: str, pin: ProviderPin, version: str, dropped: int, *, under_review: bool
 ) -> Finding:
-    """Report schema findings removed because the scanned files exclude the schema's version."""
+    """Report schema findings removed because the scanned files exclude the schema's version.
+
+    It blocks when the change under review writes the version constraint, which would otherwise
+    be a way to switch the schema checks off. A version the repository already used says nothing
+    about the change: it is reported without blocking.
+    """
+    consequence = (
+        "The constraint is part of the change under review, so this is not accepted silently"
+        if under_review
+        else "The change under review does not touch the version, so this does not block"
+    )
     return Finding(
         file=path,
         line=1,
         category=Category.INCOMPLETE_ANALYSIS,
         rule_name="schema_version_mismatch",
-        severity=UNPARSABLE_FILE_SEVERITY,
+        severity=UNPARSABLE_FILE_SEVERITY if under_review else UNCHANGED_VERSION_SEVERITY,
         resource="-",
         message=(
-            f'{provider} is constrained to "{constraint}" in required_providers, which excludes '
-            f"{version}, the {provider} schema this scan checks against: {dropped} unknown-"
-            "argument or ForceNew finding(s) were not reported. The constraint is part of the "
-            "change under review, so this is not accepted silently; if the version is right, "
+            f'{provider} is constrained to "{pin.constraint}" in {" and ".join(pin.origins)}, '
+            f"which excludes {version}, the {provider} schema this scan checks against: "
+            f"{dropped} unknown-argument or ForceNew finding(s) were not reported. "
+            f"{consequence}; if the version is right, "
             f"add {provider} to accept_provider_version_mismatch in the scanner configuration"
         ),
     )

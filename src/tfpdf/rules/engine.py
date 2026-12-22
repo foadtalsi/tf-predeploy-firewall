@@ -24,6 +24,7 @@ from ..parser import (
     parse_instances,
     type_from_address,
 )
+from ..providerversion import ProviderPin
 from ..report.finding import Finding
 from ..schema import KnowledgeBase
 from . import incomplete
@@ -106,10 +107,10 @@ class ScopeCache:
 
     __slots__ = (
         "_calls_by_directory",
-        "_constraints_by_directory",
         "_dir_resources_by_directory",
         "_head_by_path",
         "_module_scopes",
+        "_pins_by_directory",
         "_removed_paths",
         "_revision_by_directory",
         "_scope_by_directory",
@@ -128,7 +129,7 @@ class ScopeCache:
         self._removed_paths = removed_paths
         self._revision_by_directory: dict[str, DirectoryRevision] = {}
         self._scope_by_directory: dict[str, Scope | None] = {}
-        self._constraints_by_directory: dict[str, dict[str, str]] = {}
+        self._pins_by_directory: dict[str, dict[str, ProviderPin]] = {}
         self._dir_resources_by_directory: dict[str, tuple[list[Resource], dict[str, bytes]]] = {}
         self._calls_by_directory: dict[str, list[ModuleCall]] | None = None
         self._module_scopes: dict[tuple[str, str, str], Scope | None] = {}
@@ -137,21 +138,38 @@ class ScopeCache:
         # even without repo_dir.
         self._head_by_path = head_by_path or {}
 
-    def constraints_for(self, path: str, head_content: bytes | None) -> dict[str, str]:
-        """Resolve directory-scoped provider constraints, preferring scanned contents over disk."""
-        directory = str(Path(path).parent)
-        if directory in self._constraints_by_directory:
-            return self._constraints_by_directory[directory]
+    def provider_pins_for(self, path: str) -> dict[str, ProviderPin]:
+        """The provider versions the module holding this file can run with, preferring scanned
+        contents over disk.
 
-        files = self._directory_files(directory, path, head_content)
-        found: dict[str, str] = {}
-        for file_path, source in sorted(files.items()):
-            if not is_configuration(file_path):
-                continue
-            for name, constraint in providerversion.constraints_in(source).items():
-                found.setdefault(name, constraint)
-        self._constraints_by_directory[directory] = found
-        return found
+        They come from the module's own files and lock file. A module called from this
+        repository also runs with the versions of the root module that calls it, which is where
+        the lock file is; when several call it, the first by path is read."""
+        directory = str(Path(path).parent)
+        cached = self._pins_by_directory.get(directory)
+        if cached is not None:
+            return cached
+        pins = [self._pins_written_in(directory)]
+        callers = {
+            str(Path(call.caller_path).parent)
+            for call in (self.module_calls_for(path) if self.repo_dir else [])
+        }
+        if callers:
+            pins.append(self._pins_written_in(min(callers)))
+        self._pins_by_directory[directory] = providerversion.merged_pins(pins)
+        return self._pins_by_directory[directory]
+
+    def provider_constraints_for(self, path: str) -> dict[str, str]:
+        """provider_pins_for, as constraints only."""
+        return {name: pin.constraint for name, pin in self.provider_pins_for(path).items()}
+
+    def _pins_written_in(self, directory: str) -> dict[str, ProviderPin]:
+        files = self._directory_files(directory, None, None)
+        return providerversion.merged_pins(
+            providerversion.pins_in(file_path, source)
+            for file_path, source in sorted(files.items())
+            if not is_auto_tfvars(file_path)
+        )
 
     def for_file(self, path: str, head_content: bytes | None) -> Scope | None:
         """Build and cache a directory's scope as a root module, preferring supplied contents
@@ -474,7 +492,11 @@ def _calls_of_block(
 
 
 def _is_scope_file(path: str) -> bool:
-    return is_configuration(path) or is_auto_tfvars(path)
+    return (
+        is_configuration(path)
+        or is_auto_tfvars(path)
+        or Path(path).name == providerversion.LOCK_FILE_NAME
+    )
 
 
 def _normalized(directory: str) -> str:
@@ -518,7 +540,6 @@ def run(
     findings: list[Finding] = []
     inline_by_file: dict[str, dict[int, set[str]]] = {}
     changed_attrs: dict[str, set[ChangedAttrKey]] = {}
-    constraints_by_file: dict[str, dict[str, str]] = {}
     #: (file, address) -> the provider whose schema judged the resource, for
     #: the resources whose `provider` argument picks a variant (google-beta).
     schema_provider_by_resource: dict[tuple[str, str], str] = {}
@@ -540,7 +561,7 @@ def run(
         else set()
     )
 
-    scopes, base_scopes = _revisions(files, options)
+    scopes, base_scopes, previous_scopes = _revisions(files, options)
 
     for changed_file in files:
         if changed_file.read_error:
@@ -555,9 +576,6 @@ def run(
         # holds the checked-out revision, which is what we want, but being
         # explicit keeps the two consistent.
         scope = scopes.for_file(changed_file.path, changed_file.head_content)
-        constraints_by_file[changed_file.path] = scopes.constraints_for(
-            changed_file.path, changed_file.head_content
-        )
 
         try:
             head_resources = parse_file_with_context(
@@ -605,6 +623,7 @@ def run(
             module_sources=module_sources,
             repo_dir=scopes.repo_dir,
             scope=scope,
+            provider_constraints=scopes.provider_constraints_for(changed_file.path),
         )
         file_findings: list[Finding] = []
         for rule in ruleset:
@@ -683,11 +702,23 @@ def run(
         )
         adjust_for_resource_context(findings, resources_by_key)
 
+    pins_by_file: dict[str, dict[str, ProviderPin]] = {}
+    #: The providers of a file whose version the change under review sets or modifies.
+    repinned_by_file: dict[str, frozenset[str]] = {}
+    for path in {finding.file for finding in findings if is_configuration(finding.file)}:
+        pins = scopes.provider_pins_for(path)
+        previous_pins = previous_scopes.provider_pins_for(path)
+        pins_by_file[path] = pins
+        repinned_by_file[path] = frozenset(
+            name for name, pin in pins.items() if previous_pins.get(name) != pin
+        )
+
     notes = drop_findings_the_pinned_provider_contradicts(
         findings,
-        constraints_by_file,
+        pins_by_file,
         knowledge_base,
         schema_provider_by_resource,
+        repinned_by_file=repinned_by_file,
         accepted=frozenset(options.accept_provider_version_mismatch),
     )
 
@@ -751,9 +782,12 @@ def run(
 
 def _revisions(
     files: list[ChangedFile], options: RunOptions
-) -> tuple[ScopeCache, ScopeCache | None]:
-    """The repository after the change and before it. Before is None when nothing differs, as in
-    a full scan, or when the files come without their previous content."""
+) -> tuple[ScopeCache, ScopeCache | None, ScopeCache]:
+    """The repository after the change and before it, twice.
+
+    The first before is for the rules that compare the two: None when nothing differs, as in a
+    full scan, or when the files come without their previous content. The second is always there:
+    it tells whether a provider version was already pinned."""
     head: dict[str, bytes] = {}
     base: dict[str, bytes] = {}
     only_in_head: set[str] = set()
@@ -776,9 +810,10 @@ def _revisions(
     # A new variable file changes the values of a directory that existed before it.
     is_comparison = is_comparison or any(is_auto_tfvars(path) for path in only_in_head)
     scopes = ScopeCache(options.repo_dir, head, frozenset(only_in_base))
-    if not is_comparison:
-        return scopes, None
-    return scopes, ScopeCache(options.repo_dir, base, frozenset(only_in_head))
+    if base == head and not only_in_head and not only_in_base:
+        return scopes, None, scopes
+    previous_scopes = ScopeCache(options.repo_dir, base, frozenset(only_in_head))
+    return scopes, previous_scopes if is_comparison else None, previous_scopes
 
 
 def _parse_base(
@@ -1069,6 +1104,7 @@ def findings_through_module_calls(
             module_sources=file_input.module_sources,
             repo_dir=file_input.repo_dir,
             scope=scope,
+            provider_constraints=file_input.provider_constraints,
         )
         call_findings: list[Finding] = []
         for rule in ruleset:
@@ -1158,6 +1194,7 @@ def findings_in_called_modules(
                 module_sources=module_sources,
                 repo_dir=scopes.repo_dir,
                 scope=module_scope,
+                provider_constraints=scopes.provider_constraints_for(module_path),
             )
             own_findings: list[Finding] = []
             for rule in ruleset:
@@ -1209,18 +1246,19 @@ SCHEMA_DERIVED_RULES = frozenset(
 
 def drop_findings_the_pinned_provider_contradicts(
     findings: list[Finding],
-    constraints_by_file: dict[str, dict[str, str]],
+    pins_by_file: dict[str, dict[str, ProviderPin]],
     knowledge_base: KnowledgeBase | None,
     schema_provider_by_resource: dict[tuple[str, str], str] | None = None,
     accepted: frozenset[str] = frozenset(),
+    repinned_by_file: dict[str, frozenset[str]] | None = None,
 ) -> list[str]:
     """Remove schema claims incompatible with pinned provider versions and return explanatory
     warnings.
 
     The constraint is read from the scanned files, which the pull request itself can change.
     So the removal is never silent: unless the configuration accepts the mismatch for that
-    provider, each provider and constraint whose findings were removed gets a blocking
-    incomplete_analysis finding in the report.
+    provider, each provider and constraint whose findings were removed gets an
+    incomplete_analysis finding in the report, blocking when the change wrote the constraint.
     """
     if knowledge_base is None:
         return []
@@ -1228,29 +1266,36 @@ def drop_findings_the_pinned_provider_contradicts(
     if not versions_by_provider:
         return []
 
-    silenced: dict[tuple[str, str, str], list[Finding]] = {}
+    silenced: dict[tuple[str, ProviderPin, str], list[Finding]] = {}
     retained_findings: list[Finding] = []
     for finding in findings:
         provider = _provider_the_finding_judges(finding, schema_provider_by_resource or {})
-        constraint = constraints_by_file.get(finding.file, {}).get(provider, "")
+        pin = pins_by_file.get(finding.file, {}).get(provider)
         schema_version = versions_by_provider.get(provider, "")
         if (
             finding.rule_name in SCHEMA_DERIVED_RULES
-            and constraint
+            and pin is not None
             and schema_version
-            and not providerversion.allows(constraint, schema_version)
+            and not providerversion.allows(pin.constraint, schema_version)
         ):
-            silenced.setdefault((provider, constraint, schema_version), []).append(finding)
+            silenced.setdefault((provider, pin, schema_version), []).append(finding)
             continue
         retained_findings.append(finding)
 
-    for (provider, constraint, version), dropped in silenced.items():
+    blocking: set[str] = set()
+    for (provider, pin, version), dropped in silenced.items():
         if provider in accepted:
             continue
+        under_review = any(
+            provider in (repinned_by_file or {}).get(finding.file, frozenset())
+            for finding in dropped
+        )
+        if under_review:
+            blocking.add(provider)
         first = min(dropped, key=lambda finding: (finding.file, finding.line))
         retained_findings.append(
             incomplete.schema_version_mismatch(
-                first.file, provider, constraint, version, len(dropped)
+                first.file, provider, pin, version, len(dropped), under_review=under_review
             )
         )
 
@@ -1258,17 +1303,17 @@ def drop_findings_the_pinned_provider_contradicts(
         findings[:] = retained_findings
 
     return [
-        f'{provider} is pinned to "{constraint}" here, and the schema this scanner '
+        f'{provider} is pinned to "{pin.constraint}" here, and the schema this scanner '
         f"carries is {version}. Attribute and ForceNew findings for {provider} were "
         "dropped rather than judged against a version you do not use — every other "
         "rule still ran."
         + (
             ""
-            if provider in accepted
+            if provider not in blocking
             else " This is reported as a blocking finding: add the provider to "
             "accept_provider_version_mismatch in the configuration to accept it."
         )
-        for provider, constraint, version in silenced
+        for provider, pin, version in silenced
     ]
 
 

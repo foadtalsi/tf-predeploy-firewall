@@ -389,3 +389,76 @@ output "result" {{ value = {expression} }}
 """
     found = _rules(_scan(kb, tmp_path, {"main.tf": source}))
     assert ("nonsensitive_on_secret" in found) is reported
+
+
+# --- policies kept in a local ---------------------------------------------
+
+
+def test_a_policy_in_a_local_of_another_file_is_read(kb: KnowledgeBase, tmp_path: Path) -> None:
+    files = {
+        "locals.tf": """locals {
+  # The bucket's ARN is unknown before the plan, so this is judged as text.
+  document = {
+    Statement = [
+      { Effect = "Allow", Action = "s3:GetObject", Resource = aws_s3_bucket.data.arn },
+      { Effect = "Allow", Action = "*", Resource = "*" },
+    ]
+  }
+  heredoc = <<-EOT
+    {"Statement": [{"Effect": "Allow", "Action": "*", "Resource": "*"}]}
+  EOT
+}
+""",
+        "main.tf": """resource "aws_iam_policy" "object" {
+  policy = jsonencode(local.document)
+}
+
+resource "aws_iam_policy" "text" {
+  policy = local.heredoc
+}
+""",
+    }
+    findings = [f for f in _scan(kb, tmp_path, files) if f.rule_name == "iam_wildcard"]
+    assert {(finding.resource, finding.line) for finding in findings} == {
+        ("aws_iam_policy.object", 2),
+        ("aws_iam_policy.text", 6),
+    }
+    assert all("through a local" in finding.message for finding in findings)
+
+
+def test_every_policy_rule_reads_a_policy_in_a_local(kb: KnowledgeBase, tmp_path: Path) -> None:
+    source = """locals {
+  trust = {
+    Statement = [{
+      Effect    = "Allow"
+      Action    = "sts:AssumeRoleWithWebIdentity"
+      Principal = { Federated = "arn:aws:iam::493827165034:oidc-provider/token.actions.githubusercontent.com" }
+    }]
+  }
+  storage = { Statement = [{ Effect = "Allow", Action = "s3:*", Resource = "*" }] }
+}
+
+resource "aws_iam_role" "deploy" {
+  name               = "deploy"
+  assume_role_policy = jsonencode(local.trust)
+}
+
+resource "aws_iam_policy" "storage" {
+  policy = jsonencode(local.storage)
+}
+"""
+    rules = _rules(_scan(kb, tmp_path, {"main.tf": source}))
+    assert {"iam_oidc_missing_condition", "iam_service_wildcard"} <= rules
+
+
+def test_locals_that_name_each_other_end(kb: KnowledgeBase, tmp_path: Path) -> None:
+    source = """locals {
+  first  = [local.second, local.second]
+  second = [local.first, local.first]
+}
+
+resource "aws_iam_policy" "loop" {
+  policy = jsonencode({ Statement = local.first })
+}
+"""
+    assert "iam_wildcard" not in _rules(_scan(kb, tmp_path, {"main.tf": source}))

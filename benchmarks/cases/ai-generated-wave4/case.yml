@@ -48,7 +48,6 @@ expect:
   - {rule: unknown_count_expression, target: aws_cloudwatch_log_group.count_bad_3}
   - {rule: unknown_count_expression, target: aws_iam_role_policy_attachment.count_bad_4}
   - {rule: unknown_count_expression, target: aws_flow_log.count_bad_5}
-  - {rule: unknown_count_expression, target: aws_eip.count_bad_6}
 
   - {rule: one_on_for_each_map_without_distinct, target: aws_ecr_repository.one_bad_1}
   - {rule: one_on_for_each_map_without_distinct, target: aws_ecr_repository.one_bad_2}
@@ -94,6 +93,7 @@ must_not_report:
   - {rule: unknown_count_expression, target: aws_route_table.count_ok_2}
   - {rule: unknown_count_expression, target: aws_eip.count_ok_4}
   - {rule: unknown_count_expression, target: aws_eip.count_ok_3}
+  - {rule: unknown_count_expression, target: aws_eip.count_ok_5}
 
   - {rule: one_on_for_each_map_without_distinct, target: aws_ecr_repository.one_ok_1}
   - {rule: one_on_for_each_map_without_distinct, target: aws_ecr_repository.one_ok_2}

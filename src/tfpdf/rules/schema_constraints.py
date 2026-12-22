@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-from .. import hcl
+from .. import hcl, providerversion
 from ..configfile import is_configuration
 from ..hcl.ast import (
     ConditionalExpr,
@@ -86,6 +86,8 @@ _BUILTIN_DEPRECATED: dict[str, dict[str, str]] = {
         ),
     },
 }
+
+_DEPRECATED_SINCE_RE = re.compile(r"AWS provider v(\d+)")
 
 #: Resource type -> list of mutually exclusive argument groups (setting 2+ in one group fails validate).
 _BUILTIN_CONFLICTS: dict[str, tuple[tuple[str, ...], ...]] = {
@@ -244,6 +246,30 @@ def _is_null_guarded_pair(
     return False
 
 
+def _deprecated_in_the_pinned_version(
+    guidance_by_name: dict[str, str], constraint: str
+) -> dict[str, str]:
+    """Leave out the arguments deprecated only by a version the module cannot install:
+    `vpc = true` on aws_eip is right under `~> 4.60` and deprecated from v5 on."""
+    applicable: dict[str, str] = {}
+    for name, guidance in guidance_by_name.items():
+        since = _DEPRECATED_SINCE_RE.search(guidance)
+        if since is None or providerversion.allows_major_or_later(constraint, int(since.group(1))):
+            applicable[name] = guidance
+    return applicable
+
+
+def _describes_the_pinned_version(
+    knowledge_base: KnowledgeBase, file_input: FileInput, resource: Resource
+) -> bool:
+    """Whether the module can install the provider version the schema pack describes."""
+    provider = providerversion.schema_provider_of(resource.type, resource.provider_reference)
+    versions = {pack.name: pack.version for pack in knowledge_base.coverage().providers}
+    version = versions.get(provider, "")
+    constraint = file_input.provider_constraints.get(provider, "")
+    return not version or providerversion.allows(constraint, version)
+
+
 class DeprecatedAttributeRule:
     """Detect deprecated or removed provider arguments and nested blocks."""
 
@@ -252,8 +278,13 @@ class DeprecatedAttributeRule:
         for res in file_input.head_resources:
             if res.kind != Kind.RESOURCE:
                 continue
-            deprecated_map = dict(_BUILTIN_DEPRECATED.get(res.type, {}))
-            if knowledge_base is not None:
+            deprecated_map = _deprecated_in_the_pinned_version(
+                _BUILTIN_DEPRECATED.get(res.type, {}),
+                file_input.provider_constraints.get("aws", ""),
+            )
+            if knowledge_base is not None and _describes_the_pinned_version(
+                knowledge_base, file_input, res
+            ):
                 pack_dep = knowledge_base.deprecated_attributes(res.type, res.provider_reference)
                 if pack_dep:
                     deprecated_map.update(pack_dep)

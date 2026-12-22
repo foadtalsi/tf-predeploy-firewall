@@ -384,9 +384,14 @@ RULES: list[Rule] = [
             # Outbound traffic and default routes to 0.0.0.0/0 are how almost every VPC is
             # built, not an opening to the internet: a route's destination, an egress rule, and
             # an egress network ACL entry are left out. The benchmark case
-            # open-cidr-egress-and-routes holds them.
+            # open-cidr-egress-and-routes holds them. A network ACL entry that denies
+            # 0.0.0.0/0 closes the network.
             skip_resource_types=["aws_vpc_security_group_egress_rule"],
-            skip_when_attribute_equals={"type": "egress", "egress": "true"},
+            skip_when_attribute_equals={
+                "type": "egress",
+                "egress": "true",
+                "rule_action": "deny",
+            },
             # Module inputs follow the same convention: `egress_cidr_blocks` on a
             # security-group module and `nat_gateway_destination_cidr_block` on a VPC module
             # are outbound settings and routes, not openings.
@@ -407,6 +412,10 @@ RULES: list[Rule] = [
         match=Match(
             scope="block_attribute",
             block_types=["ingress"],
+            # AWS creates the default network ACL open in both directions, and leaves the
+            # filtering to security groups: writing that down opens nothing.
+            skip_resource_types=["aws_default_network_acl"],
+            skip_when_block_attribute_equals={"action": "deny"},
             attr_name_contains="cidr",
             literal=True,
             value_contains="0.0.0.0/0",
@@ -1772,7 +1781,11 @@ RULES: list[Rule] = [
         match=Match(
             scope="attribute",
             skip_resource_types=["aws_vpc_security_group_egress_rule"],
-            skip_when_attribute_equals={"type": "egress", "egress": "true"},
+            skip_when_attribute_equals={
+                "type": "egress",
+                "egress": "true",
+                "rule_action": "deny",
+            },
             attr_name_not_matches="(^|_)destination_|(^|_)egress_",
             attr_name_contains="cidr",
             literal=True,
@@ -1788,6 +1801,10 @@ RULES: list[Rule] = [
         match=Match(
             scope="block_attribute",
             block_types=["ingress"],
+            # AWS creates the default network ACL open in both directions, and leaves the
+            # filtering to security groups: writing that down opens nothing.
+            skip_resource_types=["aws_default_network_acl"],
+            skip_when_block_attribute_equals={"action": "deny"},
             attr_name_contains="cidr",
             literal=True,
             value_contains="::/0",
@@ -2834,11 +2851,14 @@ DOCS: list[CategoryDoc] = [
             "  detected.\n"
             "- `unreadable_file` (high): a changed file whose content could not be read,\n"
             "  such as a symbolic link pointing outside the repository.\n"
-            "- `schema_version_mismatch` (high): `required_providers` excludes the\n"
-            "  provider version the schema describes, so unknown-argument and ForceNew\n"
-            "  findings were not reported. The constraint is part of the change under\n"
-            "  review, so this is never accepted silently: list the provider under\n"
-            "  `accept_provider_version_mismatch` in the configuration to accept it.\n"
+            "- `schema_version_mismatch` (high, or medium): the provider version in use,\n"
+            "  read from `required_providers`, a `provider` block and\n"
+            "  `.terraform.lock.hcl`, is not the one the schema describes, so\n"
+            "  unknown-argument and ForceNew findings were not reported. It is high when\n"
+            "  the change under review sets that version, which would otherwise switch the\n"
+            "  checks off, and medium when the version was already there. List the\n"
+            "  provider under `accept_provider_version_mismatch` in the configuration to\n"
+            "  accept it.\n"
             "- `unsupported_file_format` (high): JSON syntax (`.tf.json`, `.tofu.json`),\n"
             "  which this scanner does not analyse. It blocks like a file that does not\n"
             "  parse: otherwise writing a resource as JSON would carry it past every\n"

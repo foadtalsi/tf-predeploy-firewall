@@ -690,11 +690,14 @@ The scanner could not analyse this file, or part of it:
   detected.
 - `unreadable_file` (high): a changed file whose content could not be read,
   such as a symbolic link pointing outside the repository.
-- `schema_version_mismatch` (high): `required_providers` excludes the
-  provider version the schema describes, so unknown-argument and ForceNew
-  findings were not reported. The constraint is part of the change under
-  review, so this is never accepted silently: list the provider under
-  `accept_provider_version_mismatch` in the configuration to accept it.
+- `schema_version_mismatch` (high, or medium): the provider version in use,
+  read from `required_providers`, a `provider` block and
+  `.terraform.lock.hcl`, is not the one the schema describes, so
+  unknown-argument and ForceNew findings were not reported. It is high when
+  the change under review sets that version, which would otherwise switch the
+  checks off, and medium when the version was already there. List the
+  provider under `accept_provider_version_mismatch` in the configuration to
+  accept it.
 - `unsupported_file_format` (high): JSON syntax (`.tf.json`, `.tofu.json`),
   which this scanner does not analyse. It blocks like a file that does not
   parse: otherwise writing a resource as JSON would carry it past every

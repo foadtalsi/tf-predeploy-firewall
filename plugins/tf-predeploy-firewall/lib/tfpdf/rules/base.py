@@ -55,6 +55,9 @@ class FileInput:
     #: None when references are not resolved.
     scope: EvalContext | None = None
 
+    #: The version constraint of each provider the module pins, such as {"aws": "~> 5.0"}.
+    provider_constraints: dict[str, str] = field(default_factory=dict)
+
 
 class Rule(Protocol):
     """A single risk detector."""
@@ -86,8 +89,9 @@ class RunOptions:
     #: behaves exactly as it did before, skipping non-literal values.
     repo_dir: str = ""
 
-    #: The files the change touches besides the scanned ones: the Terraform files it deletes and
-    #: the variable files it edits. They give the base revision its resources and values.
+    #: The files the change touches besides the scanned ones: the Terraform files it deletes, and
+    #: the variable files and provider lock files it edits. They give the base revision its
+    #: resources, values and provider versions.
     companion_files: list[ChangedFile] = field(default_factory=list)
 
     #: Adjust severities to the surrounding configuration: the ports an open firewall rule

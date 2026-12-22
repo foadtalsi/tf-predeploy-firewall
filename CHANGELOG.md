@@ -53,6 +53,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 - `unresolved_guard_value` covers the sources of firewall rules, and says when one of the
   possible values is the whole internet.
 - Values are followed through nested local modules, up to five levels.
+- IAM policies kept in a local, whole or in part, are read by every policy rule.
 - IAM policies loaded with `file()` or `templatefile()` from the repository are read.
 - The built-in packs describe 20 more resource types (AWS 53, Azure 43, Google Cloud 46), and
   record required, computed, numeric and boolean arguments.
@@ -61,6 +62,8 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 - `force_new_change` sees a value changed in a variable default, a local or a variable file, a
   resource moved to another file, and, at medium severity, an argument added or removed.
+- `schema_version_mismatch` blocks only when the change under review sets the provider version. A
+  version the repository already used is reported at medium severity.
 - 0.0.0.0/1 with 128.0.0.0/1 counts as 0.0.0.0/0.
 - A file is parsed once per scan. The largest of 13 public repositories went from 30 to 14
   seconds.
@@ -77,7 +80,17 @@ release; see the [usage guide](docs/usage.md) for current behavior.
   the base branch gained since looked removed by the change.
 - `unsafe_zero_index_on_conditional` no longer reports a block repeated under the same
   condition, written in a local or in a `for_each` filter (103 to 10 findings on those 13
-  repositories).
+  repositories), nor a read inside a conditional branch or a `dynamic` block under that condition,
+  nor a block repeated over the instances it reads (10 to 6).
+- `unknown_count_expression` no longer reports `length(aws_eip.nat)`: Terraform knows how many
+  instances a resource has while planning.
+- `open_cidr` and `open_cidr_in_block` no longer report a network ACL entry that denies every
+  address, nor the default network ACL, which AWS creates open.
+- The provider version is also read from `.terraform.lock.hcl`, from `provider` blocks and from the
+  root module calling a local module, so code written for an older provider is no longer judged
+  against the newest schema.
+- `deprecated_attribute` no longer reports an argument that is only deprecated in a later version
+  than the one the module accepts, such as `vpc = true` on `aws_eip` under `~> 4.60`.
 - `conflicting_arguments` no longer counts an argument that can be null (8 to 0).
 - `credential_value_hex` no longer reports commit hashes and digests stored under those names.
 - `nonsensitive_on_secret` no longer reports a test for an empty secret, nor a parameter that AWS

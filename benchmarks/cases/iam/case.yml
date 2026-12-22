@@ -16,7 +16,12 @@ expect:
   - {rule: iam_document_wildcard_principal, target: data.aws_iam_policy_document.public_queue}
   - {rule: iam_document_wildcard_principal, target: data.aws_iam_policy_document.public_key}
   - {rule: iam_wildcard, target: aws_s3_bucket_policy.public_next_to_a_guardrail}
+  - {rule: iam_wildcard, target: aws_iam_policy.document_in_local}
+  - {rule: iam_wildcard, target: aws_iam_policy.statements_in_local}
+  - {rule: iam_wildcard, target: aws_iam_policy.json_in_local}
 must_not_report:
+  - {rule: iam_wildcard, target: aws_iam_policy.guardrail_in_local}
+  - {rule: iam_wildcard, target: aws_iam_policy.logs_in_local}
   - {rule: iam_wildcard, target: aws_iam_policy.read_only_everywhere}
   - {rule: iam_wildcard, target: aws_s3_bucket_policy.organization_only}
   - {rule: iam_wildcard, target: aws_iam_role.ec2_can_assume}

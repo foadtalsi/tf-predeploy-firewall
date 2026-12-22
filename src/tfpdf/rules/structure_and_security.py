@@ -21,6 +21,7 @@ from .known_aws import (
     KNOWN_AWS_RESOURCE_TYPES,
     closest_known,
 )
+from .localtext import with_locals_written_out, written_locals
 
 # --- 1. hallucinated_resource_type ----------------------------------------
 
@@ -422,6 +423,7 @@ class IamOidcMissingConditionRule:
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         _, sources = _module_context(file_input)
+        locals_by_name = written_locals(sources)
         findings: list[Finding] = []
         for res in file_input.head_resources:
             if res.kind != Kind.RESOURCE or res.type != "aws_iam_role":
@@ -429,7 +431,7 @@ class IamOidcMissingConditionRule:
             trust = res.attributes.get("assume_role_policy")
             if trust is None:
                 continue
-            trust_text = _attr_text(sources, res, trust)
+            trust_text = with_locals_written_out(_attr_text(sources, res, trust), locals_by_name)
             match = _FEDERATED_OIDC_RE.search(trust_text)
             if match is None:
                 continue
