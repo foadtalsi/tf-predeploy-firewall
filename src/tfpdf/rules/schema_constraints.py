@@ -28,42 +28,37 @@ from .base import FileInput
 _BUILTIN_DEPRECATED: dict[str, dict[str, str]] = {
     "aws_iam_role": {
         "inline_policy": (
-            "deprecated in AWS provider v5 and removed in v6 — use standalone "
-            "`aws_iam_role_policy` resources instead"
+            "deprecated in AWS provider v5 — use standalone `aws_iam_role_policy` resources instead"
         ),
         "managed_policy_arns": (
-            "deprecated in AWS provider v5 and removed in v6 — use standalone "
+            "deprecated in AWS provider v5 — use standalone "
             "`aws_iam_role_policy_attachment` resources instead"
         ),
     },
     "aws_s3_bucket": {
-        "acl": "deprecated/removed in AWS provider v4+ — use `aws_s3_bucket_acl` instead",
-        "versioning": (
-            "deprecated/removed in AWS provider v4+ — use `aws_s3_bucket_versioning` instead"
-        ),
+        "acl": "deprecated in AWS provider v4 — use `aws_s3_bucket_acl` instead",
+        "versioning": ("deprecated in AWS provider v4 — use `aws_s3_bucket_versioning` instead"),
         "server_side_encryption_configuration": (
-            "deprecated/removed in AWS provider v4+ — use "
+            "deprecated in AWS provider v4 — use "
             "`aws_s3_bucket_server_side_encryption_configuration` instead"
         ),
-        "logging": "deprecated/removed in AWS provider v4+ — use `aws_s3_bucket_logging` instead",
+        "logging": "deprecated in AWS provider v4 — use `aws_s3_bucket_logging` instead",
         "lifecycle_rule": (
-            "deprecated/removed in AWS provider v4+ — use "
-            "`aws_s3_bucket_lifecycle_configuration` instead"
+            "deprecated in AWS provider v4 — use `aws_s3_bucket_lifecycle_configuration` instead"
         ),
         "cors_rule": (
-            "deprecated/removed in AWS provider v4+ — use `aws_s3_bucket_cors_configuration` instead"
+            "deprecated in AWS provider v4 — use `aws_s3_bucket_cors_configuration` instead"
         ),
         "website": (
-            "deprecated/removed in AWS provider v4+ — use "
-            "`aws_s3_bucket_website_configuration` instead"
+            "deprecated in AWS provider v4 — use `aws_s3_bucket_website_configuration` instead"
         ),
-        "policy": "deprecated/removed in AWS provider v4+ — use `aws_s3_bucket_policy` instead",
+        "policy": "deprecated in AWS provider v4 — use `aws_s3_bucket_policy` instead",
     },
     "aws_eip": {
         "vpc": 'deprecated in AWS provider v5 and removed in v6 — use `domain = "vpc"` instead',
     },
     "aws_db_instance": {
-        "name": "deprecated/removed in AWS provider v5 — use `db_name` instead",
+        "name": "removed in AWS provider v5 — use `db_name` instead",
     },
     "aws_s3_bucket_object": {
         "bucket": "resource `aws_s3_bucket_object` is deprecated — use `aws_s3_object` instead",
@@ -88,6 +83,7 @@ _BUILTIN_DEPRECATED: dict[str, dict[str, str]] = {
 }
 
 _DEPRECATED_SINCE_RE = re.compile(r"AWS provider v(\d+)")
+_REMOVED_SINCE_RE = re.compile(r"removed in (?:AWS provider )?v(\d+)")
 
 #: Resource type -> list of mutually exclusive argument groups (setting 2+ in one group fails validate).
 _BUILTIN_CONFLICTS: dict[str, tuple[tuple[str, ...], ...]] = {
@@ -259,6 +255,18 @@ def _deprecated_in_the_pinned_version(
     return applicable
 
 
+def _deprecation_severity(guidance: str, constraint: str) -> Severity:
+    """High for an argument the provider refuses, medium for one it still accepts."""
+    if guidance.startswith("not a valid argument"):
+        return Severity.HIGH
+    removed = _REMOVED_SINCE_RE.search(guidance)
+    if removed is not None and providerversion.allows_major_or_later(
+        constraint, int(removed.group(1))
+    ):
+        return Severity.HIGH
+    return Severity.MEDIUM
+
+
 def _describes_the_pinned_version(
     knowledge_base: KnowledgeBase, file_input: FileInput, resource: Resource
 ) -> bool:
@@ -275,12 +283,12 @@ class DeprecatedAttributeRule:
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         findings: list[Finding] = []
+        aws_constraint = file_input.provider_constraints.get("aws", "")
         for res in file_input.head_resources:
             if res.kind != Kind.RESOURCE:
                 continue
             deprecated_map = _deprecated_in_the_pinned_version(
-                _BUILTIN_DEPRECATED.get(res.type, {}),
-                file_input.provider_constraints.get("aws", ""),
+                _BUILTIN_DEPRECATED.get(res.type, {}), aws_constraint
             )
             if knowledge_base is not None and _describes_the_pinned_version(
                 knowledge_base, file_input, res
@@ -302,7 +310,7 @@ class DeprecatedAttributeRule:
                         line=line,
                         category=Category.TUTORIAL_PATTERN,
                         rule_name="deprecated_attribute",
-                        severity=Severity.HIGH,
+                        severity=_deprecation_severity(guidance, aws_constraint),
                         resource=addr,
                         message=f"{addr}.{name} is {guidance}",
                         suggestion=f"Migrate `{name}`: {guidance}.",
@@ -477,10 +485,10 @@ _VALID_RDS_CLASS_SIZES = frozenset(
 
 _RDS_CLASS_SHAPE_RE = re.compile(r"^db\.([a-z0-9]+)\.([a-z0-9]+)$")
 _VAR_BOOL_DEFAULT_RE = re.compile(
-    r'variable\s+"([^"]+)"\s*\{[^}]*\btype\s*=\s*bool\b[^}]*\}', re.DOTALL
+    r'variable\s+"?([^"\s{]+)"?\s*\{[^}]*\btype\s*=\s*bool\b[^}]*\}', re.DOTALL
 )
 _VAR_DEFAULT_NUM_RE = re.compile(
-    r'variable\s+"([^"]+)"\s*\{[^}]*\bdefault\s*=\s*(\d+)\b[^}]*\}', re.DOTALL
+    r'variable\s+"?([^"\s{]+)"?\s*\{[^}]*\bdefault\s*=\s*(\d+)\b[^}]*\}', re.DOTALL
 )
 _VAR_LOCAL_CACHE_DEFAULT_RE = re.compile(
     r'cache_type\s*=\s*(?:"LOCAL"|optional\s*\(\s*string\s*,\s*"LOCAL"\s*\))'

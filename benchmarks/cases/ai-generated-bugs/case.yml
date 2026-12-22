@@ -97,6 +97,7 @@ must_not_report:
   - {rule: unsafe_zero_index_on_conditional, target: aws_ssm_parameter.idx_ok_1}
   - {rule: unsafe_zero_index_on_conditional, target: output.idx_ok_2}
   - {rule: unsafe_zero_index_on_conditional, target: output.idx_ok_3}
+  - {rule: unsafe_zero_index_on_conditional, target: output.idx_ok_4}
 
   - {rule: relative_file_path_without_path_module, target: aws_s3_object.rel_ok_1}
   - {rule: relative_file_path_without_path_module, target: aws_s3_object.rel_ok_2}

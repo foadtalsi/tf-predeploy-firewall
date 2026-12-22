@@ -85,6 +85,17 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 ### Fixed
 
+- Block labels written without quotes (`resource aws_ecr_repository repository {`) are read
+  everywhere. Provider detection missed them, so the full schema pack was not loaded; the checks
+  on outputs, repeated variables and backends, and variable types had the same gap.
+- Credentials written in a `backend` block, or in a `.tfbackend` file, are reported. They
+  were not looked at.
+- `unsafe_zero_index_on_conditional` no longer reports `[0]` on a resource sized by a list or a
+  number, such as `aws_subnet.public[0]` with `count = length(var.zones)`. It does when the count
+  can be zero: `var.create ? 1 : 0`, or a list that is empty by default.
+- `deprecated_attribute` reports an argument the provider still accepts, such as `inline_policy`
+  on `aws_iam_role`, as medium, so it no longer blocks, and no longer says it was removed. An
+  argument the installed version refuses still blocks.
 - The files of a local module were judged one by one once the module had a caller, so a bucket
   whose versioning sat in another file was reported as unversioned.
 - The base revision was read at the tip of the base branch instead of the merge base, so what

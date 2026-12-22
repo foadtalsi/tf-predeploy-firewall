@@ -9,6 +9,9 @@ from __future__ import annotations
 import functools
 import re
 
+from .. import hcl
+from ..hcl import EvalContext, Expression
+from ..hcl.ast import ConditionalExpr, ParenthesesExpr, ScopeTraversalExpr
 from ..parser import Attribute, Kind, Resource
 from ..report.finding import Category, Finding, Severity
 from ..ruledef.rules import REPLICA_ARGUMENTS
@@ -16,6 +19,7 @@ from ..schema import KnowledgeBase
 from .base import FileInput
 from .declarative import is_certainly_set
 from .guards import conditions_of_reads
+from .validity import parse_body
 
 # --- Helpers --------------------------------------------------------------
 
@@ -440,17 +444,52 @@ class ContainerImageLatestTagRule:
 
 # --- 8. unsafe_zero_index_on_conditional ----------------------------------
 
-_OUTPUT_BLOCK_RE = re.compile(r'\boutput\s+"([^"]+)"\s*\{([^}]*)\}', re.DOTALL)
+_OUTPUT_BLOCK_RE = re.compile(r'\boutput\s+"?([^"\s{]+)"?\s*\{([^}]*)\}', re.DOTALL)
 _RESOURCE_ZERO_INDEX_RE = re.compile(
     r"\b((?:aws|azurerm|google|kubernetes|helm|cloudflare)_[a-z0-9_]+\.[a-zA-Z0-9_-]+)\[0\]"
 )
+
+
+def _counts_in_module(file_input: FileInput) -> dict[str, Expression]:
+    """The `count` of each resource of the module, by address."""
+    counts: dict[str, Expression] = {}
+    sources = file_input.module_sources or {file_input.path: file_input.head_source}
+    for path, source in sources.items():
+        body = parse_body(path, source)
+        for block in body.blocks_of_type("resource") if body is not None else []:
+            count = block.body.attributes.get("count")
+            if count is not None and len(block.labels) == 2:
+                counts[".".join(block.labels)] = count.expr
+    return counts
+
+
+def _can_be_zero(count: Expression, scope: EvalContext | None) -> bool:
+    """Whether a count is zero, or has a branch that is: `var.create ? 1 : 0`. A count taken
+    from a list or a number that is not known, `length(var.zones)`, is not a switch."""
+    if isinstance(count, ParenthesesExpr):
+        return _can_be_zero(count.wrapped, scope)
+    if isinstance(count, ConditionalExpr):
+        return _can_be_zero(count.true_result, scope) or _can_be_zero(count.false_result, scope)
+    if isinstance(count, ScopeTraversalExpr) and count.traversal.root_name == "local":
+        name = count.traversal.render().removeprefix("local.")
+        local_expression = getattr(scope, "local_expressions", {}).get(name)
+        if local_expression is not None:
+            return _can_be_zero(local_expression, scope)
+    value, diagnostics = count.value(scope)
+    return (
+        not diagnostics.has_errors()
+        and value.type is hcl.NUMBER
+        and value.is_wholly_known()
+        and not value.is_null()
+        and value.as_decimal() == 0
+    )
 
 
 _GUARDED_VALUE_RE = re.compile(r"\bvalue\s*=\s*(?:try|one|can)\(")
 
 
 class UnsafeZeroIndexOnConditionalRule:
-    """Detect unguarded `[0]` indexing on conditional (`count = ... ? 1 : 0`) resources or in outputs."""
+    """Detect unguarded `[0]` indexing on resources whose count can be zero (`... ? 1 : 0`)."""
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         if not file_input.head_source:
@@ -461,6 +500,11 @@ class UnsafeZeroIndexOnConditionalRule:
         lines = cleaned.splitlines()
         findings: list[Finding] = []
         reported: set[tuple[int, str]] = set()
+        never_empty = {
+            address
+            for address, count in _counts_in_module(file_input).items()
+            if not _can_be_zero(count, file_input.scope)
+        }
 
         # 1. Output blocks indexing [0] without try()/one()/ternary guard.
         # Run before resource scan so output lines are attributed to `output.<name>`
@@ -471,6 +515,8 @@ class UnsafeZeroIndexOnConditionalRule:
             body_offset = out_match.start(2)
             for idx_match in _RESOURCE_ZERO_INDEX_RE.finditer(body):
                 addr = idx_match.group(1)
+                if addr in never_empty:
+                    continue
                 abs_offset = body_offset + idx_match.start()
                 line = _line_of_offset(cleaned, abs_offset)
                 line_text = lines[line - 1]
@@ -508,10 +554,9 @@ class UnsafeZeroIndexOnConditionalRule:
             if res.kind != Kind.RESOURCE:
                 continue
             count_attr = res.attributes.get("count")
-            if count_attr is not None:
+            if count_attr is not None and addr not in never_empty:
                 count_src = _attr_source(file_input.head_source, count_attr)
-                if "?" in count_src or "length(" in count_src:
-                    conditional_guards[addr] = _extract_guard_condition(count_src)
+                conditional_guards[addr] = _extract_guard_condition(count_src)
 
         for match in _RESOURCE_ZERO_INDEX_RE.finditer(cleaned):
             addr = match.group(1)

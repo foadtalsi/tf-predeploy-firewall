@@ -20,7 +20,16 @@ from pathlib import Path
 from typing import Any, TextIO
 
 #: The file types a scan reads; an edit to anything else is ignored.
-TERRAFORM_SUFFIXES = (".tf", ".tf.json", ".tofu", ".tofu.json", ".tfvars", ".tfvars.json", ".hcl")
+TERRAFORM_SUFFIXES = (
+    ".tf",
+    ".tf.json",
+    ".tofu",
+    ".tofu.json",
+    ".tfvars",
+    ".tfvars.json",
+    ".tfbackend",
+    ".hcl",
+)
 
 #: How many blocking findings the reason lists. The agent can scan for the rest.
 MAX_LISTED = 10

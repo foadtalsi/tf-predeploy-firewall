@@ -22,6 +22,7 @@ from .known_aws import (
     closest_known,
 )
 from .localtext import with_locals_written_out, written_locals
+from .validity import parse_body
 
 # --- 1. hallucinated_resource_type ----------------------------------------
 
@@ -174,8 +175,20 @@ class HallucinatedResourceTypeRule:
 
 # --- 2. duplicate_block_declaration ---------------------------------------
 
-_BACKEND_BLOCK_RE = re.compile(r'\bbackend\s+"[^"]+"\s*\{')
-_VARIABLE_BLOCK_RE = re.compile(r'^\s*variable\s+"([^"]+)"\s*\{', re.MULTILINE)
+_VARIABLE_BLOCK_RE = re.compile(r'^\s*variable\s+"?([^"\s{]+)"?\s*\{', re.MULTILINE)
+
+
+def _backend_lines(path: str, source: bytes) -> list[int]:
+    """The line of each `backend` block. Read from the parsed file: without quotes, the text
+    `backend name {` is also how Varnish configurations inside a heredoc start."""
+    body = parse_body(path, source)
+    if body is None:
+        return []
+    return [
+        backend.type_range.start.line
+        for terraform in body.blocks_of_type("terraform")
+        for backend in terraform.body.blocks_of_type("backend")
+    ]
 
 
 class DuplicateBlockDeclarationRule:
@@ -192,8 +205,7 @@ class DuplicateBlockDeclarationRule:
         var_locs: dict[str, list[tuple[str, int]]] = {}
         for path, raw in sorted(sources.items()):
             cleaned = "\n".join(_strip_comments(raw.decode("utf-8", errors="replace")))
-            for m in _BACKEND_BLOCK_RE.finditer(cleaned):
-                backend_locs.append((path, _line_of_offset(cleaned, m.start())))
+            backend_locs.extend((path, line) for line in _backend_lines(path, raw))
             for m in _VARIABLE_BLOCK_RE.finditer(cleaned):
                 var_locs.setdefault(m.group(1), []).append(
                     (path, _line_of_offset(cleaned, m.start()))

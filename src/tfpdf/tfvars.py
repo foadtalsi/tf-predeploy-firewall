@@ -1,4 +1,4 @@
-"""Check Terraform variable files for hardcoded credentials."""
+"""Check Terraform variable files and backend configuration files for hardcoded credentials."""
 
 from __future__ import annotations
 
@@ -26,15 +26,20 @@ _REMEDY = (
     "gitignored tfvars file, or your secret manager). If this file is already committed, "
     "the value is disclosed: rotate it."
 )
+_BACKEND_REMEDY = (
+    " — give backend credentials through the environment (AWS_SECRET_ACCESS_KEY, "
+    "ARM_CLIENT_SECRET, PG_CONN_STR). If this file is already committed, the value is "
+    "disclosed: rotate it."
+)
 
 
 def is_tfvars_path(path: str) -> bool:
-    """Recognize Terraform variable files, including .auto.tfvars and JSON forms."""
-    return path.endswith((".tfvars", ".tfvars.json"))
+    """Recognize variable files, .auto.tfvars and JSON forms included, and .tfbackend files."""
+    return path.endswith((".tfvars", ".tfvars.json", ".tfbackend"))
 
 
 def scan_file(path: str, source: bytes) -> list[Finding]:
-    """Check .tfvars and .tfvars.json files for credentials and unrestricted CIDRs."""
+    """Check .tfvars, .tfvars.json and .tfbackend files for credentials and unrestricted CIDRs."""
     if path.endswith(".json"):
         return _scan_json(path, source)
     return _scan_hcl(path, source)
@@ -93,6 +98,9 @@ def _judge_string(path: str, name: str, value: str, line: int) -> list[Finding]:
     # The attribute name is the last path segment: for `db = { password = "x" }`
     # the credential-ness lives in "password", not in "db.password".
     leaf = name.rsplit(".", 1)[-1]
+    is_backend = path.endswith(".tfbackend")
+    file_kind = "backend configuration" if is_backend else ".tfvars"
+    remedy = _BACKEND_REMEDY if is_backend else _REMEDY
 
     def finding(rule_name: str, severity: Severity, message: str) -> list[Finding]:
         return [
@@ -115,7 +123,7 @@ def _judge_string(path: str, name: str, value: str, line: int) -> list[Finding]:
         return finding(
             "tfvars_credential_name",
             Severity.CRITICAL,
-            f'"{name}" is a hardcoded credential in a .tfvars file' + _REMEDY,
+            f'"{name}" is a hardcoded credential in a {file_kind} file' + remedy,
         )
 
     label, ok = match_credential_value_pattern(value)
@@ -123,7 +131,7 @@ def _judge_string(path: str, name: str, value: str, line: int) -> list[Finding]:
         return finding(
             "tfvars_credential_value",
             Severity.CRITICAL,
-            f'"{name}" matches pattern: {label}' + _REMEDY,
+            f'"{name}" matches pattern: {label}' + remedy,
         )
 
     if is_open_cidr(value):
@@ -141,7 +149,7 @@ def _judge_string(path: str, name: str, value: str, line: int) -> list[Finding]:
             Severity.HIGH,
             f'"{name}" is a high-entropy string ({bits:.1f} bits/char over '
             f"{byte_len(value)} chars) — the statistical signature of a machine-generated "
-            f"secret; if it is one{_REMEDY}",
+            f"secret; if it is one{remedy}",
         )
     return []
 

@@ -68,7 +68,7 @@ tf-predeploy-firewall --uncommitted
 tf-predeploy-firewall --staged
 ```
 
-The scanner also checks `terragrunt.hcl`, `.tfvars`, and `.tfvars.json` files.
+The scanner also checks `terragrunt.hcl`, `.tfvars`, `.tfvars.json`, and `.tfbackend` files.
 Use `--help` for all options and `--format text` for a compact report in CI logs.
 
 ## What a finding looks like
@@ -122,6 +122,7 @@ on:
       - "**/*.tofu.json"
       - "**/*.tfvars"
       - "**/*.tfvars.json"
+      - "**/*.tfbackend"
       - "**/terragrunt.hcl"
 
 permissions: {}

@@ -1,4 +1,4 @@
-"""Collect variable files for each of the scanner's four scan modes."""
+"""Collect variable files and backend configuration files for each of the scanner's four scan modes."""
 
 from __future__ import annotations
 
@@ -15,12 +15,12 @@ from .git import (
 )
 from .local import _staged_files, _uncommitted_files
 
-TFVARS_PATHSPECS = ("*.tfvars", "*.tfvars.json")
+TFVARS_PATHSPECS = ("*.tfvars", "*.tfvars.json", "*.tfbackend")
 
 
 def is_tfvars(path: str) -> bool:
     """Match variable-file paths when Git is not performing the path filtering."""
-    return path.endswith((".tfvars", ".tfvars.json"))
+    return path.endswith((".tfvars", ".tfvars.json", ".tfbackend"))
 
 
 def changed_tfvars_files(repo_dir: str, base_ref: str, head_ref: str) -> list[ChangedFile]:

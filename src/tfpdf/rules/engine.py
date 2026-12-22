@@ -1348,8 +1348,8 @@ def _written_texts(expression: hcl.Expression) -> list[str]:
 def _isolated_block_credentials(
     path: str, source: bytes, existing_findings: list[Finding]
 ) -> list[Finding]:
-    """Flag literal credentials declared in `variable`, `locals`, or `output` blocks even when
-    never consumed by a resource attribute in this file."""
+    """Flag literal credentials declared in `variable`, `locals`, `output` or `backend` blocks,
+    even when never consumed by a resource attribute in this file."""
     import re
 
     from ..report.finding import Category, Severity
@@ -1460,6 +1460,27 @@ def _isolated_block_credentials(
                     )
                 else:
                     found.extend(_recognized_formats(f"local.{local_name}", attr))
+        elif block.type == "terraform":
+            for backend in block.body.blocks_of_type("backend"):
+                for name, attr in backend.body.attributes.items():
+                    if _is_secret_literal(name, attr.expr):
+                        found.append(
+                            Finding(
+                                file=path,
+                                line=attr.src_range.start.line,
+                                category=Category.TUTORIAL_PATTERN,
+                                rule_name="hardcoded_credential",
+                                severity=Severity.CRITICAL,
+                                resource="terraform.backend",
+                                message=(
+                                    f'the backend sets "{name}" to a hardcoded credential literal '
+                                    "— give it through the environment, such as "
+                                    "AWS_SECRET_ACCESS_KEY, ARM_CLIENT_SECRET or PG_CONN_STR"
+                                ),
+                            )
+                        )
+                    else:
+                        found.extend(_recognized_formats("terraform.backend", attr))
         elif block.type == "output" and len(block.labels) == 1:
             out_name = block.labels[0]
             value_attr = block.body.attributes.get("value")

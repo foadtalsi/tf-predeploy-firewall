@@ -40,7 +40,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `secretsmanager_wildcard_without_dash` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `invalid_public_ecr_url` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `container_image_latest_tag` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `unsafe_zero_index_on_conditional` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `unsafe_zero_index_on_conditional` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `relative_file_path_without_path_module` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `local_exec_db_or_secret` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `ecs_execution_role_missing_secrets_access` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -204,7 +204,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `remote_module_made_public` | experimental | 1 | 3 | 2 | 3 | 0 | 0 | 100% | 100% |
 | `remote_module_data_loss` | experimental | 1 | 3 | 3 | 3 | 0 | 0 | 100% | 100% |
 
-All rules: 799 positives, 605 near misses, 799 true positives, 0 false positives, 0 false negatives.
+All rules: 799 positives, 606 near misses, 799 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 

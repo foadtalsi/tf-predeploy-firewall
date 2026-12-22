@@ -338,6 +338,12 @@ resource "aws_ssm_parameter" "idx_ok_1" {
   type  = "String"
   value = try(aws_s3_bucket.cond_bucket[0].id, "")
 }
+resource "aws_sqs_queue" "per_zone" {
+  count = length(var.zones)
+}
+output "idx_ok_4" {
+  value = aws_sqs_queue.per_zone[0].arn
+}
 output "idx_ok_2" {
   value = one(aws_s3_bucket.cond_bucket[*].id)
 }

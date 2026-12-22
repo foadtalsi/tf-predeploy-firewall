@@ -290,3 +290,17 @@ def test_no_google_beta_warning_once_its_pack_is_loaded(
     files = [ChangedFile(path="main.tf", head_content=BETA_DISK.encode())]
     warn_uncovered_providers(files, knowledge_base.coverage())
     assert capsys.readouterr().err == ""
+
+
+@pytest.mark.parametrize(
+    "header",
+    [
+        'resource "aws_ecr_repository" "repository" {',
+        "resource aws_ecr_repository repository {",
+        'data "aws_ecr_repository" "repository" {',
+        "data aws_ecr_repository repository {",
+    ],
+)
+def test_provider_is_detected_with_and_without_quotes(header: str) -> None:
+    file = ChangedFile(path="main.tf", head_content=f"{header}\n}}\n".encode())
+    assert detect_providers([file]) == ["aws"]

@@ -47,10 +47,10 @@ SCHEMALESS_PROVIDERS = frozenset(
 )
 
 #: Pulls the provider prefix out of resource and data block headers:
-#: `resource "aws_db_instance" …` → aws. The convention — everything before the
-#: first underscore names the provider — is universal across registry
-#: providers because the registry itself enforces it.
-_PROVIDER_PREFIX = re.compile(rb'^\s*(?:resource|data)\s+"([a-z][a-z0-9]*)_', re.MULTILINE)
+#: `resource "aws_db_instance" …` → aws, with or without the quotes.
+#: The convention — everything before the first underscore names the provider —
+#: is universal across registry providers because the registry itself enforces it.
+_PROVIDER_PREFIX = re.compile(rb'^\s*(?:resource|data)\s+"?([a-z][a-z0-9]*)_', re.MULTILINE)
 
 #: Pulls the local name out of a `provider = google-beta.west` meta-argument,
 #: quoted or not. Only variants are kept from it (see PROVIDER_VARIANTS):
