@@ -122,10 +122,7 @@ def test_backend_without_credentials_is_silent(tmp_path: Path) -> None:
 
 def test_backend_configuration_file_is_scanned() -> None:
     assert is_tfvars("prod.s3.tfbackend")
-    source = (
-        f'bucket     = "state"\naccess_key = "{ACCESS_KEY}"\n'
-        f'secret_key = "{SECRET_KEY}"\n'
-    )
+    source = f'bucket     = "state"\naccess_key = "{ACCESS_KEY}"\nsecret_key = "{SECRET_KEY}"\n'
     findings = tfvars.scan_file("prod.s3.tfbackend", source.encode())
     assert [finding.line for finding in findings] == [2, 3]
     assert all("tfvars" not in finding.message for finding in findings)
