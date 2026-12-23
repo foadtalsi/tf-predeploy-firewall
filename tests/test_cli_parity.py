@@ -188,6 +188,8 @@ ADDED_FIXTURE_FINDINGS = frozenset(
         ("hardening_missing", "main.tf", 5, "does not enable IAM database authentication"),
         ("audit_disabled", "main.tf", 30, "has no server access logging"),
         ("unknown_attribute", "main.tf", 5, 'does not set "instance_class"'),
+        ("missing_lifecycle", "main.tf", 5, "backup_retention_period is not set"),
+        ("tutorial_pattern", "main.tf", 7, 'PostgreSQL reserves the user name "admin"'),
     }
 )
 

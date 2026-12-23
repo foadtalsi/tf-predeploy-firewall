@@ -2,7 +2,7 @@
  "format_version": 1,
  "id": "cloudflare-base",
  "provider": "cloudflare",
- "provider_version": "5.29.0",
+ "provider_version": "5.30.0",
  "resources": {
   "cloudflare_account": {
    "booleans": [
@@ -17,7 +17,6 @@
    ],
    "critical": true,
    "force_new_top_level": [
-    "standalone",
     "unit"
    ],
    "nested_blocks": {
@@ -1742,6 +1741,9 @@
    ]
   },
   "cloudflare_r2_bucket": {
+   "booleans": [
+    "force_destroy"
+   ],
    "computed_when_absent": [
     "jurisdiction",
     "location",
@@ -1770,6 +1772,7 @@
     "depends_on",
     "dynamic",
     "for_each",
+    "force_destroy",
     "id",
     "jurisdiction",
     "lifecycle",
@@ -2283,16 +2286,11 @@
     "clearance_level",
     "ephemeral_id",
     "offlabel",
-    "page",
-    "per_page",
     "region"
    ],
    "force_new_top_level": [
-    "account_id"
-   ],
-   "numbers": [
-    "page",
-    "per_page"
+    "account_id",
+    "region"
    ],
    "read_only": [
     "created_on",
@@ -2318,11 +2316,9 @@
     "created_on",
     "depends_on",
     "deployed_via",
-    "direction",
     "domains",
     "dynamic",
     "ephemeral_id",
-    "filter",
     "for_each",
     "id",
     "last_modified_via",
@@ -2331,9 +2327,6 @@
     "modified_on",
     "name",
     "offlabel",
-    "order",
-    "page",
-    "per_page",
     "provider",
     "provisioner",
     "region",
@@ -2359,11 +2352,18 @@
    ],
    "nested_blocks": {
     "observability": [
+     "agents",
      "enabled",
      "head_sampling_rate",
      "issues",
      "logs",
+     "redact_query_string",
      "traces"
+    ],
+    "observability.agents": [
+     "enabled",
+     "head_sampling_rate",
+     "persist"
     ],
     "observability.issues": [
      "enabled"
@@ -2400,12 +2400,18 @@
      "subrequests"
     ],
     "previews_base_config.observability": [
+     "agents",
      "enabled",
      "head_sampling_rate",
      "issues",
      "logs",
      "redact_query_string",
      "traces"
+    ],
+    "previews_base_config.observability.agents": [
+     "enabled",
+     "head_sampling_rate",
+     "persist"
     ],
     "previews_base_config.observability.issues": [
      "enabled"
@@ -2553,7 +2559,6 @@
     "main_module",
     "migrations",
     "package_dependencies",
-    "placement",
     "usage_model",
     "worker_id"
    ],
@@ -3148,7 +3153,11 @@
      "params",
      "worker"
     ],
+    "bindings.outbound.params": [
+     "name"
+    ],
     "bindings.outbound.worker": [
+     "entrypoint",
      "environment",
      "service"
     ],
@@ -3213,11 +3222,18 @@
      "name"
     ],
     "observability": [
+     "agents",
      "enabled",
      "head_sampling_rate",
      "issues",
      "logs",
+     "redact_query_string",
      "traces"
+    ],
+    "observability.agents": [
+     "enabled",
+     "head_sampling_rate",
+     "persist"
     ],
     "observability.issues": [
      "enabled"
@@ -3378,11 +3394,16 @@
      "hostname",
      "l4_protocol",
      "mcp_server_id",
+     "overrides",
      "port_range",
      "type",
      "uri",
      "vnet_id",
      "worker_id"
+    ],
+    "destinations.overrides": [
+     "behavior",
+     "path_pattern"
     ],
     "footer_links": [
      "name",
@@ -3424,7 +3445,8 @@
      "mfa_config",
      "name",
      "precedence",
-     "require"
+     "require",
+     "session_duration"
     ],
     "policies.connection_rules": [
      "rdp",
@@ -3966,6 +3988,7 @@
      "issuer_url",
      "login_page_auto_prompt",
      "max_sso_url_length",
+     "metadata_url",
      "okta_account",
      "onelogin_account",
      "ping_env_id",
@@ -4583,7 +4606,6 @@
   },
   "cloudflare_zero_trust_tunnel_cloudflared_config": {
    "computed_when_absent": [
-    "config",
     "source"
    ],
    "force_new_top_level": [

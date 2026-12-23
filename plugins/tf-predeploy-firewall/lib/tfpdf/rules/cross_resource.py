@@ -13,6 +13,7 @@ from ..parser import Attribute, Kind, Resource
 from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
 from .base import FileInput
+from .known_aws import KNOWN_AWS_MANAGED_POLICIES, closest_known
 
 
 def _without_comments(text: str) -> str:
@@ -188,10 +189,16 @@ def _role_grants_secrets_access(
     sources: dict[str, bytes],
 ) -> bool:
     """Check whether `aws_iam_role.<role_name>` has any inline or attached policy allowing secrets
-    read: inline in the role, through aws_iam_role_policy, aws_iam_role_policy_attachment or
-    aws_iam_policy_attachment, written literally, with jsonencode(), or in an
-    aws_iam_policy_document the policy references.
+    read."""
+    return _grants_secrets_read(role_policy_text(role_name, resources, sources))
+
+
+def role_policy_text(role_name: str, resources: list[Resource], sources: dict[str, bytes]) -> str:
+    """The text of every policy of `aws_iam_role.<role_name>`: inline in the role, through
+    aws_iam_role_policy, aws_iam_role_policy_attachment or aws_iam_policy_attachment, written
+    literally, with jsonencode(), or in an aws_iam_policy_document the policy references.
     """
+    parts: list[str] = []
     role_reference = _role_reference_re(role_name)
 
     for res in resources:
@@ -214,10 +221,8 @@ def _role_grants_secrets_access(
             text = _resource_text(sources, res)
         else:
             continue
-        if _grants_secrets_read(_policy_text_with_references(text, resources, sources)):
-            return True
-
-    return False
+        parts.append(_policy_text_with_references(text, resources, sources))
+    return "\n".join(parts)
 
 
 class EcsExecutionRoleMissingSecretsRule:
@@ -592,10 +597,48 @@ _KNOWN_EKS_ACCESS_POLICIES = frozenset(
         "AmazonEKSEditPolicy",
         "AmazonEKSViewPolicy",
         "AmazonEKSAutoNodePolicy",
+        "AmazonEKSACKPolicy",
+        "AmazonEKSArgoCDClusterPolicy",
+        "AmazonEKSArgoCDPolicy",
+        "AmazonEKSBlockStorageClusterPolicy",
+        "AmazonEKSBlockStoragePolicy",
+        "AmazonEKSClusterInsightsPolicy",
+        "AmazonEKSComputeClusterPolicy",
+        "AmazonEKSComputePolicy",
+        "AmazonEKSHybridPolicy",
+        "AmazonEKSKROPolicy",
+        "AmazonEKSLoadBalancingClusterPolicy",
+        "AmazonEKSLoadBalancingPolicy",
+        "AmazonEKSNetworkingClusterPolicy",
+        "AmazonEKSNetworkingPolicy",
+        "AmazonEKSPodIdentityPolicy",
+        "AmazonEKSSecretAdminPolicy",
+        "AmazonEKSSecretReaderPolicy",
         "AmazonEMRContainersJobExecutionPolicy",
     }
 )
+#: Names that sound right and that AWS does not have.
+_INVENTED_EKS_ACCESS_POLICIES = frozenset(
+    {
+        "AmazonEKSDeveloperPolicy",
+        "AmazonEKSReadOnlyPolicy",
+        "AmazonEKSReadPolicy",
+        "AmazonEKSViewerPolicy",
+    }
+)
 _EKS_ACCESS_POLICY_ARN_RE = re.compile(r"eks::aws:cluster-access-policy/([A-Za-z0-9_-]+)")
+
+
+def _is_not_an_access_policy(name: str) -> bool:
+    """Whether the name is invented, misspelled or that of an IAM policy. AWS adds access policies,
+    so any other name may be a new one."""
+    if name in _KNOWN_EKS_ACCESS_POLICIES:
+        return False
+    return (
+        name in _INVENTED_EKS_ACCESS_POLICIES
+        or name in KNOWN_AWS_MANAGED_POLICIES
+        or closest_known(name, _KNOWN_EKS_ACCESS_POLICIES, 2) is not None
+    )
 
 
 class UnsupportedResourceAssociationRule:
@@ -620,7 +663,7 @@ class UnsupportedResourceAssociationRule:
             and r.type == "aws_eks_access_entry"
             and (t := r.attributes.get("type")) is not None
             and t.is_literal
-            and t.raw_value != "STANDARD"
+            and t.raw_value not in ("STANDARD", "EC2")
         }
         has_tgw_vpn = any(
             r.kind == Kind.RESOURCE
@@ -663,7 +706,7 @@ class UnsupportedResourceAssociationRule:
                 if pol_attr is not None:
                     pol_text = _attr_text(sources, res, pol_attr)
                     m = _EKS_ACCESS_POLICY_ARN_RE.search(pol_text)
-                    if m and m.group(1) not in _KNOWN_EKS_ACCESS_POLICIES:
+                    if m and _is_not_an_access_policy(m.group(1)):
                         findings.append(
                             Finding(
                                 file=file_input.path,

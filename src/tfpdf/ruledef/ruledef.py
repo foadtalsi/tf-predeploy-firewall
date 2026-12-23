@@ -108,6 +108,9 @@ class Match:
     #: the document denies the same actions on the same resources to every caller outside a
     #: VPC endpoint, a network, an account or an organization.
     skip_when_denied_to_other_callers: bool = False
+    #: Skips an aws_iam_policy_document used only where a policy limits what other policies
+    #: grant, such as a VPC endpoint policy or a service control policy.
+    skip_documents_that_grant_nothing: bool = False
     #: Skips a resource when it has a top-level block of one of these types, such as a `deny`
     #: block on a firewall rule: the same source range then closes the network instead of
     #: opening it.
@@ -142,6 +145,8 @@ class Match:
     #: Skips a value written to be replaced (REPLACE ME, changeme, dummy-..., *EXAMPLE*): a
     #: placeholder in source is not a leaked secret.
     value_not_placeholder: bool = False
+    #: Skips a readable text written in base64, such as a startup script.
+    value_not_encoded_text: bool = False
 
     #: Also judges the pieces of text written in a value that cannot be evaluated as a whole, such
     #: as a script with one interpolation. For patterns that recognize a secret on its own.
@@ -479,6 +484,7 @@ def _match_from_dict(d: dict[str, Any]) -> Match:
         skip_when_block_contains=_as_str_list(d.get("skip_when_block_contains")),
         skip_when_inside_block_types=_as_str_list(d.get("skip_when_inside_block_types")),
         skip_when_denied_to_other_callers=bool(d.get("skip_when_denied_to_other_callers", False)),
+        skip_documents_that_grant_nothing=bool(d.get("skip_documents_that_grant_nothing", False)),
         skip_when_resource_contains=_as_str_list(d.get("skip_when_resource_contains")),
         only_when_attribute_matches={
             str(name): str(value)
@@ -499,6 +505,7 @@ def _match_from_dict(d: dict[str, Any]) -> Match:
         value_not_one_of=_as_str_list(d.get("value_not_one_of")),
         value_not_public=bool(d.get("value_not_public", False)),
         value_not_placeholder=bool(d.get("value_not_placeholder", False)),
+        value_not_encoded_text=bool(d.get("value_not_encoded_text", False)),
         judge_written_text=bool(d.get("judge_written_text", False)),
         name_matches=str(d.get("name_matches", "")),
         confirm=str(d.get("confirm", "")),

@@ -11,12 +11,22 @@ import pytest
 from tfpdf.parser import build_scope, parse_file_with_context
 from tfpdf.report.finding import Finding
 from tfpdf.rules import FileInput, builtin_pack, default_rules, rules_for_category
+from tfpdf.rules.unsafe_settings import UNSAFE_SETTINGS
 from tfpdf.schema import KnowledgeBase
 from tfpdf.schema import load as load_schema
 
 DATA = Path(__file__).parent / "data"
 FIXTURES = DATA / "corpus_fixtures"
 GOLDEN = DATA / "golden"
+
+#: The golden files are frozen, so the rules written after them are left out. These rules have
+#: their own cases in benchmarks/cases: unsafe-settings, refused-values and refused-settings.
+NEWER_RULES = {
+    *UNSAFE_SETTINGS,
+    "lambda_runtime_retired",
+    "settings_refused_together",
+    "value_refused_by_cloud",
+}
 
 
 @pytest.fixture(scope="module")
@@ -86,7 +96,8 @@ def test_golden_tutorial_pattern(kb: KnowledgeBase) -> None:
         "credential_values.tf",
         "nested_block_cidr.tf",
     ):
-        got.extend(render_findings(rule.check(_file_input(name), kb)))
+        findings = rule.check(_file_input(name), kb)
+        got.extend(render_findings([f for f in findings if f.rule_name not in NEWER_RULES]))
 
     _compare(got, "tutorial_pattern.txt")
 
@@ -101,6 +112,7 @@ def test_golden_insecure_config(kb: KnowledgeBase) -> None:
     for name in ("insecure_config.tf", "insecure_config_clean.tf"):
         in_ = _file_input(name)
         for r in ruleset:
-            got.extend(render_findings(r.check(in_, kb)))
+            findings = r.check(in_, kb)
+            got.extend(render_findings([f for f in findings if f.rule_name not in NEWER_RULES]))
 
     _compare(got, "insecure_config.txt")

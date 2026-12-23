@@ -32,7 +32,7 @@ func extractForceNewKubernetes(sourceRoot string) (*forceNewIndex, error) {
 	}
 	sdkPackage.followSchemaHelpers = true
 	sdkPackage.kubernetesMetadata = true
-	collectAzurermUntyped(sdkPackage, index)
+	collectAzurermUntyped(sdkPackage, nil, index)
 
 	frameworkRoot := filepath.Join(sourceRoot, "internal", "framework", "provider")
 	commonPackage, err := parsePackage(filepath.Join(frameworkRoot, "common"))

@@ -16,6 +16,7 @@ from ..schema import KnowledgeBase
 from .base import FileInput
 from .context import WEB_PORTS
 from .declarative import contains_value
+from .missing_protection import json_statements
 
 
 @dataclass(frozen=True, slots=True)
@@ -126,6 +127,20 @@ class RemoteModuleMadePublicRule:
         for resource in file_input.head_resources:
             if not _remote_source(resource):
                 continue
+            policy = _policy_open_to_everyone(resource)
+            if policy is not None:
+                findings.append(
+                    _finding(
+                        file_input,
+                        resource,
+                        policy,
+                        "remote_module_made_public",
+                        Category.PUBLIC_EXPOSURE,
+                        Severity.HIGH,
+                        f"{policy.name} on {resource.address()} allows every principal and has no "
+                        "condition, so anyone with an AWS account can use what it covers",
+                    )
+                )
             for name, everyone in _INGRESS_RULE_LISTS.items():
                 attribute = resource.attributes.get(name)
                 for rule in attribute.objects if attribute is not None else []:
@@ -169,6 +184,54 @@ class RemoteModuleDataLossRule:
             Category.MISSING_LIFECYCLE,
             Severity.MEDIUM,
         )
+
+
+#: Arguments holding the resource policy a module attaches, as text or as a map of statements.
+_POLICY_TEXTS = ("policy", "bucket_policy", "topic_policy", "queue_policy", "repository_policy")
+_POLICY_STATEMENTS = ("topic_policy_statements", "queue_policy_statements")
+
+
+def _policy_open_to_everyone(resource: Resource) -> Attribute | None:
+    """The argument whose policy allows every principal without a condition."""
+    for name in _POLICY_TEXTS:
+        attribute = resource.attributes.get(name)
+        for statement in json_statements(attribute.raw_value) if attribute is not None else []:
+            principal = statement.get("Principal")
+            if isinstance(principal, dict):
+                principal = principal.get("AWS")
+            if (
+                statement.get("Effect") == "Allow"
+                and "Condition" not in statement
+                and principal in ("*", ["*"])
+            ):
+                return attribute
+    for name in _POLICY_STATEMENTS:
+        attribute = resource.attributes.get(name)
+        for holder in attribute.objects if attribute is not None else []:
+            for block in holder.walk():
+                for statement_block in [block, *_objects(block)]:
+                    if (
+                        _known(statement_block, "effect") != "Deny"
+                        and not {"condition", "conditions"} & statement_block.attributes.keys()
+                        and any(
+                            _known(principal_block, "type") in ("AWS", "*")
+                            and "identifiers" in principal_block.attributes
+                            and contains_value(principal_block.attributes["identifiers"], "*")
+                            for principal_block in _objects(statement_block, "principals")
+                        )
+                    ):
+                        return attribute
+    return None
+
+
+def _objects(block: NestedBlock, name: str = "") -> list[NestedBlock]:
+    """The objects held by this argument of a block, or by any of its arguments."""
+    return [
+        held
+        for attribute in block.attributes.values()
+        if name in ("", attribute.name)
+        for held in attribute.objects
+    ]
 
 
 def _judge(

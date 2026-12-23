@@ -3,8 +3,11 @@ package main
 import (
 	"fmt"
 	"go/ast"
+	"io/fs"
 	"os"
+	"path"
 	"path/filepath"
+	"strings"
 )
 
 // ForceNew extraction for terraform-provider-azurerm.
@@ -26,33 +29,103 @@ import (
 // name, so once a (type, schema-map) pair is found, the shared
 // walkSDKSchemaMap does the rest — pluginsdk.Schema carries the same
 // `ForceNew: true` field, and isSchemaSelector accepts both package names.
+//
+// Until 5.10 every resource of a service lived in the service's own directory.
+// Since then each one moves to a package of its own, such as
+// internal/services/dns/resources/dns_zone, so every directory below a service
+// is read.
 func extractForceNewAzurerm(sourceRoot string) (*forceNewIndex, error) {
 	serviceRoot := filepath.Join(sourceRoot, "internal", "services")
-	entries, err := os.ReadDir(serviceRoot)
+	packages, err := parseAzurermPackages(serviceRoot)
 	if err != nil {
 		return nil, fmt.Errorf("reading %s: %w", serviceRoot, err)
 	}
 
 	index := newForceNewIndex()
-	for _, e := range entries {
-		if !e.IsDir() {
-			continue
-		}
-		servicePackage, err := parsePackage(filepath.Join(serviceRoot, e.Name()))
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "forcenew-extractor: skipping %s: %v\n", e.Name(), err)
-			continue
-		}
-		collectAzurermUntyped(servicePackage, index)
+	for _, servicePackage := range packages {
+		collectAzurermUntyped(servicePackage, packages, index)
 		collectAzurermTyped(servicePackage, index)
 	}
 	return index, nil
 }
 
+// parseAzurermPackages parses every directory below internal/services, keyed by
+// its slash-separated path from there: "dns" or "dns/resources/dns_zone".
+func parseAzurermPackages(serviceRoot string) (map[string]*packageIndex, error) {
+	packages := map[string]*packageIndex{}
+	err := filepath.WalkDir(serviceRoot, func(directory string, entry fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if !entry.IsDir() || directory == serviceRoot {
+			return nil
+		}
+		// Schemas of earlier releases, kept to upgrade old state files.
+		if entry.Name() == "migration" {
+			return filepath.SkipDir
+		}
+		servicePackage, err := parsePackage(directory)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "forcenew-extractor: skipping %s: %v\n", directory, err)
+			return nil
+		}
+		relativePath, err := filepath.Rel(serviceRoot, directory)
+		if err != nil {
+			return err
+		}
+		packages[filepath.ToSlash(relativePath)] = servicePackage
+		return nil
+	})
+	return packages, err
+}
+
+// registeredFunction finds the function a registration entry calls, and the
+// package holding it: `resourceX()` in the same package, or
+// `dns_a_record.RegisterResource()` in a package the file imports.
+func registeredFunction(call *ast.CallExpr, file *ast.File, servicePackage *packageIndex, packages map[string]*packageIndex) (*ast.FuncDecl, *packageIndex) {
+	switch called := call.Fun.(type) {
+	case *ast.Ident:
+		return servicePackage.funcs[called.Name], servicePackage
+	case *ast.SelectorExpr:
+		packageName, ok := called.X.(*ast.Ident)
+		if !ok {
+			return nil, nil
+		}
+		imported := packages[importedServicePath(file, packageName.Name)]
+		if imported == nil {
+			return nil, nil
+		}
+		return imported.funcs[called.Sel.Name], imported
+	}
+	return nil, nil
+}
+
+// importedServicePath returns the path below internal/services of the package a
+// file imports under a name, or "" when it imports none.
+func importedServicePath(file *ast.File, packageName string) string {
+	for _, imported := range file.Imports {
+		importPath, ok := basicString(imported.Path)
+		if !ok {
+			continue
+		}
+		name := path.Base(importPath)
+		if imported.Name != nil {
+			name = imported.Name.Name
+		}
+		if name != packageName {
+			continue
+		}
+		if _, servicePath, found := strings.Cut(importPath, "/internal/services/"); found {
+			return servicePath
+		}
+	}
+	return ""
+}
+
 // collectAzurermUntyped finds every `"azurerm_x": resourceX()` entry in a
 // package's pluginsdk.Resource registration maps and walks the schema each
 // named function returns.
-func collectAzurermUntyped(servicePackage *packageIndex, index *forceNewIndex) {
+func collectAzurermUntyped(servicePackage *packageIndex, packages map[string]*packageIndex, index *forceNewIndex) {
 	for _, f := range servicePackage.files {
 		ast.Inspect(f, func(n ast.Node) bool {
 			literal, ok := n.(*ast.CompositeLit)
@@ -84,22 +157,18 @@ func collectAzurermUntyped(servicePackage *packageIndex, index *forceNewIndex) {
 				if !ok {
 					continue
 				}
-				functionName, ok := call.Fun.(*ast.Ident)
-				if !ok {
-					continue
-				}
-				function, ok := servicePackage.funcs[functionName.Name]
-				if !ok {
+				function, functionPackage := registeredFunction(call, f, servicePackage, packages)
+				if function == nil {
 					continue
 				}
 
 				index.SDKResourcesSeen++
-				schemaMap := resolveSDKSchemaMap(function, servicePackage)
+				schemaMap := resolveSDKSchemaMap(function, functionPackage)
 				if schemaMap == nil {
 					continue
 				}
 				index.SDKResourcesResolved++
-				walkSDKSchemaMap(schemaMap, "", resourceType, servicePackage, nil, index)
+				walkSDKSchemaMap(schemaMap, "", resourceType, functionPackage, nil, index)
 			}
 			return true
 		})

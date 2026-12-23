@@ -2,7 +2,7 @@
  "format_version": 1,
  "id": "aws-base",
  "provider": "aws",
- "provider_version": "6.65.0",
+ "provider_version": "6.75.0",
  "resources": {
   "aws_appautoscaling_policy": {
    "computed_when_absent": [
@@ -615,6 +615,7 @@
     "iam_database_authentication_enabled",
     "manage_master_user_password",
     "multi_az",
+    "multi_tenant",
     "performance_insights_enabled",
     "publicly_accessible",
     "skip_final_snapshot",
@@ -646,6 +647,7 @@
     "master_user_secret_kms_key_id",
     "monitoring_role_arn",
     "multi_az",
+    "multi_tenant",
     "nchar_character_set_name",
     "network_type",
     "option_group_name",
@@ -811,6 +813,7 @@
     "monitoring_interval",
     "monitoring_role_arn",
     "multi_az",
+    "multi_tenant",
     "nchar_character_set_name",
     "network_type",
     "option_group_name",
@@ -829,6 +832,7 @@
     "replica_mode",
     "replicas",
     "replicate_source_db",
+    "replicate_source_db_cluster",
     "resource_id",
     "restore_to_point_in_time",
     "s3_import",
@@ -1396,7 +1400,13 @@
      "hook_details",
      "hook_target_arn",
      "lifecycle_stages",
-     "role_arn"
+     "role_arn",
+     "target_type",
+     "timeout_configuration"
+    ],
+    "deployment_configuration.lifecycle_hook.timeout_configuration": [
+     "action",
+     "timeout_in_minutes"
     ],
     "deployment_configuration.linear_configuration": [
      "step_bake_time_in_minutes",
@@ -2896,9 +2906,6 @@
     "instance_market_options",
     "key_name",
     "launch_template",
-    "placement_group",
-    "placement_group_id",
-    "placement_partition_number",
     "private_dns_name_options",
     "private_ip",
     "security_groups",
@@ -3197,6 +3204,9 @@
     "tenancy_config"
    ],
    "nested_blocks": {
+    "accelerator_config": [
+     "accelerator_memory_size"
+    ],
     "capacity_provider_config": [
      "lambda_managed_instances_capacity_provider_config"
     ],
@@ -3210,6 +3220,7 @@
     ],
     "durable_config": [
      "execution_timeout",
+     "kms_key_arn",
      "retention_period"
     ],
     "environment": [
@@ -3277,6 +3288,7 @@
     "role"
    ],
    "top_level": [
+    "accelerator_config",
     "architectures",
     "arn",
     "capacity_provider_config",
@@ -4256,6 +4268,7 @@
     "iam_database_authentication_enabled",
     "manage_master_user_password",
     "performance_insights_enabled",
+    "publicly_accessible",
     "skip_final_snapshot",
     "storage_encrypted"
    ],
@@ -4290,6 +4303,7 @@
     "port",
     "preferred_backup_window",
     "preferred_maintenance_window",
+    "publicly_accessible",
     "region",
     "storage_encrypted",
     "storage_type",
@@ -4325,6 +4339,7 @@
     "engine_mode",
     "kms_key_id",
     "master_username",
+    "publicly_accessible",
     "restore_to_point_in_time",
     "snapshot_identifier",
     "source_region",
@@ -4463,6 +4478,7 @@
     "preferred_maintenance_window",
     "provider",
     "provisioner",
+    "publicly_accessible",
     "reader_endpoint",
     "region",
     "replication_source_identifier",
@@ -4747,6 +4763,10 @@
     "route_table_id"
    ],
    "nested_blocks": {
+    "igw_firewall": [
+     "firewall_arn",
+     "status"
+    ],
     "timeouts": [
      "create",
      "delete",
@@ -4754,6 +4774,7 @@
     ]
    },
    "read_only": [
+    "igw_firewall",
     "instance_id",
     "instance_owner_id",
     "origin",
@@ -4776,6 +4797,7 @@
     "for_each",
     "gateway_id",
     "id",
+    "igw_firewall",
     "instance_id",
     "instance_owner_id",
     "lifecycle",
@@ -5203,6 +5225,10 @@
     "etag",
     "id",
     "kms_key_id",
+    "object_lock_event_hold",
+    "object_lock_event_hold_duration_days",
+    "object_lock_event_hold_duration_years",
+    "object_lock_retain_until_date",
     "region",
     "server_side_encryption",
     "storage_class",
@@ -5220,6 +5246,10 @@
      "tags"
     ]
    },
+   "numbers": [
+    "object_lock_event_hold_duration_days",
+    "object_lock_event_hold_duration_years"
+   ],
    "read_only": [
     "arn",
     "checksum_crc32",
@@ -5263,6 +5293,9 @@
     "kms_key_id",
     "lifecycle",
     "metadata",
+    "object_lock_event_hold",
+    "object_lock_event_hold_duration_days",
+    "object_lock_event_hold_duration_years",
     "object_lock_legal_hold_status",
     "object_lock_mode",
     "object_lock_retain_until_date",
@@ -5489,6 +5522,7 @@
    "computed_when_absent": [
     "fifo_throughput_scope",
     "id",
+    "maximum_message_size",
     "name",
     "name_prefix",
     "policy",
@@ -5507,6 +5541,7 @@
     "firehose_success_feedback_sample_rate",
     "http_success_feedback_sample_rate",
     "lambda_success_feedback_sample_rate",
+    "maximum_message_size",
     "signature_version",
     "sqs_success_feedback_sample_rate"
    ],
@@ -5544,6 +5579,7 @@
     "lambda_success_feedback_role_arn",
     "lambda_success_feedback_sample_rate",
     "lifecycle",
+    "maximum_message_size",
     "name",
     "name_prefix",
     "owner",
@@ -5686,6 +5722,7 @@
    "read_only": [
     "arn",
     "ipv6_cidr_block_association_id",
+    "network_firewall_connectivity_type",
     "owner_id"
    ],
    "required": [
@@ -5718,6 +5755,7 @@
     "lifecycle",
     "map_customer_owned_ip_on_launch",
     "map_public_ip_on_launch",
+    "network_firewall_connectivity_type",
     "outpost_arn",
     "owner_id",
     "private_dns_hostname_type_on_launch",
@@ -5752,6 +5790,13 @@
     "ipv4_ipam_pool_id",
     "ipv4_netmask_length"
    ],
+   "nested_blocks": {
+    "network_firewall_association": [
+     "firewall_arn",
+     "firewall_mode",
+     "firewall_onboarding_status"
+    ]
+   },
    "numbers": [
     "ipv4_netmask_length",
     "ipv6_netmask_length"
@@ -5764,6 +5809,7 @@
     "dhcp_options_id",
     "ipv6_association_id",
     "main_route_table_id",
+    "network_firewall_association",
     "owner_id"
    ],
    "top_level": [
@@ -5793,6 +5839,7 @@
     "ipv6_netmask_length",
     "lifecycle",
     "main_route_table_id",
+    "network_firewall_association",
     "owner_id",
     "provider",
     "provisioner",

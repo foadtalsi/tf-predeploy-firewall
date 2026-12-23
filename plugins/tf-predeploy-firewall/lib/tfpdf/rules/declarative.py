@@ -13,10 +13,15 @@ from ..report.finding import Category, Finding, Fix, Severity
 from ..ruledef import Match, Rule
 from ..schema import KnowledgeBase
 from .base import FileInput
-from .entropy import byte_len, is_public_by_shape, looks_like_placeholder
+from .entropy import (
+    byte_len,
+    is_public_by_shape,
+    looks_like_placeholder,
+    without_public_key_material,
+)
 from .fix import credential_var_name, replace_attr_line, via_suffix
-from .iam import document_statement_denied_to_other_callers
-from .predicates import CONFIRM_PREDICATES, VALUE_PREDICATES
+from .iam import document_grants_nothing, document_statement_denied_to_other_callers
+from .predicates import CONFIRM_PREDICATES, VALUE_PREDICATES, is_encoded_script
 from .template import expand, expand_all, go_quote
 
 
@@ -91,6 +96,10 @@ class DeclarativeRule:
             if matcher is None or not matches_resource(matcher, resource):
                 continue
             if skipped_by_enclosing_blocks(matcher, location.enclosing):
+                continue
+            if matcher.skip_documents_that_grant_nothing and document_grants_nothing(
+                file_input, resource
+            ):
                 continue
             if matcher.skip_when_denied_to_other_callers and any(
                 block.type == "statement"
@@ -406,6 +415,8 @@ def matches_attr(m: Match, name: str, attribute: Attribute) -> tuple[float, bool
     # substring.
     if m.value_not_public and is_public_by_shape(attribute.raw_value):
         return 0.0, False
+    if m.value_not_encoded_text and is_encoded_script(attribute.raw_value):
+        return 0.0, False
     if m.value_not_placeholder and is_placeholder(m, attribute.raw_value):
         return 0.0, False
     if m.value_not_one_of and attribute.raw_value in m.value_not_one_of:
@@ -413,13 +424,19 @@ def matches_attr(m: Match, name: str, attribute: Attribute) -> tuple[float, bool
     if m.value_contains and not contains_value(attribute, m.value_contains):
         return 0.0, False
     if m.value_re is not None:
-        found = m.value_re.search(attribute.raw_value)
-        if found is None or not found.group(0):
-            return 0.0, False
-        # The confirmation judges the substring the regex found, not the whole
+        searched = attribute.raw_value
+        if m.value_not_public:
+            searched = without_public_key_material(searched)
+        candidates_found = [
+            found.group(0) for found in m.value_re.finditer(searched) if found.group(0)
+        ]
+        # The confirmation judges the substrings the regex found, not the whole
         # value: a secret inside a longer string must still be caught, and a
         # long benign string must not be rescued by its benign parts.
-        if m.confirm and not CONFIRM_PREDICATES[m.confirm](found.group(0)):
+        if m.confirm:
+            is_confirmed = CONFIRM_PREDICATES[m.confirm]
+            candidates_found = [text for text in candidates_found if is_confirmed(text)]
+        if not candidates_found:
             return 0.0, False
     if m.predicate:
         # A list is judged element by element: the statistic belongs to a value, and the

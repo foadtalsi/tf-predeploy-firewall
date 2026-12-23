@@ -16,6 +16,7 @@ from .ai_patterns import _line_of_offset, _resource_at_line, _strip_comments
 from .base import FileInput
 from .cross_resource import _attr_text, _module_context
 from .known_aws import (
+    AWS_TYPE_ALIASES,
     DATA_ONLY_AWS_TYPES,
     KNOWN_AWS_MANAGED_POLICIES,
     KNOWN_AWS_RESOURCE_TYPES,
@@ -97,7 +98,7 @@ def _guidance_for_unknown_type(res_type: str) -> str | None:
     is reported only when it resembles a documented type, so an
     unfamiliar-but-real type stays silent.
     """
-    if res_type in KNOWN_AWS_RESOURCE_TYPES:
+    if res_type in KNOWN_AWS_RESOURCE_TYPES or res_type in AWS_TYPE_ALIASES:
         return None
     if res_type in DATA_ONLY_AWS_TYPES:
         return 'is a data source only — declare `data "' + res_type + '"` instead of `resource`'

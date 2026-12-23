@@ -2,7 +2,7 @@
  "format_version": 1,
  "id": "azurerm-base",
  "provider": "azurerm",
- "provider_version": "5.6.0",
+ "provider_version": "5.16.0",
  "resources": {
   "azurerm_application_gateway": {
    "booleans": [
@@ -263,6 +263,7 @@
      "policy_type"
     ],
     "ssl_profile": [
+     "client_authentication_mode",
      "id",
      "name",
      "ssl_policy",
@@ -1578,6 +1579,7 @@
      "pod_subnet_id",
      "proximity_placement_group_id",
      "scale_down_mode",
+     "security",
      "snapshot_id",
      "tags",
      "temporary_name_for_rotation",
@@ -1648,6 +1650,10 @@
      "port_start",
      "protocol"
     ],
+    "default_node_pool.security": [
+     "secure_boot_enabled",
+     "vtpm_enabled"
+    ],
     "default_node_pool.upgrade_settings": [
      "drain_timeout_in_minutes",
      "max_surge",
@@ -1680,6 +1686,7 @@
      "user_assigned_identity_id"
     ],
     "key_management_service": [
+     "key_vault_id",
      "key_vault_key_id",
      "key_vault_network_access"
     ],
@@ -4053,12 +4060,15 @@
      "private_dns_zone_ids"
     ],
     "private_service_connection": [
+     "action_required",
+     "description",
      "is_manual_connection",
      "name",
      "private_connection_resource_alias",
      "private_connection_resource_id",
      "private_ip_address",
      "request_message",
+     "status",
      "subresource_names"
     ],
     "timeouts": [
@@ -4091,6 +4101,7 @@
     "for_each",
     "id",
     "ip_configuration",
+    "ip_version_type",
     "lifecycle",
     "location",
     "name",
@@ -4561,7 +4572,8 @@
     "nfsv3_enabled",
     "public_network_access_enabled",
     "sftp_enabled",
-    "shared_access_key_enabled"
+    "shared_access_key_enabled",
+    "smb_oauth_enabled"
    ],
    "computed_when_absent": [
     "access_tier",
@@ -4896,6 +4908,7 @@
     "sftp_enabled",
     "share_properties",
     "shared_access_key_enabled",
+    "smb_oauth_enabled",
     "table_encryption_key_type",
     "tags",
     "timeouts"
@@ -5150,6 +5163,7 @@
    ],
    "top_level": [
     "address_space",
+    "advertised_gateway_prefixes",
     "bgp_community",
     "connection",
     "count",

@@ -46,6 +46,10 @@ BENIGN_PREFIXES = (
     "/",
     "./",
     "../",
+    # Google resource names: projects/my-project/locations/europe-west1/keyRings/...
+    "projects/",
+    "organizations/",
+    "folders/",
     # Azure resource IDs and the GUID-heavy strings around them.
     "/subscriptions/",
     "urn:",
@@ -120,6 +124,21 @@ def looks_like_placeholder(value: str) -> bool:
 def is_public_by_shape(value: str) -> bool:
     """Recognize values that are public by structure, regardless of entropy."""
     return value.lower().startswith(BENIGN_PREFIXES)
+
+
+#: An SSH public key, and a certificate, a certificate request or a public key in PEM form.
+_PUBLIC_KEY_MATERIAL_RE = re.compile(
+    r"\b(?:ssh-(?:rsa|dss|ed25519)|ecdsa-sha2-\S+)\s+[A-Za-z0-9+/=]+"
+    r"|-----BEGIN (?P<kind>[A-Z ]*(?:CERTIFICATE|CERTIFICATE REQUEST|PUBLIC KEY))-----"
+    r".*?-----END (?P=kind)-----",
+    re.DOTALL,
+)
+
+
+def without_public_key_material(value: str) -> str:
+    """The value without the public keys and certificates written in it, which look as random as
+    a secret. What surrounds them, such as the rest of a startup script, is kept."""
+    return _PUBLIC_KEY_MATERIAL_RE.sub("", value)
 
 
 def shannon_entropy(s: str) -> float:
@@ -200,9 +219,8 @@ SETTING_WORDS = frozenset(
 #: Prefixes of a reference to a secret kept elsewhere: the way the value is supposed to be
 #: written, so reporting it would punish the fix.
 SECRET_REFERENCE_PREFIXES = (
-    "arn:aws:secretsmanager:",
-    "arn:aws:ssm:",
-    "arn:aws:kms:",
+    # An ARN names something in AWS, whatever the service, and is never a credential itself.
+    "arn:aws",
     "{{resolve:",
     "@microsoft.keyvault(",
     "vault:",
@@ -214,9 +232,28 @@ SECRET_REFERENCE_PREFIXES = (
 )
 
 
+#: `Server=db;Database=orders;User ID=app` and `jdbc:postgresql://db/orders`.
+_CONNECTION_STRING_RE = re.compile(r"(?:[^=;]+=[^;]*;)+(?:[^=;]+=[^;]*)?|jdbc:.*", re.DOTALL)
+
+#: The parts of a connection string that hold a credential: `Password=...`, `AccountKey=...`,
+#: `user:password@host` and Oracle's `user/password@host`.
+_CONNECTION_CREDENTIAL_RE = re.compile(
+    r"(?:pass|pwd|key|secret|token|sig|credential)[\w ]*=\s*[^\s;&]|[^/:@;]+[:/][^/:@]+@",
+    re.IGNORECASE,
+)
+
+
+def _is_connection_string_without_credential(value: str) -> bool:
+    return (
+        _CONNECTION_STRING_RE.fullmatch(value) is not None
+        and _CONNECTION_CREDENTIAL_RE.search(value) is None
+    )
+
+
 def could_be_a_secret(value: str) -> tuple[float, bool]:
     """Whether a literal under a credential name could hold the credential: not a setting word
-    such as a unit of time, and not a reference to a secret manager."""
+    such as a unit of time, not a reference to a secret manager, and not a connection string
+    that leaves the password out."""
     folded = value.strip().lower()
     if folded in SETTING_WORDS:
         return 0.0, False
@@ -227,6 +264,8 @@ def could_be_a_secret(value: str) -> tuple[float, bool]:
         return 0.0, False
     # https://vault-name.vault.azure.net/secrets/db-password names an Azure Key Vault secret.
     if ".vault.azure.net/secrets/" in folded:
+        return 0.0, False
+    if _is_connection_string_without_credential(value.strip()):
         return 0.0, False
     return 0.0, True
 

@@ -198,7 +198,7 @@ resource "aws_kinesis_stream" "this" {
 resource "aws_eks_access_entry" "node" {
   cluster_name  = "c"
   principal_arn = "arn:aws:iam::123456789012:role/n"
-  type          = "EC2"
+  type          = "EC2_NODE"
 }
 resource "aws_cognito_user_pool" "this" {
   name                = "p"

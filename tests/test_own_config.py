@@ -24,7 +24,8 @@ def test_nothing_but_the_fixtures_is_excluded() -> None:
     tf_files = sorted(
         str(p.relative_to(CONFIG.parent.parent))
         for p in (CONFIG.parent.parent).rglob("*.tf")
-        if ".venv" not in p.parts and ".git" not in p.parts
+        # benchmarks/public/workdir is downloaded by the public benchmark and ignored by git.
+        if not {".venv", ".git", "workdir"}.intersection(p.parts)
     )
     assert tf_files, "no Terraform files found; this test would no longer check anything"
     outside = [f for f in tf_files if not f.startswith(FIXTURE_ROOTS)]

@@ -368,3 +368,18 @@ def test_a_cycle_across_files_is_reported_once(kb: KnowledgeBase, tmp_path: Path
     findings = run(changed, kb, default_rules(), RunOptions(repo_dir=str(tmp_path))).findings
     cycles = [(f.file, f.resource) for f in findings if f.rule_name == "dependency_cycle"]
     assert cycles == [("a.tf", "local.a")]
+
+
+def test_a_number_written_with_a_template_directive_is_left_alone(
+    kb: KnowledgeBase, tmp_path: Path
+) -> None:
+    """The value is a string that is not known yet. Reading its text stopped the whole scan."""
+    source = (
+        'resource "aws_db_instance" "main" {\n'
+        '  allocated_storage = "%{ if var.large }200%{ else }20%{ endif }"\n'
+        '  instance_class    = "db.t4g.micro"\n}\n'
+        'resource "aws_db_instance" "wrong" {\n'
+        '  allocated_storage = "twenty"\n'
+        '  instance_class    = "db.t4g.micro"\n}\n'
+    )
+    assert "invalid_argument_type" in _rules(kb, tmp_path, {"main.tf": source})

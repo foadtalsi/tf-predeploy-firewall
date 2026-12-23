@@ -1,0 +1,15 @@
+description: Recent AWS values that an old list would call invalid.
+expect:
+  - {rule: invalid_aws_enum_or_type, target: aws_db_instance.no_such_size}
+  - {rule: invalid_aws_enum_or_type, target: aws_db_instance.no_such_family}
+must_not_report:
+  - {rule: invalid_aws_enum_or_type, target: aws_rds_cluster_instance.serverless}
+  - {rule: invalid_aws_enum_or_type, target: aws_rds_cluster_instance.r8g}
+  - {rule: invalid_aws_enum_or_type, target: aws_db_instance.r7i}
+  - {rule: invalid_aws_enum_or_type, target: aws_db_instance.metal}
+  - {rule: invalid_aws_enum_or_type, target: aws_db_instance.oracle_tpc}
+  - {rule: invalid_aws_enum_or_type, target: aws_db_instance.db2}
+  - {rule: invalid_aws_enum_or_type, target: aws_db_instance.later_generation}
+  - {rule: invalid_aws_enum_or_type, target: aws_eks_access_entry.auto}
+  - {rule: unsupported_resource_association, target: aws_eks_access_policy_association.auto}
+  - {rule: unsupported_resource_association, target: aws_eks_access_policy_association.secrets}

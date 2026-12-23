@@ -1,0 +1,13 @@
+description: IAM actions that do not exist, beside real ones that are rare, patterns and computed.
+expect:
+  - {rule: iam_unknown_action, target: aws_iam_policy.api_call_name}
+  - {rule: iam_unknown_action, target: aws_iam_policy.misspelled_service}
+  - {rule: iam_unknown_action, target: aws_iam_policy.empty_pattern}
+  - {rule: iam_unknown_action, target: aws_iam_policy.json_text}
+  - {rule: iam_unknown_action, target: data.aws_iam_policy_document.transactions}
+must_not_report:
+  - {rule: iam_unknown_action, target: aws_iam_policy.rare_actions}
+  - {rule: iam_unknown_action, target: aws_iam_policy.patterns}
+  - {rule: iam_unknown_action, target: aws_iam_policy.computed}
+  - {rule: iam_unknown_action, target: aws_iam_policy.copied_from_aws}
+  - {rule: iam_unknown_action, target: aws_iam_policy.new_service}

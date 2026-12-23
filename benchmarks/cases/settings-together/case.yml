@@ -1,0 +1,30 @@
+description: Settings that are each valid and refused, or useless, together.
+expect:
+  - {rule: nat_gateway_in_its_own_subnet, target: aws_nat_gateway.nat_loop}
+  - {rule: settings_refused_together, target: aws_ebs_volume.gp2_iops}
+  - {rule: settings_refused_together, target: aws_ebs_volume.io2_no_iops}
+  - {rule: settings_refused_together, target: aws_security_group.all_protocols_ports}
+  - {rule: settings_refused_together, target: aws_lambda_event_source_mapping.visibility}
+  - {rule: value_refused_by_cloud, target: aws_db_instance.small_storage}
+  - {rule: value_refused_by_cloud, target: aws_db_instance.max_below}
+  - {rule: s3_acl_without_ownership_controls, target: aws_s3_bucket_acl.acl_without_ownership}
+  - {rule: settings_refused_together, target: aws_lb_listener.https_no_cert}
+  - {rule: fargate_task_refused, target: aws_ecs_service.fargate_no_network}
+  - {rule: value_refused_by_cloud, target: azurerm_linux_virtual_machine.admin_name}
+  - {rule: settings_refused_together, target: azurerm_linux_virtual_machine.no_login}
+  - {rule: k8s_service_selects_nothing, target: kubernetes_service_v1.selector}
+  - {rule: value_refused_by_cloud, target: kubernetes_service_v1.node_port}
+  - {rule: value_refused_by_cloud, target: kubernetes_horizontal_pod_autoscaler_v2.hpa}
+  - {rule: settings_refused_together, target: aws_lb_target_group.lambda}
+must_not_report:
+  - {rule: nat_gateway_in_its_own_subnet, target: aws_nat_gateway.public}
+  - {rule: settings_refused_together, target: aws_ebs_volume.gp3_iops}
+  - {rule: settings_refused_together, target: aws_security_group.all_protocols}
+  - {rule: settings_refused_together, target: aws_lambda_event_source_mapping.patient}
+  - {rule: settings_refused_together, target: aws_lb_listener.http}
+  - {rule: settings_refused_together, target: aws_lb_target_group.function}
+  - {rule: settings_refused_together, target: azurerm_linux_virtual_machine.password}
+  - {rule: value_refused_by_cloud, target: azurerm_linux_virtual_machine.password}
+  - {rule: k8s_service_selects_nothing, target: kubernetes_service_v1.elsewhere}
+  - {rule: k8s_service_selects_nothing, target: kubernetes_service_v1.node_port}
+  - {rule: value_refused_by_cloud, target: aws_db_instance.growing}

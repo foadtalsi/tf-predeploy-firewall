@@ -1,0 +1,34 @@
+description: Grants that reach further than each line suggests, beside the same grants kept narrow.
+expect:
+  - {rule: iam_privilege_escalation_path, target: aws_iam_role_policy.launch_as_any_role}
+  - {rule: iam_privilege_escalation_path, target: data.aws_iam_policy_document.keys_for_anyone}
+  - {rule: iam_reads_all_data, target: data.aws_iam_policy_document.every_secret}
+  - {rule: public_policy_condition_admits_everyone, target: aws_s3_bucket_policy.only_tls}
+  - {rule: remote_module_made_public, target: module.open_topic}
+  - {rule: credential_in_encoded_user_data, target: aws_launch_template.hidden_key}
+  # The stable rule still blocks on this encoded private key, under its own label.
+  - {rule: credential_value_aws_secret_key, target: aws_launch_template.hidden_key}
+  - {rule: google_service_account_impersonation, target: google_project_iam_member.acts_as_any_account}
+  - {rule: k8s_dangerous_capability, target: kubernetes_pod_v1.takes_the_node}
+  - {rule: k8s_unsafe_sysctl, target: kubernetes_pod_v1.takes_the_node}
+  - {rule: k8s_pod_security_policy_allows_takeover, target: kubernetes_pod_security_policy.lets_everything}
+  - {rule: azure_database_open_to_internet, target: azurerm_mssql_firewall_rule.wide_range}
+  - {rule: azure_owner_role_granted, target: azurerm_role_assignment.owner_by_identifier}
+  - {rule: iam_privilege_escalation_path, target: aws_iam_role_policy.pass_any_role}
+  - {rule: administrator_access_granted, target: aws_ssoadmin_permission_set_inline_policy.everything}
+must_not_report:
+  - {rule: iam_privilege_escalation_path, target: aws_iam_role_policy.launch_as_one_role}
+  - {rule: iam_privilege_escalation_path, target: data.aws_iam_policy_document.own_keys}
+  - {rule: iam_reads_all_data, target: data.aws_iam_policy_document.one_secret}
+  - {rule: public_policy_condition_admits_everyone, target: aws_s3_bucket_policy.only_us}
+  - {rule: remote_module_made_public, target: module.own_topic}
+  - {rule: credential_in_encoded_user_data, target: aws_launch_template.plain_script}
+  - {rule: google_service_account_impersonation, target: google_project_iam_member.reads_logs}
+  - {rule: k8s_dangerous_capability, target: kubernetes_pod_v1.stays_inside}
+  - {rule: k8s_unsafe_sysctl, target: kubernetes_pod_v1.stays_inside}
+  - {rule: k8s_pod_security_policy_allows_takeover, target: kubernetes_pod_security_policy.strict}
+  - {rule: azure_database_open_to_internet, target: azurerm_mssql_firewall_rule.private_range}
+  - {rule: credential_value_aws_secret_key, target: aws_launch_template.plain_script}
+  - {rule: iam_privilege_escalation_path, target: aws_iam_role_policy.pass_to_one_service}
+  - {rule: administrator_access_granted, target: aws_ssoadmin_permission_set_inline_policy.billing}
+  - {rule: credential_value_aws_secret_key, target: azurerm_storage_share.with_acl_id}

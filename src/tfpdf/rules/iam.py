@@ -33,6 +33,20 @@ _POLICY_ATTR_NAMES = frozenset(
     }
 )
 
+#: Resources whose policy limits what other policies grant and grants nothing itself: a VPC
+#: endpoint policy, whose default allows everyone everything, a service control policy, a VPC
+#: Lattice auth policy, which only decides who may call one service, and the data protection
+#: policy of a topic, whose Principal says whose messages are inspected.
+_LIMITING_POLICY_TYPES = frozenset(
+    {
+        "aws_vpc_endpoint",
+        "aws_vpc_endpoint_policy",
+        "aws_organizations_policy",
+        "aws_vpclattice_auth_policy",
+        "aws_sns_topic_data_protection_policy",
+    }
+)
+
 #: Action = "*" / "Action": "*" / Action = ["*"], in HCL object syntax or JSON.
 _WILDCARD_ACTION_RE = re.compile(r'"?\bAction"?\s*[:=]\s*(?:\[\s*)?"\*"', re.IGNORECASE)
 
@@ -54,6 +68,9 @@ _WILDCARD_RESOURCE_RE = re.compile(r'"?\bResource"?\s*[:=]\s*(?:\[\s*)?"\*"', re
 _WILDCARD_PRINCIPAL_RE = re.compile(
     r'"?\bPrincipal"?\s*[:=]\s*(?:\{[^{}]*?"?AWS"?\s*[:=]\s*)?(?:\[\s*)?"\*"', re.IGNORECASE
 )
+
+#: Any Principal key at all: the policy is attached to a resource, not to an identity.
+_PRINCIPAL_RE = re.compile(r'"?\bPrincipal"?\s*[:=]', re.IGNORECASE)
 
 #: Any Condition key at all. Its presence suppresses the principal check.
 _CONDITION_RE = re.compile(r'"?\bCondition"?\s*[:=]', re.IGNORECASE)
@@ -266,6 +283,22 @@ def document_statement_denied_to_other_callers(
     return False
 
 
+def document_grants_nothing(file_input: FileInput, document: Resource) -> bool:
+    """Whether an aws_iam_policy_document is used, and only by resources whose policy limits what
+    other policies grant."""
+    name = re.escape(document.name)
+    reference = re.compile(rf"\bdata\.aws_iam_policy_document\.{name}(?![\w-])".encode())
+    sources = module_sources(file_input)
+    uses = sum(len(reference.findall(source)) for source in sources.values())
+    limiting_uses = sum(
+        len(reference.findall(attribute.range.slice(sources[resource.file])))
+        for resource in file_input.module_resources
+        if resource.type in _LIMITING_POLICY_TYPES and resource.file in sources
+        for attribute in resource.attributes.values()
+    )
+    return 0 < uses == limiting_uses
+
+
 class IAMWildcardRule:
     """Flag IAM policies granting all actions or access to all principals."""
 
@@ -282,6 +315,8 @@ class IAMWildcardRule:
         findings: list[Finding] = []
         locals_by_name = written_locals(module_sources(file_input))
         for resource in file_input.head_resources:
+            if resource.type in _LIMITING_POLICY_TYPES:
+                continue
             # Sorted, not raw dict order: findings are compared against a golden
             # file, and source order would make that file rewrite itself when
             # someone reorders two attributes.
@@ -395,6 +430,7 @@ def _check_policy_body(
                     _nth(action_offsets, statements_with_wildcard_action),
                     account_wide=_names_wildcard(statement.get("Resource"))
                     or "NotResource" in statement,
+                    names_principal="Principal" in statement,
                 )
             statements_with_wildcard_action += 1
 
@@ -456,6 +492,7 @@ def _check_policy_text(
                     account_wide=_WILDCARD_RESOURCE_RE.search(statement) is not None
                     or re.search(r'"?\bNotResource"?\s*[:=]', statement) is not None,
                     not_action=not_action,
+                    names_principal=_PRINCIPAL_RE.search(statement) is not None,
                 )
             )
             break
@@ -612,12 +649,19 @@ def _wildcard_action_finding(
     *,
     account_wide: bool,
     not_action: bool = False,
+    names_principal: bool = False,
 ) -> Finding:
     if not_action:
         detail = (
             f"the IAM policy on {resource.address()} allows NotAction — every action except "
             "the few it lists, including the IAM calls that would let a holder grant itself "
             "anything else" + (", on every resource" if account_wide else "")
+        )
+    elif names_principal:
+        # A policy that names who it applies to is attached to a resource, and covers that one.
+        detail = (
+            f'the policy on {resource.address()} grants Action "*" — every action on the '
+            "resource it is attached to, including deleting it and changing this policy"
         )
     elif account_wide:
         detail = (

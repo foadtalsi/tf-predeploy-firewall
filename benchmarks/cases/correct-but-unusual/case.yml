@@ -1,0 +1,19 @@
+description: Correct configurations that look like a mistake.
+must_not_report:
+  - {rule: ami_architecture_mismatch, target: aws_instance.mac_arm}
+  - {rule: ami_without_owner, target: data.aws_ami.marketplace}
+  - {rule: fargate_task_refused, target: aws_ecs_service.mixed}
+  - {rule: fargate_task_refused, target: aws_ecs_service.joined}
+  - {rule: iam_privilege_escalation_path, target: aws_iam_policy.pass_limited}
+  - {rule: iam_reads_all_data, target: aws_iam_policy.tag_limited}
+  - {rule: iam_reads_all_data, target: data.aws_iam_policy_document.tag_limited}
+  - {rule: kms_key_policy_lockout, target: aws_kms_key.joined}
+  - {rule: kms_key_policy_lockout, target: aws_kms_key.conditional}
+  - {rule: lambda_vpc_permission_missing, target: aws_lambda_function.module_role}
+  - {rule: lambda_vpc_permission_missing, target: aws_lambda_function.managed_role}
+  - {rule: lambda_vpc_permission_missing, target: aws_lambda_function.maybe_vpc}
+  - {rule: value_refused_by_cloud, target: aws_lb.nlb}
+  - {rule: value_refused_by_cloud, target: aws_cloudwatch_event_rule.ok}
+  - {rule: value_refused_by_cloud, target: aws_instance.big}
+  - {rule: value_refused_by_cloud, target: google_project_iam_member.federated}
+  - {rule: invalid_aws_enum_or_type, target: aws_db_instance.restored}

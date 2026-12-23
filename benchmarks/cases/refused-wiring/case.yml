@@ -1,0 +1,37 @@
+description: Resources the cloud refuses together, beside the same resources wired correctly.
+expect:
+  - {rule: fargate_task_refused, target: aws_ecs_task_definition.no_such_size}
+  - {rule: fargate_task_refused, target: aws_ecs_task_definition.bridge}
+  - {rule: fargate_task_refused, target: aws_ecs_task_definition.no_size}
+  - {rule: fargate_task_refused, target: aws_ecs_service.instance_targets}
+  - {rule: fargate_task_refused, target: aws_ecs_service.unknown_container}
+  - {rule: kms_key_policy_lockout, target: aws_kms_key.nobody_administers}
+  - {rule: kms_key_policy_lockout, target: aws_kms_key.document}
+  - {rule: s3_object_action_on_bucket_arn, target: aws_iam_policy.bucket_only}
+  - {rule: s3_object_action_on_bucket_arn, target: aws_iam_policy.bucket_reference}
+  - {rule: lambda_vpc_permission_missing, target: aws_lambda_function.refused}
+  - {rule: k8s_workload_refused, target: kubernetes_deployment.other_label}
+  - {rule: k8s_workload_refused, target: kubernetes_deployment.request_above_limit}
+  - {rule: ami_architecture_mismatch, target: aws_instance.intel_image_on_graviton}
+  - {rule: ami_architecture_mismatch, target: aws_instance.arm_image_on_intel}
+  - {rule: google_project_policy_overwritten, target: google_project_iam_policy.whole_project}
+must_not_report:
+  - {rule: fargate_task_refused, target: aws_ecs_task_definition.small}
+  - {rule: fargate_task_refused, target: aws_ecs_task_definition.largest}
+  - {rule: fargate_task_refused, target: aws_ecs_task_definition.on_ec2}
+  - {rule: fargate_task_refused, target: aws_ecs_service.address_targets}
+  - {rule: fargate_task_refused, target: aws_ecs_service.ec2_instances}
+  - {rule: kms_key_policy_lockout, target: aws_kms_key.root_administers}
+  - {rule: kms_key_policy_lockout, target: aws_kms_key.computed_policy}
+  - {rule: s3_object_action_on_bucket_arn, target: aws_iam_policy.bucket_and_objects}
+  - {rule: s3_object_action_on_bucket_arn, target: aws_iam_policy.object_reference}
+  - {rule: s3_object_action_on_bucket_arn, target: aws_iam_policy.listing}
+  - {rule: lambda_vpc_permission_missing, target: aws_lambda_function.allowed}
+  - {rule: lambda_vpc_permission_missing, target: aws_lambda_function.unknown_policy}
+  - {rule: lambda_vpc_permission_missing, target: aws_lambda_function.no_vpc}
+  - {rule: lambda_vpc_permission_missing, target: aws_lambda_function.optional_vpc}
+  - {rule: k8s_workload_refused, target: kubernetes_deployment.consistent}
+  - {rule: ami_architecture_mismatch, target: aws_instance.arm_image_on_graviton}
+  - {rule: ami_architecture_mismatch, target: aws_instance.intel_image_on_gpu}
+  - {rule: ami_architecture_mismatch, target: aws_instance.unsaid_image}
+  - {rule: google_project_policy_overwritten, target: google_project_iam_member.one_grant}

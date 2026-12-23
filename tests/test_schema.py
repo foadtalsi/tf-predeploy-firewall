@@ -119,7 +119,7 @@ def test_resource_schema_covers_real_world_arguments(
             "aws_db_instance",
             ["engine", "db_name", "username", "storage_encrypted", "availability_zone"],
         ),
-        ("aws_instance", ["ami", "availability_zone", "key_name", "placement_group"]),
+        ("aws_instance", ["ami", "availability_zone", "key_name", "subnet_id"]),
         ("aws_ebs_volume", ["availability_zone", "encrypted", "snapshot_id"]),
         ("aws_dynamodb_table", ["hash_key", "range_key", "name"]),
     ],

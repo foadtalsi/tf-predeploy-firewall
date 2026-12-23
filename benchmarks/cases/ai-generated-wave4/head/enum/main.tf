@@ -8,7 +8,7 @@ variable "protect_pool" {
 resource "aws_eks_access_entry" "enum_bad_1" {
   cluster_name  = "main"
   principal_arn = "arn:aws:iam::123456789012:role/nodes"
-  type          = "EC2"
+  type          = "EC2_NODE"
 }
 
 resource "aws_cognito_user_pool" "enum_bad_2" {

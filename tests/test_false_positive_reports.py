@@ -407,3 +407,35 @@ resource "aws_eip" "nat" {{
 }}
 """
     assert ("deprecated_attribute" in _rule_names(kb, source)) is reported
+
+
+def test_a_secret_key_after_a_public_key_in_the_same_script_is_found(kb: KnowledgeBase) -> None:
+    public_key = "AAAAB3NzaC1yc2EAAAADAQABAAABAQDPT5lQZ0oN3mC8xVb1TqXw7sYkLrH2eUfJ9aGd"
+    secret_key = "kR7vQ2mXz9LpT4wNc8Yb" + "J3hGd6FsA1eUoViK5+Zq"
+    script = f"echo ssh-rsa {public_key} dev >> keys\\nexport AWS_KEY={secret_key}"
+    source = 'resource "aws_instance" "web" {\n  user_data = "%s"\n}\n'
+
+    assert "credential_value_aws_secret_key" in _rule_names(kb, source % script)
+    without_secret = script.replace(secret_key, "none")
+    assert "credential_value_aws_secret_key" not in _rule_names(kb, source % without_secret)
+
+
+def test_every_action_on_a_resource_policy_is_not_called_administrator_access(
+    kb: KnowledgeBase,
+) -> None:
+    source = """
+resource "aws_s3_bucket_policy" "shared" {
+  bucket = "orders"
+  policy = jsonencode({
+    Statement = [{
+      Effect    = "Allow"
+      Principal = { AWS = "arn:aws:iam::210987654321:root" }
+      Action    = "*"
+      Resource  = "*"
+    }]
+  })
+}
+"""
+    messages = [finding.message for finding in _findings(kb, source, "iam_wildcard")]
+    assert len(messages) == 1
+    assert "every action on the resource it is attached to" in messages[0]

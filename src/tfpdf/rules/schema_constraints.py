@@ -382,6 +382,7 @@ class ConflictingArgumentsRule:
 _VALID_EKS_ACCESS_ENTRY_TYPES = frozenset(
     {
         "STANDARD",
+        "EC2",  # The nodes of EKS Auto Mode.
         "EC2_LINUX",
         "EC2_WINDOWS",
         "FARGATE_LINUX",
@@ -402,6 +403,12 @@ _VALID_RDS_INSTANCE_ENGINES = frozenset(
         "oracle-se2",
         "oracle-se",
         "oracle-ee",
+        "oracle-ee-cdb",
+        "oracle-se2-cdb",
+        "db2-ae",
+        "db2-ce",
+        "db2-se",
+        "sqlserver-dev-ee",
         "sqlserver-ee",
         "sqlserver-se",
         "sqlserver-ex",
@@ -421,69 +428,27 @@ _VALID_RDS_CLUSTER_ENGINES = frozenset(
     }
 )
 
-#: Instance-class families the AWS provider accepts (current and previous
-#: generations, so older-but-valid configurations stay silent).
-_VALID_RDS_CLASS_FAMILIES = frozenset(
+#: The newest generation of each series of RDS instance classes, read on 2026-12-23:
+#: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.Types.html
+#: A class of that generation or a later one is never reported: AWS launches them faster than this
+#: list is updated.
+_NEWEST_RDS_GENERATION = {"c": 6, "m": 9, "r": 9, "t": 4, "x": 2, "z": 1}
+#: Every class of the generations before the newest one.
+_OLDER_RDS_CLASS_FAMILIES = frozenset(
     {
-        "t2",
-        "t3",
-        "t4g",
-        "m1",
-        "m2",
-        "m3",
-        "m4",
-        "m5",
-        "m5d",
-        "m6i",
-        "m6id",
-        "m6in",
-        "m6gd",
-        "m7g",
-        "m7i",
-        "r3",
-        "r4",
-        "r5",
-        "r5b",
-        "r5d",
-        "r5n",
-        "r6g",
-        "r6gd",
-        "r6i",
-        "r7g",
-        "x1",
-        "x1e",
-        "x2g",
-        "x2idn",
-        "z1d",
+        *("m1", "m2", "m3", "m4", "m5", "m5d", "m6g", "m6gd", "m6i", "m6id", "m6idn", "m6in"),
+        *("m7g", "m7i", "m8a", "m8g", "m8gd", "m8i", "m8id"),
+        *("r3", "r4", "r5", "r5b", "r5d", "r5n", "r6g", "r6gd", "r6i", "r6id", "r6idn", "r6in"),
+        *("r7g", "r7gd", "r7i", "r8a", "r8g", "r8gd", "r8i", "r8id"),
+        *("t1", "t2", "t3", "x1", "x1e"),
     }
 )
-
-#: Instance-class sizes the AWS provider accepts.
-_VALID_RDS_CLASS_SIZES = frozenset(
-    {
-        "nano",
-        "micro",
-        "small",
-        "medium",
-        "large",
-        "xlarge",
-        "metal",
-        "2xlarge",
-        "4xlarge",
-        "6xlarge",
-        "8xlarge",
-        "9xlarge",
-        "10xlarge",
-        "12xlarge",
-        "14xlarge",
-        "16xlarge",
-        "24xlarge",
-        "32xlarge",
-        "48xlarge",
-    }
+#: db.r6g.large, db.r8g.metal-24xl, and db.r5.large.tpc1.mem2x for Oracle.
+_RDS_CLASS_RE = re.compile(
+    r"db\.(?P<family>(?P<series>[a-z]+)(?P<generation>\d+)[a-z]*)"
+    r"\.(?:nano|micro|small|medium|large|\d*xlarge|metal(?:-\d+xl)?)"
+    r"(?:\.tpc\d\.mem\d+x)?"
 )
-
-_RDS_CLASS_SHAPE_RE = re.compile(r"^db\.([a-z0-9]+)\.([a-z0-9]+)$")
 _VAR_BOOL_DEFAULT_RE = re.compile(
     r'variable\s+"?([^"\s{]+)"?\s*\{[^}]*\btype\s*=\s*bool\b[^}]*\}', re.DOTALL
 )
@@ -493,6 +458,18 @@ _VAR_DEFAULT_NUM_RE = re.compile(
 _VAR_LOCAL_CACHE_DEFAULT_RE = re.compile(
     r'cache_type\s*=\s*(?:"LOCAL"|optional\s*\(\s*string\s*,\s*"LOCAL"\s*\))'
 )
+
+
+def _is_rds_instance_class(written: str) -> bool:
+    if written == "db.serverless":
+        return True
+    found = _RDS_CLASS_RE.fullmatch(written)
+    if found is None:
+        return False
+    newest = _NEWEST_RDS_GENERATION.get(found["series"])
+    if newest is None:
+        return False
+    return int(found["generation"]) >= newest or found["family"] in _OLDER_RDS_CLASS_FAMILIES
 
 
 def _module_source_blob(file_input: FileInput) -> str:
@@ -689,11 +666,7 @@ class InvalidAwsEnumOrTypeRule:
                 cls_attr = res.attributes.get("instance_class")
                 if cls_attr is not None and cls_attr.is_literal and cls_attr.raw_value:
                     cls = cls_attr.raw_value
-                    shape = _RDS_CLASS_SHAPE_RE.match(cls)
-                    if shape is None or (
-                        shape.group(1) not in _VALID_RDS_CLASS_FAMILIES
-                        or shape.group(2) not in _VALID_RDS_CLASS_SIZES
-                    ):
+                    if not _is_rds_instance_class(cls):
                         findings.append(
                             Finding(
                                 file=file_input.path,

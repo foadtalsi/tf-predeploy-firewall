@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import base64
+import binascii
 from collections.abc import Callable
 
 from .entropy import could_be_a_secret, looks_like_secret, shannon_entropy
@@ -22,6 +24,26 @@ def looks_like_base64_secret(match: str) -> bool:
     if not (has_upper and has_lower and has_digit):
         return False
     return shannon_entropy(match) >= 4.2
+
+
+def decoded_text(value: str) -> str:
+    """The readable text a base64 value stands for, or "" when it stands for anything else."""
+    try:
+        encoded = "".join(value.split())
+        encoded += "=" * (-len(encoded) % 4)  # The padding is often left out.
+        text = base64.b64decode(encoded, validate=True).decode("utf-8")
+    except (binascii.Error, ValueError):
+        return ""
+    return (
+        text if all(character.isprintable() or character in "\n\r\t" for character in text) else ""
+    )
+
+
+def is_encoded_script(value: str) -> bool:
+    """Whether a value is a readable text in base64, such as a startup script, and holds no
+    private key. An AWS secret key is random bytes, which do not decode to text."""
+    text = decoded_text(value)
+    return text != "" and "PRIVATE KEY" not in text
 
 
 def _hex_entropy(m: str) -> bool:

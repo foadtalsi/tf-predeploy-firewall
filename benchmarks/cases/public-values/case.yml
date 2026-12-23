@@ -1,0 +1,19 @@
+description: Public keys, fingerprints, names and limiting policies, beside real secrets and grants.
+expect:
+  - {rule: iam_document_wildcard_action, target: data.aws_iam_policy_document.shared}
+  - {rule: hardcoded_credential, target: azurerm_data_factory_linked_service_sql_server.with_password}
+  - {rule: credential_value_hex, target: aws_dx_macsec_key_association.link}
+must_not_report:
+  - {rule: credential_value_hex, target: google_firebase_android_app.app}
+  - {rule: credential_value_hex, target: azurerm_automation_python3_package.requests}
+  - {rule: credential_value_aws_secret_key, target: google_firebase_app_check_recaptcha_enterprise_config.web}
+  - {rule: credential_value_entropy, target: google_firebase_app_check_recaptcha_enterprise_config.web}
+  - {rule: credential_value_aws_secret_key, target: google_apihub_api_hub_instance.hub}
+  - {rule: credential_value_entropy, target: google_apihub_api_hub_instance.hub}
+  - {rule: credential_value_aws_secret_key, target: google_compute_project_metadata.keys}
+  - {rule: credential_value_aws_secret_key, target: azurerm_management_group_template_deployment.policy}
+  - {rule: hardcoded_credential, target: aws_codebuild_source_credential.github}
+  - {rule: hardcoded_credential, target: azurerm_data_factory_linked_service_sql_server.integrated}
+  - {rule: iam_wildcard, target: aws_vpc_endpoint.s3}
+  - {rule: iam_document_wildcard_action, target: data.aws_iam_policy_document.every_service}
+  - {rule: credential_value_aws_secret_key, target: azurerm_vpn_server_configuration.test}

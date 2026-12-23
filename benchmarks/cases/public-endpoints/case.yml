@@ -1,0 +1,25 @@
+description: Machines, cluster APIs and search domains reachable from the internet, beside the private ones.
+expect:
+  - {rule: search_domain_open_to_everyone, target: aws_opensearch_domain.public}
+  - {rule: search_domain_open_to_everyone, target: aws_elasticsearch_domain_policy.public}
+  - {rule: stored_data_not_encrypted, target: aws_opensearch_domain.public}
+  - {rule: cluster_api_open_to_internet, target: azurerm_kubernetes_cluster.public}
+  - {rule: cluster_api_open_to_internet, target: google_container_cluster.public}
+  - {rule: machine_has_public_address, target: aws_instance.public}
+  - {rule: machine_has_public_address, target: azurerm_network_interface.public}
+  - {rule: machine_has_public_address, target: google_compute_instance.public}
+  - {rule: encryption_not_enabled, target: module.clear_volume}
+  - {rule: azure_nsg_open_to_internet, target: azurerm_network_security_rule.any_spelling}
+must_not_report:
+  - {rule: search_domain_open_to_everyone, target: aws_opensearch_domain.in_a_vpc}
+  - {rule: search_domain_open_to_everyone, target: aws_opensearch_domain.with_login}
+  - {rule: search_domain_open_to_everyone, target: aws_opensearch_domain.one_role}
+  - {rule: search_domain_open_to_everyone, target: aws_elasticsearch_domain_policy.unknown_domain}
+  - {rule: stored_data_not_encrypted, target: aws_opensearch_domain.in_a_vpc}
+  - {rule: cluster_api_open_to_internet, target: azurerm_kubernetes_cluster.listed_ranges}
+  - {rule: cluster_api_open_to_internet, target: azurerm_kubernetes_cluster.chosen_elsewhere}
+  - {rule: cluster_api_open_to_internet, target: google_container_cluster.private}
+  - {rule: machine_has_public_address, target: aws_instance.private}
+  - {rule: machine_has_public_address, target: azurerm_network_interface.optional}
+  - {rule: machine_has_public_address, target: google_compute_instance.private}
+  - {rule: encryption_not_enabled, target: module.encrypted_volume}

@@ -1,0 +1,14 @@
+description: Address ranges, port ranges and Lambda runtimes AWS refuses, beside valid ones.
+expect:
+  - {rule: invalid_network_value, target: aws_security_group.size_33}
+  - {rule: invalid_network_value, target: aws_security_group.no_size}
+  - {rule: invalid_network_value, target: aws_security_group_rule.ports_reversed}
+  - {rule: invalid_network_value, target: aws_vpc_security_group_ingress_rule.port_too_high}
+  - {rule: lambda_runtime_retired, target: aws_lambda_function.refused}
+  - {rule: lambda_runtime_retired, target: aws_lambda_function.unpatched}
+must_not_report:
+  - {rule: invalid_network_value, target: aws_security_group.valid}
+  - {rule: invalid_network_value, target: aws_security_group_rule.ping}
+  - {rule: invalid_network_value, target: aws_security_group_rule.from_variable}
+  - {rule: lambda_runtime_retired, target: aws_lambda_function.supported}
+  - {rule: lambda_runtime_retired, target: aws_lambda_function.chosen_elsewhere}

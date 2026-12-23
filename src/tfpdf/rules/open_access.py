@@ -267,10 +267,12 @@ _AZURE_FIREWALL_RULE_TYPES = (
 #: Half of all IPv4 addresses. No organization owns a range this wide, and 0.0.0.1 to
 #: 255.255.255.254 is as open as the full range.
 _HALF_OF_THE_INTERNET = 2**31
+#: A /8 network. Ranges this wide belong to whole providers, not to the people who need access.
+_WIDE_RANGE = 2**24
 
 
 class AzureDatabaseOpenToInternetRule:
-    """An Azure database firewall rule that admits most of the internet."""
+    """An Azure database firewall rule that admits the internet, or a large part of it."""
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         findings: list[Finding] = []
@@ -280,11 +282,14 @@ class AzureDatabaseOpenToInternetRule:
             if first is None or last is None:
                 continue
             try:
-                admitted = int(ipaddress.IPv4Address(last)) - int(ipaddress.IPv4Address(first)) + 1
+                first_address = ipaddress.IPv4Address(first)
+                admitted = int(ipaddress.IPv4Address(last)) - int(first_address) + 1
             except ValueError:
                 continue
-            if admitted < _HALF_OF_THE_INTERNET:
+            if admitted < _WIDE_RANGE or (first_address.is_private and int(first_address) >= 2**24):
                 continue
+            whole_internet = admitted >= _HALF_OF_THE_INTERNET
+            extent = "the whole internet" if whole_internet else f"{admitted:,} addresses"
             written = resource.attributes.get("start_ip_address") or resource.attributes["start_ip"]
             findings.append(
                 finding(
@@ -293,8 +298,8 @@ class AzureDatabaseOpenToInternetRule:
                     written.range.start.line,
                     "azure_database_open_to_internet",
                     Category.PUBLIC_EXPOSURE,
-                    Severity.HIGH,
-                    f"{resource.address()} admits {first} to {last}, the whole internet — the "
+                    Severity.HIGH if whole_internet else Severity.MEDIUM,
+                    f"{resource.address()} admits {first} to {last}, {extent} — the "
                     "database password becomes the only barrier; name the ranges that need access",
                 )
             )
@@ -305,6 +310,12 @@ class AzureDatabaseOpenToInternetRule:
 _AZURE_OWNER_ROLES = frozenset(
     {"Owner", "User Access Administrator", "Role Based Access Control Administrator"}
 )
+#: The same roles by the identifier Azure gives them in every tenant.
+_AZURE_OWNER_ROLE_IDS = {
+    "8e3af657-a8ff-443c-a75c-2fe8c4bcb635": "Owner",
+    "18d7d88d-d35e-4fb5-a5c3-7773c20a72d9": "User Access Administrator",
+    "f58310d9-a9f6-439a-9e8d-f62e7b41a168": "Role Based Access Control Administrator",
+}
 _AZURE_WIDE_SCOPE_RE = re.compile(
     r"^(?:data\.)?azurerm_(?:subscription|management_group)\.[\w-]+(?:\[[^\]]*\])?\.id$"
     r"|^/subscriptions/(?:\$\{[^}]*\}|[^/])+/?$"
@@ -319,7 +330,12 @@ class AzureOwnerRoleGrantedRule:
         findings: list[Finding] = []
         graph: ModuleGraph | None = None
         for resource in managed(file_input, "azurerm_role_assignment"):
-            role = value(resource, "role_definition_name")
+            role_argument = "role_definition_name"
+            role = value(resource, role_argument)
+            if role is None:
+                role_argument = "role_definition_id"
+                role_id = (value(resource, role_argument) or "").rpartition("/")[2].lower()
+                role = _AZURE_OWNER_ROLE_IDS.get(role_id)
             scope = resource.attributes.get("scope")
             # A condition limits which roles the holder may hand out.
             if (
@@ -335,7 +351,7 @@ class AzureOwnerRoleGrantedRule:
                 finding(
                     file_input,
                     resource,
-                    resource.attributes["role_definition_name"].range.start.line,
+                    resource.attributes[role_argument].range.start.line,
                     "azure_owner_role_granted",
                     Category.PERMISSIVE_IAM,
                     Severity.HIGH,

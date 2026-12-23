@@ -15,7 +15,7 @@ from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
 from .aws_graph import ModuleGraph
 from .base import FileInput
-from .missing_protection import finding, managed, value
+from .missing_protection import finding, managed, value, values
 
 # --- DynamoDB -------------------------------------------------------------
 
@@ -235,8 +235,179 @@ class AwsLimitExceededRule:
         return findings
 
 
+# --- network values -------------------------------------------------------
+
+_ADDRESS_RE = re.compile(r"[\d.]+(?:/\d+)?|[0-9A-Fa-f:]*:[0-9A-Fa-f:]*(?:/\d+)?")
+_RANGE_ARGUMENTS = (
+    "cidr_block",
+    "cidr_blocks",
+    "ipv6_cidr_blocks",
+    "cidr_ipv4",
+    "cidr_ipv6",
+    "destination_cidr_block",
+    "destination_ipv6_cidr_block",
+)
+_PORT_RULES = (
+    "aws_security_group",
+    "aws_security_group_rule",
+    "aws_vpc_security_group_ingress_rule",
+    "aws_vpc_security_group_egress_rule",
+    "aws_network_acl",
+    "aws_network_acl_rule",
+)
+#: For other protocols the two arguments are not ports: ICMP writes its type and code there.
+_PROTOCOLS_WITH_PORTS = ("tcp", "udp", "6", "17")
+
+
+class InvalidNetworkValueRule:
+    """An address range or a port range that does not exist."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        findings: list[Finding] = []
+        for resource in file_input.head_resources:
+            if resource.kind is not Kind.RESOURCE or not resource.type.startswith("aws_"):
+                continue
+            for holder in _holders(resource):
+                problem = _invalid_range(holder)
+                if problem is None and resource.type in _PORT_RULES:
+                    problem = _invalid_ports(holder)
+                if problem is None:
+                    continue
+                line, explanation = problem
+                findings.append(
+                    finding(
+                        file_input,
+                        resource,
+                        line,
+                        "invalid_network_value",
+                        Category.TUTORIAL_PATTERN,
+                        Severity.HIGH,
+                        f"{explanation} on {resource.address()} — AWS refuses it",
+                    )
+                )
+        return findings
+
+
+def _holders(holder: Resource | NestedBlock) -> list[Resource | NestedBlock]:
+    """The resource and everything nested in it, written as blocks or as objects."""
+    holders = [holder]
+    nested = [*holder.blocks, *(o for a in holder.attributes.values() for o in a.objects)]
+    for block in nested:
+        holders.extend(_holders(block))
+    return holders
+
+
+def _invalid_range(holder: Resource | NestedBlock) -> tuple[int, str] | None:
+    for name in _RANGE_ARGUMENTS:
+        attribute = holder.attributes.get(name)
+        if attribute is None:
+            continue
+        for written in values(attribute):
+            if not _ADDRESS_RE.fullmatch(written):
+                continue
+            line = attribute.range.start.line
+            if "/" not in written:
+                return line, f'{name} holds "{written}", an address without its /size'
+            try:
+                ipaddress.ip_network(written, strict=False)
+            except ValueError:
+                return line, f'{name} holds "{written}", which is not an address range'
+    return None
+
+
+def _invalid_ports(holder: Resource | NestedBlock) -> tuple[int, str] | None:
+    protocol = value(holder, "protocol") or value(holder, "ip_protocol") or ""
+    first, last = value(holder, "from_port") or "", value(holder, "to_port") or ""
+    if protocol.lower() not in _PROTOCOLS_WITH_PORTS or not (first.isdigit() and last.isdigit()):
+        return None
+    line = holder.attributes["from_port"].range.start.line
+    if int(first) > int(last):
+        return line, f"from_port = {first} is above to_port = {last}"
+    if int(last) > 65535:
+        return line, f"to_port = {last} is above 65535, the last port"
+    return None
+
+
+# --- Lambda runtimes ------------------------------------------------------
+
+#: From https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html, read on
+#: 2026-12-23. AWS no longer creates functions on these.
+_REFUSED_RUNTIMES = frozenset(
+    {
+        "dotnetcore1.0",
+        "dotnetcore2.0",
+        "dotnetcore2.1",
+        "dotnetcore3.1",
+        "go1.x",
+        "java8",
+        "nodejs",
+        "nodejs4.3",
+        "nodejs4.3-edge",
+        "nodejs6.10",
+        "nodejs8.10",
+        "nodejs10.x",
+        "nodejs12.x",
+        "nodejs14.x",
+        "provided",
+        "python2.7",
+        "python3.6",
+        "python3.7",
+        "ruby2.5",
+        "ruby2.7",
+    }
+)
+#: Same page. Still accepted, but without security updates since the given date.
+_UNPATCHED_RUNTIMES = {
+    "dotnet6": "December 2024",
+    "dotnet8": "November 2026",
+    "nodejs16.x": "June 2024",
+    "nodejs18.x": "September 2025",
+    "nodejs20.x": "April 2026",
+    "provided.al2": "July 2026",
+    "python3.8": "October 2024",
+    "python3.9": "December 2025",
+    "python3.10": "October 2026",
+    "ruby3.2": "March 2026",
+}
+
+
+class LambdaRuntimeRetiredRule:
+    """A Lambda function on a runtime AWS has stopped maintaining."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        findings: list[Finding] = []
+        for function in managed(file_input, "aws_lambda_function"):
+            runtime = value(function, "runtime") or ""
+            if runtime in _REFUSED_RUNTIMES:
+                severity = Severity.HIGH
+                consequence = "AWS retired it and refuses to create functions on it"
+            elif runtime in _UNPATCHED_RUNTIMES:
+                severity = Severity.LOW
+                consequence = (
+                    f"AWS ended its support in {_UNPATCHED_RUNTIMES[runtime]}, and new security "
+                    "flaws may stay open"
+                )
+            else:
+                continue
+            findings.append(
+                finding(
+                    file_input,
+                    function,
+                    function.attributes["runtime"].range.start.line,
+                    "lambda_runtime_retired",
+                    Category.TUTORIAL_PATTERN,
+                    severity,
+                    f'runtime = "{runtime}" on {function.address()} — {consequence}; move to a '
+                    "supported version",
+                )
+            )
+        return findings
+
+
 __all__ = [
     "AwsLimitExceededRule",
     "DynamodbKeyAttributeMismatchRule",
+    "InvalidNetworkValueRule",
+    "LambdaRuntimeRetiredRule",
     "SubnetRangeConflictRule",
 ]

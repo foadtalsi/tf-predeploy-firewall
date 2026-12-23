@@ -59,6 +59,8 @@ from .aws_posture import (
 from .aws_refusals import (
     AwsLimitExceededRule,
     DynamodbKeyAttributeMismatchRule,
+    InvalidNetworkValueRule,
+    LambdaRuntimeRetiredRule,
     SubnetRangeConflictRule,
 )
 from .aws_wiring import (
@@ -90,6 +92,7 @@ from .detectors import (
     UnknownAttributeRule,
     UnpinnedVersionRule,
 )
+from .encoded_user_data import CredentialInEncodedUserDataRule
 from .expression_validity import (
     DependencyCycleRule,
     InvalidForEachTypeRule,
@@ -98,6 +101,12 @@ from .expression_validity import (
     SensitiveOutputNotMarkedRule,
     UnknownFunctionCallRule,
 )
+from .iam_reach import (
+    IamPrivilegeEscalationPathRule,
+    IamReadsAllDataRule,
+    PublicPolicyConditionRule,
+)
+from .loaded_files import CredentialInLoadedFileRule
 from .logic_checks import (
     AuroraUnsupportedInstanceClassRule,
     BackupScheduleNameMismatchRule,
@@ -109,6 +118,7 @@ from .logic_checks import (
     VpcEndpointServiceMissingTypeRule,
     VpcPeeringOverlappingCidrRule,
 )
+from .machine_images import AmiArchitectureMismatchRule, AmiWithoutOwnerRule
 from .missing_protection import (
     AdministratorAccessGrantedRule,
     AzureOpenIngressRule,
@@ -128,12 +138,36 @@ from .open_access import (
     LambdaPermissionForAnyoneRule,
 )
 from .predicates import CONFIRM_PREDICATES, VALUE_PREDICATES, known_predicates
+from .public_endpoints import (
+    ClusterApiOpenToInternetRule,
+    MachineHasPublicAddressRule,
+    SearchDomainOpenToEveryoneRule,
+)
+from .refused_values import (
+    NameRefusedByCloudRule,
+    RetiredEngineVersionRule,
+    ValueRefusedByCloudRule,
+)
+from .refused_wiring import (
+    FargateTaskRefusedRule,
+    GoogleProjectPolicyOverwrittenRule,
+    K8sWorkloadRefusedRule,
+    KmsKeyPolicyLockoutRule,
+    LambdaVpcPermissionMissingRule,
+    S3ObjectActionOnBucketArnRule,
+)
 from .remote_module import RemoteModuleDataLossRule, RemoteModuleMadePublicRule
 from .schema_constraints import (
     ConflictingArgumentsRule,
     DeprecatedAttributeRule,
     HallucinatedExportedAttributeRule,
     InvalidAwsEnumOrTypeRule,
+)
+from .settings_together import (
+    K8sServiceSelectsNothingRule,
+    NatGatewayInItsOwnSubnetRule,
+    S3AclWithoutOwnershipControlsRule,
+    SettingsRefusedTogetherRule,
 )
 from .ssm_secret import SsmParameterExposesSecretRule
 from .structure_and_security import (
@@ -151,7 +185,13 @@ from .structure_and_security import (
     InvalidCrossModuleReferenceRule,
     MissingLocalModulePathRule,
 )
+from .unknown_iam_actions import IamUnknownActionRule
 from .unresolved import UnresolvedGuardRule, guard_rules
+from .unsafe_settings import (
+    UNSAFE_SETTINGS,
+    S3PublicAccessBlockIncompleteRule,
+    UnsafeSettingRule,
+)
 from .validity import (
     DuplicateDeclarationRule,
     InvalidArgumentTypeRule,
@@ -480,6 +520,62 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
         return AdministratorAccessGrantedRule()
     if engine == "iam_service_wildcard":
         return IamServiceWildcardRule()
+    if engine in UNSAFE_SETTINGS:
+        return UnsafeSettingRule(engine)
+    if engine == "s3_public_access_block_incomplete":
+        return S3PublicAccessBlockIncompleteRule()
+    if engine == "iam_privilege_escalation_path":
+        return IamPrivilegeEscalationPathRule()
+    if engine == "iam_reads_all_data":
+        return IamReadsAllDataRule()
+    if engine == "public_policy_condition_admits_everyone":
+        return PublicPolicyConditionRule()
+    if engine == "machine_has_public_address":
+        return MachineHasPublicAddressRule()
+    if engine == "cluster_api_open_to_internet":
+        return ClusterApiOpenToInternetRule()
+    if engine == "search_domain_open_to_everyone":
+        return SearchDomainOpenToEveryoneRule()
+    if engine == "credential_in_loaded_file":
+        return CredentialInLoadedFileRule()
+    if engine == "ami_without_owner":
+        return AmiWithoutOwnerRule()
+    if engine == "invalid_network_value":
+        return InvalidNetworkValueRule()
+    if engine == "lambda_runtime_retired":
+        return LambdaRuntimeRetiredRule()
+    if engine == "name_refused_by_cloud":
+        return NameRefusedByCloudRule()
+    if engine == "value_refused_by_cloud":
+        return ValueRefusedByCloudRule()
+    if engine == "retired_engine_version":
+        return RetiredEngineVersionRule()
+    if engine == "ami_architecture_mismatch":
+        return AmiArchitectureMismatchRule()
+    if engine == "fargate_task_refused":
+        return FargateTaskRefusedRule()
+    if engine == "lambda_vpc_permission_missing":
+        return LambdaVpcPermissionMissingRule()
+    if engine == "k8s_workload_refused":
+        return K8sWorkloadRefusedRule()
+    if engine == "s3_object_action_on_bucket_arn":
+        return S3ObjectActionOnBucketArnRule()
+    if engine == "kms_key_policy_lockout":
+        return KmsKeyPolicyLockoutRule()
+    if engine == "google_project_policy_overwritten":
+        return GoogleProjectPolicyOverwrittenRule()
+    if engine == "settings_refused_together":
+        return SettingsRefusedTogetherRule()
+    if engine == "s3_acl_without_ownership_controls":
+        return S3AclWithoutOwnershipControlsRule()
+    if engine == "nat_gateway_in_its_own_subnet":
+        return NatGatewayInItsOwnSubnetRule()
+    if engine == "k8s_service_selects_nothing":
+        return K8sServiceSelectsNothingRule()
+    if engine == "iam_unknown_action":
+        return IamUnknownActionRule()
+    if engine == "credential_in_encoded_user_data":
+        return CredentialInEncodedUserDataRule()
     if engine == "encryption_not_enabled":
         return EncryptionNotEnabledRule()
     if engine == "iam_oidc_any_repository":

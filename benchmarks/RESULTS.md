@@ -13,7 +13,7 @@ precision ≥ 95% and recall ≥ 90%.
 
 | Rule | Maturity | Cases | Positives | Near misses | TP | FP | FN | Precision | Recall |
 |---|---|---|---|---|---|---|---|---|---|
-| `hardcoded_credential` | stable | 2 | 11 | 23 | 11 | 0 | 0 | 100% | 100% |
+| `hardcoded_credential` | stable | 3 | 12 | 25 | 12 | 0 | 0 | 100% | 100% |
 | `credential_value_aws_access_key` | stable | 2 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
 | `credential_value_pem` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
 | `credential_value_jwt` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -21,9 +21,9 @@ precision ≥ 95% and recall ≥ 90%.
 | `credential_value_vendor_token` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `credential_value_connection_url` | experimental | 2 | 2 | 3 | 2 | 0 | 0 | 100% | 100% |
 | `credential_value_in_script` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
-| `credential_value_aws_secret_key` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
-| `credential_value_hex` | stable | 2 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
-| `credential_value_entropy` | stable | 1 | 5 | 7 | 5 | 0 | 0 | 100% | 100% |
+| `credential_value_aws_secret_key` | stable | 3 | 6 | 11 | 6 | 0 | 0 | 100% | 100% |
+| `credential_value_hex` | stable | 3 | 6 | 7 | 6 | 0 | 0 | 100% | 100% |
+| `credential_value_entropy` | stable | 2 | 5 | 9 | 5 | 0 | 0 | 100% | 100% |
 | `credential_in_environment` | experimental | 1 | 2 | 1 | 2 | 0 | 0 | 100% | 100% |
 | `open_cidr` | stable | 3 | 6 | 11 | 6 | 0 | 0 | 100% | 100% |
 | `open_cidr_in_block` | stable | 3 | 9 | 10 | 9 | 0 | 0 | 100% | 100% |
@@ -52,7 +52,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `nat_gateway_missing_igw_depends_on` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `deprecated_attribute` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `conflicting_arguments` | stable | 1 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
-| `hallucinated_resource_type` | stable | 1 | 8 | 4 | 8 | 0 | 0 | 100% | 100% |
+| `hallucinated_resource_type` | stable | 2 | 8 | 5 | 8 | 0 | 0 | 100% | 100% |
 | `duplicate_block_declaration` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `dynamic_module_source` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `missing_local_module_path` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -71,11 +71,11 @@ precision ≥ 95% and recall ≥ 90%.
 | `s3_versioning_not_enabled` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
 | `aurora_unsupported_instance_class` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `backup_schedule_name_mismatch` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `invalid_aws_enum_or_type` | stable | 1 | 8 | 6 | 8 | 0 | 0 | 100% | 100% |
+| `invalid_aws_enum_or_type` | stable | 4 | 11 | 15 | 11 | 0 | 0 | 100% | 100% |
 | `hallucinated_exported_attribute` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `static_name_with_create_before_destroy` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `vpc_endpoint_service_missing_type` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
-| `unsupported_resource_association` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `unsupported_resource_association` | stable | 2 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
 | `s3_replication_missing_kms_criteria` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `waf_cw_logging_missing_resource_policy` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `unknown_count_expression` | stable | 1 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
@@ -124,8 +124,8 @@ precision ≥ 95% and recall ≥ 90%.
 | `weak_tls_policy` | stable | 1 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
 | `audit_logging_disabled` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `skip_final_snapshot` | stable | 3 | 7 | 5 | 7 | 0 | 0 | 100% | 100% |
-| `iam_wildcard` | stable | 3 | 15 | 13 | 15 | 0 | 0 | 100% | 100% |
-| `iam_document_wildcard_action` | stable | 1 | 5 | 4 | 5 | 0 | 0 | 100% | 100% |
+| `iam_wildcard` | stable | 4 | 15 | 14 | 15 | 0 | 0 | 100% | 100% |
+| `iam_document_wildcard_action` | stable | 2 | 6 | 5 | 6 | 0 | 0 | 100% | 100% |
 | `iam_document_wildcard_principal` | stable | 1 | 5 | 6 | 5 | 0 | 0 | 100% | 100% |
 | `s3_force_destroy` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `open_source_ranges` | stable | 1 | 5 | 6 | 5 | 0 | 0 | 100% | 100% |
@@ -170,10 +170,10 @@ precision ≥ 95% and recall ≥ 90%.
 | `unsupported_file_format` | stable | 1 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `unresolved_guard_value` | experimental | 3 | 8 | 8 | 8 | 0 | 0 | 100% | 100% |
 | `stateful_resource_destroyed` | experimental | 1 | 4 | 4 | 4 | 0 | 0 | 100% | 100% |
-| `azure_nsg_open_to_internet` | experimental | 1 | 2 | 3 | 2 | 0 | 0 | 100% | 100% |
-| `administrator_access_granted` | experimental | 1 | 2 | 1 | 2 | 0 | 0 | 100% | 100% |
+| `azure_nsg_open_to_internet` | experimental | 2 | 3 | 3 | 3 | 0 | 0 | 100% | 100% |
+| `administrator_access_granted` | experimental | 2 | 3 | 2 | 3 | 0 | 0 | 100% | 100% |
 | `iam_service_wildcard` | experimental | 2 | 1 | 3 | 1 | 0 | 0 | 100% | 100% |
-| `encryption_not_enabled` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
+| `encryption_not_enabled` | experimental | 2 | 3 | 3 | 3 | 0 | 0 | 100% | 100% |
 | `imds_v1_by_default` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `kms_key_rotation_not_enabled` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `eks_public_endpoint_by_default` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
@@ -197,14 +197,52 @@ precision ≥ 95% and recall ≥ 90%.
 | `iam_oidc_any_repository` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
 | `lambda_permission_for_anyone` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
 | `ecs_privileged_container` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
-| `azure_database_open_to_internet` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
-| `azure_owner_role_granted` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
+| `azure_database_open_to_internet` | experimental | 2 | 3 | 3 | 3 | 0 | 0 | 100% | 100% |
+| `azure_owner_role_granted` | experimental | 2 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
 | `ssm_parameter_exposes_secret` | experimental | 1 | 2 | 4 | 2 | 0 | 0 | 100% | 100% |
 | `image_or_snapshot_shared_with_everyone` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
-| `remote_module_made_public` | experimental | 1 | 3 | 2 | 3 | 0 | 0 | 100% | 100% |
+| `remote_module_made_public` | experimental | 2 | 4 | 3 | 4 | 0 | 0 | 100% | 100% |
 | `remote_module_data_loss` | experimental | 1 | 3 | 3 | 3 | 0 | 0 | 100% | 100% |
+| `transit_encryption_not_enforced` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
+| `azure_app_accepts_http` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
+| `stored_data_not_encrypted` | experimental | 2 | 2 | 3 | 2 | 0 | 0 | 100% | 100% |
+| `credential_in_encoded_user_data` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `public_network_access_allowed` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `weak_access_control` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
+| `recovery_not_enabled` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
+| `audit_trail_incomplete` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `s3_public_access_block_incomplete` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `machine_has_public_address` | experimental | 1 | 3 | 3 | 3 | 0 | 0 | 100% | 100% |
+| `cluster_api_open_to_internet` | experimental | 1 | 2 | 3 | 2 | 0 | 0 | 100% | 100% |
+| `search_domain_open_to_everyone` | experimental | 1 | 2 | 4 | 2 | 0 | 0 | 100% | 100% |
+| `credential_in_loaded_file` | experimental | 1 | 3 | 2 | 3 | 0 | 0 | 100% | 100% |
+| `ami_without_owner` | experimental | 2 | 1 | 4 | 1 | 0 | 0 | 100% | 100% |
+| `invalid_network_value` | experimental | 1 | 4 | 3 | 4 | 0 | 0 | 100% | 100% |
+| `lambda_runtime_retired` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
+| `name_refused_by_cloud` | experimental | 1 | 5 | 6 | 5 | 0 | 0 | 100% | 100% |
+| `value_refused_by_cloud` | experimental | 3 | 23 | 29 | 23 | 0 | 0 | 100% | 100% |
+| `retired_engine_version` | experimental | 1 | 3 | 3 | 3 | 0 | 0 | 100% | 100% |
+| `ami_architecture_mismatch` | experimental | 2 | 2 | 4 | 2 | 0 | 0 | 100% | 100% |
+| `fargate_task_refused` | experimental | 3 | 6 | 7 | 6 | 0 | 0 | 100% | 100% |
+| `lambda_vpc_permission_missing` | experimental | 2 | 1 | 7 | 1 | 0 | 0 | 100% | 100% |
+| `k8s_workload_refused` | experimental | 1 | 2 | 1 | 2 | 0 | 0 | 100% | 100% |
+| `s3_object_action_on_bucket_arn` | experimental | 1 | 2 | 3 | 2 | 0 | 0 | 100% | 100% |
+| `kms_key_policy_lockout` | experimental | 2 | 2 | 4 | 2 | 0 | 0 | 100% | 100% |
+| `google_project_policy_overwritten` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `settings_refused_together` | experimental | 1 | 7 | 6 | 7 | 0 | 0 | 100% | 100% |
+| `s3_acl_without_ownership_controls` | experimental | 1 | 1 | 0 | 1 | 0 | 0 | 100% | 100% |
+| `nat_gateway_in_its_own_subnet` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `k8s_service_selects_nothing` | experimental | 1 | 1 | 2 | 1 | 0 | 0 | 100% | 100% |
+| `iam_unknown_action` | experimental | 1 | 5 | 5 | 5 | 0 | 0 | 100% | 100% |
+| `iam_privilege_escalation_path` | experimental | 2 | 3 | 4 | 3 | 0 | 0 | 100% | 100% |
+| `iam_reads_all_data` | experimental | 2 | 1 | 3 | 1 | 0 | 0 | 100% | 100% |
+| `public_policy_condition_admits_everyone` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `google_service_account_impersonation` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `k8s_dangerous_capability` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `k8s_unsafe_sysctl` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `k8s_pod_security_policy_allows_takeover` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 
-All rules: 799 positives, 606 near misses, 799 true positives, 0 false positives, 0 false negatives.
+All rules: 912 positives, 764 near misses, 912 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 

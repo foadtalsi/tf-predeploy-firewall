@@ -1,0 +1,12 @@
+description: Startup scripts read from a file and images looked up by name, beside the safe ways to write both.
+expect:
+  - {rule: credential_in_loaded_file, target: aws_instance.password_in_script}
+  - {rule: credential_in_loaded_file, target: aws_launch_template.encoded_script}
+  - {rule: credential_in_loaded_file, target: aws_instance.mysql_command}
+  - {rule: ami_without_owner, target: data.aws_ami.any_account}
+must_not_report:
+  - {rule: credential_in_loaded_file, target: aws_instance.reads_a_secret}
+  - {rule: credential_in_loaded_file, target: aws_instance.missing_file}
+  - {rule: ami_without_owner, target: data.aws_ami.canonical}
+  - {rule: ami_without_owner, target: data.aws_ami.filtered_owner}
+  - {rule: ami_without_owner, target: data.aws_ami.own_tag}

@@ -82,7 +82,11 @@ class AzureOpenIngressRule:
             file_input, "azurerm_network_security_rule", "azurerm_network_security_group"
         ):
             for source, arguments in ingress_sources(resource):
-                opened = [value for value in values(source) if value in OPEN_SOURCES]
+                opened = [
+                    value
+                    for value in values(source)
+                    if value in OPEN_SOURCES or value.endswith("/0")
+                ]
                 if not opened:
                     continue
                 severity, ports = _azure_ports(arguments)
@@ -184,6 +188,24 @@ class AdministratorAccessGrantedRule:
                     "that names the actions it needs",
                 )
             )
+        for resource in managed(file_input, "aws_ssoadmin_permission_set_inline_policy"):
+            for line, actions, resources in allowed_statements(file_input, resource):
+                if "*" not in actions or "*" not in resources:
+                    continue
+                findings.append(
+                    finding(
+                        file_input,
+                        resource,
+                        line,
+                        "administrator_access_granted",
+                        Category.PERMISSIVE_IAM,
+                        Severity.HIGH,
+                        f"{resource.address()} allows every action on every resource — whoever "
+                        "receives this permission set is an administrator of the account; name "
+                        "the actions it needs",
+                    )
+                )
+                break
         return findings
 
 
@@ -193,7 +215,7 @@ _SENSITIVE_SERVICES = frozenset(
     {"dynamodb", "ec2", "iam", "kms", "lambda", "organizations", "rds", "s3", "secretsmanager"}
     | {"ssm", "sts"}
 )
-_POLICY_ARGUMENTS = ("policy", "policy_document")
+_POLICY_ARGUMENTS = ("policy", "policy_document", "inline_policy")
 
 
 class IamServiceWildcardRule:
@@ -205,7 +227,7 @@ class IamServiceWildcardRule:
             if not resource.type.startswith("aws_") or resource.type == "aws_kms_key":
                 # In a key policy, Resource "*" means that key.
                 continue
-            for line, actions, resources in _allowed(file_input, resource):
+            for line, actions, resources in allowed_statements(file_input, resource):
                 services = [
                     action.partition(":")[0].lower() for action in actions if action.endswith(":*")
                 ]
@@ -230,7 +252,7 @@ class IamServiceWildcardRule:
         return findings
 
 
-def _allowed(
+def allowed_statements(
     file_input: FileInput, resource: Resource
 ) -> Iterator[tuple[int, list[str], list[str]]]:
     """The line, actions and resources of each Allow statement without a condition.
@@ -327,6 +349,23 @@ _IMPLIES_ENCRYPTION = ("kms_key_id", "snapshot_id", "snapshot_identifier", "snap
 _VOLUME_BLOCKS = ("root_block_device", "ebs_block_device")
 
 
+def _module_volumes(module: Resource) -> Iterator[tuple[str, NestedBlock]]:
+    """The volumes described in the arguments of the widely used instance modules, which pass
+    them to AWS as written. A module kept in the repository is judged on its own resources."""
+    source = value(module, "source") or ""
+    if "/ec2-instance/aws" not in source and "/autoscaling/aws" not in source:
+        return
+    for name in _VOLUME_BLOCKS:
+        attribute = module.attributes.get(name)
+        for volume in attribute.objects if attribute is not None else []:
+            yield name, volume
+    mappings = module.attributes.get("block_device_mappings")
+    for mapping in mappings.objects if mappings is not None else []:
+        volumes = mapping.attributes.get("ebs")
+        for volume in volumes.objects if volumes is not None else []:
+            yield "block_device_mappings.ebs", volume
+
+
 class EncryptionNotEnabledRule:
     """A volume or data store that is created unencrypted because nothing says otherwise."""
 
@@ -352,7 +391,7 @@ class EncryptionNotEnabledRule:
             )
         if encrypts_volumes_by_default:
             return findings
-        for resource in managed(file_input, "aws_instance"):
+        for resource in managed(file_input, "aws_instance", "aws_launch_configuration"):
             for block in resource.blocks:
                 if block.type not in _VOLUME_BLOCKS or "encrypted" in block.attributes:
                     continue
@@ -362,6 +401,18 @@ class EncryptionNotEnabledRule:
                     self._report(
                         file_input, resource, block.range.start.line, f"{block.type}.encrypted"
                     )
+                )
+                break
+        for resource in file_input.head_resources:
+            if resource.kind is not Kind.MODULE:
+                continue
+            for name, volume in _module_volumes(resource):
+                if any(argument in volume.attributes for argument in _IMPLIES_ENCRYPTION):
+                    continue
+                if "encrypted" in volume.attributes or volume.partial:
+                    continue
+                findings.append(
+                    self._report(file_input, resource, volume.range.start.line, f"{name}.encrypted")
                 )
                 break
         return findings
@@ -397,7 +448,9 @@ class ImdsV1ByDefaultRule:
         )
         if required_by_default:
             return findings
-        for resource in managed(file_input, "aws_instance", "aws_launch_template"):
+        for resource in managed(
+            file_input, "aws_instance", "aws_launch_template", "aws_launch_configuration"
+        ):
             if "launch_template" in {block.type for block in resource.blocks}:
                 continue
             options = [block for block in resource.blocks if block.type == "metadata_options"]

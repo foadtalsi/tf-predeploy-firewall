@@ -2237,3 +2237,16 @@ def closest_known(name: str, candidates: set[str] | frozenset[str], cap: int) ->
         if best_key is None or key < best_key:
             best, best_key = candidate, key
     return best
+
+
+#: Older names the provider still accepts. Its documentation shows only the `aws_lb` ones.
+AWS_TYPE_ALIASES: frozenset[str] = frozenset(
+    {
+        "aws_alb",
+        "aws_alb_listener",
+        "aws_alb_listener_certificate",
+        "aws_alb_listener_rule",
+        "aws_alb_target_group",
+        "aws_alb_target_group_attachment",
+    }
+)

@@ -24,7 +24,11 @@ CREDENTIAL_ATTRIBUTE_NAMES = "(?i)" + _CREDENTIAL_NAME_BODY
 # and the client_token or idempotency_token of other APIs are idempotency keys: a caller
 # picks a readable string so that a retried create does not create twice.
 # page_token is a pagination cursor a list data source returns and is given back.
-NOT_A_CREDENTIAL_DESPITE_NAME = r"(?i)^(creation_token|client_token|idempotency_token|page_token)$"
+# Cloud Run's execution tokens are a suffix for the name of the execution they start.
+NOT_A_CREDENTIAL_DESPITE_NAME = (
+    r"(?i)^(creation_token|client_token|idempotency_token|page_token"
+    r"|start_execution_token|run_execution_token)$"
+)
 
 # Blocks whose `secret` argument is the NAME of a secret in a secret manager, the way Cloud
 # Run and Cloud Functions are told where to read one: `secret_key_ref { secret = "db" }`.
@@ -47,10 +51,15 @@ CREDENTIAL_KINDS = ["resource", "data", "module", "provider"]
 
 # Public attributes can contain high-entropy text without being secrets: keys, fingerprints, DNS
 # records, policy statement IDs, certificates, and digests of content (an S3 object's etag is
-# the MD5 of its body, a Lambda's source_code_hash the SHA-256 of its package).
+# the MD5 of its body, a Lambda's source_code_hash the SHA-256 of its package). A JWKS holds the
+# public keys that verify tokens, a reCAPTCHA site_key is sent to every browser, a MACsec ckn is
+# the name of a key, and an rsa_encrypted_key can only be read by Google.
 _PUBLIC_NAME_BODY = (
-    r"^(?:.*_)?(public_key|thumbprint|thumbprint_list|fingerprint|sid|records"
-    r"|etag|hash|checksum|digest|md5|sha1|sha256|sha512|certificate|certificates)$"
+    r"^(?:.*_)?(public_key|public_cert_data|thumbprint|thumbprint_list|fingerprint|sid|records"
+    r"|etag|hash|hashes|hash_value|checksum|digest|md5|sha1|sha256|sha512|certificate|certificates"
+    r"|jwks|jwks_json|site_key|ckn|rsa_encrypted_key|rsa_encrypted_key_wo)$"
+    # Dataplex names an aspect "project.location.aspect-type".
+    r"|^aspect_key$"
 )
 
 # Value checks exclude names covered by hardcoded_credential and public attributes. Keep one
@@ -270,11 +279,13 @@ RULES: list[Rule] = [
         severity="critical",
         maturity="experimental",
         group="credential_value",
-        label="Stripe, Slack, Google or GitLab API token",
+        label="GitHub, Stripe, Slack, Google or GitLab API token",
         message="{location}{attr_q} value matches pattern: {label}{via} — remove from source and use a secret reference",
         match=credential_value_match(
             value_matches=(
                 "\\b(?:sk|rk)_live_[0-9A-Za-z]{20,}"
+                "|\\bgh[oprsu]_[0-9A-Za-z]{36}\\b"
+                "|\\bgithub_pat_[0-9A-Za-z_]{82}\\b"
                 "|\\bxox[abeprs]-[0-9A-Za-z-]{20,}"
                 "|\\bAIza[0-9A-Za-z_-]{35}"
                 "|\\bglpat-[0-9A-Za-z_-]{20,}"
@@ -320,6 +331,8 @@ RULES: list[Rule] = [
                 "(?m)^[ \\t]*(?:export[ \\t]+|set[ \\t]+)?[A-Z][A-Z0-9_]{0,60}"
                 "(?:PASSWORD|PASSWD|SECRET|SECRET_KEY|TOKEN|API_KEY)="
                 "(?:\"[^\"$\\s]{8,}\"|'[^'\\s]{8,}'|[^\"'$\\s`(]{8,})[ \\t]*$"
+                # mysql takes the password right after -p, without a space.
+                "|\\bmysql(?:dump|admin)?[ \\t][^\\n|;]*?[ \\t]-p[^\\s\"'$`(<-][^\\s\"'$`]{7,}"
             ),
             judge_written_text=True,
         ),
@@ -343,7 +356,10 @@ RULES: list[Rule] = [
         label="possible AWS secret key (40-char base64)",
         message="{location}{attr_q} value matches pattern: {label}{via} — remove from source and use a secret reference",
         match=credential_value_match(
-            value_matches="(?i)[a-z0-9/+]{40}",
+            # Not next to a dot, a dash or an underscore: the 40 characters are then a piece of
+            # a longer name, such as an Azure resource id holding a GUID.
+            value_matches="(?i)(?<![a-z0-9/+._-])[a-z0-9/+]{40}(?![._-])",
+            value_not_encoded_text=True,
             confirm="base64_secret",
         ),
     ),
@@ -1339,6 +1355,7 @@ RULES: list[Rule] = [
             block_types=["statement"],
             # A deny of every action is a guardrail, not a grant.
             skip_when_block_attribute_equals={"effect": "Deny"},
+            skip_documents_that_grant_nothing=True,
             attr_names=["actions"],
             literal=True,
             value_matches="^\\*$",
@@ -1365,6 +1382,7 @@ RULES: list[Rule] = [
             # A Deny to everyone outside a VPC endpoint or an organization, on the same
             # actions and resources, is what admits only those callers.
             skip_when_denied_to_other_callers=True,
+            skip_documents_that_grant_nothing=True,
             attr_names=["identifiers"],
             literal=True,
             value_matches="^\\*$",
@@ -2357,6 +2375,333 @@ RULES: list[Rule] = [
         severity="medium",
         engine="remote_module_data_loss",
         maturity="experimental",
+    ),
+    Rule(
+        id="transit_encryption_not_enforced",
+        category="encryption_disabled",
+        severity="medium",
+        engine="transit_encryption_not_enforced",
+        maturity="experimental",
+    ),
+    Rule(
+        id="azure_app_accepts_http",
+        category="encryption_disabled",
+        severity="medium",
+        engine="azure_app_accepts_http",
+        maturity="experimental",
+    ),
+    Rule(
+        id="stored_data_not_encrypted",
+        category="encryption_disabled",
+        severity="medium",
+        engine="stored_data_not_encrypted",
+        maturity="experimental",
+    ),
+    Rule(
+        id="credential_in_encoded_user_data",
+        category="tutorial_pattern",
+        severity="high",
+        engine="credential_in_encoded_user_data",
+        maturity="experimental",
+    ),
+    Rule(
+        id="public_network_access_allowed",
+        category="public_exposure",
+        severity="medium",
+        engine="public_network_access_allowed",
+        maturity="experimental",
+    ),
+    Rule(
+        id="weak_access_control",
+        category="hardening_missing",
+        severity="medium",
+        engine="weak_access_control",
+        maturity="experimental",
+    ),
+    Rule(
+        id="recovery_not_enabled",
+        category="missing_lifecycle",
+        severity="medium",
+        engine="recovery_not_enabled",
+        maturity="experimental",
+    ),
+    Rule(
+        id="audit_trail_incomplete",
+        category="audit_disabled",
+        severity="low",
+        engine="audit_trail_incomplete",
+        maturity="experimental",
+    ),
+    Rule(
+        id="s3_public_access_block_incomplete",
+        category="public_exposure",
+        severity="medium",
+        engine="s3_public_access_block_incomplete",
+        maturity="experimental",
+    ),
+    Rule(
+        id="machine_has_public_address",
+        category="public_exposure",
+        severity="low",
+        engine="machine_has_public_address",
+        maturity="experimental",
+    ),
+    Rule(
+        id="cluster_api_open_to_internet",
+        category="public_exposure",
+        severity="medium",
+        engine="cluster_api_open_to_internet",
+        maturity="experimental",
+    ),
+    Rule(
+        id="search_domain_open_to_everyone",
+        category="public_exposure",
+        severity="high",
+        engine="search_domain_open_to_everyone",
+        maturity="experimental",
+    ),
+    Rule(
+        id="credential_in_loaded_file",
+        category="tutorial_pattern",
+        severity="high",
+        engine="credential_in_loaded_file",
+        maturity="experimental",
+    ),
+    Rule(
+        id="ami_without_owner",
+        category="tutorial_pattern",
+        severity="high",
+        engine="ami_without_owner",
+        maturity="experimental",
+    ),
+    Rule(
+        id="invalid_network_value",
+        category="tutorial_pattern",
+        severity="high",
+        engine="invalid_network_value",
+        maturity="experimental",
+    ),
+    Rule(
+        id="lambda_runtime_retired",
+        category="tutorial_pattern",
+        severity="high",
+        engine="lambda_runtime_retired",
+        maturity="experimental",
+    ),
+    Rule(
+        id="name_refused_by_cloud",
+        category="tutorial_pattern",
+        severity="high",
+        engine="name_refused_by_cloud",
+        maturity="experimental",
+    ),
+    Rule(
+        id="value_refused_by_cloud",
+        category="tutorial_pattern",
+        severity="high",
+        engine="value_refused_by_cloud",
+        maturity="experimental",
+    ),
+    Rule(
+        id="retired_engine_version",
+        category="tutorial_pattern",
+        severity="high",
+        engine="retired_engine_version",
+        maturity="experimental",
+    ),
+    Rule(
+        id="ami_architecture_mismatch",
+        category="tutorial_pattern",
+        severity="high",
+        engine="ami_architecture_mismatch",
+        maturity="experimental",
+    ),
+    Rule(
+        id="fargate_task_refused",
+        category="tutorial_pattern",
+        severity="high",
+        engine="fargate_task_refused",
+        maturity="experimental",
+    ),
+    Rule(
+        id="lambda_vpc_permission_missing",
+        category="tutorial_pattern",
+        severity="high",
+        engine="lambda_vpc_permission_missing",
+        maturity="experimental",
+    ),
+    Rule(
+        id="k8s_workload_refused",
+        category="tutorial_pattern",
+        severity="high",
+        engine="k8s_workload_refused",
+        maturity="experimental",
+    ),
+    Rule(
+        id="s3_object_action_on_bucket_arn",
+        category="tutorial_pattern",
+        severity="medium",
+        engine="s3_object_action_on_bucket_arn",
+        maturity="experimental",
+    ),
+    Rule(
+        id="kms_key_policy_lockout",
+        category="permissive_iam",
+        severity="high",
+        engine="kms_key_policy_lockout",
+        maturity="experimental",
+    ),
+    Rule(
+        id="google_project_policy_overwritten",
+        category="permissive_iam",
+        severity="medium",
+        engine="google_project_policy_overwritten",
+        maturity="experimental",
+    ),
+    Rule(
+        id="settings_refused_together",
+        category="tutorial_pattern",
+        severity="high",
+        engine="settings_refused_together",
+        maturity="experimental",
+    ),
+    Rule(
+        id="s3_acl_without_ownership_controls",
+        category="tutorial_pattern",
+        severity="medium",
+        engine="s3_acl_without_ownership_controls",
+        maturity="experimental",
+    ),
+    Rule(
+        id="nat_gateway_in_its_own_subnet",
+        category="tutorial_pattern",
+        severity="high",
+        engine="nat_gateway_in_its_own_subnet",
+        maturity="experimental",
+    ),
+    Rule(
+        id="k8s_service_selects_nothing",
+        category="tutorial_pattern",
+        severity="high",
+        engine="k8s_service_selects_nothing",
+        maturity="experimental",
+    ),
+    Rule(
+        id="iam_unknown_action",
+        category="permissive_iam",
+        severity="medium",
+        engine="iam_unknown_action",
+        maturity="experimental",
+    ),
+    Rule(
+        id="iam_privilege_escalation_path",
+        category="permissive_iam",
+        severity="high",
+        engine="iam_privilege_escalation_path",
+        maturity="experimental",
+    ),
+    Rule(
+        id="iam_reads_all_data",
+        category="permissive_iam",
+        severity="medium",
+        engine="iam_reads_all_data",
+        maturity="experimental",
+    ),
+    Rule(
+        id="public_policy_condition_admits_everyone",
+        category="public_exposure",
+        severity="high",
+        engine="public_policy_condition_admits_everyone",
+        maturity="experimental",
+    ),
+    Rule(
+        id="google_service_account_impersonation",
+        category="permissive_iam",
+        severity="high",
+        maturity="experimental",
+        message="role = {value_q} on {resource} covers every service account in the scope — its holder can act as any of them, the most powerful included; grant it on the one service account that needs it",
+        match=Match(
+            scope="any_attribute",
+            resource_types=[
+                "google_project_iam_member",
+                "google_project_iam_binding",
+                "google_folder_iam_member",
+                "google_folder_iam_binding",
+                "google_organization_iam_member",
+                "google_organization_iam_binding",
+            ],
+            attr_names=["role"],
+            literal=True,
+            value_matches=(
+                "^roles/iam\\.(serviceAccountTokenCreator|serviceAccountUser|serviceAccountAdmin"
+                "|serviceAccountKeyAdmin|workloadIdentityUser)$"
+            ),
+        ),
+    ),
+    Rule(
+        id="k8s_dangerous_capability",
+        category="permissive_iam",
+        severity="high",
+        maturity="experimental",
+        message="capabilities add = {value_q} on {resource} — with this capability a process in the container can usually take over the node; add only the one the program needs",
+        match=Match(
+            scope="block_attribute",
+            resource_types=K8S_POD_RESOURCE_TYPES,
+            block_types=["capabilities"],
+            attr_names=["add"],
+            literal=True,
+            value_matches=(
+                "(^|,)(CAP_)?(ALL|SYS_ADMIN|SYS_PTRACE|SYS_MODULE|SYS_RAWIO|NET_ADMIN|BPF"
+                "|DAC_READ_SEARCH)(,|$)"
+            ),
+        ),
+    ),
+    Rule(
+        id="k8s_unsafe_sysctl",
+        category="permissive_iam",
+        severity="medium",
+        maturity="experimental",
+        message="sysctl {value_q} on {resource} is not one Kubernetes isolates between pods — changing it can affect or crash the other pods of the node",
+        match=Match(
+            scope="block_attribute",
+            resource_types=K8S_POD_RESOURCE_TYPES,
+            block_types=["sysctl"],
+            attr_names=["name"],
+            literal=True,
+            # The list Kubernetes calls safe.
+            value_matches=(
+                "^(?!(kernel\\.shm_rmid_forced|net\\.ipv4\\.(ip_local_port_range|tcp_syncookies"
+                "|ping_group_range|ip_unprivileged_port_start|ip_local_reserved_ports"
+                "|tcp_keepalive_time|tcp_fin_timeout|tcp_keepalive_intvl|tcp_keepalive_probes"
+                "|tcp_rmem|tcp_wmem))$).+"
+            ),
+        ),
+    ),
+    Rule(
+        id="k8s_pod_security_policy_allows_takeover",
+        category="permissive_iam",
+        severity="high",
+        maturity="experimental",
+        message="{attr} = {value_q} in the pod security policy {resource} — every pod admitted by it may then leave its container or reach the node",
+        match=Match(
+            scope="block_attribute",
+            resource_types=[
+                "kubernetes_pod_security_policy",
+                "kubernetes_pod_security_policy_v1beta1",
+            ],
+            block_types=["spec"],
+            attr_names=[
+                "privileged",
+                "allow_privilege_escalation",
+                "host_network",
+                "host_pid",
+                "host_ipc",
+                "allowed_proc_mount_types",
+                "allowed_unsafe_sysctls",
+            ],
+            literal=True,
+            value_matches="^true$|Unmasked|[a-z]+\\.|\\*",
+        ),
     ),
 ]
 

@@ -148,7 +148,9 @@ class InvalidArgumentTypeRule:
             for name, attribute in judged.block.body.attributes.items():
                 # Read as written: a value that comes from a variable is that variable's doing.
                 value, diagnostics = attribute.expr.value(None)
-                if diagnostics.has_errors() or value.is_null() or value.type is not hcl.STRING:
+                if diagnostics.has_errors() or value.is_null() or not value.is_wholly_known():
+                    continue
+                if value.type is not hcl.STRING:
                     continue
                 text = value.as_string()
                 if name in judged.constraints.numbers and not _is_number(text):

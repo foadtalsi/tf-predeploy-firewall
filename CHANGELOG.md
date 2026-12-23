@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| v1.15.0 | 2026-12-23 | 38 more experimental rules (weak settings, far-reaching grants, values the cloud refuses, unknown IAM actions), current AWS, Azure and Cloudflare schemas, valid code no longer blocked, a crash fixed |
 | v1.14.0 | 2026-12-22 | 38 experimental rules (data loss, open access, what Terraform and AWS refuse), computed values and local modules read, credentials in backends, far fewer false blocks |
 | v1.13.0 | 2026-12-21 | MCP server checks the whole branch like CI does, exact fixes, `explain_rule`, Claude Code plugin with an after-edit hook; 14 experimental AWS rules |
 | v1.12.0 | 2026-12-15 | 31 new rules for AI-written AWS Terraform: apply failures, wiring that drops events, wider access, typo-aware hallucination checks (100% precision/recall) |
@@ -28,6 +29,86 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
 
 ## [Unreleased]
+
+## [v1.15.0] - 2026-12-23
+
+### Added
+
+- 38 experimental rules, which report and never block:
+  - settings that give up a protection, by the value written or by the provider's default:
+    `transit_encryption_not_enforced`, `azure_app_accepts_http`, `stored_data_not_encrypted`,
+    `public_network_access_allowed`, `weak_access_control` (shared passwords, serial console,
+    default service account), `recovery_not_enabled`, `audit_trail_incomplete`,
+    `s3_public_access_block_incomplete`. They cover AWS, Azure and Google Cloud;
+  - grants that reach further than each line suggests: `iam_privilege_escalation_path`
+    (`iam:PassRole` on every role, alone or with `ec2:RunInstances`), `iam_reads_all_data`,
+    `google_service_account_impersonation`, `public_policy_condition_admits_everyone` (a public
+    policy whose only condition is `aws:SecureTransport`);
+  - `credential_in_loaded_file`: a password, token or private key in a script read with `file()` or
+    `templatefile()`;
+  - `ami_without_owner`: an `aws_ami` lookup that accepts an image from any AWS account;
+  - what `terraform validate` accepts and the cloud refuses at apply time:
+    `name_refused_by_cloud` (AWS, Azure, Google Cloud and Kubernetes names),
+    `value_refused_by_cloud` (schedules, group sizes, log retention, FIFO names, subnet sizes,
+    policy versions, instance types, Google members and roles, and more), `invalid_network_value`,
+    `lambda_runtime_retired`, `retired_engine_version` (EKS and RDS, including the versions AWS
+    charges extra for);
+  - resources that do not fit together: `fargate_task_refused`, `lambda_vpc_permission_missing`,
+    `ami_architecture_mismatch`, `k8s_workload_refused`, `kms_key_policy_lockout`,
+    `s3_object_action_on_bucket_arn`;
+  - `iam_unknown_action`: an action such as `s3:ListObjects` that is not among the 24,066 AWS
+    publishes, with the right name when it is known;
+  - `settings_refused_together` (IOPS on a gp2 volume, an SQS queue that hides messages for less
+    time than its Lambda function runs, an HTTPS listener without a certificate, and more),
+    `s3_acl_without_ownership_controls`, `nat_gateway_in_its_own_subnet`,
+    `k8s_service_selects_nothing`;
+  - `google_project_policy_overwritten`: `google_project_iam_policy` replaces every grant of a
+    project;
+  - public endpoints: `search_domain_open_to_everyone` (Elasticsearch and OpenSearch),
+    `cluster_api_open_to_internet` (AKS and GKE), `machine_has_public_address`;
+  - Kubernetes: `k8s_dangerous_capability`, `k8s_unsafe_sysctl`,
+    `k8s_pod_security_policy_allows_takeover`;
+  - `credential_in_encoded_user_data`, a private key or an AWS access key in a base64 script.
+- `remote_module_made_public` reads the policies passed to a registry or Git module.
+- `azure_database_open_to_internet` reports ranges of 16 million addresses and more, and
+  `azure_owner_role_granted` recognises the roles by their identifier.
+- `encryption_not_enabled` and `imds_v1_by_default` cover `aws_launch_configuration`, and the
+  first one the volumes passed to the `ec2-instance` and `autoscaling` registry modules.
+- GitHub tokens inside a longer text, such as a `git clone` URL, are recognised for what they are,
+  and so is the password of a `mysql -p…` command.
+- `administrator_access_granted` reads the inline policy of an IAM Identity Center permission set.
+- `azure_nsg_open_to_internet` recognises every way to write a `/0` source.
+
+### Changed
+
+- The built-in rule packs describe AWS provider 6.75.0, azurerm 5.16.0 and Cloudflare 5.30.0.
+  Arguments added since the previous ones, such as `multi_tenant` on `aws_db_instance` or
+  `maximum_message_size` on `aws_sns_topic`, were reported as unknown, which blocked.
+- Changing the `placement_group` of an `aws_instance` is no longer announced as a replacement: the
+  provider now moves the instance, except a Spot one.
+- `tools/forcenew-extractor` reads the azurerm resources that have a directory of their own, as
+  most do since 5.10. Without it a refreshed pack would lose its replacement warnings.
+
+### Fixed
+
+- A number or boolean argument written with a template directive, such as
+  `"%{ if var.large }200%{ else }20%{ endif }"`, stopped the scan with an internal error and no finding at all. Present
+  since v1.14.0.
+- Public values were reported as secrets, which blocked: SSH public keys in instance metadata, key
+  sets, certificate requests, reCAPTCHA site keys, fingerprints named `sha256_hashes` or
+  `hash_value`, Google resource names, ARNs, and connection strings that hold no password. An AWS
+  secret key that follows a public key in the same script is now found.
+- A VPC endpoint policy, a service control policy or a VPC Lattice auth policy that allows
+  everything was reported as access for every AWS account or administrator access, which blocked.
+  Such a policy limits what others grant and grants nothing. `Action = "*"` in the policy of a
+  resource is described as every action on that resource.
+- Valid AWS values were reported as invalid, which blocked: the `db.serverless` class of Aurora
+  Serverless v2, recent RDS classes such as `db.r8g` and `db.r7i`, the Db2 engines, the `EC2`
+  access entry of EKS Auto Mode and most EKS access policies. A class of the newest generation or
+  later is no longer judged, so the list cannot fall behind again. Present since v1.12.0.
+- `aws_alb`, `aws_alb_listener` and the other older load balancer names were reported as
+  nonexistent, which blocked. The provider still accepts them.
+- A startup script encoded in base64 was reported as an AWS secret key, which blocked.
 
 ## [v1.14.0] - 2026-12-22
 

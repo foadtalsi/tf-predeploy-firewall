@@ -1,0 +1,27 @@
+description: Settings whose value or default gives up a protection, beside the same resources set safely.
+expect:
+  - {rule: transit_encryption_not_enforced, target: azurerm_mysql_server.clear}
+  - {rule: transit_encryption_not_enforced, target: aws_ecs_task_definition.clear_volume}
+  - {rule: azure_app_accepts_http, target: azurerm_linux_web_app.plain_http}
+  - {rule: public_network_access_allowed, target: azurerm_mysql_server.clear}
+  - {rule: stored_data_not_encrypted, target: aws_sqs_queue.clear}
+  - {rule: weak_access_control, target: azurerm_container_registry.shared_password}
+  - {rule: weak_access_control, target: google_compute_instance.serial_console}
+  - {rule: recovery_not_enabled, target: google_sql_database_instance.no_backup}
+  - {rule: audit_trail_incomplete, target: aws_guardduty_detector.suspended}
+  - {rule: s3_public_access_block_incomplete, target: aws_s3_bucket_public_access_block.half}
+must_not_report:
+  - {rule: transit_encryption_not_enforced, target: azurerm_mysql_server.encrypted}
+  - {rule: transit_encryption_not_enforced, target: aws_ecs_task_definition.no_shared_volume}
+  - {rule: azure_app_accepts_http, target: azurerm_linux_web_app.https}
+  - {rule: azure_app_accepts_http, target: azurerm_linux_web_app.chosen_elsewhere}
+  - {rule: public_network_access_allowed, target: azurerm_mysql_server.encrypted}
+  - {rule: stored_data_not_encrypted, target: aws_sqs_queue.default}
+  - {rule: stored_data_not_encrypted, target: aws_sqs_queue.own_key}
+  - {rule: weak_access_control, target: azurerm_container_registry.identities}
+  - {rule: weak_access_control, target: google_compute_instance.closed}
+  - {rule: recovery_not_enabled, target: google_sql_database_instance.backed_up}
+  - {rule: recovery_not_enabled, target: google_sql_database_instance.replica}
+  - {rule: audit_trail_incomplete, target: aws_guardduty_detector.watching}
+  - {rule: s3_public_access_block_incomplete, target: aws_s3_bucket_public_access_block.whole}
+  - {rule: hallucinated_resource_type, target: aws_alb.internal}
