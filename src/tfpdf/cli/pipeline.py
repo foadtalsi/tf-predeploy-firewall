@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -238,9 +239,13 @@ class CollectedScan:
     suppressed_count: int = 0
 
 
-def execute_scan(args: argparse.Namespace, config: Config, post_comment: bool) -> int:
-    """Collect findings, apply accepted risks, decide whether to block, and publish results."""
+def execute_scan(
+    args: argparse.Namespace, config: Config, post_comment: bool, notes: Sequence[str] = ()
+) -> int:
+    """Collect findings, apply accepted risks, decide whether to block, and publish results.
+    `notes` are printed with those of the scan."""
     collected = collect_findings(args, config)
+    collected.notes[:0] = notes
     findings = collected.findings
     if args.write_baseline:
         return _write_baseline(args.write_baseline, findings)
@@ -365,9 +370,6 @@ def collect_findings(arguments: argparse.Namespace, config: Config) -> Collected
     )
     findings += ignore.apply(
         terraformscan.scan_tfvars(arguments.repo_dir, mode, _warn), {}, config.ignore_rules
-    )
-    findings += ignore.apply(
-        terraformscan.report_terraform_json(arguments.repo_dir, mode), {}, config.ignore_rules
     )
     findings = ignore.apply_path_rules(findings, config.ignore_path_rules())
 

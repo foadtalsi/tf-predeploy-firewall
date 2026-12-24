@@ -145,25 +145,23 @@ def test_an_unparsable_terragrunt_file_is_a_finding(tmp_path: Path) -> None:
     assert findings[0].file == "live/terragrunt.hcl"
 
 
-def test_a_terraform_json_file_is_reported_in_every_scan_mode(tmp_path: Path) -> None:
+def test_a_terraform_json_file_is_collected_in_every_scan_mode(tmp_path: Path) -> None:
     repository = _repository(tmp_path, {"main.tf": b""})
     (repository / "generated.tf.json").write_text('{"resource": {}}')
 
-    uncommitted = terraformscan.report_terraform_json(
+    uncommitted = terraformscan.changed_terraform(
         str(repository), terraformscan.Mode(uncommitted=True)
     )
     _git(repository, "add", "-A")
-    staged = terraformscan.report_terraform_json(str(repository), terraformscan.Mode(staged=True))
+    staged = terraformscan.changed_terraform(str(repository), terraformscan.Mode(staged=True))
     _git(repository, "commit", "-q", "-m", "json")
-    changed = terraformscan.report_terraform_json(
+    changed = terraformscan.changed_terraform(
         str(repository), terraformscan.Mode(base_ref="HEAD~1", head_ref="HEAD")
     )
-    full = terraformscan.report_terraform_json(str(repository), terraformscan.Mode(full_repo=True))
+    full = terraformscan.changed_terraform(str(repository), terraformscan.Mode(full_repo=True))
 
-    for findings in (uncommitted, staged, changed, full):
-        assert [(f.file, f.rule_name, f.severity) for f in findings] == [
-            ("generated.tf.json", "unsupported_file_format", Severity.HIGH)
-        ]
+    for files in (uncommitted, staged, changed, full):
+        assert "generated.tf.json" in [file.path for file in files]
 
 
 def test_an_unparsable_file_blocks_the_scan(tmp_path: Path) -> None:
@@ -177,10 +175,10 @@ def test_an_unparsable_file_blocks_the_scan(tmp_path: Path) -> None:
     assert "Merge blocked" in process.stdout
 
 
-def test_a_terraform_json_file_blocks_the_scan(tmp_path: Path) -> None:
-    repository = _repository(tmp_path, {"main.tf.json": b'{"resource": {}}'})
+def test_a_json_file_that_is_not_terraform_blocks_the_scan(tmp_path: Path) -> None:
+    repository = _repository(tmp_path, {"main.tf.json": b'{"resources": {}}'})
 
     process = _scan(repository)
 
     assert process.returncode == 1, process.stdout + process.stderr
-    assert "Terraform JSON syntax (.tf.json) is not analysed" in process.stdout
+    assert "Terraform JSON syntax (.tf.json) could not be read" in process.stdout

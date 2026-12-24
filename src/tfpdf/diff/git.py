@@ -309,6 +309,17 @@ def changed_terragrunt_files(repo_dir: str, base_ref: str, head_ref: str) -> lis
     return files
 
 
+def repository_root(repo_dir: str) -> Path | None:
+    """The top directory of the repository holding repo_dir, or None outside of one."""
+    process = _git(repo_dir, "rev-parse", "--show-toplevel")
+    text = process.stdout.decode("utf-8", errors="replace").strip()
+    return Path(text) if process.returncode == 0 and text else None
+
+
+def is_commit(repo_dir: str, ref: str) -> bool:
+    return _git(repo_dir, "rev-parse", "--verify", "-q", f"{ref}^{{commit}}").returncode == 0
+
+
 def merge_base(repo_dir: str, base_ref: str, head_ref: str) -> str:
     """The commit `base...head` compares to, or base_ref when the two share no history."""
     lines = _git(repo_dir, "merge-base", base_ref, head_ref).stdout.decode().split()

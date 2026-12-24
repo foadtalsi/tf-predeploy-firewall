@@ -262,11 +262,11 @@ def test_exclusive_arguments_a_module_passes_through_do_not_conflict(
     assert "conflicting_arguments" not in _rules(_scan(kb, tmp_path, {"main.tf": source}))
 
 
-@pytest.mark.parametrize("extra", ["broken.tf", "main_override.tf", "more.tf.json"])
+@pytest.mark.parametrize("extra", ["broken.tf", "main_override.tf", "broken.tf.json"])
 def test_nothing_is_called_undeclared_when_a_file_cannot_be_read(
     kb: KnowledgeBase, tmp_path: Path, extra: str
 ) -> None:
-    (tmp_path / extra).write_text("variable {{{\n" if extra == "broken.tf" else "{}\n")
+    (tmp_path / extra).write_text("{}\n" if extra == "main_override.tf" else "variable {{{\n")
     source = 'output "a" {\n  value = var.elsewhere\n}\n'
     assert "undeclared_reference" not in _rules(_scan(kb, tmp_path, {"main.tf": source}))
 
@@ -307,7 +307,9 @@ def test_tofu_files_are_scanned_in_every_mode(
     _git(tmp_path, "init", "-q")
     _git(tmp_path, "commit", "-q", "--allow-empty", "-m", "base")
     (tmp_path / "main.tofu").write_text(_PUBLIC_DATABASE)
-    (tmp_path / "generated.tofu.json").write_text("{}\n")
+    (tmp_path / "generated.tofu.json").write_text(
+        '{"resource": {"aws_sqs_queue": {"jobs": {"nam": "jobs"}}}}\n'
+    )
     _git(tmp_path, "add", "-A")
     options = [mode]
     if mode == "refs":
@@ -316,7 +318,8 @@ def test_tofu_files_are_scanned_in_every_mode(
     main(["--repo-dir", str(tmp_path), "--format", "json", *options])
     output = capsys.readouterr().out
     assert "public_data_store" in output
-    assert "unsupported_file_format" in output
+    assert "generated.tofu.json" in output
+    assert "unknown_attribute" in output
 
 
 def test_a_tofu_file_replaces_the_tf_file_of_the_same_name(

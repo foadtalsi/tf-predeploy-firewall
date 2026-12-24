@@ -9,9 +9,16 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from .. import hcl, ignore, providerversion
-from ..configfile import is_configuration, without_replaced_files
+from ..configfile import is_configuration, is_json_configuration, without_replaced_files
 from ..hcl import HCLParseError, Value
 from ..hcl.ast import ObjectConsExpr, TupleConsExpr
+from ..jsonconfig import (
+    UnsupportedJSONError,
+    as_hcl,
+    json_line,
+    restore_lines,
+    translate_if_json,
+)
 from ..parser import (
     Kind,
     Resource,
@@ -38,9 +45,16 @@ from .destroyed import (
     StatefulResourceDestroyedRule,
     destroyed_resources,
 )
+from .destroyed_modules import destroyed_through_modules
 from .fix import validate_fix
 from .schema_checks import ForceNewChangeRule
 from .unresolved import GUARD_CATEGORIES
+from .weakened import (
+    ProtectionRemovedRule,
+    ProviderLocationChangedRule,
+    changed_provider_locations,
+    removed_protections,
+)
 
 if TYPE_CHECKING:
     from ..diff import ChangedFile
@@ -335,7 +349,9 @@ class ScopeCache:
             try:
                 if entry.stat().st_size > _MAX_TERRAFORM_FILE_BYTES:
                     continue
-                sources_by_path[str(Path(directory) / entry.name)] = entry.read_bytes()
+                sources_by_path[str(Path(directory) / entry.name)] = as_hcl(
+                    entry.name, entry.read_bytes()
+                )
             except OSError:
                 continue
         return sources_by_path
@@ -368,7 +384,7 @@ class ScopeCache:
                                 continue
                             if full_path.stat().st_size > _MAX_TERRAFORM_FILE_BYTES:
                                 continue
-                            source = full_path.read_bytes()
+                            source = as_hcl(name, full_path.read_bytes())
                         except OSError:
                             continue
                         files[full_path.relative_to(repository_root).as_posix()] = source
@@ -492,6 +508,21 @@ def _calls_of_block(
     return calls
 
 
+def _why_json_was_not_read(changed_file: ChangedFile) -> Finding | None:
+    """A finding when a JSON file is still JSON, because it could not be rewritten as HCL."""
+    if not is_json_configuration(changed_file.path):
+        return None
+    try:
+        translate_if_json(changed_file.head_content)
+    except UnsupportedJSONError as reason:
+        return incomplete.unsupported_file_format(changed_file.path, reason)
+    except ValueError as reason:
+        return incomplete.unparsable_file(changed_file.path, reason, "JSON")
+    except RecursionError:
+        return incomplete.too_complex_file(changed_file.path)
+    return None
+
+
 def _is_scope_file(path: str) -> bool:
     return (
         is_configuration(path)
@@ -533,11 +564,41 @@ def run(
     ruleset: list[Rule],
     options: RunOptions | None = None,
 ) -> Result:
+    """Scan files, those in Terraform's JSON syntax rewritten as HCL first, and report findings
+    at the lines of the files as written."""
+    options = options or RunOptions()
+    options = replace(options, companion_files=[_in_hcl(file) for file in options.companion_files])
+    result = _run([_in_hcl(file) for file in files], knowledge_base, ruleset, options)
+    restore_lines(
+        result.findings, {file.path: file.head_content for file in files}, options.repo_dir
+    )
+    if result.first_unchecked_location is not None:
+        path, line = result.first_unchecked_location
+        contents = {file.path: file.head_content for file in files}
+        result.first_unchecked_location = path, json_line(path, line, contents, options.repo_dir)
+    return result
+
+
+def _in_hcl(changed_file: ChangedFile) -> ChangedFile:
+    if not is_json_configuration(changed_file.path):
+        return changed_file
+    base_content = changed_file.base_content
+    return replace(
+        changed_file,
+        head_content=as_hcl(changed_file.path, changed_file.head_content),
+        base_content=None if base_content is None else as_hcl(changed_file.path, base_content),
+    )
+
+
+def _run(
+    files: list[ChangedFile],
+    knowledge_base: KnowledgeBase | None,
+    ruleset: list[Rule],
+    options: RunOptions,
+) -> Result:
     """Scan files and apply exclusions. Report HCL errors as findings while continuing with other
     files.
     """
-    options = options or RunOptions()
-
     findings: list[Finding] = []
     inline_by_file: dict[str, dict[int, set[str]]] = {}
     changed_attrs: dict[str, set[ChangedAttrKey]] = {}
@@ -567,6 +628,10 @@ def run(
     for changed_file in files:
         if changed_file.read_error:
             findings.append(incomplete.unreadable_file(changed_file.path, changed_file.read_error))
+            continue
+        unreadable_json = _why_json_was_not_read(changed_file)
+        if unreadable_json is not None:
+            findings.append(unreadable_json)
             continue
 
         # Collect inline ignore directives from the head revision source.
@@ -692,7 +757,7 @@ def run(
         already_reported = {_finding_key(finding) for finding in findings}
         for finding in [
             *replacements_through_values(scopes, base_scopes, files, knowledge_base, ruleset),
-            *resources_the_change_destroys(scopes, base_scopes, files, knowledge_base, ruleset),
+            *changes_to_existing_resources(scopes, base_scopes, files, knowledge_base, ruleset),
         ]:
             if _finding_key(finding) not in already_reported:
                 already_reported.add(_finding_key(finding))
@@ -1002,16 +1067,16 @@ def _replacements_in_file(
     return findings
 
 
-def resources_the_change_destroys(
+def changes_to_existing_resources(
     scopes: ScopeCache,
     base_scopes: ScopeCache,
     files: list[ChangedFile],
     knowledge_base: KnowledgeBase | None,
     ruleset: list[Rule],
 ) -> list[Finding]:
-    """Compare each changed directory with its previous revision, for the stateful resources that
-    no longer have an address in it."""
-    if not any(isinstance(rule, StatefulResourceDestroyedRule) for rule in ruleset):
+    """Compare each changed directory with its previous revision: the stateful resources that no
+    longer have an address in it, the protections removed and the provider regions changed."""
+    if knowledge_base is None:
         return []
     directories = sorted(scopes.changed_directories() | base_scopes.changed_directories())
     unreadable = {
@@ -1019,28 +1084,63 @@ def resources_the_change_destroys(
         for changed_file in files
         if changed_file.read_error or not _parses(changed_file.path, changed_file.head_content)
     }
+    # A resource in a file that does not parse is not gone.
+    readable = [directory for directory in directories if directory not in unreadable]
+    findings: list[Finding] = []
+    if any(isinstance(rule, StatefulResourceDestroyedRule) for rule in ruleset):
+        findings.extend(
+            _destroyed_resources(scopes, base_scopes, directories, readable, knowledge_base)
+        )
+    for directory in readable:
+        base = base_scopes.directory_revision(directory)
+        head = scopes.directory_revision(directory)
+        if any(isinstance(rule, ProtectionRemovedRule) for rule in ruleset):
+            findings.extend(removed_protections(base, head))
+        if any(isinstance(rule, ProviderLocationChangedRule) for rule in ruleset):
+            findings.extend(changed_provider_locations(base, head, knowledge_base))
+    return findings
+
+
+def _destroyed_resources(
+    scopes: ScopeCache,
+    base_scopes: ScopeCache,
+    directories: list[str],
+    readable: list[str],
+    knowledge_base: KnowledgeBase,
+) -> list[Finding]:
     created: dict[str, set[str]] = {
         directory: set(scopes.directory_revision(directory).by_address())
         - set(base_scopes.directory_revision(directory).by_address())
         for directory in directories
     }
-    findings: list[Finding] = []
-    for directory in directories:
-        if directory in unreadable:
-            # A resource in a file that does not parse is not gone.
-            continue
-        created_elsewhere = frozenset(
+    created_elsewhere = {
+        directory: frozenset(
             address
             for other, addresses in created.items()
             if other != directory
             for address in addresses
         )
+        for directory in readable
+    }
+    findings: list[Finding] = []
+    reported_through_a_module: set[str] = set()
+    for directory in readable:
+        module_findings, module_directories = destroyed_through_modules(
+            directory, base_scopes, scopes, knowledge_base, created_elsewhere[directory]
+        )
+        findings.extend(module_findings)
+        reported_through_a_module |= module_directories
+    for directory in readable:
+        head = scopes.directory_revision(directory)
+        if not head.sources and _normalized(directory) in reported_through_a_module:
+            # The module was deleted together with the block that called it, reported above.
+            continue
         findings.extend(
             destroyed_resources(
                 base_scopes.directory_revision(directory),
-                scopes.directory_revision(directory),
+                head,
                 knowledge_base,
-                created_elsewhere,
+                created_elsewhere[directory],
             )
         )
     return findings
@@ -1243,6 +1343,7 @@ SCHEMA_DERIVED_RULES = frozenset(
         "read_only_attribute_set",
         "unknown_block",
         "invalid_argument_type",
+        "unknown_data_or_provider_argument",
     }
 )
 
@@ -1330,6 +1431,8 @@ def _provider_the_finding_judges(
     variant = schema_provider_by_resource.get((finding.file, finding.resource))
     if variant:
         return variant
+    if finding.resource.startswith("provider."):
+        return finding.resource.split(".")[1]
     resource_type, _, recognised = type_from_address(finding.resource)
     if not recognised:
         return ""

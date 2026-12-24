@@ -154,8 +154,13 @@ def test_the_repository_configuration_applies_like_in_ci(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     repository = _branch_with_committed_work(tmp_path)
+    _git(repository, "checkout", "-q", "main")
     (repository / "ci").mkdir()
     (repository / "ci" / "scanner.yml").write_text("block_threshold: critical\n")
+    _git(repository, "add", "-A")
+    _git(repository, "commit", "-q", "-m", "configure the scanner")
+    _git(repository, "checkout", "-q", "feature")
+    _git(repository, "merge", "-q", "--no-edit", "main")
     monkeypatch.setenv("SCANNER_CONFIG", "ci/scanner.yml")
     monkeypatch.chdir("/")
 
@@ -163,6 +168,17 @@ def test_the_repository_configuration_applies_like_in_ci(
 
     assert result["block_threshold"] == "critical"
     assert result["blocked"] is False
+
+
+def test_an_agent_cannot_loosen_the_configuration_of_its_own_branch(tmp_path: Path) -> None:
+    repository = _branch_with_committed_work(tmp_path)
+    (repository / "config").mkdir()
+    (repository / "config" / "default.yml").write_text("block_threshold: critical\n")
+
+    result = _scan({"repo_dir": str(repository)})
+
+    assert result["blocked"] is True
+    assert "config/default.yml as it was before this branch changed it" in result["scanned"]
 
 
 def test_the_baseline_accepts_findings_like_in_ci(

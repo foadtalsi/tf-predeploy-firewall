@@ -55,8 +55,13 @@ class DeclarativeRule:
                 if finding is not None:
                     findings.append(finding)
                 continue
-            for location in self._locations(resource):
-                finding = self._check_location(file_input, resource, location)
+            specs = [
+                spec
+                for spec in self.specs
+                if spec.match is not None and matches_resource(spec.match, resource)
+            ]
+            for location in self._locations(resource) if specs else []:
+                finding = self._check_location(file_input, resource, location, specs)
                 if finding is not None:
                     findings.append(finding)
         return findings
@@ -88,13 +93,17 @@ class DeclarativeRule:
         return locations
 
     def _check_location(
-        self, file_input: FileInput, resource: Resource, location: AttrLocation
+        self,
+        file_input: FileInput,
+        resource: Resource,
+        location: AttrLocation,
+        specs: list[Rule],
     ) -> Finding | None:
-        """Try ordered group alternatives against an attribute and return the first finding."""
-        for spec in self.specs:
+        """Try the alternatives that apply to the resource, in order, against an attribute and
+        return the first finding."""
+        for spec in specs:
             matcher = spec.match
-            if matcher is None or not matches_resource(matcher, resource):
-                continue
+            assert matcher is not None
             if skipped_by_enclosing_blocks(matcher, location.enclosing):
                 continue
             if matcher.skip_documents_that_grant_nothing and document_grants_nothing(

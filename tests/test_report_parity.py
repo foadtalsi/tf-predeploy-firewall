@@ -37,7 +37,8 @@ ADDED_CATEGORIES = ("incomplete_analysis", "unresolved_value", "hardening_missin
 #: placeholders, measured entropy only under secret-like names, and judged IAM statements one by
 #: one, when the Google Cloud rules joined them, when the production-hardening rules and
 #: contextual severity were documented, and when Kubernetes, Helm and Cloudflare joined and
-#: nested arguments started being checked at every depth. Their help is left out of the
+#: nested arguments started being checked at every depth, and when destroyed resources joined
+#: force_new_change. Their help is left out of the
 #: comparison; their ids, names and descriptions are not.
 REWRITTEN_HELP = (
     "unknown_attribute",
@@ -46,6 +47,7 @@ REWRITTEN_HELP = (
     "public_exposure",
     "missing_lifecycle",
     "encryption_disabled",
+    "force_new_change",
 )
 
 

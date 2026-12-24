@@ -41,8 +41,8 @@ and the evidence behind it.
 A file the scanner could not analyse is a finding, not a silent pass. A changed file
 that does not parse is reported as `incomplete_analysis` at `high`, and blocks at the
 default threshold, and so do a changed file that cannot be read (a symbolic link is
-never followed) and a `.tf.json` or `.tofu.json` file, because this scanner does not analyse Terraform
-JSON syntax; exclude generated `.tf.json` files with `ignore_paths` if you have them. A guard setting whose value cannot be
+never followed). Files in JSON syntax (`.tf.json`, `.tofu.json`) are checked by the same rules
+as HCL, without one-click fixes. A guard setting whose value cannot be
 evaluated, such as `publicly_accessible = var.public` with no default, is reported as
 `unresolved_value` at `low`. See the [rule reference](rules.md#incomplete_analysis).
 
@@ -167,7 +167,16 @@ still needs nothing beyond PyYAML.
 
 The default path is `config/default.yml`, relative to the invocation directory.
 Override it with `--config` or `SCANNER_CONFIG`. A missing file keeps the defaults;
-a malformed file fails visibly. This repository's own config excludes intentionally
+a malformed file fails visibly.
+
+A pull request is judged by the settings of the branch it targets. When it modifies the file
+given by `--config` or `--rules`, the scan uses the version the branch started from and says so;
+the new one applies once merged. Otherwise a pull request could silence the finding it adds. The
+MCP server does the same in `branch` mode. This does not cover the baseline or inline ignore
+comments, which a pull request can still change: review them like code. `--full-repo-scan`,
+`--staged` and `--uncommitted` read the file on disk.
+
+This repository's own config excludes intentionally
 insecure test fixtures and is not a template you need to copy.
 
 ```yaml

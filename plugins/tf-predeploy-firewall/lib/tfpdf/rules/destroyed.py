@@ -80,9 +80,11 @@ def destroyed_resources(
             continue
         new = head_by_address.get(address)
         if new is not None:
-            message = _lost_instances(old, new)
+            message = lost_instances(old, new)
             if message:
-                findings.append(_finding(new.file, new.def_range.start.line, old, message))
+                findings.append(
+                    destruction_finding(new.file, new.def_range.start.line, old, message)
+                )
             continue
         if address in created_elsewhere:
             continue
@@ -95,7 +97,7 @@ def _removal(
 ) -> Finding:
     renamed = _renamed_to(old, added, base.sources, head.sources)
     if renamed is not None:
-        finding = _finding(
+        finding = destruction_finding(
             renamed.file,
             renamed.def_range.start.line,
             old,
@@ -108,7 +110,7 @@ def _removal(
 
     # The block is gone, so the finding points at where it was, within the file that remains.
     remaining_lines = head.sources.get(old.file, b"").count(b"\n") + 1
-    finding = _finding(
+    finding = destruction_finding(
         old.file,
         min(old.def_range.start.line, remaining_lines),
         old,
@@ -150,7 +152,7 @@ def _written_arguments(resource: Resource, sources: dict[str, bytes]) -> set[tup
     }
 
 
-def _lost_instances(old: Resource, new: Resource) -> str:
+def lost_instances(old: Resource, new: Resource) -> str:
     """What the change in `count` or `for_each` destroys, or an empty string. Terraform itself
     moves a single resource to instance 0 and back when `count` comes or goes."""
     address = old.address()
@@ -175,7 +177,7 @@ def _lost_instances(old: Resource, new: Resource) -> str:
     )
 
 
-def _finding(file: str, line: int, resource: Resource, message: str) -> Finding:
+def destruction_finding(file: str, line: int, resource: Resource, message: str) -> Finding:
     return Finding(
         file=file,
         line=line,

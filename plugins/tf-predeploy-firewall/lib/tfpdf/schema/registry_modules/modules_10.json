@@ -1,0 +1,3842 @@
+{
+ "resources": {
+  "terraform-google-modules/event-function/google//modules/event-folder-log-entry": {
+   "1": {
+    "inputs": [
+     "filter",
+     "folder_id",
+     "include_children",
+     "labels",
+     "name",
+     "project_id"
+    ],
+    "outputs": [
+     "function_event_trigger"
+    ],
+    "required": [
+     "filter",
+     "folder_id",
+     "name",
+     "project_id"
+    ],
+    "version": "1.6.0"
+   },
+   "2": {
+    "inputs": [
+     "filter",
+     "folder_id",
+     "include_children",
+     "labels",
+     "name",
+     "project_id"
+    ],
+    "outputs": [
+     "function_event_trigger"
+    ],
+    "required": [
+     "filter",
+     "folder_id",
+     "name",
+     "project_id"
+    ],
+    "version": "2.5.2"
+   },
+   "3": {
+    "inputs": [
+     "filter",
+     "folder_id",
+     "include_children",
+     "labels",
+     "name",
+     "project_id"
+    ],
+    "outputs": [
+     "function_event_trigger"
+    ],
+    "required": [
+     "filter",
+     "folder_id",
+     "name",
+     "project_id"
+    ],
+    "version": "3.0.2"
+   },
+   "4": {
+    "inputs": [
+     "filter",
+     "folder_id",
+     "include_children",
+     "labels",
+     "name",
+     "project_id"
+    ],
+    "outputs": [
+     "function_event_trigger"
+    ],
+    "required": [
+     "filter",
+     "folder_id",
+     "name",
+     "project_id"
+    ],
+    "version": "4.1.0"
+   },
+   "5": {
+    "inputs": [
+     "filter",
+     "folder_id",
+     "include_children",
+     "labels",
+     "name",
+     "project_id"
+    ],
+    "outputs": [
+     "function_event_trigger"
+    ],
+    "required": [
+     "filter",
+     "folder_id",
+     "name",
+     "project_id"
+    ],
+    "version": "5.0.0"
+   },
+   "6": {
+    "inputs": [
+     "filter",
+     "folder_id",
+     "include_children",
+     "labels",
+     "name",
+     "project_id"
+    ],
+    "outputs": [
+     "function_event_trigger"
+    ],
+    "required": [
+     "filter",
+     "folder_id",
+     "name",
+     "project_id"
+    ],
+    "version": "6.1.0"
+   }
+  },
+  "terraform-google-modules/event-function/google//modules/event-project-log-entry": {
+   "1": {
+    "inputs": [
+     "filter",
+     "labels",
+     "name",
+     "parent_resource_type",
+     "project_id"
+    ],
+    "outputs": [
+     "function_event_trigger"
+    ],
+    "required": [
+     "filter",
+     "name",
+     "project_id"
+    ],
+    "version": "1.6.0"
+   },
+   "2": {
+    "inputs": [
+     "filter",
+     "labels",
+     "name",
+     "parent_resource_type",
+     "project_id"
+    ],
+    "outputs": [
+     "function_event_trigger"
+    ],
+    "required": [
+     "filter",
+     "name",
+     "project_id"
+    ],
+    "version": "2.5.2"
+   },
+   "3": {
+    "inputs": [
+     "filter",
+     "labels",
+     "name",
+     "parent_resource_type",
+     "project_id"
+    ],
+    "outputs": [
+     "function_event_trigger"
+    ],
+    "required": [
+     "filter",
+     "name",
+     "project_id"
+    ],
+    "version": "3.0.2"
+   },
+   "4": {
+    "inputs": [
+     "filter",
+     "labels",
+     "name",
+     "parent_resource_type",
+     "project_id"
+    ],
+    "outputs": [
+     "function_event_trigger"
+    ],
+    "required": [
+     "filter",
+     "name",
+     "project_id"
+    ],
+    "version": "4.1.0"
+   },
+   "5": {
+    "inputs": [
+     "filter",
+     "labels",
+     "name",
+     "parent_resource_type",
+     "project_id"
+    ],
+    "outputs": [
+     "function_event_trigger"
+    ],
+    "required": [
+     "filter",
+     "name",
+     "project_id"
+    ],
+    "version": "5.0.0"
+   },
+   "6": {
+    "inputs": [
+     "filter",
+     "labels",
+     "name",
+     "parent_resource_type",
+     "project_id"
+    ],
+    "outputs": [
+     "function_event_trigger"
+    ],
+    "required": [
+     "filter",
+     "name",
+     "project_id"
+    ],
+    "version": "6.1.0"
+   }
+  },
+  "terraform-google-modules/event-function/google//modules/repository-function": {
+   "1": {
+    "inputs": [
+     "available_memory_mb",
+     "description",
+     "entry_point",
+     "environment_variables",
+     "event_trigger",
+     "labels",
+     "name",
+     "project_id",
+     "region",
+     "runtime",
+     "source_repository_url",
+     "timeout_s"
+    ],
+    "outputs": [
+     "name"
+    ],
+    "required": [
+     "entry_point",
+     "event_trigger",
+     "name",
+     "project_id",
+     "region",
+     "source_repository_url"
+    ],
+    "version": "1.6.0"
+   },
+   "2": {
+    "inputs": [
+     "available_memory_mb",
+     "description",
+     "entry_point",
+     "environment_variables",
+     "event_trigger",
+     "event_trigger_failure_policy_retry",
+     "ingress_settings",
+     "labels",
+     "max_instances",
+     "name",
+     "project_id",
+     "region",
+     "runtime",
+     "service_account_email",
+     "source_repository_url",
+     "timeout_s",
+     "timeouts",
+     "trigger_http",
+     "vpc_connector",
+     "vpc_connector_egress_settings"
+    ],
+    "outputs": [
+     "https_trigger_url",
+     "name"
+    ],
+    "required": [
+     "entry_point",
+     "name",
+     "project_id",
+     "region",
+     "source_repository_url"
+    ],
+    "version": "2.5.2"
+   },
+   "3": {
+    "inputs": [
+     "available_memory_mb",
+     "description",
+     "entry_point",
+     "environment_variables",
+     "event_trigger",
+     "event_trigger_failure_policy_retry",
+     "ingress_settings",
+     "labels",
+     "max_instances",
+     "name",
+     "project_id",
+     "region",
+     "runtime",
+     "service_account_email",
+     "source_repository_url",
+     "timeout_s",
+     "timeouts",
+     "trigger_http",
+     "vpc_connector",
+     "vpc_connector_egress_settings"
+    ],
+    "outputs": [
+     "https_trigger_url",
+     "name"
+    ],
+    "required": [
+     "entry_point",
+     "name",
+     "project_id",
+     "region",
+     "source_repository_url"
+    ],
+    "version": "3.0.2"
+   },
+   "4": {
+    "inputs": [
+     "available_memory_mb",
+     "description",
+     "entry_point",
+     "environment_variables",
+     "event_trigger",
+     "event_trigger_failure_policy_retry",
+     "ingress_settings",
+     "labels",
+     "max_instances",
+     "name",
+     "project_id",
+     "region",
+     "runtime",
+     "service_account_email",
+     "source_repository_url",
+     "timeout_s",
+     "timeouts",
+     "trigger_http",
+     "vpc_connector",
+     "vpc_connector_egress_settings"
+    ],
+    "outputs": [
+     "https_trigger_url",
+     "name"
+    ],
+    "required": [
+     "entry_point",
+     "name",
+     "project_id",
+     "region",
+     "source_repository_url"
+    ],
+    "version": "4.1.0"
+   },
+   "5": {
+    "inputs": [
+     "available_memory_mb",
+     "description",
+     "entry_point",
+     "environment_variables",
+     "event_trigger",
+     "event_trigger_failure_policy_retry",
+     "ingress_settings",
+     "labels",
+     "max_instances",
+     "name",
+     "project_id",
+     "region",
+     "runtime",
+     "service_account_email",
+     "source_repository_url",
+     "timeout_s",
+     "timeouts",
+     "trigger_http",
+     "vpc_connector",
+     "vpc_connector_egress_settings"
+    ],
+    "outputs": [
+     "https_trigger_url",
+     "name"
+    ],
+    "required": [
+     "entry_point",
+     "name",
+     "project_id",
+     "region",
+     "source_repository_url"
+    ],
+    "version": "5.0.0"
+   },
+   "6": {
+    "inputs": [
+     "available_memory_mb",
+     "description",
+     "entry_point",
+     "environment_variables",
+     "event_trigger",
+     "event_trigger_failure_policy_retry",
+     "ingress_settings",
+     "labels",
+     "max_instances",
+     "name",
+     "project_id",
+     "region",
+     "runtime",
+     "service_account_email",
+     "source_repository_url",
+     "timeout_s",
+     "timeouts",
+     "trigger_http",
+     "vpc_connector",
+     "vpc_connector_egress_settings"
+    ],
+    "outputs": [
+     "https_trigger_url",
+     "name"
+    ],
+    "required": [
+     "entry_point",
+     "name",
+     "project_id",
+     "region",
+     "source_repository_url"
+    ],
+    "version": "6.1.0"
+   }
+  },
+  "terraform-google-modules/folders/google": {
+   "1": {
+    "inputs": [
+     "all_folder_admins",
+     "folder_admin_roles",
+     "names",
+     "parent_id",
+     "parent_type",
+     "per_folder_admins",
+     "prefix",
+     "set_roles"
+    ],
+    "outputs": [
+     "names_and_display_names",
+     "names_and_ids"
+    ],
+    "required": [
+     "parent_id"
+    ],
+    "version": "1.0.0"
+   },
+   "2": {
+    "inputs": [
+     "all_folder_admins",
+     "folder_admin_roles",
+     "names",
+     "parent",
+     "per_folder_admins",
+     "prefix",
+     "set_roles"
+    ],
+    "outputs": [
+     "folder",
+     "folders",
+     "id",
+     "ids",
+     "ids_list",
+     "name",
+     "names",
+     "names_list"
+    ],
+    "required": [
+     "parent"
+    ],
+    "version": "2.0.2"
+   },
+   "3": {
+    "inputs": [
+     "all_folder_admins",
+     "folder_admin_roles",
+     "names",
+     "parent",
+     "per_folder_admins",
+     "prefix",
+     "set_roles"
+    ],
+    "outputs": [
+     "folder",
+     "folders",
+     "folders_map",
+     "id",
+     "ids",
+     "ids_list",
+     "name",
+     "names",
+     "names_list"
+    ],
+    "required": [
+     "parent"
+    ],
+    "version": "3.2.0"
+   },
+   "4": {
+    "inputs": [
+     "all_folder_admins",
+     "folder_admin_roles",
+     "names",
+     "parent",
+     "per_folder_admins",
+     "prefix",
+     "set_roles"
+    ],
+    "outputs": [
+     "folder",
+     "folders",
+     "folders_map",
+     "id",
+     "ids",
+     "ids_list",
+     "name",
+     "names",
+     "names_list",
+     "per_folder_admins"
+    ],
+    "required": [
+     "parent"
+    ],
+    "version": "4.0.1"
+   },
+   "5": {
+    "inputs": [
+     "all_folder_admins",
+     "deletion_protection",
+     "folder_admin_roles",
+     "names",
+     "parent",
+     "per_folder_admins",
+     "prefix",
+     "set_roles"
+    ],
+    "outputs": [
+     "folder",
+     "folders",
+     "folders_map",
+     "id",
+     "ids",
+     "ids_list",
+     "name",
+     "names",
+     "names_list",
+     "per_folder_admins"
+    ],
+    "required": [
+     "parent"
+    ],
+    "version": "5.2.0"
+   }
+  },
+  "terraform-google-modules/gcloud/google": {
+   "1": {
+    "inputs": [
+     "additional_components",
+     "create_cmd_body",
+     "create_cmd_entrypoint",
+     "create_cmd_triggers",
+     "destroy_cmd_body",
+     "destroy_cmd_entrypoint",
+     "enabled",
+     "gcloud_download_url",
+     "gcloud_sdk_version",
+     "jq_download_url",
+     "jq_version",
+     "module_depends_on",
+     "platform",
+     "service_account_key_file",
+     "skip_download",
+     "upgrade",
+     "use_tf_google_credentials_env_var"
+    ],
+    "outputs": [
+     "bin_dir",
+     "create_cmd_bin",
+     "destroy_cmd_bin",
+     "downloaded",
+     "wait"
+    ],
+    "required": [],
+    "version": "1.4.1"
+   },
+   "2": {
+    "inputs": [
+     "additional_components",
+     "create_cmd_body",
+     "create_cmd_entrypoint",
+     "create_cmd_triggers",
+     "destroy_cmd_body",
+     "destroy_cmd_entrypoint",
+     "enabled",
+     "gcloud_download_url",
+     "gcloud_sdk_version",
+     "jq_download_url",
+     "jq_version",
+     "module_depends_on",
+     "platform",
+     "service_account_key_file",
+     "skip_download",
+     "upgrade",
+     "use_tf_google_credentials_env_var"
+    ],
+    "outputs": [
+     "bin_dir",
+     "create_cmd_bin",
+     "destroy_cmd_bin",
+     "downloaded",
+     "wait"
+    ],
+    "required": [],
+    "version": "2.1.0"
+   },
+   "3": {
+    "inputs": [
+     "activate_service_account",
+     "additional_components",
+     "create_cmd_body",
+     "create_cmd_entrypoint",
+     "create_cmd_triggers",
+     "destroy_cmd_body",
+     "destroy_cmd_entrypoint",
+     "enabled",
+     "gcloud_download_url",
+     "gcloud_sdk_version",
+     "jq_download_url",
+     "jq_version",
+     "module_depends_on",
+     "platform",
+     "service_account_key_file",
+     "skip_download",
+     "upgrade",
+     "use_tf_google_credentials_env_var"
+    ],
+    "outputs": [
+     "bin_dir",
+     "create_cmd_bin",
+     "destroy_cmd_bin",
+     "downloaded",
+     "wait"
+    ],
+    "required": [],
+    "version": "3.5.0"
+   },
+   "4": {
+    "inputs": [
+     "activate_service_account",
+     "additional_components",
+     "create_cmd_body",
+     "create_cmd_entrypoint",
+     "create_cmd_triggers",
+     "destroy_cmd_body",
+     "destroy_cmd_entrypoint",
+     "enabled",
+     "gcloud_download_url",
+     "gcloud_sdk_version",
+     "jq_download_url",
+     "jq_version",
+     "module_depends_on",
+     "platform",
+     "service_account_key_file",
+     "skip_download",
+     "upgrade",
+     "use_tf_google_credentials_env_var"
+    ],
+    "outputs": [
+     "bin_dir",
+     "create_cmd_bin",
+     "destroy_cmd_bin",
+     "downloaded",
+     "wait"
+    ],
+    "required": [],
+    "version": "4.1.0"
+   }
+  },
+  "terraform-google-modules/gcloud/google//modules/kubectl-fleet-wrapper": {
+   "3": {
+    "inputs": [
+     "additional_components",
+     "create_cmd_triggers",
+     "enabled",
+     "gcloud_sdk_version",
+     "impersonate_service_account",
+     "kubectl_create_command",
+     "kubectl_destroy_command",
+     "membership_location",
+     "membership_name",
+     "membership_project_id",
+     "module_depends_on",
+     "service_account_key_file",
+     "skip_download",
+     "upgrade",
+     "use_tf_google_credentials_env_var"
+    ],
+    "outputs": [
+     "bin_dir",
+     "create_cmd_bin",
+     "destroy_cmd_bin",
+     "wait"
+    ],
+    "required": [
+     "kubectl_create_command",
+     "kubectl_destroy_command",
+     "membership_location",
+     "membership_name",
+     "membership_project_id"
+    ],
+    "version": "3.5.0"
+   },
+   "4": {
+    "inputs": [
+     "additional_components",
+     "create_cmd_triggers",
+     "enabled",
+     "gcloud_sdk_version",
+     "impersonate_service_account",
+     "kubectl_create_command",
+     "kubectl_destroy_command",
+     "membership_location",
+     "membership_name",
+     "membership_project_id",
+     "module_depends_on",
+     "service_account_key_file",
+     "skip_download",
+     "upgrade",
+     "use_tf_google_credentials_env_var"
+    ],
+    "outputs": [
+     "bin_dir",
+     "create_cmd_bin",
+     "destroy_cmd_bin",
+     "wait"
+    ],
+    "required": [
+     "kubectl_create_command",
+     "kubectl_destroy_command",
+     "membership_location",
+     "membership_name",
+     "membership_project_id"
+    ],
+    "version": "4.1.0"
+   }
+  },
+  "terraform-google-modules/gcloud/google//modules/kubectl-wrapper": {
+   "1": {
+    "inputs": [
+     "additional_components",
+     "cluster_location",
+     "cluster_name",
+     "create_cmd_triggers",
+     "enabled",
+     "gcloud_sdk_version",
+     "internal_ip",
+     "kubectl_create_command",
+     "kubectl_destroy_command",
+     "module_depends_on",
+     "project_id",
+     "service_account_key_file",
+     "skip_download",
+     "upgrade",
+     "use_existing_context"
+    ],
+    "outputs": [
+     "bin_dir",
+     "create_cmd_bin",
+     "destroy_cmd_bin",
+     "wait"
+    ],
+    "required": [
+     "kubectl_create_command",
+     "kubectl_destroy_command"
+    ],
+    "version": "1.4.1"
+   },
+   "2": {
+    "inputs": [
+     "additional_components",
+     "cluster_location",
+     "cluster_name",
+     "create_cmd_triggers",
+     "enabled",
+     "gcloud_sdk_version",
+     "impersonate_service_account",
+     "internal_ip",
+     "kubectl_create_command",
+     "kubectl_destroy_command",
+     "module_depends_on",
+     "project_id",
+     "service_account_key_file",
+     "skip_download",
+     "upgrade",
+     "use_existing_context"
+    ],
+    "outputs": [
+     "bin_dir",
+     "create_cmd_bin",
+     "destroy_cmd_bin",
+     "wait"
+    ],
+    "required": [
+     "kubectl_create_command",
+     "kubectl_destroy_command"
+    ],
+    "version": "2.1.0"
+   },
+   "3": {
+    "inputs": [
+     "additional_components",
+     "cluster_location",
+     "cluster_name",
+     "create_cmd_triggers",
+     "enabled",
+     "gcloud_sdk_version",
+     "impersonate_service_account",
+     "internal_ip",
+     "kubectl_create_command",
+     "kubectl_destroy_command",
+     "module_depends_on",
+     "project_id",
+     "service_account_key_file",
+     "skip_download",
+     "upgrade",
+     "use_existing_context",
+     "use_tf_google_credentials_env_var"
+    ],
+    "outputs": [
+     "bin_dir",
+     "create_cmd_bin",
+     "destroy_cmd_bin",
+     "wait"
+    ],
+    "required": [
+     "kubectl_create_command",
+     "kubectl_destroy_command"
+    ],
+    "version": "3.5.0"
+   },
+   "4": {
+    "inputs": [
+     "additional_components",
+     "cluster_location",
+     "cluster_name",
+     "create_cmd_triggers",
+     "enabled",
+     "gcloud_sdk_version",
+     "impersonate_service_account",
+     "internal_ip",
+     "kubectl_create_command",
+     "kubectl_destroy_command",
+     "module_depends_on",
+     "project_id",
+     "service_account_key_file",
+     "skip_download",
+     "upgrade",
+     "use_existing_context",
+     "use_tf_google_credentials_env_var"
+    ],
+    "outputs": [
+     "bin_dir",
+     "create_cmd_bin",
+     "destroy_cmd_bin",
+     "wait"
+    ],
+    "required": [
+     "kubectl_create_command",
+     "kubectl_destroy_command"
+    ],
+    "version": "4.1.0"
+   }
+  },
+  "terraform-google-modules/github-actions-runners/google//modules/gh-oidc": {
+   "1": {
+    "inputs": [
+     "allowed_audiences",
+     "attribute_condition",
+     "attribute_mapping",
+     "pool_description",
+     "pool_display_name",
+     "pool_id",
+     "project_id",
+     "provider_description",
+     "provider_display_name",
+     "provider_id",
+     "sa_mapping"
+    ],
+    "outputs": [
+     "pool_name",
+     "provider_name"
+    ],
+    "required": [
+     "attribute_condition",
+     "pool_display_name",
+     "pool_id",
+     "project_id",
+     "provider_display_name",
+     "provider_id"
+    ],
+    "version": "1.1.0"
+   },
+   "2": {
+    "inputs": [
+     "allowed_audiences",
+     "attribute_condition",
+     "attribute_mapping",
+     "pool_description",
+     "pool_display_name",
+     "pool_id",
+     "project_id",
+     "provider_description",
+     "provider_display_name",
+     "provider_id",
+     "sa_mapping"
+    ],
+    "outputs": [
+     "pool_name",
+     "provider_name"
+    ],
+    "required": [
+     "attribute_condition",
+     "pool_display_name",
+     "pool_id",
+     "project_id",
+     "provider_display_name",
+     "provider_id"
+    ],
+    "version": "2.0.1"
+   },
+   "3": {
+    "inputs": [
+     "allowed_audiences",
+     "attribute_condition",
+     "attribute_mapping",
+     "issuer_uri",
+     "pool_description",
+     "pool_display_name",
+     "pool_id",
+     "project_id",
+     "provider_description",
+     "provider_display_name",
+     "provider_id",
+     "sa_mapping"
+    ],
+    "outputs": [
+     "pool_name",
+     "provider_name"
+    ],
+    "required": [
+     "pool_id",
+     "project_id",
+     "provider_id"
+    ],
+    "version": "3.1.2"
+   },
+   "4": {
+    "inputs": [
+     "allowed_audiences",
+     "attribute_condition",
+     "attribute_mapping",
+     "issuer_uri",
+     "pool_description",
+     "pool_display_name",
+     "pool_id",
+     "project_id",
+     "provider_description",
+     "provider_display_name",
+     "provider_id",
+     "sa_mapping"
+    ],
+    "outputs": [
+     "pool_name",
+     "provider_name"
+    ],
+    "required": [
+     "pool_id",
+     "project_id",
+     "provider_id"
+    ],
+    "version": "4.0.0"
+   },
+   "5": {
+    "inputs": [
+     "allowed_audiences",
+     "attribute_condition",
+     "attribute_mapping",
+     "issuer_uri",
+     "pool_description",
+     "pool_display_name",
+     "pool_id",
+     "project_id",
+     "provider_description",
+     "provider_display_name",
+     "provider_id",
+     "sa_mapping"
+    ],
+    "outputs": [
+     "pool_name",
+     "provider_name"
+    ],
+    "required": [
+     "pool_id",
+     "project_id",
+     "provider_id"
+    ],
+    "version": "5.1.0"
+   },
+   "6": {
+    "inputs": [
+     "allowed_audiences",
+     "attribute_condition",
+     "attribute_mapping",
+     "issuer_uri",
+     "pool_description",
+     "pool_display_name",
+     "pool_id",
+     "project_id",
+     "provider_description",
+     "provider_display_name",
+     "provider_id",
+     "sa_mapping"
+    ],
+    "outputs": [
+     "pool_name",
+     "provider_name"
+    ],
+    "required": [
+     "attribute_condition",
+     "pool_id",
+     "project_id",
+     "provider_id"
+    ],
+    "version": "6.0.0"
+   }
+  },
+  "terraform-google-modules/github-actions-runners/google//modules/gh-runner-gke": {
+   "1": {
+    "inputs": [
+     "create_network",
+     "gh_token",
+     "ip_range_pods_cidr",
+     "ip_range_pods_name",
+     "ip_range_services_cider",
+     "ip_range_services_name",
+     "machine_type",
+     "max_node_count",
+     "min_node_count",
+     "network_name",
+     "project_id",
+     "region",
+     "repo_name",
+     "repo_owner",
+     "repo_url",
+     "runner_k8s_config",
+     "service_account",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project",
+     "zones"
+    ],
+    "outputs": [
+     "ca_certificate",
+     "client_token",
+     "cluster_name",
+     "kubernetes_endpoint",
+     "location",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_token",
+     "project_id",
+     "repo_name",
+     "repo_owner",
+     "repo_url"
+    ],
+    "version": "1.1.0"
+   },
+   "2": {
+    "inputs": [
+     "create_network",
+     "gh_token",
+     "ip_range_pods_cidr",
+     "ip_range_pods_name",
+     "ip_range_services_cider",
+     "ip_range_services_name",
+     "machine_type",
+     "max_node_count",
+     "min_node_count",
+     "network_name",
+     "project_id",
+     "region",
+     "repo_name",
+     "repo_owner",
+     "repo_url",
+     "runner_k8s_config",
+     "service_account",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project",
+     "zones"
+    ],
+    "outputs": [
+     "ca_certificate",
+     "client_token",
+     "cluster_name",
+     "kubernetes_endpoint",
+     "location",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_token",
+     "project_id",
+     "repo_name",
+     "repo_owner",
+     "repo_url"
+    ],
+    "version": "2.0.1"
+   },
+   "3": {
+    "inputs": [
+     "create_network",
+     "gh_token",
+     "ip_range_pods_cidr",
+     "ip_range_pods_name",
+     "ip_range_services_cider",
+     "ip_range_services_name",
+     "machine_type",
+     "max_node_count",
+     "min_node_count",
+     "network_name",
+     "project_id",
+     "region",
+     "repo_name",
+     "repo_owner",
+     "repo_url",
+     "runner_k8s_config",
+     "service_account",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project",
+     "zones"
+    ],
+    "outputs": [
+     "ca_certificate",
+     "client_token",
+     "cluster_name",
+     "kubernetes_endpoint",
+     "location",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_token",
+     "project_id",
+     "repo_name",
+     "repo_owner",
+     "repo_url"
+    ],
+    "version": "3.1.2"
+   },
+   "4": {
+    "inputs": [
+     "arc_container_mode",
+     "arc_controller_values",
+     "arc_controller_version",
+     "arc_runners_namespace",
+     "arc_runners_values",
+     "arc_runners_version",
+     "arc_systems_namespace",
+     "cluster_suffix",
+     "create_network",
+     "gh_app_id",
+     "gh_app_installation_id",
+     "gh_app_pre_defined_secret_name",
+     "gh_app_private_key",
+     "gh_config_url",
+     "ip_range_pods_cidr",
+     "ip_range_pods_name",
+     "ip_range_services_cider",
+     "ip_range_services_name",
+     "machine_type",
+     "max_node_count",
+     "min_node_count",
+     "network_name",
+     "project_id",
+     "region",
+     "service_account",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project",
+     "zones"
+    ],
+    "outputs": [
+     "ca_certificate",
+     "client_token",
+     "cluster_name",
+     "kubernetes_endpoint",
+     "location",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_app_id",
+     "gh_app_installation_id",
+     "gh_app_private_key",
+     "gh_config_url",
+     "project_id"
+    ],
+    "version": "4.0.0"
+   },
+   "5": {
+    "inputs": [
+     "arc_container_mode",
+     "arc_controller_values",
+     "arc_controller_version",
+     "arc_runners_namespace",
+     "arc_runners_values",
+     "arc_runners_version",
+     "arc_systems_namespace",
+     "cluster_suffix",
+     "create_network",
+     "enable_private_nodes",
+     "gh_app_id",
+     "gh_app_installation_id",
+     "gh_app_pre_defined_secret_name",
+     "gh_app_private_key",
+     "gh_config_url",
+     "ip_range_pods_cidr",
+     "ip_range_pods_name",
+     "ip_range_services_cider",
+     "ip_range_services_name",
+     "machine_type",
+     "max_node_count",
+     "min_node_count",
+     "network_name",
+     "project_id",
+     "region",
+     "service_account",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project",
+     "zones"
+    ],
+    "outputs": [
+     "ca_certificate",
+     "client_token",
+     "cluster_name",
+     "kubernetes_endpoint",
+     "location",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_app_id",
+     "gh_app_installation_id",
+     "gh_app_private_key",
+     "gh_config_url",
+     "project_id"
+    ],
+    "version": "5.1.0"
+   },
+   "6": {
+    "inputs": [
+     "arc_container_mode",
+     "arc_controller_values",
+     "arc_controller_version",
+     "arc_runners_namespace",
+     "arc_runners_values",
+     "arc_runners_version",
+     "arc_systems_namespace",
+     "cluster_suffix",
+     "create_network",
+     "enable_private_nodes",
+     "gh_app_id",
+     "gh_app_installation_id",
+     "gh_app_pre_defined_secret_name",
+     "gh_app_private_key",
+     "gh_config_url",
+     "ip_range_pods_cidr",
+     "ip_range_pods_name",
+     "ip_range_services_cider",
+     "ip_range_services_name",
+     "machine_type",
+     "max_node_count",
+     "min_node_count",
+     "network_name",
+     "project_id",
+     "region",
+     "service_account",
+     "spot",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project",
+     "zones"
+    ],
+    "outputs": [
+     "ca_certificate",
+     "client_token",
+     "cluster_name",
+     "kubernetes_endpoint",
+     "location",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_app_id",
+     "gh_app_installation_id",
+     "gh_app_private_key",
+     "gh_config_url",
+     "project_id"
+    ],
+    "version": "6.0.0"
+   }
+  },
+  "terraform-google-modules/github-actions-runners/google//modules/gh-runner-mig-container-vm": {
+   "1": {
+    "inputs": [
+     "additional_metadata",
+     "cooldown_period",
+     "create_network",
+     "dind",
+     "gh_token",
+     "image",
+     "instance_name",
+     "machine_type",
+     "network_name",
+     "project_id",
+     "region",
+     "repo_name",
+     "repo_owner",
+     "repo_url",
+     "restart_policy",
+     "service_account",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project",
+     "target_size",
+     "zone"
+    ],
+    "outputs": [
+     "mig-instance-group",
+     "mig-instance-template",
+     "mig-name",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_token",
+     "image",
+     "project_id",
+     "repo_name",
+     "repo_owner",
+     "repo_url"
+    ],
+    "version": "1.1.0"
+   },
+   "2": {
+    "inputs": [
+     "additional_metadata",
+     "cooldown_period",
+     "create_network",
+     "dind",
+     "gh_token",
+     "image",
+     "instance_name",
+     "machine_type",
+     "network_name",
+     "project_id",
+     "region",
+     "repo_name",
+     "repo_owner",
+     "repo_url",
+     "restart_policy",
+     "service_account",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project",
+     "target_size",
+     "zone"
+    ],
+    "outputs": [
+     "mig_instance_group",
+     "mig_instance_template",
+     "mig_name",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_token",
+     "image",
+     "project_id",
+     "repo_name",
+     "repo_owner",
+     "repo_url"
+    ],
+    "version": "2.0.1"
+   },
+   "3": {
+    "inputs": [
+     "additional_metadata",
+     "cooldown_period",
+     "create_network",
+     "dind",
+     "gh_token",
+     "image",
+     "instance_name",
+     "network_name",
+     "project_id",
+     "region",
+     "repo_name",
+     "repo_owner",
+     "repo_url",
+     "restart_policy",
+     "service_account",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project",
+     "target_size"
+    ],
+    "outputs": [
+     "mig_instance_group",
+     "mig_instance_template",
+     "mig_name",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_token",
+     "image",
+     "project_id",
+     "repo_name",
+     "repo_owner",
+     "repo_url"
+    ],
+    "version": "3.1.2"
+   },
+   "4": {
+    "inputs": [
+     "additional_metadata",
+     "cooldown_period",
+     "create_network",
+     "dind",
+     "gh_token",
+     "image",
+     "instance_name",
+     "network_name",
+     "project_id",
+     "region",
+     "repo_name",
+     "repo_owner",
+     "repo_url",
+     "restart_policy",
+     "service_account",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project",
+     "target_size"
+    ],
+    "outputs": [
+     "mig_instance_group",
+     "mig_instance_template",
+     "mig_name",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_token",
+     "image",
+     "project_id",
+     "repo_name",
+     "repo_owner",
+     "repo_url"
+    ],
+    "version": "4.0.0"
+   },
+   "5": {
+    "inputs": [
+     "additional_metadata",
+     "cooldown_period",
+     "create_network",
+     "dind",
+     "gh_token",
+     "image",
+     "instance_name",
+     "network_name",
+     "project_id",
+     "region",
+     "repo_name",
+     "repo_owner",
+     "repo_url",
+     "restart_policy",
+     "service_account",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project",
+     "target_size"
+    ],
+    "outputs": [
+     "mig_instance_group",
+     "mig_instance_template",
+     "mig_name",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_token",
+     "image",
+     "project_id",
+     "repo_name",
+     "repo_owner",
+     "repo_url"
+    ],
+    "version": "5.1.0"
+   },
+   "6": {
+    "inputs": [
+     "additional_metadata",
+     "cooldown_period",
+     "create_network",
+     "dind",
+     "disk_size_gb",
+     "disk_type",
+     "gh_token",
+     "image",
+     "instance_name",
+     "network_name",
+     "project_id",
+     "region",
+     "repo_name",
+     "repo_owner",
+     "repo_url",
+     "restart_policy",
+     "service_account",
+     "spot",
+     "spot_instance_termination_action",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project",
+     "target_size"
+    ],
+    "outputs": [
+     "mig_instance_group",
+     "mig_instance_template",
+     "mig_name",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_token",
+     "image",
+     "project_id",
+     "repo_name",
+     "repo_owner",
+     "repo_url"
+    ],
+    "version": "6.0.0"
+   }
+  },
+  "terraform-google-modules/github-actions-runners/google//modules/gh-runner-mig-vm": {
+   "1": {
+    "inputs": [
+     "additional_metadata",
+     "cooldown_period",
+     "create_network",
+     "custom_metadata",
+     "gh_token",
+     "instance_name",
+     "machine_type",
+     "network_name",
+     "project_id",
+     "region",
+     "repo_name",
+     "repo_owner",
+     "repo_url",
+     "restart_policy",
+     "service_account",
+     "shutdown_script",
+     "source_image",
+     "source_image_family",
+     "source_image_project",
+     "startup_script",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project",
+     "target_size",
+     "zone"
+    ],
+    "outputs": [
+     "gh_secret_id",
+     "mig-instance-group",
+     "mig-instance-template",
+     "mig-name",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_token",
+     "project_id",
+     "repo_name",
+     "repo_owner",
+     "repo_url"
+    ],
+    "version": "1.1.0"
+   },
+   "2": {
+    "inputs": [
+     "additional_metadata",
+     "cooldown_period",
+     "create_network",
+     "create_subnetwork",
+     "custom_metadata",
+     "gh_runner_labels",
+     "gh_token",
+     "instance_name",
+     "machine_type",
+     "max_replicas",
+     "min_replicas",
+     "network_name",
+     "project_id",
+     "region",
+     "repo_name",
+     "repo_owner",
+     "restart_policy",
+     "service_account",
+     "shutdown_script",
+     "source_image",
+     "source_image_family",
+     "source_image_project",
+     "startup_script",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project",
+     "zone"
+    ],
+    "outputs": [
+     "mig_instance_group",
+     "mig_instance_template",
+     "mig_name",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_token",
+     "project_id",
+     "repo_owner"
+    ],
+    "version": "2.0.1"
+   },
+   "3": {
+    "inputs": [
+     "cooldown_period",
+     "create_network",
+     "create_subnetwork",
+     "custom_metadata",
+     "gh_runner_labels",
+     "gh_token",
+     "machine_type",
+     "max_replicas",
+     "min_replicas",
+     "network_name",
+     "project_id",
+     "region",
+     "repo_name",
+     "repo_owner",
+     "service_account",
+     "shutdown_script",
+     "source_image",
+     "source_image_family",
+     "source_image_project",
+     "startup_script",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project"
+    ],
+    "outputs": [
+     "mig_instance_group",
+     "mig_instance_template",
+     "mig_name",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_token",
+     "project_id",
+     "repo_owner"
+    ],
+    "version": "3.1.2"
+   },
+   "4": {
+    "inputs": [
+     "cooldown_period",
+     "create_network",
+     "create_subnetwork",
+     "custom_metadata",
+     "gh_runner_labels",
+     "gh_token",
+     "instance_tags",
+     "machine_type",
+     "max_replicas",
+     "min_replicas",
+     "network_name",
+     "project_id",
+     "region",
+     "repo_name",
+     "repo_owner",
+     "service_account",
+     "shutdown_script",
+     "source_image",
+     "source_image_family",
+     "source_image_project",
+     "startup_script",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project"
+    ],
+    "outputs": [
+     "mig_instance_group",
+     "mig_instance_template",
+     "mig_name",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_token",
+     "project_id",
+     "repo_owner"
+    ],
+    "version": "4.0.0"
+   },
+   "5": {
+    "inputs": [
+     "cooldown_period",
+     "create_network",
+     "create_subnetwork",
+     "custom_metadata",
+     "gh_runner_labels",
+     "gh_token",
+     "instance_tags",
+     "machine_type",
+     "max_replicas",
+     "min_replicas",
+     "network_name",
+     "project_id",
+     "region",
+     "repo_name",
+     "repo_owner",
+     "service_account",
+     "shutdown_script",
+     "source_image",
+     "source_image_family",
+     "source_image_project",
+     "startup_script",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project"
+    ],
+    "outputs": [
+     "mig_instance_group",
+     "mig_instance_template",
+     "mig_name",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_token",
+     "project_id",
+     "repo_owner"
+    ],
+    "version": "5.1.0"
+   },
+   "6": {
+    "inputs": [
+     "cooldown_period",
+     "create_network",
+     "create_subnetwork",
+     "custom_metadata",
+     "disk_size_gb",
+     "disk_type",
+     "gh_runner_labels",
+     "gh_token",
+     "instance_tags",
+     "machine_type",
+     "max_replicas",
+     "min_replicas",
+     "network_name",
+     "project_id",
+     "region",
+     "repo_name",
+     "repo_owner",
+     "service_account",
+     "shutdown_script",
+     "source_image",
+     "source_image_family",
+     "source_image_project",
+     "spot",
+     "spot_instance_termination_action",
+     "startup_script",
+     "subnet_ip",
+     "subnet_name",
+     "subnetwork_project"
+    ],
+    "outputs": [
+     "mig_instance_group",
+     "mig_instance_template",
+     "mig_name",
+     "network_name",
+     "service_account",
+     "subnet_name"
+    ],
+    "required": [
+     "gh_token",
+     "project_id",
+     "repo_owner"
+    ],
+    "version": "6.0.0"
+   }
+  },
+  "terraform-google-modules/iam/google": {
+   "1": {
+    "inputs": [
+     "bindings",
+     "folders",
+     "kms_crypto_keys",
+     "kms_key_rings",
+     "mode",
+     "organizations",
+     "project",
+     "projects",
+     "pubsub_subscriptions",
+     "pubsub_topics",
+     "service_accounts",
+     "storage_buckets",
+     "subnets"
+    ],
+    "outputs": [],
+    "required": [
+     "bindings"
+    ],
+    "version": "1.1.1"
+   },
+   "2": {
+    "inputs": [
+     "bindings",
+     "folders",
+     "kms_crypto_keys",
+     "kms_key_rings",
+     "mode",
+     "organizations",
+     "project",
+     "projects",
+     "pubsub_subscriptions",
+     "pubsub_topics",
+     "service_accounts",
+     "storage_buckets",
+     "subnets"
+    ],
+    "outputs": [],
+    "required": [
+     "bindings"
+    ],
+    "version": "2.0.0"
+   },
+   "3": {
+    "inputs": [
+     "folders",
+     "folders_bindings",
+     "folders_bindings_num",
+     "folders_mode",
+     "folders_num",
+     "kms_crypto_keys",
+     "kms_crypto_keys_bindings",
+     "kms_crypto_keys_bindings_num",
+     "kms_crypto_keys_mode",
+     "kms_crypto_keys_num",
+     "kms_key_rings",
+     "kms_key_rings_bindings",
+     "kms_key_rings_bindings_num",
+     "kms_key_rings_mode",
+     "kms_key_rings_num",
+     "organizations",
+     "organizations_bindings",
+     "organizations_bindings_num",
+     "organizations_mode",
+     "organizations_num",
+     "project",
+     "projects",
+     "projects_bindings",
+     "projects_bindings_num",
+     "projects_mode",
+     "projects_num",
+     "pubsub_subscriptions",
+     "pubsub_subscriptions_bindings",
+     "pubsub_subscriptions_bindings_num",
+     "pubsub_subscriptions_mode",
+     "pubsub_subscriptions_num",
+     "pubsub_topics",
+     "pubsub_topics_bindings",
+     "pubsub_topics_bindings_num",
+     "pubsub_topics_mode",
+     "pubsub_topics_num",
+     "service_accounts",
+     "service_accounts_bindings",
+     "service_accounts_bindings_num",
+     "service_accounts_mode",
+     "service_accounts_num",
+     "storage_buckets",
+     "storage_buckets_bindings",
+     "storage_buckets_bindings_num",
+     "storage_buckets_mode",
+     "storage_buckets_num",
+     "subnets",
+     "subnets_bindings",
+     "subnets_bindings_num",
+     "subnets_mode",
+     "subnets_num",
+     "subnets_region"
+    ],
+    "outputs": [],
+    "required": [
+     "folders_bindings",
+     "kms_crypto_keys_bindings",
+     "kms_key_rings_bindings",
+     "organizations_bindings",
+     "projects_bindings",
+     "pubsub_subscriptions_bindings",
+     "pubsub_topics_bindings",
+     "service_accounts_bindings",
+     "storage_buckets_bindings",
+     "subnets_bindings",
+     "subnets_region"
+    ],
+    "version": "3.0.0"
+   },
+   "4": {
+    "inputs": [
+     "folders",
+     "folders_bindings",
+     "folders_mode",
+     "kms_crypto_keys",
+     "kms_crypto_keys_bindings",
+     "kms_crypto_keys_mode",
+     "kms_key_rings",
+     "kms_key_rings_bindings",
+     "kms_key_rings_mode",
+     "organizations",
+     "organizations_bindings",
+     "organizations_mode",
+     "project",
+     "projects",
+     "projects_bindings",
+     "projects_mode",
+     "pubsub_subscriptions",
+     "pubsub_subscriptions_bindings",
+     "pubsub_subscriptions_mode",
+     "pubsub_topics",
+     "pubsub_topics_bindings",
+     "pubsub_topics_mode",
+     "service_accounts",
+     "service_accounts_bindings",
+     "service_accounts_mode",
+     "storage_buckets",
+     "storage_buckets_bindings",
+     "storage_buckets_mode",
+     "subnets",
+     "subnets_bindings",
+     "subnets_mode",
+     "subnets_region"
+    ],
+    "outputs": [],
+    "required": [
+     "folders_bindings",
+     "kms_crypto_keys_bindings",
+     "kms_key_rings_bindings",
+     "organizations_bindings",
+     "projects_bindings",
+     "pubsub_subscriptions_bindings",
+     "pubsub_topics_bindings",
+     "service_accounts_bindings",
+     "storage_buckets_bindings",
+     "subnets_bindings",
+     "subnets_region"
+    ],
+    "version": "4.0.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/artifact_registry_iam": {
+   "7": {
+    "inputs": [
+     "bindings",
+     "location",
+     "mode",
+     "project",
+     "repositories"
+    ],
+    "outputs": [
+     "members",
+     "repositories",
+     "roles"
+    ],
+    "required": [
+     "location",
+     "project"
+    ],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bindings",
+     "location",
+     "mode",
+     "project",
+     "repositories"
+    ],
+    "outputs": [
+     "members",
+     "repositories",
+     "roles"
+    ],
+    "required": [
+     "location",
+     "project"
+    ],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/audit_config": {
+   "6": {
+    "inputs": [
+     "audit_log_config",
+     "project"
+    ],
+    "outputs": [
+     "audit_log_config"
+    ],
+    "required": [
+     "audit_log_config",
+     "project"
+    ],
+    "version": "6.4.1"
+   },
+   "7": {
+    "inputs": [
+     "audit_log_config",
+     "project"
+    ],
+    "outputs": [
+     "audit_log_config"
+    ],
+    "required": [
+     "audit_log_config",
+     "project"
+    ],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "audit_log_config",
+     "project"
+    ],
+    "outputs": [
+     "audit_log_config"
+    ],
+    "required": [
+     "audit_log_config",
+     "project"
+    ],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/bigquery_datasets_iam": {
+   "7": {
+    "inputs": [
+     "bigquery_datasets",
+     "bindings",
+     "mode",
+     "project"
+    ],
+    "outputs": [
+     "bigquery_datasets",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bigquery_datasets",
+     "bindings",
+     "project"
+    ],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bigquery_datasets",
+     "bindings",
+     "mode",
+     "project"
+    ],
+    "outputs": [
+     "bigquery_datasets",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bigquery_datasets",
+     "bindings",
+     "project"
+    ],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/billing_accounts_iam": {
+   "5": {
+    "inputs": [
+     "billing_account_ids",
+     "bindings",
+     "mode"
+    ],
+    "outputs": [
+     "billing_account_ids",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "5.1.0"
+   },
+   "6": {
+    "inputs": [
+     "billing_account_ids",
+     "bindings",
+     "mode"
+    ],
+    "outputs": [
+     "billing_account_ids",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "6.4.1"
+   },
+   "7": {
+    "inputs": [
+     "billing_account_ids",
+     "bindings",
+     "mode"
+    ],
+    "outputs": [
+     "billing_account_ids",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "billing_account_ids",
+     "bindings",
+     "mode"
+    ],
+    "outputs": [
+     "billing_account_ids",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/cloud_run_services_iam": {
+   "7": {
+    "inputs": [
+     "bindings",
+     "cloud_run_services",
+     "location",
+     "mode",
+     "project"
+    ],
+    "outputs": [
+     "cloud_run_services",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bindings",
+     "cloud_run_services",
+     "location",
+     "mode",
+     "project"
+    ],
+    "outputs": [
+     "cloud_run_services",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/custom_role_iam": {
+   "6": {
+    "inputs": [
+     "base_roles",
+     "description",
+     "excluded_permissions",
+     "members",
+     "permissions",
+     "role_id",
+     "stage",
+     "target_id",
+     "target_level",
+     "title"
+    ],
+    "outputs": [
+     "custom_role_id"
+    ],
+    "required": [
+     "members",
+     "permissions",
+     "role_id",
+     "target_id"
+    ],
+    "version": "6.4.1"
+   },
+   "7": {
+    "inputs": [
+     "base_roles",
+     "description",
+     "excluded_permissions",
+     "members",
+     "permissions",
+     "role_id",
+     "stage",
+     "target_id",
+     "target_level",
+     "title"
+    ],
+    "outputs": [
+     "custom_role_id"
+    ],
+    "required": [
+     "role_id",
+     "target_id"
+    ],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "base_roles",
+     "description",
+     "excluded_permissions",
+     "members",
+     "permissions",
+     "role_id",
+     "stage",
+     "target_id",
+     "target_level",
+     "title"
+    ],
+    "outputs": [
+     "custom_role_id",
+     "custom_role_name"
+    ],
+    "required": [
+     "role_id",
+     "target_id"
+    ],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/dns_zones_iam": {
+   "7": {
+    "inputs": [
+     "bindings",
+     "managed_zones",
+     "mode",
+     "project"
+    ],
+    "outputs": [
+     "managed_zones",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings",
+     "managed_zones",
+     "project"
+    ],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bindings",
+     "managed_zones",
+     "mode",
+     "project"
+    ],
+    "outputs": [
+     "managed_zones",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings",
+     "managed_zones",
+     "project"
+    ],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/folders_iam": {
+   "3": {
+    "inputs": [
+     "bindings",
+     "bindings_num",
+     "folders",
+     "folders_num",
+     "mode"
+    ],
+    "outputs": [
+     "folders",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "3.0.0"
+   },
+   "4": {
+    "inputs": [
+     "bindings",
+     "folders",
+     "mode"
+    ],
+    "outputs": [
+     "folders",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "4.0.0"
+   },
+   "5": {
+    "inputs": [
+     "bindings",
+     "folders",
+     "mode"
+    ],
+    "outputs": [
+     "folders",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "5.1.0"
+   },
+   "6": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "folders",
+     "mode"
+    ],
+    "outputs": [
+     "folders",
+     "members",
+     "roles"
+    ],
+    "required": [],
+    "version": "6.4.1"
+   },
+   "7": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "folders",
+     "mode"
+    ],
+    "outputs": [
+     "folders",
+     "members",
+     "roles"
+    ],
+    "required": [],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "folders",
+     "mode"
+    ],
+    "outputs": [
+     "folders",
+     "members",
+     "roles"
+    ],
+    "required": [],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/helper": {
+   "4": {
+    "inputs": [
+     "bindings",
+     "entities",
+     "entity",
+     "mode"
+    ],
+    "outputs": [
+     "bindings_additive",
+     "bindings_authoritative",
+     "bindings_by_member",
+     "set_additive",
+     "set_authoritative"
+    ],
+    "required": [
+     "bindings",
+     "entities"
+    ],
+    "version": "4.0.0"
+   },
+   "5": {
+    "inputs": [
+     "bindings",
+     "entities",
+     "entity",
+     "mode"
+    ],
+    "outputs": [
+     "bindings_additive",
+     "bindings_authoritative",
+     "bindings_by_member",
+     "set_additive",
+     "set_authoritative"
+    ],
+    "required": [
+     "bindings",
+     "entities"
+    ],
+    "version": "5.1.0"
+   },
+   "6": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "entities",
+     "mode"
+    ],
+    "outputs": [
+     "bindings_additive",
+     "bindings_authoritative",
+     "bindings_by_member",
+     "set_additive",
+     "set_authoritative"
+    ],
+    "required": [
+     "entities"
+    ],
+    "version": "6.4.1"
+   },
+   "7": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "entities",
+     "mode"
+    ],
+    "outputs": [
+     "bindings_additive",
+     "bindings_authoritative",
+     "bindings_by_member",
+     "set_additive",
+     "set_authoritative"
+    ],
+    "required": [
+     "entities"
+    ],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "entities",
+     "mode"
+    ],
+    "outputs": [
+     "bindings_additive",
+     "bindings_authoritative",
+     "bindings_by_member",
+     "set_additive",
+     "set_authoritative"
+    ],
+    "required": [
+     "entities"
+    ],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/kms_crypto_keys_iam": {
+   "3": {
+    "inputs": [
+     "bindings",
+     "bindings_num",
+     "kms_crypto_keys",
+     "kms_crypto_keys_num",
+     "mode"
+    ],
+    "outputs": [
+     "kms_crypto_keys",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "3.0.0"
+   },
+   "4": {
+    "inputs": [
+     "bindings",
+     "kms_crypto_keys",
+     "mode"
+    ],
+    "outputs": [
+     "kms_crypto_keys",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "4.0.0"
+   },
+   "5": {
+    "inputs": [
+     "bindings",
+     "kms_crypto_keys",
+     "mode"
+    ],
+    "outputs": [
+     "kms_crypto_keys",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "5.1.0"
+   },
+   "6": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "kms_crypto_keys",
+     "mode"
+    ],
+    "outputs": [
+     "kms_crypto_keys",
+     "members",
+     "roles"
+    ],
+    "required": [],
+    "version": "6.4.1"
+   },
+   "7": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "kms_crypto_keys",
+     "mode"
+    ],
+    "outputs": [
+     "kms_crypto_keys",
+     "members",
+     "roles"
+    ],
+    "required": [],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "kms_crypto_keys",
+     "mode"
+    ],
+    "outputs": [
+     "kms_crypto_keys",
+     "members",
+     "roles"
+    ],
+    "required": [],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/kms_key_rings_iam": {
+   "3": {
+    "inputs": [
+     "bindings",
+     "bindings_num",
+     "kms_key_rings",
+     "kms_key_rings_num",
+     "mode"
+    ],
+    "outputs": [
+     "kms_key_rings",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "3.0.0"
+   },
+   "4": {
+    "inputs": [
+     "bindings",
+     "kms_key_rings",
+     "mode"
+    ],
+    "outputs": [
+     "kms_key_rings",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "4.0.0"
+   },
+   "5": {
+    "inputs": [
+     "bindings",
+     "kms_key_rings",
+     "mode"
+    ],
+    "outputs": [
+     "kms_key_rings",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "5.1.0"
+   },
+   "6": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "kms_key_rings",
+     "mode"
+    ],
+    "outputs": [
+     "kms_key_rings",
+     "members",
+     "roles"
+    ],
+    "required": [],
+    "version": "6.4.1"
+   },
+   "7": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "kms_key_rings",
+     "mode"
+    ],
+    "outputs": [
+     "kms_key_rings",
+     "members",
+     "roles"
+    ],
+    "required": [],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "kms_key_rings",
+     "mode"
+    ],
+    "outputs": [
+     "kms_key_rings",
+     "members",
+     "roles"
+    ],
+    "required": [],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/member_iam": {
+   "6": {
+    "inputs": [
+     "prefix",
+     "project_id",
+     "project_roles",
+     "service_account_address"
+    ],
+    "outputs": [
+     "project_id",
+     "roles"
+    ],
+    "required": [
+     "project_id",
+     "project_roles",
+     "service_account_address"
+    ],
+    "version": "6.4.1"
+   },
+   "7": {
+    "inputs": [
+     "prefix",
+     "project_id",
+     "project_roles",
+     "service_account_address"
+    ],
+    "outputs": [
+     "project_id",
+     "roles"
+    ],
+    "required": [
+     "project_id",
+     "project_roles",
+     "service_account_address"
+    ],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "prefix",
+     "project_id",
+     "project_roles",
+     "service_account_address"
+    ],
+    "outputs": [
+     "project_id",
+     "roles"
+    ],
+    "required": [
+     "project_id",
+     "project_roles",
+     "service_account_address"
+    ],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/organizations_iam": {
+   "3": {
+    "inputs": [
+     "bindings",
+     "bindings_num",
+     "mode",
+     "organizations",
+     "organizations_num"
+    ],
+    "outputs": [
+     "members",
+     "organizations",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "3.0.0"
+   },
+   "4": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "organizations"
+    ],
+    "outputs": [
+     "members",
+     "organizations",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "4.0.0"
+   },
+   "5": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "organizations"
+    ],
+    "outputs": [
+     "members",
+     "organizations",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "5.1.0"
+   },
+   "6": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "mode",
+     "organizations"
+    ],
+    "outputs": [
+     "members",
+     "organizations",
+     "roles"
+    ],
+    "required": [],
+    "version": "6.4.1"
+   },
+   "7": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "mode",
+     "organizations"
+    ],
+    "outputs": [
+     "members",
+     "organizations",
+     "roles"
+    ],
+    "required": [],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "mode",
+     "organizations"
+    ],
+    "outputs": [
+     "members",
+     "organizations",
+     "roles"
+    ],
+    "required": [],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/projects_iam": {
+   "3": {
+    "inputs": [
+     "bindings",
+     "bindings_num",
+     "mode",
+     "project",
+     "projects",
+     "projects_num"
+    ],
+    "outputs": [
+     "members",
+     "projects",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "3.0.0"
+   },
+   "4": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "project",
+     "projects"
+    ],
+    "outputs": [
+     "members",
+     "projects",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "4.0.0"
+   },
+   "5": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "project",
+     "projects"
+    ],
+    "outputs": [
+     "members",
+     "projects",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "5.1.0"
+   },
+   "6": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "mode",
+     "projects"
+    ],
+    "outputs": [
+     "members",
+     "projects",
+     "roles"
+    ],
+    "required": [],
+    "version": "6.4.1"
+   },
+   "7": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "mode",
+     "projects"
+    ],
+    "outputs": [
+     "members",
+     "projects",
+     "roles"
+    ],
+    "required": [],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "mode",
+     "projects"
+    ],
+    "outputs": [
+     "members",
+     "projects",
+     "roles"
+    ],
+    "required": [],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/pubsub_subscriptions_iam": {
+   "3": {
+    "inputs": [
+     "bindings",
+     "bindings_num",
+     "mode",
+     "project",
+     "pubsub_subscriptions",
+     "pubsub_subscriptions_num"
+    ],
+    "outputs": [
+     "members",
+     "pubsub_subscriptions",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "3.0.0"
+   },
+   "4": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "project",
+     "pubsub_subscriptions"
+    ],
+    "outputs": [
+     "members",
+     "pubsub_subscriptions",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "4.0.0"
+   },
+   "5": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "project",
+     "pubsub_subscriptions"
+    ],
+    "outputs": [
+     "members",
+     "pubsub_subscriptions",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "5.1.0"
+   },
+   "6": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "project",
+     "pubsub_subscriptions"
+    ],
+    "outputs": [
+     "members",
+     "pubsub_subscriptions",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "6.4.1"
+   },
+   "7": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "project",
+     "pubsub_subscriptions"
+    ],
+    "outputs": [
+     "members",
+     "pubsub_subscriptions",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "project",
+     "pubsub_subscriptions"
+    ],
+    "outputs": [
+     "members",
+     "pubsub_subscriptions",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/pubsub_topics_iam": {
+   "3": {
+    "inputs": [
+     "bindings",
+     "bindings_num",
+     "mode",
+     "project",
+     "pubsub_topics",
+     "pubsub_topics_num"
+    ],
+    "outputs": [
+     "members",
+     "pubsub_topics",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "3.0.0"
+   },
+   "4": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "project",
+     "pubsub_topics"
+    ],
+    "outputs": [
+     "members",
+     "pubsub_topics",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "4.0.0"
+   },
+   "5": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "project",
+     "pubsub_topics"
+    ],
+    "outputs": [
+     "members",
+     "pubsub_topics",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "5.1.0"
+   },
+   "6": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "project",
+     "pubsub_topics"
+    ],
+    "outputs": [
+     "members",
+     "pubsub_topics",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "6.4.1"
+   },
+   "7": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "project",
+     "pubsub_topics"
+    ],
+    "outputs": [
+     "members",
+     "pubsub_topics",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "project",
+     "pubsub_topics"
+    ],
+    "outputs": [
+     "members",
+     "pubsub_topics",
+     "roles"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/secret_manager_iam": {
+   "7": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "mode",
+     "project",
+     "secrets"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "secrets"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "mode",
+     "project",
+     "secrets"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "secrets"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/secure_source_manager_iam": {
+   "8": {
+    "inputs": [
+     "bindings",
+     "entity_ids",
+     "location",
+     "mode",
+     "project"
+    ],
+    "outputs": [
+     "instances",
+     "members",
+     "roles"
+    ],
+    "required": [
+     "bindings",
+     "entity_ids",
+     "location",
+     "project"
+    ],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/service_accounts_iam": {
+   "3": {
+    "inputs": [
+     "bindings",
+     "bindings_num",
+     "mode",
+     "project",
+     "service_accounts",
+     "service_accounts_num"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "service_accounts"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "3.0.0"
+   },
+   "4": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "project",
+     "service_accounts"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "service_accounts"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "4.0.0"
+   },
+   "5": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "project",
+     "service_accounts"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "service_accounts"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "5.1.0"
+   },
+   "6": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "mode",
+     "project",
+     "service_accounts"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "service_accounts"
+    ],
+    "required": [],
+    "version": "6.4.1"
+   },
+   "7": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "mode",
+     "project",
+     "service_accounts"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "service_accounts"
+    ],
+    "required": [],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "mode",
+     "project",
+     "service_accounts"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "service_accounts"
+    ],
+    "required": [],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/storage_buckets_iam": {
+   "3": {
+    "inputs": [
+     "bindings",
+     "bindings_num",
+     "mode",
+     "storage_buckets",
+     "storage_buckets_num"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "storage_buckets"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "3.0.0"
+   },
+   "4": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "storage_buckets"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "storage_buckets"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "4.0.0"
+   },
+   "5": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "storage_buckets"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "storage_buckets"
+    ],
+    "required": [
+     "bindings"
+    ],
+    "version": "5.1.0"
+   },
+   "6": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "mode",
+     "storage_buckets"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "storage_buckets"
+    ],
+    "required": [],
+    "version": "6.4.1"
+   },
+   "7": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "mode",
+     "storage_buckets"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "storage_buckets"
+    ],
+    "required": [],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "mode",
+     "storage_buckets"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "storage_buckets"
+    ],
+    "required": [],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/subnets_iam": {
+   "3": {
+    "inputs": [
+     "bindings",
+     "bindings_num",
+     "mode",
+     "project",
+     "subnets",
+     "subnets_num",
+     "subnets_region"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "subnets"
+    ],
+    "required": [
+     "bindings",
+     "subnets_region"
+    ],
+    "version": "3.0.0"
+   },
+   "4": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "project",
+     "subnets",
+     "subnets_region"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "subnets"
+    ],
+    "required": [
+     "bindings",
+     "subnets_region"
+    ],
+    "version": "4.0.0"
+   },
+   "5": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "project",
+     "subnets",
+     "subnets_region"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "subnets"
+    ],
+    "required": [
+     "bindings",
+     "subnets_region"
+    ],
+    "version": "5.1.0"
+   },
+   "6": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "mode",
+     "project",
+     "subnets",
+     "subnets_region"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "subnets"
+    ],
+    "required": [
+     "subnets_region"
+    ],
+    "version": "6.4.1"
+   },
+   "7": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "mode",
+     "project",
+     "subnets",
+     "subnets_region"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "subnets"
+    ],
+    "required": [
+     "subnets_region"
+    ],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bindings",
+     "conditional_bindings",
+     "mode",
+     "project",
+     "subnets",
+     "subnets_region"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "subnets"
+    ],
+    "required": [
+     "subnets_region"
+    ],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/tag_keys_iam": {
+   "7": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "tag_keys"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "tag_keys"
+    ],
+    "required": [
+     "bindings",
+     "tag_keys"
+    ],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "tag_keys"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "tag_keys"
+    ],
+    "required": [
+     "bindings",
+     "tag_keys"
+    ],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/iam/google//modules/tag_values_iam": {
+   "7": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "tag_values"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "tag_keys"
+    ],
+    "required": [
+     "bindings",
+     "tag_values"
+    ],
+    "version": "7.7.1"
+   },
+   "8": {
+    "inputs": [
+     "bindings",
+     "mode",
+     "tag_values"
+    ],
+    "outputs": [
+     "members",
+     "roles",
+     "tag_keys"
+    ],
+    "required": [
+     "bindings",
+     "tag_values"
+    ],
+    "version": "8.3.0"
+   }
+  },
+  "terraform-google-modules/kms/google": {
+   "1": {
+    "inputs": [
+     "decrypters",
+     "encrypters",
+     "key_algorithm",
+     "key_protection_level",
+     "key_rotation_period",
+     "keyring",
+     "keys",
+     "labels",
+     "location",
+     "owners",
+     "prevent_destroy",
+     "project_id",
+     "set_decrypters_for",
+     "set_encrypters_for",
+     "set_owners_for"
+    ],
+    "outputs": [
+     "keyring",
+     "keyring_name",
+     "keyring_resource",
+     "keys"
+    ],
+    "required": [
+     "keyring",
+     "location",
+     "project_id"
+    ],
+    "version": "1.2.0"
+   },
+   "2": {
+    "inputs": [
+     "decrypters",
+     "encrypters",
+     "key_algorithm",
+     "key_destroy_scheduled_duration",
+     "key_protection_level",
+     "key_rotation_period",
+     "keyring",
+     "keys",
+     "labels",
+     "location",
+     "owners",
+     "prevent_destroy",
+     "project_id",
+     "purpose",
+     "set_decrypters_for",
+     "set_encrypters_for",
+     "set_owners_for"
+    ],
+    "outputs": [
+     "keyring",
+     "keyring_name",
+     "keyring_resource",
+     "keys"
+    ],
+    "required": [
+     "keyring",
+     "location",
+     "project_id"
+    ],
+    "version": "2.3.0"
+   },
+   "3": {
+    "inputs": [
+     "crypto_key_backend",
+     "decrypters",
+     "encrypters",
+     "import_only",
+     "key_algorithm",
+     "key_destroy_scheduled_duration",
+     "key_protection_level",
+     "key_rotation_period",
+     "keyring",
+     "keys",
+     "labels",
+     "location",
+     "owners",
+     "prevent_destroy",
+     "project_id",
+     "purpose",
+     "set_decrypters_for",
+     "set_encrypters_for",
+     "set_owners_for",
+     "skip_initial_version_creation"
+    ],
+    "outputs": [
+     "keyring",
+     "keyring_name",
+     "keyring_resource",
+     "keys"
+    ],
+    "required": [
+     "keyring",
+     "location",
+     "project_id"
+    ],
+    "version": "3.2.0"
+   },
+   "4": {
+    "inputs": [
+     "crypto_key_backend",
+     "decrypters",
+     "encrypters",
+     "import_only",
+     "key_algorithm",
+     "key_destroy_scheduled_duration",
+     "key_protection_level",
+     "key_rotation_period",
+     "keyring",
+     "keys",
+     "labels",
+     "location",
+     "owners",
+     "prevent_destroy",
+     "project_id",
+     "purpose",
+     "set_decrypters_for",
+     "set_encrypters_for",
+     "set_owners_for",
+     "skip_initial_version_creation"
+    ],
+    "outputs": [
+     "key_id_list",
+     "keyring",
+     "keyring_name",
+     "keyring_resource",
+     "keys"
+    ],
+    "required": [
+     "keyring",
+     "location",
+     "project_id"
+    ],
+    "version": "4.2.1"
+   }
+  },
+  "terraform-google-modules/kms/google//modules/autokey": {
+   "3": {
+    "inputs": [
+     "autokey_folder_number",
+     "autokey_handles",
+     "project_id"
+    ],
+    "outputs": [
+     "autokey_config_id",
+     "autokey_keyhandles",
+     "random_suffix"
+    ],
+    "required": [
+     "autokey_folder_number",
+     "project_id"
+    ],
+    "version": "3.2.0"
+   },
+   "4": {
+    "inputs": [
+     "autokey_folder_number",
+     "key_project_id"
+    ],
+    "outputs": [
+     "autokey_config_id"
+    ],
+    "required": [
+     "autokey_folder_number",
+     "key_project_id"
+    ],
+    "version": "4.2.1"
+   }
+  }
+ }
+}

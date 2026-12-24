@@ -29,6 +29,8 @@ def parse_comments(source: bytes) -> dict[int, set[str]]:
     `password = "hunter2#tf-firewall-ignore: all,"` suppress its own finding.
     """
     out: dict[int, set[str]] = {}
+    if DIRECTIVE_PREFIX.encode() not in source:
+        return out
     lexer = Lexer(source)
     lexer.tokens()
     for comment in lexer.comments:

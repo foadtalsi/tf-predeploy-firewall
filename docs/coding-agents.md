@@ -45,7 +45,8 @@ Two tools, both read-only: they write nothing to the repository and post no comm
 A repository scan uses what the CI check uses, resolved against the repository root: the
 configuration at `SCANNER_CONFIG` (default `config/default.yml`), the baseline at
 `TFPDF_BASELINE` when set, and, with a license key, the waivers granted in the dashboard. The
-agent is blocked by exactly what would block the pull request.
+agent is blocked by exactly what would block the pull request. In `branch` mode, a configuration
+the branch itself modifies is read as it was before the change, so an agent cannot loosen it.
 
 The result says whether the change would be `blocked`, what was compared (`scanned`), how many
 files were read (`files_scanned`) and lists the findings most severe first. Each finding has its

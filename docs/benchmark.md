@@ -72,8 +72,9 @@ changelog.
 
 The corpus measures the rules on the inputs it contains. Some limits hold for every rule:
 
-- Terraform JSON syntax (`.tf.json`, `.tofu.json`) is not analysed; each such file is reported as
-  `unsupported_file_format`, which blocks at the default threshold.
+- Files in JSON syntax (`.tf.json`, `.tofu.json`) are rewritten as HCL and checked by the same
+  rules, without one-click fixes. A comment or a heredoc inside a `${...}` expression is not
+  supported: the file is reported as `unsupported_file_format`, which blocks.
 - Values are read from variable defaults, locals, the variable files Terraform loads on its
   own in a root module (`terraform.tfvars`, `*.auto.tfvars` and their JSON forms), and the
   arguments of `module` blocks whose source is a directory of the same repository. Values
@@ -82,9 +83,9 @@ The corpus measures the rules on the inputs it contains. Some limits hold for ev
   `unresolved_value`, which is experimental and never blocks.
 - Functions that read the clock, the network, random data or a file are not evaluated, nor are
   the encoders and regular expressions. Only IAM policies are followed into the file they load.
-- The checks that mirror `terraform validate` cover the top-level arguments of the resource
-  types in the loaded packs. Unknown functions, dependency cycles and the arguments of data
-  sources are left to `terraform validate`.
+- The checks that mirror `terraform validate` cover the resource types in the loaded packs, the
+  data sources and `provider` blocks of the same providers, and the most used public registry
+  modules. The contents of any other registry or Git module are not known.
 - Only the built-in provider packs (AWS, Azure, Google Cloud, Kubernetes, Helm and Cloudflare)
   give schema-based checks
   (`unknown_attribute`, `force_new_change`, `missing_lifecycle`). Other providers get value
@@ -102,3 +103,5 @@ The corpus measures the rules on the inputs it contains. Some limits hold for ev
   of `*`, or one containing `dummy`, `example`, `placeholder`, `replace`, `changeme`,
   `changeit`, `not-a-real`, `your`, `insert`, `redacted`, `todo`, `fake`, `sample` or `xxxx`.
   A real secret that happens to contain one of those words is not reported.
+- A value that reads as a domain name with three labels or more (`desktops.example.com`) is not
+  taken for a credential, so neither is a password written that way.

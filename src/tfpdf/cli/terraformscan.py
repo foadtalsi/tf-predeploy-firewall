@@ -146,22 +146,3 @@ def scan_tfvars(repo_dir: str, mode: Mode, warn: Callable[[str], None]) -> list[
             warn(str(exc))
             findings.append(incomplete.unparsable_file(changed_file.path, exc))
     return findings
-
-
-def changed_terraform_json(repo_dir: str, mode: Mode) -> list[ChangedFile]:
-    return _select(
-        mode,
-        repo_dir,
-        diff.staged_terraform_json_files,
-        diff.uncommitted_terraform_json_files,
-        diff.all_terraform_json_files,
-        diff.changed_terraform_json_files,
-    )
-
-
-def report_terraform_json(repo_dir: str, mode: Mode) -> list[Finding]:
-    """Report each changed .tf.json or .tofu.json file as unanalysed rather than skipping it without a word."""
-    return [
-        incomplete.unsupported_file_format(changed_file.path)
-        for changed_file in changed_terraform_json(repo_dir, mode)
-    ]

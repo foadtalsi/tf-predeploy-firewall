@@ -393,7 +393,7 @@ class ContainerImageLatestTagRule:
     """
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
-        if not file_input.head_source:
+        if b":latest" not in file_input.head_source.lower():
             return []
         cleaned = "\n".join(
             _strip_comments(file_input.head_source.decode("utf-8", errors="replace"))

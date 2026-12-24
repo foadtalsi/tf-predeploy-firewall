@@ -1,0 +1,754 @@
+{
+ "provider": "kubernetes",
+ "provider_block": {
+  "": [
+   "client_certificate",
+   "client_key",
+   "cluster_ca_certificate",
+   "config_context",
+   "config_context_auth_info",
+   "config_context_cluster",
+   "config_path",
+   "config_paths",
+   "exec",
+   "experiments",
+   "host",
+   "ignore_annotations",
+   "ignore_labels",
+   "insecure",
+   "password",
+   "proxy_url",
+   "tls_server_name",
+   "token",
+   "username"
+  ],
+  "exec": [
+   "api_version",
+   "args",
+   "command",
+   "env"
+  ],
+  "experiments": [
+   "manifest_resource"
+  ]
+ },
+ "provider_version": "3.6.0",
+ "resources": {
+  "kubernetes_all_namespaces": {
+   "": [
+    "id",
+    "namespaces"
+   ]
+  },
+  "kubernetes_config_map": {
+   "": [
+    "binary_data",
+    "data",
+    "id",
+    "immutable",
+    "metadata"
+   ],
+   "metadata": [
+    "annotations",
+    "generation",
+    "labels",
+    "name",
+    "namespace",
+    "resource_version",
+    "uid"
+   ]
+  },
+  "kubernetes_config_map_v1": {
+   "": [
+    "binary_data",
+    "data",
+    "id",
+    "immutable",
+    "metadata"
+   ],
+   "metadata": [
+    "annotations",
+    "generation",
+    "labels",
+    "name",
+    "namespace",
+    "resource_version",
+    "uid"
+   ]
+  },
+  "kubernetes_endpoint_slice_v1": {
+   "": [
+    "address_type",
+    "endpoint",
+    "id",
+    "metadata",
+    "port"
+   ],
+   "metadata": [
+    "annotations",
+    "generate_name",
+    "generation",
+    "labels",
+    "name",
+    "namespace",
+    "resource_version",
+    "uid"
+   ]
+  },
+  "kubernetes_endpoints_v1": {
+   "": [
+    "id",
+    "metadata",
+    "subset"
+   ],
+   "metadata": [
+    "annotations",
+    "generate_name",
+    "generation",
+    "labels",
+    "name",
+    "namespace",
+    "resource_version",
+    "uid"
+   ],
+   "subset": [
+    "address",
+    "not_ready_address",
+    "port"
+   ],
+   "subset.address": [
+    "hostname",
+    "ip",
+    "node_name"
+   ],
+   "subset.not_ready_address": [
+    "hostname",
+    "ip",
+    "node_name"
+   ],
+   "subset.port": [
+    "name",
+    "port",
+    "protocol"
+   ]
+  },
+  "kubernetes_ingress": {
+   "": [
+    "id",
+    "metadata",
+    "spec",
+    "status"
+   ],
+   "metadata": [
+    "annotations",
+    "generation",
+    "labels",
+    "name",
+    "namespace",
+    "resource_version",
+    "uid"
+   ]
+  },
+  "kubernetes_ingress_v1": {
+   "": [
+    "id",
+    "metadata",
+    "spec",
+    "status"
+   ],
+   "metadata": [
+    "annotations",
+    "generation",
+    "labels",
+    "name",
+    "namespace",
+    "resource_version",
+    "uid"
+   ]
+  },
+  "kubernetes_mutating_webhook_configuration_v1": {
+   "": [
+    "id",
+    "metadata",
+    "webhook"
+   ],
+   "metadata": [
+    "annotations",
+    "generation",
+    "labels",
+    "name",
+    "resource_version",
+    "uid"
+   ]
+  },
+  "kubernetes_namespace": {
+   "": [
+    "id",
+    "metadata",
+    "spec"
+   ],
+   "metadata": [
+    "annotations",
+    "generation",
+    "labels",
+    "name",
+    "resource_version",
+    "uid"
+   ]
+  },
+  "kubernetes_namespace_v1": {
+   "": [
+    "id",
+    "metadata",
+    "spec"
+   ],
+   "metadata": [
+    "annotations",
+    "generation",
+    "labels",
+    "name",
+    "resource_version",
+    "uid"
+   ],
+   "spec": [
+    "finalizers"
+   ]
+  },
+  "kubernetes_nodes": {
+   "": [
+    "id",
+    "metadata",
+    "nodes"
+   ],
+   "metadata": [
+    "labels"
+   ]
+  },
+  "kubernetes_persistent_volume_claim": {
+   "": [
+    "id",
+    "metadata",
+    "spec"
+   ],
+   "metadata": [
+    "annotations",
+    "generate_name",
+    "generation",
+    "labels",
+    "name",
+    "namespace",
+    "resource_version",
+    "uid"
+   ],
+   "spec": [
+    "access_modes",
+    "resources",
+    "selector",
+    "storage_class_name",
+    "volume_mode",
+    "volume_name"
+   ],
+   "spec.selector": [
+    "match_expressions",
+    "match_labels"
+   ],
+   "spec.selector.match_expressions": [
+    "key",
+    "operator",
+    "values"
+   ]
+  },
+  "kubernetes_persistent_volume_claim_v1": {
+   "": [
+    "id",
+    "metadata",
+    "spec"
+   ],
+   "metadata": [
+    "annotations",
+    "generate_name",
+    "generation",
+    "labels",
+    "name",
+    "namespace",
+    "resource_version",
+    "uid"
+   ],
+   "spec": [
+    "access_modes",
+    "resources",
+    "selector",
+    "storage_class_name",
+    "volume_mode",
+    "volume_name"
+   ],
+   "spec.selector": [
+    "match_expressions",
+    "match_labels"
+   ],
+   "spec.selector.match_expressions": [
+    "key",
+    "operator",
+    "values"
+   ]
+  },
+  "kubernetes_persistent_volume_v1": {
+   "": [
+    "id",
+    "metadata",
+    "spec"
+   ],
+   "metadata": [
+    "annotations",
+    "generation",
+    "labels",
+    "name",
+    "resource_version",
+    "uid"
+   ],
+   "spec": [
+    "access_modes",
+    "capacity",
+    "claim_ref",
+    "mount_options",
+    "node_affinity",
+    "persistent_volume_reclaim_policy",
+    "persistent_volume_source",
+    "storage_class_name",
+    "volume_mode"
+   ],
+   "spec.claim_ref": [
+    "name",
+    "namespace"
+   ],
+   "spec.node_affinity": [
+    "required"
+   ],
+   "spec.node_affinity.required": [
+    "node_selector_term"
+   ],
+   "spec.node_affinity.required.node_selector_term": [
+    "match_expressions",
+    "match_fields"
+   ],
+   "spec.node_affinity.required.node_selector_term.match_expressions": [
+    "key",
+    "operator",
+    "values"
+   ],
+   "spec.node_affinity.required.node_selector_term.match_fields": [
+    "key",
+    "operator",
+    "values"
+   ],
+   "spec.persistent_volume_source": [
+    "aws_elastic_block_store",
+    "azure_disk",
+    "azure_file",
+    "ceph_fs",
+    "cinder",
+    "csi",
+    "fc",
+    "flex_volume",
+    "flocker",
+    "gce_persistent_disk",
+    "glusterfs",
+    "host_path",
+    "iscsi",
+    "local",
+    "nfs",
+    "photon_persistent_disk",
+    "quobyte",
+    "rbd",
+    "vsphere_volume"
+   ],
+   "spec.persistent_volume_source.aws_elastic_block_store": [
+    "fs_type",
+    "partition",
+    "read_only",
+    "volume_id"
+   ],
+   "spec.persistent_volume_source.azure_disk": [
+    "caching_mode",
+    "data_disk_uri",
+    "disk_name",
+    "fs_type",
+    "kind",
+    "read_only"
+   ],
+   "spec.persistent_volume_source.azure_file": [
+    "read_only",
+    "secret_name",
+    "secret_namespace",
+    "share_name"
+   ],
+   "spec.persistent_volume_source.ceph_fs": [
+    "monitors",
+    "path",
+    "read_only",
+    "secret_file",
+    "secret_ref",
+    "user"
+   ],
+   "spec.persistent_volume_source.ceph_fs.secret_ref": [
+    "name",
+    "namespace"
+   ],
+   "spec.persistent_volume_source.cinder": [
+    "fs_type",
+    "read_only",
+    "volume_id"
+   ],
+   "spec.persistent_volume_source.csi": [
+    "controller_expand_secret_ref",
+    "controller_publish_secret_ref",
+    "driver",
+    "fs_type",
+    "node_publish_secret_ref",
+    "node_stage_secret_ref",
+    "read_only",
+    "volume_attributes",
+    "volume_handle"
+   ],
+   "spec.persistent_volume_source.csi.controller_expand_secret_ref": [
+    "name",
+    "namespace"
+   ],
+   "spec.persistent_volume_source.csi.controller_publish_secret_ref": [
+    "name",
+    "namespace"
+   ],
+   "spec.persistent_volume_source.csi.node_publish_secret_ref": [
+    "name",
+    "namespace"
+   ],
+   "spec.persistent_volume_source.csi.node_stage_secret_ref": [
+    "name",
+    "namespace"
+   ],
+   "spec.persistent_volume_source.fc": [
+    "fs_type",
+    "lun",
+    "read_only",
+    "target_ww_ns"
+   ],
+   "spec.persistent_volume_source.flex_volume": [
+    "driver",
+    "fs_type",
+    "options",
+    "read_only",
+    "secret_ref"
+   ],
+   "spec.persistent_volume_source.flex_volume.secret_ref": [
+    "name",
+    "namespace"
+   ],
+   "spec.persistent_volume_source.flocker": [
+    "dataset_name",
+    "dataset_uuid"
+   ],
+   "spec.persistent_volume_source.gce_persistent_disk": [
+    "fs_type",
+    "partition",
+    "pd_name",
+    "read_only"
+   ],
+   "spec.persistent_volume_source.glusterfs": [
+    "endpoints_name",
+    "path",
+    "read_only"
+   ],
+   "spec.persistent_volume_source.host_path": [
+    "path",
+    "type"
+   ],
+   "spec.persistent_volume_source.iscsi": [
+    "fs_type",
+    "iqn",
+    "iscsi_interface",
+    "lun",
+    "read_only",
+    "target_portal"
+   ],
+   "spec.persistent_volume_source.local": [
+    "path"
+   ],
+   "spec.persistent_volume_source.nfs": [
+    "path",
+    "read_only",
+    "server"
+   ],
+   "spec.persistent_volume_source.photon_persistent_disk": [
+    "fs_type",
+    "pd_id"
+   ],
+   "spec.persistent_volume_source.quobyte": [
+    "group",
+    "read_only",
+    "registry",
+    "user",
+    "volume"
+   ],
+   "spec.persistent_volume_source.rbd": [
+    "ceph_monitors",
+    "fs_type",
+    "keyring",
+    "rados_user",
+    "rbd_image",
+    "rbd_pool",
+    "read_only",
+    "secret_ref"
+   ],
+   "spec.persistent_volume_source.rbd.secret_ref": [
+    "name",
+    "namespace"
+   ],
+   "spec.persistent_volume_source.vsphere_volume": [
+    "fs_type",
+    "volume_path"
+   ]
+  },
+  "kubernetes_pod": {
+   "": [
+    "id",
+    "metadata",
+    "spec",
+    "status"
+   ],
+   "metadata": [
+    "annotations",
+    "generate_name",
+    "generation",
+    "labels",
+    "name",
+    "namespace",
+    "resource_version",
+    "uid"
+   ]
+  },
+  "kubernetes_pod_v1": {
+   "": [
+    "id",
+    "metadata",
+    "spec",
+    "status"
+   ],
+   "metadata": [
+    "annotations",
+    "generate_name",
+    "generation",
+    "labels",
+    "name",
+    "namespace",
+    "resource_version",
+    "uid"
+   ]
+  },
+  "kubernetes_resource": {
+   "": [
+    "api_version",
+    "kind",
+    "metadata",
+    "object"
+   ],
+   "metadata": [
+    "name",
+    "namespace"
+   ]
+  },
+  "kubernetes_resources": {
+   "": [
+    "api_version",
+    "field_selector",
+    "kind",
+    "label_selector",
+    "limit",
+    "namespace",
+    "objects"
+   ]
+  },
+  "kubernetes_secret": {
+   "": [
+    "binary_data",
+    "data",
+    "id",
+    "immutable",
+    "metadata",
+    "type"
+   ],
+   "metadata": [
+    "annotations",
+    "generate_name",
+    "generation",
+    "labels",
+    "name",
+    "namespace",
+    "resource_version",
+    "uid"
+   ]
+  },
+  "kubernetes_secret_v1": {
+   "": [
+    "binary_data",
+    "data",
+    "id",
+    "immutable",
+    "metadata",
+    "type"
+   ],
+   "metadata": [
+    "annotations",
+    "generate_name",
+    "generation",
+    "labels",
+    "name",
+    "namespace",
+    "resource_version",
+    "uid"
+   ]
+  },
+  "kubernetes_server_version": {
+   "": [
+    "build_date",
+    "compiler",
+    "git_commit",
+    "git_tree_state",
+    "git_version",
+    "go_version",
+    "id",
+    "major",
+    "minor",
+    "platform",
+    "version"
+   ]
+  },
+  "kubernetes_service": {
+   "": [
+    "id",
+    "metadata",
+    "spec",
+    "status"
+   ],
+   "metadata": [
+    "annotations",
+    "generation",
+    "labels",
+    "name",
+    "namespace",
+    "resource_version",
+    "uid"
+   ]
+  },
+  "kubernetes_service_account": {
+   "": [
+    "automount_service_account_token",
+    "default_secret_name",
+    "id",
+    "image_pull_secret",
+    "metadata",
+    "secret"
+   ],
+   "metadata": [
+    "annotations",
+    "generation",
+    "labels",
+    "name",
+    "namespace",
+    "resource_version",
+    "uid"
+   ]
+  },
+  "kubernetes_service_account_v1": {
+   "": [
+    "automount_service_account_token",
+    "default_secret_name",
+    "id",
+    "image_pull_secret",
+    "metadata",
+    "secret"
+   ],
+   "metadata": [
+    "annotations",
+    "generation",
+    "labels",
+    "name",
+    "namespace",
+    "resource_version",
+    "uid"
+   ]
+  },
+  "kubernetes_service_v1": {
+   "": [
+    "id",
+    "metadata",
+    "spec",
+    "status"
+   ],
+   "metadata": [
+    "annotations",
+    "generation",
+    "labels",
+    "name",
+    "namespace",
+    "resource_version",
+    "uid"
+   ]
+  },
+  "kubernetes_storage_class": {
+   "": [
+    "allow_volume_expansion",
+    "allowed_topologies",
+    "id",
+    "metadata",
+    "mount_options",
+    "parameters",
+    "reclaim_policy",
+    "storage_provisioner",
+    "volume_binding_mode"
+   ],
+   "allowed_topologies": [
+    "match_label_expressions"
+   ],
+   "allowed_topologies.match_label_expressions": [
+    "key",
+    "values"
+   ],
+   "metadata": [
+    "annotations",
+    "generation",
+    "labels",
+    "name",
+    "resource_version",
+    "uid"
+   ]
+  },
+  "kubernetes_storage_class_v1": {
+   "": [
+    "allow_volume_expansion",
+    "allowed_topologies",
+    "id",
+    "metadata",
+    "mount_options",
+    "parameters",
+    "reclaim_policy",
+    "storage_provisioner",
+    "volume_binding_mode"
+   ],
+   "allowed_topologies": [
+    "match_label_expressions"
+   ],
+   "allowed_topologies.match_label_expressions": [
+    "key",
+    "values"
+   ],
+   "metadata": [
+    "annotations",
+    "generation",
+    "labels",
+    "name",
+    "resource_version",
+    "uid"
+   ]
+  }
+ }
+}

@@ -23,9 +23,8 @@ UNCHANGED_VERSION_SEVERITY = Severity.MEDIUM
 #: detection needs, is missing.
 UNPARSABLE_BASE_FILE_SEVERITY = Severity.LOW
 
-#: Blocks like a file that does not parse. Reported without blocking, it let a pull request
-#: write a resource as JSON and carry it past every rule. A repository of generated .tf.json
-#: files excludes them with ignore_paths, a decision a reviewer can see.
+#: Blocks like a file that does not parse. Reported without blocking, it would let a pull
+#: request carry a resource past every rule by writing it in JSON the scanner cannot read.
 UNSUPPORTED_FILE_FORMAT_SEVERITY = Severity.HIGH
 
 
@@ -132,8 +131,8 @@ def unparsable_base_file(path: str, error: Exception) -> Finding:
     )
 
 
-def unsupported_file_format(path: str) -> Finding:
-    """Report a JSON configuration file, which this scanner does not analyse."""
+def unsupported_file_format(path: str, reason: Exception) -> Finding:
+    """Report a JSON configuration file whose content could not be read as Terraform."""
     syntax = (
         "OpenTofu JSON syntax (.tofu.json)"
         if path.endswith(".tofu.json")
@@ -146,5 +145,8 @@ def unsupported_file_format(path: str) -> Finding:
         rule_name="unsupported_file_format",
         severity=UNSUPPORTED_FILE_FORMAT_SEVERITY,
         resource="-",
-        message=(f"{syntax} is not analysed by this scanner — nothing in this file was checked"),
+        message=(
+            f"this file in {syntax} could not be read as a configuration: {reason} — nothing in "
+            "it was checked"
+        ),
     )

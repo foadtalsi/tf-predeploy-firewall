@@ -14,15 +14,17 @@ from __future__ import annotations
 import posixpath
 from collections.abc import Iterator
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path, PurePosixPath
 
 from .. import cloudname, hcl, providerversion
-from ..configfile import is_configuration, is_json_configuration, without_replaced_files
+from ..configfile import is_configuration, without_replaced_files
 from ..hcl.ast import Block, Body
 from ..hcl.traversal import Traversal, TraverseAttr, TraverseIndex
+from ..jsonconfig import as_hcl
 from ..parser import Kind, Resource
 from ..report.finding import Category, Finding, Severity
-from ..schema import Constraints, KnowledgeBase, ResourceSchema
+from ..schema import Constraints, KnowledgeBase, ResourceSchema, signatures
 from .base import FileInput
 from .known_aws import closest_known
 
@@ -236,9 +238,16 @@ def _is_override(path: str) -> bool:
 
 def _declarations(sources: dict[str, bytes]) -> Declarations | None:
     """What a directory's files declare, or None when one of them cannot be read for sure."""
+    return _declarations_of(tuple(sorted(sources.items())))
+
+
+@lru_cache(maxsize=256)
+def _declarations_of(sources: tuple[tuple[str, bytes], ...]) -> Declarations | None:
+    """Kept per content: several rules ask for each file of the directory, and none of them
+    changes the answer."""
     declarations = Declarations()
-    for path, source in sorted(sources.items()):
-        if is_json_configuration(path) or _is_override(path):
+    for path, source in sources:
+        if _is_override(path):
             return None
         if not is_configuration(path) or not source.strip():
             continue
@@ -285,13 +294,8 @@ def whole_module(file_input: FileInput) -> Declarations | None:
     if file_input.path not in file_input.module_sources:
         return None
     if file_input.repo_dir:
-        # The engine reads .tf files only; a declaration can sit in the other formats.
         directory = Path(file_input.repo_dir) / Path(file_input.path).parent
-        try:
-            names = [file.name for file in directory.iterdir()]
-        except OSError:
-            return None
-        if any(is_json_configuration(name) for name in names):
+        if not directory.is_dir():
             return None
     return _declarations(file_input.module_sources)
 
@@ -342,8 +346,10 @@ class UndeclaredReferenceRule:
             return []
         findings: list[Finding] = []
         reported: set[str] = set()
-        for owner, traversal in _references(body):
-            problem = _problem_with(traversal, declarations, knowledge_base)
+        for owner, traversal in references(body):
+            problem = _problem_with(
+                traversal, declarations, knowledge_base, file_input.provider_constraints
+            )
             if problem is None:
                 continue
             subject, message = problem
@@ -364,7 +370,7 @@ class UndeclaredReferenceRule:
         return findings
 
 
-def _references(body: Body) -> Iterator[tuple[str, Traversal]]:
+def references(body: Body) -> Iterator[tuple[str, Traversal]]:
     """Every reference in a file with the address of the block that makes it."""
     for block in body.blocks:
         if block.type in _SKIPPED_BLOCKS:
@@ -399,7 +405,10 @@ _PROVIDER_PREFIXES = ("aws_", "azurerm_", "google_", "kubernetes_", "cloudflare_
 
 
 def _problem_with(
-    traversal: Traversal, declarations: Declarations, knowledge_base: KnowledgeBase | None
+    traversal: Traversal,
+    declarations: Declarations,
+    knowledge_base: KnowledgeBase | None,
+    provider_constraints: dict[str, str],
 ) -> tuple[str, str] | None:
     """What a reference names that does not exist, and how to say it. None when it is fine, or
     when it is not certain."""
@@ -436,9 +445,15 @@ def _problem_with(
         hint = f" — did you mean {closest}?" if closest else ""
         return address, f"{address} is not declared in this module{hint}, so the plan fails"
 
-    if root in ("var", "local", "module", "data", "ephemeral") or knowledge_base is None:
+    if root == "data":
+        return _unknown_data_attribute(
+            traversal, expected, address, declarations, provider_constraints
+        )
+    if root in ("var", "local", "module", "ephemeral") or knowledge_base is None:
         return None
-    return _unknown_exported_attribute(traversal, expected, address, declarations, knowledge_base)
+    return _unknown_exported_attribute(
+        traversal, expected, address, declarations, knowledge_base, provider_constraints
+    )
 
 
 def _unknown_exported_attribute(
@@ -447,12 +462,11 @@ def _unknown_exported_attribute(
     address: str,
     declarations: Declarations,
     knowledge_base: KnowledgeBase,
+    provider_constraints: dict[str, str],
 ) -> tuple[str, str] | None:
     """`aws_db_instance.main.endpont`: the resource exists, the attribute does not."""
-    if position < len(traversal) and isinstance(traversal[position], TraverseIndex):
-        position += 1
-    step = traversal[position] if position < len(traversal) else None
-    if not isinstance(step, TraverseAttr):
+    step = _attribute_after(traversal, position)
+    if step is None:
         return None
     resource_type = address.partition(".")[0]
     provider = providerversion.schema_provider_of(
@@ -460,6 +474,9 @@ def _unknown_exported_attribute(
     )
     schema = knowledge_base.resource_schema(resource_type, provider)
     if schema is None or step.name in schema.top_level or step.name == "id":
+        return None
+    versions = {pack.name: pack.version for pack in knowledge_base.coverage().providers}
+    if not _may_be_installed(provider, versions.get(provider, ""), provider_constraints):
         return None
     closest = closest_known(step.name, set(schema.top_level), 2)
     hint = f", did you mean {closest}?" if closest else ""
@@ -470,10 +487,57 @@ def _unknown_exported_attribute(
     )
 
 
+def _attribute_after(traversal: Traversal, position: int) -> TraverseAttr | None:
+    """The attribute read at this position, or after the index of an instance found there."""
+    if position < len(traversal) and isinstance(traversal[position], TraverseIndex):
+        position += 1
+    step = traversal[position] if position < len(traversal) else None
+    return step if isinstance(step, TraverseAttr) else None
+
+
+def _may_be_installed(
+    provider: str, known_version: str, provider_constraints: dict[str, str]
+) -> bool:
+    """Whether the module accepts the provider version whose attributes are known. Another
+    version may have other attributes."""
+    return not known_version or providerversion.allows(
+        provider_constraints.get(provider, ""), known_version
+    )
+
+
+def _unknown_data_attribute(
+    traversal: Traversal,
+    position: int,
+    address: str,
+    declarations: Declarations,
+    provider_constraints: dict[str, str],
+) -> tuple[str, str] | None:
+    """`data.aws_ami.ubuntu.image`: the data source exists, the attribute does not."""
+    step = _attribute_after(traversal, position)
+    if step is None or step.name == "id":
+        return None
+    data_type = address.split(".")[1]
+    provider = providerversion.schema_provider_of(
+        data_type, declarations.provider_references.get(address, "")
+    )
+    names = signatures.data_sources(provider).get(data_type)
+    if names is None or step.name in names[""]:
+        return None
+    if not _may_be_installed(provider, signatures.provider_version(provider), provider_constraints):
+        return None
+    closest = closest_known(step.name, set(names[""]), 2)
+    hint = f", did you mean {closest}?" if closest else ""
+    return (
+        f"{address}.{step.name}",
+        f"{address}.{step.name} does not exist: the data source {data_type} has no attribute "
+        f'"{step.name}"{hint} — the plan fails',
+    )
+
+
 # --- against the modules it calls -----------------------------------------
 
 #: Arguments of a `module` block that are Terraform's own.
-_MODULE_ARGUMENTS = frozenset({"count", "depends_on", "for_each", "providers", "source", "version"})
+MODULE_ARGUMENTS = frozenset({"count", "depends_on", "for_each", "providers", "source", "version"})
 _MAX_MODULE_FILES = 200
 _MAX_MODULE_FILE_BYTES = 1024 * 1024
 
@@ -514,7 +578,7 @@ class ModuleCallMismatchRule:
             if declarations is None:
                 continue
             for argument, attribute in block.body.attributes.items():
-                if argument in _MODULE_ARGUMENTS or argument in declarations.variables:
+                if argument in MODULE_ARGUMENTS or argument in declarations.variables:
                     continue
                 closest = closest_known(argument, set(declarations.variables), 2)
                 hint = f', did you mean "{closest}"?' if closest else ""
@@ -540,8 +604,8 @@ class ModuleCallMismatchRule:
                 )
 
         reported: set[str] = set()
-        for _, traversal in _references(body):
-            output = _module_output(traversal)
+        for _, traversal in references(body):
+            output = module_output(traversal)
             if output is None or output[0] not in called or ".".join(output) in reported:
                 continue
             name, output_name = output
@@ -559,7 +623,7 @@ class ModuleCallMismatchRule:
         return findings
 
 
-def _module_output(traversal: Traversal) -> tuple[str, str] | None:
+def module_output(traversal: Traversal) -> tuple[str, str] | None:
     """The module and output a reference names: module.a.b, module.a[0].b or module.a["k"].b."""
     if traversal.root_name != "module" or len(traversal) < 3:
         return None
@@ -590,7 +654,7 @@ def _called_module(file_input: FileInput, block: Block) -> Declarations | None:
         relative = directory.relative_to(root).as_posix()
         sources: dict[str, bytes] = {}
         for file in sorted(directory.iterdir()):
-            if ".tf" not in file.suffixes and ".tofu" not in file.suffixes:
+            if not is_configuration(file.name):
                 continue
             if (
                 len(sources) >= _MAX_MODULE_FILES
@@ -599,7 +663,7 @@ def _called_module(file_input: FileInput, block: Block) -> Declarations | None:
                 or file.stat().st_size > _MAX_MODULE_FILE_BYTES
             ):
                 return None
-            sources[posixpath.join(relative, file.name)] = file.read_bytes()
+            sources[posixpath.join(relative, file.name)] = as_hcl(file.name, file.read_bytes())
     except (OSError, ValueError):
         return None
     return _declarations(without_replaced_files(sources)) if sources else None

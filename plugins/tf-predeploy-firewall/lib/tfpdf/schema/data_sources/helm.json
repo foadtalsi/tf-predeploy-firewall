@@ -1,0 +1,129 @@
+{
+ "provider": "helm",
+ "provider_block": {
+  "": [
+   "burst_limit",
+   "debug",
+   "experiments",
+   "helm_driver",
+   "kubernetes",
+   "plugins_path",
+   "qps",
+   "registries",
+   "registry_config_path",
+   "repository_cache",
+   "repository_config_path"
+  ],
+  "experiments": [
+   "manifest"
+  ],
+  "kubernetes": [
+   "client_certificate",
+   "client_key",
+   "cluster_ca_certificate",
+   "config_context",
+   "config_context_auth_info",
+   "config_context_cluster",
+   "config_path",
+   "config_paths",
+   "exec",
+   "host",
+   "insecure",
+   "password",
+   "proxy_url",
+   "tls_server_name",
+   "token",
+   "username"
+  ],
+  "kubernetes.exec": [
+   "api_version",
+   "args",
+   "command",
+   "env"
+  ],
+  "registries": [
+   "password",
+   "url",
+   "username"
+  ]
+ },
+ "provider_version": "3.3.0",
+ "resources": {
+  "helm_template": {
+   "": [
+    "api_versions",
+    "atomic",
+    "chart",
+    "crds",
+    "create_namespace",
+    "dependency_update",
+    "description",
+    "devel",
+    "disable_openapi_validation",
+    "disable_webhooks",
+    "id",
+    "include_crds",
+    "is_upgrade",
+    "keyring",
+    "kube_version",
+    "manifest",
+    "manifests",
+    "name",
+    "namespace",
+    "notes",
+    "pass_credentials",
+    "postrender",
+    "render_subchart_notes",
+    "replace",
+    "repository",
+    "repository_ca_file",
+    "repository_cert_file",
+    "repository_key_file",
+    "repository_password",
+    "repository_username",
+    "reset_values",
+    "reuse_values",
+    "set",
+    "set_list",
+    "set_sensitive",
+    "set_wo",
+    "show_only",
+    "skip_crds",
+    "skip_tests",
+    "timeout",
+    "timeouts",
+    "validate",
+    "values",
+    "verify",
+    "version",
+    "wait"
+   ],
+   "postrender": [
+    "args",
+    "binary_path"
+   ],
+   "set": [
+    "name",
+    "type",
+    "value"
+   ],
+   "set_list": [
+    "name",
+    "value"
+   ],
+   "set_sensitive": [
+    "name",
+    "type",
+    "value"
+   ],
+   "set_wo": [
+    "name",
+    "type",
+    "value"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  }
+ }
+}

@@ -1,0 +1,7310 @@
+{
+ "provider": "cloudflare",
+ "provider_block": {
+  "": [
+   "api_key",
+   "api_token",
+   "api_user_service_key",
+   "base_url",
+   "email",
+   "max_backoff",
+   "min_backoff",
+   "retries",
+   "rps",
+   "user_agent_operator_suffix"
+  ]
+ },
+ "provider_version": "5.30.0",
+ "resources": {
+  "cloudflare_zero_trust_access_application": {
+   "": [
+    "account_id",
+    "allow_authenticate_via_warp",
+    "allow_iframe",
+    "allowed_idps",
+    "app_id",
+    "app_launcher_logo_url",
+    "app_launcher_visible",
+    "aud",
+    "auto_redirect_to_identity",
+    "bg_color",
+    "cors_headers",
+    "custom_deny_message",
+    "custom_deny_url",
+    "custom_non_identity_deny_url",
+    "custom_pages",
+    "destinations",
+    "domain",
+    "enable_binding_cookie",
+    "filter",
+    "footer_links",
+    "header_bg_color",
+    "http_only_cookie_attribute",
+    "id",
+    "landing_page_design",
+    "logo_url",
+    "mfa_config",
+    "name",
+    "options_preflight_bypass",
+    "path_cookie_attribute",
+    "policies",
+    "read_service_tokens_from_header",
+    "saas_app",
+    "same_site_cookie_attribute",
+    "scim_config",
+    "self_hosted_domains",
+    "service_auth_401_redirect",
+    "session_duration",
+    "skip_app_launcher_login_page",
+    "skip_interstitial",
+    "tags",
+    "target_criteria",
+    "type",
+    "zone_id"
+   ],
+   "cors_headers": [
+    "allow_all_headers",
+    "allow_all_methods",
+    "allow_all_origins",
+    "allow_credentials",
+    "allowed_headers",
+    "allowed_methods",
+    "allowed_origins",
+    "max_age"
+   ],
+   "destinations": [
+    "cidr",
+    "hostname",
+    "l4_protocol",
+    "mcp_server_id",
+    "overrides",
+    "port_range",
+    "type",
+    "uri",
+    "vnet_id",
+    "worker_id"
+   ],
+   "destinations.overrides": [
+    "behavior",
+    "path_pattern"
+   ],
+   "filter": [
+    "aud",
+    "domain",
+    "exact",
+    "name",
+    "search"
+   ],
+   "footer_links": [
+    "name",
+    "url"
+   ],
+   "landing_page_design": [
+    "button_color",
+    "button_text_color",
+    "image_url",
+    "message",
+    "title"
+   ],
+   "mfa_config": [
+    "allowed_authenticators",
+    "mfa_disabled",
+    "session_duration"
+   ],
+   "policies": [
+    "approval_groups",
+    "approval_required",
+    "connection_rules",
+    "created_at",
+    "decision",
+    "exclude",
+    "id",
+    "include",
+    "isolation_required",
+    "mfa_config",
+    "name",
+    "precedence",
+    "purpose_justification_prompt",
+    "purpose_justification_required",
+    "require",
+    "session_duration",
+    "updated_at"
+   ],
+   "policies.approval_groups": [
+    "approvals_needed",
+    "email_addresses",
+    "email_list_uuid"
+   ],
+   "policies.connection_rules": [
+    "ssh"
+   ],
+   "policies.connection_rules.ssh": [
+    "allow_email_alias",
+    "usernames"
+   ],
+   "policies.exclude": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token"
+   ],
+   "policies.exclude.any_valid_service_token": [],
+   "policies.exclude.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "policies.exclude.auth_method": [
+    "auth_method"
+   ],
+   "policies.exclude.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "policies.exclude.certificate": [],
+   "policies.exclude.common_name": [
+    "common_name"
+   ],
+   "policies.exclude.device_posture": [
+    "integration_uid"
+   ],
+   "policies.exclude.email": [
+    "email"
+   ],
+   "policies.exclude.email_domain": [
+    "domain"
+   ],
+   "policies.exclude.email_list": [
+    "id"
+   ],
+   "policies.exclude.everyone": [],
+   "policies.exclude.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "policies.exclude.geo": [
+    "country_code"
+   ],
+   "policies.exclude.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "policies.exclude.group": [
+    "id"
+   ],
+   "policies.exclude.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "policies.exclude.ip": [
+    "ip"
+   ],
+   "policies.exclude.ip_list": [
+    "id"
+   ],
+   "policies.exclude.linked_app_token": [
+    "app_uid"
+   ],
+   "policies.exclude.login_method": [
+    "id"
+   ],
+   "policies.exclude.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "policies.exclude.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "policies.exclude.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "policies.exclude.service_token": [
+    "token_id"
+   ],
+   "policies.include": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token"
+   ],
+   "policies.include.any_valid_service_token": [],
+   "policies.include.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "policies.include.auth_method": [
+    "auth_method"
+   ],
+   "policies.include.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "policies.include.certificate": [],
+   "policies.include.common_name": [
+    "common_name"
+   ],
+   "policies.include.device_posture": [
+    "integration_uid"
+   ],
+   "policies.include.email": [
+    "email"
+   ],
+   "policies.include.email_domain": [
+    "domain"
+   ],
+   "policies.include.email_list": [
+    "id"
+   ],
+   "policies.include.everyone": [],
+   "policies.include.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "policies.include.geo": [
+    "country_code"
+   ],
+   "policies.include.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "policies.include.group": [
+    "id"
+   ],
+   "policies.include.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "policies.include.ip": [
+    "ip"
+   ],
+   "policies.include.ip_list": [
+    "id"
+   ],
+   "policies.include.linked_app_token": [
+    "app_uid"
+   ],
+   "policies.include.login_method": [
+    "id"
+   ],
+   "policies.include.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "policies.include.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "policies.include.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "policies.include.service_token": [
+    "token_id"
+   ],
+   "policies.mfa_config": [
+    "allowed_authenticators",
+    "mfa_disabled",
+    "session_duration"
+   ],
+   "policies.require": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token"
+   ],
+   "policies.require.any_valid_service_token": [],
+   "policies.require.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "policies.require.auth_method": [
+    "auth_method"
+   ],
+   "policies.require.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "policies.require.certificate": [],
+   "policies.require.common_name": [
+    "common_name"
+   ],
+   "policies.require.device_posture": [
+    "integration_uid"
+   ],
+   "policies.require.email": [
+    "email"
+   ],
+   "policies.require.email_domain": [
+    "domain"
+   ],
+   "policies.require.email_list": [
+    "id"
+   ],
+   "policies.require.everyone": [],
+   "policies.require.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "policies.require.geo": [
+    "country_code"
+   ],
+   "policies.require.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "policies.require.group": [
+    "id"
+   ],
+   "policies.require.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "policies.require.ip": [
+    "ip"
+   ],
+   "policies.require.ip_list": [
+    "id"
+   ],
+   "policies.require.linked_app_token": [
+    "app_uid"
+   ],
+   "policies.require.login_method": [
+    "id"
+   ],
+   "policies.require.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "policies.require.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "policies.require.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "policies.require.service_token": [
+    "token_id"
+   ],
+   "saas_app": [
+    "access_token_lifetime",
+    "allow_pkce_without_client_secret",
+    "app_launcher_url",
+    "auth_type",
+    "client_id",
+    "client_secret",
+    "consumer_service_url",
+    "custom_attributes",
+    "custom_claims",
+    "default_relay_state",
+    "grant_types",
+    "group_filter_regex",
+    "hybrid_and_implicit_options",
+    "idp_entity_id",
+    "name_id_format",
+    "name_id_transform_jsonata",
+    "public_key",
+    "redirect_uris",
+    "refresh_token_options",
+    "saml_attribute_transform_jsonata",
+    "scopes",
+    "sp_entity_id",
+    "sso_endpoint"
+   ],
+   "saas_app.custom_attributes": [
+    "friendly_name",
+    "name",
+    "name_format",
+    "required",
+    "source"
+   ],
+   "saas_app.custom_attributes.source": [
+    "name",
+    "name_by_idp"
+   ],
+   "saas_app.custom_attributes.source.name_by_idp": [
+    "idp_id",
+    "source_name"
+   ],
+   "saas_app.custom_claims": [
+    "name",
+    "required",
+    "scope",
+    "source"
+   ],
+   "saas_app.custom_claims.source": [
+    "name",
+    "name_by_idp"
+   ],
+   "saas_app.hybrid_and_implicit_options": [
+    "return_access_token_from_authorization_endpoint",
+    "return_id_token_from_authorization_endpoint"
+   ],
+   "saas_app.refresh_token_options": [
+    "lifetime"
+   ],
+   "scim_config": [
+    "authentication",
+    "deactivate_on_delete",
+    "enabled",
+    "idp_uid",
+    "mappings",
+    "remote_uri"
+   ],
+   "scim_config.authentication": [
+    "authorization_url",
+    "client_id",
+    "client_secret",
+    "password",
+    "scheme",
+    "scopes",
+    "token",
+    "token_url",
+    "user"
+   ],
+   "scim_config.mappings": [
+    "enabled",
+    "filter",
+    "operations",
+    "schema",
+    "strictness",
+    "transform_jsonata"
+   ],
+   "scim_config.mappings.operations": [
+    "create",
+    "delete",
+    "update"
+   ],
+   "target_criteria": [
+    "exclude",
+    "include",
+    "port",
+    "protocol",
+    "require",
+    "target_attributes"
+   ],
+   "target_criteria.exclude": [
+    "tags",
+    "target_attributes"
+   ],
+   "target_criteria.exclude.target_attributes": [
+    "hostname"
+   ],
+   "target_criteria.include": [
+    "tags",
+    "target_attributes"
+   ],
+   "target_criteria.include.target_attributes": [
+    "hostname"
+   ],
+   "target_criteria.require": [
+    "tags",
+    "target_attributes"
+   ],
+   "target_criteria.require.target_attributes": [
+    "hostname"
+   ]
+  },
+  "cloudflare_zero_trust_access_applications": {
+   "": [
+    "account_id",
+    "aud",
+    "domain",
+    "exact",
+    "max_items",
+    "name",
+    "result",
+    "search",
+    "zone_id"
+   ],
+   "result": [
+    "allow_authenticate_via_warp",
+    "allow_iframe",
+    "allowed_idps",
+    "app_launcher_logo_url",
+    "app_launcher_visible",
+    "aud",
+    "auto_redirect_to_identity",
+    "bg_color",
+    "cors_headers",
+    "custom_deny_message",
+    "custom_deny_url",
+    "custom_non_identity_deny_url",
+    "custom_pages",
+    "destinations",
+    "domain",
+    "enable_binding_cookie",
+    "footer_links",
+    "header_bg_color",
+    "http_only_cookie_attribute",
+    "id",
+    "landing_page_design",
+    "logo_url",
+    "mfa_config",
+    "name",
+    "options_preflight_bypass",
+    "path_cookie_attribute",
+    "policies",
+    "read_service_tokens_from_header",
+    "saas_app",
+    "same_site_cookie_attribute",
+    "scim_config",
+    "self_hosted_domains",
+    "service_auth_401_redirect",
+    "session_duration",
+    "skip_app_launcher_login_page",
+    "skip_interstitial",
+    "tags",
+    "target_criteria",
+    "type"
+   ],
+   "result.cors_headers": [
+    "allow_all_headers",
+    "allow_all_methods",
+    "allow_all_origins",
+    "allow_credentials",
+    "allowed_headers",
+    "allowed_methods",
+    "allowed_origins",
+    "max_age"
+   ],
+   "result.destinations": [
+    "cidr",
+    "hostname",
+    "l4_protocol",
+    "mcp_server_id",
+    "overrides",
+    "port_range",
+    "type",
+    "uri",
+    "vnet_id",
+    "worker_id"
+   ],
+   "result.destinations.overrides": [
+    "behavior",
+    "path_pattern"
+   ],
+   "result.footer_links": [
+    "name",
+    "url"
+   ],
+   "result.landing_page_design": [
+    "button_color",
+    "button_text_color",
+    "image_url",
+    "message",
+    "title"
+   ],
+   "result.mfa_config": [
+    "allowed_authenticators",
+    "mfa_disabled",
+    "session_duration"
+   ],
+   "result.policies": [
+    "approval_groups",
+    "approval_required",
+    "connection_rules",
+    "created_at",
+    "decision",
+    "exclude",
+    "id",
+    "include",
+    "isolation_required",
+    "mfa_config",
+    "name",
+    "precedence",
+    "purpose_justification_prompt",
+    "purpose_justification_required",
+    "require",
+    "session_duration",
+    "updated_at"
+   ],
+   "result.policies.approval_groups": [
+    "approvals_needed",
+    "email_addresses",
+    "email_list_uuid"
+   ],
+   "result.policies.connection_rules": [
+    "ssh"
+   ],
+   "result.policies.connection_rules.ssh": [
+    "allow_email_alias",
+    "usernames"
+   ],
+   "result.policies.exclude": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token"
+   ],
+   "result.policies.exclude.any_valid_service_token": [],
+   "result.policies.exclude.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "result.policies.exclude.auth_method": [
+    "auth_method"
+   ],
+   "result.policies.exclude.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "result.policies.exclude.certificate": [],
+   "result.policies.exclude.common_name": [
+    "common_name"
+   ],
+   "result.policies.exclude.device_posture": [
+    "integration_uid"
+   ],
+   "result.policies.exclude.email": [
+    "email"
+   ],
+   "result.policies.exclude.email_domain": [
+    "domain"
+   ],
+   "result.policies.exclude.email_list": [
+    "id"
+   ],
+   "result.policies.exclude.everyone": [],
+   "result.policies.exclude.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "result.policies.exclude.geo": [
+    "country_code"
+   ],
+   "result.policies.exclude.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "result.policies.exclude.group": [
+    "id"
+   ],
+   "result.policies.exclude.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "result.policies.exclude.ip": [
+    "ip"
+   ],
+   "result.policies.exclude.ip_list": [
+    "id"
+   ],
+   "result.policies.exclude.linked_app_token": [
+    "app_uid"
+   ],
+   "result.policies.exclude.login_method": [
+    "id"
+   ],
+   "result.policies.exclude.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "result.policies.exclude.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "result.policies.exclude.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "result.policies.exclude.service_token": [
+    "token_id"
+   ],
+   "result.policies.include": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token"
+   ],
+   "result.policies.include.any_valid_service_token": [],
+   "result.policies.include.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "result.policies.include.auth_method": [
+    "auth_method"
+   ],
+   "result.policies.include.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "result.policies.include.certificate": [],
+   "result.policies.include.common_name": [
+    "common_name"
+   ],
+   "result.policies.include.device_posture": [
+    "integration_uid"
+   ],
+   "result.policies.include.email": [
+    "email"
+   ],
+   "result.policies.include.email_domain": [
+    "domain"
+   ],
+   "result.policies.include.email_list": [
+    "id"
+   ],
+   "result.policies.include.everyone": [],
+   "result.policies.include.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "result.policies.include.geo": [
+    "country_code"
+   ],
+   "result.policies.include.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "result.policies.include.group": [
+    "id"
+   ],
+   "result.policies.include.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "result.policies.include.ip": [
+    "ip"
+   ],
+   "result.policies.include.ip_list": [
+    "id"
+   ],
+   "result.policies.include.linked_app_token": [
+    "app_uid"
+   ],
+   "result.policies.include.login_method": [
+    "id"
+   ],
+   "result.policies.include.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "result.policies.include.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "result.policies.include.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "result.policies.include.service_token": [
+    "token_id"
+   ],
+   "result.policies.mfa_config": [
+    "allowed_authenticators",
+    "mfa_disabled",
+    "session_duration"
+   ],
+   "result.policies.require": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token"
+   ],
+   "result.policies.require.any_valid_service_token": [],
+   "result.policies.require.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "result.policies.require.auth_method": [
+    "auth_method"
+   ],
+   "result.policies.require.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "result.policies.require.certificate": [],
+   "result.policies.require.common_name": [
+    "common_name"
+   ],
+   "result.policies.require.device_posture": [
+    "integration_uid"
+   ],
+   "result.policies.require.email": [
+    "email"
+   ],
+   "result.policies.require.email_domain": [
+    "domain"
+   ],
+   "result.policies.require.email_list": [
+    "id"
+   ],
+   "result.policies.require.everyone": [],
+   "result.policies.require.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "result.policies.require.geo": [
+    "country_code"
+   ],
+   "result.policies.require.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "result.policies.require.group": [
+    "id"
+   ],
+   "result.policies.require.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "result.policies.require.ip": [
+    "ip"
+   ],
+   "result.policies.require.ip_list": [
+    "id"
+   ],
+   "result.policies.require.linked_app_token": [
+    "app_uid"
+   ],
+   "result.policies.require.login_method": [
+    "id"
+   ],
+   "result.policies.require.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "result.policies.require.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "result.policies.require.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "result.policies.require.service_token": [
+    "token_id"
+   ],
+   "result.saas_app": [
+    "access_token_lifetime",
+    "allow_pkce_without_client_secret",
+    "app_launcher_url",
+    "auth_type",
+    "client_id",
+    "client_secret",
+    "consumer_service_url",
+    "custom_attributes",
+    "custom_claims",
+    "default_relay_state",
+    "grant_types",
+    "group_filter_regex",
+    "hybrid_and_implicit_options",
+    "idp_entity_id",
+    "name_id_format",
+    "name_id_transform_jsonata",
+    "public_key",
+    "redirect_uris",
+    "refresh_token_options",
+    "saml_attribute_transform_jsonata",
+    "scopes",
+    "sp_entity_id",
+    "sso_endpoint"
+   ],
+   "result.saas_app.custom_attributes": [
+    "friendly_name",
+    "name",
+    "name_format",
+    "required",
+    "source"
+   ],
+   "result.saas_app.custom_attributes.source": [
+    "name",
+    "name_by_idp"
+   ],
+   "result.saas_app.custom_attributes.source.name_by_idp": [
+    "idp_id",
+    "source_name"
+   ],
+   "result.saas_app.custom_claims": [
+    "name",
+    "required",
+    "scope",
+    "source"
+   ],
+   "result.saas_app.custom_claims.source": [
+    "name",
+    "name_by_idp"
+   ],
+   "result.saas_app.hybrid_and_implicit_options": [
+    "return_access_token_from_authorization_endpoint",
+    "return_id_token_from_authorization_endpoint"
+   ],
+   "result.saas_app.refresh_token_options": [
+    "lifetime"
+   ],
+   "result.scim_config": [
+    "authentication",
+    "deactivate_on_delete",
+    "enabled",
+    "idp_uid",
+    "mappings",
+    "remote_uri"
+   ],
+   "result.scim_config.authentication": [
+    "authorization_url",
+    "client_id",
+    "client_secret",
+    "password",
+    "scheme",
+    "scopes",
+    "token",
+    "token_url",
+    "user"
+   ],
+   "result.scim_config.mappings": [
+    "enabled",
+    "filter",
+    "operations",
+    "schema",
+    "strictness",
+    "transform_jsonata"
+   ],
+   "result.scim_config.mappings.operations": [
+    "create",
+    "delete",
+    "update"
+   ],
+   "result.target_criteria": [
+    "exclude",
+    "include",
+    "port",
+    "protocol",
+    "require",
+    "target_attributes"
+   ],
+   "result.target_criteria.exclude": [
+    "tags",
+    "target_attributes"
+   ],
+   "result.target_criteria.exclude.target_attributes": [
+    "hostname"
+   ],
+   "result.target_criteria.include": [
+    "tags",
+    "target_attributes"
+   ],
+   "result.target_criteria.include.target_attributes": [
+    "hostname"
+   ],
+   "result.target_criteria.require": [
+    "tags",
+    "target_attributes"
+   ],
+   "result.target_criteria.require.target_attributes": [
+    "hostname"
+   ]
+  },
+  "cloudflare_zero_trust_access_custom_page": {
+   "": [
+    "account_id",
+    "contract_version",
+    "custom_html",
+    "custom_page_id",
+    "id",
+    "name",
+    "type",
+    "uid"
+   ]
+  },
+  "cloudflare_zero_trust_access_custom_pages": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "contract_version",
+    "id",
+    "name",
+    "type",
+    "uid",
+    "warnings"
+   ],
+   "result.warnings": [
+    "message",
+    "ref",
+    "tier"
+   ]
+  },
+  "cloudflare_zero_trust_access_group": {
+   "": [
+    "account_id",
+    "exclude",
+    "filter",
+    "group_id",
+    "id",
+    "include",
+    "is_default",
+    "name",
+    "require",
+    "zone_id"
+   ],
+   "exclude": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "cloudflare_account_member",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token",
+    "service_token_tag",
+    "user_risk_score"
+   ],
+   "exclude.any_valid_service_token": [],
+   "exclude.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "exclude.auth_method": [
+    "auth_method"
+   ],
+   "exclude.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "exclude.certificate": [],
+   "exclude.cloudflare_account_member": [
+    "account_id"
+   ],
+   "exclude.common_name": [
+    "common_name"
+   ],
+   "exclude.device_posture": [
+    "account_id",
+    "integration_uid"
+   ],
+   "exclude.email": [
+    "email"
+   ],
+   "exclude.email_domain": [
+    "domain"
+   ],
+   "exclude.email_list": [
+    "id"
+   ],
+   "exclude.everyone": [],
+   "exclude.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "exclude.geo": [
+    "country_code"
+   ],
+   "exclude.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "exclude.group": [
+    "id"
+   ],
+   "exclude.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "exclude.ip": [
+    "ip"
+   ],
+   "exclude.ip_list": [
+    "id"
+   ],
+   "exclude.linked_app_token": [
+    "app_uid"
+   ],
+   "exclude.login_method": [
+    "id"
+   ],
+   "exclude.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "exclude.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "exclude.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "exclude.service_token": [
+    "token_id"
+   ],
+   "exclude.service_token_tag": [
+    "key",
+    "value"
+   ],
+   "exclude.user_risk_score": [
+    "user_risk_score"
+   ],
+   "filter": [
+    "name",
+    "search"
+   ],
+   "include": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "cloudflare_account_member",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token",
+    "service_token_tag",
+    "user_risk_score"
+   ],
+   "include.any_valid_service_token": [],
+   "include.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "include.auth_method": [
+    "auth_method"
+   ],
+   "include.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "include.certificate": [],
+   "include.cloudflare_account_member": [
+    "account_id"
+   ],
+   "include.common_name": [
+    "common_name"
+   ],
+   "include.device_posture": [
+    "account_id",
+    "integration_uid"
+   ],
+   "include.email": [
+    "email"
+   ],
+   "include.email_domain": [
+    "domain"
+   ],
+   "include.email_list": [
+    "id"
+   ],
+   "include.everyone": [],
+   "include.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "include.geo": [
+    "country_code"
+   ],
+   "include.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "include.group": [
+    "id"
+   ],
+   "include.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "include.ip": [
+    "ip"
+   ],
+   "include.ip_list": [
+    "id"
+   ],
+   "include.linked_app_token": [
+    "app_uid"
+   ],
+   "include.login_method": [
+    "id"
+   ],
+   "include.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "include.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "include.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "include.service_token": [
+    "token_id"
+   ],
+   "include.service_token_tag": [
+    "key",
+    "value"
+   ],
+   "include.user_risk_score": [
+    "user_risk_score"
+   ],
+   "is_default": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "cloudflare_account_member",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token",
+    "service_token_tag",
+    "user_risk_score"
+   ],
+   "is_default.any_valid_service_token": [],
+   "is_default.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "is_default.auth_method": [
+    "auth_method"
+   ],
+   "is_default.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "is_default.certificate": [],
+   "is_default.cloudflare_account_member": [
+    "account_id"
+   ],
+   "is_default.common_name": [
+    "common_name"
+   ],
+   "is_default.device_posture": [
+    "account_id",
+    "integration_uid"
+   ],
+   "is_default.email": [
+    "email"
+   ],
+   "is_default.email_domain": [
+    "domain"
+   ],
+   "is_default.email_list": [
+    "id"
+   ],
+   "is_default.everyone": [],
+   "is_default.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "is_default.geo": [
+    "country_code"
+   ],
+   "is_default.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "is_default.group": [
+    "id"
+   ],
+   "is_default.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "is_default.ip": [
+    "ip"
+   ],
+   "is_default.ip_list": [
+    "id"
+   ],
+   "is_default.linked_app_token": [
+    "app_uid"
+   ],
+   "is_default.login_method": [
+    "id"
+   ],
+   "is_default.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "is_default.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "is_default.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "is_default.service_token": [
+    "token_id"
+   ],
+   "is_default.service_token_tag": [
+    "key",
+    "value"
+   ],
+   "is_default.user_risk_score": [
+    "user_risk_score"
+   ],
+   "require": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "cloudflare_account_member",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token",
+    "service_token_tag",
+    "user_risk_score"
+   ],
+   "require.any_valid_service_token": [],
+   "require.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "require.auth_method": [
+    "auth_method"
+   ],
+   "require.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "require.certificate": [],
+   "require.cloudflare_account_member": [
+    "account_id"
+   ],
+   "require.common_name": [
+    "common_name"
+   ],
+   "require.device_posture": [
+    "account_id",
+    "integration_uid"
+   ],
+   "require.email": [
+    "email"
+   ],
+   "require.email_domain": [
+    "domain"
+   ],
+   "require.email_list": [
+    "id"
+   ],
+   "require.everyone": [],
+   "require.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "require.geo": [
+    "country_code"
+   ],
+   "require.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "require.group": [
+    "id"
+   ],
+   "require.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "require.ip": [
+    "ip"
+   ],
+   "require.ip_list": [
+    "id"
+   ],
+   "require.linked_app_token": [
+    "app_uid"
+   ],
+   "require.login_method": [
+    "id"
+   ],
+   "require.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "require.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "require.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "require.service_token": [
+    "token_id"
+   ],
+   "require.service_token_tag": [
+    "key",
+    "value"
+   ],
+   "require.user_risk_score": [
+    "user_risk_score"
+   ]
+  },
+  "cloudflare_zero_trust_access_groups": {
+   "": [
+    "account_id",
+    "max_items",
+    "name",
+    "result",
+    "search",
+    "zone_id"
+   ],
+   "result": [
+    "exclude",
+    "id",
+    "include",
+    "is_default",
+    "name",
+    "require"
+   ],
+   "result.exclude": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "cloudflare_account_member",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token",
+    "service_token_tag",
+    "user_risk_score"
+   ],
+   "result.exclude.any_valid_service_token": [],
+   "result.exclude.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "result.exclude.auth_method": [
+    "auth_method"
+   ],
+   "result.exclude.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "result.exclude.certificate": [],
+   "result.exclude.cloudflare_account_member": [
+    "account_id"
+   ],
+   "result.exclude.common_name": [
+    "common_name"
+   ],
+   "result.exclude.device_posture": [
+    "account_id",
+    "integration_uid"
+   ],
+   "result.exclude.email": [
+    "email"
+   ],
+   "result.exclude.email_domain": [
+    "domain"
+   ],
+   "result.exclude.email_list": [
+    "id"
+   ],
+   "result.exclude.everyone": [],
+   "result.exclude.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "result.exclude.geo": [
+    "country_code"
+   ],
+   "result.exclude.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "result.exclude.group": [
+    "id"
+   ],
+   "result.exclude.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "result.exclude.ip": [
+    "ip"
+   ],
+   "result.exclude.ip_list": [
+    "id"
+   ],
+   "result.exclude.linked_app_token": [
+    "app_uid"
+   ],
+   "result.exclude.login_method": [
+    "id"
+   ],
+   "result.exclude.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "result.exclude.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "result.exclude.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "result.exclude.service_token": [
+    "token_id"
+   ],
+   "result.exclude.service_token_tag": [
+    "key",
+    "value"
+   ],
+   "result.exclude.user_risk_score": [
+    "user_risk_score"
+   ],
+   "result.include": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "cloudflare_account_member",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token",
+    "service_token_tag",
+    "user_risk_score"
+   ],
+   "result.include.any_valid_service_token": [],
+   "result.include.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "result.include.auth_method": [
+    "auth_method"
+   ],
+   "result.include.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "result.include.certificate": [],
+   "result.include.cloudflare_account_member": [
+    "account_id"
+   ],
+   "result.include.common_name": [
+    "common_name"
+   ],
+   "result.include.device_posture": [
+    "account_id",
+    "integration_uid"
+   ],
+   "result.include.email": [
+    "email"
+   ],
+   "result.include.email_domain": [
+    "domain"
+   ],
+   "result.include.email_list": [
+    "id"
+   ],
+   "result.include.everyone": [],
+   "result.include.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "result.include.geo": [
+    "country_code"
+   ],
+   "result.include.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "result.include.group": [
+    "id"
+   ],
+   "result.include.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "result.include.ip": [
+    "ip"
+   ],
+   "result.include.ip_list": [
+    "id"
+   ],
+   "result.include.linked_app_token": [
+    "app_uid"
+   ],
+   "result.include.login_method": [
+    "id"
+   ],
+   "result.include.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "result.include.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "result.include.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "result.include.service_token": [
+    "token_id"
+   ],
+   "result.include.service_token_tag": [
+    "key",
+    "value"
+   ],
+   "result.include.user_risk_score": [
+    "user_risk_score"
+   ],
+   "result.is_default": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "cloudflare_account_member",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token",
+    "service_token_tag",
+    "user_risk_score"
+   ],
+   "result.is_default.any_valid_service_token": [],
+   "result.is_default.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "result.is_default.auth_method": [
+    "auth_method"
+   ],
+   "result.is_default.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "result.is_default.certificate": [],
+   "result.is_default.cloudflare_account_member": [
+    "account_id"
+   ],
+   "result.is_default.common_name": [
+    "common_name"
+   ],
+   "result.is_default.device_posture": [
+    "account_id",
+    "integration_uid"
+   ],
+   "result.is_default.email": [
+    "email"
+   ],
+   "result.is_default.email_domain": [
+    "domain"
+   ],
+   "result.is_default.email_list": [
+    "id"
+   ],
+   "result.is_default.everyone": [],
+   "result.is_default.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "result.is_default.geo": [
+    "country_code"
+   ],
+   "result.is_default.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "result.is_default.group": [
+    "id"
+   ],
+   "result.is_default.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "result.is_default.ip": [
+    "ip"
+   ],
+   "result.is_default.ip_list": [
+    "id"
+   ],
+   "result.is_default.linked_app_token": [
+    "app_uid"
+   ],
+   "result.is_default.login_method": [
+    "id"
+   ],
+   "result.is_default.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "result.is_default.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "result.is_default.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "result.is_default.service_token": [
+    "token_id"
+   ],
+   "result.is_default.service_token_tag": [
+    "key",
+    "value"
+   ],
+   "result.is_default.user_risk_score": [
+    "user_risk_score"
+   ],
+   "result.require": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "cloudflare_account_member",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token",
+    "service_token_tag",
+    "user_risk_score"
+   ],
+   "result.require.any_valid_service_token": [],
+   "result.require.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "result.require.auth_method": [
+    "auth_method"
+   ],
+   "result.require.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "result.require.certificate": [],
+   "result.require.cloudflare_account_member": [
+    "account_id"
+   ],
+   "result.require.common_name": [
+    "common_name"
+   ],
+   "result.require.device_posture": [
+    "account_id",
+    "integration_uid"
+   ],
+   "result.require.email": [
+    "email"
+   ],
+   "result.require.email_domain": [
+    "domain"
+   ],
+   "result.require.email_list": [
+    "id"
+   ],
+   "result.require.everyone": [],
+   "result.require.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "result.require.geo": [
+    "country_code"
+   ],
+   "result.require.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "result.require.group": [
+    "id"
+   ],
+   "result.require.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "result.require.ip": [
+    "ip"
+   ],
+   "result.require.ip_list": [
+    "id"
+   ],
+   "result.require.linked_app_token": [
+    "app_uid"
+   ],
+   "result.require.login_method": [
+    "id"
+   ],
+   "result.require.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "result.require.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "result.require.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "result.require.service_token": [
+    "token_id"
+   ],
+   "result.require.service_token_tag": [
+    "key",
+    "value"
+   ],
+   "result.require.user_risk_score": [
+    "user_risk_score"
+   ]
+  },
+  "cloudflare_zero_trust_access_identity_provider": {
+   "": [
+    "account_id",
+    "config",
+    "filter",
+    "id",
+    "identity_provider_id",
+    "name",
+    "read_only",
+    "saml_certificate_set",
+    "saml_certificate_set_id",
+    "scim_config",
+    "type",
+    "zone_id"
+   ],
+   "config": [
+    "apps_domain",
+    "attributes",
+    "auth_url",
+    "authorization_server_id",
+    "centrify_account",
+    "centrify_app_id",
+    "certs_url",
+    "claims",
+    "client_id",
+    "client_secret",
+    "conditional_access_enabled",
+    "directory_id",
+    "email_attribute_name",
+    "email_claim_name",
+    "enable_encryption",
+    "force_authn",
+    "header_attributes",
+    "idp_public_certs",
+    "issuer_url",
+    "login_page_auto_prompt",
+    "max_sso_url_length",
+    "metadata_url",
+    "okta_account",
+    "onelogin_account",
+    "ping_env_id",
+    "pkce_enabled",
+    "prompt",
+    "redirect_url",
+    "restrict_to_account_members",
+    "scopes",
+    "sign_request",
+    "sso_target_url",
+    "support_groups",
+    "token_url",
+    "use_login_hint"
+   ],
+   "config.header_attributes": [
+    "attribute_name",
+    "header_name"
+   ],
+   "filter": [
+    "scim_enabled"
+   ],
+   "saml_certificate_set": [
+    "created_at",
+    "current_certificate",
+    "previous_certificate",
+    "uid",
+    "updated_at"
+   ],
+   "saml_certificate_set.current_certificate": [
+    "is_current",
+    "not_after",
+    "public_certificate",
+    "uid"
+   ],
+   "scim_config": [
+    "enabled",
+    "identity_update_behavior",
+    "scim_base_url",
+    "seat_deprovision",
+    "secret",
+    "user_deprovision"
+   ]
+  },
+  "cloudflare_zero_trust_access_identity_providers": {
+   "": [
+    "account_id",
+    "max_items",
+    "result",
+    "scim_enabled",
+    "zone_id"
+   ],
+   "result": [
+    "config",
+    "id",
+    "name",
+    "read_only",
+    "saml_certificate_set",
+    "saml_certificate_set_id",
+    "scim_config",
+    "type"
+   ],
+   "result.config": [
+    "apps_domain",
+    "attributes",
+    "auth_url",
+    "authorization_server_id",
+    "centrify_account",
+    "centrify_app_id",
+    "certs_url",
+    "claims",
+    "client_id",
+    "client_secret",
+    "conditional_access_enabled",
+    "directory_id",
+    "email_attribute_name",
+    "email_claim_name",
+    "enable_encryption",
+    "force_authn",
+    "header_attributes",
+    "idp_public_certs",
+    "issuer_url",
+    "login_page_auto_prompt",
+    "max_sso_url_length",
+    "metadata_url",
+    "okta_account",
+    "onelogin_account",
+    "ping_env_id",
+    "pkce_enabled",
+    "prompt",
+    "redirect_url",
+    "restrict_to_account_members",
+    "scopes",
+    "sign_request",
+    "sso_target_url",
+    "support_groups",
+    "token_url",
+    "use_login_hint"
+   ],
+   "result.config.header_attributes": [
+    "attribute_name",
+    "header_name"
+   ],
+   "result.saml_certificate_set": [
+    "created_at",
+    "current_certificate",
+    "previous_certificate",
+    "uid",
+    "updated_at"
+   ],
+   "result.saml_certificate_set.current_certificate": [
+    "is_current",
+    "not_after",
+    "public_certificate",
+    "uid"
+   ],
+   "result.scim_config": [
+    "enabled",
+    "identity_update_behavior",
+    "scim_base_url",
+    "seat_deprovision",
+    "secret",
+    "user_deprovision"
+   ]
+  },
+  "cloudflare_zero_trust_access_infrastructure_target": {
+   "": [
+    "account_id",
+    "created_at",
+    "filter",
+    "hostname",
+    "id",
+    "ip",
+    "modified_at",
+    "tags",
+    "target_id"
+   ],
+   "filter": [
+    "created_after",
+    "created_before",
+    "direction",
+    "hostname",
+    "hostname_contains",
+    "ip_like",
+    "ip_v4",
+    "ip_v6",
+    "ips",
+    "ipv4_end",
+    "ipv4_start",
+    "ipv6_end",
+    "ipv6_start",
+    "modified_after",
+    "modified_before",
+    "order",
+    "tag",
+    "target_ids",
+    "virtual_network_id"
+   ],
+   "ip": [
+    "ipv4",
+    "ipv6"
+   ],
+   "ip.ipv4": [
+    "ip_addr",
+    "virtual_network_id"
+   ],
+   "ip.ipv6": [
+    "ip_addr",
+    "virtual_network_id"
+   ]
+  },
+  "cloudflare_zero_trust_access_infrastructure_targets": {
+   "": [
+    "account_id",
+    "created_after",
+    "created_before",
+    "direction",
+    "hostname",
+    "hostname_contains",
+    "ip_like",
+    "ip_v4",
+    "ip_v6",
+    "ips",
+    "ipv4_end",
+    "ipv4_start",
+    "ipv6_end",
+    "ipv6_start",
+    "max_items",
+    "modified_after",
+    "modified_before",
+    "order",
+    "result",
+    "tag",
+    "target_ids",
+    "virtual_network_id"
+   ],
+   "result": [
+    "created_at",
+    "hostname",
+    "id",
+    "ip",
+    "modified_at",
+    "tags"
+   ],
+   "result.ip": [
+    "ipv4",
+    "ipv6"
+   ],
+   "result.ip.ipv4": [
+    "ip_addr",
+    "virtual_network_id"
+   ],
+   "result.ip.ipv6": [
+    "ip_addr",
+    "virtual_network_id"
+   ]
+  },
+  "cloudflare_zero_trust_access_key_configuration": {
+   "": [
+    "account_id",
+    "days_until_next_rotation",
+    "id",
+    "key_rotation_interval_days",
+    "last_key_rotation_at"
+   ]
+  },
+  "cloudflare_zero_trust_access_mtls_certificate": {
+   "": [
+    "account_id",
+    "associated_hostnames",
+    "certificate_id",
+    "expires_on",
+    "fingerprint",
+    "id",
+    "name",
+    "zone_id"
+   ]
+  },
+  "cloudflare_zero_trust_access_mtls_certificates": {
+   "": [
+    "account_id",
+    "max_items",
+    "result",
+    "zone_id"
+   ],
+   "result": [
+    "associated_hostnames",
+    "expires_on",
+    "fingerprint",
+    "id",
+    "name"
+   ]
+  },
+  "cloudflare_zero_trust_access_mtls_hostname_settings": {
+   "": [
+    "account_id",
+    "china_network",
+    "client_certificate_forwarding",
+    "hostname",
+    "zone_id"
+   ]
+  },
+  "cloudflare_zero_trust_access_policies": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "account_id",
+    "app_count",
+    "approval_groups",
+    "approval_required",
+    "connection_rules",
+    "created_at",
+    "decision",
+    "exclude",
+    "id",
+    "include",
+    "isolation_required",
+    "mfa_config",
+    "name",
+    "policy_resolution_account_id",
+    "purpose_justification_prompt",
+    "purpose_justification_required",
+    "require",
+    "reusable",
+    "session_duration",
+    "updated_at"
+   ],
+   "result.approval_groups": [
+    "approvals_needed",
+    "email_addresses",
+    "email_list_uuid"
+   ],
+   "result.connection_rules": [
+    "rdp"
+   ],
+   "result.connection_rules.rdp": [
+    "allowed_clipboard_local_to_remote_formats",
+    "allowed_clipboard_remote_to_local_formats"
+   ],
+   "result.exclude": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "cloudflare_account_member",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token",
+    "service_token_tag",
+    "user_risk_score"
+   ],
+   "result.exclude.any_valid_service_token": [],
+   "result.exclude.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "result.exclude.auth_method": [
+    "auth_method"
+   ],
+   "result.exclude.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "result.exclude.certificate": [],
+   "result.exclude.cloudflare_account_member": [
+    "account_id"
+   ],
+   "result.exclude.common_name": [
+    "common_name"
+   ],
+   "result.exclude.device_posture": [
+    "account_id",
+    "integration_uid"
+   ],
+   "result.exclude.email": [
+    "email"
+   ],
+   "result.exclude.email_domain": [
+    "domain"
+   ],
+   "result.exclude.email_list": [
+    "id"
+   ],
+   "result.exclude.everyone": [],
+   "result.exclude.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "result.exclude.geo": [
+    "country_code"
+   ],
+   "result.exclude.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "result.exclude.group": [
+    "id"
+   ],
+   "result.exclude.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "result.exclude.ip": [
+    "ip"
+   ],
+   "result.exclude.ip_list": [
+    "id"
+   ],
+   "result.exclude.linked_app_token": [
+    "app_uid"
+   ],
+   "result.exclude.login_method": [
+    "id"
+   ],
+   "result.exclude.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "result.exclude.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "result.exclude.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "result.exclude.service_token": [
+    "token_id"
+   ],
+   "result.exclude.service_token_tag": [
+    "key",
+    "value"
+   ],
+   "result.exclude.user_risk_score": [
+    "user_risk_score"
+   ],
+   "result.include": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "cloudflare_account_member",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token",
+    "service_token_tag",
+    "user_risk_score"
+   ],
+   "result.include.any_valid_service_token": [],
+   "result.include.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "result.include.auth_method": [
+    "auth_method"
+   ],
+   "result.include.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "result.include.certificate": [],
+   "result.include.cloudflare_account_member": [
+    "account_id"
+   ],
+   "result.include.common_name": [
+    "common_name"
+   ],
+   "result.include.device_posture": [
+    "account_id",
+    "integration_uid"
+   ],
+   "result.include.email": [
+    "email"
+   ],
+   "result.include.email_domain": [
+    "domain"
+   ],
+   "result.include.email_list": [
+    "id"
+   ],
+   "result.include.everyone": [],
+   "result.include.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "result.include.geo": [
+    "country_code"
+   ],
+   "result.include.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "result.include.group": [
+    "id"
+   ],
+   "result.include.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "result.include.ip": [
+    "ip"
+   ],
+   "result.include.ip_list": [
+    "id"
+   ],
+   "result.include.linked_app_token": [
+    "app_uid"
+   ],
+   "result.include.login_method": [
+    "id"
+   ],
+   "result.include.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "result.include.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "result.include.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "result.include.service_token": [
+    "token_id"
+   ],
+   "result.include.service_token_tag": [
+    "key",
+    "value"
+   ],
+   "result.include.user_risk_score": [
+    "user_risk_score"
+   ],
+   "result.mfa_config": [
+    "allowed_authenticators",
+    "mfa_disabled",
+    "session_duration"
+   ],
+   "result.require": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "cloudflare_account_member",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token",
+    "service_token_tag",
+    "user_risk_score"
+   ],
+   "result.require.any_valid_service_token": [],
+   "result.require.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "result.require.auth_method": [
+    "auth_method"
+   ],
+   "result.require.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "result.require.certificate": [],
+   "result.require.cloudflare_account_member": [
+    "account_id"
+   ],
+   "result.require.common_name": [
+    "common_name"
+   ],
+   "result.require.device_posture": [
+    "account_id",
+    "integration_uid"
+   ],
+   "result.require.email": [
+    "email"
+   ],
+   "result.require.email_domain": [
+    "domain"
+   ],
+   "result.require.email_list": [
+    "id"
+   ],
+   "result.require.everyone": [],
+   "result.require.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "result.require.geo": [
+    "country_code"
+   ],
+   "result.require.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "result.require.group": [
+    "id"
+   ],
+   "result.require.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "result.require.ip": [
+    "ip"
+   ],
+   "result.require.ip_list": [
+    "id"
+   ],
+   "result.require.linked_app_token": [
+    "app_uid"
+   ],
+   "result.require.login_method": [
+    "id"
+   ],
+   "result.require.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "result.require.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "result.require.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "result.require.service_token": [
+    "token_id"
+   ],
+   "result.require.service_token_tag": [
+    "key",
+    "value"
+   ],
+   "result.require.user_risk_score": [
+    "user_risk_score"
+   ]
+  },
+  "cloudflare_zero_trust_access_policy": {
+   "": [
+    "account_id",
+    "app_count",
+    "approval_groups",
+    "approval_required",
+    "connection_rules",
+    "created_at",
+    "decision",
+    "exclude",
+    "id",
+    "include",
+    "isolation_required",
+    "mfa_config",
+    "name",
+    "policy_id",
+    "policy_resolution_account_id",
+    "purpose_justification_prompt",
+    "purpose_justification_required",
+    "require",
+    "reusable",
+    "session_duration",
+    "updated_at"
+   ],
+   "approval_groups": [
+    "approvals_needed",
+    "email_addresses",
+    "email_list_uuid"
+   ],
+   "connection_rules": [
+    "rdp"
+   ],
+   "connection_rules.rdp": [
+    "allowed_clipboard_local_to_remote_formats",
+    "allowed_clipboard_remote_to_local_formats"
+   ],
+   "exclude": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "cloudflare_account_member",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token",
+    "service_token_tag",
+    "user_risk_score"
+   ],
+   "exclude.any_valid_service_token": [],
+   "exclude.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "exclude.auth_method": [
+    "auth_method"
+   ],
+   "exclude.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "exclude.certificate": [],
+   "exclude.cloudflare_account_member": [
+    "account_id"
+   ],
+   "exclude.common_name": [
+    "common_name"
+   ],
+   "exclude.device_posture": [
+    "account_id",
+    "integration_uid"
+   ],
+   "exclude.email": [
+    "email"
+   ],
+   "exclude.email_domain": [
+    "domain"
+   ],
+   "exclude.email_list": [
+    "id"
+   ],
+   "exclude.everyone": [],
+   "exclude.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "exclude.geo": [
+    "country_code"
+   ],
+   "exclude.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "exclude.group": [
+    "id"
+   ],
+   "exclude.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "exclude.ip": [
+    "ip"
+   ],
+   "exclude.ip_list": [
+    "id"
+   ],
+   "exclude.linked_app_token": [
+    "app_uid"
+   ],
+   "exclude.login_method": [
+    "id"
+   ],
+   "exclude.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "exclude.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "exclude.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "exclude.service_token": [
+    "token_id"
+   ],
+   "exclude.service_token_tag": [
+    "key",
+    "value"
+   ],
+   "exclude.user_risk_score": [
+    "user_risk_score"
+   ],
+   "include": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "cloudflare_account_member",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token",
+    "service_token_tag",
+    "user_risk_score"
+   ],
+   "include.any_valid_service_token": [],
+   "include.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "include.auth_method": [
+    "auth_method"
+   ],
+   "include.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "include.certificate": [],
+   "include.cloudflare_account_member": [
+    "account_id"
+   ],
+   "include.common_name": [
+    "common_name"
+   ],
+   "include.device_posture": [
+    "account_id",
+    "integration_uid"
+   ],
+   "include.email": [
+    "email"
+   ],
+   "include.email_domain": [
+    "domain"
+   ],
+   "include.email_list": [
+    "id"
+   ],
+   "include.everyone": [],
+   "include.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "include.geo": [
+    "country_code"
+   ],
+   "include.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "include.group": [
+    "id"
+   ],
+   "include.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "include.ip": [
+    "ip"
+   ],
+   "include.ip_list": [
+    "id"
+   ],
+   "include.linked_app_token": [
+    "app_uid"
+   ],
+   "include.login_method": [
+    "id"
+   ],
+   "include.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "include.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "include.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "include.service_token": [
+    "token_id"
+   ],
+   "include.service_token_tag": [
+    "key",
+    "value"
+   ],
+   "include.user_risk_score": [
+    "user_risk_score"
+   ],
+   "mfa_config": [
+    "allowed_authenticators",
+    "mfa_disabled",
+    "session_duration"
+   ],
+   "require": [
+    "any_valid_service_token",
+    "auth_context",
+    "auth_method",
+    "azure_ad",
+    "certificate",
+    "cloudflare_account_member",
+    "common_name",
+    "device_posture",
+    "email",
+    "email_domain",
+    "email_list",
+    "everyone",
+    "external_evaluation",
+    "geo",
+    "github_organization",
+    "group",
+    "gsuite",
+    "ip",
+    "ip_list",
+    "linked_app_token",
+    "login_method",
+    "oidc",
+    "okta",
+    "saml",
+    "service_token",
+    "service_token_tag",
+    "user_risk_score"
+   ],
+   "require.any_valid_service_token": [],
+   "require.auth_context": [
+    "ac_id",
+    "id",
+    "identity_provider_id"
+   ],
+   "require.auth_method": [
+    "auth_method"
+   ],
+   "require.azure_ad": [
+    "id",
+    "identity_provider_id"
+   ],
+   "require.certificate": [],
+   "require.cloudflare_account_member": [
+    "account_id"
+   ],
+   "require.common_name": [
+    "common_name"
+   ],
+   "require.device_posture": [
+    "account_id",
+    "integration_uid"
+   ],
+   "require.email": [
+    "email"
+   ],
+   "require.email_domain": [
+    "domain"
+   ],
+   "require.email_list": [
+    "id"
+   ],
+   "require.everyone": [],
+   "require.external_evaluation": [
+    "evaluate_url",
+    "keys_url"
+   ],
+   "require.geo": [
+    "country_code"
+   ],
+   "require.github_organization": [
+    "identity_provider_id",
+    "name",
+    "team"
+   ],
+   "require.group": [
+    "id"
+   ],
+   "require.gsuite": [
+    "email",
+    "identity_provider_id"
+   ],
+   "require.ip": [
+    "ip"
+   ],
+   "require.ip_list": [
+    "id"
+   ],
+   "require.linked_app_token": [
+    "app_uid"
+   ],
+   "require.login_method": [
+    "id"
+   ],
+   "require.oidc": [
+    "claim_name",
+    "claim_value",
+    "identity_provider_id"
+   ],
+   "require.okta": [
+    "identity_provider_id",
+    "name"
+   ],
+   "require.saml": [
+    "attribute_name",
+    "attribute_value",
+    "identity_provider_id"
+   ],
+   "require.service_token": [
+    "token_id"
+   ],
+   "require.service_token_tag": [
+    "key",
+    "value"
+   ],
+   "require.user_risk_score": [
+    "user_risk_score"
+   ]
+  },
+  "cloudflare_zero_trust_access_service_token": {
+   "": [
+    "account_id",
+    "client_id",
+    "duration",
+    "enabled",
+    "expires_at",
+    "filter",
+    "id",
+    "leak_report_url",
+    "leak_reported_at",
+    "leak_reporter",
+    "name",
+    "service_token_id",
+    "tags",
+    "zone_id"
+   ],
+   "filter": [
+    "name",
+    "search"
+   ]
+  },
+  "cloudflare_zero_trust_access_service_tokens": {
+   "": [
+    "account_id",
+    "max_items",
+    "name",
+    "result",
+    "search",
+    "zone_id"
+   ],
+   "result": [
+    "client_id",
+    "duration",
+    "enabled",
+    "expires_at",
+    "id",
+    "leak_report_url",
+    "leak_reported_at",
+    "leak_reporter",
+    "name",
+    "tags"
+   ]
+  },
+  "cloudflare_zero_trust_access_short_lived_certificate": {
+   "": [
+    "account_id",
+    "app_id",
+    "aud",
+    "id",
+    "public_key",
+    "zone_id"
+   ]
+  },
+  "cloudflare_zero_trust_access_short_lived_certificates": {
+   "": [
+    "account_id",
+    "max_items",
+    "result",
+    "zone_id"
+   ],
+   "result": [
+    "aud",
+    "id",
+    "public_key"
+   ]
+  },
+  "cloudflare_zero_trust_access_tag": {
+   "": [
+    "account_id",
+    "id",
+    "name",
+    "tag_name"
+   ]
+  },
+  "cloudflare_zero_trust_access_tags": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "id",
+    "name"
+   ]
+  },
+  "cloudflare_zero_trust_casb_finding_type": {
+   "": [
+    "account_id",
+    "applies_to_all_integrations",
+    "asset_class",
+    "asset_vendor",
+    "category",
+    "created_at",
+    "description",
+    "expression",
+    "filter",
+    "finding_type_id",
+    "id",
+    "integration_ids",
+    "match_count",
+    "name",
+    "origin",
+    "quarantined",
+    "severity",
+    "updated_at",
+    "vendor",
+    "version"
+   ],
+   "category": [
+    "observation",
+    "product",
+    "type"
+   ],
+   "filter": [
+    "direction",
+    "max_updated_at",
+    "min_updated_at",
+    "order",
+    "origins",
+    "quarantined",
+    "search",
+    "severities",
+    "types",
+    "vendors"
+   ]
+  },
+  "cloudflare_zero_trust_casb_finding_types": {
+   "": [
+    "account_id",
+    "direction",
+    "max_items",
+    "max_updated_at",
+    "min_updated_at",
+    "order",
+    "origins",
+    "quarantined",
+    "result",
+    "search",
+    "severities",
+    "types",
+    "vendors"
+   ],
+   "result": [
+    "applies_to_all_integrations",
+    "asset_class",
+    "asset_vendor",
+    "category",
+    "created_at",
+    "description",
+    "expression",
+    "id",
+    "integration_ids",
+    "match_count",
+    "name",
+    "origin",
+    "quarantined",
+    "severity",
+    "updated_at",
+    "vendor",
+    "version"
+   ],
+   "result.category": [
+    "observation",
+    "product",
+    "type"
+   ]
+  },
+  "cloudflare_zero_trust_casb_integration": {
+   "": [
+    "account_id",
+    "application",
+    "auth_method",
+    "authorization_link",
+    "created",
+    "credentials_expiry",
+    "dlp_profiles",
+    "filter",
+    "health_details",
+    "id",
+    "is_paused",
+    "last_hydrated",
+    "name",
+    "status",
+    "updated",
+    "use_cases"
+   ],
+   "authorization_link": [
+    "components",
+    "link"
+   ],
+   "filter": [
+    "application",
+    "direction",
+    "dlp_enabled",
+    "order",
+    "page",
+    "page_size",
+    "search",
+    "status",
+    "use_cases"
+   ]
+  },
+  "cloudflare_zero_trust_casb_integrations": {
+   "": [
+    "account_id",
+    "application",
+    "direction",
+    "dlp_enabled",
+    "max_items",
+    "order",
+    "page",
+    "page_size",
+    "result",
+    "search",
+    "status",
+    "use_cases"
+   ],
+   "result": [
+    "application",
+    "created",
+    "id",
+    "is_paused",
+    "name",
+    "status",
+    "updated"
+   ]
+  },
+  "cloudflare_zero_trust_casb_policies": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "actions",
+    "applies_to_all_integrations",
+    "created_at",
+    "description",
+    "disabled_at",
+    "display_name",
+    "enabled",
+    "finding_type_id",
+    "id",
+    "integration_ids",
+    "last_triggered_at",
+    "updated_at"
+   ],
+   "result.actions": [
+    "remediation_types",
+    "webhook_configs"
+   ],
+   "result.actions.remediation_types": [
+    "display_name",
+    "remediation_type",
+    "remediation_type_id"
+   ],
+   "result.actions.webhook_configs": [
+    "display_name",
+    "webhook_config_id"
+   ]
+  },
+  "cloudflare_zero_trust_casb_policy": {
+   "": [
+    "account_id",
+    "actions",
+    "applies_to_all_integrations",
+    "created_at",
+    "description",
+    "disabled_at",
+    "display_name",
+    "enabled",
+    "finding_type_id",
+    "id",
+    "integration_ids",
+    "last_triggered_at",
+    "policy_id",
+    "updated_at"
+   ],
+   "actions": [
+    "remediation_types",
+    "webhook_configs"
+   ],
+   "actions.remediation_types": [
+    "display_name",
+    "remediation_type",
+    "remediation_type_id"
+   ],
+   "actions.webhook_configs": [
+    "display_name",
+    "webhook_config_id"
+   ]
+  },
+  "cloudflare_zero_trust_casb_webhook": {
+   "": [
+    "account_id",
+    "authentication_type",
+    "created_at",
+    "destination_url",
+    "headers",
+    "id",
+    "label",
+    "status",
+    "updated_at",
+    "version",
+    "webhook_id"
+   ],
+   "headers": [
+    "key",
+    "value"
+   ]
+  },
+  "cloudflare_zero_trust_casb_webhooks": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "authentication_type",
+    "created_at",
+    "destination_url",
+    "headers",
+    "id",
+    "label",
+    "status",
+    "updated_at",
+    "version"
+   ],
+   "result.headers": [
+    "key",
+    "value"
+   ]
+  },
+  "cloudflare_zero_trust_connectivity_settings": {
+   "": [
+    "account_id",
+    "icmp_proxy_enabled",
+    "id",
+    "offramp_warp_enabled"
+   ]
+  },
+  "cloudflare_zero_trust_cws_basic_auth_credential": {
+   "": [
+    "account_id",
+    "created_at",
+    "credential_id",
+    "filter",
+    "id",
+    "updated_at",
+    "username"
+   ],
+   "filter": [
+    "deployment_id",
+    "direction",
+    "order",
+    "username"
+   ]
+  },
+  "cloudflare_zero_trust_cws_basic_auth_credentials": {
+   "": [
+    "account_id",
+    "deployment_id",
+    "direction",
+    "max_items",
+    "order",
+    "result",
+    "username"
+   ],
+   "result": [
+    "created_at",
+    "id",
+    "updated_at",
+    "username"
+   ]
+  },
+  "cloudflare_zero_trust_cws_basic_auth_secret": {
+   "": [
+    "account_id",
+    "created_at",
+    "credential_id",
+    "expires_at",
+    "filter",
+    "id",
+    "secret_id"
+   ],
+   "filter": [
+    "direction",
+    "order"
+   ]
+  },
+  "cloudflare_zero_trust_cws_basic_auth_secrets": {
+   "": [
+    "account_id",
+    "credential_id",
+    "direction",
+    "max_items",
+    "order",
+    "result"
+   ],
+   "result": [
+    "created_at",
+    "expires_at",
+    "id"
+   ]
+  },
+  "cloudflare_zero_trust_cws_deployment": {
+   "": [
+    "account_id",
+    "basic_auth_credential_ids",
+    "created_at",
+    "default_mode",
+    "deployment_id",
+    "description",
+    "domain_acl_id",
+    "filter",
+    "id",
+    "name",
+    "on_error_action",
+    "policy_set_ids",
+    "rego_raise_error",
+    "tags",
+    "updated_at"
+   ],
+   "filter": [
+    "direction",
+    "name",
+    "order"
+   ]
+  },
+  "cloudflare_zero_trust_cws_deployments": {
+   "": [
+    "account_id",
+    "direction",
+    "max_items",
+    "name",
+    "order",
+    "result"
+   ],
+   "result": [
+    "basic_auth_credential_ids",
+    "created_at",
+    "default_mode",
+    "description",
+    "domain_acl_id",
+    "id",
+    "name",
+    "on_error_action",
+    "policy_set_ids",
+    "rego_raise_error",
+    "tags",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_cws_domain_acl": {
+   "": [
+    "account_id",
+    "created_at",
+    "default_action",
+    "domain_acl_id",
+    "entries",
+    "filter",
+    "id",
+    "name",
+    "updated_at"
+   ],
+   "entries": [
+    "action",
+    "domain"
+   ],
+   "filter": [
+    "deployment_id",
+    "direction",
+    "name",
+    "order"
+   ]
+  },
+  "cloudflare_zero_trust_cws_domain_acls": {
+   "": [
+    "account_id",
+    "deployment_id",
+    "direction",
+    "max_items",
+    "name",
+    "order",
+    "result"
+   ],
+   "result": [
+    "created_at",
+    "default_action",
+    "entries",
+    "id",
+    "name",
+    "updated_at"
+   ],
+   "result.entries": [
+    "action",
+    "domain"
+   ]
+  },
+  "cloudflare_zero_trust_cws_policies": {
+   "": [
+    "account_id",
+    "direction",
+    "max_items",
+    "name",
+    "order",
+    "package_path",
+    "policy_set_id",
+    "result"
+   ],
+   "result": [
+    "created_at",
+    "description",
+    "entrypoint",
+    "filter",
+    "id",
+    "name",
+    "package_path",
+    "rego_source",
+    "tags",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_cws_policy": {
+   "": [
+    "account_id",
+    "created_at",
+    "description",
+    "entrypoint",
+    "filter",
+    "find_one_by",
+    "id",
+    "name",
+    "package_path",
+    "policy_id",
+    "rego_source",
+    "tags",
+    "updated_at"
+   ],
+   "find_one_by": [
+    "direction",
+    "name",
+    "order",
+    "package_path",
+    "policy_set_id"
+   ]
+  },
+  "cloudflare_zero_trust_cws_policy_set": {
+   "": [
+    "account_id",
+    "created_at",
+    "description",
+    "exclude_workload_ids",
+    "filter",
+    "id",
+    "include_workload_ids",
+    "name",
+    "policies",
+    "policy_set_id",
+    "tags",
+    "updated_at"
+   ],
+   "filter": [
+    "deployment_id",
+    "direction",
+    "name",
+    "order"
+   ],
+   "policies": [
+    "enforce",
+    "policy_id"
+   ]
+  },
+  "cloudflare_zero_trust_cws_policy_sets": {
+   "": [
+    "account_id",
+    "deployment_id",
+    "direction",
+    "max_items",
+    "name",
+    "order",
+    "result"
+   ],
+   "result": [
+    "created_at",
+    "description",
+    "exclude_workload_ids",
+    "id",
+    "include_workload_ids",
+    "name",
+    "policies",
+    "tags",
+    "updated_at"
+   ],
+   "result.policies": [
+    "enforce",
+    "policy_id"
+   ]
+  },
+  "cloudflare_zero_trust_cws_rego_metadata": {
+   "": [
+    "account_id",
+    "created_at",
+    "data",
+    "filter",
+    "id",
+    "import_path",
+    "name",
+    "rego_metadata_id",
+    "updated_at"
+   ],
+   "filter": [
+    "direction",
+    "import_path",
+    "name",
+    "order"
+   ]
+  },
+  "cloudflare_zero_trust_cws_rego_metadata_list": {
+   "": [
+    "account_id",
+    "direction",
+    "import_path",
+    "max_items",
+    "name",
+    "order",
+    "result"
+   ],
+   "result": [
+    "created_at",
+    "data",
+    "id",
+    "import_path",
+    "name",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_cws_rego_module": {
+   "": [
+    "account_id",
+    "created_at",
+    "filter",
+    "id",
+    "name",
+    "package_path",
+    "rego_module_id",
+    "rego_source",
+    "updated_at"
+   ],
+   "filter": [
+    "direction",
+    "name",
+    "order",
+    "package_path"
+   ]
+  },
+  "cloudflare_zero_trust_cws_rego_modules": {
+   "": [
+    "account_id",
+    "direction",
+    "max_items",
+    "name",
+    "order",
+    "package_path",
+    "result"
+   ],
+   "result": [
+    "created_at",
+    "id",
+    "name",
+    "package_path",
+    "rego_source",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_cws_tenant_structure": {
+   "": [
+    "account_id",
+    "application",
+    "created_at",
+    "filter",
+    "id",
+    "import_path",
+    "name",
+    "structure_id",
+    "updated_at"
+   ],
+   "filter": [
+    "direction",
+    "import_path",
+    "name",
+    "order"
+   ]
+  },
+  "cloudflare_zero_trust_cws_tenant_structure_node": {
+   "": [
+    "account_id",
+    "created_at",
+    "filter",
+    "id",
+    "name",
+    "native_id",
+    "node_id",
+    "node_kind",
+    "parent",
+    "structure_id",
+    "updated_at"
+   ],
+   "filter": [
+    "direction",
+    "name",
+    "native_id",
+    "node_kind",
+    "order",
+    "parent"
+   ]
+  },
+  "cloudflare_zero_trust_cws_tenant_structure_nodes": {
+   "": [
+    "account_id",
+    "direction",
+    "max_items",
+    "name",
+    "native_id",
+    "node_kind",
+    "order",
+    "parent",
+    "result",
+    "structure_id"
+   ],
+   "result": [
+    "created_at",
+    "id",
+    "name",
+    "native_id",
+    "node_kind",
+    "parent",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_cws_tenant_structures": {
+   "": [
+    "account_id",
+    "direction",
+    "import_path",
+    "max_items",
+    "name",
+    "order",
+    "result"
+   ],
+   "result": [
+    "application",
+    "created_at",
+    "id",
+    "import_path",
+    "name",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_cws_workload": {
+   "": [
+    "account_id",
+    "created_at",
+    "description",
+    "filter",
+    "find_one_by",
+    "id",
+    "name",
+    "tags",
+    "updated_at",
+    "workload_id"
+   ],
+   "find_one_by": [
+    "direction",
+    "name",
+    "order",
+    "policy_set_id"
+   ]
+  },
+  "cloudflare_zero_trust_cws_workloads": {
+   "": [
+    "account_id",
+    "direction",
+    "max_items",
+    "name",
+    "order",
+    "policy_set_id",
+    "result"
+   ],
+   "result": [
+    "created_at",
+    "description",
+    "filter",
+    "id",
+    "name",
+    "tags",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_device_custom_profile": {
+   "": [
+    "account_id",
+    "allow_mode_switch",
+    "allow_updates",
+    "allowed_to_leave",
+    "auto_connect",
+    "browser_extension_config",
+    "captive_portal",
+    "default",
+    "description",
+    "disable_auto_fallback",
+    "dns_search_suffixes",
+    "enable_device_credential_authentication",
+    "enable_netbt",
+    "enabled",
+    "exclude",
+    "exclude_office_ips",
+    "fallback_domains",
+    "filter",
+    "gateway_unique_id",
+    "id",
+    "include",
+    "lan_allow_minutes",
+    "lan_allow_subnet_size",
+    "match",
+    "name",
+    "policy_id",
+    "precedence",
+    "profile_type",
+    "register_interface_ip_with_dns",
+    "sccm_vpn_boundary_support",
+    "service_mode_v2",
+    "support_url",
+    "switch_locked",
+    "target_tests",
+    "tunnel_protocol",
+    "uninstall_protection",
+    "virtual_networks"
+   ],
+   "browser_extension_config": [
+    "proxy_control",
+    "proxy_enabled"
+   ],
+   "dns_search_suffixes": [
+    "description",
+    "suffix"
+   ],
+   "exclude": [
+    "address",
+    "description",
+    "host"
+   ],
+   "fallback_domains": [
+    "description",
+    "dns_server",
+    "suffix"
+   ],
+   "filter": [
+    "profile_type"
+   ],
+   "include": [
+    "address",
+    "description",
+    "host"
+   ],
+   "service_mode_v2": [
+    "mode",
+    "port"
+   ],
+   "target_tests": [
+    "id",
+    "name"
+   ],
+   "virtual_networks": [
+    "allowed",
+    "default"
+   ]
+  },
+  "cloudflare_zero_trust_device_custom_profile_local_domain_fallback": {
+   "": [
+    "account_id",
+    "description",
+    "dns_server",
+    "id",
+    "policy_id",
+    "suffix"
+   ]
+  },
+  "cloudflare_zero_trust_device_custom_profiles": {
+   "": [
+    "account_id",
+    "max_items",
+    "profile_type",
+    "result"
+   ],
+   "result": [
+    "allow_mode_switch",
+    "allow_updates",
+    "allowed_to_leave",
+    "auto_connect",
+    "browser_extension_config",
+    "captive_portal",
+    "default",
+    "description",
+    "disable_auto_fallback",
+    "dns_search_suffixes",
+    "enable_device_credential_authentication",
+    "enable_netbt",
+    "enabled",
+    "exclude",
+    "exclude_office_ips",
+    "fallback_domains",
+    "gateway_unique_id",
+    "id",
+    "include",
+    "lan_allow_minutes",
+    "lan_allow_subnet_size",
+    "match",
+    "name",
+    "policy_id",
+    "precedence",
+    "profile_type",
+    "register_interface_ip_with_dns",
+    "sccm_vpn_boundary_support",
+    "service_mode_v2",
+    "support_url",
+    "switch_locked",
+    "target_tests",
+    "tunnel_protocol",
+    "uninstall_protection",
+    "virtual_networks"
+   ],
+   "result.browser_extension_config": [
+    "proxy_control",
+    "proxy_enabled"
+   ],
+   "result.dns_search_suffixes": [
+    "description",
+    "suffix"
+   ],
+   "result.exclude": [
+    "address",
+    "description",
+    "host"
+   ],
+   "result.fallback_domains": [
+    "description",
+    "dns_server",
+    "suffix"
+   ],
+   "result.include": [
+    "address",
+    "description",
+    "host"
+   ],
+   "result.service_mode_v2": [
+    "mode",
+    "port"
+   ],
+   "result.target_tests": [
+    "id",
+    "name"
+   ],
+   "result.virtual_networks": [
+    "allowed",
+    "default"
+   ]
+  },
+  "cloudflare_zero_trust_device_default_profile": {
+   "": [
+    "account_id",
+    "allow_mode_switch",
+    "allow_updates",
+    "allowed_to_leave",
+    "auto_connect",
+    "captive_portal",
+    "default",
+    "description",
+    "disable_auto_fallback",
+    "dns_search_suffixes",
+    "enable_device_credential_authentication",
+    "enable_netbt",
+    "enabled",
+    "exclude",
+    "exclude_office_ips",
+    "fallback_domains",
+    "gateway_unique_id",
+    "id",
+    "include",
+    "lan_allow_minutes",
+    "lan_allow_subnet_size",
+    "policy_id",
+    "profile_type",
+    "register_interface_ip_with_dns",
+    "sccm_vpn_boundary_support",
+    "service_mode_v2",
+    "support_url",
+    "switch_locked",
+    "tunnel_protocol",
+    "uninstall_protection",
+    "virtual_networks"
+   ],
+   "dns_search_suffixes": [
+    "description",
+    "suffix"
+   ],
+   "exclude": [
+    "address",
+    "description",
+    "host"
+   ],
+   "fallback_domains": [
+    "description",
+    "dns_server",
+    "suffix"
+   ],
+   "include": [
+    "address",
+    "description",
+    "host"
+   ],
+   "service_mode_v2": [
+    "mode",
+    "port"
+   ],
+   "virtual_networks": [
+    "allowed",
+    "default"
+   ]
+  },
+  "cloudflare_zero_trust_device_default_profile_certificates": {
+   "": [
+    "enabled",
+    "zone_id"
+   ]
+  },
+  "cloudflare_zero_trust_device_default_profile_local_domain_fallback": {
+   "": [
+    "account_id",
+    "description",
+    "dns_server",
+    "id",
+    "suffix"
+   ]
+  },
+  "cloudflare_zero_trust_device_deployment_groups": {
+   "": [
+    "account_id",
+    "created_at",
+    "group_id",
+    "id",
+    "name",
+    "policy_ids",
+    "updated_at",
+    "version_config"
+   ],
+   "version_config": [
+    "target_environment",
+    "version"
+   ]
+  },
+  "cloudflare_zero_trust_device_deployment_groups_list": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "created_at",
+    "id",
+    "name",
+    "policy_ids",
+    "updated_at",
+    "version_config"
+   ],
+   "result.version_config": [
+    "target_environment",
+    "version"
+   ]
+  },
+  "cloudflare_zero_trust_device_ip_profile": {
+   "": [
+    "account_id",
+    "created_at",
+    "description",
+    "enabled",
+    "filter",
+    "id",
+    "match",
+    "name",
+    "precedence",
+    "profile_id",
+    "subnet_id",
+    "updated_at"
+   ],
+   "filter": [
+    "per_page"
+   ]
+  },
+  "cloudflare_zero_trust_device_ip_profiles": {
+   "": [
+    "account_id",
+    "max_items",
+    "per_page",
+    "result"
+   ],
+   "result": [
+    "created_at",
+    "description",
+    "enabled",
+    "id",
+    "match",
+    "name",
+    "precedence",
+    "subnet_id",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_device_managed_networks": {
+   "": [
+    "account_id",
+    "config",
+    "id",
+    "name",
+    "network_id",
+    "type"
+   ],
+   "config": [
+    "sha256",
+    "tls_sockaddr"
+   ]
+  },
+  "cloudflare_zero_trust_device_managed_networks_list": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "config",
+    "id",
+    "name",
+    "network_id",
+    "type"
+   ],
+   "result.config": [
+    "sha256",
+    "tls_sockaddr"
+   ]
+  },
+  "cloudflare_zero_trust_device_posture_integration": {
+   "": [
+    "account_id",
+    "config",
+    "id",
+    "integration_id",
+    "interval",
+    "name",
+    "type"
+   ],
+   "config": [
+    "api_url",
+    "auth_url",
+    "client_id"
+   ]
+  },
+  "cloudflare_zero_trust_device_posture_integrations": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "config",
+    "id",
+    "interval",
+    "name",
+    "type"
+   ],
+   "result.config": [
+    "api_url",
+    "auth_url",
+    "client_id"
+   ]
+  },
+  "cloudflare_zero_trust_device_posture_rule": {
+   "": [
+    "account_id",
+    "description",
+    "enabled",
+    "expiration",
+    "id",
+    "input",
+    "match",
+    "name",
+    "rule_id",
+    "schedule",
+    "type"
+   ],
+   "input": [
+    "active_threats",
+    "auth_state",
+    "certificate_id",
+    "check_disks",
+    "check_private_key",
+    "cn",
+    "compliance_status",
+    "connection_id",
+    "count_operator",
+    "domain",
+    "eid_last_seen",
+    "enabled",
+    "exists",
+    "extended_key_usage",
+    "id",
+    "infected",
+    "is_active",
+    "issue_count",
+    "last_seen",
+    "locations",
+    "network_status",
+    "operating_system",
+    "operational_state",
+    "operator",
+    "os",
+    "os_distro_name",
+    "os_distro_revision",
+    "os_version_extra",
+    "overall",
+    "path",
+    "require_all",
+    "risk_level",
+    "score",
+    "score_operator",
+    "sensor_config",
+    "sha256",
+    "state",
+    "subject_alternative_names",
+    "thumbprint",
+    "total_score",
+    "update_window_days",
+    "version",
+    "version_operator"
+   ],
+   "input.locations": [
+    "paths",
+    "trust_stores"
+   ],
+   "match": [
+    "platform"
+   ]
+  },
+  "cloudflare_zero_trust_device_posture_rules": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "description",
+    "enabled",
+    "expiration",
+    "id",
+    "input",
+    "match",
+    "name",
+    "schedule",
+    "type"
+   ],
+   "result.input": [
+    "active_threats",
+    "auth_state",
+    "certificate_id",
+    "check_disks",
+    "check_private_key",
+    "cn",
+    "compliance_status",
+    "connection_id",
+    "count_operator",
+    "domain",
+    "eid_last_seen",
+    "enabled",
+    "exists",
+    "extended_key_usage",
+    "id",
+    "infected",
+    "is_active",
+    "issue_count",
+    "last_seen",
+    "locations",
+    "network_status",
+    "operating_system",
+    "operational_state",
+    "operator",
+    "os",
+    "os_distro_name",
+    "os_distro_revision",
+    "os_version_extra",
+    "overall",
+    "path",
+    "require_all",
+    "risk_level",
+    "score",
+    "score_operator",
+    "sensor_config",
+    "sha256",
+    "state",
+    "subject_alternative_names",
+    "thumbprint",
+    "total_score",
+    "update_window_days",
+    "version",
+    "version_operator"
+   ],
+   "result.input.locations": [
+    "paths",
+    "trust_stores"
+   ],
+   "result.match": [
+    "platform"
+   ]
+  },
+  "cloudflare_zero_trust_device_settings": {
+   "": [
+    "account_id",
+    "disable_for_time",
+    "external_emergency_signal_enabled",
+    "external_emergency_signal_fingerprint",
+    "external_emergency_signal_interval",
+    "external_emergency_signal_url",
+    "gateway_proxy_enabled",
+    "gateway_udp_proxy_enabled",
+    "id",
+    "root_certificate_installation_enabled",
+    "use_zt_virtual_ip"
+   ]
+  },
+  "cloudflare_zero_trust_device_subnet": {
+   "": [
+    "account_id",
+    "capacity",
+    "comment",
+    "created_at",
+    "deleted_at",
+    "id",
+    "is_default_network",
+    "name",
+    "network",
+    "subnet_id",
+    "subnet_type"
+   ],
+   "capacity": [
+    "total",
+    "used"
+   ]
+  },
+  "cloudflare_zero_trust_dex_rule": {
+   "": [
+    "account_id",
+    "created_at",
+    "description",
+    "id",
+    "match",
+    "name",
+    "rule_id",
+    "targeted_tests",
+    "updated_at"
+   ],
+   "targeted_tests": [
+    "data",
+    "enabled",
+    "name",
+    "test_id"
+   ],
+   "targeted_tests.data": [
+    "host",
+    "kind",
+    "method"
+   ]
+  },
+  "cloudflare_zero_trust_dex_rules": {
+   "": [
+    "account_id",
+    "max_items",
+    "name",
+    "result",
+    "sort_by",
+    "sort_order"
+   ],
+   "result": [
+    "rules"
+   ],
+   "result.rules": [
+    "created_at",
+    "description",
+    "id",
+    "match",
+    "name",
+    "targeted_tests",
+    "updated_at"
+   ],
+   "result.rules.targeted_tests": [
+    "data",
+    "enabled",
+    "name",
+    "test_id"
+   ],
+   "result.rules.targeted_tests.data": [
+    "host",
+    "kind",
+    "method"
+   ]
+  },
+  "cloudflare_zero_trust_dex_test": {
+   "": [
+    "account_id",
+    "created",
+    "data",
+    "description",
+    "dex_test_id",
+    "enabled",
+    "filter",
+    "id",
+    "interval",
+    "name",
+    "target_policies",
+    "targeted",
+    "test_id",
+    "updated"
+   ],
+   "data": [
+    "host",
+    "kind",
+    "method"
+   ],
+   "filter": [
+    "kind",
+    "test_name"
+   ],
+   "target_policies": [
+    "default",
+    "id",
+    "name"
+   ]
+  },
+  "cloudflare_zero_trust_dex_tests": {
+   "": [
+    "account_id",
+    "kind",
+    "max_items",
+    "result",
+    "test_name"
+   ],
+   "result": [
+    "created",
+    "data",
+    "description",
+    "enabled",
+    "id",
+    "interval",
+    "name",
+    "target_policies",
+    "targeted",
+    "test_id",
+    "updated"
+   ],
+   "result.data": [
+    "host",
+    "kind",
+    "method"
+   ],
+   "result.target_policies": [
+    "default",
+    "id",
+    "name"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_custom_entries": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "case_sensitive",
+    "confidence",
+    "created_at",
+    "deprecated",
+    "description",
+    "enabled",
+    "id",
+    "name",
+    "pattern",
+    "profile_id",
+    "secret",
+    "type",
+    "updated_at",
+    "upload_status",
+    "validator_ids",
+    "variant",
+    "word_list"
+   ],
+   "result.confidence": [
+    "ai_context_available",
+    "available"
+   ],
+   "result.pattern": [
+    "regex",
+    "validation"
+   ],
+   "result.variant": [
+    "description",
+    "topic_type",
+    "type"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_custom_entry": {
+   "": [
+    "account_id",
+    "case_sensitive",
+    "confidence",
+    "created_at",
+    "deprecated",
+    "description",
+    "enabled",
+    "entry_id",
+    "id",
+    "name",
+    "pattern",
+    "profile_id",
+    "profiles",
+    "secret",
+    "type",
+    "updated_at",
+    "upload_status",
+    "validator_ids",
+    "variant",
+    "word_list"
+   ],
+   "confidence": [
+    "ai_context_available",
+    "available"
+   ],
+   "pattern": [
+    "regex",
+    "validation"
+   ],
+   "profiles": [
+    "id",
+    "name"
+   ],
+   "variant": [
+    "description",
+    "topic_type",
+    "type"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_custom_profile": {
+   "": [
+    "account_id",
+    "ai_context_enabled",
+    "allowed_match_count",
+    "confidence_threshold",
+    "context_awareness",
+    "created_at",
+    "data_classes",
+    "data_tags",
+    "description",
+    "entries",
+    "id",
+    "integration_id",
+    "name",
+    "ocr_enabled",
+    "open_access",
+    "profile_id",
+    "sensitivity_levels",
+    "shared_entries",
+    "type",
+    "updated_at"
+   ],
+   "context_awareness": [
+    "enabled",
+    "skip"
+   ],
+   "context_awareness.skip": [
+    "files"
+   ],
+   "entries": [
+    "case_sensitive",
+    "confidence",
+    "created_at",
+    "deprecated",
+    "description",
+    "enabled",
+    "id",
+    "name",
+    "pattern",
+    "profile_id",
+    "secret",
+    "type",
+    "updated_at",
+    "validator_ids",
+    "variant",
+    "word_list"
+   ],
+   "entries.confidence": [
+    "ai_context_available",
+    "available"
+   ],
+   "entries.pattern": [
+    "regex",
+    "validation"
+   ],
+   "entries.variant": [
+    "description",
+    "topic_type",
+    "type"
+   ],
+   "sensitivity_levels": [
+    "group_id",
+    "level_id"
+   ],
+   "shared_entries": [
+    "case_sensitive",
+    "confidence",
+    "created_at",
+    "deprecated",
+    "description",
+    "enabled",
+    "id",
+    "name",
+    "pattern",
+    "profile_id",
+    "secret",
+    "type",
+    "updated_at",
+    "validator_ids",
+    "variant",
+    "word_list"
+   ],
+   "shared_entries.confidence": [
+    "ai_context_available",
+    "available"
+   ],
+   "shared_entries.pattern": [
+    "regex",
+    "validation"
+   ],
+   "shared_entries.variant": [
+    "description",
+    "topic_type",
+    "type"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_custom_prompt_topic": {
+   "": [
+    "account_id",
+    "created_at",
+    "description",
+    "enabled",
+    "entry_id",
+    "id",
+    "name",
+    "profile_id",
+    "topic",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_custom_prompt_topics": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "created_at",
+    "description",
+    "enabled",
+    "id",
+    "name",
+    "profile_id",
+    "topic",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_data_class": {
+   "": [
+    "account_id",
+    "created_at",
+    "data_class_id",
+    "data_tags",
+    "description",
+    "expression",
+    "id",
+    "name",
+    "sensitivity_levels",
+    "updated_at"
+   ],
+   "sensitivity_levels": [
+    "group_id",
+    "level_id"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_data_classes": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "created_at",
+    "data_tags",
+    "description",
+    "expression",
+    "id",
+    "name",
+    "sensitivity_levels",
+    "updated_at"
+   ],
+   "result.sensitivity_levels": [
+    "group_id",
+    "level_id"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_data_tag": {
+   "": [
+    "account_id",
+    "category_id",
+    "created_at",
+    "description",
+    "id",
+    "name",
+    "tag_id",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_data_tag_categories": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "created_at",
+    "description",
+    "id",
+    "name",
+    "tags",
+    "template_id",
+    "updated_at"
+   ],
+   "result.tags": [
+    "created_at",
+    "description",
+    "id",
+    "name",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_data_tag_category": {
+   "": [
+    "account_id",
+    "category_id",
+    "created_at",
+    "description",
+    "id",
+    "name",
+    "tags",
+    "template_id",
+    "updated_at"
+   ],
+   "tags": [
+    "created_at",
+    "description",
+    "id",
+    "name",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_data_tags": {
+   "": [
+    "account_id",
+    "category_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "created_at",
+    "description",
+    "id",
+    "name",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_dataset": {
+   "": [
+    "account_id",
+    "case_sensitive",
+    "columns",
+    "created_at",
+    "dataset_id",
+    "description",
+    "encoding_version",
+    "id",
+    "name",
+    "num_cells",
+    "secret",
+    "status",
+    "updated_at",
+    "uploads"
+   ],
+   "columns": [
+    "entry_id",
+    "header_name",
+    "num_cells",
+    "upload_status"
+   ],
+   "uploads": [
+    "num_cells",
+    "status",
+    "version"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_datasets": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "case_sensitive",
+    "columns",
+    "created_at",
+    "description",
+    "encoding_version",
+    "id",
+    "name",
+    "num_cells",
+    "secret",
+    "status",
+    "updated_at",
+    "uploads"
+   ],
+   "result.columns": [
+    "entry_id",
+    "header_name",
+    "num_cells",
+    "upload_status"
+   ],
+   "result.uploads": [
+    "num_cells",
+    "status",
+    "version"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_entries": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "case_sensitive",
+    "confidence",
+    "created_at",
+    "deprecated",
+    "description",
+    "enabled",
+    "id",
+    "name",
+    "pattern",
+    "profile_id",
+    "secret",
+    "type",
+    "updated_at",
+    "upload_status",
+    "validator_ids",
+    "variant",
+    "word_list"
+   ],
+   "result.confidence": [
+    "ai_context_available",
+    "available"
+   ],
+   "result.pattern": [
+    "regex",
+    "validation"
+   ],
+   "result.variant": [
+    "description",
+    "topic_type",
+    "type"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_entry": {
+   "": [
+    "account_id",
+    "case_sensitive",
+    "confidence",
+    "created_at",
+    "deprecated",
+    "description",
+    "enabled",
+    "entry_id",
+    "id",
+    "name",
+    "pattern",
+    "profile_id",
+    "profiles",
+    "secret",
+    "type",
+    "updated_at",
+    "upload_status",
+    "validator_ids",
+    "variant",
+    "word_list"
+   ],
+   "confidence": [
+    "ai_context_available",
+    "available"
+   ],
+   "pattern": [
+    "regex",
+    "validation"
+   ],
+   "profiles": [
+    "id",
+    "name"
+   ],
+   "variant": [
+    "description",
+    "topic_type",
+    "type"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_integration_entries": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "case_sensitive",
+    "confidence",
+    "created_at",
+    "deprecated",
+    "description",
+    "enabled",
+    "id",
+    "name",
+    "pattern",
+    "profile_id",
+    "secret",
+    "type",
+    "updated_at",
+    "upload_status",
+    "validator_ids",
+    "variant",
+    "word_list"
+   ],
+   "result.confidence": [
+    "ai_context_available",
+    "available"
+   ],
+   "result.pattern": [
+    "regex",
+    "validation"
+   ],
+   "result.variant": [
+    "description",
+    "topic_type",
+    "type"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_integration_entry": {
+   "": [
+    "account_id",
+    "case_sensitive",
+    "confidence",
+    "created_at",
+    "deprecated",
+    "description",
+    "enabled",
+    "entry_id",
+    "id",
+    "name",
+    "pattern",
+    "profile_id",
+    "profiles",
+    "secret",
+    "type",
+    "updated_at",
+    "upload_status",
+    "validator_ids",
+    "variant",
+    "word_list"
+   ],
+   "confidence": [
+    "ai_context_available",
+    "available"
+   ],
+   "pattern": [
+    "regex",
+    "validation"
+   ],
+   "profiles": [
+    "id",
+    "name"
+   ],
+   "variant": [
+    "description",
+    "topic_type",
+    "type"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_predefined_entries": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "case_sensitive",
+    "confidence",
+    "created_at",
+    "deprecated",
+    "description",
+    "enabled",
+    "id",
+    "name",
+    "pattern",
+    "profile_id",
+    "secret",
+    "type",
+    "updated_at",
+    "upload_status",
+    "validator_ids",
+    "variant",
+    "word_list"
+   ],
+   "result.confidence": [
+    "ai_context_available",
+    "available"
+   ],
+   "result.pattern": [
+    "regex",
+    "validation"
+   ],
+   "result.variant": [
+    "description",
+    "topic_type",
+    "type"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_predefined_entry": {
+   "": [
+    "account_id",
+    "case_sensitive",
+    "confidence",
+    "created_at",
+    "deprecated",
+    "description",
+    "enabled",
+    "entry_id",
+    "id",
+    "name",
+    "pattern",
+    "profile_id",
+    "profiles",
+    "secret",
+    "type",
+    "updated_at",
+    "upload_status",
+    "validator_ids",
+    "variant",
+    "word_list"
+   ],
+   "confidence": [
+    "ai_context_available",
+    "available"
+   ],
+   "pattern": [
+    "regex",
+    "validation"
+   ],
+   "profiles": [
+    "id",
+    "name"
+   ],
+   "variant": [
+    "description",
+    "topic_type",
+    "type"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_predefined_profile": {
+   "": [
+    "account_id",
+    "ai_context_enabled",
+    "allowed_match_count",
+    "confidence_threshold",
+    "enabled_entries",
+    "entries",
+    "id",
+    "name",
+    "ocr_enabled",
+    "open_access",
+    "profile_id"
+   ],
+   "entries": [
+    "case_sensitive",
+    "confidence",
+    "created_at",
+    "deprecated",
+    "description",
+    "enabled",
+    "id",
+    "name",
+    "pattern",
+    "profile_id",
+    "secret",
+    "type",
+    "updated_at",
+    "validator_ids",
+    "variant",
+    "word_list"
+   ],
+   "entries.confidence": [
+    "ai_context_available",
+    "available"
+   ],
+   "entries.pattern": [
+    "regex",
+    "validation"
+   ],
+   "entries.variant": [
+    "description",
+    "topic_type",
+    "type"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_proximity_validator": {
+   "": [
+    "account_id",
+    "created_at",
+    "id",
+    "name",
+    "referenced_by",
+    "updated_at",
+    "validator_id",
+    "words"
+   ],
+   "referenced_by": [
+    "entries",
+    "entry_count"
+   ],
+   "referenced_by.entries": [
+    "id",
+    "name",
+    "type"
+   ],
+   "words": [
+    "weight",
+    "word"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_proximity_validators": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "created_at",
+    "id",
+    "name",
+    "referenced_by",
+    "updated_at",
+    "words"
+   ],
+   "result.referenced_by": [
+    "entries",
+    "entry_count"
+   ],
+   "result.referenced_by.entries": [
+    "id",
+    "name",
+    "type"
+   ],
+   "result.words": [
+    "weight",
+    "word"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_sensitivity_group": {
+   "": [
+    "account_id",
+    "created_at",
+    "description",
+    "id",
+    "levels",
+    "name",
+    "sensitivity_group_id",
+    "template_id",
+    "updated_at"
+   ],
+   "levels": [
+    "created_at",
+    "description",
+    "id",
+    "name",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_sensitivity_groups": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "created_at",
+    "description",
+    "id",
+    "levels",
+    "name",
+    "template_id",
+    "updated_at"
+   ],
+   "result.levels": [
+    "created_at",
+    "description",
+    "id",
+    "name",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_sensitivity_level": {
+   "": [
+    "account_id",
+    "created_at",
+    "description",
+    "id",
+    "name",
+    "sensitivity_group_id",
+    "sensitivity_level_id",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_sensitivity_level_order": {
+   "": [
+    "account_id",
+    "id",
+    "level_ids",
+    "sensitivity_group_id"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_sensitivity_levels": {
+   "": [
+    "account_id",
+    "max_items",
+    "result",
+    "sensitivity_group_id"
+   ],
+   "result": [
+    "created_at",
+    "description",
+    "id",
+    "name",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_dlp_settings": {
+   "": [
+    "account_id",
+    "ai_context_analysis",
+    "id",
+    "ocr",
+    "payload_logging"
+   ],
+   "payload_logging": [
+    "masking_level",
+    "public_key",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_dns_location": {
+   "": [
+    "account_id",
+    "client_default",
+    "created_at",
+    "dns64_enabled",
+    "dns_destination_ips_id",
+    "dns_destination_ipv6_block_id",
+    "doh_subdomain",
+    "ecs_support",
+    "endpoints",
+    "filter",
+    "id",
+    "ip",
+    "ipv4_destination",
+    "ipv4_destination_backup",
+    "location_id",
+    "max_ttl",
+    "name",
+    "networks",
+    "updated_at"
+   ],
+   "endpoints": [
+    "doh",
+    "dot",
+    "ipv4",
+    "ipv6"
+   ],
+   "endpoints.doh": [
+    "enabled",
+    "networks",
+    "require_token"
+   ],
+   "endpoints.doh.networks": [
+    "network"
+   ],
+   "endpoints.dot": [
+    "enabled",
+    "networks"
+   ],
+   "endpoints.dot.networks": [
+    "network"
+   ],
+   "endpoints.ipv4": [
+    "enabled"
+   ],
+   "endpoints.ipv6": [
+    "enabled",
+    "networks"
+   ],
+   "endpoints.ipv6.networks": [
+    "network"
+   ],
+   "filter": [
+    "direction",
+    "filter",
+    "order_by",
+    "search"
+   ],
+   "max_ttl": [
+    "mode",
+    "ttl_secs"
+   ],
+   "networks": [
+    "network"
+   ]
+  },
+  "cloudflare_zero_trust_dns_locations": {
+   "": [
+    "account_id",
+    "direction",
+    "filter",
+    "max_items",
+    "order_by",
+    "result",
+    "search"
+   ],
+   "result": [
+    "client_default",
+    "created_at",
+    "dns64_enabled",
+    "dns_destination_ips_id",
+    "dns_destination_ipv6_block_id",
+    "doh_subdomain",
+    "ecs_support",
+    "endpoints",
+    "id",
+    "ip",
+    "ipv4_destination",
+    "ipv4_destination_backup",
+    "max_ttl",
+    "name",
+    "networks",
+    "updated_at"
+   ],
+   "result.endpoints": [
+    "doh",
+    "dot",
+    "ipv4",
+    "ipv6"
+   ],
+   "result.endpoints.doh": [
+    "enabled",
+    "networks",
+    "require_token"
+   ],
+   "result.endpoints.doh.networks": [
+    "network"
+   ],
+   "result.endpoints.dot": [
+    "enabled",
+    "networks"
+   ],
+   "result.endpoints.dot.networks": [
+    "network"
+   ],
+   "result.endpoints.ipv4": [
+    "enabled"
+   ],
+   "result.endpoints.ipv6": [
+    "enabled",
+    "networks"
+   ],
+   "result.endpoints.ipv6.networks": [
+    "network"
+   ],
+   "result.max_ttl": [
+    "mode",
+    "ttl_secs"
+   ],
+   "result.networks": [
+    "network"
+   ]
+  },
+  "cloudflare_zero_trust_gateway_app_types_list": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "application_type_id",
+    "created_at",
+    "description",
+    "id",
+    "name"
+   ]
+  },
+  "cloudflare_zero_trust_gateway_categories_list": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "beta",
+    "class",
+    "description",
+    "id",
+    "name",
+    "subcategories"
+   ],
+   "result.subcategories": [
+    "beta",
+    "class",
+    "description",
+    "id",
+    "name"
+   ]
+  },
+  "cloudflare_zero_trust_gateway_certificate": {
+   "": [
+    "account_id",
+    "binding_status",
+    "certificate",
+    "certificate_id",
+    "created_at",
+    "expires_on",
+    "fingerprint",
+    "id",
+    "in_use",
+    "issuer_org",
+    "issuer_raw",
+    "region",
+    "type",
+    "updated_at",
+    "uploaded_on"
+   ]
+  },
+  "cloudflare_zero_trust_gateway_certificates": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "binding_status",
+    "certificate",
+    "created_at",
+    "expires_on",
+    "fingerprint",
+    "id",
+    "in_use",
+    "issuer_org",
+    "issuer_raw",
+    "region",
+    "type",
+    "updated_at",
+    "uploaded_on"
+   ]
+  },
+  "cloudflare_zero_trust_gateway_dns_destination_ips_list": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "backup_ip",
+    "id",
+    "pair_type",
+    "primary_ip"
+   ]
+  },
+  "cloudflare_zero_trust_gateway_logging": {
+   "": [
+    "account_id",
+    "id",
+    "redact_pii",
+    "settings_by_rule_type"
+   ],
+   "settings_by_rule_type": [
+    "dns",
+    "http",
+    "l4"
+   ],
+   "settings_by_rule_type.dns": [
+    "log_all",
+    "log_blocks"
+   ],
+   "settings_by_rule_type.http": [
+    "log_all",
+    "log_blocks"
+   ],
+   "settings_by_rule_type.l4": [
+    "log_all",
+    "log_blocks"
+   ]
+  },
+  "cloudflare_zero_trust_gateway_pacfile": {
+   "": [
+    "account_id",
+    "contents",
+    "created_at",
+    "description",
+    "id",
+    "name",
+    "pacfile_id",
+    "slug",
+    "updated_at",
+    "url"
+   ]
+  },
+  "cloudflare_zero_trust_gateway_pacfiles": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "created_at",
+    "description",
+    "id",
+    "name",
+    "slug",
+    "updated_at",
+    "url"
+   ]
+  },
+  "cloudflare_zero_trust_gateway_policies": {
+   "": [
+    "account_id",
+    "direction",
+    "filter",
+    "max_items",
+    "order_by",
+    "result",
+    "search"
+   ],
+   "result": [
+    "action",
+    "created_at",
+    "deleted_at",
+    "description",
+    "device_posture",
+    "enabled",
+    "expiration",
+    "filters",
+    "id",
+    "identity",
+    "name",
+    "precedence",
+    "read_only",
+    "rule_settings",
+    "schedule",
+    "sharable",
+    "source_account",
+    "traffic",
+    "updated_at",
+    "version",
+    "warning_status"
+   ],
+   "result.expiration": [
+    "duration",
+    "expired",
+    "expires_at"
+   ],
+   "result.rule_settings": [
+    "add_headers",
+    "allow_child_bypass",
+    "biso_admin_controls",
+    "block_page",
+    "block_page_enabled",
+    "block_reason",
+    "bypass_parent_rule",
+    "check_session",
+    "delete_headers",
+    "dns_resolvers",
+    "egress",
+    "forensic_copy",
+    "forward",
+    "ignore_cname_category_matches",
+    "insecure_disable_dnssec_validation",
+    "ip_categories",
+    "ip_indicator_feeds",
+    "l4override",
+    "notification_settings",
+    "override_host",
+    "override_ips",
+    "payload_log",
+    "quarantine",
+    "redirect",
+    "resolve_dns_internally",
+    "resolve_dns_through_cloudflare",
+    "set_headers",
+    "untrusted_cert"
+   ],
+   "result.rule_settings.biso_admin_controls": [
+    "copy",
+    "dcp",
+    "dd",
+    "dk",
+    "download",
+    "dp",
+    "du",
+    "keyboard",
+    "paste",
+    "printing",
+    "upload",
+    "version",
+    "wm_id"
+   ],
+   "result.rule_settings.block_page": [
+    "include_context",
+    "target_uri"
+   ],
+   "result.rule_settings.check_session": [
+    "duration",
+    "enforce"
+   ],
+   "result.rule_settings.dns_resolvers": [
+    "ipv4",
+    "ipv6"
+   ],
+   "result.rule_settings.dns_resolvers.ipv4": [
+    "ip",
+    "port",
+    "route_through_private_network",
+    "vnet_id"
+   ],
+   "result.rule_settings.dns_resolvers.ipv6": [
+    "ip",
+    "port",
+    "route_through_private_network",
+    "vnet_id"
+   ],
+   "result.rule_settings.egress": [
+    "ipv4",
+    "ipv4_fallback",
+    "ipv6"
+   ],
+   "result.rule_settings.forensic_copy": [
+    "enabled"
+   ],
+   "result.rule_settings.forward": [
+    "worker_id"
+   ],
+   "result.rule_settings.l4override": [
+    "ip",
+    "port"
+   ],
+   "result.rule_settings.notification_settings": [
+    "enabled",
+    "include_context",
+    "msg",
+    "support_url"
+   ],
+   "result.rule_settings.payload_log": [
+    "enabled"
+   ],
+   "result.rule_settings.quarantine": [
+    "file_types"
+   ],
+   "result.rule_settings.redirect": [
+    "include_context",
+    "preserve_path_and_query",
+    "target_uri"
+   ],
+   "result.rule_settings.resolve_dns_internally": [
+    "fallback",
+    "view_id"
+   ],
+   "result.rule_settings.untrusted_cert": [
+    "action"
+   ],
+   "result.schedule": [
+    "fri",
+    "mon",
+    "sat",
+    "sun",
+    "thu",
+    "time_zone",
+    "tue",
+    "wed"
+   ]
+  },
+  "cloudflare_zero_trust_gateway_policy": {
+   "": [
+    "account_id",
+    "action",
+    "created_at",
+    "deleted_at",
+    "description",
+    "device_posture",
+    "enabled",
+    "expiration",
+    "filter",
+    "filters",
+    "id",
+    "identity",
+    "name",
+    "precedence",
+    "read_only",
+    "rule_id",
+    "rule_settings",
+    "schedule",
+    "sharable",
+    "source_account",
+    "traffic",
+    "updated_at",
+    "version",
+    "warning_status"
+   ],
+   "expiration": [
+    "duration",
+    "expired",
+    "expires_at"
+   ],
+   "filter": [
+    "direction",
+    "filter",
+    "order_by",
+    "search"
+   ],
+   "rule_settings": [
+    "add_headers",
+    "allow_child_bypass",
+    "biso_admin_controls",
+    "block_page",
+    "block_page_enabled",
+    "block_reason",
+    "bypass_parent_rule",
+    "check_session",
+    "delete_headers",
+    "dns_resolvers",
+    "egress",
+    "forensic_copy",
+    "forward",
+    "ignore_cname_category_matches",
+    "insecure_disable_dnssec_validation",
+    "ip_categories",
+    "ip_indicator_feeds",
+    "l4override",
+    "notification_settings",
+    "override_host",
+    "override_ips",
+    "payload_log",
+    "quarantine",
+    "redirect",
+    "resolve_dns_internally",
+    "resolve_dns_through_cloudflare",
+    "set_headers",
+    "untrusted_cert"
+   ],
+   "rule_settings.biso_admin_controls": [
+    "copy",
+    "dcp",
+    "dd",
+    "dk",
+    "download",
+    "dp",
+    "du",
+    "keyboard",
+    "paste",
+    "printing",
+    "upload",
+    "version",
+    "wm_id"
+   ],
+   "rule_settings.block_page": [
+    "include_context",
+    "target_uri"
+   ],
+   "rule_settings.check_session": [
+    "duration",
+    "enforce"
+   ],
+   "rule_settings.dns_resolvers": [
+    "ipv4",
+    "ipv6"
+   ],
+   "rule_settings.dns_resolvers.ipv4": [
+    "ip",
+    "port",
+    "route_through_private_network",
+    "vnet_id"
+   ],
+   "rule_settings.dns_resolvers.ipv6": [
+    "ip",
+    "port",
+    "route_through_private_network",
+    "vnet_id"
+   ],
+   "rule_settings.egress": [
+    "ipv4",
+    "ipv4_fallback",
+    "ipv6"
+   ],
+   "rule_settings.forensic_copy": [
+    "enabled"
+   ],
+   "rule_settings.forward": [
+    "worker_id"
+   ],
+   "rule_settings.l4override": [
+    "ip",
+    "port"
+   ],
+   "rule_settings.notification_settings": [
+    "enabled",
+    "include_context",
+    "msg",
+    "support_url"
+   ],
+   "rule_settings.payload_log": [
+    "enabled"
+   ],
+   "rule_settings.quarantine": [
+    "file_types"
+   ],
+   "rule_settings.redirect": [
+    "include_context",
+    "preserve_path_and_query",
+    "target_uri"
+   ],
+   "rule_settings.resolve_dns_internally": [
+    "fallback",
+    "view_id"
+   ],
+   "rule_settings.untrusted_cert": [
+    "action"
+   ],
+   "schedule": [
+    "fri",
+    "mon",
+    "sat",
+    "sun",
+    "thu",
+    "time_zone",
+    "tue",
+    "wed"
+   ]
+  },
+  "cloudflare_zero_trust_gateway_proxy_endpoint": {
+   "": [
+    "account_id",
+    "created_at",
+    "filter",
+    "id",
+    "ips",
+    "kind",
+    "name",
+    "proxy_endpoint_id",
+    "subdomain",
+    "updated_at"
+   ],
+   "filter": [
+    "direction",
+    "filter",
+    "order_by",
+    "search"
+   ]
+  },
+  "cloudflare_zero_trust_gateway_proxy_endpoints": {
+   "": [
+    "account_id",
+    "direction",
+    "filter",
+    "max_items",
+    "order_by",
+    "result",
+    "search"
+   ],
+   "result": [
+    "created_at",
+    "id",
+    "ips",
+    "kind",
+    "name",
+    "subdomain",
+    "updated_at"
+   ]
+  },
+  "cloudflare_zero_trust_gateway_settings": {
+   "": [
+    "account_id",
+    "created_at",
+    "id",
+    "settings",
+    "updated_at"
+   ],
+   "settings": [
+    "activity_log",
+    "antivirus",
+    "block_page",
+    "body_scanning",
+    "browser_isolation",
+    "certificate",
+    "custom_certificate",
+    "extended_email_matching",
+    "fips",
+    "host_selector",
+    "inspection",
+    "max_ttl_secs",
+    "protocol_detection",
+    "regions",
+    "sandbox",
+    "tls_decrypt"
+   ],
+   "settings.activity_log": [
+    "enabled"
+   ],
+   "settings.antivirus": [
+    "enabled_download_phase",
+    "enabled_upload_phase",
+    "fail_closed",
+    "notification_settings"
+   ],
+   "settings.antivirus.notification_settings": [
+    "enabled",
+    "include_context",
+    "msg",
+    "support_url"
+   ],
+   "settings.block_page": [
+    "background_color",
+    "enabled",
+    "footer_text",
+    "header_text",
+    "include_context",
+    "logo_path",
+    "mailto_address",
+    "mailto_subject",
+    "mode",
+    "name",
+    "read_only",
+    "source_account",
+    "suppress_footer",
+    "target_uri",
+    "version"
+   ],
+   "settings.body_scanning": [
+    "inspection_mode"
+   ],
+   "settings.browser_isolation": [
+    "non_identity_enabled",
+    "url_browser_isolation_enabled"
+   ],
+   "settings.certificate": [
+    "id"
+   ],
+   "settings.custom_certificate": [
+    "binding_status",
+    "enabled",
+    "id",
+    "updated_at"
+   ],
+   "settings.extended_email_matching": [
+    "enabled",
+    "read_only",
+    "source_account",
+    "version"
+   ],
+   "settings.fips": [
+    "tls"
+   ],
+   "settings.host_selector": [
+    "enabled"
+   ],
+   "settings.inspection": [
+    "mode"
+   ],
+   "settings.protocol_detection": [
+    "enabled"
+   ],
+   "settings.regions": [
+    "certificate",
+    "tls_decrypt"
+   ],
+   "settings.regions.certificate": [
+    "id"
+   ],
+   "settings.regions.tls_decrypt": [
+    "enabled"
+   ],
+   "settings.sandbox": [
+    "enabled",
+    "fallback_action"
+   ],
+   "settings.tls_decrypt": [
+    "enabled"
+   ]
+  },
+  "cloudflare_zero_trust_list": {
+   "": [
+    "account_id",
+    "created_at",
+    "description",
+    "filter",
+    "id",
+    "items",
+    "list_count",
+    "list_id",
+    "name",
+    "type",
+    "updated_at"
+   ],
+   "filter": [
+    "direction",
+    "filter",
+    "order_by",
+    "search",
+    "type"
+   ],
+   "items": [
+    "created_at",
+    "description",
+    "value"
+   ]
+  },
+  "cloudflare_zero_trust_lists": {
+   "": [
+    "account_id",
+    "direction",
+    "filter",
+    "max_items",
+    "order_by",
+    "result",
+    "search",
+    "type"
+   ],
+   "result": [
+    "created_at",
+    "description",
+    "id",
+    "items",
+    "list_count",
+    "name",
+    "type",
+    "updated_at"
+   ],
+   "result.items": [
+    "created_at",
+    "description",
+    "value"
+   ]
+  },
+  "cloudflare_zero_trust_network_hostname_route": {
+   "": [
+    "account_id",
+    "comment",
+    "created_at",
+    "deleted_at",
+    "filter",
+    "hostname",
+    "hostname_route_id",
+    "id",
+    "tun_type",
+    "tunnel_id",
+    "tunnel_name"
+   ],
+   "filter": [
+    "comment",
+    "existed_at",
+    "hostname",
+    "id",
+    "is_deleted",
+    "tunnel_id"
+   ]
+  },
+  "cloudflare_zero_trust_network_hostname_routes": {
+   "": [
+    "account_id",
+    "comment",
+    "existed_at",
+    "hostname",
+    "id",
+    "is_deleted",
+    "max_items",
+    "result",
+    "tunnel_id"
+   ],
+   "result": [
+    "comment",
+    "created_at",
+    "deleted_at",
+    "hostname",
+    "id",
+    "tun_type",
+    "tunnel_id",
+    "tunnel_name"
+   ]
+  },
+  "cloudflare_zero_trust_organization": {
+   "": [
+    "account_id",
+    "allow_authenticate_via_warp",
+    "auth_domain",
+    "auto_redirect_to_identity",
+    "custom_pages",
+    "deny_unmatched_requests",
+    "deny_unmatched_requests_exempted_zone_names",
+    "disable_end_user_app_creation",
+    "is_ui_read_only",
+    "login_design",
+    "mfa_config",
+    "mfa_piv_key_requirements",
+    "mfa_required_for_all_apps",
+    "name",
+    "service_token_inactivity",
+    "session_duration",
+    "strict_service_token_auth",
+    "trusted_accounts",
+    "ui_read_only_toggle_reason",
+    "user_seat_expiration_inactive_time",
+    "warp_auth_non_browser_401",
+    "warp_auth_session_duration",
+    "zone_id"
+   ],
+   "custom_pages": [
+    "forbidden",
+    "identity_denied"
+   ],
+   "login_design": [
+    "background_color",
+    "footer_text",
+    "header_text",
+    "logo_path",
+    "text_color"
+   ],
+   "mfa_config": [
+    "allowed_authenticators",
+    "amr_matching_session_duration",
+    "required_aaguids",
+    "session_duration"
+   ],
+   "mfa_piv_key_requirements": [
+    "pin_policy",
+    "require_fips_device",
+    "ssh_key_size",
+    "ssh_key_type",
+    "touch_policy"
+   ],
+   "service_token_inactivity": [
+    "action",
+    "enabled",
+    "inactivity_threshold_days"
+   ]
+  },
+  "cloudflare_zero_trust_organization_trust_settings": {
+   "": [
+    "account_id",
+    "grant_trust_to_all_accounts_in_org",
+    "id",
+    "trusting_accounts"
+   ]
+  },
+  "cloudflare_zero_trust_resource_library_application": {
+   "": [
+    "account_id",
+    "application_confidence_score",
+    "application_score_composition",
+    "application_source",
+    "application_type",
+    "application_type_description",
+    "category_id",
+    "created_at",
+    "filter",
+    "gen_ai_score",
+    "hostnames",
+    "human_id",
+    "id",
+    "ip_subnets",
+    "name",
+    "port_protocols",
+    "support_domains",
+    "supported",
+    "updated_at",
+    "version"
+   ],
+   "filter": [
+    "fields",
+    "filter",
+    "limit",
+    "lookup",
+    "offset",
+    "order_by",
+    "search"
+   ]
+  },
+  "cloudflare_zero_trust_resource_library_applications": {
+   "": [
+    "account_id",
+    "fields",
+    "filter",
+    "limit",
+    "lookup",
+    "max_items",
+    "offset",
+    "order_by",
+    "result",
+    "search"
+   ],
+   "result": [
+    "application_confidence_score",
+    "application_score_composition",
+    "application_source",
+    "application_type",
+    "application_type_description",
+    "category_id",
+    "created_at",
+    "gen_ai_score",
+    "hostnames",
+    "human_id",
+    "id",
+    "ip_subnets",
+    "name",
+    "port_protocols",
+    "review_status",
+    "support_domains",
+    "supported",
+    "updated_at",
+    "version"
+   ]
+  },
+  "cloudflare_zero_trust_resource_library_categories": {
+   "": [
+    "account_id",
+    "limit",
+    "max_items",
+    "offset",
+    "result"
+   ],
+   "result": [
+    "created_at",
+    "description",
+    "id",
+    "name"
+   ]
+  },
+  "cloudflare_zero_trust_resource_library_category": {
+   "": [
+    "account_id",
+    "created_at",
+    "description",
+    "id",
+    "name"
+   ]
+  },
+  "cloudflare_zero_trust_risk_behavior": {
+   "": [
+    "account_id",
+    "behaviors"
+   ],
+   "behaviors": [
+    "description",
+    "enabled",
+    "name",
+    "points",
+    "risk_level"
+   ]
+  },
+  "cloudflare_zero_trust_risk_scoring_integration": {
+   "": [
+    "account_id",
+    "account_tag",
+    "active",
+    "created_at",
+    "id",
+    "integration_id",
+    "integration_type",
+    "reference_id",
+    "tenant_url",
+    "well_known_url"
+   ]
+  },
+  "cloudflare_zero_trust_risk_scoring_integrations": {
+   "": [
+    "account_id",
+    "max_items",
+    "result"
+   ],
+   "result": [
+    "account_tag",
+    "active",
+    "created_at",
+    "id",
+    "integration_type",
+    "reference_id",
+    "tenant_url",
+    "well_known_url"
+   ]
+  },
+  "cloudflare_zero_trust_tunnel_cloudflared": {
+   "": [
+    "account_id",
+    "account_tag",
+    "config_src",
+    "connections",
+    "conns_active_at",
+    "conns_inactive_at",
+    "created_at",
+    "deleted_at",
+    "filter",
+    "id",
+    "metadata",
+    "name",
+    "remote_config",
+    "status",
+    "tun_type",
+    "tunnel_id"
+   ],
+   "connections": [
+    "client_id",
+    "client_version",
+    "colo_name",
+    "id",
+    "is_pending_reconnect",
+    "opened_at",
+    "origin_ip",
+    "uuid"
+   ],
+   "filter": [
+    "exclude_prefix",
+    "existed_at",
+    "include_prefix",
+    "is_deleted",
+    "name",
+    "status",
+    "uuid",
+    "was_active_at",
+    "was_inactive_at"
+   ]
+  },
+  "cloudflare_zero_trust_tunnel_cloudflared_config": {
+   "": [
+    "account_id",
+    "config",
+    "created_at",
+    "source",
+    "tunnel_id",
+    "version"
+   ],
+   "config": [
+    "ingress",
+    "origin_request"
+   ],
+   "config.ingress": [
+    "hostname",
+    "origin_request",
+    "path",
+    "service"
+   ],
+   "config.ingress.origin_request": [
+    "access",
+    "ca_pool",
+    "connect_timeout",
+    "disable_chunked_encoding",
+    "http2_origin",
+    "http_host_header",
+    "keep_alive_connections",
+    "keep_alive_timeout",
+    "match_sn_ito_host",
+    "no_happy_eyeballs",
+    "no_tls_verify",
+    "origin_server_name",
+    "proxy_type",
+    "tcp_keep_alive",
+    "tls_timeout"
+   ],
+   "config.ingress.origin_request.access": [
+    "aud_tag",
+    "required",
+    "team_name"
+   ],
+   "config.origin_request": [
+    "access",
+    "ca_pool",
+    "connect_timeout",
+    "disable_chunked_encoding",
+    "http2_origin",
+    "http_host_header",
+    "keep_alive_connections",
+    "keep_alive_timeout",
+    "match_sn_ito_host",
+    "no_happy_eyeballs",
+    "no_tls_verify",
+    "origin_server_name",
+    "proxy_type",
+    "tcp_keep_alive",
+    "tls_timeout"
+   ],
+   "config.origin_request.access": [
+    "aud_tag",
+    "required",
+    "team_name"
+   ]
+  },
+  "cloudflare_zero_trust_tunnel_cloudflared_route": {
+   "": [
+    "account_id",
+    "comment",
+    "created_at",
+    "deleted_at",
+    "filter",
+    "id",
+    "network",
+    "route_id",
+    "tunnel_id",
+    "virtual_network_id"
+   ],
+   "filter": [
+    "comment",
+    "existed_at",
+    "is_deleted",
+    "network_subset",
+    "network_superset",
+    "tun_types",
+    "tunnel_id",
+    "virtual_network_id"
+   ]
+  },
+  "cloudflare_zero_trust_tunnel_cloudflared_routes": {
+   "": [
+    "account_id",
+    "comment",
+    "existed_at",
+    "is_deleted",
+    "max_items",
+    "network_subset",
+    "network_superset",
+    "result",
+    "route_id",
+    "tun_types",
+    "tunnel_id",
+    "virtual_network_id"
+   ],
+   "result": [
+    "comment",
+    "created_at",
+    "deleted_at",
+    "id",
+    "network",
+    "tun_type",
+    "tunnel_id",
+    "tunnel_name",
+    "virtual_network_id",
+    "virtual_network_name"
+   ]
+  },
+  "cloudflare_zero_trust_tunnel_cloudflared_token": {
+   "": [
+    "account_id",
+    "token",
+    "tunnel_id"
+   ]
+  },
+  "cloudflare_zero_trust_tunnel_cloudflared_virtual_network": {
+   "": [
+    "account_id",
+    "comment",
+    "created_at",
+    "deleted_at",
+    "filter",
+    "id",
+    "is_default_network",
+    "name",
+    "virtual_network_id"
+   ],
+   "filter": [
+    "id",
+    "is_default",
+    "is_default_network",
+    "is_deleted",
+    "name"
+   ]
+  },
+  "cloudflare_zero_trust_tunnel_cloudflared_virtual_networks": {
+   "": [
+    "account_id",
+    "id",
+    "is_default",
+    "is_default_network",
+    "is_deleted",
+    "max_items",
+    "name",
+    "result"
+   ],
+   "result": [
+    "comment",
+    "created_at",
+    "deleted_at",
+    "id",
+    "is_default_network",
+    "name"
+   ]
+  },
+  "cloudflare_zero_trust_tunnel_cloudflareds": {
+   "": [
+    "account_id",
+    "exclude_prefix",
+    "existed_at",
+    "include_prefix",
+    "is_deleted",
+    "max_items",
+    "name",
+    "result",
+    "status",
+    "uuid",
+    "was_active_at",
+    "was_inactive_at"
+   ],
+   "result": [
+    "account_tag",
+    "config_src",
+    "connections",
+    "conns_active_at",
+    "conns_inactive_at",
+    "created_at",
+    "deleted_at",
+    "id",
+    "metadata",
+    "name",
+    "remote_config",
+    "status",
+    "tun_type"
+   ],
+   "result.connections": [
+    "client_id",
+    "client_version",
+    "colo_name",
+    "id",
+    "is_pending_reconnect",
+    "opened_at",
+    "origin_ip",
+    "uuid"
+   ]
+  },
+  "cloudflare_zero_trust_tunnel_warp_connector": {
+   "": [
+    "account_id",
+    "account_tag",
+    "connections",
+    "conns_active_at",
+    "conns_inactive_at",
+    "created_at",
+    "deleted_at",
+    "filter",
+    "id",
+    "metadata",
+    "name",
+    "status",
+    "tun_type",
+    "tunnel_id"
+   ],
+   "connections": [
+    "client_id",
+    "client_version",
+    "colo_name",
+    "id",
+    "is_pending_reconnect",
+    "opened_at",
+    "origin_ip",
+    "uuid"
+   ],
+   "filter": [
+    "exclude_prefix",
+    "existed_at",
+    "include_prefix",
+    "is_deleted",
+    "name",
+    "status",
+    "uuid",
+    "was_active_at",
+    "was_inactive_at"
+   ]
+  },
+  "cloudflare_zero_trust_tunnel_warp_connector_config": {
+   "": [
+    "account_id",
+    "config",
+    "configuration_version",
+    "created_at",
+    "ha_mode",
+    "tunnel_id",
+    "updated_at"
+   ],
+   "config": [
+    "fnr_id",
+    "vips",
+    "vips_previous"
+   ],
+   "config.vips": [
+    "address"
+   ],
+   "config.vips_previous": [
+    "address"
+   ]
+  },
+  "cloudflare_zero_trust_tunnel_warp_connector_token": {
+   "": [
+    "account_id",
+    "token",
+    "tunnel_id"
+   ]
+  },
+  "cloudflare_zero_trust_tunnel_warp_connectors": {
+   "": [
+    "account_id",
+    "exclude_prefix",
+    "existed_at",
+    "include_prefix",
+    "is_deleted",
+    "max_items",
+    "name",
+    "result",
+    "status",
+    "uuid",
+    "was_active_at",
+    "was_inactive_at"
+   ],
+   "result": [
+    "account_tag",
+    "connections",
+    "conns_active_at",
+    "conns_inactive_at",
+    "created_at",
+    "deleted_at",
+    "id",
+    "metadata",
+    "name",
+    "status",
+    "tun_type"
+   ],
+   "result.connections": [
+    "client_id",
+    "client_version",
+    "colo_name",
+    "id",
+    "is_pending_reconnect",
+    "opened_at",
+    "origin_ip",
+    "uuid"
+   ]
+  },
+  "cloudflare_zone": {
+   "": [
+    "account",
+    "activated_on",
+    "cname_suffix",
+    "created_on",
+    "development_mode",
+    "filter",
+    "id",
+    "meta",
+    "modified_on",
+    "name",
+    "name_servers",
+    "original_dnshost",
+    "original_name_servers",
+    "original_registrar",
+    "owner",
+    "paused",
+    "permissions",
+    "plan",
+    "status",
+    "tenant",
+    "tenant_unit",
+    "type",
+    "vanity_name_servers",
+    "verification_key",
+    "zone_id"
+   ],
+   "account": [
+    "id",
+    "name"
+   ],
+   "filter": [
+    "account",
+    "direction",
+    "match",
+    "name",
+    "order",
+    "status",
+    "type"
+   ],
+   "filter.account": [
+    "id",
+    "name"
+   ],
+   "meta": [
+    "cdn_only",
+    "custom_certificate_quota",
+    "dns_only",
+    "foundation_dns",
+    "page_rule_quota",
+    "phishing_detected",
+    "step"
+   ],
+   "owner": [
+    "id",
+    "name",
+    "type"
+   ],
+   "plan": [
+    "can_subscribe",
+    "currency",
+    "externally_managed",
+    "frequency",
+    "id",
+    "is_subscribed",
+    "legacy_discount",
+    "legacy_id",
+    "name",
+    "price"
+   ],
+   "tenant": [
+    "id",
+    "name"
+   ],
+   "tenant_unit": [
+    "id"
+   ]
+  },
+  "cloudflare_zone_auto_origin_tls_kex": {
+   "": [
+    "enabled",
+    "id",
+    "modified_on",
+    "zone_id"
+   ]
+  },
+  "cloudflare_zone_cache_reserve": {
+   "": [
+    "editable",
+    "id",
+    "modified_on",
+    "value",
+    "zone_id"
+   ]
+  },
+  "cloudflare_zone_cache_variants": {
+   "": [
+    "editable",
+    "id",
+    "modified_on",
+    "value",
+    "zone_id"
+   ],
+   "value": [
+    "avif",
+    "bmp",
+    "gif",
+    "jp2",
+    "jpeg",
+    "jpg",
+    "jpg2",
+    "png",
+    "tif",
+    "tiff",
+    "webp"
+   ]
+  },
+  "cloudflare_zone_dns_settings": {
+   "": [
+    "flatten_all_cnames",
+    "internal_dns",
+    "multi_provider",
+    "nameservers",
+    "ns_ttl",
+    "secondary_overrides",
+    "soa",
+    "zone_id",
+    "zone_mode"
+   ],
+   "internal_dns": [
+    "reference_zone_id"
+   ],
+   "nameservers": [
+    "nameserver_set_id",
+    "ns_set",
+    "type"
+   ],
+   "soa": [
+    "expire",
+    "min_ttl",
+    "mname",
+    "refresh",
+    "retry",
+    "rname",
+    "ttl"
+   ]
+  },
+  "cloudflare_zone_dnssec": {
+   "": [
+    "algorithm",
+    "digest",
+    "digest_algorithm",
+    "digest_type",
+    "dnssec_multi_signer",
+    "dnssec_presigned",
+    "dnssec_use_nsec3",
+    "ds",
+    "flags",
+    "id",
+    "key_tag",
+    "key_type",
+    "modified_on",
+    "public_key",
+    "status",
+    "zone_id"
+   ]
+  },
+  "cloudflare_zone_hold": {
+   "": [
+    "hold",
+    "hold_after",
+    "id",
+    "include_subdomains",
+    "zone_id"
+   ]
+  },
+  "cloudflare_zone_lockdown": {
+   "": [
+    "configurations",
+    "created_on",
+    "description",
+    "filter",
+    "id",
+    "lock_downs_id",
+    "modified_on",
+    "paused",
+    "urls",
+    "zone_id"
+   ],
+   "configurations": [
+    "target",
+    "value"
+   ],
+   "filter": [
+    "created_on",
+    "description",
+    "description_search",
+    "ip",
+    "ip_range_search",
+    "ip_search",
+    "modified_on",
+    "priority",
+    "uri_search"
+   ]
+  },
+  "cloudflare_zone_lockdowns": {
+   "": [
+    "created_on",
+    "description",
+    "description_search",
+    "ip",
+    "ip_range_search",
+    "ip_search",
+    "max_items",
+    "modified_on",
+    "priority",
+    "result",
+    "uri_search",
+    "zone_id"
+   ],
+   "result": [
+    "configurations",
+    "created_on",
+    "description",
+    "id",
+    "modified_on",
+    "paused",
+    "urls"
+   ],
+   "result.configurations": [
+    "target",
+    "value"
+   ]
+  },
+  "cloudflare_zone_setting": {
+   "": [
+    "editable",
+    "enabled",
+    "id",
+    "modified_on",
+    "setting_id",
+    "time_remaining",
+    "value",
+    "zone_id"
+   ]
+  },
+  "cloudflare_zone_subscription": {
+   "": [
+    "currency",
+    "current_period_end",
+    "current_period_start",
+    "frequency",
+    "id",
+    "price",
+    "rate_plan",
+    "state",
+    "zone_id"
+   ],
+   "rate_plan": [
+    "currency",
+    "externally_managed",
+    "id",
+    "is_contract",
+    "public_name",
+    "scope",
+    "sets"
+   ]
+  },
+  "cloudflare_zone_tracing": {
+   "": [
+    "destinations",
+    "enabled",
+    "forward_context",
+    "id",
+    "persist",
+    "propagation_policy",
+    "sampling_ratio",
+    "zone_id"
+   ]
+  },
+  "cloudflare_zone_tracing_rules": {
+   "": [
+    "id",
+    "rules",
+    "zone_id"
+   ],
+   "rules": [
+    "action",
+    "action_parameters",
+    "description",
+    "enabled",
+    "expression"
+   ],
+   "rules.action_parameters": [
+    "sampling_ratio"
+   ]
+  },
+  "cloudflare_zones": {
+   "": [
+    "account",
+    "direction",
+    "match",
+    "max_items",
+    "name",
+    "order",
+    "result",
+    "status",
+    "type"
+   ],
+   "account": [
+    "id",
+    "name"
+   ],
+   "result": [
+    "account",
+    "activated_on",
+    "cname_suffix",
+    "created_on",
+    "development_mode",
+    "id",
+    "meta",
+    "modified_on",
+    "name",
+    "name_servers",
+    "original_dnshost",
+    "original_name_servers",
+    "original_registrar",
+    "owner",
+    "paused",
+    "permissions",
+    "plan",
+    "status",
+    "tenant",
+    "tenant_unit",
+    "type",
+    "vanity_name_servers",
+    "verification_key"
+   ],
+   "result.account": [
+    "id",
+    "name"
+   ],
+   "result.meta": [
+    "cdn_only",
+    "custom_certificate_quota",
+    "dns_only",
+    "foundation_dns",
+    "page_rule_quota",
+    "phishing_detected",
+    "step"
+   ],
+   "result.owner": [
+    "id",
+    "name",
+    "type"
+   ],
+   "result.plan": [
+    "can_subscribe",
+    "currency",
+    "externally_managed",
+    "frequency",
+    "id",
+    "is_subscribed",
+    "legacy_discount",
+    "legacy_id",
+    "name",
+    "price"
+   ],
+   "result.tenant": [
+    "id",
+    "name"
+   ],
+   "result.tenant_unit": [
+    "id"
+   ]
+  }
+ }
+}

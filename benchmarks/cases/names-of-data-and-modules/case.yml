@@ -1,0 +1,25 @@
+description: Names data sources, provider blocks and registry modules do not have, and scripts run as they are downloaded.
+expect:
+  - {rule: unknown_data_or_provider_argument, target: "provider.aws"}
+  - {rule: unknown_data_or_provider_argument, target: "data.aws_ami.wrong_argument"}
+  - {rule: unknown_data_or_provider_argument, target: "data.aws_ami.wrong_block"}
+  - {rule: unknown_data_or_provider_argument, target: "data.aws_subnet_ids.removed_type"}
+  - {rule: unknown_data_or_provider_argument, target: "data.aws_security_groupp.misspelled_type"}
+  - {rule: registry_module_mismatch, target: "module.vpc_wrong_input"}
+  - {rule: registry_module_mismatch, target: "module.vpc_wrong_output"}
+  - {rule: registry_module_mismatch, target: "module.bucket_wrong_input"}
+  - {rule: downloaded_script_executed, target: "terraform_data.curl_bash"}
+  - {rule: downloaded_script_executed, target: "terraform_data.wget_sudo"}
+  - {rule: downloaded_script_executed, target: "terraform_data.process_substitution"}
+  - {rule: downloaded_script_executed, target: "terraform_data.command_substitution"}
+  - {rule: downloaded_script_executed, target: "aws_launch_template.user_data"}
+must_not_report:
+  - {rule: unknown_data_or_provider_argument, target: "provider.azurerm"}
+  - {rule: unknown_data_or_provider_argument, target: "data.aws_ami.valid"}
+  - {rule: unknown_data_or_provider_argument, target: "data.aws_iam_policy_document.dynamic"}
+  - {rule: registry_module_mismatch, target: "module.vpc_valid"}
+  - {rule: registry_module_mismatch, target: "module.vpc_latest"}
+  - {rule: registry_module_mismatch, target: "module.unlisted"}
+  - {rule: downloaded_script_executed, target: "terraform_data.to_jq"}
+  - {rule: downloaded_script_executed, target: "terraform_data.to_file"}
+  - {rule: downloaded_script_executed, target: "terraform_data.local_pipe"}

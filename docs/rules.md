@@ -39,6 +39,15 @@ error, so `terraform validate` passes and the setting silently does nothing.
 Map values (`labels`, `data`, `tags`), dynamic blocks and objects with a
 computed key are not judged.
 
+The same check covers `data` sources, `provider` blocks
+(`unknown_data_or_provider_argument`) and the inputs and outputs of the most
+used public registry modules (`registry_module_mismatch`). A module is judged
+only when its `version` leads to a release this scanner knows.
+
+Other findings here are errors `terraform validate` stops on: a function that
+does not exist, a missing required argument, an unknown block, a name that is
+not declared, an input a local module does not have, a dependency cycle.
+
 ### Why it matters
 
 This is the most reliable signature of generated Terraform. A model asked for
@@ -183,6 +192,10 @@ reported.
 Pass it through `set_sensitive` with a value from a variable or a secret
 store, which also keeps it out of the plan output.
 
+**Downloaded scripts** (`downloaded_script_executed`): `curl ... | bash` in a
+provisioner or a startup script runs whatever the site serves that day.
+Download the file, check its checksum, then run it.
+
 ### What this deliberately does not report
 
 A value written to be replaced: one in angle brackets (`<YOUR_API_KEY>`),
@@ -217,6 +230,17 @@ A changed argument that the provider marks ForceNew, meaning apply will destroy 
 The provider marks this argument `ForceNew`: it cannot be changed on
 an existing resource. Applying this diff destroys the resource and creates a
 replacement.
+
+Two other changes have the same effect without touching an argument of the
+resource:
+
+- `stateful_resource_destroyed`: the resource, the `module` block that holds it,
+  or some of its `count` or `for_each` instances are gone. A rename without a
+  `moved` block is one of these. Add `moved`, or a `removed` block when the
+  resource should live on outside Terraform.
+- `provider_location_changed`: the region, project or subscription of the
+  provider changed, or the resource uses another provider alias. Terraform then
+  looks for the resource where it does not exist.
 
 ### Why it matters
 
@@ -303,6 +327,10 @@ A resource that already sets `deletion_protection = true` (or
 the provider refuses the delete, and `prevent_destroy` only adds a plan-time
 refusal. In a directory named `prod`, `production` or `prd`, the findings of
 this category rise one level.
+
+`protection_removed` reports a change that takes away `prevent_destroy` or a
+deletion protection the resource had before. The apply itself destroys nothing;
+the next one can.
 
 ### If you disagree
 
@@ -707,11 +735,10 @@ The scanner could not analyse this file, or part of it:
   checks off, and medium when the version was already there. List the
   provider under `accept_provider_version_mismatch` in the configuration to
   accept it.
-- `unsupported_file_format` (high): JSON syntax (`.tf.json`, `.tofu.json`),
-  which this scanner does not analyse. It blocks like a file that does not
-  parse: otherwise writing a resource as JSON would carry it past every
-  rule. A repository of generated `.tf.json` files can exclude them with
-  `ignore_paths`, a written decision a reviewer can see.
+- `unsupported_file_format` (high): a `.tf.json` or `.tofu.json` file that is
+  valid JSON but not a Terraform configuration, or that has a comment or a
+  heredoc inside a `${...}` expression. Every other file in JSON syntax is
+  checked by the same rules as HCL.
 
 ### Why it matters
 

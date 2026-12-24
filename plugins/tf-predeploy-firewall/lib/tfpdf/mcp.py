@@ -44,6 +44,7 @@ from typing import Any, TextIO
 
 from . import ruledef
 from .cli.arguments import build_parser
+from .cli.basepolicy import version_before_the_branch
 from .cli.config import Config, ConfigError, load_config
 from .cli.goflags import normalize_argv
 from .cli.orgpolicy import apply_waivers
@@ -538,14 +539,24 @@ def _branch_base(repo_dir: str, base_ref: str) -> tuple[str, str]:
     return "", ""
 
 
-def _repository_config(root: str) -> tuple[Config, list[str]]:
+def _repository_config(root: str, branch_point: str) -> tuple[Config, list[str], str]:
     """Load the configuration and baseline the CLI would use in CI, resolved against the
-    repository root rather than the server's working directory."""
+    repository root rather than the server's working directory. A configuration the branch
+    modifies is read at `branch_point`, and the last value returned says so."""
     config_setting = os.environ.get("SCANNER_CONFIG", "config/default.yml")
     config_path = Path(config_setting)
     if not config_path.is_absolute():
         config_path = Path(root) / config_path
     config = load_config(str(config_path) if config_path.is_file() else os.devnull)
+    message = ""
+    if branch_point:
+        is_modified, base_content = version_before_the_branch(root, branch_point, config_path)
+        if is_modified:
+            with tempfile.TemporaryDirectory() as directory:
+                copy = Path(directory) / "config.yml"
+                copy.write_bytes(base_content or b"")
+                config = load_config(str(copy))
+            message = f"; {config_setting} as it was before this branch changed it, like in CI"
     baseline_argv: list[str] = []
     baseline_setting = os.environ.get("TFPDF_BASELINE", "")
     if baseline_setting:
@@ -553,7 +564,7 @@ def _repository_config(root: str) -> tuple[Config, list[str]]:
         if not baseline_path.is_absolute():
             baseline_path = Path(root) / baseline_path
         baseline_argv = ["--baseline", str(baseline_path)]
-    return config, baseline_argv
+    return config, baseline_argv, message
 
 
 def _scan_repository(
@@ -580,16 +591,14 @@ def _scan_repository(
                 "every Terraform file in it, or pass files."
             )
         root = repo_dir
-    config, baseline_argv = _repository_config(root)
 
     against = ""
     if mode == "branch":
-        merge_base, base_name = _branch_base(root, base_ref)
-        if merge_base:
+        against, base_name = _branch_base(root, base_ref)
+        if against:
             mode_argv = ["--uncommitted"]
-            against = merge_base
             scanned = (
-                f"everything this branch changes against {base_name} (from {merge_base[:12]}), "
+                f"everything this branch changes against {base_name} (from {against[:12]}), "
                 "committed or not"
             )
         else:
@@ -607,13 +616,14 @@ def _scan_repository(
     else:
         mode_argv = ["--full-repo-scan"]
         scanned = "every Terraform file in the repository"
+    config, baseline_argv, config_message = _repository_config(root, against)
 
     return _scan(
         ["--repo-dir", root, *mode_argv, *baseline_argv, *plan_argv, *_common_argv()],
         config,
         against=against,
         repository_policy=True,
-        scanned=scanned,
+        scanned=scanned + config_message,
     )
 
 

@@ -169,6 +169,7 @@ from .settings_together import (
     S3AclWithoutOwnershipControlsRule,
     SettingsRefusedTogetherRule,
 )
+from .signature_checks import RegistryModuleMismatchRule, UnknownDataOrProviderArgumentRule
 from .ssm_secret import SsmParameterExposesSecretRule
 from .structure_and_security import (
     ApiGatewayNoAuthRule,
@@ -201,6 +202,7 @@ from .validity import (
     UndeclaredReferenceRule,
     UnknownBlockRule,
 )
+from .weakened import ProtectionRemovedRule, ProviderLocationChangedRule
 
 #: The rules this build reaches for by name. The .tfvars and terragrunt
 #: scanners judge a value by exactly the same standard as a resource attribute,
@@ -636,6 +638,14 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
         return ModuleCallMismatchRule()
     if engine == "stateful_resource_destroyed":
         return StatefulResourceDestroyedRule()
+    if engine == "unknown_data_or_provider_argument":
+        return UnknownDataOrProviderArgumentRule()
+    if engine == "registry_module_mismatch":
+        return RegistryModuleMismatchRule()
+    if engine == "protection_removed":
+        return ProtectionRemovedRule()
+    if engine == "provider_location_changed":
+        return ProviderLocationChangedRule()
     if engine == "sns_aws_managed_key_unusable_by_publisher":
         # Reported by SnsTopicEncryptionRule, which reads both settings of a topic at once.
         return None

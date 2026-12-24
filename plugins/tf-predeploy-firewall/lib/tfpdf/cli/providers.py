@@ -6,6 +6,7 @@ import re
 import sys
 
 from ..diff import ChangedFile
+from ..jsonconfig import as_hcl
 from ..providerversion import PROVIDER_VARIANTS
 from ..schema import Coverage
 
@@ -72,9 +73,10 @@ def detect_providers(files: list[ChangedFile]) -> list[str]:
     """
     seen: set[str] = set()
     for changed_file in files:
-        for match in _PROVIDER_PREFIX.finditer(changed_file.head_content):
+        content = as_hcl(changed_file.path, changed_file.head_content)
+        for match in _PROVIDER_PREFIX.finditer(content):
             seen.add(match.group(1).decode())
-        for match in _PROVIDER_ARGUMENT.finditer(changed_file.head_content):
+        for match in _PROVIDER_ARGUMENT.finditer(content):
             local_name = match.group(1).decode()
             if local_name in PROVIDER_VARIANTS:
                 seen.add(local_name)

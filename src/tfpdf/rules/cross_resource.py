@@ -8,6 +8,7 @@ role in security.tf and a Secrets Manager secret version in database.tf).
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 
 from ..parser import Attribute, Kind, Resource
 from ..report.finding import Category, Finding, Severity
@@ -16,6 +17,7 @@ from .base import FileInput
 from .known_aws import KNOWN_AWS_MANAGED_POLICIES, closest_known
 
 
+@lru_cache(maxsize=4096)
 def _without_comments(text: str) -> str:
     """Blank HCL comments outside string literals, preserving every byte offset.
 

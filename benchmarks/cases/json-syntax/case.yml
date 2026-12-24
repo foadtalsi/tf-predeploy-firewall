@@ -1,0 +1,12 @@
+description: The same mistakes and near misses as in HCL, written in Terraform's JSON syntax.
+expect:
+  - {rule: open_cidr_in_block, target: "aws_security_group.ssh"}
+  - {rule: public_data_store, target: "aws_db_instance.public"}
+  - {rule: unknown_attribute, target: "aws_sqs_queue.misspelled"}
+  - {rule: undeclared_reference, target: "aws_sqs_queue.reads_missing"}
+must_not_report:
+  - {rule: open_cidr_in_block, target: "aws_security_group.internal"}
+  - {rule: public_data_store, target: "aws_db_instance.private"}
+  - {rule: unknown_attribute, target: "aws_sqs_queue.valid"}
+  - {rule: undeclared_reference, target: "aws_sqs_queue.valid"}
+  - {rule: unsupported_file_format, target: "file:main.tf.json"}

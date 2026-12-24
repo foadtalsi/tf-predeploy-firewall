@@ -337,6 +337,24 @@ RULES: list[Rule] = [
             judge_written_text=True,
         ),
     ),
+    # `curl https://… | bash`: whoever controls the address, or the network when it is http,
+    # runs what they want with the rights of the machine or of the pipeline.
+    Rule(
+        id="downloaded_script_executed",
+        category="tutorial_pattern",
+        severity="medium",
+        maturity="experimental",
+        message="{location}{attr_q} downloads a script and runs it without checking it — whoever controls that address runs code here; download a fixed version and verify its checksum first",
+        match=Match(
+            scope="any_attribute",
+            kinds=["resource", "data", "module"],
+            value_matches=(
+                "\\b(?:curl|wget)\\b[^\\n;&|]*\\|\\s*(?:sudo\\s+(?:-\\S+\\s+)*)?(?:/(?:usr/)?bin/)?(?:ba|z|da|k)?sh\\b"
+                "|\\b(?:ba|z|da|k)?sh\\s+(?:-c\\s+)?[\"']?(?:<\\(|\\$\\()\\s*(?:curl|wget)\\b"
+            ),
+            judge_written_text=True,
+        ),
+    ),
     # 40 characters of base64. The character class alone matches any long run
     # of [a-z0-9/+], which an ordinary file path reaches easily — running this
     # scanner against its own repository reported a `local-exec` build command
@@ -1443,7 +1461,7 @@ RULES: list[Rule] = [
         id="open_authorized_network",
         category="public_exposure",
         severity="high",
-        maturity="experimental",
+        maturity="validated",
         message='"{attr} (inside {block} block)" authorizes 0.0.0.0/0 on {resource} — every address on the internet may connect, and credentials become the only barrier; list the networks that need access, or use private IP',
         match=Match(
             scope="block_attribute",
@@ -1495,7 +1513,7 @@ RULES: list[Rule] = [
         id="public_gcs_acl",
         category="public_exposure",
         severity="high",
-        maturity="experimental",
+        maturity="validated",
         message="{attr} = {value_q} on {resource} opens the bucket or object to allUsers (anyone on the internet) or allAuthenticatedUsers (anyone with a Google account)",
         match=Match(
             scope="attribute",
@@ -1523,7 +1541,7 @@ RULES: list[Rule] = [
         id="basic_role_granted",
         category="permissive_iam",
         severity="medium",
-        maturity="experimental",
+        maturity="validated",
         message="{location}role = {value_q} on {resource} is a basic role — it grants nearly every permission in every service; grant the predefined roles the member actually needs",
         match=Match(
             scope="any_attribute",
@@ -1548,7 +1566,7 @@ RULES: list[Rule] = [
         id="gke_legacy_abac",
         category="permissive_iam",
         severity="high",
-        maturity="experimental",
+        maturity="validated",
         message="enable_legacy_abac = true on {resource} — legacy ABAC grants broad permissions to every identity in the cluster, including its service accounts and nodes, and bypasses RBAC",
         match=Match(
             scope="attribute",
@@ -1616,7 +1634,7 @@ RULES: list[Rule] = [
         id="k8s_privileged_container",
         category="permissive_iam",
         severity="high",
-        maturity="experimental",
+        maturity="validated",
         message="privileged = true in a security_context on {resource} — a privileged container has every capability and the host's devices, so a compromise of the container is a compromise of the node",
         match=Match(
             scope="block_attribute",
@@ -1631,7 +1649,7 @@ RULES: list[Rule] = [
         id="k8s_privilege_escalation_allowed",
         category="permissive_iam",
         severity="medium",
-        maturity="experimental",
+        maturity="validated",
         message="allow_privilege_escalation = true in a security_context on {resource} — a process in the container can gain more privileges than its parent, through setuid binaries or file capabilities",
         match=Match(
             scope="block_attribute",
@@ -1646,7 +1664,7 @@ RULES: list[Rule] = [
         id="k8s_host_namespace",
         category="permissive_iam",
         severity="high",
-        maturity="experimental",
+        maturity="validated",
         message="{attr} = true on {resource} — the pod shares the node's network, process or IPC namespace, so it sees and reaches what every other pod on that node does",
         match=Match(
             scope="block_attribute",
@@ -1662,7 +1680,7 @@ RULES: list[Rule] = [
         id="k8s_host_path_volume",
         category="permissive_iam",
         severity="high",
-        maturity="experimental",
+        maturity="validated",
         message='{resource} mounts the node directory "{value}" through a host_path volume — a container that can write to the node\'s filesystem can usually take over the node',
         match=Match(
             scope="block_attribute",
@@ -1677,7 +1695,7 @@ RULES: list[Rule] = [
         id="k8s_binding_to_everyone",
         category="permissive_iam",
         severity="critical",
-        maturity="experimental",
+        maturity="validated",
         message='{resource} binds a role to "{value}" — that group is every caller of the API server (system:authenticated is anyone with any valid credential), so the role\'s permissions are public',
         match=Match(
             scope="block_attribute",
@@ -1716,7 +1734,7 @@ RULES: list[Rule] = [
         id="helm_repository_over_http",
         category="encryption_disabled",
         severity="medium",
-        maturity="experimental",
+        maturity="validated",
         message='repository = "{value}" on {resource} — the chart is downloaded over plain HTTP, so anyone on the path can replace what gets installed in the cluster',
         match=Match(
             scope="attribute",
@@ -1733,7 +1751,7 @@ RULES: list[Rule] = [
         id="helm_set_secret_literal",
         category="tutorial_pattern",
         severity="critical",
-        maturity="experimental",
+        maturity="validated",
         message="a set entry on {resource} writes a literal value into a chart setting named like a credential — credentials must not be committed in plain text; pass a reference through set_sensitive",
         match=Match(
             scope="block_attribute",
@@ -1753,7 +1771,7 @@ RULES: list[Rule] = [
         id="cloudflare_ssl_off_or_flexible",
         category="encryption_disabled",
         severity="high",
-        maturity="experimental",
+        maturity="validated",
         message='the zone\'s SSL mode is "{value}" on {resource} — Cloudflare then reaches the origin over plain HTTP, so traffic is unencrypted behind the edge while browsers show a padlock; use full or strict',
         match=Match(
             scope="attribute",
@@ -1768,7 +1786,7 @@ RULES: list[Rule] = [
         id="cloudflare_min_tls_below_1_2",
         category="encryption_disabled",
         severity="medium",
-        maturity="experimental",
+        maturity="validated",
         message="the zone accepts TLS {value} on {resource} — TLS 1.0 and 1.1 are deprecated and fail PCI DSS; set min_tls_version to 1.2",
         match=Match(
             scope="attribute",
@@ -1783,7 +1801,7 @@ RULES: list[Rule] = [
         id="cloudflare_r2_public_dev_url",
         category="public_exposure",
         severity="high",
-        maturity="experimental",
+        maturity="validated",
         message="enabled = true on {resource} — the bucket is served on its public r2.dev URL, so every object in it can be downloaded by anyone who has the address",
         match=Match(
             scope="attribute",
@@ -1798,7 +1816,7 @@ RULES: list[Rule] = [
         id="cloudflare_access_bypass",
         category="public_exposure",
         severity="high",
-        maturity="experimental",
+        maturity="validated",
         message='decision = "bypass" on {resource} — requests the policy includes skip Cloudflare Access entirely, with no identity check and no log of who came in',
         match=Match(
             scope="any_attribute",
@@ -2103,6 +2121,37 @@ RULES: list[Rule] = [
         category="force_new_change",
         severity="high",
         engine="stateful_resource_destroyed",
+        maturity="stable",
+    ),
+    # Names that data sources, provider blocks and registry modules do not have.
+    Rule(
+        id="unknown_data_or_provider_argument",
+        category="unknown_attribute",
+        severity="high",
+        engine="unknown_data_or_provider_argument",
+        maturity="experimental",
+    ),
+    Rule(
+        id="registry_module_mismatch",
+        category="unknown_attribute",
+        severity="high",
+        engine="registry_module_mismatch",
+        maturity="experimental",
+    ),
+    # A protection against deletion that was there before the change and no longer is.
+    Rule(
+        id="protection_removed",
+        category="missing_lifecycle",
+        severity="high",
+        engine="protection_removed",
+        maturity="experimental",
+    ),
+    # A stateful resource whose provider looks in another region or account than before.
+    Rule(
+        id="provider_location_changed",
+        category="force_new_change",
+        severity="high",
+        engine="provider_location_changed",
         maturity="experimental",
     ),
     # ---------------------------------------------------------------------
@@ -2182,7 +2231,7 @@ RULES: list[Rule] = [
         category="unknown_attribute",
         severity="high",
         engine="missing_required_argument",
-        maturity="experimental",
+        maturity="stable",
     ),
     # An exported attribute, such as arn, written as an argument.
     Rule(
@@ -2190,7 +2239,7 @@ RULES: list[Rule] = [
         category="unknown_attribute",
         severity="high",
         engine="read_only_attribute_set",
-        maturity="experimental",
+        maturity="validated",
     ),
     # unknown_attribute reads arguments; this reads the blocks beside them.
     Rule(
@@ -2198,7 +2247,7 @@ RULES: list[Rule] = [
         category="unknown_attribute",
         severity="high",
         engine="unknown_block",
-        maturity="experimental",
+        maturity="stable",
     ),
     # Text where the provider takes a number or a bool.
     Rule(
@@ -2206,7 +2255,7 @@ RULES: list[Rule] = [
         category="unknown_attribute",
         severity="high",
         engine="invalid_argument_type",
-        maturity="experimental",
+        maturity="validated",
     ),
     # The same resource, data source, module, output or local declared twice.
     Rule(
@@ -2214,7 +2263,7 @@ RULES: list[Rule] = [
         category="tutorial_pattern",
         severity="high",
         engine="duplicate_declaration",
-        maturity="experimental",
+        maturity="stable",
     ),
     # var.x, local.x, a resource or one of its attributes that does not exist.
     Rule(
@@ -2222,7 +2271,7 @@ RULES: list[Rule] = [
         category="unknown_attribute",
         severity="high",
         engine="undeclared_reference",
-        maturity="experimental",
+        maturity="stable",
     ),
     # Inputs and outputs that a module of the repository does not have.
     Rule(
@@ -2230,7 +2279,7 @@ RULES: list[Rule] = [
         category="unknown_attribute",
         severity="high",
         engine="module_call_mismatch",
-        maturity="experimental",
+        maturity="stable",
     ),
     # Expressions Terraform refuses.
     Rule(
@@ -2238,14 +2287,14 @@ RULES: list[Rule] = [
         category="unknown_attribute",
         severity="high",
         engine="unknown_function_call",
-        maturity="experimental",
+        maturity="stable",
     ),
     Rule(
         id="dependency_cycle",
         category="unknown_attribute",
         severity="high",
         engine="dependency_cycle",
-        maturity="experimental",
+        maturity="validated",
     ),
     Rule(
         id="invalid_for_each_type",
@@ -2493,14 +2542,14 @@ RULES: list[Rule] = [
         category="tutorial_pattern",
         severity="high",
         engine="name_refused_by_cloud",
-        maturity="experimental",
+        maturity="validated",
     ),
     Rule(
         id="value_refused_by_cloud",
         category="tutorial_pattern",
         severity="high",
         engine="value_refused_by_cloud",
-        maturity="experimental",
+        maturity="validated",
     ),
     Rule(
         id="retired_engine_version",
@@ -2521,7 +2570,7 @@ RULES: list[Rule] = [
         category="tutorial_pattern",
         severity="high",
         engine="fargate_task_refused",
-        maturity="experimental",
+        maturity="validated",
     ),
     Rule(
         id="lambda_vpc_permission_missing",
@@ -2563,7 +2612,7 @@ RULES: list[Rule] = [
         category="tutorial_pattern",
         severity="high",
         engine="settings_refused_together",
-        maturity="experimental",
+        maturity="validated",
     ),
     Rule(
         id="s3_acl_without_ownership_controls",
@@ -2591,7 +2640,7 @@ RULES: list[Rule] = [
         category="permissive_iam",
         severity="medium",
         engine="iam_unknown_action",
-        maturity="experimental",
+        maturity="validated",
     ),
     Rule(
         id="iam_privilege_escalation_path",
@@ -2727,6 +2776,15 @@ DOCS: list[CategoryDoc] = [
             "error, so `terraform validate` passes and the setting silently does nothing.\n"
             "Map values (`labels`, `data`, `tags`), dynamic blocks and objects with a\n"
             "computed key are not judged.\n"
+            "\n"
+            "The same check covers `data` sources, `provider` blocks\n"
+            "(`unknown_data_or_provider_argument`) and the inputs and outputs of the most\n"
+            "used public registry modules (`registry_module_mismatch`). A module is judged\n"
+            "only when its `version` leads to a release this scanner knows.\n"
+            "\n"
+            "Other findings here are errors `terraform validate` stops on: a function that\n"
+            "does not exist, a missing required argument, an unknown block, a name that is\n"
+            "not declared, an input a local module does not have, a dependency cycle.\n"
             "\n"
             "## Why it matters\n"
             "\n"
@@ -2868,6 +2926,10 @@ DOCS: list[CategoryDoc] = [
             "Pass it through `set_sensitive` with a value from a variable or a secret\n"
             "store, which also keeps it out of the plan output.\n"
             "\n"
+            "**Downloaded scripts** (`downloaded_script_executed`): `curl ... | bash` in a\n"
+            "provisioner or a startup script runs whatever the site serves that day.\n"
+            "Download the file, check its checksum, then run it.\n"
+            "\n"
             "## What this deliberately does not report\n"
             "\n"
             "A value written to be replaced: one in angle brackets (`<YOUR_API_KEY>`),\n"
@@ -2900,6 +2962,17 @@ DOCS: list[CategoryDoc] = [
             "The provider marks this argument `ForceNew`: it cannot be changed on\n"
             "an existing resource. Applying this diff destroys the resource and creates a\n"
             "replacement.\n"
+            "\n"
+            "Two other changes have the same effect without touching an argument of the\n"
+            "resource:\n"
+            "\n"
+            "- `stateful_resource_destroyed`: the resource, the `module` block that holds it,\n"
+            "  or some of its `count` or `for_each` instances are gone. A rename without a\n"
+            "  `moved` block is one of these. Add `moved`, or a `removed` block when the\n"
+            "  resource should live on outside Terraform.\n"
+            "- `provider_location_changed`: the region, project or subscription of the\n"
+            "  provider changed, or the resource uses another provider alias. Terraform then\n"
+            "  looks for the resource where it does not exist.\n"
             "\n"
             "## Why it matters\n"
             "\n"
@@ -2984,6 +3057,10 @@ DOCS: list[CategoryDoc] = [
             "the provider refuses the delete, and `prevent_destroy` only adds a plan-time\n"
             "refusal. In a directory named `prod`, `production` or `prd`, the findings of\n"
             "this category rise one level.\n"
+            "\n"
+            "`protection_removed` reports a change that takes away `prevent_destroy` or a\n"
+            "deletion protection the resource had before. The apply itself destroys nothing;\n"
+            "the next one can.\n"
             "\n"
             "## If you disagree\n"
             "\n"
@@ -3372,11 +3449,10 @@ DOCS: list[CategoryDoc] = [
             "  checks off, and medium when the version was already there. List the\n"
             "  provider under `accept_provider_version_mismatch` in the configuration to\n"
             "  accept it.\n"
-            "- `unsupported_file_format` (high): JSON syntax (`.tf.json`, `.tofu.json`),\n"
-            "  which this scanner does not analyse. It blocks like a file that does not\n"
-            "  parse: otherwise writing a resource as JSON would carry it past every\n"
-            "  rule. A repository of generated `.tf.json` files can exclude them with\n"
-            "  `ignore_paths`, a written decision a reviewer can see.\n"
+            "- `unsupported_file_format` (high): a `.tf.json` or `.tofu.json` file that is\n"
+            "  valid JSON but not a Terraform configuration, or that has a comment or a\n"
+            "  heredoc inside a `${...}` expression. Every other file in JSON syntax is\n"
+            "  checked by the same rules as HCL.\n"
             "\n"
             "## Why it matters\n"
             "\n"

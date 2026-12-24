@@ -6,6 +6,8 @@ significant outside brackets; indented heredocs remove common body indentation.
 
 from __future__ import annotations
 
+import re
+from collections.abc import Container
 from dataclasses import dataclass
 from enum import Enum, auto
 
@@ -19,6 +21,8 @@ _ID_START = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_")
 _ID_CONT = _ID_START | frozenset("0123456789-")
 _DIGITS = frozenset("0123456789")
 _HEX = frozenset("0123456789abcdefABCDEF")
+#: What a quoted string holds before the next quote, escape, template or end of line.
+_PLAIN_TEXT = re.compile(r'[^"$%\\\n]+')
 
 #: Backslash escapes HCL recognises inside a quoted template. `$${` and `%%{`
 #: are template escapes rather than backslash escapes and are handled inline.
@@ -141,20 +145,23 @@ class Lexer:
         return self.text.startswith(s, self.i)
 
     def _advance(self, n: int = 1) -> str:
-        out: list[str] = []
-        for _ in range(n):
-            if self._at_end():
-                break
-            character = self.text[self.i]
-            out.append(character)
-            self.i += 1
-            self.byte += len(character.encode("utf-8"))
-            if character == "\n":
-                self.line += 1
-                self.column = 1
-            else:
-                self.column += 1
-        return "".join(out)
+        passed = self.text[self.i : self.i + n]
+        self.i += len(passed)
+        self.byte += len(passed) if passed.isascii() else len(passed.encode("utf-8"))
+        newlines = passed.count("\n")
+        if newlines:
+            self.line += newlines
+            self.column = len(passed) - passed.rfind("\n")
+        else:
+            self.column += len(passed)
+        return passed
+
+    def _advance_while(self, characters: Container[str]) -> str:
+        """Move past every following character that is one of these."""
+        end = self.i
+        while end < len(self.text) and self.text[end] in characters:
+            end += 1
+        return self._advance(end - self.i)
 
     def _tok(self, t: T, text: str, start: Pos, raw: str = "") -> Token:
         return Token(t, text, Range(self.filename, start, self._pos()), raw)
@@ -213,8 +220,7 @@ class Lexer:
     # --- normal mode ------------------------------------------------------
 
     def _next_normal_token(self) -> Token:
-        while not self._at_end() and self._peek() in " \t\r":
-            self._advance()
+        self._advance_while(" \t\r")
 
         start = self._pos()
         if self._at_end():
@@ -252,10 +258,9 @@ class Lexer:
         return self._scan_operator(start, character)
 
     def _scan_line_comment(self, start: Pos) -> Token:
-        buffer: list[str] = []
-        while not self._at_end() and self._peek() != "\n":
-            buffer.append(self._advance())
-        return self._tok(T.COMMENT, "".join(buffer), start)
+        end = self.text.find("\n", self.i)
+        text = self._advance((len(self.text) if end == -1 else end) - self.i)
+        return self._tok(T.COMMENT, text, start)
 
     def _scan_block_comment(self, start: Pos) -> Token:
         buffer = [self._advance(2)]
@@ -268,10 +273,7 @@ class Lexer:
         return self._tok(T.COMMENT, "".join(buffer), start)
 
     def _scan_ident(self, start: Pos) -> Token:
-        buffer: list[str] = []
-        while not self._at_end() and self._peek() in _ID_CONT:
-            buffer.append(self._advance())
-        return self._tok(T.IDENT, "".join(buffer), start)
+        return self._tok(T.IDENT, self._advance_while(_ID_CONT), start)
 
     def _scan_number(self, start: Pos) -> Token:
         buffer: list[str] = []
@@ -391,9 +393,10 @@ class Lexer:
                 continue
             if character == "\n":
                 break  # the next call reports the unterminated string and closes it
-            consumed_character = self._advance()
-            raw.append(consumed_character)
-            out.append(consumed_character)
+            plain = _PLAIN_TEXT.match(self.text, self.i)
+            consumed = self._advance(plain.end() - self.i if plain is not None else 1)
+            raw.append(consumed)
+            out.append(consumed)
         return self._tok(T.QUOTED_LIT, "".join(out), start, "".join(raw))
 
     def _scan_escape(self, start: Pos) -> str:

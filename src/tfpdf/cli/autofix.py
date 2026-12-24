@@ -21,6 +21,7 @@ from pathlib import Path
 
 from .. import parser
 from .._httpjson import HTTPError, get_json, send_json
+from ..configfile import is_json_configuration
 from ..hcl.diagnostics import HCLParseError
 from ..report.finding import Finding, Fix, Severity
 from . import terraformscan
@@ -210,7 +211,11 @@ def propose(args: argparse.Namespace, findings: list[Finding], post_comment: boo
     }
     grouped: dict[str, list[Finding]] = {}
     for finding in sorted(findings, key=lambda f: list(Severity).index(f.severity), reverse=True):
-        if not finding.waived and finding.file in sources:
+        if (
+            not finding.waived
+            and finding.file in sources
+            and not is_json_configuration(finding.file)
+        ):
             grouped.setdefault(finding.file, []).append(finding)
     for filename, file_findings in grouped.items():
         try:

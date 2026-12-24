@@ -7,6 +7,7 @@ from __future__ import annotations
 import gzip
 import json
 from dataclasses import dataclass, field
+from functools import cache
 from importlib import resources
 from typing import IO, Any
 
@@ -251,7 +252,9 @@ class KnowledgeBase:
             resource = pack.resource(r_type)
             if resource is not None:
                 return resource.critical
-        return False
+        # The embedded packs describe a subset of the types; the list of those holding data is
+        # shipped whole.
+        return r_type in _curated_critical_types()
 
     def coverage(self) -> Coverage:
         seen: set[str] = set()
@@ -320,6 +323,17 @@ class KnowledgeBase:
             f"https://registry.terraform.io/providers/{namespace}/{pack.provider}/"
             f"{version}/docs/{section}/{slug}"
         )
+
+
+@cache
+def _curated_critical_types() -> frozenset[str]:
+    """Every resource type listed as holding data, for all providers."""
+    curated = resources.files(__package__).joinpath("curated")
+    types: set[str] = set()
+    for directory in [curated, *(entry for entry in curated.iterdir() if entry.is_dir())]:
+        listing = directory.joinpath("critical_stateful_resources.json")
+        types.update(json.loads(listing.read_text(encoding="utf-8"))["resource_types"])
+    return frozenset(types)
 
 
 def parse_pack(fp: IO[bytes] | bytes) -> _LoadedPack:

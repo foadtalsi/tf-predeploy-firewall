@@ -71,6 +71,14 @@ The separate ForceNew extractor is Go tooling, not the scanner runtime. If you e
 it, run `gofmt`, `go vet ./...`, and `go test ./...` from
 `tools/forcenew-extractor`.
 
+## Refresh the embedded lists
+
+Before a release, with Terraform installed:
+
+- `python tools/update_iam_actions.py`: the IAM actions AWS publishes;
+- `python tools/update_signatures.py`: the arguments of data sources and `provider` blocks, and
+  the inputs and outputs of the most used registry modules.
+
 ## Keep changes readable
 
 Write documentation, comments, and docstrings in English. Describe what a function

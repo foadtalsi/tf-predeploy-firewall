@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping
 from dataclasses import replace
+from functools import lru_cache
 
 from .. import hcl
 from ..hcl import HCLParseError
@@ -83,6 +84,7 @@ def module_sources(file_input: FileInput) -> dict[str, bytes]:
     return file_input.module_sources or {file_input.path: file_input.head_source}
 
 
+@lru_cache(maxsize=4096)
 def without_comments(body: str) -> str:
     """Replace HCL comments (`#`, `//`, `/* ... */`) outside quoted strings with spaces,
     preserving newlines so line-offset calculations remain exact."""

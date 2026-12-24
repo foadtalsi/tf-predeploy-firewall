@@ -1,0 +1,93 @@
+{
+  "//": "Written by a generator.",
+  "variable": {
+    "office": {
+      "type": "string",
+      "default": "0.0.0.0/0"
+    }
+  },
+  "resource": {
+    "aws_security_group": {
+      "ssh": {
+        "name": "ssh",
+        "ingress": [
+          {
+            "from_port": 22,
+            "to_port": 22,
+            "protocol": "tcp",
+            "cidr_blocks": [
+              "${var.office}"
+            ]
+          }
+        ],
+        "egress": [
+          {
+            "from_port": 0,
+            "to_port": 0,
+            "protocol": "-1",
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ]
+          }
+        ]
+      },
+      "internal": {
+        "name": "internal",
+        "ingress": [
+          {
+            "from_port": 22,
+            "to_port": 22,
+            "protocol": "tcp",
+            "cidr_blocks": [
+              "10.0.0.0/8"
+            ]
+          }
+        ],
+        "egress": [
+          {
+            "from_port": 0,
+            "to_port": 0,
+            "protocol": "-1",
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ]
+          }
+        ]
+      }
+    },
+    "aws_db_instance": {
+      "public": {
+        "engine": "postgres",
+        "instance_class": "db.t4g.medium",
+        "publicly_accessible": true,
+        "storage_encrypted": true,
+        "lifecycle": {
+          "prevent_destroy": true
+        }
+      },
+      "private": {
+        "engine": "postgres",
+        "instance_class": "db.t4g.medium",
+        "publicly_accessible": false,
+        "storage_encrypted": true,
+        "lifecycle": {
+          "prevent_destroy": true
+        }
+      }
+    },
+    "aws_sqs_queue": {
+      "misspelled": {
+        "nam": "jobs"
+      },
+      "valid": {
+        "name": "${aws_security_group.internal.name}-jobs",
+        "tags": {
+          "cost center": "12"
+        }
+      },
+      "reads_missing": {
+        "name": "${var.queue}"
+      }
+    }
+  }
+}

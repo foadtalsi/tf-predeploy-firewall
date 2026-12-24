@@ -33,6 +33,11 @@ _BACKEND_REMEDY = (
 )
 
 
+#: A shorter value, such as the "0" of a lint configuration, holds no credential. The rule that
+#: reads .tf files has the same minimum.
+_MIN_CREDENTIAL_LENGTH = 4
+
+
 def is_tfvars_path(path: str) -> bool:
     """Recognize variable files, .auto.tfvars and JSON forms included, and .tfbackend files."""
     return path.endswith((".tfvars", ".tfvars.json", ".tfbackend"))
@@ -119,7 +124,12 @@ def _judge_string(path: str, name: str, value: str, line: int) -> list[Finding]:
     # below still applies to it.
     placeholder = looks_like_placeholder(value)
 
-    if is_credential_attr_name(leaf) and not placeholder and could_be_a_secret(value)[1]:
+    if (
+        is_credential_attr_name(leaf)
+        and byte_len(value) >= _MIN_CREDENTIAL_LENGTH
+        and not placeholder
+        and could_be_a_secret(value)[1]
+    ):
         return finding(
             "tfvars_credential_name",
             Severity.CRITICAL,

@@ -14,10 +14,11 @@ from .. import (
 )
 from .arguments import _env_or as _env_or
 from .arguments import build_parser as build_parser
+from .basepolicy import settings_of_the_base_branch
 from .config import ConfigError, load_config, warn_unknown_threshold
 from .dryrun import run_rules_dry_run
 from .goflags import normalize_argv
-from .pipeline import _die, execute_scan, prepare_offline_mode
+from .pipeline import _die, _warn, execute_scan, prepare_offline_mode
 from .pipeline import blocked_by as blocked_by
 from .pipeline import load_knowledge_base as load_knowledge_base
 from .pipeline import load_ruleset as load_ruleset
@@ -76,10 +77,15 @@ def main(argv: list[str] | None = None) -> int:
         return _die(offline_refusal)
 
     arguments.repo_name = repo_full_name(arguments.repo_dir, arguments.repo_name)
-    warn_unknown_threshold(config.block_threshold)
 
     try:
-        return execute_scan(arguments, config, post_comment)
+        with settings_of_the_base_branch(arguments) as replaced_settings:
+            if replaced_settings:
+                config = load_config(arguments.config)
+                for message in replaced_settings:
+                    _warn(message)
+            warn_unknown_threshold(config.block_threshold)
+            return execute_scan(arguments, config, post_comment, replaced_settings)
     except (ConfigError, diff.GitError) as exc:
         return _die(str(exc))
     except Exception as exc:

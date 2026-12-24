@@ -250,10 +250,14 @@ def _is_connection_string_without_credential(value: str) -> bool:
     )
 
 
+#: `desktops.example.com`, which is what connection_string holds on a WorkSpaces alias.
+_DOMAIN_NAME_RE = re.compile(r"(?:[a-z0-9-]+\.){2,}[a-z]{2,}")
+
+
 def could_be_a_secret(value: str) -> tuple[float, bool]:
     """Whether a literal under a credential name could hold the credential: not a setting word
-    such as a unit of time, not a reference to a secret manager, and not a connection string
-    that leaves the password out."""
+    such as a unit of time, not a reference to a secret manager, not a domain name, and not a
+    connection string that leaves the password out."""
     folded = value.strip().lower()
     if folded in SETTING_WORDS:
         return 0.0, False
@@ -264,6 +268,8 @@ def could_be_a_secret(value: str) -> tuple[float, bool]:
         return 0.0, False
     # https://vault-name.vault.azure.net/secrets/db-password names an Azure Key Vault secret.
     if ".vault.azure.net/secrets/" in folded:
+        return 0.0, False
+    if _DOMAIN_NAME_RE.fullmatch(value.strip()):
         return 0.0, False
     if _is_connection_string_without_credential(value.strip()):
         return 0.0, False

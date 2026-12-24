@@ -22,6 +22,8 @@ def actions_by_service() -> dict[str, list[str]]:
         for line in file.read_text(encoding="utf-8").splitlines():
             service, _, names = line.partition(":")
             services[service] = names.split()
+    # Named by the API Gateway developer guide, and left out of the published list.
+    services["apigateway"] += ["HEAD", "OPTIONS"]
     return services
 
 

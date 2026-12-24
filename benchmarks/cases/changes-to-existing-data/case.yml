@@ -1,0 +1,26 @@
+description: What a change takes from resources that exist, through the module, the protection or the provider that holds them.
+expect:
+  - {rule: stateful_resource_destroyed, target: "module.removed"}
+  - {rule: stateful_resource_destroyed, target: "module.renamed"}
+  - {rule: stateful_resource_destroyed, target: "module.fewer"}
+  - {rule: stateful_resource_destroyed, target: "module.database"}
+  - {rule: stateful_resource_destroyed, target: "module.replaced"}
+  - {rule: protection_removed, target: "aws_dynamodb_table.guard_removed"}
+  - {rule: protection_removed, target: "aws_dynamodb_table.guard_false"}
+  - {rule: protection_removed, target: "aws_dynamodb_table.protection_false"}
+  - {rule: protection_removed, target: "aws_dynamodb_table.protection_dropped"}
+  - {rule: protection_removed, target: "aws_dynamodb_table.protection_by_variable"}
+  - {rule: provider_location_changed, target: "provider.aws"}
+  - {rule: provider_location_changed, target: "aws_dynamodb_table.other_alias"}
+  - {rule: provider_location_changed, target: "aws_dynamodb_table.own_region"}
+must_not_report:
+  - {rule: stateful_resource_destroyed, target: "module.moved"}
+  - {rule: stateful_resource_destroyed, target: "module.forgotten"}
+  - {rule: stateful_resource_destroyed, target: "module.kept"}
+  - {rule: stateful_resource_destroyed, target: "module.stateless_removed"}
+  - {rule: stateful_resource_destroyed, target: "module.queue"}
+  - {rule: protection_removed, target: "aws_dynamodb_table.guard_kept"}
+  - {rule: protection_removed, target: "aws_dynamodb_table.protection_kept"}
+  - {rule: protection_removed, target: "aws_dynamodb_table.never_protected"}
+  - {rule: provider_location_changed, target: "provider.aws.paris"}
+  - {rule: provider_location_changed, target: "aws_dynamodb_table.same_region"}

@@ -50,6 +50,8 @@ DATA_LOSS_RULES = frozenset(
         "deletion_protection_disabled",
         "destroy_deletes_contents",
         "force_new_change",
+        "stateful_resource_destroyed",
+        "provider_location_changed",
     }
 )
 

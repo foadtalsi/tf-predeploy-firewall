@@ -30,6 +30,44 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 ## [Unreleased]
 
+Two changes are visible on upgrade. Seven rules that reported without blocking now block, and a
+pull request can no longer change the settings it is judged by.
+
+### Added
+
+- Files in JSON syntax (`.tf.json`, `.tofu.json`) are checked by every rule. They were only
+  reported as not analysed.
+- `stateful_resource_destroyed` follows modules: a `module` block that is removed, renamed without
+  `moved` or given fewer instances is reported when it holds data, for local modules and for
+  common registry modules such as `rds` and `s3-bucket`.
+- Five experimental rules, which report and never block:
+  - `protection_removed`: a change takes away `prevent_destroy` or a deletion protection;
+  - `provider_location_changed`: the region, project or alias behind a stateful resource changes;
+  - `unknown_data_or_provider_argument`: an argument a `data` source or a `provider` block does
+    not have;
+  - `registry_module_mismatch`: an input or output a public registry module does not have;
+  - `downloaded_script_executed`: `curl ... | bash` in a provisioner or a startup script.
+- `tools/update_signatures.py` refreshes the lists behind the third and fourth ones.
+
+### Changed
+
+- A pull request that modifies the file given by `--config` or `--rules` is judged by the version
+  its branch started from. The new one applies once merged. The MCP server does the same.
+- `unknown_function_call`, `missing_required_argument`, `undeclared_reference`, `unknown_block`,
+  `duplicate_declaration`, `module_call_mismatch` and `stateful_resource_destroyed` are now
+  `stable`: they block at the default threshold.
+- 23 experimental rules are now `validated`: they block when listed in `enforce_rules`. See the
+  [benchmark](benchmarks/RESULTS.md) for the list.
+- Scans of large repositories take less than half the time.
+
+### Fixed
+
+- Stateful types known to the scanner but described only by an extended pack, such as
+  `aws_cognito_user_pool`, were not treated as holding data without that pack.
+- A domain name in `connection_string` and values of fewer than four characters in variable files
+  were reported as credentials, which blocked.
+- `apigateway:HEAD` and `apigateway:OPTIONS` were reported as unknown IAM actions.
+
 ## [v1.15.0] - 2026-12-23
 
 ### Added
