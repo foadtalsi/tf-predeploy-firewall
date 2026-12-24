@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| v1.17.0 | 2026-12-24 | 157 more recommended settings, public AWS modules read by the rules on AWS settings, six new experimental rules, false positives and misreadings fixed |
 | v1.16.0 | 2026-12-24 | 160 recommended settings that never block, a public benchmark against Checkov and Trivy, JSON syntax read by every rule, seven more rules block, a pull request cannot change its own settings |
 | v1.15.0 | 2026-12-23 | 38 more experimental rules (weak settings, far-reaching grants, values the cloud refuses, unknown IAM actions), current AWS, Azure and Cloudflare schemas, valid code no longer blocked, a crash fixed |
 | v1.14.0 | 2026-12-22 | 38 experimental rules (data loss, open access, what Terraform and AWS refuse), computed values and local modules read, credentials in backends, far fewer false blocks |
@@ -30,6 +31,12 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
 
 ## [Unreleased]
+
+## [v1.17.0] - 2026-12-24
+
+None of the new checks blocks a merge by default. Repositories that list
+`settings_refused_together` or `value_refused_by_cloud` in `enforce_rules` also enforce what these
+two rules now report.
 
 ### Added
 
