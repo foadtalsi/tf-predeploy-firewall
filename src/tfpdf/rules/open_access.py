@@ -18,7 +18,15 @@ from ..schema import KnowledgeBase
 from .aws_graph import ModuleGraph
 from .base import FileInput
 from .localtext import attribute_with_locals_written_out
-from .missing_protection import as_list, finding, json_statements, managed, value, values
+from .missing_protection import (
+    as_list,
+    finding,
+    json_statements,
+    managed,
+    registry_modules,
+    value,
+    values,
+)
 from .policyfile import read_policy_file
 
 # --- GitHub Actions trust -------------------------------------------------
@@ -207,6 +215,120 @@ class LambdaPermissionForAnyoneRule:
         return findings
 
 
+# --- registry modules ------------------------------------------------------
+
+#: The arguments that hold the policy of the resource a public AWS module creates.
+_MODULE_POLICIES = {
+    "ecr": ("repository_policy_statements",),
+    "kms": ("key_statements",),
+    "secrets-manager": ("policy_statements",),
+    "sns": ("topic_policy_statements",),
+    "sqs": ("queue_policy_statements", "dlq_queue_policy_statements"),
+}
+
+
+class ModulePolicyOpenToEveryoneRule:
+    """A policy statement given to a public AWS module that admits every AWS account."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        findings: list[Finding] = []
+        for name, arguments in _MODULE_POLICIES.items():
+            for module in registry_modules(file_input, name):
+                for argument in arguments:
+                    for statement in _statements(module.attributes.get(argument)):
+                        if not _admits_everyone(statement):
+                            continue
+                        findings.append(
+                            finding(
+                                file_input,
+                                module,
+                                statement.attributes["principals"].range.start.line,
+                                "module_policy_open_to_everyone",
+                                Category.PUBLIC_EXPOSURE,
+                                Severity.HIGH,
+                                f"{argument} of {module.address()} names every AWS account with "
+                                "no condition — name the accounts or roles that need access, or "
+                                "add a condition on aws:PrincipalOrgID",
+                            )
+                        )
+        return findings
+
+
+def _statements(attribute: Attribute | None) -> Iterator[NestedBlock]:
+    """The statements of a policy written as a list, or as a map in the newer modules."""
+    for written in attribute.objects if attribute is not None else []:
+        if "principals" in written.attributes:
+            yield written
+        else:
+            for named in written.attributes.values():
+                yield from _statements(named)
+
+
+def _admits_everyone(statement: NestedBlock) -> bool:
+    if value(statement, "effect") == "Deny":
+        return False
+    if {"condition", "conditions"} & statement.attributes.keys():
+        return False
+    return any(
+        value(principal, "type") in ("AWS", "*")
+        and "*" in values(principal.attributes.get("identifiers"))
+        for principal in statement.attributes["principals"].objects
+    )
+
+
+_ADMINISTRATION_PORTS = {22: "SSH", 3389: "RDP"}
+
+
+class ModuleNetworkAclOpenRule:
+    """A network ACL rule given to the public VPC module that lets the internet administer
+    machines. The rules the module writes by default admit every port, and are not reported."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        findings: list[Finding] = []
+        for module in registry_modules(file_input, "vpc"):
+            for argument, attribute in module.attributes.items():
+                if argument != "default_network_acl_ingress" and not argument.endswith(
+                    "_inbound_acl_rules"
+                ):
+                    continue
+                for rule in attribute.objects:
+                    ports = _administration_ports_opened(rule)
+                    if not ports:
+                        continue
+                    findings.append(
+                        finding(
+                            file_input,
+                            module,
+                            rule.range.start.line or attribute.range.start.line,
+                            "module_network_acl_open",
+                            Category.PUBLIC_EXPOSURE,
+                            Severity.MEDIUM,
+                            f"{argument} of {module.address()} lets every address reach "
+                            f"{' and '.join(ports)} — a security group is then the only barrier; "
+                            "name the ranges that administer the machines",
+                        )
+                    )
+        return findings
+
+
+def _administration_ports_opened(rule: NestedBlock) -> list[str]:
+    written = {name.strip('"'): attribute.raw_value for name, attribute in rule.attributes.items()}
+    if (
+        "allow" not in (written.get("action"), written.get("rule_action"))
+        or (written.get("cidr_block") != "0.0.0.0/0" and written.get("ipv6_cidr_block") != "::/0")
+        or written.get("protocol") not in ("tcp", "6")
+    ):
+        return []
+    first, last = written.get("from_port", ""), written.get("to_port", "")
+    if not first.isdigit() or not last.isdigit():
+        return []
+    return [
+        f"{name} (port {port})"
+        for port, name in _ADMINISTRATION_PORTS.items()
+        if int(first) <= port <= int(last)
+    ]
+
+
 # --- containers -----------------------------------------------------------
 
 _PRIVILEGED_RE = re.compile(r'"?\bprivileged"?\s*[:=]\s*true\b')
@@ -303,6 +425,42 @@ class AzureDatabaseOpenToInternetRule:
                     "database password becomes the only barrier; name the ranges that need access",
                 )
             )
+        return findings
+
+
+class K8sDefaultAccountIsAdminRule:
+    """The account pods run as when they name none, made an administrator of the cluster."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        findings: list[Finding] = []
+        for binding in managed(
+            file_input, "kubernetes_cluster_role_binding", "kubernetes_cluster_role_binding_v1"
+        ):
+            is_admin = any(
+                block.type == "role_ref" and value(block, "name") == "cluster-admin"
+                for block in binding.blocks
+            )
+            for subject in binding.blocks:
+                if (
+                    is_admin
+                    and subject.type == "subject"
+                    and value(subject, "kind") == "ServiceAccount"
+                    and value(subject, "name") == "default"
+                ):
+                    findings.append(
+                        finding(
+                            file_input,
+                            binding,
+                            subject.attributes["name"].range.start.line,
+                            "k8s_default_account_is_admin",
+                            Category.PERMISSIVE_IAM,
+                            Severity.HIGH,
+                            f"{binding.address()} makes the default account cluster-admin — every "
+                            "pod of the namespace that names no account can then read every "
+                            "secret and change every workload of the cluster",
+                            'name = "operator" # an account that only the pod in question uses',
+                        )
+                    )
         return findings
 
 

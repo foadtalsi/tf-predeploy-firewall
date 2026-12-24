@@ -103,6 +103,7 @@ from .expression_validity import (
     UnknownFunctionCallRule,
 )
 from .iam_reach import (
+    IamIdentityCanEscalateRule,
     IamPrivilegeEscalationPathRule,
     IamReadsAllDataRule,
     PublicPolicyConditionRule,
@@ -136,7 +137,10 @@ from .open_access import (
     AzureOwnerRoleGrantedRule,
     EcsPrivilegedContainerRule,
     IamOidcAnyRepositoryRule,
+    K8sDefaultAccountIsAdminRule,
     LambdaPermissionForAnyoneRule,
+    ModuleNetworkAclOpenRule,
+    ModulePolicyOpenToEveryoneRule,
 )
 from .predicates import CONFIRM_PREDICATES, VALUE_PREDICATES, known_predicates
 from .public_endpoints import (
@@ -154,11 +158,14 @@ from .refused_values import (
 from .refused_wiring import (
     FargateTaskRefusedRule,
     GoogleProjectPolicyOverwrittenRule,
+    K8sLabelRefusedRule,
     K8sWorkloadRefusedRule,
     KmsKeyPolicyLockoutRule,
     LambdaVpcPermissionMissingRule,
+    PolicyPrincipalRefusedRule,
     S3ObjectActionOnBucketArnRule,
 )
+from .registry_settings import settings_of_registry_modules
 from .remote_module import RemoteModuleDataLossRule, RemoteModuleMadePublicRule
 from .schema_constraints import (
     ConflictingArgumentsRule,
@@ -525,14 +532,30 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
         return AdministratorAccessGrantedRule()
     if engine == "iam_service_wildcard":
         return IamServiceWildcardRule()
-    if engine in UNSAFE_SETTINGS:
-        return UnsafeSettingRule(engine, *UNSAFE_SETTINGS[engine])
-    if engine in RECOMMENDED_SETTINGS:
-        return UnsafeSettingRule(engine, Category.RECOMMENDED_SETTING, RECOMMENDED_SETTINGS[engine])
+    if engine in UNSAFE_SETTINGS or engine in RECOMMENDED_SETTINGS:
+        category, settings = UNSAFE_SETTINGS.get(engine) or (
+            Category.RECOMMENDED_SETTING,
+            RECOMMENDED_SETTINGS[engine],
+        )
+        return UnsafeSettingRule(
+            engine, category, [*settings, *settings_of_registry_modules(settings)]
+        )
     if engine in RECOMMENDED_WIRING:
         return RecommendedWiringRule(engine)
     if engine == "s3_public_access_block_incomplete":
         return S3PublicAccessBlockIncompleteRule()
+    if engine == "module_policy_open_to_everyone":
+        return ModulePolicyOpenToEveryoneRule()
+    if engine == "module_network_acl_open":
+        return ModuleNetworkAclOpenRule()
+    if engine == "k8s_default_account_is_admin":
+        return K8sDefaultAccountIsAdminRule()
+    if engine == "policy_principal_refused":
+        return PolicyPrincipalRefusedRule()
+    if engine == "k8s_label_refused":
+        return K8sLabelRefusedRule()
+    if engine == "iam_identity_can_escalate":
+        return IamIdentityCanEscalateRule()
     if engine == "iam_privilege_escalation_path":
         return IamPrivilegeEscalationPathRule()
     if engine == "iam_reads_all_data":

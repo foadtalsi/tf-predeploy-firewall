@@ -479,6 +479,14 @@ class S3VersioningNotEnabledRule:
                 continue
             if res.name in covered:
                 continue
+            # The form older providers wanted, which current ones still apply.
+            if any(
+                block.type == "versioning"
+                and (enabled_attribute := block.attributes.get("enabled")) is not None
+                and enabled_attribute.raw_value != "false"
+                for block in res.blocks
+            ):
+                continue
             name_attr = res.attributes.get("bucket")
             if (
                 name_attr is not None

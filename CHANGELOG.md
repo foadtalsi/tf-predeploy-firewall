@@ -31,6 +31,73 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 ## [Unreleased]
 
+### Added
+
+- 157 more recommended settings, always `low` and never blocking: resources that lack the one
+  completing them (a secret without rotation, a web firewall without logs, a subnet without a
+  security group, a bucket that accepts plain HTTP), the audit log events the CIS benchmarks ask to
+  watch, Kubernetes roles that reach secrets or running pods, settings of managed databases,
+  clusters, functions and caches, security group rules without a description, images not fixed by
+  their digest, sign-in without a second factor, and less common services such as VPN tunnels,
+  search domains, brokers, container registries and API gateways.
+- `public_network_access_allowed` reports an SSM document or a Lambda layer shared with every AWS
+  account, an EMR account setting that lets clusters open to the internet, and a file share any
+  machine can mount. `weak_access_control` reports a cache user without a password, a file share
+  open to guests, an SFTP server whose identity is not checked, and an Azure domain that accepts
+  NTLMv1, TLS 1.0 or RC4. `transit_encryption_not_enforced` reports old TLS versions on Azure CDN
+  domains, SQL servers and HDInsight clusters, and `stored_data_not_encrypted` a Synapse pool stored
+  in clear.
+- `iam_identity_can_escalate`, experimental: a user, group or role that receives `iam:PassRole` on
+  every role from one policy and the right to start code from another.
+- `weak_access_control` reports a custom Azure role that allows every action, and a Google workload
+  identity provider that accepts every identity of its issuer. `public_network_access_allowed`
+  reports a storage container anyone can read, EKS nodes whose SSH port AWS opens to the internet,
+  an Airflow interface on the internet, and AKS nodes with public addresses.
+- `module_policy_open_to_everyone`, `module_network_acl_open` and `k8s_label_refused`,
+  experimental: a policy given to a public AWS module that names every account, a network ACL of
+  the VPC module that lets the internet reach SSH or RDP, and a label value Kubernetes refuses.
+- The rules on AWS settings also read calls to 15 public `terraform-aws-modules`, such as `alb`,
+  `cloudfront`, `ecr`, `kms`, `msk-kafka-cluster`, `opensearch`, `rds`, `rds-aurora` and `sqs`.
+  Only written values are judged. `eks_public_endpoint_by_default` and `retired_engine_version`
+  read the `eks` module, `retired_engine_version` the `rds` module, and `lambda_runtime_retired`
+  the `lambda` module.
+- `k8s_default_account_is_admin`, experimental: the default service account of a namespace bound to
+  `cluster-admin`.
+- `public_network_access_allowed` reports a BigQuery dataset open to every Google account,
+  `weak_access_control` a machine that runs as the default Google account with every scope and a
+  Lambda module whose function URL asks for no sign-in, and `transit_encryption_not_enforced`
+  Azure container apps and Google functions that accept plain HTTP.
+- `policy_principal_refused`, experimental: a trust, bucket, key, queue, topic or secret policy with
+  a statement that has no principal, and a policy of a user, group or role that has one. AWS refuses
+  both.
+- `settings_refused_together` reports private DNS names on an endpoint whose VPC has no DNS names,
+  and a flow log that names nothing to record. `value_refused_by_cloud` reports a KMS deletion window
+  outside 7 to 30 days.
+- `recovery_not_enabled` and the check on expired database certificates read the public RDS module.
+- `machine_has_public_address` and the check on IMDSv1 read the public EC2 instance module.
+- The rules on audit log events report a filter that leaves out some of the calls the CIS
+  benchmark lists, and name them.
+- `stored_data_not_encrypted` reports global database clusters and copies of images and snapshots
+  that are not encrypted. `transit_encryption_not_enforced` reports breakable ciphers on a classic
+  load balancer.
+
+### Fixed
+
+- Policies written as JSON text with `${...}` inside are read. The rules on privilege escalation and
+  on anonymous access under a condition skipped them.
+- `s3_versioning_not_enabled` no longer reports a bucket whose own `versioning` block is on.
+- The rules on sign-in events accepted a filter that tests the opposite, such as
+  `errorMessage != "Failed authentication"`, and ignored Google alert policies that read the log
+  without a metric.
+- `local_authentication_enabled` read the wrong argument on Azure Search and reported services that
+  had turned their keys off. `security_alerts_not_sent` did the same on the argument that replaced
+  `email_account_admins`.
+- `k8s_public_load_balancer` no longer reports a load balancer its annotations keep internal, or
+  that admits only named ranges.
+- `encryption_at_rest_disabled` no longer reports instance store disks, which take no such argument.
+- `sql_server_flag_unsafe` no longer reports `user options` set to 0.
+- `sns_topic_not_encrypted` reports a topic whose key is an empty text.
+
 ## [v1.16.0] - 2026-12-24
 
 Two changes are visible on upgrade. Seven rules that reported without blocking now block, and a

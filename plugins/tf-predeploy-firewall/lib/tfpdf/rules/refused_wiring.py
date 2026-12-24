@@ -426,6 +426,137 @@ class K8sWorkloadRefusedRule:
         return findings
 
 
+# --- principals -------------------------------------------------------------
+
+#: Policies attached to a user, a group or a role, which is then the principal.
+_IDENTITY_POLICIES = {
+    "aws_iam_policy": "policy",
+    "aws_iam_group_policy": "policy",
+    "aws_iam_role_policy": "policy",
+    "aws_iam_user_policy": "policy",
+}
+#: Policies attached to a resource, which must say whom they admit.
+_RESOURCE_POLICIES = {
+    "aws_iam_role": "assume_role_policy",
+    "aws_kms_key": "policy",
+    "aws_kms_key_policy": "policy",
+    "aws_s3_bucket_policy": "policy",
+    "aws_secretsmanager_secret_policy": "policy",
+    "aws_sns_topic_policy": "policy",
+    "aws_sqs_queue_policy": "policy",
+}
+
+
+class PolicyPrincipalRefusedRule:
+    """A resource policy that admits nobody by name, or an identity policy that names somebody."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        findings: list[Finding] = []
+        graph = ModuleGraph(file_input)
+        for resource in managed(file_input, *_IDENTITY_POLICIES, *_RESOURCE_POLICIES):
+            needs_principal = resource.type in _RESOURCE_POLICIES
+            argument = {**_IDENTITY_POLICIES, **_RESOURCE_POLICIES}[resource.type]
+            policy = resource.attributes.get(argument)
+            if policy is None:
+                continue
+            named = _statements_naming_someone(file_input, graph, resource, policy)
+            if needs_principal and False in named:
+                explanation = (
+                    "a statement has no Principal, and this policy must say whom it admits"
+                )
+            elif not needs_principal and True in named:
+                explanation = (
+                    "a statement has a Principal, and the policy of a user, a group or a role "
+                    "takes none; a trust policy goes in assume_role_policy"
+                )
+            else:
+                continue
+            findings.append(
+                finding(
+                    file_input,
+                    resource,
+                    policy.range.start.line,
+                    "policy_principal_refused",
+                    Category.TUTORIAL_PATTERN,
+                    Severity.HIGH,
+                    f"AWS refuses the {argument} of {resource.address()}: {explanation}",
+                )
+            )
+        return findings
+
+
+def _statements_naming_someone(
+    file_input: FileInput, graph: ModuleGraph, resource: Resource, policy: Attribute
+) -> list[bool]:
+    """For each statement that can be read in full, whether it has a principal."""
+    document_name = re.fullmatch(
+        r"data\.aws_iam_policy_document\.([\w-]+)\.(?:minified_)?json",
+        graph.value_text(resource, policy),
+    )
+    if document_name is not None:
+        document = graph.find(Kind.DATA, "aws_iam_policy_document", document_name[1])
+        if document is None:
+            return []
+        return [
+            any(block.type in ("principals", "not_principals") for block in statement.blocks)
+            for statement in document.blocks
+            if statement.type == "statement"
+            and not any(block.type == "dynamic" for block in statement.blocks)
+        ]
+    if policy.objects:
+        return [
+            not {"Principal", "NotPrincipal"}.isdisjoint(statement.attributes)
+            for written in policy.objects
+            if "Statement" in written.attributes
+            for statement in written.attributes["Statement"].objects
+            if not statement.partial and "Effect" in statement.attributes
+        ]
+    return [
+        not {"Principal", "NotPrincipal"}.isdisjoint(statement)
+        for statement in policy_statements_of(file_input, policy)
+        if "Effect" in statement
+    ]
+
+
+# --- labels -----------------------------------------------------------------
+
+#: What Kubernetes accepts as the value of a label.
+_LABEL_VALUE_RE = re.compile(r"(?:[A-Za-z0-9](?:[-A-Za-z0-9_.]{0,61}[A-Za-z0-9])?)?")
+
+
+class K8sLabelRefusedRule:
+    """A label whose value Kubernetes does not accept."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        findings: list[Finding] = []
+        for resource in file_input.head_resources:
+            if resource.kind is not Kind.RESOURCE or not resource.type.startswith("kubernetes_"):
+                continue
+            for block in (nested for child in resource.blocks for nested in child.walk()):
+                labels = block.attributes.get("labels")
+                if block.type != "metadata" or labels is None:
+                    continue
+                for name, label in (
+                    pair for written in labels.objects for pair in written.attributes.items()
+                ):
+                    if not label.is_literal or _LABEL_VALUE_RE.fullmatch(label.raw_value):
+                        continue
+                    findings.append(
+                        finding(
+                            file_input,
+                            resource,
+                            label.range.start.line or labels.range.start.line,
+                            "k8s_label_refused",
+                            Category.TUTORIAL_PATTERN,
+                            Severity.HIGH,
+                            f"Kubernetes refuses {resource.address()}: the value of the label "
+                            f'{name}, "{label.raw_value}", may hold at most 63 letters, digits, '
+                            "`-`, `_` and `.`, and must start and end with a letter or a digit",
+                        )
+                    )
+        return findings
+
+
 def child_blocks(holder: Resource | NestedBlock, *path: str) -> list[NestedBlock]:
     """The blocks at the end of a path, such as template, then metadata."""
     holders: list[Resource | NestedBlock] = [holder]

@@ -90,6 +90,48 @@ _KUBERNETES_ROLES = (
 
 _NOT_ENCRYPTED_IN_TRANSIT = [
     UnsafeSetting(
+        (
+            "azurerm_hdinsight_hadoop_cluster",
+            "azurerm_hdinsight_spark_cluster",
+            "azurerm_hdinsight_kafka_cluster",
+        ),
+        "tls_min_version",
+        "the cluster accepts protocol versions that RFC 8996 deprecates",
+        'tls_min_version = "1.2"',
+        unsafe=r"1\.[01]",
+    ),
+    *(
+        UnsafeSetting(
+            ("azurerm_cdn_endpoint_custom_domain",),
+            f"{block}.tls_version",
+            "the site accepts protocol versions that RFC 8996 deprecates",
+            'tls_version = "TLS12"',
+            unsafe="None|TLS10",
+        )
+        for block in ("cdn_managed_https", "user_managed_https")
+    ),
+    UnsafeSetting(
+        ("azurerm_mssql_server",),
+        "minimum_tls_version",
+        "the server accepts protocol versions that RFC 8996 deprecates",
+        'minimum_tls_version = "1.2"',
+        unsafe="Disabled",
+    ),
+    UnsafeSetting(
+        ("azurerm_container_app",),
+        "ingress.allow_insecure_connections",
+        "the application also answers over plain HTTP",
+        "allow_insecure_connections = false",
+        unsafe="true",
+    ),
+    UnsafeSetting(
+        ("google_cloudfunctions_function",),
+        "https_trigger_security_level",
+        "the function also answers over plain HTTP",
+        'https_trigger_security_level = "SECURE_ALWAYS"',
+        unsafe="SECURE_OPTIONAL",
+    ),
+    UnsafeSetting(
         _AZURE_SINGLE_SERVERS,
         "ssl_enforcement_enabled",
         "the server accepts connections that send the password and the data in clear",
@@ -200,7 +242,15 @@ _NOT_ENCRYPTED_IN_TRANSIT = [
         only_when={"name": r"Protocol-(?:SSLv[23]|TLSv1(?:\.1)?)"},
     ),
     UnsafeSetting(
-        ("aws_db_instance", "aws_rds_cluster_instance"),
+        ("aws_load_balancer_policy",),
+        "policy_attribute.value",
+        "the load balancer accepts a cipher that can be broken, so a recorded session can be read",
+        'value = "false"',
+        unsafe="true",
+        only_when={"name": r".*(?:RC4|ARCFOUR|DES|NULL|EXP|MD5|ADH|AECDH|(?i:anon)).*"},
+    ),
+    UnsafeSetting(
+        ("aws_db_instance", "aws_rds_cluster_instance", "module:terraform-aws-modules/rds/aws"),
         "ca_cert_identifier",
         "that certificate authority has expired, so a client that verifies the server refuses "
         "to connect",
@@ -221,6 +271,43 @@ _ANSWERS_OVER_HTTP = [
 ]
 
 _NOT_ENCRYPTED_AT_REST = [
+    UnsafeSetting(
+        ("azurerm_synapse_sql_pool",),
+        "data_encrypted",
+        "the tables and their backups are stored in clear",
+        "data_encrypted = true",
+        unsafe="false",
+        absent=Severity.MEDIUM,
+    ),
+    UnsafeSetting(
+        (
+            "aws_rds_global_cluster",
+            "aws_docdb_global_cluster",
+        ),
+        "storage_encrypted",
+        "the data of every region is stored in clear, and it cannot be turned on later",
+        "storage_encrypted = true",
+        unsafe="false",
+        absent=Severity.MEDIUM,
+        unless_resource_sets=("source_db_cluster_identifier",),
+    ),
+    UnsafeSetting(
+        (
+            "aws_ami_copy",
+            "aws_ebs_snapshot_copy",
+        ),
+        "encrypted",
+        "the copy is stored in clear unless its source or the account encrypts it",
+        "encrypted = true",
+        unsafe="false",
+    ),
+    UnsafeSetting(
+        ("aws_ebs_encryption_by_default",),
+        "enabled",
+        "every new volume of the account is stored in clear unless it says otherwise",
+        "enabled = true",
+        unsafe="false",
+    ),
     UnsafeSetting(
         ("aws_sqs_queue",),
         "sqs_managed_sse_enabled",
@@ -280,6 +367,118 @@ _NOT_ENCRYPTED_AT_REST = [
 ]
 
 _REACHABLE_FROM_INTERNET = [
+    UnsafeSetting(
+        ("aws_storagegateway_nfs_file_share",),
+        "client_list",
+        "every machine that reaches the gateway can mount the files",
+        'client_list = ["10.0.0.0/16"]',
+        unsafe=r"(?:.*,)?0\.0\.0\.0/0(?:,.*)?",
+    ),
+    UnsafeSetting(
+        ("aws_ssm_document",),
+        "permissions.account_ids",
+        "every AWS account can read the document, and any secret written in it",
+        'account_ids = "482915637204"',
+        severity=Severity.HIGH,
+        unsafe="(?i:.*all.*)",
+    ),
+    UnsafeSetting(
+        ("aws_lambda_layer_version_permission",),
+        "principal",
+        "every AWS account can download the layer",
+        'principal       = "*"\norganization_id = "o-example"',
+        unsafe=r"\*",
+        unless_set=("organization_id",),
+    ),
+    UnsafeSetting(
+        ("aws_emr_block_public_access_configuration",),
+        "block_public_security_group_rules",
+        "a cluster may be opened to the whole internet",
+        "block_public_security_group_rules = true",
+        unsafe="false",
+    ),
+    UnsafeSetting(
+        ("google_bigquery_dataset",),
+        "access.special_group",
+        "anyone with a Google account, inside or outside the company, reads the tables",
+        'group_by_email = "analysts@example.com"',
+        severity=Severity.HIGH,
+        unsafe="allAuthenticatedUsers",
+    ),
+    UnsafeSetting(
+        ("google_bigquery_dataset_access",),
+        "special_group",
+        "anyone with a Google account, inside or outside the company, reads the tables",
+        'group_by_email = "analysts@example.com"',
+        severity=Severity.HIGH,
+        unsafe="allAuthenticatedUsers",
+    ),
+    UnsafeSetting(
+        ("google_bigquery_dataset",),
+        "access.iam_member",
+        "anyone on the internet reads the tables",
+        'group_by_email = "analysts@example.com"',
+        severity=Severity.HIGH,
+        unsafe="allUsers|allAuthenticatedUsers",
+    ),
+    UnsafeSetting(
+        ("google_bigquery_dataset_access",),
+        "iam_member",
+        "anyone on the internet reads the tables",
+        'group_by_email = "analysts@example.com"',
+        severity=Severity.HIGH,
+        unsafe="allUsers|allAuthenticatedUsers",
+    ),
+    UnsafeSetting(
+        ("aws_mwaa_environment",),
+        "webserver_access_mode",
+        "the Airflow interface answers the whole internet",
+        'webserver_access_mode = "PRIVATE_ONLY"',
+        unsafe="PUBLIC_ONLY",
+    ),
+    UnsafeSetting(
+        ("azurerm_mssql_managed_instance",),
+        "public_data_endpoint_enabled",
+        "the database answers on a public address",
+        "public_data_endpoint_enabled = false",
+        unsafe="true",
+    ),
+    UnsafeSetting(
+        ("azurerm_kubernetes_cluster",),
+        "default_node_pool.node_public_ip_enabled",
+        "every node gets a public address",
+        "node_public_ip_enabled = false",
+        unsafe="true",
+    ),
+    UnsafeSetting(
+        ("azurerm_kubernetes_cluster_node_pool",),
+        "node_public_ip_enabled",
+        "every node gets a public address",
+        "node_public_ip_enabled = false",
+        unsafe="true",
+    ),
+    UnsafeSetting(
+        ("azurerm_search_service",),
+        "allowed_ips",
+        "the firewall of the service admits every address",
+        'allowed_ips = ["203.0.113.0/24"]',
+        unsafe=r"(?:.*,)?0\.0\.0\.0/0(?:,.*)?",
+    ),
+    UnsafeSetting(
+        ("aws_eks_node_group",),
+        "remote_access.source_security_group_ids",
+        "with an SSH key and no security group, AWS opens port 22 of the nodes to the internet",
+        "source_security_group_ids = [aws_security_group.bastion.id]",
+        absent=Severity.MEDIUM,
+        optional_blocks=("remote_access",),
+    ),
+    UnsafeSetting(
+        ("azurerm_storage_container",),
+        "container_access_type",
+        "anyone who knows or guesses an address downloads the blobs without signing in",
+        'container_access_type = "private"',
+        unsafe="blob|container",
+    ),
     UnsafeSetting(
         _AZURE_DATABASES,
         "public_network_access_enabled",
@@ -389,6 +588,95 @@ _REACHABLE_FROM_INTERNET = [
 ]
 
 _WEAK_SIGN_IN = [
+    *(
+        UnsafeSetting(
+            ("azurerm_active_directory_domain_service",),
+            f"security.{protocol}_enabled",
+            "the domain accepts a protocol whose passwords can be recovered from the network",
+            f"{protocol}_enabled = false",
+            unsafe="true",
+        )
+        for protocol in ("ntlm_v1", "tls_v1", "kerberos_rc4_encryption")
+    ),
+    UnsafeSetting(
+        ("azurerm_data_factory_linked_service_sftp",),
+        "skip_host_key_validation",
+        "another server can pose as this one and receive the password",
+        "skip_host_key_validation = false",
+        unsafe="true",
+    ),
+    UnsafeSetting(
+        ("aws_storagegateway_smb_file_share",),
+        "authentication",
+        "everyone who knows the shared guest password reads the files",
+        'authentication = "ActiveDirectory"',
+        unsafe="GuestAccess",
+    ),
+    UnsafeSetting(
+        ("aws_elasticache_user",),
+        "no_password_required",
+        "whoever reaches the cache signs in as this user",
+        "no_password_required = false",
+        unsafe="true",
+    ),
+    UnsafeSetting(
+        ("google_compute_instance", "google_compute_instance_template"),
+        "service_account.scopes",
+        "it runs as the project's default account with every scope, so whoever controls the "
+        "machine can often edit the whole project",
+        "email = google_service_account.application.email",
+        unsafe=r"(?:.*,)?(?:https://www\.googleapis\.com/auth/)?cloud-platform(?:,.*)?",
+        unless_set=("email",),
+    ),
+    UnsafeSetting(
+        ("module:terraform-aws-modules/lambda/aws",),
+        "authorization_type",
+        "anyone on the internet can invoke this function",
+        'authorization_type = "AWS_IAM"',
+        unsafe="NONE",
+        absent=Severity.MEDIUM,
+        only_when_resource={"create_lambda_function_url": "true"},
+    ),
+    UnsafeSetting(
+        ("aws_s3_access_point",),
+        "public_access_block_configuration.block_public_policy",
+        "a policy or an ACL can open this access point to everyone",
+        "block_public_policy = true",
+        unsafe="false",
+    ),
+    UnsafeSetting(
+        ("aws_s3_access_point",),
+        "public_access_block_configuration.restrict_public_buckets",
+        "a policy or an ACL can open this access point to everyone",
+        "restrict_public_buckets = true",
+        unsafe="false",
+    ),
+    UnsafeSetting(
+        (
+            "module:terraform-aws-modules/ec2-instance/aws",
+            "module:terraform-aws-modules/autoscaling/aws",
+        ),
+        "metadata_options.http_tokens",
+        "any request forgery in software on the machine can read the credentials of its role",
+        'metadata_options = {\n  http_tokens = "required"\n}',
+        unsafe="optional",
+    ),
+    UnsafeSetting(
+        ("google_iam_workload_identity_pool_provider",),
+        "attribute_condition",
+        "every identity the provider knows is accepted, such as any GitHub repository",
+        "attribute_condition = \"assertion.repository_owner == 'my-organization'\"",
+        absent=Severity.MEDIUM,
+        # An aws block names the one account it trusts.
+        unless_resource_sets=("saml", "x509", "aws"),
+    ),
+    UnsafeSetting(
+        ("azurerm_role_definition",),
+        "permissions.actions",
+        "the role is Owner under another name, and reviews of the Owner role miss it",
+        'actions = ["Microsoft.Compute/virtualMachines/read"]',
+        unsafe=r"(?:.*,)?\*(?:,.*)?",
+    ),
     UnsafeSetting(
         ("azurerm_container_registry",),
         "admin_enabled",
@@ -524,7 +812,14 @@ _WEAK_SIGN_IN = [
 
 _NO_WAY_BACK = [
     UnsafeSetting(
-        ("aws_db_instance",),
+        ("module:terraform-aws-modules/dynamodb-table/aws",),
+        "point_in_time_recovery_enabled",
+        "a mistaken write or delete cannot be undone",
+        "point_in_time_recovery_enabled = true",
+        unsafe="false",
+    ),
+    UnsafeSetting(
+        ("aws_db_instance", "module:terraform-aws-modules/rds/aws"),
         "backup_retention_period",
         "the default is 0: automated backups are off and there is no point-in-time recovery",
         "backup_retention_period = 7",

@@ -1,6 +1,6 @@
 {
  "scanner": {
-  "version": "1.16.0",
+  "version": "1.16.0 with unreleased changes",
   "caught": {
    "tree03/c0003": [
     "load_balancer_deletion_allowed"
@@ -12,6 +12,9 @@
     "load_balancer_deletion_allowed"
    ],
    "tree06/c0006": [
+    "load_balancer_deletion_allowed"
+   ],
+   "tree07/c0007": [
     "load_balancer_deletion_allowed"
    ],
    "tree11/c0011": [
@@ -27,6 +30,9 @@
     "invalid_headers_not_dropped"
    ],
    "tree00/c0024": [
+    "invalid_headers_not_dropped"
+   ],
+   "tree01/c0025": [
     "invalid_headers_not_dropped"
    ],
    "tree06/c0030": [
@@ -46,6 +52,9 @@
    ],
    "tree21/c0069": [
     "api_compression_not_set"
+   ],
+   "tree23/c0071": [
+    "api_method_without_authorization"
    ],
    "tree04/c0076": [
     "weak_tls_policy"
@@ -71,6 +80,9 @@
    "tree10/c0106": [
     "minor_upgrades_disabled"
    ],
+   "tree11/c0107": [
+    "minor_upgrades_disabled"
+   ],
    "tree16/c0112": [
     "instance_group_without_tags"
    ],
@@ -93,19 +105,31 @@
     "ecs_privileged_container"
    ],
    "tree17/c0137": [
+    "encryption_at_rest_disabled",
     "encryption_not_enabled"
    ],
    "tree18/c0138": [
     "encryption_not_enabled"
    ],
    "tree19/c0139": [
+    "encryption_at_rest_disabled",
     "encryption_not_enabled"
    ],
    "tree20/c0140": [
+    "encryption_at_rest_disabled",
     "encryption_not_enabled"
+   ],
+   "tree21/c0141": [
+    "encryption_at_rest_disabled"
    ],
    "tree22/c0142": [
     "encryption_not_enabled"
+   ],
+   "tree23/c0143": [
+    "encryption_at_rest_disabled"
+   ],
+   "tree00/c0144": [
+    "encryption_at_rest_disabled"
    ],
    "tree01/c0145": [
     "encryption_not_enabled"
@@ -137,6 +161,9 @@
    "tree12/c0180": [
     "public_acl"
    ],
+   "tree17/c0185": [
+    "bucket_access_not_logged"
+   ],
    "tree20/c0188": [
     "audit_logging_disabled"
    ],
@@ -146,7 +173,11 @@
    "tree06/c0198": [
     "log_metric_without_alarm"
    ],
+   "tree07/c0199": [
+    "config_changes_not_watched"
+   ],
    "tree08/c0200": [
+    "config_changes_not_watched",
     "log_metric_without_alarm"
    ],
    "tree09/c0201": [
@@ -155,11 +186,26 @@
    "tree17/c0209": [
     "log_metric_without_alarm"
    ],
+   "tree18/c0210": [
+    "trail_changes_not_watched"
+   ],
+   "tree19/c0211": [
+    "trail_changes_not_watched"
+   ],
    "tree04/c0220": [
     "customer_managed_key_missing"
    ],
    "tree10/c0226": [
     "log_metric_without_alarm"
+   ],
+   "tree11/c0227": [
+    "failed_sign_ins_not_watched"
+   ],
+   "tree12/c0228": [
+    "failed_sign_ins_not_watched"
+   ],
+   "tree16/c0232": [
+    "sign_in_without_mfa_not_watched"
    ],
    "tree20/c0236": [
     "api_metrics_disabled"
@@ -167,26 +213,65 @@
    "tree22/c0238": [
     "log_metric_without_alarm"
    ],
+   "tree23/c0239": [
+    "gateway_changes_not_watched"
+   ],
+   "tree00/c0240": [
+    "gateway_changes_not_watched"
+   ],
    "tree02/c0242": [
     "log_metric_without_alarm"
    ],
    "tree07/c0247": [
     "log_metric_without_alarm"
    ],
+   "tree08/c0248": [
+    "route_changes_not_watched"
+   ],
+   "tree09/c0249": [
+    "route_changes_not_watched"
+   ],
    "tree11/c0251": [
     "log_metric_without_alarm"
+   ],
+   "tree12/c0252": [
+    "bucket_policy_changes_not_watched"
+   ],
+   "tree13/c0253": [
+    "bucket_policy_changes_not_watched"
    ],
    "tree17/c0257": [
     "log_metric_without_alarm"
    ],
+   "tree18/c0258": [
+    "security_group_changes_not_watched"
+   ],
+   "tree19/c0259": [
+    "security_group_changes_not_watched"
+   ],
    "tree21/c0261": [
     "log_metric_without_alarm"
+   ],
+   "tree22/c0262": [
+    "unauthorized_calls_not_watched"
+   ],
+   "tree23/c0263": [
+    "unauthorized_calls_not_watched"
    ],
    "tree02/c0266": [
     "log_metric_without_alarm"
    ],
+   "tree03/c0267": [
+    "vpc_changes_not_watched"
+   ],
+   "tree04/c0268": [
+    "vpc_changes_not_watched"
+   ],
    "tree06/c0270": [
     "log_retention_not_set"
+   ],
+   "tree08/c0272": [
+    "kms_key_disabled"
    ],
    "tree14/c0278": [
     "kms_key_rotation_not_enabled"
@@ -201,7 +286,11 @@
     "kms_key_rotation_disabled"
    ],
    "tree22/c0286": [
-    "cognito_mfa_without_factor"
+    "cognito_mfa_without_factor",
+    "user_pool_without_mfa"
+   ],
+   "tree00/c0288": [
+    "config_records_partially"
    ],
    "tree09/c0297": [
     "stored_data_not_encrypted"
@@ -245,6 +334,9 @@
    "tree19/c0331": [
     "point_in_time_recovery_not_enabled"
    ],
+   "tree23/c0335": [
+    "stored_data_not_encrypted"
+   ],
    "tree01/c0337": [
     "encryption_at_rest_disabled"
    ],
@@ -260,6 +352,9 @@
    "tree09/c0345": [
     "machine_has_public_address"
    ],
+   "tree11/c0347": [
+    "machine_has_public_address"
+   ],
    "tree14/c0350": [
     "detailed_monitoring_not_enabled"
    ],
@@ -273,7 +368,8 @@
     "detailed_monitoring_not_enabled"
    ],
    "tree22/c0358": [
-    "machine_given_access_key"
+    "machine_given_access_key",
+    "machine_without_role"
    ],
    "tree23/c0359": [
     "machine_given_access_key"
@@ -282,19 +378,33 @@
     "machine_given_access_key"
    ],
    "tree02/c0362": [
-    "machine_given_access_key"
+    "machine_given_access_key",
+    "machine_without_role"
    ],
    "tree03/c0363": [
-    "machine_given_access_key"
+    "machine_given_access_key",
+    "machine_without_role"
+   ],
+   "tree04/c0364": [
+    "machine_without_role"
    ],
    "tree05/c0365": [
-    "machine_given_access_key"
+    "machine_given_access_key",
+    "machine_without_role"
    ],
    "tree06/c0366": [
-    "machine_given_access_key"
+    "machine_given_access_key",
+    "machine_without_role"
+   ],
+   "tree07/c0367": [
+    "machine_without_role"
+   ],
+   "tree08/c0368": [
+    "machine_without_role"
    ],
    "tree09/c0369": [
-    "machine_given_access_key"
+    "machine_given_access_key",
+    "machine_without_role"
    ],
    "tree03/c0387": [
     "image_tag_mutable"
@@ -364,6 +474,18 @@
    "tree14/c0446": [
     "encryption_in_transit_disabled"
    ],
+   "tree17/c0449": [
+    "database_on_default_port"
+   ],
+   "tree18/c0450": [
+    "database_on_default_port"
+   ],
+   "tree19/c0451": [
+    "database_on_default_port"
+   ],
+   "tree20/c0452": [
+    "database_on_default_port"
+   ],
    "tree22/c0454": [
     "cache_outside_vpc"
    ],
@@ -376,6 +498,9 @@
    ],
    "tree03/c0459": [
     "search_domain_open_to_everyone"
+   ],
+   "tree05/c0461": [
+    "customer_managed_key_missing"
    ],
    "tree07/c0463": [
     "search_logs_disabled"
@@ -397,6 +522,9 @@
     "load_balancer_logs_disabled"
    ],
    "tree03/c0483": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree05/c0485": [
     "transit_encryption_not_enforced"
    ],
    "tree08/c0488": [
@@ -428,6 +556,18 @@
    "tree19/c0499": [
     "accelerator_flow_logs_disabled"
    ],
+   "tree21/c0501": [
+    "glue_data_not_encrypted"
+   ],
+   "tree23/c0503": [
+    "glue_data_not_encrypted"
+   ],
+   "tree03/c0507": [
+    "glue_data_not_encrypted"
+   ],
+   "tree04/c0508": [
+    "glue_data_not_encrypted"
+   ],
    "tree06/c0510": [
     "iam_document_wildcard_principal"
    ],
@@ -454,6 +594,18 @@
    ],
    "tree22/c0526": [
     "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree00/c0528": [
+    "iam_identity_can_escalate"
+   ],
+   "tree02/c0530": [
+    "iam_identity_can_escalate"
+   ],
+   "tree04/c0532": [
+    "iam_identity_can_escalate"
+   ],
+   "tree06/c0534": [
+    "iam_identity_can_escalate"
    ],
    "tree08/c0536": [
     "iam_privilege_escalation_wildcard_roles"
@@ -609,6 +761,9 @@
    "tree14/c0662": [
     "iam_wildcard"
    ],
+   "tree20/c0668": [
+    "person_signs_in_with_password"
+   ],
    "tree03/c0675": [
     "imds_v1_allowed"
    ],
@@ -634,6 +789,7 @@
     "instance_in_default_security_group"
    ],
    "tree18/c0690": [
+    "customer_managed_key_missing",
     "stored_data_not_encrypted"
    ],
    "tree20/c0692": [
@@ -654,6 +810,9 @@
    "tree20/c0716": [
     "iam_wildcard"
    ],
+   "tree01/c0721": [
+    "anonymous_access_under_condition"
+   ],
    "tree05/c0725": [
     "password_never_expires"
    ],
@@ -667,7 +826,11 @@
     "public_network_access_allowed"
    ],
    "tree16/c0736": [
+    "customer_managed_key_missing",
     "transit_encryption_not_enforced"
+   ],
+   "tree18/c0738": [
+    "broker_logs_not_enabled"
    ],
    "tree20/c0740": [
     "public_network_access_allowed"
@@ -703,6 +866,12 @@
    "tree01/c0769": [
     "open_ipv6_cidr"
    ],
+   "tree02/c0770": [
+    "module_network_acl_open"
+   ],
+   "tree03/c0771": [
+    "module_network_acl_open"
+   ],
    "tree17/c0785": [
     "open_cidr_in_block"
    ],
@@ -724,8 +893,17 @@
    "tree23/c0791": [
     "open_ipv6_cidr"
    ],
+   "tree00/c0792": [
+    "module_network_acl_open"
+   ],
+   "tree01/c0793": [
+    "module_network_acl_open"
+   ],
    "tree07/c0799": [
     "password_reuse_allowed"
+   ],
+   "tree12/c0804": [
+    "policy_principal_refused"
    ],
    "tree08/c0824": [
     "rds_storage_not_encrypted"
@@ -742,6 +920,18 @@
    "tree17/c0833": [
     "encryption_at_rest_disabled"
    ],
+   "tree22/c0838": [
+    "database_on_default_port"
+   ],
+   "tree23/c0839": [
+    "database_on_default_port"
+   ],
+   "tree00/c0840": [
+    "database_on_default_port"
+   ],
+   "tree01/c0841": [
+    "database_on_default_port"
+   ],
    "tree04/c0844": [
     "backups_disabled"
    ],
@@ -749,6 +939,9 @@
     "remote_module_data_loss"
    ],
    "tree06/c0846": [
+    "recovery_not_enabled"
+   ],
+   "tree07/c0847": [
     "recovery_not_enabled"
    ],
    "tree11/c0851": [
@@ -759,6 +952,12 @@
    ],
    "tree02/c0866": [
     "public_data_store"
+   ],
+   "tree04/c0868": [
+    "database_on_default_port"
+   ],
+   "tree05/c0869": [
+    "database_on_default_port"
    ],
    "tree17/c0881": [
     "iam_wildcard"
@@ -786,6 +985,18 @@
    ],
    "tree09/c0897": [
     "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree11/c0899": [
+    "iam_identity_can_escalate"
+   ],
+   "tree13/c0901": [
+    "iam_identity_can_escalate"
+   ],
+   "tree15/c0903": [
+    "iam_identity_can_escalate"
+   ],
+   "tree17/c0905": [
+    "iam_identity_can_escalate"
    ],
    "tree19/c0907": [
     "iam_privilege_escalation_wildcard_roles"
@@ -889,11 +1100,20 @@
    "tree19/c0979": [
     "access_logging_missing"
    ],
+   "tree20/c0980": [
+    "bucket_access_not_logged"
+   ],
    "tree21/c0981": [
     "access_logging_missing"
    ],
    "tree18/c1002": [
     "trail_without_object_events"
+   ],
+   "tree05/c1013": [
+    "bucket_accepts_http"
+   ],
+   "tree06/c1014": [
+    "bucket_accepts_http"
    ],
    "tree14/c1046": [
     "cors_admits_every_header"
@@ -912,11 +1132,32 @@
     "cors_admits_every_header",
     "s3_cors_wildcard_origin_write"
    ],
+   "tree02/c1058": [
+    "bucket_deletes_without_mfa"
+   ],
+   "tree03/c1059": [
+    "bucket_deletes_without_mfa"
+   ],
+   "tree04/c1060": [
+    "bucket_deletes_without_mfa"
+   ],
+   "tree08/c1064": [
+    "bucket_deletes_without_mfa"
+   ],
    "tree12/c1068": [
     "s3_public_access_block_disabled"
    ],
    "tree13/c1069": [
     "remote_module_made_public"
+   ],
+   "tree23/c1079": [
+    "s3_versioning_not_enabled"
+   ],
+   "tree00/c1080": [
+    "s3_versioning_not_enabled"
+   ],
+   "tree01/c1081": [
+    "s3_versioning_not_enabled"
    ],
    "tree02/c1082": [
     "bucket_versioning_not_enabled_in_module"
@@ -928,7 +1169,11 @@
     "bucket_versioning_not_enabled_in_module"
    ],
    "tree05/c1085": [
+    "s3_versioning_not_enabled",
     "s3_versioning_suspended"
+   ],
+   "tree06/c1086": [
+    "s3_versioning_not_enabled"
    ],
    "tree14/c1094": [
     "customer_managed_key_missing"
@@ -944,6 +1189,18 @@
    ],
    "tree02/c1106": [
     "transit_encryption_not_enforced"
+   ],
+   "tree08/c1112": [
+    "security_group_rule_without_description"
+   ],
+   "tree09/c1113": [
+    "security_group_rule_without_description"
+   ],
+   "tree10/c1114": [
+    "security_group_rule_without_description"
+   ],
+   "tree11/c1115": [
+    "security_group_rule_without_description"
    ],
    "tree14/c1142": [
     "security_group_not_used"
@@ -972,17 +1229,25 @@
    "tree05/c1157": [
     "remote_module_made_public"
    ],
+   "tree23/c1175": [
+    "organization_without_guardrails"
+   ],
    "tree18/c1194": [
     "remote_module_made_public"
    ],
    "tree19/c1195": [
+    "module_policy_open_to_everyone",
     "remote_module_made_public"
    ],
    "tree22/c1198": [
     "remote_module_made_public"
    ],
    "tree23/c1199": [
+    "module_policy_open_to_everyone",
     "remote_module_made_public"
+   ],
+   "tree01/c1201": [
+    "sns_topic_not_encrypted"
    ],
    "tree02/c1202": [
     "sns_topic_not_encrypted"
@@ -1002,6 +1267,12 @@
    "tree20/c1220": [
     "anonymous_access_under_condition"
    ],
+   "tree23/c1223": [
+    "anonymous_access_under_condition"
+   ],
+   "tree00/c1224": [
+    "anonymous_access_under_condition"
+   ],
    "tree08/c1232": [
     "queue_without_customer_managed_key"
    ],
@@ -1009,6 +1280,12 @@
     "queue_without_customer_managed_key"
    ],
    "tree10/c1234": [
+    "queue_without_customer_managed_key"
+   ],
+   "tree12/c1236": [
+    "queue_without_customer_managed_key"
+   ],
+   "tree13/c1237": [
     "queue_without_customer_managed_key"
    ],
    "tree14/c1238": [
@@ -1036,6 +1313,9 @@
     "snapshot_tags_not_copied"
    ],
    "tree12/c1260": [
+    "snapshot_tags_not_copied"
+   ],
+   "tree13/c1261": [
     "snapshot_tags_not_copied"
    ],
    "tree03/c1275": [
@@ -1091,6 +1371,18 @@
    "tree08/c1304": [
     "iam_privilege_escalation_wildcard_roles"
    ],
+   "tree10/c1306": [
+    "iam_identity_can_escalate"
+   ],
+   "tree12/c1308": [
+    "iam_identity_can_escalate"
+   ],
+   "tree14/c1310": [
+    "iam_identity_can_escalate"
+   ],
+   "tree16/c1312": [
+    "iam_identity_can_escalate"
+   ],
    "tree18/c1314": [
     "iam_privilege_escalation_wildcard_roles"
    ],
@@ -1114,6 +1406,9 @@
    ],
    "tree09/c1329": [
     "open_ipv6_cidr_in_block"
+   ],
+   "tree12/c1332": [
+    "settings_refused_together"
    ],
    "tree14/c1334": [
     "vpc_flow_logs_not_enabled_in_module"
@@ -1351,8 +1646,17 @@
    "tree11/c1499": [
     "app_runtime_outdated"
    ],
+   "tree13/c1501": [
+    "fabric_cluster_without_directory"
+   ],
+   "tree14/c1502": [
+    "fabric_cluster_without_directory"
+   ],
    "tree22/c1510": [
     "public_network_access_allowed"
+   ],
+   "tree05/c1517": [
+    "front_door_without_firewall"
    ],
    "tree11/c1523": [
     "weak_access_control"
@@ -1362,6 +1666,15 @@
    ],
    "tree17/c1529": [
     "recovery_not_enabled"
+   ],
+   "tree03/c1539": [
+    "azure_service_without_identity"
+   ],
+   "tree05/c1541": [
+    "container_group_public"
+   ],
+   "tree06/c1542": [
+    "container_group_public"
    ],
    "tree13/c1549": [
     "cosmos_reachable_from_everywhere"
@@ -1386,6 +1699,9 @@
    ],
    "tree20/c1580": [
     "disk_without_own_key"
+   ],
+   "tree22/c1582": [
+    "deleted_shares_not_kept"
    ],
    "tree00/c1584": [
     "azure_database_open_to_internet"
@@ -1470,6 +1786,9 @@
    ],
    "tree21/c1653": [
     "weak_tls_policy"
+   ],
+   "tree23/c1655": [
+    "sql_server_not_audited"
    ],
    "tree04/c1660": [
     "security_alerts_disabled"
@@ -1558,8 +1877,17 @@
    "tree00/c1728": [
     "diagnostics_not_sent"
    ],
+   "tree02/c1730": [
+    "weak_access_control"
+   ],
+   "tree05/c1733": [
+    "weak_access_control"
+   ],
    "tree07/c1735": [
     "vault_content_never_expires"
+   ],
+   "tree09/c1737": [
+    "defender_plan_off"
    ],
    "tree23/c1751": [
     "diagnostics_not_sent"
@@ -1601,6 +1929,12 @@
    "tree05/c1805": [
     "storage_shared_keys_allowed"
    ],
+   "tree13/c1813": [
+    "storage_account_not_locked"
+   ],
+   "tree19/c1819": [
+    "public_network_access_allowed"
+   ],
    "tree02/c1826": [
     "workspace_outside_managed_network"
    ],
@@ -1614,19 +1948,24 @@
     "azure_database_open_to_internet"
    ],
    "tree13/c1837": [
-    "azure_database_open_to_internet"
+    "azure_database_open_to_internet",
+    "azure_services_admitted"
    ],
    "tree14/c1838": [
-    "azure_database_open_to_internet"
+    "azure_database_open_to_internet",
+    "azure_services_admitted"
    ],
    "tree15/c1839": [
-    "azure_database_open_to_internet"
+    "azure_database_open_to_internet",
+    "azure_services_admitted"
    ],
    "tree16/c1840": [
-    "azure_database_open_to_internet"
+    "azure_database_open_to_internet",
+    "azure_services_admitted"
    ],
    "tree17/c1841": [
-    "azure_database_open_to_internet"
+    "azure_database_open_to_internet",
+    "azure_services_admitted"
    ],
    "tree17/c1865": [
     "diagnostics_not_sent"
@@ -1691,6 +2030,21 @@
     "azure_app_accepts_http",
     "encryption_in_transit_disabled"
    ],
+   "tree23/c1919": [
+    "public_network_access_allowed"
+   ],
+   "tree07/c1927": [
+    "cloud_asset_inventory_off"
+   ],
+   "tree08/c1928": [
+    "cloud_asset_inventory_off"
+   ],
+   "tree10/c1930": [
+    "cloud_asset_inventory_off"
+   ],
+   "tree11/c1931": [
+    "cloud_asset_inventory_off"
+   ],
    "tree13/c1933": [
     "weak_access_control"
    ],
@@ -1709,10 +2063,16 @@
    "tree01/c1945": [
     "gke_network_policy_disabled"
    ],
+   "tree10/c1954": [
+    "dns_signed_with_old_algorithm"
+   ],
    "tree00/c1968": [
     "gke_release_channel_not_set"
    ],
    "tree01/c1969": [
+    "gke_release_channel_not_set"
+   ],
+   "tree02/c1970": [
     "gke_release_channel_not_set"
    ],
    "tree05/c1973": [
@@ -1725,6 +2085,7 @@
     "firewall_rule_opens_every_port"
    ],
    "tree16/c1984": [
+    "google_policy_accepts_old_tls",
     "weak_tls_policy"
    ],
    "tree18/c1986": [
@@ -1735,6 +2096,9 @@
    ],
    "tree21/c1989": [
     "subnet_private_google_access_off"
+   ],
+   "tree01/c1993": [
+    "dns_queries_not_recorded"
    ],
    "tree04/c1996": [
     "gke_alpha_features"
@@ -1760,6 +2124,9 @@
    "tree18/c2010": [
     "audit_log_exempts_someone"
    ],
+   "tree20/c2012": [
+    "gke_without_alias_addresses"
+   ],
    "tree22/c2014": [
     "public_network_access_allowed"
    ],
@@ -1783,17 +2150,32 @@
    "tree17/c2033": [
     "weak_access_control"
    ],
+   "tree12/c2052": [
+    "audit_settings_changes_not_watched"
+   ],
    "tree17/c2057": [
     "alarm_tells_nobody"
    ],
    "tree18/c2058": [
     "alarm_tells_nobody"
    ],
+   "tree20/c2060": [
+    "audit_settings_changes_not_watched"
+   ],
+   "tree03/c2067": [
+    "custom_role_changes_not_watched"
+   ],
    "tree06/c2070": [
     "alarm_tells_nobody"
    ],
    "tree07/c2071": [
     "alarm_tells_nobody"
+   ],
+   "tree09/c2073": [
+    "custom_role_changes_not_watched"
+   ],
+   "tree19/c2083": [
+    "project_owner_changes_not_watched"
    ],
    "tree02/c2090": [
     "alarm_tells_nobody"
@@ -1803,6 +2185,9 @@
    ],
    "tree04/c2092": [
     "alarm_tells_nobody"
+   ],
+   "tree06/c2094": [
+    "project_owner_changes_not_watched"
    ],
    "tree10/c2098": [
     "gke_network_policy_disabled"
@@ -1857,6 +2242,9 @@
    "tree13/c2149": [
     "sql_server_flag_unsafe"
    ],
+   "tree15/c2151": [
+    "sql_server_flag_unsafe"
+   ],
    "tree19/c2155": [
     "weak_access_control"
    ],
@@ -1891,12 +2279,21 @@
    "tree21/c2181": [
     "audit_trail_incomplete"
    ],
+   "tree23/c2183": [
+    "gke_monitoring_disabled"
+   ],
    "tree02/c2186": [
     "basic_role_granted",
     "rights_given_to_one_person"
    ],
    "tree06/c2190": [
     "weak_access_control"
+   ],
+   "tree08/c2192": [
+    "weak_access_control"
+   ],
+   "tree10/c2194": [
+    "k8s_default_account_is_admin"
    ],
    "tree13/c2197": [
     "k8s_pod_security_policy_allows_takeover"
@@ -1937,6 +2334,9 @@
    "tree00/c2232": [
     "k8s_image_not_pulled_again"
    ],
+   "tree02/c2234": [
+    "k8s_image_not_fixed_by_digest"
+   ],
    "tree15/c2247": [
     "k8s_no_liveness_probe"
    ],
@@ -1948,6 +2348,9 @@
    ],
    "tree20/c2252": [
     "k8s_no_resource_requests"
+   ],
+   "tree22/c2254": [
+    "k8s_label_refused"
    ],
    "tree04/c2260": [
     "k8s_capabilities_not_dropped"
@@ -1989,10 +2392,14 @@
     "k8s_pod_security_policy_allows_takeover"
    ],
    "tree08/c2288": [
+    "k8s_role_can_take_over",
     "weak_access_control"
    ],
    "tree10/c2290": [
     "k8s_no_readiness_probe"
+   ],
+   "tree12/c2292": [
+    "k8s_default_account_granted"
    ],
    "tree14/c2294": [
     "k8s_writable_root_filesystem"
@@ -2002,6 +2409,7 @@
    ],
    "tree22/c2302": [
     "k8s_rbac_wildcard",
+    "k8s_role_can_take_over",
     "weak_access_control"
    ],
    "tree00/c2304": [
@@ -2012,6 +2420,12 @@
    ],
    "tree06/c2310": [
     "k8s_node_port"
+   ],
+   "tree09/c2313": [
+    "k8s_public_load_balancer"
+   ],
+   "tree10/c2314": [
+    "k8s_public_load_balancer"
    ],
    "tree12/c2316": [
     "k8s_host_namespace"

@@ -262,7 +262,7 @@ class SnsTopicEncryptionRule:
         for topic in topics:
             key = topic.attributes.get("kms_master_key_id")
             publishers = sorted(set(publishers_by_topic.get(topic.name, [])))
-            if key is None:
+            if key is None or (key.is_literal and not key.raw_value):
                 findings.append(
                     _finding(
                         file_input,

@@ -15,7 +15,7 @@ from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
 from .aws_graph import ModuleGraph
 from .base import FileInput
-from .missing_protection import finding, managed, value, values
+from .missing_protection import finding, managed, registry_modules, value, values
 
 # --- DynamoDB -------------------------------------------------------------
 
@@ -376,7 +376,10 @@ class LambdaRuntimeRetiredRule:
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         findings: list[Finding] = []
-        for function in managed(file_input, "aws_lambda_function"):
+        for function in (
+            *managed(file_input, "aws_lambda_function"),
+            *registry_modules(file_input, "lambda"),
+        ):
             runtime = value(function, "runtime") or ""
             if runtime in _REFUSED_RUNTIMES:
                 severity = Severity.HIGH

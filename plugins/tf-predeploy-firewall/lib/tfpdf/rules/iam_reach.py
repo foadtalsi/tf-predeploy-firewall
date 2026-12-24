@@ -8,17 +8,21 @@ them is not. Both rules start `experimental`, so they report and never block.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterator
 from fnmatch import fnmatchcase
 
 from ..parser import Attribute, Kind, NestedBlock, Resource
 from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
+from .aws_graph import ModuleGraph
 from .base import FileInput
 from .iam import policy_statements
 from .missing_protection import (
     allowed_statements,
     finding,
     json_statements,
+    managed,
+    template_statements,
     value,
     values,
 )
@@ -255,8 +259,136 @@ def _document_names_everyone(statement: NestedBlock) -> bool:
 
 
 def policy_statements_of(file_input: FileInput, attribute: Attribute) -> list[dict[str, object]]:
+    """The statements of a policy argument: a JSON text, with or without `${...}`, or an object
+    given to jsonencode()."""
     text = attribute.range.slice(file_input.head_source).decode("utf-8", errors="replace")
-    return policy_statements(text) or json_statements(attribute.raw_value)
+    return (
+        policy_statements(text)
+        or json_statements(attribute.raw_value)
+        or template_statements(text)
+        or [
+            _statement_object(statement)
+            for document in attribute.objects
+            if "Statement" in document.attributes
+            for statement in document.attributes["Statement"].objects
+        ]
+    )
 
 
-__all__ = ["IamPrivilegeEscalationPathRule", "IamReadsAllDataRule", "PublicPolicyConditionRule"]
+def _statement_object(statement: NestedBlock) -> dict[str, object]:
+    """The parts of a statement that say who it admits, as the JSON policy would hold them."""
+    parts: dict[str, object] = {"Effect": value(statement, "Effect")}
+    principal = statement.attributes.get("Principal")
+    if principal is not None:
+        parts["Principal"] = principal.raw_value
+        for kinds in principal.objects:
+            parts["Principal"] = {kind: values(names) for kind, names in kinds.attributes.items()}
+    condition = statement.attributes.get("Condition")
+    if condition is not None:
+        parts["Condition"] = {
+            operator: dict.fromkeys(
+                name.strip('"') for keys in tests.objects for name in keys.attributes
+            )
+            for operators in condition.objects
+            for operator, tests in operators.attributes.items()
+        }
+    return parts
+
+
+# --- rights spread over several policies ------------------------------------
+
+#: Where an attachment, or an inline policy, names the identity that receives the policy.
+_IDENTITY_ARGUMENTS = {
+    "aws_iam_group": ("group", "groups"),
+    "aws_iam_role": ("role", "roles"),
+    "aws_iam_user": ("user", "users"),
+}
+
+
+class IamIdentityCanEscalateRule:
+    """A user, group or role that receives iam:PassRole from one policy and the right to start
+    code from another. Each policy looks harmless, and iam_privilege_escalation_path reads them
+    one at a time."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        findings: list[Finding] = []
+        identities = list(managed(file_input, *_IDENTITY_ARGUMENTS))
+        if not identities:
+            return findings
+        policies = {
+            resource.address(): list(allowed_statements(file_input, resource))
+            for resource in file_input.head_resources
+            if resource.type.startswith("aws_iam_")
+        }
+        graph = ModuleGraph(file_input)
+        for identity in identities:
+            passes_any_role: set[str] = set()
+            starts_code: dict[str, str] = {}
+            for address in _policies_received(graph, file_input, identity):
+                for _, actions, resources in policies.get(address, []):
+                    if _granted(actions, ("iam:PassRole",)) and any(
+                        _EVERY_IDENTITY_RE.search(name) for name in resources
+                    ):
+                        passes_any_role.add(address)
+                    for action in _granted(actions, _STARTS_CODE):
+                        starts_code[address] = action
+            if not passes_any_role or not starts_code or passes_any_role & starts_code.keys():
+                continue
+            starting_policy, action = next(iter(starts_code.items()))
+            findings.append(
+                finding(
+                    file_input,
+                    identity,
+                    identity.def_range.start.line,
+                    "iam_identity_can_escalate",
+                    Category.PERMISSIVE_IAM,
+                    Severity.HIGH,
+                    f"{identity.address()} receives iam:PassRole on every role from "
+                    f"{min(passes_any_role)} and {action} from {starting_policy}: together they "
+                    "start code under the most powerful role of the account — name the roles it "
+                    "may pass",
+                )
+            )
+        return findings
+
+
+def _policies_received(
+    graph: ModuleGraph, file_input: FileInput, identity: Resource
+) -> Iterator[str]:
+    """The addresses of the policies written for an identity or attached to it."""
+    for resource in managed(
+        file_input,
+        f"{identity.type}_policy",
+        f"{identity.type}_policy_attachment",
+        "aws_iam_policy_attachment",
+    ):
+        receivers = {
+            (reference.type, reference.name)
+            for argument in _IDENTITY_ARGUMENTS[identity.type]
+            for reference in graph.attribute_references(resource, argument)
+        }
+        if (identity.type, identity.name) not in receivers:
+            continue
+        yield from _policy_and_document(graph, resource)
+        for reference in graph.attribute_references(resource, "policy_arn"):
+            policy = graph.find(Kind.RESOURCE, reference.type, reference.name)
+            if policy is not None:
+                yield from _policy_and_document(graph, policy)
+
+
+def _policy_and_document(graph: ModuleGraph, policy: Resource) -> Iterator[str]:
+    """The address of a policy, and of the documents it takes its text from."""
+    yield policy.address()
+    written = policy.attributes.get("policy")
+    if written is not None:
+        yield from re.findall(
+            r"\bdata\.aws_iam_policy_document\.[\w-]+", graph.attribute_text(policy, written)
+        )
+
+
+__all__ = [
+    "IamIdentityCanEscalateRule",
+    "IamPrivilegeEscalationPathRule",
+    "IamReadsAllDataRule",
+    "PublicPolicyConditionRule",
+]

@@ -14,7 +14,7 @@ from ..schema import KnowledgeBase
 from .aws_graph import ModuleGraph
 from .base import FileInput
 from .iam_reach import condition_keys, names_everyone, policy_statements_of
-from .missing_protection import finding, managed, value
+from .missing_protection import finding, managed, registry_modules, value
 
 
 def _child_blocks(holder: Resource | NestedBlock, name: str) -> list[NestedBlock]:
@@ -40,14 +40,15 @@ class MachineHasPublicAddressRule:
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         findings: list[Finding] = []
-        for resource in managed(
+        machines = managed(
             file_input,
             "aws_instance",
             "aws_launch_configuration",
             "aws_launch_template",
             "azurerm_network_interface",
             "google_compute_instance",
-        ):
+        )
+        for resource in (*machines, *registry_modules(file_input, "ec2-instance")):
             place = _public_address(resource)
             if place is None:
                 continue

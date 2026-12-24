@@ -303,6 +303,16 @@ def base_vars(res: Resource) -> dict[str, str]:
     }
 
 
+def _type_of(resource: Resource) -> str:
+    """The type a rule names: "aws_kms_key", or "module:terraform-aws-modules/kms/aws"."""
+    if resource.kind is not Kind.MODULE:
+        return resource.type
+    source = resource.attributes.get("source")
+    if source is None or not source.is_literal:
+        return ""
+    return "module:" + source.raw_value.removeprefix("registry.terraform.io/")
+
+
 def matches_resource(m: Match, res: Resource) -> bool:
     """Apply block-level filters. Empty filters impose no restrictions, except that a provider
     configuration block is only matched by a rule that lists the `provider` kind."""
@@ -310,7 +320,7 @@ def matches_resource(m: Match, res: Resource) -> bool:
         return False
     if res.kind is Kind.PROVIDER and "provider" not in m.kinds:
         return False
-    if m.resource_types and res.type not in m.resource_types:
+    if m.resource_types and _type_of(res) not in m.resource_types:
         return False
     if res.type in m.skip_resource_types:
         return False

@@ -118,6 +118,30 @@ def _queue_hides_messages_too_briefly(graph: ModuleGraph, mapping: Resource) -> 
     )
 
 
+def _flow_log_without_target(graph: ModuleGraph, flow_log: Resource) -> _Problem | None:
+    if any(name.endswith("_id") for name in flow_log.attributes):
+        return None
+    return flow_log.def_range.start.line, (
+        "a flow log must name what it records, with vpc_id, subnet_id, eni_id or a transit gateway"
+    )
+
+
+def _private_names_without_vpc_dns(graph: ModuleGraph, endpoint: Resource) -> _Problem | None:
+    """https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html"""
+    vpc_id = endpoint.attributes.get("vpc_id")
+    if value(endpoint, "private_dns_enabled") != "true" or vpc_id is None:
+        return None
+    vpc = referenced_resource(graph, endpoint, vpc_id, "aws_vpc")
+    if vpc is None:
+        return None
+    for argument, default in (("enable_dns_support", "true"), ("enable_dns_hostnames", "false")):
+        if _value_or_default(vpc, argument, default) == "false":
+            return _line(endpoint, "private_dns_enabled"), (
+                f"private DNS names need {argument} = true on {vpc.address()}"
+            )
+    return None
+
+
 _Check = Callable[[ModuleGraph, Resource], _Problem | None]
 
 _CHECKS: dict[str, _Check] = {
@@ -125,10 +149,12 @@ _CHECKS: dict[str, _Check] = {
     "aws_alb_target_group": _target_group_without_vpc,
     "aws_default_security_group": _ports_of_every_protocol,
     "aws_ebs_volume": _volume_iops,
+    "aws_flow_log": _flow_log_without_target,
     "aws_lambda_event_source_mapping": _queue_hides_messages_too_briefly,
     "aws_lb_listener": _listener_without_certificate,
     "aws_lb_target_group": _target_group_without_vpc,
     "aws_security_group": _ports_of_every_protocol,
+    "aws_vpc_endpoint": _private_names_without_vpc_dns,
     "azurerm_linux_virtual_machine": _linux_machine_without_login,
 }
 

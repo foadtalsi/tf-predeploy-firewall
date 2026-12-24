@@ -17,7 +17,7 @@ from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
 from .aws_graph import ModuleGraph
 from .base import FileInput
-from .missing_protection import finding, managed, value, values
+from .missing_protection import finding, managed, registry_modules, value, values
 
 # --- names ----------------------------------------------------------------
 
@@ -533,7 +533,17 @@ def _node_port(graph: ModuleGraph, resource: Resource) -> _Problem | None:
 
 _Check = Callable[[ModuleGraph, Resource], _Problem | None]
 
+
 #: What each type is checked for.
+def _key_deletion_window(graph: ModuleGraph, key: Resource) -> _Problem | None:
+    days = value(key, "deletion_window_in_days") or ""
+    if not days.isdigit() or 7 <= int(days) <= 30:
+        return None
+    return _line(key, "deletion_window_in_days"), (
+        f"KMS waits 7 to 30 days before it deletes a key, and deletion_window_in_days is {days}"
+    )
+
+
 _VALUE_CHECKS: dict[str, tuple[_Check, ...]] = {
     "aws_alb": (_single_subnet,),
     "aws_appautoscaling_target": (_group_sizes,),
@@ -553,7 +563,7 @@ _VALUE_CHECKS: dict[str, tuple[_Check, ...]] = {
     "aws_iam_role_policy": (_role_given_by_arn, _policy_version),
     "aws_iam_role_policy_attachment": (_role_given_by_arn,),
     "aws_instance": (_instance_type,),
-    "aws_kms_key": (_policy_version,),
+    "aws_kms_key": (_policy_version, _key_deletion_window),
     "aws_launch_template": (_instance_type,),
     "aws_lb": (_single_subnet,),
     "aws_rds_cluster": (_reserved_username,),
@@ -588,8 +598,12 @@ class ValueRefusedByCloudRule:
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         findings: list[Finding] = []
         graph = ModuleGraph(file_input)
-        for resource in managed(file_input, *_VALUE_CHECKS):
-            for check in _VALUE_CHECKS[resource.type]:
+        judged = [
+            *((found, _VALUE_CHECKS[found.type]) for found in managed(file_input, *_VALUE_CHECKS)),
+            *((module, (_key_deletion_window,)) for module in registry_modules(file_input, "kms")),
+        ]
+        for resource, checks in judged:
+            for check in checks:
                 problem = check(graph, resource)
                 if problem is None:
                     continue
@@ -636,14 +650,29 @@ class RetiredEngineVersionRule:
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         findings: list[Finding] = []
-        for resource in managed(file_input, "aws_eks_cluster", "aws_db_instance"):
-            if resource.type == "aws_eks_cluster":
-                argument, versions = "version", _EKS
-            else:
+        clusters = [
+            *((cluster, "version") for cluster in managed(file_input, "aws_eks_cluster")),
+            # Version 21 of the module renamed cluster_version.
+            *(
+                (module, argument)
+                for module in registry_modules(file_input, "eks")
+                for argument in ("cluster_version", "kubernetes_version")
+            ),
+        ]
+        databases = [
+            (database, "engine_version")
+            for database in (
+                *managed(file_input, "aws_db_instance"),
+                *registry_modules(file_input, "rds"),
+            )
+        ]
+        for resource, argument in (*clusters, *databases):
+            versions = _EKS
+            if argument == "engine_version":
                 engine = _DATABASES.get(value(resource, "engine") or "")
                 if engine is None:
                     continue
-                argument, versions = "engine_version", engine
+                versions = engine
             written = value(resource, argument) or ""
             if not re.fullmatch(r"\d+(?:\.\d+)*", written):
                 continue

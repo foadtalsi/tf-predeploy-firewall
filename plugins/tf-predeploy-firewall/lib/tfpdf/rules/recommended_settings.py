@@ -13,7 +13,7 @@ from __future__ import annotations
 from typing import Any
 
 from ..report.finding import Severity
-from .unsafe_settings import UnsafeSetting
+from .unsafe_settings import _AZURE_WEB_APPS, UnsafeSetting
 
 _LOW = Severity.LOW
 
@@ -55,6 +55,358 @@ _AZURE_OWN_KEY = "Microsoft holds the key, so nobody here can revoke it"
 # --- AWS --------------------------------------------------------------------
 
 _AWS: dict[str, list[UnsafeSetting]] = {
+    "machine_without_role": [
+        _off(
+            "aws_instance",
+            "iam_instance_profile",
+            "programs on the machine that call AWS will need an access key, which never expires",
+            "iam_instance_profile = aws_iam_instance_profile.application.name",
+            unsafe="",
+        ),
+    ],
+    "copied_image_not_encrypted": [
+        _off(
+            "aws_ami_copy",
+            "encrypted",
+            "the copy of the disk is stored in clear",
+            "encrypted = true",
+        ),
+        _off(
+            "aws_ami",
+            "ebs_block_device.encrypted",
+            "the disk of the image is stored in clear",
+            "encrypted = true",
+            unless_resource_sets=("snapshot_id",),
+            optional_blocks=("ebs_block_device",),
+            unless_set=("snapshot_id",),
+        ),
+    ],
+    "vpn_connections_not_logged": [
+        _off(
+            "aws_ec2_client_vpn_endpoint",
+            "connection_log_options.enabled",
+            "nothing shows who connected to the network",
+            "connection_log_options {\n  enabled              = true\n  cloudwatch_log_group = aws_cloudwatch_log_group.vpn.name\n}",
+        ),
+    ],
+    "vpn_uses_old_key_exchange": [
+        _bad(
+            "google_compute_vpn_tunnel",
+            "ike_version",
+            "IKEv1 is deprecated by RFC 9395 and lacks modern ciphers",
+            "ike_version = 2",
+            unsafe="1",
+        ),
+        _bad(
+            "aws_vpn_connection",
+            "tunnel1_ike_versions",
+            "IKEv1 is deprecated by RFC 9395 and lacks modern ciphers",
+            'tunnel1_ike_versions = ["ikev2"]',
+            unsafe="(?:.*,)?ikev1(?:,.*)?",
+        ),
+        _bad(
+            "aws_vpn_connection",
+            "tunnel2_ike_versions",
+            "IKEv1 is deprecated by RFC 9395 and lacks modern ciphers",
+            'tunnel2_ike_versions = ["ikev2"]',
+            unsafe="(?:.*,)?ikev1(?:,.*)?",
+        ),
+    ],
+    "resources_shared_outside_organization": [
+        _bad(
+            "aws_ram_resource_share",
+            "allow_external_principals",
+            "the resources can be shared with an account outside the organization",
+            "allow_external_principals = false",
+            unsafe="true",
+        ),
+    ],
+    "answers_without_strict_transport": [
+        _off(
+            "aws_cloudfront_response_headers_policy",
+            "security_headers_config.strict_transport_security.access_control_max_age_sec",
+            "a browser may still try plain HTTP, where the answer can be replaced",
+            "security_headers_config {\n  strict_transport_security {\n    access_control_max_age_sec = 31536000\n    override                   = true\n  }\n}",
+            unsafe="0",
+            unless_resource_sets=("cors_config",),
+        ),
+    ],
+    "search_domain_accepts_old_tls": [
+        _off(
+            (
+                "aws_opensearch_domain",
+                "aws_elasticsearch_domain",
+            ),
+            "domain_endpoint_options.tls_security_policy",
+            "the domain accepts TLS 1.0, which RFC 8996 deprecates",
+            'tls_security_policy = "Policy-Min-TLS-1-2-2019-07"',
+            unsafe="Policy-Min-TLS-1-0-2019-07",
+        ),
+        _off(
+            "aws_cloudsearch_domain",
+            "endpoint_options.tls_security_policy",
+            "the domain accepts TLS 1.0, which RFC 8996 deprecates",
+            'tls_security_policy = "Policy-Min-TLS-1-2-2019-07"',
+            unsafe="Policy-Min-TLS-1-0-2019-07",
+        ),
+    ],
+    "search_domain_in_one_zone": [
+        _off(
+            (
+                "aws_opensearch_domain",
+                "aws_elasticsearch_domain",
+            ),
+            "cluster_config.zone_awareness_enabled",
+            "every copy of the indexes sits in one zone, and is lost with it",
+            "zone_awareness_enabled = true",
+        ),
+    ],
+    "search_domain_without_master_nodes": [
+        _off(
+            (
+                "aws_opensearch_domain",
+                "aws_elasticsearch_domain",
+            ),
+            "cluster_config.dedicated_master_enabled",
+            "a node busy with a search also runs the cluster, which can then stop answering",
+            "dedicated_master_enabled = true",
+        ),
+    ],
+    "api_payloads_logged": [
+        _bad(
+            "aws_api_gateway_method_settings",
+            "settings.data_trace_enabled",
+            "the logs keep every request and answer in full, passwords and personal data included",
+            "data_trace_enabled = false",
+            unsafe="true",
+        ),
+    ],
+    "transfer_server_accepts_old_ciphers": [
+        _off(
+            "aws_transfer_server",
+            "security_policy_name",
+            "the oldest policy accepts ciphers and key exchanges based on SHA-1",
+            'security_policy_name = "TransferSecurityPolicy-2024-01"',
+            unsafe="TransferSecurityPolicy-2018-11",
+        ),
+    ],
+    "domain_transfer_not_locked": [
+        _bad(
+            "aws_route53domains_registered_domain",
+            "transfer_lock",
+            "the domain can be moved to another registrar without a second step",
+            "transfer_lock = true",
+        ),
+    ],
+    "file_access_point_not_confined": [
+        _off(
+            "aws_efs_access_point",
+            "root_directory.path",
+            "whoever mounts it sees the whole file system",
+            'root_directory {\n  path = "/application"\n}',
+            unsafe="/",
+        ),
+        _off(
+            "aws_efs_access_point",
+            "posix_user.uid",
+            "a client chooses the user it acts as, root included",
+            "posix_user {\n  uid = 1000\n  gid = 1000\n}",
+            unsafe="0",
+        ),
+    ],
+    "secret_rotated_too_slowly": [
+        _bad(
+            "aws_secretsmanager_secret_rotation",
+            "rotation_rules.automatically_after_days",
+            "a secret that leaked stays valid for months",
+            "automatically_after_days = 90",
+            unsafe="9[1-9]|[1-9]\\d\\d+",
+        ),
+    ],
+    "fargate_version_pinned": [
+        _bad(
+            "aws_ecs_service",
+            "platform_version",
+            "tasks stay on an old platform and miss its security updates",
+            'platform_version = "LATEST"',
+            unsafe="1\\.[0-3]\\.0",
+        ),
+    ],
+    "user_pool_without_mfa": [
+        _off(
+            "aws_cognito_user_pool",
+            "mfa_configuration",
+            "a stolen password is enough to sign in",
+            'mfa_configuration = "OPTIONAL"\nsoftware_token_mfa_configuration {\n  enabled = true\n}',
+            unsafe="OFF",
+        ),
+    ],
+    "user_pool_accepts_short_passwords": [
+        _bad(
+            "aws_cognito_user_pool",
+            "password_policy.minimum_length",
+            "short passwords can be guessed",
+            "minimum_length = 12",
+            unsafe="[0-7]",
+        ),
+    ],
+    "bucket_deletes_without_mfa": [
+        _off(
+            "aws_s3_bucket_versioning",
+            "versioning_configuration.mfa_delete",
+            "a stolen access key is enough to erase every version of an object",
+            'mfa_delete = "Enabled"',
+            unsafe="Disabled",
+        ),
+        _off(
+            "aws_s3_bucket",
+            "versioning.mfa_delete",
+            "a stolen access key is enough to erase every version of an object",
+            "mfa_delete = true",
+            optional_blocks=("versioning",),
+        ),
+    ],
+    "metadata_reachable_from_containers": [
+        _bad(
+            (
+                "aws_instance",
+                "aws_launch_template",
+                "aws_launch_configuration",
+            ),
+            "metadata_options.http_put_response_hop_limit",
+            "a container on the machine can read the credentials of its role",
+            "http_put_response_hop_limit = 1",
+            unsafe="[2-9]|\\d\\d+",
+        ),
+        _bad(
+            (
+                "module:terraform-aws-modules/ec2-instance/aws",
+                "module:terraform-aws-modules/autoscaling/aws",
+            ),
+            "metadata_options.http_put_response_hop_limit",
+            "a container on the machine can read the credentials of its role",
+            "metadata_options = {\n  http_put_response_hop_limit = 1\n}",
+            unsafe="[2-9]|\\d\\d+",
+        ),
+    ],
+    "notebook_accepts_old_metadata_service": [
+        _off(
+            "aws_sagemaker_notebook_instance",
+            "instance_metadata_service_configuration.minimum_instance_metadata_service_version",
+            "a request forgery in the notebook can read the credentials of its role",
+            'instance_metadata_service_configuration {\n  minimum_instance_metadata_service_version = "2"\n}',
+            unsafe="1",
+        ),
+    ],
+    "warehouse_default_database_name": [
+        _off(
+            "aws_redshift_cluster",
+            "database_name",
+            "every attack script tries the default name, dev, first",
+            'database_name = "orders"',
+            unsafe="dev",
+            unless_resource_sets=(
+                "snapshot_identifier",
+                "snapshot_arn",
+            ),
+        ),
+    ],
+    "database_on_default_port": [
+        _off(
+            (
+                "aws_db_instance",
+                "aws_rds_cluster",
+            ),
+            "port",
+            "every scanner tries the default port first",
+            "port = 53306",
+            unsafe="3306|5432|1433|1521|50000",
+        ),
+        _off(
+            (
+                "aws_elasticache_cluster",
+                "aws_elasticache_replication_group",
+            ),
+            "port",
+            "every scanner tries the default port first",
+            "port = 56379",
+            unsafe="6379|11211",
+        ),
+        _off(
+            "aws_redshift_cluster",
+            "port",
+            "every scanner tries the default port first",
+            "port = 55439",
+            unsafe="5439",
+        ),
+    ],
+    "broker_in_one_zone": [
+        _off(
+            "aws_mq_broker",
+            "deployment_mode",
+            "messages stop when its zone does",
+            'deployment_mode = "ACTIVE_STANDBY_MULTI_AZ"',
+            unsafe="SINGLE_INSTANCE",
+        ),
+    ],
+    "broker_metrics_too_coarse": [
+        _off(
+            "aws_msk_cluster",
+            "enhanced_monitoring",
+            "nothing shows which broker is running out of disk or falling behind",
+            'enhanced_monitoring = "PER_BROKER"',
+            unsafe="DEFAULT",
+        ),
+    ],
+    "stream_keeps_records_one_day": [
+        _off(
+            "aws_kinesis_stream",
+            "retention_period",
+            "a consumer that is down for a weekend loses records",
+            "retention_period = 168",
+            unsafe="\\d\\d|1[0-5]\\d|16[0-7]",
+        ),
+    ],
+    "web_acl_metrics_off": [
+        _bad(
+            (
+                "aws_wafv2_web_acl",
+                "aws_wafv2_rule_group",
+            ),
+            "visibility_config.cloudwatch_metrics_enabled",
+            "no alarm can tell that the firewall is refusing an attack",
+            "cloudwatch_metrics_enabled = true",
+        ),
+        _bad(
+            (
+                "aws_wafv2_web_acl",
+                "aws_wafv2_rule_group",
+            ),
+            "rule.visibility_config.cloudwatch_metrics_enabled",
+            "no alarm can tell that the rule is refusing an attack",
+            "cloudwatch_metrics_enabled = true",
+        ),
+    ],
+    "connections_cut_on_removal": [
+        _off(
+            "aws_elb",
+            "connection_draining",
+            "requests in progress are cut when a machine leaves",
+            "connection_draining = true",
+        ),
+    ],
+    "target_group_in_clear": [
+        _bad(
+            (
+                "aws_lb_target_group",
+                "aws_alb_target_group",
+            ),
+            "protocol",
+            "the traffic between the load balancer and the machines is not encrypted",
+            'protocol = "HTTPS"',
+            unsafe="HTTP",
+        ),
+    ],
     "customer_managed_key_missing": [
         _off(types, path, _OWN_KEY, f"{path.rsplit('.', 1)[-1]} = aws_kms_key.main.arn", unsafe="")
         for types, path in (
@@ -88,6 +440,35 @@ _AWS: dict[str, list[UnsafeSetting]] = {
             ("aws_keyspaces_table", "encryption_specification.kms_key_identifier"),
             ("aws_timestreamwrite_database", "kms_key_id"),
             ("aws_db_instance_automated_backups_replication", "kms_key_id"),
+            ("aws_db_instance", "kms_key_id"),
+            ("aws_rds_cluster", "kms_key_id"),
+            ("aws_kinesis_stream", "kms_key_id"),
+            ("aws_opensearch_domain", "encrypt_at_rest.kms_key_id"),
+            ("aws_elasticsearch_domain", "encrypt_at_rest.kms_key_id"),
+            ("aws_msk_cluster", "encryption_info.encryption_at_rest_kms_key_arn"),
+            ("aws_dms_endpoint", "kms_key_arn"),
+            ("aws_workspaces_workspace", "volume_encryption_key"),
+            ("aws_appflow_flow", "kms_arn"),
+            ("aws_appflow_connector_profile", "kms_arn"),
+            ("aws_comprehend_entity_recognizer", "model_kms_key_id"),
+            ("aws_comprehend_entity_recognizer", "volume_kms_key_id"),
+            ("aws_bedrockagent_agent", "customer_encryption_key_arn"),
+            ("aws_cloudtrail_event_data_store", "kms_key_id"),
+            ("aws_codepipeline", "artifact_store.encryption_key.id"),
+            ("aws_kendra_index", "server_side_encryption_configuration.kms_key_id"),
+            ("aws_redshiftserverless_namespace", "kms_key_id"),
+            ("aws_ebs_snapshot_copy", "kms_key_id"),
+            ("aws_mwaa_environment", "kms_key"),
+            ("aws_kinesis_firehose_delivery_stream", "server_side_encryption.key_arn"),
+            ("aws_ami_copy", "kms_key_id"),
+            ("aws_networkfirewall_rule_group", "encryption_configuration.key_id"),
+            ("aws_networkfirewall_firewall_policy", "encryption_configuration.key_id"),
+            ("aws_networkfirewall_firewall", "encryption_configuration.key_id"),
+            ("aws_dms_s3_endpoint", "kms_key_arn"),
+            ("aws_memorydb_snapshot", "kms_key_arn"),
+            ("aws_dynamodb_table_replica", "kms_key_arn"),
+            ("aws_s3_object_copy", "kms_key_id"),
+            ("aws_imagebuilder_component", "kms_key_id"),
         )
     ],
     "queue_without_customer_managed_key": [
@@ -194,6 +575,18 @@ _AWS: dict[str, list[UnsafeSetting]] = {
         ),
     ],
     "api_cache_not_encrypted": [
+        _off(
+            "aws_appsync_api_cache",
+            "at_rest_encryption_enabled",
+            "cached answers, which may hold personal data, sit on disk in clear",
+            "at_rest_encryption_enabled = true",
+        ),
+        _off(
+            "aws_appsync_api_cache",
+            "transit_encryption_enabled",
+            "cached answers cross the network in clear",
+            "transit_encryption_enabled = true",
+        ),
         _off(
             "aws_api_gateway_method_settings",
             "settings.cache_data_encrypted",
@@ -336,6 +729,20 @@ _AWS: dict[str, list[UnsafeSetting]] = {
         ),
     ],
     "task_network_mode_shared": [
+        _bad(
+            "aws_ecs_task_definition",
+            "pid_mode",
+            "the containers see every process of the host and may read its secrets",
+            'pid_mode = "task"',
+            unsafe="host",
+        ),
+        _bad(
+            "aws_ecs_task_definition",
+            "ipc_mode",
+            "the containers share the memory segments of every process of the host",
+            'ipc_mode = "none"',
+            unsafe="host",
+        ),
         _off(
             "aws_ecs_task_definition",
             "network_mode",
@@ -362,6 +769,13 @@ _AWS: dict[str, list[UnsafeSetting]] = {
         ),
     ],
     "cluster_logs_not_enabled": [
+        _bad(
+            "aws_ecs_cluster",
+            "configuration.execute_command_configuration.logging",
+            "nothing records the commands run inside the containers",
+            'logging = "DEFAULT"',
+            unsafe="NONE",
+        ),
         _off(
             "aws_eks_cluster",
             "enabled_cluster_log_types",
@@ -525,6 +939,14 @@ _AWS: dict[str, list[UnsafeSetting]] = {
         )
     ],
     "database_logs_not_exported": [
+        _bad(
+            "aws_docdb_cluster_parameter_group",
+            "parameter.value",
+            "the cluster records no sign-in and no schema change",
+            'value = "enabled"',
+            unsafe="disabled",
+            only_when={"name": "audit_logs"},
+        ),
         _off(
             (
                 "aws_db_instance",
@@ -545,6 +967,14 @@ _AWS: dict[str, list[UnsafeSetting]] = {
         ),
     ],
     "minor_upgrades_disabled": [
+        _bad(
+            "aws_elastic_beanstalk_environment",
+            "setting.value",
+            "security fixes of the platform wait for someone to apply them",
+            'value = "true"',
+            unsafe="(?i:false)",
+            only_when={"name": "ManagedActionsEnabled"},
+        ),
         _bad(
             (
                 "aws_db_instance",
@@ -587,6 +1017,16 @@ _AWS: dict[str, list[UnsafeSetting]] = {
         ),
     ],
     "snapshot_tags_not_copied": [
+        _off(
+            (
+                "aws_fsx_windows_file_system",
+                "aws_fsx_lustre_file_system",
+                "aws_fsx_openzfs_file_system",
+            ),
+            "copy_tags_to_backups",
+            "backups lose the tags that say whose data they hold",
+            "copy_tags_to_backups = true",
+        ),
         _off(
             ("aws_db_instance", "aws_rds_cluster", "aws_neptune_cluster"),
             "copy_tags_to_snapshot",
@@ -701,6 +1141,12 @@ _AWS: dict[str, list[UnsafeSetting]] = {
         ),
     ],
     "alarm_tells_nobody": [
+        _bad(
+            "aws_cloudwatch_metric_alarm",
+            "actions_enabled",
+            "the alarm changes state and runs none of its actions",
+            "actions_enabled = true",
+        ),
         _off(
             "aws_cloudwatch_metric_alarm",
             "alarm_actions",
@@ -764,6 +1210,12 @@ _AWS: dict[str, list[UnsafeSetting]] = {
     ],
     "termination_protection_off": [
         _off(
+            "aws_networkfirewall_firewall",
+            "delete_protection",
+            "one call to the API removes the firewall from the path of the traffic",
+            "delete_protection = true",
+        ),
+        _off(
             "aws_emr_cluster",
             "termination_protection",
             "one call to the API ends the cluster and loses the data on its disks",
@@ -771,6 +1223,18 @@ _AWS: dict[str, list[UnsafeSetting]] = {
         ),
     ],
     "workflow_logs_disabled": [
+        _off(
+            "aws_mwaa_environment",
+            "logging_configuration.scheduler_logs.enabled",
+            "a workflow that never starts leaves no trace",
+            'scheduler_logs {\n  enabled   = true\n  log_level = "WARNING"\n}',
+        ),
+        _off(
+            "aws_mwaa_environment",
+            "logging_configuration.webserver_logs.enabled",
+            "nothing records who signed in to Airflow",
+            'webserver_logs {\n  enabled   = true\n  log_level = "WARNING"\n}',
+        ),
         _off(
             "aws_sfn_state_machine",
             "logging_configuration.level",
@@ -843,6 +1307,349 @@ _AWS: dict[str, list[UnsafeSetting]] = {
             unsafe="true",
         ),
     ],
+    "organization_without_guardrails": [
+        _bad(
+            "aws_organizations_organization",
+            "feature_set",
+            "no service control policy can limit what an account may do",
+            'feature_set = "ALL"',
+            unsafe="CONSOLIDATED_BILLING",
+        ),
+    ],
+    "certificate_hidden_from_public_logs": [
+        _bad(
+            "aws_acm_certificate",
+            "options.certificate_transparency_logging_preference",
+            "browsers may refuse the certificate, and nobody notices one issued by mistake",
+            'certificate_transparency_logging_preference = "ENABLED"',
+            unsafe="DISABLED",
+            # A private authority never publishes its certificates.
+            unless_resource_sets=("certificate_authority_arn",),
+        ),
+    ],
+    "kms_key_disabled": [
+        _bad(
+            "aws_kms_key",
+            "is_enabled",
+            "nothing encrypted with the key can be read",
+            "is_enabled = true",
+        ),
+    ],
+    "network_admits_unapproved_accounts": [
+        _bad(
+            "aws_vpc_endpoint_service",
+            "acceptance_required",
+            "an allowed account connects without anyone approving it",
+            "acceptance_required = true",
+        ),
+        _bad(
+            "aws_ec2_transit_gateway",
+            "auto_accept_shared_attachments",
+            "an account the gateway is shared with joins the network without anyone approving it",
+            'auto_accept_shared_attachments = "disable"',
+            unsafe="enable",
+        ),
+    ],
+    "identity_pool_admits_guests": [
+        _bad(
+            "aws_cognito_identity_pool",
+            "allow_unauthenticated_identities",
+            "anyone receives AWS credentials without signing in",
+            "allow_unauthenticated_identities = false",
+            unsafe="true",
+        ),
+    ],
+    "database_in_one_zone": [
+        _off(
+            "aws_db_instance",
+            "multi_az",
+            "the database stops when its zone does, and during each maintenance",
+            "multi_az = true",
+            unless_resource_sets=("replicate_source_db",),
+        ),
+        _off(
+            "aws_dms_replication_instance",
+            "multi_az",
+            "the replication stops when its zone does",
+            "multi_az = true",
+        ),
+    ],
+    "enhanced_monitoring_not_enabled": [
+        _off(
+            ("aws_db_instance", "aws_rds_cluster_instance"),
+            "monitoring_interval",
+            "nothing shows which process of the server uses its memory and its CPU",
+            "monitoring_interval = 60",
+            unsafe="0",
+        ),
+    ],
+    "performance_insights_not_enabled": [
+        _off(
+            ("aws_db_instance", "aws_rds_cluster_instance"),
+            "performance_insights_enabled",
+            "nothing shows which query slows the database down",
+            "performance_insights_enabled = true",
+        ),
+    ],
+    "database_default_admin_name": [
+        _bad(
+            types,
+            argument,
+            "the name every password-guessing tool tries first",
+            f'{argument} = "orders_owner"',
+            unsafe="(?i:admin|administrator|awsuser|master|postgres|root|sa)",
+        )
+        for types, argument in (
+            ("aws_db_instance", "username"),
+            (("aws_rds_cluster", "aws_redshift_cluster", "aws_docdb_cluster"), "master_username"),
+        )
+    ],
+    "cross_zone_balancing_off": [
+        _bad(
+            "aws_elb",
+            "cross_zone_load_balancing",
+            "a zone with fewer machines receives as much traffic as the others",
+            "cross_zone_load_balancing = true",
+        ),
+        _off(
+            ("aws_lb", "aws_alb"),
+            "enable_cross_zone_load_balancing",
+            "a zone with fewer machines receives as much traffic as the others",
+            "enable_cross_zone_load_balancing = true",
+            only_when_resource={"load_balancer_type": "network|gateway"},
+        ),
+    ],
+    "request_smuggling_only_monitored": [
+        _bad(
+            ("aws_lb", "aws_alb", "aws_elb"),
+            "desync_mitigation_mode",
+            "ambiguous requests reach the application, which may read them another way",
+            'desync_mitigation_mode = "defensive"',
+            unsafe="monitor",
+        ),
+    ],
+    "warehouse_traffic_leaves_vpc": [
+        _off(
+            "aws_redshift_cluster",
+            "enhanced_vpc_routing",
+            "COPY and UNLOAD travel outside the VPC, past its flow logs and endpoint policies",
+            "enhanced_vpc_routing = true",
+        ),
+        _off(
+            "aws_redshift_cluster",
+            "cluster_subnet_group_name",
+            "nothing says which subnets the warehouse runs in",
+            "cluster_subnet_group_name = aws_redshift_subnet_group.main.name",
+            unsafe="",
+        ),
+    ],
+    "search_domain_outside_vpc": [
+        _off(
+            ("aws_opensearch_domain", "aws_elasticsearch_domain"),
+            "vpc_options.subnet_ids",
+            "the domain has a public endpoint, with only its access policy in front",
+            "vpc_options {\n  subnet_ids = aws_subnet.private[*].id\n}",
+            unsafe="",
+        ),
+    ],
+    "cache_without_password": [
+        _off(
+            "aws_elasticache_replication_group",
+            "auth_token",
+            "every machine that reaches the port reads and writes the cache",
+            "auth_token = var.cache_token",
+            unsafe="",
+            unless_resource_sets=("user_group_ids",),
+        ),
+    ],
+    "service_talks_in_clear": [
+        _bad(
+            "azurerm_api_management_api",
+            "protocols",
+            "keys and data cross the network in clear",
+            'protocols = ["https"]',
+            unsafe="(?:.*,)?http(?:,.*)?",
+        ),
+        _bad(
+            "aws_sns_topic_subscription",
+            "protocol",
+            "messages cross the internet in clear",
+            'protocol = "https"',
+            unsafe="http",
+        ),
+        _bad(
+            "aws_elb",
+            "listener.lb_protocol",
+            "sessions and passwords cross the network in clear",
+            'lb_protocol = "https"',
+            unsafe="(?i:http)",
+        ),
+        _bad(
+            "aws_docdb_cluster_parameter_group",
+            "parameter.value",
+            "clients may send their password and the data in clear",
+            'value = "enabled"',
+            unsafe="disabled",
+            only_when={"name": "tls"},
+        ),
+        _bad(
+            "aws_redshift_parameter_group",
+            "parameter.value",
+            "clients may send their password and the data in clear",
+            'value = "true"',
+            unsafe="false",
+            only_when={"name": "require_ssl"},
+        ),
+        _off(
+            "aws_ses_configuration_set",
+            "delivery_options.tls_policy",
+            "a mail server without TLS receives the messages in clear",
+            'delivery_options {\n  tls_policy = "Require"\n}',
+            unsafe="Optional",
+        ),
+        _bad(
+            "azurerm_api_management_backend",
+            "url",
+            "the gateway sends requests and their tokens to the backend in clear",
+            'url = "https://backend.example.com"',
+            unsafe="http://.*",
+        ),
+        _off(
+            "aws_dax_cluster",
+            "cluster_endpoint_encryption_type",
+            "requests and cached items cross the network in clear",
+            'cluster_endpoint_encryption_type = "TLS"',
+            unsafe="NONE",
+        ),
+        _bad(
+            "aws_memorydb_cluster",
+            "tls_enabled",
+            "passwords and data cross the network in clear",
+            "tls_enabled = true",
+        ),
+        _off(
+            "aws_cloudsearch_domain",
+            "endpoint_options.enforce_https",
+            "the domain also answers over plain HTTP",
+            "endpoint_options {\n  enforce_https = true\n}",
+        ),
+        _bad(
+            "aws_transfer_server",
+            "protocols",
+            "FTP sends the password and the files in clear",
+            'protocols = ["SFTP"]',
+            unsafe="(?:.*,)?FTP(?:,.*)?",
+        ),
+        _bad(
+            "aws_sagemaker_data_quality_job_definition",
+            "network_config.enable_inter_container_traffic_encryption",
+            "the containers of the job exchange the data in clear",
+            "enable_inter_container_traffic_encryption = true",
+        ),
+    ],
+    "glue_data_not_encrypted": [
+        _bad(
+            "aws_glue_data_catalog_encryption_settings",
+            "data_catalog_encryption_settings.encryption_at_rest.catalog_encryption_mode",
+            "the catalog is stored in clear",
+            'catalog_encryption_mode = "SSE-KMS"',
+            unsafe="DISABLED",
+        ),
+        _bad(
+            "aws_glue_data_catalog_encryption_settings",
+            "data_catalog_encryption_settings.connection_password_encryption"
+            ".return_connection_password_encrypted",
+            "the passwords of the connections are readable by whoever reads the catalog",
+            "return_connection_password_encrypted = true",
+        ),
+        *(
+            _off(
+                "aws_glue_security_configuration",
+                f"encryption_configuration.{block}.{argument}",
+                "what the jobs write there is stored in clear",
+                f'{argument} = "{fix}"',
+                unsafe="DISABLED",
+            )
+            for block, argument, fix in (
+                ("cloudwatch_encryption", "cloudwatch_encryption_mode", "SSE-KMS"),
+                ("job_bookmarks_encryption", "job_bookmarks_encryption_mode", "CSE-KMS"),
+                ("s3_encryption", "s3_encryption_mode", "SSE-KMS"),
+            )
+        ),
+        _off(
+            ("aws_glue_job", "aws_glue_crawler", "aws_glue_dev_endpoint"),
+            "security_configuration",
+            "logs and results are written without the encryption a security configuration imposes",
+            "security_configuration = aws_glue_security_configuration.main.name",
+            unsafe="",
+        ),
+    ],
+    "model_reaches_internet": [
+        _off(
+            "aws_sagemaker_model",
+            "enable_network_isolation",
+            "the model container can send data anywhere",
+            "enable_network_isolation = true",
+        ),
+    ],
+    "distribution_without_default_page": [
+        _off(
+            "aws_cloudfront_distribution",
+            "default_root_object",
+            "a request for the root goes to the origin as it is, and a bucket may answer with the list "
+            "of its files",
+            'default_root_object = "index.html"',
+            unsafe="",
+        ),
+    ],
+    "config_records_partially": [
+        _bad(
+            "aws_config_configuration_recorder",
+            "recording_group.all_supported",
+            "changes to the other resource types leave no record",
+            "all_supported = true",
+        ),
+        _off(
+            "aws_config_configuration_recorder",
+            "recording_group.include_global_resource_types",
+            "changes to IAM leave no record, unless another region records them",
+            "include_global_resource_types = true",
+            optional_blocks=("recording_group",),
+        ),
+        _off(
+            "aws_config_configuration_aggregator",
+            "account_aggregation_source.all_regions",
+            "what happens in the other regions is not gathered",
+            "all_regions = true",
+            optional_blocks=("account_aggregation_source",),
+        ),
+        _off(
+            "aws_config_configuration_aggregator",
+            "organization_aggregation_source.all_regions",
+            "what happens in the other regions is not gathered",
+            "all_regions = true",
+            optional_blocks=("organization_aggregation_source",),
+        ),
+    ],
+    "workgroup_settings_optional": [
+        _bad(
+            "aws_athena_workgroup",
+            "configuration.enforce_workgroup_configuration",
+            "a client can write its results elsewhere, without encryption",
+            "enforce_workgroup_configuration = true",
+        ),
+    ],
+    "broker_logs_not_enabled": [
+        _off(
+            "aws_msk_cluster",
+            "logging_info.broker_logs.cloudwatch_logs.enabled",
+            "a broker that fails leaves nothing to read",
+            "logging_info {\n  broker_logs {\n    cloudwatch_logs {\n"
+            "      enabled   = true\n      log_group = aws_cloudwatch_log_group.brokers.name\n"
+            "    }\n  }\n}",
+            optional_blocks=("broker_logs", "cloudwatch_logs"),
+        ),
+    ],
 }
 
 # --- Azure ------------------------------------------------------------------
@@ -889,6 +1696,204 @@ def _postgresql_flag(name: str, consequence: str) -> UnsafeSetting:
 
 
 _AZURE: dict[str, list[UnsafeSetting]] = {
+    "app_stops_when_idle": [
+        _bad(
+            _AZURE_WEB_APPS,
+            "site_config.always_on",
+            "the first visitor after a pause waits, and background jobs do not run",
+            "always_on = true",
+        ),
+    ],
+    "registry_in_one_zone": [
+        _off(
+            "azurerm_container_registry",
+            "zone_redundancy_enabled",
+            "no machine can start when its zone is down, because it cannot pull its image",
+            "zone_redundancy_enabled = true",
+            only_when_resource={"sku": "(?i:premium)"},
+        ),
+    ],
+    "registry_keeps_untagged_images": [
+        _off(
+            "azurerm_container_registry",
+            "retention_policy_in_days",
+            "images without a tag stay for ever, with their old flaws",
+            "retention_policy_in_days = 30",
+            unsafe="0",
+            only_when_resource={"sku": "(?i:premium)"},
+            unless_resource_sets=("retention_policy",),
+        ),
+    ],
+    "api_callable_without_subscription": [
+        _bad(
+            "azurerm_api_management_api",
+            "subscription_required",
+            "nothing limits or names the caller",
+            "subscription_required = true",
+        ),
+        _bad(
+            "azurerm_api_management_product",
+            "subscription_required",
+            "nothing limits or names the caller",
+            "subscription_required = true",
+        ),
+    ],
+    "machine_may_take_public_address": [
+        _bad(
+            (
+                "azurerm_dev_test_linux_virtual_machine",
+                "azurerm_dev_test_windows_virtual_machine",
+            ),
+            "disallow_public_ip_address",
+            "the machine can be put on the internet",
+            "disallow_public_ip_address = true",
+        ),
+    ],
+    "remote_sessions_shareable": [
+        _bad(
+            "azurerm_bastion_host",
+            "shareable_link_enabled",
+            "whoever holds the link reaches the sign-in page of the machine without an Azure account",
+            "shareable_link_enabled = false",
+            unsafe="true",
+        ),
+    ],
+    "aks_node_disks_in_clear": [
+        _off(
+            "azurerm_kubernetes_cluster",
+            "default_node_pool.host_encryption_enabled",
+            "temporary disks and caches of the nodes are stored in clear",
+            "host_encryption_enabled = true",
+        ),
+        _off(
+            "azurerm_kubernetes_cluster_node_pool",
+            "host_encryption_enabled",
+            "temporary disks and caches of the nodes are stored in clear",
+            "host_encryption_enabled = true",
+        ),
+    ],
+    "aks_threats_not_watched": [
+        _off(
+            "azurerm_kubernetes_cluster",
+            "microsoft_defender.log_analytics_workspace_id",
+            "nobody is told of a crypto miner or a shell opened in a pod",
+            "microsoft_defender {\n  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id\n}",
+            unsafe="",
+        ),
+    ],
+    "configuration_store_can_be_purged": [
+        _off(
+            "azurerm_app_configuration",
+            "purge_protection_enabled",
+            "whoever deletes the store can also erase it before the retention ends",
+            "purge_protection_enabled = true",
+        ),
+    ],
+    "disk_can_be_exported_from_internet": [
+        _off(
+            "azurerm_snapshot",
+            "public_network_access_enabled",
+            "a link to the disk works from any network",
+            'public_network_access_enabled = false\nnetwork_access_policy         = "DenyAll"',
+            unsafe="true",
+        ),
+        _off(
+            "azurerm_managed_disk",
+            "public_network_access_enabled",
+            "a link to the disk works from any network",
+            'public_network_access_enabled = false\nnetwork_access_policy         = "DenyAll"',
+            unsafe="true",
+        ),
+    ],
+    "app_admits_every_origin": [
+        _bad(
+            _AZURE_WEB_APPS,
+            "site_config.cors.allowed_origins",
+            "a script on any website can call the application from the browser of a visitor",
+            'allowed_origins = ["https://www.example.com"]',
+            unsafe="(?:.*,)?\\*(?:,.*)?",
+        ),
+    ],
+    "gateway_listens_without_tls": [
+        _bad(
+            "azurerm_application_gateway",
+            "http_listener.protocol",
+            "sessions and passwords cross the network in clear",
+            'protocol = "Https"',
+            unsafe="Http",
+            unless_resource_sets=("redirect_configuration",),
+        ),
+    ],
+    "storage_kept_in_one_datacenter": [
+        _bad(
+            "azurerm_storage_account",
+            "account_replication_type",
+            "a fire or a flood in that building loses every copy",
+            'account_replication_type = "ZRS"',
+            unsafe="LRS",
+        ),
+    ],
+    "storage_local_users_allowed": [
+        _off(
+            "azurerm_storage_account",
+            "local_user_enabled",
+            "these users sign in with a password that Entra ID does not know",
+            "local_user_enabled = false",
+            unsafe="true",
+        ),
+    ],
+    "storage_versioning_not_enabled": [
+        _off(
+            "azurerm_storage_account",
+            "blob_properties.versioning_enabled",
+            "an overwritten blob cannot be brought back",
+            "blob_properties {\n  versioning_enabled = true\n}",
+        ),
+    ],
+    "machine_boots_unverified": [
+        _off(
+            (
+                "azurerm_linux_virtual_machine",
+                "azurerm_windows_virtual_machine",
+            ),
+            "secure_boot_enabled",
+            "a modified boot loader or kernel starts unnoticed",
+            "secure_boot_enabled = true",
+        ),
+        _off(
+            (
+                "azurerm_linux_virtual_machine",
+                "azurerm_windows_virtual_machine",
+            ),
+            "vtpm_enabled",
+            "nothing records what the machine started",
+            "vtpm_enabled = true",
+        ),
+    ],
+    "vault_uses_access_policies": [
+        _off(
+            "azurerm_key_vault",
+            "rbac_authorization_enabled",
+            "a contributor of the vault can give itself access to every secret",
+            "rbac_authorization_enabled = true",
+            unless_set=("enable_rbac_authorization",),
+        ),
+        _bad(
+            "azurerm_key_vault",
+            "enable_rbac_authorization",
+            "a contributor of the vault can give itself access to every secret",
+            "enable_rbac_authorization = true",
+        ),
+    ],
+    "fabric_cluster_without_directory": [
+        _off(
+            "azurerm_service_fabric_cluster",
+            "azure_active_directory.tenant_id",
+            "administrators share a certificate, and nothing says who used it",
+            "azure_active_directory {\n  tenant_id              = data.azurerm_client_config.current.tenant_id\n  cluster_application_id = var.cluster_application_id\n  client_application_id  = var.client_application_id\n}",
+            unsafe="",
+        ),
+    ],
     "app_http2_disabled": [
         _off(
             _APPS,
@@ -906,7 +1911,23 @@ _AZURE: dict[str, list[UnsafeSetting]] = {
             unsafe="",
         ),
     ],
+    "deleted_shares_not_kept": [
+        _off(
+            "azurerm_storage_account",
+            "share_properties.retention_policy",
+            "a deleted file share is gone at once",
+            "share_properties {\n  retention_policy {\n    days = 30\n  }\n}",
+            unsafe="",
+        ),
+    ],
     "app_client_certificate_not_required": [
+        _off(
+            ("azurerm_function_app", "azurerm_function_app_slot"),
+            "client_cert_mode",
+            "any client may call the application, with no certificate to show who it is",
+            'client_cert_mode = "Required"',
+            unsafe="Optional",
+        ),
         _off(
             _LINUX_AND_WINDOWS_APPS,
             "client_certificate_enabled",
@@ -1131,6 +2152,13 @@ _AZURE: dict[str, list[UnsafeSetting]] = {
     ],
     "security_alerts_not_sent": [
         _off(
+            "azurerm_mssql_server_security_alert_policy",
+            "email_account_admins_enabled",
+            "the administrators do not hear about the alerts",
+            "email_account_admins_enabled = true",
+            unless_set=("email_account_admins",),
+        ),
+        _bad(
             "azurerm_mssql_server_security_alert_policy",
             "email_account_admins",
             "the administrators do not hear about the alerts",
@@ -1376,18 +2404,31 @@ _AZURE: dict[str, list[UnsafeSetting]] = {
             unsafe=unsafe,
         )
         for types, argument, unsafe, fix in (
-            ("azurerm_cosmosdb_account", "local_authentication_enabled", "true", "false"),
             (
                 (
-                    "azurerm_servicebus_namespace",
+                    "azurerm_cosmosdb_account",
+                    "azurerm_eventhub_namespace",
                     "azurerm_search_service",
+                ),
+                "local_authentication_enabled",
+                "true",
+                "false",
+            ),
+            ("azurerm_servicebus_namespace", "local_auth_enabled", "true", "false"),
+            ("azurerm_cognitive_account", "local_auth_enabled", "true", "false"),
+            (
+                (
+                    "azurerm_app_configuration",
+                    "azurerm_eventgrid_domain",
+                    "azurerm_eventgrid_topic",
+                    "azurerm_machine_learning_compute_cluster",
+                    "azurerm_signalr_service",
+                    "azurerm_web_pubsub",
                 ),
                 "local_auth_enabled",
                 "true",
                 "false",
             ),
-            ("azurerm_eventhub_namespace", "local_authentication_enabled", "true", "false"),
-            ("azurerm_cognitive_account", "local_auth_enabled", "true", "false"),
         )
     ],
     "workspace_outside_managed_network": [
@@ -1460,6 +2501,224 @@ _AZURE: dict[str, list[UnsafeSetting]] = {
             "sub_statuses",
         )
     ],
+    "azure_service_public_endpoint": [
+        _off(
+            types,
+            argument,
+            "the service answers every network, with only its keys in front",
+            f"{argument} = {fix}",
+            unsafe=unsafe,
+        )
+        for types, argument, unsafe, fix in (
+            (
+                (
+                    "azurerm_automation_account",
+                    "azurerm_batch_account",
+                    "azurerm_cognitive_account",
+                    "azurerm_container_registry",
+                    "azurerm_eventgrid_domain",
+                    "azurerm_eventgrid_topic",
+                    "azurerm_eventhub_namespace",
+                    "azurerm_iothub",
+                    "azurerm_kusto_cluster",
+                    "azurerm_machine_learning_workspace",
+                    "azurerm_servicebus_namespace",
+                    "azurerm_web_pubsub",
+                    "azurerm_signalr_service",
+                ),
+                "public_network_access_enabled",
+                "true",
+                "false",
+            ),
+            ("azurerm_data_factory", "public_network_enabled", "true", "false"),
+            (
+                "azurerm_storage_sync",
+                "incoming_traffic_policy",
+                "AllowAllTraffic",
+                '"AllowVirtualNetworksOnly"',
+            ),
+            (
+                "azurerm_synapse_workspace",
+                "public_network_access_enabled",
+                "true",
+                "false",
+            ),
+            ("azurerm_app_configuration", "public_network_access", "Enabled", '"Disabled"'),
+        )
+    ],
+    "defender_plan_off": [
+        _bad(
+            "azurerm_security_center_subscription_pricing",
+            "tier",
+            "Microsoft Defender does not watch these resources",
+            'tier = "Standard"',
+            unsafe="Free",
+        ),
+    ],
+    "front_door_without_firewall": [
+        _off(
+            "azurerm_frontdoor",
+            "frontend_endpoint.web_application_firewall_policy_link_id",
+            "requests reach the application unfiltered",
+            "web_application_firewall_policy_link_id = azurerm_frontdoor_firewall_policy.main.id",
+            unsafe="",
+        ),
+    ],
+    "azure_service_without_identity": [
+        _off(
+            (
+                "azurerm_api_management",
+                "azurerm_automation_account",
+                "azurerm_batch_account",
+                "azurerm_cognitive_account",
+                "azurerm_container_group",
+                "azurerm_data_factory",
+                "azurerm_eventgrid_domain",
+                "azurerm_eventgrid_topic",
+                "azurerm_kusto_cluster",
+                "azurerm_mssql_server",
+                "azurerm_web_pubsub",
+            ),
+            "identity.type",
+            "the service needs a password or a key to reach other services",
+            'identity {\n  type = "SystemAssigned"\n}',
+            unsafe="",
+        ),
+    ],
+    "gateway_accepts_old_tls": [
+        _bad(
+            "azurerm_application_gateway",
+            "ssl_policy.min_protocol_version",
+            "the gateway accepts protocol versions that RFC 8996 deprecates",
+            'min_protocol_version = "TLSv1_2"',
+            unsafe="TLSv1_[01]",
+        ),
+        _bad(
+            "azurerm_application_gateway",
+            "ssl_policy.policy_name",
+            "the policy accepts protocol versions that RFC 8996 deprecates",
+            'policy_name = "AppGwSslPolicy20220101"',
+            unsafe="AppGwSslPolicy201(?:50501|70401)",
+        ),
+        *(
+            _bad(
+                "azurerm_api_management",
+                f"security.{argument}",
+                "the gateway accepts protocol versions broken for years",
+                f"{argument} = false",
+                unsafe="true",
+            )
+            for argument in (
+                "enable_backend_ssl30",
+                "enable_backend_tls10",
+                "enable_backend_tls11",
+                "enable_frontend_ssl30",
+                "enable_frontend_tls10",
+                "enable_frontend_tls11",
+                "backend_ssl30_enabled",
+                "backend_tls10_enabled",
+                "backend_tls11_enabled",
+                "frontend_ssl30_enabled",
+                "frontend_tls10_enabled",
+                "frontend_tls11_enabled",
+            )
+        ),
+    ],
+    "cdn_accepts_http": [
+        _off(
+            "azurerm_cdn_endpoint",
+            "is_http_allowed",
+            "the endpoint also answers over plain HTTP",
+            "is_http_allowed = false",
+            unsafe="true",
+        ),
+        _bad(
+            "azurerm_cdn_endpoint",
+            "is_https_allowed",
+            "the endpoint answers over plain HTTP only",
+            "is_https_allowed = true",
+        ),
+    ],
+    "automation_variable_in_clear": [
+        _off(
+            (
+                "azurerm_automation_variable_string",
+                "azurerm_automation_variable_int",
+                "azurerm_automation_variable_bool",
+                "azurerm_automation_variable_datetime",
+            ),
+            "encrypted",
+            "everyone who can read the automation account reads the value",
+            "encrypted = true",
+        ),
+    ],
+    "data_explorer_disks_in_clear": [
+        _off(
+            "azurerm_kusto_cluster",
+            "disk_encryption_enabled",
+            "the disks of the cluster are not encrypted by the machines that use them",
+            "disk_encryption_enabled = true",
+        ),
+    ],
+    "container_group_public": [
+        _off(
+            "azurerm_container_group",
+            "ip_address_type",
+            "the containers get a public address",
+            'ip_address_type = "Private"\nsubnet_ids      = [azurerm_subnet.containers.id]',
+            unsafe="Public",
+        ),
+    ],
+    "app_without_health_check": [
+        _off(
+            _LINUX_AND_WINDOWS_APPS,
+            "site_config.health_check_path",
+            "requests keep going to an instance that no longer answers",
+            'health_check_path = "/health"',
+            unsafe="",
+        ),
+    ],
+    "aks_http_routing_addon": [
+        _bad(
+            "azurerm_kubernetes_cluster",
+            "http_application_routing_enabled",
+            "the add-on publishes applications without TLS, and Microsoft has retired it",
+            "http_application_routing_enabled = false",
+            unsafe="true",
+        ),
+    ],
+    "aks_secrets_not_rotated": [
+        _off(
+            "azurerm_kubernetes_cluster",
+            "key_vault_secrets_provider.secret_rotation_enabled",
+            "a secret changed in the vault never reaches the pods",
+            "secret_rotation_enabled = true",
+            optional_blocks=("key_vault_secrets_provider",),
+        ),
+    ],
+    "firewall_ignores_known_threats": [
+        _bad(
+            resource_type,
+            argument,
+            "traffic with addresses known to be malicious passes unseen",
+            f'{argument} = "Deny"',
+            unsafe="Off",
+        )
+        for resource_type, argument in (
+            ("azurerm_firewall", "threat_intel_mode"),
+            ("azurerm_firewall_policy", "threat_intelligence_mode"),
+        )
+    ],
+    "sql_server_without_directory_admin": [
+        _off(
+            "azurerm_mssql_server",
+            "azuread_administrator.object_id",
+            "people sign in with a shared password instead of their own account",
+            'azuread_administrator {\n  login_username = "sql-admins"\n'
+            "  object_id      = data.azuread_group.sql_admins.object_id\n}",
+            unsafe="",
+        ),
+    ],
 }
 
 # --- Google Cloud -------------------------------------------------------------
@@ -1487,6 +2746,90 @@ def _sql_flag(name: str, unsafe: str, fix: str, consequence: str, engine: str) -
 
 
 _GOOGLE: dict[str, list[UnsafeSetting]] = {
+    "dns_queries_not_recorded": [
+        _off(
+            "google_dns_policy",
+            "enable_logging",
+            "nothing shows which names the machines look up",
+            "enable_logging = true",
+        ),
+    ],
+    "dns_signed_with_old_algorithm": [
+        _bad(
+            "google_dns_managed_zone",
+            "dnssec_config.default_key_specs.algorithm",
+            "SHA-1 signatures can be forged, and resolvers are ceasing to accept them",
+            'algorithm = "ecdsap256sha256"',
+            unsafe="(?i:rsasha1)",
+        ),
+    ],
+    "gke_rights_not_given_to_groups": [
+        _off(
+            "google_container_cluster",
+            "authenticator_groups_config.security_group",
+            "rights inside the cluster are given person by person",
+            'authenticator_groups_config {\n  security_group = "gke-security-groups@example.com"\n}',
+            unsafe="",
+        ),
+    ],
+    "pipeline_logs_disabled": [
+        _off(
+            "google_data_fusion_instance",
+            "enable_stackdriver_logging",
+            "nothing shows what the pipelines did",
+            "enable_stackdriver_logging = true",
+        ),
+    ],
+    "default_account_has_rights": [
+        _bad(
+            (
+                "google_project_iam_member",
+                "google_folder_iam_member",
+                "google_organization_iam_member",
+            ),
+            "member",
+            "every machine and function that names no account receives this right",
+            'member = "serviceAccount:${google_service_account.application.email}"',
+            unsafe="serviceAccount:.+(?:-compute@developer|@appspot)\\.gserviceaccount\\.com",
+        ),
+        _bad(
+            (
+                "google_project_iam_binding",
+                "google_folder_iam_binding",
+                "google_organization_iam_binding",
+            ),
+            "members",
+            "every machine and function that names no account receives this right",
+            'members = ["serviceAccount:${google_service_account.application.email}"]',
+            unsafe="(?:.*,)?serviceAccount:[^,]+(?:-compute@developer|@appspot)\\.gserviceaccount\\.com(?:,.*)?",
+        ),
+    ],
+    "service_invocable_by_anyone": [
+        _bad(
+            (
+                "google_cloud_run_service_iam_member",
+                "google_cloud_run_v2_service_iam_member",
+                "google_cloudfunctions_function_iam_member",
+                "google_cloudfunctions2_function_iam_member",
+            ),
+            "member",
+            "anyone on the internet can call it, so its code must check every caller",
+            'member = "serviceAccount:caller@example.iam.gserviceaccount.com"',
+            unsafe="allUsers|allAuthenticatedUsers",
+        ),
+        _bad(
+            (
+                "google_cloud_run_service_iam_binding",
+                "google_cloud_run_v2_service_iam_binding",
+                "google_cloudfunctions_function_iam_binding",
+                "google_cloudfunctions2_function_iam_binding",
+            ),
+            "members",
+            "anyone on the internet can call it, so its code must check every caller",
+            'members = ["serviceAccount:caller@example.iam.gserviceaccount.com"]',
+            unsafe="(?:.*,)?(?:allUsers|allAuthenticatedUsers)(?:,.*)?",
+        ),
+    ],
     "gcs_versioning_not_enabled": [
         _off(
             "google_storage_bucket",
@@ -1513,6 +2856,13 @@ _GOOGLE: dict[str, list[UnsafeSetting]] = {
         ),
     ],
     "gke_release_channel_not_set": [
+        _bad(
+            _CLUSTER,
+            "release_channel.channel",
+            "this channel gets versions weeks before the others, for tests rather than production",
+            'channel = "REGULAR"',
+            unsafe="RAPID",
+        ),
         _off(
             _CLUSTER,
             "release_channel.channel",
@@ -1710,6 +3060,18 @@ _GOOGLE: dict[str, list[UnsafeSetting]] = {
         ),
     ],
     "machine_not_shielded": [
+        _bad(
+            "google_notebooks_instance",
+            "shielded_instance_config.enable_vtpm",
+            "nothing measures how the machine started",
+            "enable_vtpm = true",
+        ),
+        _bad(
+            "google_notebooks_instance",
+            "shielded_instance_config.enable_integrity_monitoring",
+            "a changed boot sequence goes unnoticed",
+            "enable_integrity_monitoring = true",
+        ),
         _off(
             _MACHINES,
             "shielded_instance_config.enable_secure_boot",
@@ -1770,7 +3132,7 @@ _GOOGLE: dict[str, list[UnsafeSetting]] = {
             ("3625", "off", "on", "error messages show system details to every user"),
             ("remote access", "on", "off", "another server can run procedures on this one"),
             ("external scripts enabled", "on", "off", "a query can run R or Python code"),
-            ("user options", ".+", "", "options set for everyone override the safe defaults"),
+            ("user options", "(?!0$).+", "", "options set for everyone override the safe defaults"),
         )
     ],
     "redis_hardening_missing": [
@@ -1866,6 +3228,205 @@ _GOOGLE: dict[str, list[UnsafeSetting]] = {
             "the rule lets every service of the machine answer",
             'protocol = "tcp"\nports    = ["443"]',
             unsafe="(?i:all)",
+        ),
+    ],
+    "google_own_key_missing": [
+        _off(
+            types,
+            path,
+            "Google holds the key, so nobody here can revoke it",
+            f"{path.rsplit('.', 1)[-1]} = google_kms_crypto_key.main.id",
+            unsafe="",
+        )
+        for types, path in (
+            ("google_storage_bucket", "encryption.default_kms_key_name"),
+            ("google_alloydb_cluster", "encryption_config.kms_key_name"),
+            ("google_composer_environment", "config.encryption_config.kms_key_name"),
+            ("google_vertex_ai_metadata_store", "encryption_spec.kms_key_name"),
+            ("google_sql_database_instance", "encryption_key_name"),
+            ("google_bigquery_dataset", "default_encryption_configuration.kms_key_name"),
+            ("google_pubsub_topic", "kms_key_name"),
+            ("google_artifact_registry_repository", "kms_key_name"),
+            ("google_bigtable_instance", "cluster.kms_key_name"),
+            ("google_compute_disk", "disk_encryption_key.kms_key_self_link"),
+            ("google_spanner_database", "encryption_config.kms_key_name"),
+            ("google_dataflow_job", "kms_key_name"),
+            ("google_dataproc_cluster", "cluster_config.encryption_config.kms_key_name"),
+            ("google_redis_instance", "customer_managed_key"),
+            ("google_filestore_instance", "kms_key_name"),
+            ("google_vertex_ai_dataset", "encryption_spec.kms_key_name"),
+        )
+    ]
+    + [
+        _off(
+            "google_bigquery_table",
+            "encryption_configuration.kms_key_name",
+            "Google holds the key, so nobody here can revoke it",
+            "kms_key_name = google_kms_crypto_key.main.id",
+            unsafe="",
+            # These hold no data of their own.
+            unless_resource_sets=("view", "materialized_view", "external_data_configuration"),
+        )
+    ],
+    "google_workers_with_public_address": [
+        _off(
+            types,
+            path,
+            "the machines it starts are on the internet",
+            fix,
+            unsafe=unsafe,
+        )
+        for types, path, unsafe, fix in (
+            (
+                "google_dataproc_cluster",
+                "cluster_config.gce_cluster_config.internal_ip_only",
+                "false",
+                "internal_ip_only = true",
+            ),
+            (
+                "google_dataflow_job",
+                "ip_configuration",
+                "WORKER_IP_PUBLIC",
+                'ip_configuration = "WORKER_IP_PRIVATE"',
+            ),
+            ("google_notebooks_instance", "no_public_ip", "false", "no_public_ip = true"),
+            (
+                "google_cloudbuild_worker_pool",
+                "worker_config.no_external_ip",
+                "false",
+                "no_external_ip = true",
+            ),
+            ("google_data_fusion_instance", "private_instance", "false", "private_instance = true"),
+        )
+    ],
+    "google_policy_accepts_old_tls": [
+        _off(
+            "google_compute_ssl_policy",
+            "min_tls_version",
+            "the load balancer accepts protocol versions that RFC 8996 deprecates",
+            'min_tls_version = "TLS_1_2"',
+            unsafe=r"TLS_1_[01]",
+        ),
+        _off(
+            "google_compute_ssl_policy",
+            "profile",
+            "the load balancer accepts weak ciphers",
+            'profile = "MODERN"',
+            unsafe="COMPATIBLE",
+        ),
+    ],
+    "function_open_to_every_network": [
+        _off(
+            "google_cloudfunctions_function",
+            "ingress_settings",
+            "the function answers the whole internet",
+            'ingress_settings = "ALLOW_INTERNAL_AND_GCLB"',
+            unsafe="ALLOW_ALL",
+        ),
+        _off(
+            "google_cloudfunctions2_function",
+            "service_config.ingress_settings",
+            "the function answers the whole internet",
+            'ingress_settings = "ALLOW_INTERNAL_AND_GCLB"',
+            unsafe="ALLOW_ALL",
+        ),
+    ],
+    "gke_without_alias_addresses": [
+        _bad(
+            _CLUSTER,
+            "networking_mode",
+            "pods have no address of their own in the VPC, so firewall rules cannot name them",
+            'networking_mode = "VPC_NATIVE"',
+            unsafe="ROUTES",
+        ),
+    ],
+    "gke_pod_traffic_not_visible": [
+        _off(
+            _CLUSTER,
+            "enable_intranode_visibility",
+            "traffic between two pods of a node leaves no trace in the flow logs",
+            "enable_intranode_visibility = true",
+            # Autopilot turns it on by itself.
+            unless_resource_value={"enable_autopilot": "true"},
+        ),
+    ],
+    "gke_monitoring_disabled": [
+        _bad(
+            _CLUSTER,
+            "monitoring_service",
+            "nothing measures the cluster, so no alert can tell that it fails",
+            'monitoring_service = "monitoring.googleapis.com/kubernetes"',
+            unsafe="none",
+        ),
+    ],
+    "gke_images_not_verified": [
+        _off(
+            _CLUSTER,
+            "binary_authorization.evaluation_mode",
+            "the cluster runs any image, whoever built it",
+            'binary_authorization {\n  evaluation_mode = "PROJECT_SINGLETON_POLICY_ENFORCE"\n}',
+            unsafe="DISABLED",
+            unless_resource_sets=("enable_binary_authorization",),
+        ),
+        _bad(
+            _CLUSTER,
+            "enable_binary_authorization",
+            "the cluster runs any image, whoever built it",
+            "enable_binary_authorization = true",
+        ),
+    ],
+    "firewall_rule_not_logged": [
+        _off(
+            "google_compute_firewall",
+            "log_config.metadata",
+            "nothing records the connections the rule allows or refuses",
+            'log_config {\n  metadata = "INCLUDE_ALL_METADATA"\n}',
+            unsafe="",
+        ),
+    ],
+    "bucket_access_not_logged": [
+        _off(
+            "module:terraform-aws-modules/s3-bucket/aws",
+            "logging.target_bucket",
+            "nothing records who reads the objects",
+            "logging = {\n  target_bucket = module.logs.s3_bucket_id\n}",
+            unsafe="",
+        ),
+        _off(
+            "google_storage_bucket",
+            "logging.log_bucket",
+            "nothing records who reads the objects",
+            "logging {\n  log_bucket = google_storage_bucket.logs.name\n}",
+            unsafe="",
+        ),
+    ],
+    "sql_in_one_zone": [
+        _off(
+            _SQL,
+            "settings.availability_type",
+            "the database stops when its zone does",
+            'availability_type = "REGIONAL"',
+            unsafe="ZONAL",
+            optional_blocks=("settings",),
+            unless_resource_sets=("master_instance_name",),
+        ),
+    ],
+    "backend_without_firewall": [
+        _off(
+            "google_compute_backend_service",
+            "security_policy",
+            "requests reach the application unfiltered",
+            "security_policy = google_compute_security_policy.main.id",
+            unsafe="",
+            only_when_resource={"load_balancing_scheme": "|EXTERNAL|EXTERNAL_MANAGED"},
+        ),
+    ],
+    "backend_requests_not_logged": [
+        _off(
+            "google_compute_backend_service",
+            "log_config.enable",
+            "nothing records the requests the load balancer receives",
+            "log_config {\n  enable = true\n}",
         ),
     ],
 }
@@ -1972,6 +3533,25 @@ _KUBERNETES: dict[str, list[UnsafeSetting]] = {
             'readiness_probe {\n  http_get {\n    path = "/ready"\n    port = 8080\n  }\n}',
             unsafe="",
             where=_LASTING_PODS,
+        ),
+    ],
+    "k8s_image_not_fixed_by_digest": [
+        *_pods(
+            "container.image",
+            "whoever can push to the registry can change what this tag runs",
+            'image = "nginx@sha256:<digest of the image>"',
+            unsafe="[^@]+",
+            bad_only=True,
+        ),
+    ],
+    "k8s_tiller_deployed": [
+        *_pods(
+            "container.image",
+            "Tiller, the server part of Helm 2, gives cluster administration to every pod that "
+            "reaches it",
+            "# Helm 3 needs no server: remove this workload.",
+            unsafe=r"(?:.*/)?tiller(?:[:@].*)?",
+            bad_only=True,
         ),
     ],
     "k8s_image_not_pulled_again": [
@@ -2103,15 +3683,6 @@ _KUBERNETES: dict[str, list[UnsafeSetting]] = {
             bad_only=True,
         ),
     ],
-    "k8s_public_load_balancer": [
-        _bad(
-            ("kubernetes_service", "kubernetes_service_v1"),
-            "spec.type",
-            "most clouds give it a public address unless an annotation asks for an internal one",
-            'annotations = {\n  "service.beta.kubernetes.io/aws-load-balancer-scheme" = "internal"\n}',
-            unsafe="LoadBalancer",
-        ),
-    ],
     "k8s_cron_deadline_not_set": [
         _off(
             _VERSIONED["spec.job_template.spec.template.spec"],
@@ -2133,7 +3704,67 @@ _KUBERNETES: dict[str, list[UnsafeSetting]] = {
             optional_blocks=("volume_mount",),
         ),
     ],
+    "k8s_secret_in_environment": [
+        *_pods(
+            "container.env.value_from.secret_key_ref.key",
+            "every process of the container and every crash report sees the secret; mount it as a "
+            "file",
+            "# mount the secret as a volume",
+            unsafe=".+",
+            bad_only=True,
+        ),
+    ],
+    "k8s_ingress_without_tls": [
+        _off(
+            ("kubernetes_ingress", "kubernetes_ingress_v1"),
+            "spec.tls.secret_name",
+            "the application answers over plain HTTP",
+            'tls {\n  secret_name = "application-tls"\n}',
+            unsafe="",
+        ),
+    ],
+    "k8s_default_account_granted": [
+        _bad(
+            (
+                "kubernetes_role_binding",
+                "kubernetes_role_binding_v1",
+                "kubernetes_cluster_role_binding",
+                "kubernetes_cluster_role_binding_v1",
+            ),
+            "subject.name",
+            "every pod of the namespace that names no account receives these rights",
+            'name = "application"',
+            unsafe="default",
+            only_when={"kind": "ServiceAccount"},
+        ),
+    ],
 }
+
+_AZURE["azure_services_admitted"] = [
+    _bad(
+        resource_types,
+        last_address,
+        "this range admits every machine hosted in Azure, those of other customers included",
+        "# name the addresses that need access, or use a private endpoint",
+        unsafe=r"0\.0\.0\.0",
+        only_when={first_address: r"0\.0\.0\.0"},
+    )
+    for resource_types, first_address, last_address in (
+        (
+            (
+                "azurerm_mssql_firewall_rule",
+                "azurerm_mysql_firewall_rule",
+                "azurerm_mysql_flexible_server_firewall_rule",
+                "azurerm_postgresql_firewall_rule",
+                "azurerm_postgresql_flexible_server_firewall_rule",
+                "azurerm_mariadb_firewall_rule",
+                "azurerm_synapse_firewall_rule",
+            ),
+            "start_ip_address",
+            "end_ip_address",
+        ),
+    )
+]
 
 #: The settings of each rule. All its findings belong to Category.RECOMMENDED_SETTING.
 RECOMMENDED_SETTINGS: dict[str, list[UnsafeSetting]] = {

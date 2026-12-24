@@ -73,12 +73,19 @@ def test_static_scan_finds_and_blocks(tmp_path: Path) -> None:
     assert "Merge blocked" in out, out
 
 
+#: A VPC without this one receives a recommendation.
+CLOSED_DEFAULT_GROUP = (
+    'resource "aws_default_security_group" "main" {\n  vpc_id = aws_vpc.main.id\n}\n'
+)
+
+
 def test_no_findings_exits_zero(tmp_path: Path) -> None:
     """enable_dns_hostnames is a known, in-place-updatable aws_vpc attribute."""
     repo = _init_git_repo_with_commits(
         tmp_path,
-        'resource "aws_vpc" "main" {\n  cidr_block = "10.0.0.0/16"\n}',
-        'resource "aws_vpc" "main" {\n  cidr_block            = "10.0.0.0/16"\n'
+        CLOSED_DEFAULT_GROUP + 'resource "aws_vpc" "main" {\n  cidr_block = "10.0.0.0/16"\n}',
+        CLOSED_DEFAULT_GROUP
+        + 'resource "aws_vpc" "main" {\n  cidr_block            = "10.0.0.0/16"\n'
         "  enable_dns_hostnames  = true\n}",
     )
 
@@ -161,8 +168,8 @@ def test_single_dash_long_flags_are_accepted(tmp_path: Path) -> None:
     """Preserve Go-style single-dash long options used by existing workflows."""
     repo = _init_git_repo_with_commits(
         tmp_path,
-        'resource "aws_vpc" "main" {\n  cidr_block = "10.0.0.0/16"\n}',
-        'resource "aws_vpc" "main" {\n  cidr_block = "10.0.0.0/16"\n  '
+        CLOSED_DEFAULT_GROUP + 'resource "aws_vpc" "main" {\n  cidr_block = "10.0.0.0/16"\n}',
+        CLOSED_DEFAULT_GROUP + 'resource "aws_vpc" "main" {\n  cidr_block = "10.0.0.0/16"\n  '
         "enable_dns_hostnames = true\n}",
     )
 

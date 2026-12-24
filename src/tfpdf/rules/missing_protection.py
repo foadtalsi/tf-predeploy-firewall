@@ -285,8 +285,14 @@ def allowed_statements(
                 for statement in _statement_objects(written_out):
                     yield attribute.range.start.line, *_granted(statement)
             policy_file = read_policy_file(file_input, attribute)
-            written = policy_file[1] if policy_file is not None else attribute.raw_value
-            for statement_json in json_statements(written):
+            if policy_file is not None:
+                statements_json = json_statements(policy_file[1])
+            elif attribute.is_literal:
+                statements_json = json_statements(attribute.raw_value)
+            else:
+                source = attribute.range.slice(file_input.head_source)
+                statements_json = template_statements(source.decode("utf-8", errors="replace"))
+            for statement_json in statements_json:
                 if statement_json.get("Effect") == "Allow" and not (
                     {"Condition", "Principal"} & statement_json.keys()
                 ):
@@ -327,6 +333,25 @@ def json_statements(text: str) -> list[dict[str, object]]:
     if not isinstance(statements, list):
         return []
     return [statement for statement in statements if isinstance(statement, dict)]
+
+
+_INTERPOLATION_RE = re.compile(r"\$\{(?:[^{}]|\{[^{}]*\})*\}")
+
+
+def template_statements(written: str) -> list[dict[str, object]]:
+    """The statements of a JSON policy written with `${...}` inside its texts. Each computed part
+    becomes a word that is neither an action, a resource nor an effect."""
+    document = _INTERPOLATION_RE.sub("unknown", written)
+    return json_statements(document[document.find("{") : document.rfind("}") + 1])
+
+
+def registry_modules(file_input: FileInput, *names: str) -> Iterator[Resource]:
+    """The calls of the public terraform-aws-modules of these names."""
+    for resource in file_input.head_resources:
+        if resource.kind is Kind.MODULE:
+            source = (value(resource, "source") or "").removeprefix("registry.terraform.io/")
+            if source in {f"terraform-aws-modules/{name}/aws" for name in names}:
+                yield resource
 
 
 def as_list(value: object) -> list[str]:
@@ -536,6 +561,29 @@ class EksPublicEndpointByDefaultRule:
                         "address, the default — list the ranges that administer it, or turn "
                         "the public endpoint off",
                         'public_access_cidrs = ["203.0.113.0/24"] # the ranges that need access',
+                    )
+                )
+        for module in registry_modules(file_input, "eks"):
+            # Version 21 of the module removed the prefix.
+            for prefix in ("cluster_", ""):
+                public = module.attributes.get(f"{prefix}endpoint_public_access")
+                ranges = module.attributes.get(f"{prefix}endpoint_public_access_cidrs")
+                if public is None or value(module, public.name) != "true":
+                    continue
+                if ranges is not None and "0.0.0.0/0" not in values(ranges):
+                    continue
+                findings.append(
+                    finding(
+                        file_input,
+                        module,
+                        (ranges or public).range.start.line,
+                        "eks_public_endpoint_by_default",
+                        Category.PUBLIC_EXPOSURE,
+                        Severity.MEDIUM,
+                        f"{module.address()} opens the Kubernetes API to any address"
+                        f"{'' if ranges else ', the default of the module'} — list the ranges "
+                        "that administer it, or turn the public endpoint off",
+                        f'{prefix}endpoint_public_access_cidrs = ["203.0.113.0/24"]',
                     )
                 )
         return findings

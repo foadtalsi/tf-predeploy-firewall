@@ -1,0 +1,31 @@
+description: Policies AWS refuses, endpoints and logs that watch nothing, and module calls left without backup, beside the correct ones.
+expect:
+  - {rule: policy_principal_refused, target: aws_iam_role.trusts_nobody}
+  - {rule: policy_principal_refused, target: aws_iam_role_policy.names_someone}
+  - {rule: policy_principal_refused, target: aws_sns_topic_policy.admits_nobody}
+  - {rule: settings_refused_together, target: aws_vpc_endpoint.names_refused}
+  - {rule: settings_refused_together, target: aws_flow_log.of_nothing}
+  - {rule: gateway_endpoint_not_routed, target: aws_vpc_endpoint.routed_by_nobody}
+  - {rule: value_refused_by_cloud, target: aws_kms_key.kept_too_long}
+  - {rule: person_signs_in_with_password, target: aws_iam_user_login_profile.one_person}
+  - {rule: failed_sign_ins_not_watched, target: aws_cloudwatch_log_metric_filter.every_success}
+  - {rule: cloud_asset_inventory_off, target: google_project_service.some}
+  - {rule: recovery_not_enabled, target: module.database_not_saved}
+  - {rule: bucket_access_not_logged, target: module.bucket_not_logged}
+  - {rule: gke_release_channel_not_set, target: google_container_cluster.rapid}
+must_not_report:
+  - {rule: policy_principal_refused, target: aws_iam_role.trusts_lambda}
+  - {rule: policy_principal_refused, target: aws_iam_role_policy.reads_orders}
+  - {rule: policy_principal_refused, target: aws_sns_topic_policy.written_elsewhere}
+  - {rule: settings_refused_together, target: aws_vpc_endpoint.names_accepted}
+  - {rule: settings_refused_together, target: aws_flow_log.of_vpc}
+  - {rule: gateway_endpoint_not_routed, target: aws_vpc_endpoint.routed}
+  - {rule: gateway_endpoint_not_routed, target: aws_vpc_endpoint.routed_by_association}
+  - {rule: gateway_endpoint_not_routed, target: aws_vpc_endpoint.names_accepted}
+  - {rule: value_refused_by_cloud, target: aws_kms_key.kept_a_month}
+  - {rule: cloud_asset_inventory_off, target: google_project_service.chosen_by_caller}
+  - {rule: sql_changes_not_watched, target: google_logging_metric.firewall_changes}
+  - {rule: sql_changes_not_watched, target: google_monitoring_alert_policy.sql_changes}
+  - {rule: recovery_not_enabled, target: module.database_saved}
+  - {rule: bucket_access_not_logged, target: module.bucket_logged}
+  - {rule: gke_release_channel_not_set, target: google_container_cluster.regular}
