@@ -611,3 +611,25 @@ def test_a_parameter_is_a_secret_by_its_name(
 """
     rules = _rules(_scan(kb, tmp_path, {"main.tf": source}))
     assert ("ssm_parameter_exposes_secret" in rules) is reported
+
+
+@pytest.mark.parametrize(
+    ("reference", "exists"),
+    [
+        ("aws_instance.web[0].public_ip", True),
+        ("aws_instance.web[*].public_ip", True),
+        ("aws_instance.web[count.index].root_block_device[0].volume_id", True),
+        ("aws_instance.web[0].publik_ip", False),
+        ("aws_instance.web[*].publik_ip", False),
+        ('aws_instance.web["a"].publik_ip', False),
+    ],
+)
+def test_an_attribute_read_through_an_index_is_checked(
+    kb: KnowledgeBase, tmp_path: Path, reference: str, exists: bool
+) -> None:
+    source = (
+        'resource "aws_instance" "web" {\n  count = 2\n  ami   = "ami-1"\n}\n'
+        f'output "x" {{\n  value = {reference}\n}}\n'
+    )
+    found = _rules(_scan(kb, tmp_path, {"main.tf": source}))
+    assert ("undeclared_reference" not in found) == exists

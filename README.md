@@ -215,6 +215,8 @@ For narrower exclusions, configuration, reports, and pre-commit setup, read the
 | Full provider schemas, `google-beta` pack | No | Yes |
 | Signed packs for scans without network access (`--pack-file`) | No | Yes |
 | Scan history, dashboard waivers | No | Yes |
+| [Rules shared by an organization's repositories](docs/usage.md#rules-shared-by-an-organization) | No | Starter, Growth and Scale plans |
+| [What a provider upgrade breaks](docs/usage.md#what-a-provider-upgrade-breaks) (`--provider-upgrade`) | No | Starter, Growth and Scale plans |
 | AI auto-fix (hosted in the US or the EU, or your own model) | No | Starter, Growth and Scale plans |
 | AWS read-only severity adjustment | Yes (optional extra) | Yes |
 

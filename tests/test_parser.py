@@ -229,3 +229,36 @@ provider "aws" {
         (Kind.PROVIDER, "provider.aws.legacy"),
     ]
     assert resources[1].attributes["access_key"].raw_value == "AKIA4QWX7N2LJ5RTP3KD"
+
+
+@pytest.mark.parametrize(
+    ("template", "expected"),
+    [
+        # What `terraform plan` prints for the same text.
+        ('"p  ${~ "q" ~}  r"', "pqr"),
+        ('"p  ${"q" ~}  r"', "p  qr"),
+        ('"p  ${~ "q"}  r"', "pq  r"),
+        ('"p ${{ b = "q" }.b ~} r"', "p qr"),
+        # Only the text on the same line is stripped, with its end of line.
+        ('<<EOT\nx\n  ${~ "q" ~}\n  \n  end\nEOT', "x\nq  \n  end\n"),
+        ('"a ~} b ~"', "a ~} b ~"),
+    ],
+)
+def test_a_tilde_strips_the_text_next_to_an_interpolation(template: str, expected: str) -> None:
+    source = f'resource "aws_vpc" "a" {{\n  x = {template}\n}}\n'.encode()
+    (resource,) = parse_file("main.tf", source)
+    assert resource.attributes["x"].raw_value == expected
+
+
+def test_directives_with_a_tilde_do_not_hide_the_file() -> None:
+    source = b"""
+resource "aws_instance" "a" {
+  user_data = <<-EOT
+    %{~ for name in var.names ~}
+    echo ${name ~}
+    %{~ endfor ~}
+  EOT
+}
+resource "aws_vpc" "b" {}
+"""
+    assert [r.address() for r in parse_file("main.tf", source)] == ["aws_instance.a", "aws_vpc.b"]

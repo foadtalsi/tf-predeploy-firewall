@@ -27,6 +27,7 @@ func collectFrameworkResources(servicePackage *packageIndex, providerConstants m
 		}
 		index.FrameworkResolved++
 		walkFrameworkBlock(schemaLit, "", resourceType, servicePackage, providerConstants, index)
+		index.recordInPlace(resourceType, uncertainNames(servicePackage, method, servicePackage.methods[typeName]["ModifyPlan"]))
 	}
 }
 
@@ -115,6 +116,8 @@ func walkFrameworkBlock(block *ast.CompositeLit, path, resourceType string, serv
 			}
 			if hasRequiresReplace(body) {
 				index.add(resourceType, path, name)
+			} else if (key.Name == "Blocks" || canBeWritten(body)) && !hasUnknownPlanModifier(body) {
+				index.walked[path] = append(index.walked[path], name)
 			}
 			// Recurse through NestedObject into deeper attributes/blocks.
 			for _, f := range body.Elts {
@@ -168,6 +171,29 @@ func hasRequiresReplace(lit *ast.CompositeLit) bool {
 				continue
 			}
 			if strings.HasPrefix(selector.Sel.Name, "RequiresReplace") {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// hasUnknownPlanModifier reports whether an attribute has a plan modifier other
+// than the ones known to leave the resource in place. A provider's own modifier
+// may ask for a replacement.
+func hasUnknownPlanModifier(lit *ast.CompositeLit) bool {
+	for _, element := range lit.Elts {
+		entry, ok := element.(*ast.KeyValueExpr)
+		if !ok || expressionName(entry.Key) != "PlanModifiers" {
+			continue
+		}
+		list, ok := entry.Value.(*ast.CompositeLit)
+		if !ok {
+			return true
+		}
+		for _, item := range list.Elts {
+			call, ok := item.(*ast.CallExpr)
+			if !ok || !strings.HasPrefix(expressionName(call.Fun), "UseStateForUnknown") {
 				return true
 			}
 		}

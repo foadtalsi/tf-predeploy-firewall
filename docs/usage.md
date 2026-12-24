@@ -317,6 +317,54 @@ The reported scan initiator is the first nonempty value in `TFPDF_SCAN_ACTOR`,
 `TFPDF_SCAN_ACTOR` for local scans. This is reported metadata, not authenticated proof
 of who authored the code. Paid dashboards can sort findings by date, user, and severity.
 
+## Rules shared by an organization
+
+On the Starter plan and above, an administrator can set in the dashboard what every repository
+must respect: the severity findings block from, and the categories a repository cannot turn off.
+With a license key, the scanner reads these rules at each scan and says what it applied.
+
+They are a minimum. The configuration file, comments, baselines and rule packs of a repository can
+make a scan stricter, never looser. An exception, set in the dashboard, lifts one rule for one
+repository until a date. A dashboard waiver still accepts one precise finding.
+
+When the service cannot be reached, the scanner uses the last rules it received, and says so. When
+it never received any, it continues with the repository's own configuration, with a warning.
+
+## What a provider upgrade breaks
+
+On the Starter plan and above, `--provider-upgrade` compares the whole repository with another
+version of a provider, before you change the version constraint:
+
+```bash
+tf-predeploy-firewall --provider-upgrade aws
+```
+
+```bash
+tf-predeploy-firewall --provider-upgrade aws@6
+```
+
+The first line takes the latest version, the second the latest 6.x. In the GitHub Action, set the
+`provider-upgrade` input. The report lists, with file and line:
+
+- resource types, arguments and exported attributes that no longer exist;
+- arguments that became required, and blocks that must now be written as arguments;
+- arguments whose change now recreates the resource. An argument the older version leaves in doubt,
+  because its provider decides in code, is not listed;
+- version constraints that refuse the new version;
+- files it could not read and modules kept outside the repository, which are not checked.
+
+The version in use is read from `.terraform.lock.hcl`, then from the version constraints. The
+service keeps the last release of these earlier major versions: AWS 4 and 5, Azure 3 and 4, Google
+and google-beta 5 to 7, Kubernetes 2, Helm 2 and Cloudflare 4. When the one you use is not there,
+the report says so and lists only what the new version refuses.
+
+Resources, data sources and `provider` blocks are compared. A schema does not describe changed
+defaults or behavior: read the provider's upgrade guide too.
+
+The exit code is 0 when nothing breaks, 1 when something does, and 2 when the check could not run.
+The result is sent to the dashboard: repository name, versions, file names, resource names, the
+messages of the report, and the sources of external modules. The code itself is not sent.
+
 ## AI auto-fix: Starter, Growth and Scale
 
 This feature requires a CLI or Action revision containing auto-fix support and the

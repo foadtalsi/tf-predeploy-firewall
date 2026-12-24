@@ -93,6 +93,7 @@ def test_the_action_environment_variables_are_ones_the_cli_reads() -> None:
         "TFPDF_BASELINE",
         "TFPDF_RULES",
         "TFPDF_CACHE_DIR",
+        "TFPDF_PROVIDER_UPGRADE",
         "TFPDF_AUTOFIX_REGION",
         "TFPDF_AUTOFIX_ENDPOINT",
         "TFPDF_AUTOFIX_MODEL",

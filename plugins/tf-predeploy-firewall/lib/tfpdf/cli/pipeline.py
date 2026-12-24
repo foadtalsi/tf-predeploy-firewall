@@ -23,6 +23,7 @@ from ..rules import Rule, sprint
 from ..rules.changedattrs import ChangedAttrKey
 from . import pathcontext, terraformscan
 from .config import Config, ConfigError, load_custom_rules
+from .organizationrules import follow_organization_rules, with_locked_rules
 from .orgpolicy import apply_waivers, report_usage
 
 
@@ -244,13 +245,18 @@ def execute_scan(
 ) -> int:
     """Collect findings, apply accepted risks, decide whether to block, and publish results.
     `notes` are printed with those of the scan."""
+    if args.license_key:
+        config, rule_notes = follow_organization_rules(
+            config, args.license_key, args.license_api_base, args.repo_name
+        )
+        notes = [*notes, *rule_notes]
     collected = collect_findings(args, config)
     collected.notes[:0] = notes
     findings = collected.findings
     if args.write_baseline:
         return _write_baseline(args.write_baseline, findings)
 
-    findings = _apply_baseline(args.baseline, findings, args)
+    findings = _apply_baseline(args.baseline, findings, args, config.locked_categories)
     if args.license_key:
         findings = apply_waivers(findings, args.license_key, args.license_api_base, args.repo_name)
 
@@ -332,6 +338,8 @@ def collect_findings(arguments: argparse.Namespace, config: Config) -> Collected
     warn_uncovered_providers(changed_files, coverage)
 
     rule_pack = load_rule_pack(arguments.rules)
+    if arguments.rules and config.locked_categories:
+        rule_pack = with_locked_rules(rule_pack, config.locked_categories)
     warn_unenforceable_rules(rule_pack, config.enforce_rules)
     ruleset = rules.from_pack(rule_pack)
 
@@ -345,6 +353,7 @@ def collect_findings(arguments: argparse.Namespace, config: Config) -> Collected
         ruleset,
         rules.RunOptions(
             global_ignore=list(config.ignore_rules),
+            locked_categories=list(config.locked_categories),
             accept_provider_version_mismatch=list(config.accept_provider_version_mismatch),
             # Lets the engine read each scanned file's directory to resolve
             # `var.x` and `local.y` — a credential one indirection away is the
@@ -371,7 +380,9 @@ def collect_findings(arguments: argparse.Namespace, config: Config) -> Collected
     findings += ignore.apply(
         terraformscan.scan_tfvars(arguments.repo_dir, mode, _warn), {}, config.ignore_rules
     )
-    findings = ignore.apply_path_rules(findings, config.ignore_path_rules())
+    findings = ignore.apply_path_rules(
+        findings, config.ignore_path_rules(), config.locked_categories
+    )
 
     if config.contextual_severity:
         pathcontext.adjust_for_path_context(
@@ -443,9 +454,13 @@ def _write_baseline(path: str, findings: list[Finding]) -> int:
 
 
 def _apply_baseline(
-    path: str, findings: list[Finding], arguments: argparse.Namespace | None = None
+    path: str,
+    findings: list[Finding],
+    arguments: argparse.Namespace | None = None,
+    locked_categories: Sequence[str] = (),
 ) -> list[Finding]:
-    """Apply local acceptances and report stale baseline entries."""
+    """Apply local acceptances and report stale baseline entries. A finding of a category the
+    organization locks is only accepted by a dashboard waiver."""
     # A baseline that exists but can't be read is fatal rather than ignored:
     # silently enforcing on a repo that expected a baseline would block every PR
     # in it.
@@ -462,6 +477,20 @@ def _apply_baseline(
         ):
             _check_baseline_not_weakened(arguments, Path(path), accepted_baseline, findings)
         findings = accepted_baseline.apply(findings)
+        kept = [
+            finding
+            for finding in findings
+            if finding.waived and str(finding.category) in locked_categories
+        ]
+        for finding in kept:
+            finding.waived = False
+            finding.waiver_note = ""
+        if kept:
+            _warn(
+                f"{len(kept)} finding(s) of baseline {path} still count: your organization does "
+                "not let a repository accept their category. An administrator can waive them in "
+                "the dashboard"
+            )
         message = f"baseline {path} accepts {accepted_baseline.size()} finding(s)"
         if (stale_count := accepted_baseline.stale()) > 0:
             message += (

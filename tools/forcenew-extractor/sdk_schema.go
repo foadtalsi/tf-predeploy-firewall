@@ -19,6 +19,7 @@ func collectSDKResources(servicePackage *packageIndex, providerConstants map[str
 		}
 		index.SDKResourcesResolved++
 		walkSDKSchemaMap(schemaMap, "", resourceType, servicePackage, providerConstants, index)
+		index.recordInPlace(resourceType, uncertainNames(servicePackage, function))
 	}
 }
 
@@ -191,6 +192,9 @@ func walkSDKSchemaMap(m *ast.CompositeLit, path, resourceType string, servicePac
 			continue
 		}
 
+		if canBeWritten(body) && !isSDKReplacement(body) {
+			index.walked[path] = append(index.walked[path], attrName)
+		}
 		for _, f := range body.Elts {
 			fkv, ok := f.(*ast.KeyValueExpr)
 			if !ok {
@@ -228,6 +232,18 @@ func walkSDKSchemaMap(m *ast.CompositeLit, path, resourceType string, servicePac
 			}
 		}
 	}
+}
+
+// isSDKReplacement reports whether a schema.Schema literal has a ForceNew field
+// that is not plainly false.
+func isSDKReplacement(body *ast.CompositeLit) bool {
+	for _, element := range body.Elts {
+		entry, ok := element.(*ast.KeyValueExpr)
+		if ok && expressionName(entry.Key) == "ForceNew" {
+			return expressionName(entry.Value) != "false"
+		}
+	}
+	return false
 }
 
 // nestedResourceSchema pulls the inner map out of

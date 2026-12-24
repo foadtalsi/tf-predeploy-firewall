@@ -47,6 +47,7 @@ from .cli.arguments import build_parser
 from .cli.basepolicy import version_before_the_branch
 from .cli.config import Config, ConfigError, load_config
 from .cli.goflags import normalize_argv
+from .cli.organizationrules import follow_organization_rules
 from .cli.orgpolicy import apply_waivers
 from .cli.pipeline import _apply_baseline, blocked_by, collect_findings, prepare_offline_mode
 from .cli.repository import repo_full_name
@@ -414,12 +415,18 @@ def _scan(
         refusal = prepare_offline_mode(arguments)
         if refusal:
             raise ToolInputError(refusal)
+        if repository_policy and arguments.license_key:
+            arguments.repo_name = repo_full_name(arguments.repo_dir, arguments.repo_name)
+            config, _ = follow_organization_rules(
+                config, arguments.license_key, arguments.license_api_base, arguments.repo_name
+            )
         collected = collect_findings(arguments, config)
         findings = collected.findings
         if repository_policy:
-            findings = _apply_baseline(arguments.baseline, findings, arguments)
+            findings = _apply_baseline(
+                arguments.baseline, findings, arguments, config.locked_categories
+            )
             if arguments.license_key:
-                arguments.repo_name = repo_full_name(arguments.repo_dir, arguments.repo_name)
                 findings = apply_waivers(
                     findings, arguments.license_key, arguments.license_api_base, arguments.repo_name
                 )

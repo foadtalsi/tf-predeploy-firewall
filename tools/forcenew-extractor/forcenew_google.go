@@ -5,6 +5,7 @@ import (
 	"go/ast"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 // ForceNew extraction for terraform-provider-google and
@@ -23,7 +24,8 @@ import (
 //	}.Register()
 //
 // That literal is the only place where the resource type string and its schema
-// function meet, so it is what this extractor keys on. Two schema shapes follow
+// function meet, so it is what this extractor keys on. Versions before 7 have
+// maps in the provider package instead; see collectGoogleResourceMaps. Two schema shapes follow
 // from it:
 //
 //   - A plain resource: the named function returns &schema.Resource{Schema: ...},
@@ -60,6 +62,7 @@ func extractForceNewGoogle(sourceRoot string) (*forceNewIndex, error) {
 	}
 
 	index := newForceNewIndex()
+	servicePackages := map[string]*packageIndex{}
 	for _, entry := range entries {
 		if !entry.IsDir() {
 			continue
@@ -70,9 +73,70 @@ func extractForceNewGoogle(sourceRoot string) (*forceNewIndex, error) {
 			continue
 		}
 		servicePackage.followSchemaHelpers = true
+		servicePackages[entry.Name()] = servicePackage
 		collectGoogleRegistrations(servicePackage, iamPackage, index)
 	}
+	if index.SDKResourcesSeen > 0 {
+		return index, nil
+	}
+
+	// Before version 7, services did not register themselves.
+	registrations, err := parsePackage(filepath.Join(providerRoot, "provider"))
+	if err != nil {
+		return nil, fmt.Errorf("parsing the provider package: %w", err)
+	}
+	registrations.helperPackages = servicePackages
+	collectGoogleResourceMaps(registrations, iamPackage, index)
 	return index, nil
+}
+
+// collectGoogleResourceMaps reads the registrations of the versions before 7,
+// written as maps in the provider package:
+//
+//	var handwrittenResources = map[string]*schema.Resource{
+//		"google_compute_instance": compute.ResourceComputeInstance(),
+//	}
+//
+// The maps of data sources have the same type and are told apart by their name.
+func collectGoogleResourceMaps(registrations, iamPackage *packageIndex, index *forceNewIndex) {
+	for _, file := range registrations.files {
+		ast.Inspect(file, func(node ast.Node) bool {
+			variable, ok := node.(*ast.ValueSpec)
+			if !ok || len(variable.Values) != 1 || !strings.HasSuffix(variable.Names[0].Name, "Resources") {
+				return true
+			}
+			resources, ok := variable.Values[0].(*ast.CompositeLit)
+			if !ok {
+				return true
+			}
+			for _, element := range resources.Elts {
+				entry, ok := element.(*ast.KeyValueExpr)
+				if !ok {
+					continue
+				}
+				resourceType, ok := basicString(entry.Key)
+				if !ok {
+					continue
+				}
+				addGoogleResource(resourceType, entry.Value, registrations, iamPackage, index)
+			}
+			return false
+		})
+	}
+}
+
+// addGoogleResource walks the schema a registration names.
+func addGoogleResource(resourceType string, schemaExpression ast.Expr, callerPackage, iamPackage *packageIndex, index *forceNewIndex) {
+	index.SDKResourcesSeen++
+	parts, complete := resolveGoogleSchema(schemaExpression, callerPackage, iamPackage, 0)
+	if !complete {
+		return
+	}
+	index.SDKResourcesResolved++
+	for _, part := range parts {
+		walkSDKSchemaMap(part.schemaMap, "", resourceType, part.servicePackage, nil, index)
+		index.recordInPlace(resourceType, uncertainNames(part.servicePackage, part.function))
+	}
 }
 
 // googleProviderRoot finds the directory holding services/ and tpgiamresource/:
@@ -92,6 +156,9 @@ func googleProviderRoot(sourceRoot string) (string, error) {
 type googleSchemaPart struct {
 	schemaMap      *ast.CompositeLit
 	servicePackage *packageIndex
+	// function builds the resource. nil for the part of a merged schema that
+	// its caller passes.
+	function *ast.FuncDecl
 }
 
 // collectGoogleRegistrations finds every registry.Schema{...} literal of a
@@ -119,15 +186,7 @@ func collectGoogleRegistrations(servicePackage, iamPackage *packageIndex, index 
 				return false
 			}
 
-			index.SDKResourcesSeen++
-			parts, complete := resolveGoogleSchema(schemaExpression, servicePackage, iamPackage, 0)
-			if !complete {
-				return false
-			}
-			index.SDKResourcesResolved++
-			for _, part := range parts {
-				walkSDKSchemaMap(part.schemaMap, "", resourceType, part.servicePackage, nil, index)
-			}
+			addGoogleResource(resourceType, schemaExpression, servicePackage, iamPackage, index)
 			return false
 		})
 	}
@@ -179,6 +238,7 @@ func collectGoogleFrameworkResource(literal *ast.CompositeLit, servicePackage *p
 	}
 	index.FrameworkResolved++
 	walkFrameworkBlock(schemaLiteral, "", resourceType, servicePackage, nil, index)
+	index.recordInPlace(resourceType, uncertainNames(servicePackage, method, servicePackage.methods[typeName]["ModifyPlan"]))
 }
 
 // readGoogleRegistration reads the Name, Type and Schema fields of a
@@ -229,8 +289,14 @@ func resolveGoogleSchema(expression ast.Expr, callerPackage, iamPackage *package
 	case *ast.Ident:
 		function, functionPackage = callerPackage.funcs[callee.Name], callerPackage
 	case *ast.SelectorExpr:
-		if packageName, ok := callee.X.(*ast.Ident); ok && packageName.Name == "tpgiamresource" {
-			function, functionPackage = iamPackage.funcs[callee.Sel.Name], iamPackage
+		if packageName, ok := callee.X.(*ast.Ident); ok {
+			functionPackage = callerPackage.helperPackages[packageName.Name]
+			if packageName.Name == "tpgiamresource" {
+				functionPackage = iamPackage
+			}
+		}
+		if functionPackage != nil {
+			function = functionPackage.funcs[callee.Sel.Name]
 		}
 	}
 	if function == nil || function.Body == nil {
@@ -256,7 +322,7 @@ func resolveGoogleSchema(expression ast.Expr, callerPackage, iamPackage *package
 		if schemaMap == nil {
 			return nil, false
 		}
-		return []googleSchemaPart{{schemaMap, functionPackage}}, true
+		return []googleSchemaPart{{schemaMap, functionPackage, function}}, true
 	}
 
 	// tpgresource.MergeSchemas(BaseSchema, parentSpecificSchema): an argument
@@ -270,11 +336,20 @@ func resolveGoogleSchema(expression ast.Expr, callerPackage, iamPackage *package
 				if position >= len(call.Args) {
 					return nil, false
 				}
-				schemaMap := resolveSchemaMapExpr(call.Args[position], callerPackage)
+				parentSchema, parentPackage := call.Args[position], callerPackage
+				if selector, ok := parentSchema.(*ast.SelectorExpr); ok {
+					// compute.IamComputeInstanceSchema, passed from the provider package.
+					packageName, ok := selector.X.(*ast.Ident)
+					if !ok || callerPackage.helperPackages[packageName.Name] == nil {
+						return nil, false
+					}
+					parentSchema, parentPackage = selector.Sel, callerPackage.helperPackages[packageName.Name]
+				}
+				schemaMap := resolveSchemaMapExpr(parentSchema, parentPackage)
 				if schemaMap == nil {
 					return nil, false
 				}
-				parts = append(parts, googleSchemaPart{schemaMap, callerPackage})
+				parts = append(parts, googleSchemaPart{schemaMap, parentPackage, nil})
 				continue
 			}
 		}
@@ -282,7 +357,7 @@ func resolveGoogleSchema(expression ast.Expr, callerPackage, iamPackage *package
 		if schemaMap == nil {
 			return nil, false
 		}
-		parts = append(parts, googleSchemaPart{schemaMap, functionPackage})
+		parts = append(parts, googleSchemaPart{schemaMap, functionPackage, function})
 	}
 	return parts, len(parts) > 0
 }

@@ -29,6 +29,10 @@ type packageIndex struct {
 	// Kubernetes, Helm and Cloudflare extractors set it; see frameworkHelperLiteral.
 	helperPackages map[string]*packageIndex
 
+	// providerConstants holds the constants of the AWS provider's shared names
+	// package. Only the AWS extractor sets it.
+	providerConstants map[string]string
+
 	// kubernetesMetadata recognises the Kubernetes provider's metadata block
 	// helpers; see addKubernetesMetadata.
 	kubernetesMetadata bool

@@ -97,7 +97,20 @@ class RelativeTraversalExpr(Expression):
         return current, Diagnostics()
 
     def variables(self) -> list[Traversal]:
-        return self.source.variables()
+        references = self.source.variables()
+        collection = (
+            self.source.collection
+            if isinstance(self.source, IndexExpr)
+            else self.source.source
+            if isinstance(self.source, SplatExpr)
+            else None
+        )
+        if isinstance(collection, ScopeTraversalExpr):
+            # `aws_instance.web[0].id` and `aws_instance.web[*].id` read id: the reference to the
+            # collection comes first, and continues past the index.
+            index = TraverseIndex(cty.DYNAMIC_VAL, self.source.range)
+            references[0] = Traversal([*references[0], index, *self.traversal])
+        return references
 
 
 # --- templates ------------------------------------------------------------

@@ -92,6 +92,13 @@ inputs:
       every finding is in the summary comment either way.
     required: false
     default: "true"
+  provider-upgrade:
+    description: >
+      Instead of scanning the pull request, report what moving a provider to another version
+      breaks in the whole repository: "aws" for its latest version, "aws@6" for the latest 6.x.
+      Needs a license key (Starter and above). Fails the check when something breaks.
+    required: false
+    default: ""
   full-repo-scan:
     description: >
       Set to "true" to scan every .tf file in the repo instead of just a PR diff —
@@ -129,6 +136,7 @@ runs:
     SCANNER_PLAN_BLAST_RADIUS_THRESHOLD: ${{ inputs.plan-blast-radius-threshold }}
     SCANNER_SUGGESTIONS: ${{ inputs.suggestions }}
     TFPDF_LICENSE_KEY: ${{ inputs.license-key }}
+    TFPDF_PROVIDER_UPGRADE: ${{ inputs.provider-upgrade }}
     TFPDF_PROVIDERS: ${{ inputs.providers }}
     TFPDF_AUTOFIX_REGION: ${{ inputs.autofix-region }}
     TFPDF_AUTOFIX_ENDPOINT: ${{ inputs.autofix-endpoint }}

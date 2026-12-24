@@ -178,11 +178,15 @@ def _user_cache_dir() -> Path:
     return Path(home) / ".cache"
 
 
+def cache_root() -> Path:
+    """The directory holding everything the scanner caches."""
+    base = os.environ.get("TFPDF_CACHE_DIR")
+    return Path(base) if base else _user_cache_dir() / "tf-predeploy-firewall"
+
+
 def pack_cache_dir() -> Path:
     """Return the schema-pack cache directory."""
-    base = os.environ.get("TFPDF_CACHE_DIR")
-    root = Path(base) if base else _user_cache_dir() / "tf-predeploy-firewall"
-    dir_ = root / "rulepacks"
+    dir_ = cache_root() / "rulepacks"
     dir_.mkdir(parents=True, exist_ok=True)
     return dir_
 

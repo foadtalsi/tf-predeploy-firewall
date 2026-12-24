@@ -231,5 +231,13 @@ def build_parser() -> argparse.ArgumentParser:
         default=_env_or("TFPDF_AUTOFIX_MODEL", ""),
         help="the model name your --autofix-endpoint serves",
     )
+    parser.add_argument(
+        "--provider-upgrade",
+        default=_env_or("TFPDF_PROVIDER_UPGRADE", ""),
+        metavar="PROVIDER[@VERSION]",
+        help="instead of scanning a change, report what moving a provider to another version "
+        'breaks in the whole repository: "aws" for its latest version, "aws@6" for the latest '
+        "6.x. Needs a license key (Starter and above). Exits with 1 when something breaks.",
+    )
     flag_bool("--version", False, "print the version and exit")
     return parser

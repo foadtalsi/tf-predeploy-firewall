@@ -69,6 +69,10 @@ class Config:
         default_factory=lambda: list(pathcontext.DEFAULT_PRODUCTION_PATHS)
     )
 
+    # Categories the organization's rules keep on. Never read from the file: see
+    # `organizationrules.py`.
+    locked_categories: list[str] = field(default_factory=list)
+
     def ignore_path_rules(self) -> list[ignore.PathRule]:
         return [
             ignore.PathRule(pattern=p.path, categories=list(p.categories))

@@ -48,6 +48,7 @@ func collectTypeNameFrameworkResources(servicePackage *packageIndex, providerNam
 		}
 		index.FrameworkResolved++
 		walkFrameworkBlock(schemaLit, "", resourceType, servicePackage, nil, index)
+		index.recordInPlace(resourceType, uncertainNames(servicePackage, schemaMethod, methods["ModifyPlan"]))
 	}
 }
 

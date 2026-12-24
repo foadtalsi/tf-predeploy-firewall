@@ -17,11 +17,13 @@ import (
 //     and spec blocks are built by helper functions, which are followed. Newer
 //     resources are Plugin Framework ones under internal/framework/provider,
 //     named in their Metadata method; their shared blocks live in the common
-//     package.
-//   - Helm has a single Framework resource, helm_release.
+//     package, which version 2 does not have.
+//   - Helm has a single resource, helm_release: a Framework one, or an SDKv2 one
+//     registered in provider.go in version 2.
 //   - Cloudflare v5 is generated Framework code: one package per resource under
 //     internal/services, each with a Metadata method and a ResourceSchema
-//     function.
+//     function. Version 4 is mostly SDKv2, in internal/sdkv2provider, with a few
+//     Framework resources in internal/framework/service.
 
 func extractForceNewKubernetes(sourceRoot string) (*forceNewIndex, error) {
 	index := newForceNewIndex()
@@ -35,11 +37,15 @@ func extractForceNewKubernetes(sourceRoot string) (*forceNewIndex, error) {
 	collectAzurermUntyped(sdkPackage, nil, index)
 
 	frameworkRoot := filepath.Join(sourceRoot, "internal", "framework", "provider")
-	commonPackage, err := parsePackage(filepath.Join(frameworkRoot, "common"))
-	if err != nil {
-		return nil, fmt.Errorf("parsing the framework common package: %w", err)
+	helpers := map[string]*packageIndex{}
+	commonDirectory := filepath.Join(frameworkRoot, "common")
+	if isDirectory(commonDirectory) {
+		commonPackage, err := parsePackage(commonDirectory)
+		if err != nil {
+			return nil, fmt.Errorf("parsing the framework common package: %w", err)
+		}
+		helpers["common"] = commonPackage
 	}
-	helpers := map[string]*packageIndex{"common": commonPackage}
 	err = forEachPackage(frameworkRoot, func(servicePackage *packageIndex) {
 		servicePackage.helperPackages = helpers
 		servicePackage.kubernetesMetadata = true
@@ -55,17 +61,42 @@ func extractForceNewHelm(sourceRoot string) (*forceNewIndex, error) {
 		return nil, fmt.Errorf("parsing the helm package: %w", err)
 	}
 	helmPackage.helperPackages = map[string]*packageIndex{}
+	collectAzurermUntyped(helmPackage, nil, index)
 	collectTypeNameFrameworkResources(helmPackage, "helm", index)
 	return index, nil
 }
 
 func extractForceNewCloudflare(sourceRoot string) (*forceNewIndex, error) {
 	index := newForceNewIndex()
-	err := forEachPackage(filepath.Join(sourceRoot, "internal", "services"), func(servicePackage *packageIndex) {
-		servicePackage.helperPackages = map[string]*packageIndex{}
+	helpers := map[string]*packageIndex{}
+	frameworkRoot := filepath.Join(sourceRoot, "internal", "services")
+	sdkDirectory := filepath.Join(sourceRoot, "internal", "sdkv2provider")
+	if isDirectory(sdkDirectory) {
+		sdkPackage, err := parsePackage(sdkDirectory)
+		if err != nil {
+			return nil, fmt.Errorf("parsing the sdkv2provider package: %w", err)
+		}
+		// Arguments are often named by a constant: consts.ZoneIDSchemaKey.
+		constants, err := parsePackage(filepath.Join(sourceRoot, "internal", "consts"))
+		if err != nil {
+			return nil, fmt.Errorf("parsing the consts package: %w", err)
+		}
+		helpers["consts"] = constants
+		sdkPackage.helperPackages = helpers
+		sdkPackage.followSchemaHelpers = true
+		collectAzurermUntyped(sdkPackage, nil, index)
+		frameworkRoot = filepath.Join(sourceRoot, "internal", "framework", "service")
+	}
+	err := forEachPackage(frameworkRoot, func(servicePackage *packageIndex) {
+		servicePackage.helperPackages = helpers
 		collectTypeNameFrameworkResources(servicePackage, "cloudflare", index)
 	})
 	return index, err
+}
+
+func isDirectory(path string) bool {
+	info, err := os.Stat(path)
+	return err == nil && info.IsDir()
 }
 
 // forEachPackage parses every directory under root that holds Go files and
@@ -105,6 +136,7 @@ func forEachPackage(root string, visit func(*packageIndex)) error {
 var kubernetesMetadataHelpers = map[string][]string{
 	"metadataSchema":                     {"name", "generate_name"},
 	"metadataSchemaForceNew":             {"name", "generate_name"},
+	"metadataSchemaRBAC":                 {"name", "generate_name", "namespace"},
 	"namespacedMetadataSchema":           {"name", "generate_name", "namespace"},
 	"namespacedMetadataSchemaIsTemplate": {"name", "generate_name", "namespace"},
 }

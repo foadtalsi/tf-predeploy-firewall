@@ -22,6 +22,7 @@ from .pipeline import _die, _warn, execute_scan, prepare_offline_mode
 from .pipeline import blocked_by as blocked_by
 from .pipeline import load_knowledge_base as load_knowledge_base
 from .pipeline import load_ruleset as load_ruleset
+from .providerupgrade import ProviderUpgradeError, run_provider_upgrade
 from .repository import repo_full_name
 
 try:
@@ -77,6 +78,12 @@ def main(argv: list[str] | None = None) -> int:
         return _die(offline_refusal)
 
     arguments.repo_name = repo_full_name(arguments.repo_dir, arguments.repo_name)
+
+    if arguments.provider_upgrade:
+        try:
+            return run_provider_upgrade(arguments)
+        except ProviderUpgradeError as error:
+            return _die(str(error))
 
     try:
         with settings_of_the_base_branch(arguments) as replaced_settings:

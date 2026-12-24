@@ -535,6 +535,9 @@ class Parser:
 
     def _parse_template_parts(self, end: T) -> tuple[list[Expression], Token]:
         parts: list[Expression] = []
+        # `~` strips the whitespace of the text next to it: `${~ x ~}`.
+        text_before: Token | None = None
+        strip_next_text = False
         while True:
             token = self._peek()
             if token.type is end:
@@ -544,8 +547,16 @@ class Parser:
                 return parts, token
             if token.type is T.QUOTED_LIT:
                 self._next()
-                parts.append(LiteralValueExpr(cty.string_val(token.text), token.range))
+                text = token.text.lstrip() if strip_next_text else token.text
+                parts.append(LiteralValueExpr(cty.string_val(text), token.range))
+                text_before, strip_next_text = token, False
                 continue
+            if token.type in (T.TEMPLATE_INTERP, T.TEMPLATE_CONTROL):
+                last = parts[-1] if parts else None
+                if token.text.endswith("~") and text_before and isinstance(last, LiteralValueExpr):
+                    text, _ = cty.to_string(last.value_)
+                    parts[-1] = LiteralValueExpr(cty.string_val(text.rstrip()), last.range)
+                text_before = None
             if token.type is T.TEMPLATE_INTERP:
                 self._next()
                 inner = self.parse_expression()
@@ -557,6 +568,7 @@ class Parser:
                         self._peek(),
                     )
                     seq_end = self._peek()
+                strip_next_text = seq_end.text == "~}"
                 parts.append(inner)
                 continue
             if token.type is T.TEMPLATE_CONTROL:
@@ -564,15 +576,16 @@ class Parser:
                 # rest of the file parses; the template as a whole becomes
                 # unevaluable, which is the honest answer — the output depends
                 # on a condition the scanner cannot resolve.
-                self._skip_template_directive()
+                strip_next_text = self._skip_template_directive().text == "~}"
                 parts.append(LiteralValueExpr(cty.DYNAMIC_VAL, token.range))
                 continue
             # Anything else inside a template is a lexer-level problem already
             # reported; consume it so the loop terminates.
             self._next()
 
-    def _skip_template_directive(self) -> None:
-        self._next()  # %{
+    def _skip_template_directive(self) -> Token:
+        """Skip to the end of the directive and return the token that closes it."""
+        token = self._next()  # %{
         depth = 1
         while depth > 0 and not self._check(T.EOF):
             token = self._next()
@@ -580,6 +593,7 @@ class Parser:
                 depth += 1
             elif token.type is T.TEMPLATE_SEQ_END:
                 depth -= 1
+        return token
 
     # --- collections ------------------------------------------------------
 

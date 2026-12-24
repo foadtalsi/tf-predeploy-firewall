@@ -320,11 +320,21 @@ class Lexer:
                 return self._close_brace(start)
             return self._tok(t, ch, start)
 
+        if (
+            self._frame.mode is _Mode.INTERP
+            and self._frame.brace_depth == 0
+            and self._starts_with("~}")
+        ):
+            # The `~` strips the whitespace after the sequence.
+            self._advance()
+            self._advance()
+            return self._close_brace(start, "~}")
+
         bad = self._advance()
         self._err("Invalid character", start, f"The character {bad!r} is not valid in HCL.")
         return self._tok(T.INVALID, bad, start)
 
-    def _close_brace(self, start: Pos) -> Token:
+    def _close_brace(self, start: Pos, text: str = "}") -> Token:
         """Close a block, object, or interpolation. Only an interpolation frame with no open inner
         braces can end here.
         """
@@ -335,8 +345,17 @@ class Lexer:
                 return self._tok(T.CBRACE, "}", start)
             self._stack.pop()
             self._bracket_depth = max(0, self._bracket_depth - 1)
-            return self._tok(T.TEMPLATE_SEQ_END, "}", start)
+            return self._tok(T.TEMPLATE_SEQ_END, text, start)
         return self._tok(T.CBRACE, "}", start)
+
+    def _open_sequence(self, token_type: T, start: Pos) -> Token:
+        """Read `${` or `%{`, with the `~` that strips the whitespace before it."""
+        text = self._advance(2)
+        if self._peek() == "~":
+            text += self._advance()
+        self._bracket_depth += 1
+        self._stack.append(_Frame(_Mode.INTERP))
+        return self._tok(token_type, text, start)
 
     # --- quoted template mode --------------------------------------------
 
@@ -362,16 +381,9 @@ class Lexer:
             return self._tok(T.CQUOTE, '"', start)
 
         if self._starts_with("${"):
-            self._advance(2)
-            self._bracket_depth += 1
-            self._stack.append(_Frame(_Mode.INTERP))
-            return self._tok(T.TEMPLATE_INTERP, "${", start)
-
+            return self._open_sequence(T.TEMPLATE_INTERP, start)
         if self._starts_with("%{"):
-            self._advance(2)
-            self._bracket_depth += 1
-            self._stack.append(_Frame(_Mode.INTERP))
-            return self._tok(T.TEMPLATE_CONTROL, "%{", start)
+            return self._open_sequence(T.TEMPLATE_CONTROL, start)
 
         out: list[str] = []
         raw: list[str] = []
@@ -510,16 +522,9 @@ class Lexer:
             frame.at_line_start = False
 
         if self._starts_with("${"):
-            self._advance(2)
-            self._bracket_depth += 1
-            self._stack.append(_Frame(_Mode.INTERP))
-            return self._tok(T.TEMPLATE_INTERP, "${", start)
-
+            return self._open_sequence(T.TEMPLATE_INTERP, start)
         if self._starts_with("%{"):
-            self._advance(2)
-            self._bracket_depth += 1
-            self._stack.append(_Frame(_Mode.INTERP))
-            return self._tok(T.TEMPLATE_CONTROL, "%{", start)
+            return self._open_sequence(T.TEMPLATE_CONTROL, start)
 
         out: list[str] = []
         while not self._at_end():

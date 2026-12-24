@@ -36,6 +36,10 @@ type forceNewIndexFile struct {
 	// Nested maps resource type -> dotted block path -> ForceNew names.
 	Nested map[string]map[string][]string `json:"nested"`
 
+	// InPlace maps resource type -> dotted block path, "" being the top -> the
+	// arguments known to be updated in place.
+	InPlace map[string]map[string][]string `json:"in_place"`
+
 	Stats forceNewIndexStats `json:"stats"`
 }
 
@@ -54,7 +58,8 @@ func writeForceNewIndex(path, provider, providerVersion string, index *forceNewI
 		Provider:        provider,
 		ProviderVersion: providerVersion,
 		TopLevel:        map[string][]string{},
-		Nested:          map[string]map[string][]string{},
+		Nested:          sortedPaths(index.Nested),
+		InPlace:         sortedPaths(index.InPlace),
 		Stats: forceNewIndexStats{
 			SDKResourcesSeen:     index.SDKResourcesSeen,
 			SDKResourcesResolved: index.SDKResourcesResolved,
@@ -67,15 +72,6 @@ func writeForceNewIndex(path, provider, providerVersion string, index *forceNewI
 		v := dedupe(append([]string(nil), attributes...))
 		sort.Strings(v)
 		out.TopLevel[resourceType] = v
-	}
-	for resourceType, byPath := range index.Nested {
-		m := map[string][]string{}
-		for path, attributes := range byPath {
-			v := dedupe(append([]string(nil), attributes...))
-			sort.Strings(v)
-			m[path] = v
-		}
-		out.Nested[resourceType] = m
 	}
 
 	f, err := os.Create(path)
@@ -90,6 +86,20 @@ func writeForceNewIndex(path, provider, providerVersion string, index *forceNewI
 		return fmt.Errorf("encoding ForceNew index: %w", err)
 	}
 	return f.Close()
+}
+
+func sortedPaths(byType map[string]map[string][]string) map[string]map[string][]string {
+	out := map[string]map[string][]string{}
+	for resourceType, byPath := range byType {
+		m := map[string][]string{}
+		for path, attributes := range byPath {
+			v := dedupe(append([]string(nil), attributes...))
+			sort.Strings(v)
+			m[path] = v
+		}
+		out[resourceType] = m
+	}
+	return out
 }
 
 // extractorFor returns the ForceNew extractor for a provider. The walker

@@ -811,7 +811,10 @@ def _run(
         )
 
     retained_findings, suppressed_count = ignore.apply_with_count(
-        _without_repeats(findings), inline_by_file, options.global_ignore
+        _without_repeats(findings),
+        inline_by_file,
+        options.global_ignore,
+        options.locked_categories,
     )
 
     # Validate every proposed Fix by applying it in memory and re-parsing HCL so we never

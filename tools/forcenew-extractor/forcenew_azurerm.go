@@ -128,6 +128,17 @@ func importedServicePath(file *ast.File, packageName string) string {
 func collectAzurermUntyped(servicePackage *packageIndex, packages map[string]*packageIndex, index *forceNewIndex) {
 	for _, f := range servicePackage.files {
 		ast.Inspect(f, func(n ast.Node) bool {
+			// Data sources have the same type names and nothing to replace.
+			switch v := n.(type) {
+			case *ast.FuncDecl:
+				if v.Name.Name == "SupportedDataSources" {
+					return false
+				}
+			case *ast.KeyValueExpr:
+				if expressionName(v.Key) == "DataSourcesMap" {
+					return false
+				}
+			}
 			literal, ok := n.(*ast.CompositeLit)
 			if !ok {
 				return true
@@ -169,6 +180,7 @@ func collectAzurermUntyped(servicePackage *packageIndex, packages map[string]*pa
 				}
 				index.SDKResourcesResolved++
 				walkSDKSchemaMap(schemaMap, "", resourceType, functionPackage, nil, index)
+				index.recordInPlace(resourceType, uncertainNames(functionPackage, function))
 			}
 			return true
 		})
@@ -187,12 +199,13 @@ func collectAzurermTyped(servicePackage *packageIndex, index *forceNewIndex) {
 		if resourceType == "" {
 			continue
 		}
-		_ = receiverType
+		// Named like the resource it reads, with nothing to replace.
+		if strings.HasSuffix(receiverType, "DataSource") {
+			continue
+		}
 
 		args, ok := methods["Arguments"]
 		if !ok {
-			// A typed data source has ResourceType but no Arguments —
-			// nothing with ForceNew semantics to extract.
 			continue
 		}
 
@@ -203,6 +216,7 @@ func collectAzurermTyped(servicePackage *packageIndex, index *forceNewIndex) {
 		}
 		index.FrameworkResolved++
 		walkSDKSchemaMap(schemaMap, "", resourceType, servicePackage, nil, index)
+		index.recordInPlace(resourceType, uncertainNames(servicePackage, args, methods["CustomizeDiff"]))
 	}
 }
 

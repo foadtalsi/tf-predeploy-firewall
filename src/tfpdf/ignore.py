@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import posixpath
 import re
-from collections.abc import Iterable, Sequence
+from collections.abc import Collection, Iterable, Sequence
 from dataclasses import dataclass, field
 from functools import lru_cache
 
@@ -63,14 +63,18 @@ def apply_with_count(
     findings: Iterable[Finding],
     inline_by_file: dict[str, dict[int, set[str]]],
     global_ignore: Sequence[Category | str],
+    locked_categories: Collection[str] = (),
 ) -> tuple[list[Finding], int]:
     """Remove findings covered by inline directives or global category exclusions and return
-    (retained, suppressed_count)."""
+    (retained, suppressed_count). Nothing removes a finding of a locked category."""
     global_set = {str(c) for c in global_ignore}
 
     out: list[Finding] = []
     suppressed = 0
     for finding in findings:
+        if str(finding.category) in locked_categories:
+            out.append(finding)
+            continue
         if str(finding.category) in global_set:
             suppressed += 1
             continue
@@ -133,8 +137,13 @@ def glob_to_regexp(pattern: str) -> re.Pattern[str]:
     return re.compile("".join(parts))
 
 
-def apply_path_rules(findings: Sequence[Finding], rules: Sequence[PathRule]) -> list[Finding]:
-    """Remove findings matching a path rule and one of its covered categories."""
+def apply_path_rules(
+    findings: Sequence[Finding],
+    rules: Sequence[PathRule],
+    locked_categories: Collection[str] = (),
+) -> list[Finding]:
+    """Remove findings matching a path rule and one of its covered categories, except those of a
+    locked category."""
     if not rules:
         return list(findings)
 
@@ -143,7 +152,7 @@ def apply_path_rules(findings: Sequence[Finding], rules: Sequence[PathRule]) -> 
         # Git and configuration use forward slashes on every platform; use posixpath for
         # matching.
         clean = posixpath.normpath(finding.file)
-        if any(
+        if str(finding.category) not in locked_categories and any(
             r.suppresses(finding.category) and glob_to_regexp(r.pattern).search(clean)
             for r in rules
         ):

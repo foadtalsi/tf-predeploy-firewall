@@ -30,10 +30,17 @@ func resolveString(expression ast.Expr, servicePackage *packageIndex, providerCo
 			return s, true
 		}
 	case *ast.SelectorExpr:
-		if x, ok := v.X.(*ast.Ident); ok && x.Name == "names" {
-			if s, ok := providerConstants[v.Sel.Name]; ok {
-				return s, true
-			}
+		packageName, ok := v.X.(*ast.Ident)
+		if !ok {
+			return "", false
+		}
+		if packageName.Name == "names" {
+			s, ok := providerConstants[v.Sel.Name]
+			return s, ok
+		}
+		if helper := servicePackage.helperPackages[packageName.Name]; helper != nil {
+			s, ok := helper.consts[v.Sel.Name]
+			return s, ok
 		}
 	}
 	return "", false

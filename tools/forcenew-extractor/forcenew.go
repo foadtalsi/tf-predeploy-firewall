@@ -21,6 +21,12 @@ type forceNewIndex struct {
 	// Nested maps resource type -> dotted block path -> ForceNew names.
 	Nested map[string]map[string][]string
 
+	// InPlace maps resource type -> dotted block path ("" being the top) -> the
+	// arguments that were read and are updated in place; see uncertainNames.
+	InPlace map[string]map[string][]string
+	// walked holds the arguments without ForceNew of the resource being read.
+	walked map[string][]string
+
 	// Stats, reported so pack coverage is a measured number rather than a
 	// claim.
 	SDKResourcesSeen     int
@@ -33,6 +39,8 @@ func newForceNewIndex() *forceNewIndex {
 	return &forceNewIndex{
 		TopLevel: map[string][]string{},
 		Nested:   map[string]map[string][]string{},
+		InPlace:  map[string]map[string][]string{},
+		walked:   map[string][]string{},
 	}
 }
 
@@ -72,6 +80,7 @@ func extractForceNew(sourceRoot string) (*forceNewIndex, error) {
 			fmt.Fprintf(os.Stderr, "forcenew-extractor: skipping %s: %v\n", e.Name(), err)
 			continue
 		}
+		servicePackage.providerConstants = providerConstants
 		collectSDKResources(servicePackage, providerConstants, index)
 		collectFrameworkResources(servicePackage, providerConstants, index)
 	}

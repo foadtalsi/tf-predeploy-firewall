@@ -77,6 +77,10 @@ class RunOptions:
     #: Categories to suppress across all files.
     global_ignore: list[Category | str] = field(default_factory=list)
 
+    #: Categories the organization does not let a repository turn off: neither `global_ignore`
+    #: nor an inline comment removes their findings.
+    locked_categories: list[str] = field(default_factory=list)
+
     #: Providers whose required_providers constraint may exclude the loaded schema version.
     #: For them, unknown-argument and ForceNew findings judged against that schema are dropped
     #: with a note; for every other provider, the dropped findings are reported as a blocking

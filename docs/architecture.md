@@ -52,6 +52,7 @@ Paths below are relative to `src/tfpdf/`.
 | `baseline.py`, `ignore.py` | Accepted existing findings and suppression |
 | `planjson.py` | Optional Terraform plan JSON input |
 | `terragrunt.py`, `tfvars.py` | Checks for configuration outside resource blocks |
+| `upgrade.py` | Compares a repository with another version of a provider's schema |
 | `licensing/` | Optional hosted usage, waivers, and extended-pack delivery |
 
 `tools/forcenew-extractor/` contains separate Go tooling for extracting replacement

@@ -32,6 +32,24 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 ## [Unreleased]
 
+### Added
+
+- `--provider-upgrade aws` (or `aws@6`) reports what moving a provider to another version breaks in
+  the whole repository: resource types, arguments and attributes that are gone, new required
+  arguments, blocks to rewrite, and arguments that now recreate a resource. Data sources and
+  `provider` blocks are compared too. The GitHub Action has
+  a `provider-upgrade` input. Needs the Starter plan or above.
+- Scans made with a license key follow the rules an organization shares between its repositories:
+  a minimum blocking severity and categories a repository cannot turn off, with dated exceptions.
+  Starter plan and above.
+
+### Fixed
+
+- References that go through an index or a splat, such as `aws_instance.web[0].public_ip`, are
+  followed to the attribute they read. `undeclared_reference` now reports one that does not exist.
+- Files that strip whitespace in a template, such as `%{ for name in var.names ~}` or `${name ~}`,
+  are read. They were reported as invalid and none of their resources was checked.
+
 ## [v1.17.0] - 2026-12-24
 
 None of the new checks blocks a merge by default. Repositories that list

@@ -88,12 +88,24 @@ class _PackResource:
     conflicts_with: list[list[str]] = field(default_factory=list)
     #: None in a pack generated before these were recorded, which says nothing about the type.
     constraints: Constraints | None = None
+    #: Paths written as arguments, `name = { ... }`, that Terraform refuses as blocks.
+    object_arguments: list[str] = field(default_factory=list)
 
 
-class _LoadedPack:
+class LoadedPack:
     """Pack metadata and resource entries awaiting decoding."""
 
-    __slots__ = ("_decoded", "format_version", "id", "provider", "provider_version", "resources")
+    __slots__ = (
+        "_decoded",
+        "data_sources",
+        "force_new_unread",
+        "format_version",
+        "id",
+        "provider",
+        "provider_configuration",
+        "provider_version",
+        "resources",
+    )
 
     def __init__(self, document: dict[str, Any]) -> None:
         self.format_version: int = int(document.get("format_version", 0) or 0)
@@ -101,6 +113,15 @@ class _LoadedPack:
         self.provider: str = str(document.get("provider", ""))
         self.provider_version: str = str(document.get("provider_version", ""))
         self.resources: dict[str, Any] = document.get("resources") or {}
+        #: Type -> block path, "" being the top -> the arguments the pack's generator could not
+        #: tell about: they may recreate the resource. None in a pack that does not record it.
+        self.force_new_unread: dict[str, dict[str, list[str]]] | None = document.get(
+            "force_new_unread"
+        )
+        #: The data sources, and what a `provider` block accepts, written like resource entries.
+        #: Only the upgrade check reads them. None in a pack that does not record them.
+        self.data_sources: dict[str, Any] | None = document.get("data_sources")
+        self.provider_configuration: dict[str, Any] | None = document.get("provider_configuration")
         self._decoded: dict[str, _PackResource | None] = {}
 
     def resource(self, r_type: str) -> _PackResource | None:
@@ -134,6 +155,7 @@ def _decode_resource(raw: Any) -> _PackResource:
         },
         conflicts_with=[list(g) for g in (raw.get("conflicts_with") or [])],
         constraints=_decode_constraints(raw),
+        object_arguments=list(raw.get("object_arguments") or []),
     )
 
 
@@ -184,10 +206,10 @@ class KnowledgeBase:
 
     __slots__ = ("_embedded", "_packs")
 
-    def __init__(self, packs: list[_LoadedPack] | None = None, embedded: int = 0) -> None:
+    def __init__(self, packs: list[LoadedPack] | None = None, embedded: int = 0) -> None:
         #: Consulted last-first, so a pack overlaid at scan time takes
         #: precedence over an embedded base pack for any type they share.
-        self._packs: list[_LoadedPack] = packs or []
+        self._packs: list[LoadedPack] = packs or []
         #: How many of those packs shipped inside the distribution, so
         #: `coverage` can tell "extended" apart from "free tier" without caring
         #: how many base packs the free tier happens to contain.
@@ -240,6 +262,11 @@ class KnowledgeBase:
                 return resource.constraints
         return None
 
+    def object_arguments(self, r_type: str, provider: str = "") -> list[str]:
+        """The paths of a type that take `name = { ... }` and refuse `name { ... }`."""
+        entry = self._lookup(r_type, provider)
+        return list(entry.object_arguments) if entry is not None else []
+
     def is_critical(self, r_type: str) -> bool:
         """Check whether the resource type is stateful and should have prevent_destroy protection.
 
@@ -278,7 +305,7 @@ class KnowledgeBase:
 
     # --- documentation links ---------------------------------------------
 
-    def _pack_for(self, r_type: str, provider: str = "") -> _LoadedPack | None:
+    def _pack_for(self, r_type: str, provider: str = "") -> LoadedPack | None:
         """Find the pack supplying a resource type so documentation links use its actual provider
         version.
         """
@@ -336,7 +363,7 @@ def _curated_critical_types() -> frozenset[str]:
     return frozenset(types)
 
 
-def parse_pack(fp: IO[bytes] | bytes) -> _LoadedPack:
+def parse_pack(fp: IO[bytes] | bytes) -> LoadedPack:
     """Read a gzip-compressed schema pack."""
     raw = fp if isinstance(fp, bytes) else fp.read()
     try:
@@ -346,7 +373,7 @@ def parse_pack(fp: IO[bytes] | bytes) -> _LoadedPack:
     return _parse_document(decompressed)
 
 
-def _parse_document(content: bytes) -> _LoadedPack:
+def _parse_document(content: bytes) -> LoadedPack:
     try:
         document = json.loads(content)
     except json.JSONDecodeError as exc:
@@ -354,7 +381,7 @@ def _parse_document(content: bytes) -> _LoadedPack:
     if not isinstance(document, dict):
         raise PackError("pack is not an object")
 
-    pack = _LoadedPack(document)
+    pack = LoadedPack(document)
     if pack.format_version != PACK_FORMAT_VERSION:
         raise PackError(
             f"pack {pack.id!r} has format version {pack.format_version}, this build "
@@ -365,7 +392,7 @@ def _parse_document(content: bytes) -> _LoadedPack:
 
 def load() -> KnowledgeBase:
     """Load embedded schema coverage, also used when no extended pack is available."""
-    packs: list[_LoadedPack] = []
+    packs: list[LoadedPack] = []
     data_dir = resources.files(__package__).joinpath("data")
     # The wheel ships gzipped packs. The Claude Code plugin ships the same packs as plain JSON, so
     # that everything it contains can be read; a large provider is split across several files,
