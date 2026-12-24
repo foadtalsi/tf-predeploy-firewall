@@ -718,6 +718,8 @@ class CloudfrontDefaultCertificateRule:
 
 # --- rds_iam_auth_disabled -----------------------------------------------------------------------
 
+#: MariaDB accepts IAM sign-in since 10.6.
+_MARIADB_WITHOUT_IAM_RE = re.compile(r"10\.[0-5](?:\D|$)")
 #: Engines with IAM database authentication: MySQL, MariaDB and PostgreSQL, and their Aurora forms.
 _IAM_AUTH_ENGINE_RE = re.compile(
     r"^(aurora|aurora-mysql|aurora-postgresql|mysql|mariadb|postgres)$"
@@ -735,6 +737,9 @@ class RdsIamAuthDisabledRule:
                 continue
             engine = _literal(database, "engine")
             if engine is not None and not _IAM_AUTH_ENGINE_RE.match(engine):
+                continue
+            version = _literal(database, "engine_version") or ""
+            if engine == "mariadb" and _MARIADB_WITHOUT_IAM_RE.match(version):
                 continue
             setting = database.attributes.get("iam_database_authentication_enabled")
             if setting is not None and not (setting.is_literal and setting.raw_value == "false"):

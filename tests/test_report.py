@@ -154,3 +154,40 @@ def test_render_markdown_mixed_active_and_waived_findings() -> None:
 )
 def test_severity_at_least(s: Severity, other: Severity, want: bool) -> None:
     assert s.at_least(other) is want
+
+
+def _recommended_setting(line: int) -> Finding:
+    return Finding(
+        file="main.tf",
+        line=line,
+        category=Category.RECOMMENDED_SETTING,
+        rule_name="log_retention_not_set",
+        severity=Severity.LOW,
+        resource="aws_cloudwatch_log_group.app",
+        message="retention_in_days is not set",
+        suggestion="retention_in_days = 365",
+        advisory=True,
+    )
+
+
+def test_recommended_settings_are_folded_under_the_problems() -> None:
+    problem = Finding(
+        file="main.tf",
+        line=3,
+        category=Category.PUBLIC_EXPOSURE,
+        severity=Severity.HIGH,
+        resource="aws_db_instance.main",
+        message="publicly_accessible = true",
+    )
+    out = render_markdown([_recommended_setting(1), problem], Severity.HIGH, True)
+    table, folded = out.split("<details><summary>1 recommended setting(s) not enabled")
+    assert "publicly_accessible" in table
+    assert "retention_in_days" not in table
+    assert "retention_in_days is not set" in folded
+
+
+def test_a_long_list_of_recommended_settings_is_cut() -> None:
+    findings = [_recommended_setting(line) for line in range(1, 61)]
+    out = render_markdown(findings, Severity.HIGH, False)
+    assert out.count("retention_in_days is not set") == 50
+    assert "10 more in the JSON and SARIF reports" in out

@@ -69,6 +69,10 @@ class Category(StrEnum):
     # so not permissive_iam.
     HARDENING_MISSING = "hardening_missing"
 
+    # A setting the CIS benchmarks or the provider recommend and the configuration leaves off.
+    # Always low, never blocking, and folded away in the reports people read.
+    RECOMMENDED_SETTING = "recommended_setting"
+
 
 @dataclass(slots=True)
 class Fix:

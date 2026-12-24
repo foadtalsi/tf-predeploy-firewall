@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 from .. import ruledef
+from ..report.finding import Category
 from ..ruledef import Pack, RulePackError
 from ..ruledef import Rule as RuleSpec
 from .ai_patterns import (
@@ -143,6 +144,8 @@ from .public_endpoints import (
     MachineHasPublicAddressRule,
     SearchDomainOpenToEveryoneRule,
 )
+from .recommended_settings import RECOMMENDED_SETTINGS
+from .recommended_wiring import RECOMMENDED_WIRING, RecommendedWiringRule
 from .refused_values import (
     NameRefusedByCloudRule,
     RetiredEngineVersionRule,
@@ -523,7 +526,11 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
     if engine == "iam_service_wildcard":
         return IamServiceWildcardRule()
     if engine in UNSAFE_SETTINGS:
-        return UnsafeSettingRule(engine)
+        return UnsafeSettingRule(engine, *UNSAFE_SETTINGS[engine])
+    if engine in RECOMMENDED_SETTINGS:
+        return UnsafeSettingRule(engine, Category.RECOMMENDED_SETTING, RECOMMENDED_SETTINGS[engine])
+    if engine in RECOMMENDED_WIRING:
+        return RecommendedWiringRule(engine)
     if engine == "s3_public_access_block_incomplete":
         return S3PublicAccessBlockIncompleteRule()
     if engine == "iam_privilege_escalation_path":

@@ -1,0 +1,39 @@
+description: Recommended settings left off, beside the same resources with the setting on or decided elsewhere.
+expect:
+  - {rule: log_metric_without_alarm, target: aws_cloudwatch_log_metric_filter.unwatched}
+  - {rule: log_metric_without_alarm, target: aws_cloudwatch_metric_alarm.misspelled}
+  - {rule: alarm_tells_nobody, target: aws_cloudwatch_metric_alarm.misspelled}
+  - {rule: elastic_ip_not_attached, target: aws_eip.forgotten}
+  - {rule: security_group_not_used, target: aws_security_group.forgotten}
+  - {rule: machine_given_access_key, target: aws_instance.given_key}
+  - {rule: policy_attached_to_user, target: aws_iam_user_policy_attachment.one_person}
+  - {rule: anonymous_access_under_condition, target: aws_s3_bucket_policy.anyone_at_this_address}
+  - {rule: default_vpc_used, target: aws_default_vpc.default}
+  - {rule: database_iam_auth_disabled, target: module.database}
+  - {rule: logging_metric_without_alert, target: google_logging_metric.unwatched}
+  - {rule: alarm_tells_nobody, target: google_monitoring_alert_policy.silent}
+  - {rule: network_with_automatic_subnets, target: google_compute_network.automatic}
+  - {rule: diagnostics_not_sent, target: azurerm_databricks_workspace.silent}
+  - {rule: cluster_audit_log_not_sent, target: azurerm_monitor_diagnostic_setting.without_audit}
+  - {rule: k8s_no_resource_limits, target: kubernetes_deployment.bare}
+  - {rule: k8s_no_resource_limits, target: kubernetes_deployment.decided_by_caller}
+  - {rule: k8s_no_liveness_probe, target: kubernetes_deployment.bare}
+must_not_report:
+  - {rule: log_metric_without_alarm, target: aws_cloudwatch_log_metric_filter.watched}
+  - {rule: log_metric_without_alarm, target: aws_cloudwatch_metric_alarm.policy_changes}
+  - {rule: alarm_tells_nobody, target: aws_cloudwatch_metric_alarm.policy_changes}
+  - {rule: elastic_ip_not_attached, target: aws_eip.gateway}
+  - {rule: security_group_not_used, target: aws_security_group.application}
+  - {rule: security_group_not_used, target: aws_security_group.by_name}
+  - {rule: machine_given_access_key, target: aws_instance.with_profile}
+  - {rule: policy_attached_to_user, target: aws_iam_group_policy_attachment.team}
+  - {rule: anonymous_access_under_condition, target: aws_s3_bucket_policy.one_organization}
+  - {rule: database_iam_auth_disabled, target: module.old_database}
+  - {rule: logging_metric_without_alert, target: google_logging_metric.watched}
+  - {rule: alarm_tells_nobody, target: google_monitoring_alert_policy.role_changes}
+  - {rule: network_with_automatic_subnets, target: google_compute_network.chosen}
+  - {rule: diagnostics_not_sent, target: azurerm_kubernetes_cluster.observed}
+  - {rule: cluster_audit_log_not_sent, target: azurerm_monitor_diagnostic_setting.with_audit}
+  - {rule: k8s_no_resource_limits, target: kubernetes_deployment.careful}
+  - {rule: k8s_no_liveness_probe, target: kubernetes_deployment.careful}
+  - {rule: k8s_no_liveness_probe, target: kubernetes_deployment.decided_by_caller}

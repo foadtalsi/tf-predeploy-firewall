@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from . import sanitize
 from .coverage import UncheckedResources, render_unchecked_terminal
-from .finding import Severity
+from .finding import Category, Severity
 from .ruledocs import category_display
 
 if TYPE_CHECKING:
@@ -85,10 +85,17 @@ def render_terminal(
 
     lines.append(_headline(live, threshold, blocked, paint))
 
+    recommended = [f for f in live if f.category == Category.RECOMMENDED_SETTING]
+    problems = [f for f in live if f.category != Category.RECOMMENDED_SETTING]
+
     for severity in _ORDER:
-        for group in _group_by_rule(f for f in live if f.severity is severity):
+        for group in _group_by_rule(f for f in problems if f.severity is severity):
             lines.append("")
             lines.extend(_render_group(group, severity, width, paint))
+
+    if recommended:
+        lines.append("")
+        lines.extend(_render_recommended_settings(recommended, width, paint))
 
     if waived:
         lines.append("")
@@ -143,6 +150,19 @@ def _group_by_rule(findings: Iterable[Finding]) -> list[list[Finding]]:
     for finding in findings:
         groups.setdefault(finding.rule_name or str(finding.category), []).append(finding)
     return list(groups.values())
+
+
+def _render_recommended_settings(recommended: list[Finding], width: int, paint: Paint) -> list[str]:
+    """One line for each rule: these are advice, and must not push a problem off the screen."""
+    lines = [
+        f"{len(recommended)} recommended setting(s) not enabled" + paint(_DIM, " · never block")
+    ]
+    for group in _group_by_rule(recommended):
+        first = group[0]
+        others = f" and {len(group) - 1} more" if len(group) > 1 else ""
+        place = f"{first.file}:{first.line}{others}"
+        lines.append("  " + paint(_DIM, _fit(f"{first.rule_name}: {place}", width - 2)))
+    return lines
 
 
 def _render_group(

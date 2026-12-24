@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| v1.16.0 | 2026-12-24 | 160 recommended settings that never block, a public benchmark against Checkov and Trivy, JSON syntax read by every rule, seven more rules block, a pull request cannot change its own settings |
 | v1.15.0 | 2026-12-23 | 38 more experimental rules (weak settings, far-reaching grants, values the cloud refuses, unknown IAM actions), current AWS, Azure and Cloudflare schemas, valid code no longer blocked, a crash fixed |
 | v1.14.0 | 2026-12-22 | 38 experimental rules (data loss, open access, what Terraform and AWS refuse), computed values and local modules read, credentials in backends, far fewer false blocks |
 | v1.13.0 | 2026-12-21 | MCP server checks the whole branch like CI does, exact fixes, `explain_rule`, Claude Code plugin with an after-edit hook; 14 experimental AWS rules |
@@ -30,11 +31,21 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 ## [Unreleased]
 
+## [v1.16.0] - 2026-12-24
+
 Two changes are visible on upgrade. Seven rules that reported without blocking now block, and a
 pull request can no longer change the settings it is judged by.
 
 ### Added
 
+- 160 recommended settings from the CIS benchmarks and the providers' own guides, for AWS, Azure,
+  Google Cloud and Kubernetes: logs that are not kept, keys that are not yours, containers
+  without limits or probes, metrics that no alarm watches, addresses and security groups attached
+  to nothing. They form one new category, `recommended_setting`. They are always `low`, never
+  block, and are folded away in the pull request comment and grouped in the terminal. Turn them
+  off with `ignore_rules: [recommended_setting]`.
+- A [public benchmark](benchmarks/public/README.md) that compares this scanner, Checkov and Trivy
+  on the test cases of the KICS project. Anyone can run it again.
 - Files in JSON syntax (`.tf.json`, `.tofu.json`) are checked by every rule. They were only
   reported as not analysed.
 - `stateful_resource_destroyed` follows modules: a `module` block that is removed, renamed without
@@ -62,6 +73,8 @@ pull request can no longer change the settings it is judged by.
 
 ### Fixed
 
+- `http_tokens = "optional"` was reported on machines whose metadata service is switched off.
+- `rds_iam_auth_disabled` asked for IAM sign-in on MariaDB versions that do not offer it.
 - Stateful types known to the scanner but described only by an extended pack, such as
   `aws_cognito_user_pool`, were not treated as holding data without that pack.
 - A domain name in `connection_string` and values of fewer than four characters in variable files

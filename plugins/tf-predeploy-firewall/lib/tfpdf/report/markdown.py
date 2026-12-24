@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from . import sanitize
 from .coverage import UncheckedResources, render_unchecked_markdown
-from .finding import Finding, Severity
+from .finding import Category, Finding, Severity
 from .ruledocs import category_display
 
 # Stable marker used to find and update the existing summary comment.
@@ -20,6 +20,10 @@ SEVERITY_EMOJI = {
 
 # Appended to the detail of a finding whose rule is not enforced yet.
 ADVISORY_NOTE = " _(rule not enforced yet: reported, never blocks)_"
+
+
+#: GitHub refuses a comment over 65,536 characters.
+MAX_RECOMMENDED_SETTINGS = 50
 
 
 def _by_file_then_line(finding: Finding) -> tuple[str, int, str, str]:
@@ -71,10 +75,12 @@ def render_markdown(
             f"⚠️ {len(active)} finding(s), none reach the `{threshold}` blocking threshold.\n\n"
         )
 
-    if active:
+    recommended = [finding for finding in active if _is_recommended_setting(finding)]
+    problems = [finding for finding in active if not _is_recommended_setting(finding)]
+    if problems:
         sections.append("| Severity | File | Line | Category | Resource | Detail |\n")
         sections.append("|---|---|---|---|---|---|\n")
-        for finding in active:
+        for finding in problems:
             sections.append(
                 f"| {SEVERITY_EMOJI.get(finding.severity, '')} {finding.severity} | "
                 f"{sanitize.markdown_code(finding.file)} | "
@@ -83,11 +89,39 @@ def render_markdown(
                 f"{ADVISORY_NOTE if finding.advisory else ''} |\n"
             )
 
-    _render_suggestions(sections, active)
+    _render_suggestions(sections, problems)
+    _render_recommended_settings(sections, recommended)
     _render_waivers(sections, waived)
     sections.append(render_unchecked_markdown(unchecked))
 
     return "".join(sections)
+
+
+def _is_recommended_setting(finding: Finding) -> bool:
+    return finding.category == Category.RECOMMENDED_SETTING
+
+
+def _render_recommended_settings(sections: list[str], recommended: list[Finding]) -> None:
+    """Fold away the settings worth adding, so that they never hide a problem."""
+    if not recommended:
+        return
+    sections.append(
+        f"\n<details><summary>{len(recommended)} recommended setting(s) not enabled — advice, "
+        "never blocks</summary>\n\n"
+    )
+    sections.append("| File | Line | Resource | Detail |\n|---|---|---|---|\n")
+    for finding in recommended[:MAX_RECOMMENDED_SETTINGS]:
+        sections.append(
+            f"| {sanitize.markdown_code(finding.file)} | {finding.line} | "
+            f"{resource_cell(finding)} | {sanitize.markdown_cell(finding.message)} |\n"
+        )
+    hidden = len(recommended) - MAX_RECOMMENDED_SETTINGS
+    if hidden > 0:
+        sections.append(f"\n{hidden} more in the JSON and SARIF reports.\n")
+    sections.append(
+        "\nTurn them off with `ignore_rules: [recommended_setting]` in `.github/tf-firewall.yml`.\n"
+        "\n</details>\n"
+    )
 
 
 def _render_waivers(sections: list[str], waived: list[Finding]) -> None:

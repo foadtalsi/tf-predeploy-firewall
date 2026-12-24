@@ -857,4 +857,41 @@ category to `ignore_rules`.
 
 ---
 
+## recommended_setting
+
+**Recommended setting not enabled**
+
+A setting that the CIS benchmarks or the provider recommend is left off. Nothing is broken or open because of it alone.
+
+### What this means
+
+The configuration works, and nothing is exposed by this setting alone. A security
+review or a compliance audit would still ask for it: logs that are not kept, a key
+that is not yours, a probe or a limit that a Kubernetes container lacks, an alarm
+that nobody receives.
+
+### Why it matters
+
+Each setting decides how fast a mistake or an intrusion is noticed, and how far it
+goes. They are easy to add while the resource is being written and easily forgotten
+afterwards. The rules are always `low` and experimental: they never block a merge,
+and the pull request comment folds them away under the findings that need an answer.
+
+### How to fix it
+
+Every finding names the argument and suggests the lines to add.
+
+### If you disagree
+
+Turn the whole category off in `.github/tf-firewall.yml`:
+
+```yaml
+ignore_rules:
+  - recommended_setting
+```
+
+or put `# tf-firewall-ignore: recommended_setting` on one line.
+
+---
+
 Custom rules defined in your own config get the category `custom:<id>` and are documented by whatever `message:` you give them.

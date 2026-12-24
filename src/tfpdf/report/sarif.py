@@ -217,6 +217,16 @@ SARIF_RULES: list[SarifRule] = [
             tags=["terraform", "security", "hardening"], severity="note"
         ),
     ),
+    SarifRule(
+        id=Category.RECOMMENDED_SETTING,
+        name="RecommendedSetting",
+        short_description=SarifMessage(
+            "A setting the CIS benchmarks or the provider recommend is left off"
+        ),
+        properties=SarifRuleProperties(
+            tags=["terraform", "security", "best-practice"], severity="note"
+        ),
+    ),
 ]
 
 

@@ -11,6 +11,8 @@ import pytest
 from tfpdf.parser import build_scope, parse_file_with_context
 from tfpdf.report.finding import Finding
 from tfpdf.rules import FileInput, builtin_pack, default_rules, rules_for_category
+from tfpdf.rules.recommended_settings import RECOMMENDED_SETTINGS
+from tfpdf.rules.recommended_wiring import RECOMMENDED_WIRING
 from tfpdf.rules.unsafe_settings import UNSAFE_SETTINGS
 from tfpdf.schema import KnowledgeBase
 from tfpdf.schema import load as load_schema
@@ -20,9 +22,12 @@ FIXTURES = DATA / "corpus_fixtures"
 GOLDEN = DATA / "golden"
 
 #: The golden files are frozen, so the rules written after them are left out. These rules have
-#: their own cases in benchmarks/cases: unsafe-settings, refused-values and refused-settings.
+#: their own cases in benchmarks/cases: unsafe-settings, recommended-settings,
+#: refused-values and refused-settings.
 NEWER_RULES = {
     *UNSAFE_SETTINGS,
+    *RECOMMENDED_SETTINGS,
+    *RECOMMENDED_WIRING,
     "lambda_runtime_retired",
     "settings_refused_together",
     "value_refused_by_cloud",

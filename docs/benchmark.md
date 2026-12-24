@@ -19,6 +19,9 @@ misfires. Every score comes with its sample size for that reason. Precision on r
 repositories can only come from teams running the scanner on their own code; each false
 positive they report becomes a near miss in the corpus before the rule changes.
 
+The [public benchmark](../benchmarks/public/README.md) scores this scanner, Checkov and Trivy on
+Terraform written by someone else: the test cases of the KICS project.
+
 ## How a case is scored
 
 `python benchmarks/score.py` commits each case into a temporary Git repository (`base/`, then

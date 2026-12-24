@@ -1,0 +1,284 @@
+{
+  "scanner": {
+    "*": [
+      "iam_policy_attachment_exclusive",
+      "iam_unknown_action",
+      "invalid_network_value",
+      "k8s_workload_refused",
+      "missing_lifecycle",
+      "missing_required_argument",
+      "name_refused_by_cloud",
+      "placeholder_attribute_value",
+      "placeholder_resource_name",
+      "undeclared_reference",
+      "unknown_attribute",
+      "unknown_block",
+      "value_refused_by_cloud"
+    ],
+    "aws/api_gateway_access_logging_disabled": [
+      "api_cache_not_encrypted",
+      "api_metrics_disabled"
+    ],
+    "aws/cloudtrail_log_files_s3_bucket_with_logging_disabled": [
+      "s3_force_destroy",
+      "remote_module_data_loss"
+    ],
+    "aws/elasticache_replication_group_not_encrypted_at_transit": [
+      "encryption_not_enabled"
+    ],
+    "aws/s3_bucket_without_enabled_mfa_delete": [
+      "s3_versioning_suspended"
+    ],
+    "aws/sensitive_port_is_exposed_to_entire_network": [
+      "settings_refused_together"
+    ],
+    "aws/sensitive_port_is_exposed_to_small_public_network": [
+      "settings_refused_together"
+    ],
+    "aws/sensitive_port_is_exposed_to_wide_private_network": [
+      "settings_refused_together"
+    ],
+    "aws/shield_advanced_not_in_use": [
+      "elastic_ip_not_attached"
+    ],
+    "azure/mssql_server_database_with_alerts_disabled": [
+      "security_alerts_not_sent"
+    ],
+    "azure/vm_without_managed_disk": [
+      "settings_refused_together"
+    ],
+    "gcp/sql_db_instance_with_ssl_disabled": [
+      "sql_public_address"
+    ],
+    "kubernetes/container_resources_limits_undefined": [
+      "k8s_no_resource_requests"
+    ],
+    "kubernetes/cpu_limits_not_set": [
+      "k8s_no_resource_requests"
+    ],
+    "kubernetes/cpu_requests_not_set": [
+      "k8s_no_resource_limits"
+    ],
+    "kubernetes/memory_limits_not_defined": [
+      "k8s_no_resource_requests"
+    ],
+    "kubernetes/memory_requests_not_defined": [
+      "k8s_no_resource_limits"
+    ],
+    "kubernetes/net_raw_capabilities_not_being_dropped": [
+      "k8s_no_security_context"
+    ],
+    "kubernetes/no_drop_capabilities_for_containers": [
+      "k8s_no_security_context"
+    ],
+    "kubernetes/root_container_not_mounted_as_read_only": [
+      "k8s_no_security_context"
+    ],
+    "kubernetes/tiller_is_deployed": [
+      "k8s_no_resource_limits",
+      "k8s_no_resource_requests"
+    ]
+  },
+  "checkov": {
+    "*": [
+      "CKV_TF_1"
+    ],
+    "aws/api_gateway_deployment_without_access_log_setting": [
+      "CKV2_AWS_29"
+    ],
+    "aws/api_gateway_stage_without_api_gateway_usage_plan_associated": [
+      "CKV2_AWS_29"
+    ],
+    "aws/elasticache_replication_group_not_encrypted_at_transit": [
+      "CKV_AWS_29"
+    ],
+    "aws/http_port_open": [
+      "CKV_AWS_24"
+    ],
+    "aws/iam_policies_attached_to_user": [
+      "CKV_AWS_286",
+      "CKV_AWS_287",
+      "CKV_AWS_288",
+      "CKV_AWS_289",
+      "CKV_AWS_290",
+      "CKV_AWS_355"
+    ],
+    "aws/kms_key_with_full_permissions": [
+      "CKV2_AWS_64"
+    ],
+    "aws/sqs_vpc_endpoint_without_dns_resolution": [
+      "CKV_AWS_23",
+      "CKV_AWS_382"
+    ],
+    "azure/blob_storage_without_soft_delete": [
+      "CKV_AZURE_33"
+    ],
+    "azure/containers_without_soft_delete": [
+      "CKV_AZURE_33"
+    ],
+    "azure/file_share_without_soft_delete": [
+      "CKV_AZURE_33"
+    ],
+    "azure/role_assignment_not_limit_guest_users_permissions": [
+      "CKV_AZURE_39"
+    ],
+    "azure/storage_account_not_using_latest_smb_protocol_version": [
+      "CKV_AZURE_33"
+    ],
+    "azure/storage_account_using_unsafe_smb_channel_encryption": [
+      "CKV_AZURE_33"
+    ],
+    "azure/storage_account_with_cross_tenant_replication_enabled": [
+      "CKV_AZURE_33"
+    ],
+    "azure/storage_account_with_shared_access_key": [
+      "CKV2_AZURE_41",
+      "CKV_AZURE_33"
+    ],
+    "gcp/outdated_gke_version": [
+      "CKV_GCP_24"
+    ],
+    "gcp/rdp_access_is_not_restricted": [
+      "CKV_GCP_106"
+    ],
+    "gcp/ssh_access_is_not_restricted": [
+      "CKV_GCP_106",
+      "CKV_GCP_3",
+      "CKV_GCP_75",
+      "CKV_GCP_88"
+    ],
+    "kubernetes/container_resources_limits_undefined": [
+      "CKV_K8S_10",
+      "CKV_K8S_13"
+    ],
+    "kubernetes/container_with_added_capabilities": [
+      "CKV_K8S_22"
+    ],
+    "kubernetes/containers_with_sys_admin_capabilities": [
+      "CKV_K8S_22"
+    ],
+    "kubernetes/cpu_limits_not_set": [
+      "CKV_K8S_10",
+      "CKV_K8S_12",
+      "CKV_K8S_13"
+    ],
+    "kubernetes/cpu_requests_not_set": [
+      "CKV_K8S_11",
+      "CKV_K8S_12",
+      "CKV_K8S_13"
+    ],
+    "kubernetes/image_without_digest": [
+      "CKV_K8S_14",
+      "CKV_K8S_15"
+    ],
+    "kubernetes/memory_limits_not_defined": [
+      "CKV_K8S_10",
+      "CKV_K8S_11",
+      "CKV_K8S_13"
+    ],
+    "kubernetes/memory_requests_not_defined": [
+      "CKV_K8S_10",
+      "CKV_K8S_11",
+      "CKV_K8S_12"
+    ],
+    "kubernetes/net_raw_capabilities_not_being_dropped": [
+      "CKV_K8S_29",
+      "CKV_K8S_30"
+    ],
+    "kubernetes/no_drop_capabilities_for_containers": [
+      "CKV_K8S_29",
+      "CKV_K8S_30"
+    ],
+    "kubernetes/root_containers_admitted": [
+      "CKV_K8S_2",
+      "CKV_K8S_5"
+    ],
+    "kubernetes/tiller_is_deployed": [
+      "CKV_K8S_10",
+      "CKV_K8S_13",
+      "CKV_K8S_14"
+    ]
+  },
+  "trivy": {
+    "*": [],
+    "aws/authentication_without_mfa": [
+      "AWS-0143"
+    ],
+    "aws/elasticache_replication_group_not_encrypted_at_transit": [
+      "AWS-0045"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_glue_UpdateDevEndpoint": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_iam_AddUserToGroup": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_iam_AttachGroupPolicy": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_iam_AttachRolePolicy": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_iam_AttachUserPolicy": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_iam_CreateAccessKey": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_iam_CreateLoginProfile": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_iam_CreatePolicyVersion": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_iam_PassRole_and_cloudformation_CreateStack": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_iam_PassRole_and_ec2_RunInstances": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_iam_PassRole_and_glue_CreateDevEndpoint": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_iam_PassRole_and_lambda_CreateFunction_and_lambda_InvokeFunction": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_iam_PutGroupPolicy": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_iam_PutRolePolicy": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_iam_PutUserPolicy": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_iam_SetDefaultPolicyVersion": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_iam_UpdateAssumeRolePolicy_and_sts_AssumeRole": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_iam_UpdateLoginProfile": [
+      "AWS-0123"
+    ],
+    "aws/group_with_privilege_escalation_by_actions_lambda_UpdateFunctionCode": [
+      "AWS-0123"
+    ],
+    "aws/instance_uses_metadata_service_IMDSv1": [
+      "AWS-0104"
+    ],
+    "aws/sqs_vpc_endpoint_without_dns_resolution": [
+      "AWS-0104",
+      "AWS-0124"
+    ],
+    "aws/user_data_contains_encoded_private_key": [
+      "AWS-0122"
+    ],
+    "azure/role_assignment_not_limit_guest_users_permissions": [
+      "AZU-0052"
+    ],
+    "gcp/sql_db_instance_with_ssl_disabled": [
+      "GCP-0017"
+    ]
+  }
+}

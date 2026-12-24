@@ -13,7 +13,7 @@ import re
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 
-from ..parser import Attribute, NestedBlock, Resource
+from ..parser import Attribute, Kind, NestedBlock, Resource
 from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
 from .base import FileInput
@@ -22,6 +22,7 @@ from .missing_protection import finding, managed, value
 
 @dataclass(frozen=True, slots=True)
 class UnsafeSetting:
+    #: Resource types, or registry modules written as "module:terraform-aws-modules/vpc/aws".
     resource_types: tuple[str, ...]
     #: The argument, after the blocks that hold it: "site_config.ftps_state".
     path: str
@@ -622,16 +623,17 @@ UNSAFE_SETTINGS: dict[str, tuple[Category, list[UnsafeSetting]]] = {
 
 
 class UnsafeSettingRule:
-    """Report the settings of one rule of the table."""
+    """Report the settings of one rule of a table."""
 
-    def __init__(self, rule_name: str) -> None:
+    def __init__(self, rule_name: str, category: Category, settings: list[UnsafeSetting]) -> None:
         self.rule_name = rule_name
-        self.category, self.settings = UNSAFE_SETTINGS[rule_name]
+        self.category = category
+        self.settings = settings
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         findings: list[Finding] = []
         for setting in self.settings:
-            for resource in managed(file_input, *setting.resource_types):
+            for resource in _judged_resources(file_input, setting):
                 if _left_out(resource, setting):
                     continue
                 for line, severity, written in _judge(resource, setting):
@@ -652,16 +654,33 @@ class UnsafeSettingRule:
         return findings
 
 
+def _judged_resources(file_input: FileInput, setting: UnsafeSetting) -> Iterator[Resource]:
+    """The resources of the setting's types, and the calls of the registry modules it names."""
+    yield from managed(file_input, *setting.resource_types)
+    for resource in file_input.head_resources:
+        if resource.kind is Kind.MODULE:
+            source = (value(resource, "source") or "").removeprefix("registry.terraform.io/")
+            if f"module:{source}" in setting.resource_types:
+                yield resource
+
+
 def _all_match(holder: Resource | NestedBlock, patterns: dict[str, str]) -> bool:
-    return all(
-        re.fullmatch(pattern, value(holder, name) or "") for name, pattern in patterns.items()
-    )
+    """Whether each argument has a known value its pattern accepts. An empty text stands for an
+    argument that is not written."""
+    for name, pattern in patterns.items():
+        written = holder.attributes.get(name)
+        if written is not None and not written.is_literal:
+            return False
+        if not re.fullmatch(pattern, written.raw_value if written is not None else ""):
+            return False
+    return True
 
 
 def _left_out(resource: Resource, setting: UnsafeSetting) -> bool:
     if not _all_match(resource, setting.only_when_resource):
         return True
-    return any(name in resource.attributes for name in setting.unless_resource_sets) or any(
+    written = {*resource.attributes, *(block.type for block in resource.blocks)}
+    return not written.isdisjoint(setting.unless_resource_sets) or any(
         value(resource, name) == expected
         for name, expected in setting.unless_resource_value.items()
     )
@@ -688,7 +707,8 @@ def _judge(resource: Resource, setting: UnsafeSetting) -> Iterator[tuple[int, Se
             continue
         written = holder.attributes.get(argument)
         if written is None:
-            if setting.absent is not None and not getattr(holder, "partial", False):
+            missing = _children(holder, argument) == [] and not getattr(holder, "partial", False)
+            if setting.absent is not None and missing:
                 yield _line(holder), setting.absent, ""
         elif (
             setting.unsafe

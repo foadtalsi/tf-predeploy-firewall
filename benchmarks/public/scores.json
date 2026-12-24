@@ -1,0 +1,4544 @@
+{
+ "scanner": {
+  "version": "1.16.0",
+  "caught": {
+   "tree03/c0003": [
+    "load_balancer_deletion_allowed"
+   ],
+   "tree04/c0004": [
+    "load_balancer_deletion_allowed"
+   ],
+   "tree05/c0005": [
+    "load_balancer_deletion_allowed"
+   ],
+   "tree06/c0006": [
+    "load_balancer_deletion_allowed"
+   ],
+   "tree11/c0011": [
+    "waf_missing"
+   ],
+   "tree12/c0012": [
+    "waf_missing"
+   ],
+   "tree22/c0022": [
+    "invalid_headers_not_dropped"
+   ],
+   "tree23/c0023": [
+    "invalid_headers_not_dropped"
+   ],
+   "tree00/c0024": [
+    "invalid_headers_not_dropped"
+   ],
+   "tree06/c0030": [
+    "public_data_store"
+   ],
+   "tree10/c0034": [
+    "encryption_at_rest_disabled"
+   ],
+   "tree14/c0038": [
+    "api_access_logs_disabled"
+   ],
+   "tree23/c0047": [
+    "api_access_logs_disabled"
+   ],
+   "tree08/c0056": [
+    "api_cache_not_encrypted"
+   ],
+   "tree21/c0069": [
+    "api_compression_not_set"
+   ],
+   "tree04/c0076": [
+    "weak_tls_policy"
+   ],
+   "tree06/c0078": [
+    "api_client_certificate_missing"
+   ],
+   "tree11/c0083": [
+    "tracing_not_enabled"
+   ],
+   "tree13/c0085": [
+    "athena_results_not_encrypted"
+   ],
+   "tree15/c0087": [
+    "athena_results_not_encrypted"
+   ],
+   "tree17/c0089": [
+    "encryption_at_rest_disabled"
+   ],
+   "tree18/c0090": [
+    "rds_storage_not_encrypted"
+   ],
+   "tree10/c0106": [
+    "minor_upgrades_disabled"
+   ],
+   "tree16/c0112": [
+    "instance_group_without_tags"
+   ],
+   "tree00/c0120": [
+    "elastic_ip_not_attached"
+   ],
+   "tree02/c0122": [
+    "elastic_ip_not_attached"
+   ],
+   "tree03/c0123": [
+    "elastic_ip_not_attached"
+   ],
+   "tree08/c0128": [
+    "elastic_ip_not_attached"
+   ],
+   "tree10/c0130": [
+    "password_policy_too_weak"
+   ],
+   "tree12/c0132": [
+    "ecs_privileged_container"
+   ],
+   "tree17/c0137": [
+    "encryption_not_enabled"
+   ],
+   "tree18/c0138": [
+    "encryption_not_enabled"
+   ],
+   "tree19/c0139": [
+    "encryption_not_enabled"
+   ],
+   "tree20/c0140": [
+    "encryption_not_enabled"
+   ],
+   "tree22/c0142": [
+    "encryption_not_enabled"
+   ],
+   "tree01/c0145": [
+    "encryption_not_enabled"
+   ],
+   "tree18/c0162": [
+    "access_logging_missing"
+   ],
+   "tree20/c0164": [
+    "cloudfront_allows_http"
+   ],
+   "tree23/c0167": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree00/c0168": [
+    "cloudfront_default_certificate"
+   ],
+   "tree03/c0171": [
+    "waf_missing"
+   ],
+   "tree07/c0175": [
+    "customer_managed_key_missing"
+   ],
+   "tree10/c0178": [
+    "public_acl"
+   ],
+   "tree11/c0179": [
+    "public_acl"
+   ],
+   "tree12/c0180": [
+    "public_acl"
+   ],
+   "tree20/c0188": [
+    "audit_logging_disabled"
+   ],
+   "tree02/c0194": [
+    "trail_not_sent_to_cloudwatch"
+   ],
+   "tree06/c0198": [
+    "log_metric_without_alarm"
+   ],
+   "tree08/c0200": [
+    "log_metric_without_alarm"
+   ],
+   "tree09/c0201": [
+    "log_metric_without_alarm"
+   ],
+   "tree17/c0209": [
+    "log_metric_without_alarm"
+   ],
+   "tree04/c0220": [
+    "customer_managed_key_missing"
+   ],
+   "tree10/c0226": [
+    "log_metric_without_alarm"
+   ],
+   "tree20/c0236": [
+    "api_metrics_disabled"
+   ],
+   "tree22/c0238": [
+    "log_metric_without_alarm"
+   ],
+   "tree02/c0242": [
+    "log_metric_without_alarm"
+   ],
+   "tree07/c0247": [
+    "log_metric_without_alarm"
+   ],
+   "tree11/c0251": [
+    "log_metric_without_alarm"
+   ],
+   "tree17/c0257": [
+    "log_metric_without_alarm"
+   ],
+   "tree21/c0261": [
+    "log_metric_without_alarm"
+   ],
+   "tree02/c0266": [
+    "log_metric_without_alarm"
+   ],
+   "tree06/c0270": [
+    "log_retention_not_set"
+   ],
+   "tree14/c0278": [
+    "kms_key_rotation_not_enabled"
+   ],
+   "tree15/c0279": [
+    "kms_key_rotation_disabled"
+   ],
+   "tree16/c0280": [
+    "kms_key_rotation_disabled"
+   ],
+   "tree17/c0281": [
+    "kms_key_rotation_disabled"
+   ],
+   "tree22/c0286": [
+    "cognito_mfa_without_factor"
+   ],
+   "tree09/c0297": [
+    "stored_data_not_encrypted"
+   ],
+   "tree12/c0300": [
+    "encryption_at_rest_disabled",
+    "rds_storage_not_encrypted"
+   ],
+   "tree14/c0302": [
+    "encryption_at_rest_disabled"
+   ],
+   "tree16/c0304": [
+    "open_cidr_in_block"
+   ],
+   "tree17/c0305": [
+    "open_cidr_in_block"
+   ],
+   "tree21/c0309": [
+    "open_cidr_in_block"
+   ],
+   "tree23/c0311": [
+    "open_cidr_in_block"
+   ],
+   "tree02/c0314": [
+    "default_vpc_used"
+   ],
+   "tree07/c0319": [
+    "encryption_at_rest_disabled",
+    "encryption_not_enabled"
+   ],
+   "tree09/c0321": [
+    "customer_managed_key_missing",
+    "encryption_not_enabled"
+   ],
+   "tree11/c0323": [
+    "database_logs_not_exported"
+   ],
+   "tree18/c0330": [
+    "point_in_time_recovery_disabled"
+   ],
+   "tree19/c0331": [
+    "point_in_time_recovery_not_enabled"
+   ],
+   "tree01/c0337": [
+    "encryption_at_rest_disabled"
+   ],
+   "tree02/c0338": [
+    "encryption_not_enabled"
+   ],
+   "tree04/c0340": [
+    "encryption_at_rest_disabled"
+   ],
+   "tree05/c0341": [
+    "encryption_not_enabled"
+   ],
+   "tree09/c0345": [
+    "machine_has_public_address"
+   ],
+   "tree14/c0350": [
+    "detailed_monitoring_not_enabled"
+   ],
+   "tree15/c0351": [
+    "detailed_monitoring_not_enabled"
+   ],
+   "tree16/c0352": [
+    "detailed_monitoring_not_enabled"
+   ],
+   "tree17/c0353": [
+    "detailed_monitoring_not_enabled"
+   ],
+   "tree22/c0358": [
+    "machine_given_access_key"
+   ],
+   "tree23/c0359": [
+    "machine_given_access_key"
+   ],
+   "tree01/c0361": [
+    "machine_given_access_key"
+   ],
+   "tree02/c0362": [
+    "machine_given_access_key"
+   ],
+   "tree03/c0363": [
+    "machine_given_access_key"
+   ],
+   "tree05/c0365": [
+    "machine_given_access_key"
+   ],
+   "tree06/c0366": [
+    "machine_given_access_key"
+   ],
+   "tree09/c0369": [
+    "machine_given_access_key"
+   ],
+   "tree03/c0387": [
+    "image_tag_mutable"
+   ],
+   "tree05/c0389": [
+    "iam_wildcard"
+   ],
+   "tree07/c0391": [
+    "customer_managed_key_missing"
+   ],
+   "tree12/c0396": [
+    "container_insights_not_enabled"
+   ],
+   "tree23/c0407": [
+    "ecs_service_public_address"
+   ],
+   "tree04/c0412": [
+    "encryption_at_rest_disabled",
+    "encryption_not_enabled"
+   ],
+   "tree07/c0415": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree08/c0416": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree10/c0418": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree11/c0419": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree13/c0421": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree15/c0423": [
+    "iam_wildcard"
+   ],
+   "tree17/c0425": [
+    "customer_managed_key_missing"
+   ],
+   "tree19/c0427": [
+    "cluster_secrets_not_encrypted"
+   ],
+   "tree22/c0430": [
+    "eks_public_endpoint_by_default"
+   ],
+   "tree00/c0432": [
+    "eks_public_endpoint_by_default",
+    "eks_public_endpoint_open"
+   ],
+   "tree02/c0434": [
+    "cluster_logs_not_enabled"
+   ],
+   "tree08/c0440": [
+    "cache_without_backup"
+   ],
+   "tree10/c0442": [
+    "encryption_not_enabled"
+   ],
+   "tree11/c0443": [
+    "encryption_at_rest_disabled"
+   ],
+   "tree13/c0445": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree14/c0446": [
+    "encryption_in_transit_disabled"
+   ],
+   "tree22/c0454": [
+    "cache_outside_vpc"
+   ],
+   "tree00/c0456": [
+    "search_nodes_talk_in_clear"
+   ],
+   "tree01/c0457": [
+    "encryption_block_disabled",
+    "search_nodes_talk_in_clear"
+   ],
+   "tree03/c0459": [
+    "search_domain_open_to_everyone"
+   ],
+   "tree07/c0463": [
+    "search_logs_disabled"
+   ],
+   "tree08/c0464": [
+    "search_logs_disabled"
+   ],
+   "tree10/c0466": [
+    "encryption_block_disabled",
+    "stored_data_not_encrypted"
+   ],
+   "tree12/c0468": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree22/c0478": [
+    "load_balancer_logs_disabled"
+   ],
+   "tree23/c0479": [
+    "load_balancer_logs_disabled"
+   ],
+   "tree03/c0483": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree08/c0488": [
+    "access_logging_missing",
+    "load_balancer_logs_disabled"
+   ],
+   "tree09/c0489": [
+    "load_balancer_logs_disabled"
+   ],
+   "tree10/c0490": [
+    "access_logging_missing"
+   ],
+   "tree11/c0491": [
+    "access_logging_missing",
+    "load_balancer_logs_disabled"
+   ],
+   "tree12/c0492": [
+    "load_balancer_logs_disabled"
+   ],
+   "tree13/c0493": [
+    "access_logging_missing"
+   ],
+   "tree17/c0497": [
+    "accelerator_flow_logs_disabled"
+   ],
+   "tree18/c0498": [
+    "accelerator_flow_logs_disabled"
+   ],
+   "tree19/c0499": [
+    "accelerator_flow_logs_disabled"
+   ],
+   "tree06/c0510": [
+    "iam_document_wildcard_principal"
+   ],
+   "tree08/c0512": [
+    "iam_privilege_escalation_path"
+   ],
+   "tree10/c0514": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree12/c0516": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree14/c0518": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree16/c0520": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree18/c0522": [
+    "iam_privilege_escalation_path"
+   ],
+   "tree20/c0524": [
+    "iam_privilege_escalation_path"
+   ],
+   "tree22/c0526": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree08/c0536": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree10/c0538": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree12/c0540": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree14/c0542": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree16/c0544": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree18/c0546": [
+    "iam_privilege_escalation_path"
+   ],
+   "tree20/c0548": [
+    "iam_privilege_escalation_path"
+   ],
+   "tree22/c0550": [
+    "audit_trail_incomplete"
+   ],
+   "tree04/c0556": [
+    "credential_value_aws_access_key"
+   ],
+   "tree21/c0573": [
+    "rds_iam_auth_disabled"
+   ],
+   "tree22/c0574": [
+    "rds_iam_auth_disabled"
+   ],
+   "tree09/c0585": [
+    "rds_iam_auth_disabled"
+   ],
+   "tree10/c0586": [
+    "rds_iam_auth_disabled"
+   ],
+   "tree11/c0587": [
+    "database_iam_auth_disabled"
+   ],
+   "tree12/c0588": [
+    "database_iam_auth_disabled"
+   ],
+   "tree13/c0589": [
+    "database_iam_auth_disabled"
+   ],
+   "tree14/c0590": [
+    "database_iam_auth_disabled"
+   ],
+   "tree15/c0591": [
+    "database_iam_auth_disabled"
+   ],
+   "tree16/c0592": [
+    "database_iam_auth_disabled"
+   ],
+   "tree17/c0593": [
+    "database_iam_auth_disabled"
+   ],
+   "tree18/c0594": [
+    "database_iam_auth_disabled"
+   ],
+   "tree19/c0595": [
+    "database_iam_auth_disabled"
+   ],
+   "tree20/c0596": [
+    "rds_iam_auth_disabled"
+   ],
+   "tree21/c0597": [
+    "database_iam_auth_disabled"
+   ],
+   "tree22/c0598": [
+    "rds_iam_auth_disabled"
+   ],
+   "tree23/c0599": [
+    "rds_iam_auth_disabled"
+   ],
+   "tree00/c0600": [
+    "rds_iam_auth_disabled"
+   ],
+   "tree01/c0601": [
+    "rds_iam_auth_disabled"
+   ],
+   "tree02/c0602": [
+    "rds_iam_auth_disabled"
+   ],
+   "tree03/c0603": [
+    "rds_iam_auth_disabled"
+   ],
+   "tree04/c0604": [
+    "rds_iam_auth_disabled"
+   ],
+   "tree12/c0612": [
+    "weak_access_control"
+   ],
+   "tree14/c0614": [
+    "policy_attached_to_user"
+   ],
+   "tree15/c0615": [
+    "policy_attached_to_user"
+   ],
+   "tree16/c0616": [
+    "policy_attached_to_user"
+   ],
+   "tree23/c0623": [
+    "iam_privilege_escalation_wildcard_roles",
+    "iam_service_wildcard"
+   ],
+   "tree00/c0624": [
+    "iam_privilege_escalation_wildcard_roles",
+    "iam_service_wildcard"
+   ],
+   "tree01/c0625": [
+    "iam_service_wildcard"
+   ],
+   "tree02/c0626": [
+    "iam_service_wildcard"
+   ],
+   "tree03/c0627": [
+    "iam_service_wildcard"
+   ],
+   "tree17/c0641": [
+    "iam_reads_all_data"
+   ],
+   "tree18/c0642": [
+    "iam_wildcard"
+   ],
+   "tree19/c0643": [
+    "iam_wildcard"
+   ],
+   "tree20/c0644": [
+    "iam_reads_all_data"
+   ],
+   "tree21/c0645": [
+    "iam_reads_all_data"
+   ],
+   "tree22/c0646": [
+    "iam_document_wildcard_action",
+    "iam_reads_all_data",
+    "iam_service_wildcard"
+   ],
+   "tree23/c0647": [
+    "iam_reads_all_data"
+   ],
+   "tree01/c0649": [
+    "iam_wildcard"
+   ],
+   "tree12/c0660": [
+    "iam_privilege_escalation_path"
+   ],
+   "tree14/c0662": [
+    "iam_wildcard"
+   ],
+   "tree03/c0675": [
+    "imds_v1_allowed"
+   ],
+   "tree05/c0677": [
+    "imds_v1_allowed"
+   ],
+   "tree06/c0678": [
+    "imds_v1_by_default"
+   ],
+   "tree07/c0679": [
+    "imds_v1_by_default"
+   ],
+   "tree08/c0680": [
+    "imds_v1_by_default"
+   ],
+   "tree09/c0681": [
+    "imds_v1_allowed"
+   ],
+   "tree10/c0682": [
+    "imds_v1_allowed"
+   ],
+   "tree15/c0687": [
+    "instance_in_default_security_group"
+   ],
+   "tree18/c0690": [
+    "stored_data_not_encrypted"
+   ],
+   "tree20/c0692": [
+    "delivery_stream_not_encrypted"
+   ],
+   "tree22/c0694": [
+    "iam_wildcard"
+   ],
+   "tree23/c0695": [
+    "iam_wildcard"
+   ],
+   "tree07/c0703": [
+    "function_without_dead_letter_queue"
+   ],
+   "tree12/c0708": [
+    "tracing_not_enabled"
+   ],
+   "tree20/c0716": [
+    "iam_wildcard"
+   ],
+   "tree05/c0725": [
+    "password_never_expires"
+   ],
+   "tree09/c0729": [
+    "public_network_access_allowed"
+   ],
+   "tree11/c0731": [
+    "workflow_logs_disabled"
+   ],
+   "tree14/c0734": [
+    "public_network_access_allowed"
+   ],
+   "tree16/c0736": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree20/c0740": [
+    "public_network_access_allowed"
+   ],
+   "tree22/c0742": [
+    "graph_database_iam_auth_disabled"
+   ],
+   "tree00/c0744": [
+    "encryption_at_rest_disabled",
+    "encryption_not_enabled"
+   ],
+   "tree02/c0746": [
+    "database_logs_not_exported"
+   ],
+   "tree19/c0763": [
+    "open_cidr_in_block"
+   ],
+   "tree20/c0764": [
+    "open_cidr"
+   ],
+   "tree21/c0765": [
+    "open_cidr_in_block"
+   ],
+   "tree22/c0766": [
+    "open_cidr_in_block"
+   ],
+   "tree23/c0767": [
+    "open_ipv6_cidr_in_block"
+   ],
+   "tree00/c0768": [
+    "open_cidr"
+   ],
+   "tree01/c0769": [
+    "open_ipv6_cidr"
+   ],
+   "tree17/c0785": [
+    "open_cidr_in_block"
+   ],
+   "tree18/c0786": [
+    "open_cidr"
+   ],
+   "tree19/c0787": [
+    "open_cidr_in_block"
+   ],
+   "tree20/c0788": [
+    "open_cidr_in_block"
+   ],
+   "tree21/c0789": [
+    "open_ipv6_cidr_in_block"
+   ],
+   "tree22/c0790": [
+    "open_cidr"
+   ],
+   "tree23/c0791": [
+    "open_ipv6_cidr"
+   ],
+   "tree07/c0799": [
+    "password_reuse_allowed"
+   ],
+   "tree08/c0824": [
+    "rds_storage_not_encrypted"
+   ],
+   "tree09/c0825": [
+    "encryption_at_rest_disabled"
+   ],
+   "tree12/c0828": [
+    "public_data_store"
+   ],
+   "tree13/c0829": [
+    "remote_module_made_public"
+   ],
+   "tree17/c0833": [
+    "encryption_at_rest_disabled"
+   ],
+   "tree04/c0844": [
+    "backups_disabled"
+   ],
+   "tree05/c0845": [
+    "remote_module_data_loss"
+   ],
+   "tree06/c0846": [
+    "recovery_not_enabled"
+   ],
+   "tree11/c0851": [
+    "database_logs_not_exported"
+   ],
+   "tree00/c0864": [
+    "encryption_at_rest_disabled"
+   ],
+   "tree02/c0866": [
+    "public_data_store"
+   ],
+   "tree17/c0881": [
+    "iam_wildcard"
+   ],
+   "tree19/c0883": [
+    "iam_privilege_escalation_path"
+   ],
+   "tree21/c0885": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree23/c0887": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree01/c0889": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree03/c0891": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree05/c0893": [
+    "iam_privilege_escalation_path"
+   ],
+   "tree07/c0895": [
+    "iam_privilege_escalation_path"
+   ],
+   "tree09/c0897": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree19/c0907": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree21/c0909": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree23/c0911": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree01/c0913": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree03/c0915": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree05/c0917": [
+    "iam_privilege_escalation_path"
+   ],
+   "tree07/c0919": [
+    "iam_privilege_escalation_path"
+   ],
+   "tree15/c0927": [
+    "anonymous_access_under_condition"
+   ],
+   "tree16/c0928": [
+    "anonymous_access_under_condition"
+   ],
+   "tree20/c0932": [
+    "public_acl"
+   ],
+   "tree21/c0933": [
+    "public_acl"
+   ],
+   "tree22/c0934": [
+    "public_acl"
+   ],
+   "tree23/c0935": [
+    "public_acl"
+   ],
+   "tree00/c0936": [
+    "public_acl"
+   ],
+   "tree01/c0937": [
+    "public_acl"
+   ],
+   "tree05/c0941": [
+    "public_acl"
+   ],
+   "tree06/c0942": [
+    "public_acl"
+   ],
+   "tree07/c0943": [
+    "public_acl"
+   ],
+   "tree09/c0945": [
+    "weak_access_control"
+   ],
+   "tree10/c0946": [
+    "weak_access_control"
+   ],
+   "tree14/c0950": [
+    "anonymous_access_under_condition"
+   ],
+   "tree15/c0951": [
+    "anonymous_access_under_condition"
+   ],
+   "tree16/c0952": [
+    "anonymous_access_under_condition"
+   ],
+   "tree19/c0955": [
+    "iam_document_wildcard_action"
+   ],
+   "tree22/c0958": [
+    "anonymous_access_under_condition"
+   ],
+   "tree23/c0959": [
+    "anonymous_access_under_condition"
+   ],
+   "tree02/c0962": [
+    "anonymous_access_under_condition"
+   ],
+   "tree03/c0963": [
+    "anonymous_access_under_condition"
+   ],
+   "tree04/c0964": [
+    "anonymous_access_under_condition"
+   ],
+   "tree08/c0968": [
+    "remote_module_made_public"
+   ],
+   "tree12/c0972": [
+    "anonymous_access_under_condition"
+   ],
+   "tree13/c0973": [
+    "anonymous_access_under_condition"
+   ],
+   "tree14/c0974": [
+    "anonymous_access_under_condition"
+   ],
+   "tree19/c0979": [
+    "access_logging_missing"
+   ],
+   "tree21/c0981": [
+    "access_logging_missing"
+   ],
+   "tree18/c1002": [
+    "trail_without_object_events"
+   ],
+   "tree14/c1046": [
+    "cors_admits_every_header"
+   ],
+   "tree15/c1047": [
+    "cors_admits_every_header",
+    "s3_cors_wildcard_origin_write"
+   ],
+   "tree16/c1048": [
+    "cors_admits_every_header"
+   ],
+   "tree17/c1049": [
+    "cors_admits_every_header"
+   ],
+   "tree18/c1050": [
+    "cors_admits_every_header",
+    "s3_cors_wildcard_origin_write"
+   ],
+   "tree12/c1068": [
+    "s3_public_access_block_disabled"
+   ],
+   "tree13/c1069": [
+    "remote_module_made_public"
+   ],
+   "tree02/c1082": [
+    "bucket_versioning_not_enabled_in_module"
+   ],
+   "tree03/c1083": [
+    "bucket_versioning_not_enabled_in_module"
+   ],
+   "tree04/c1084": [
+    "bucket_versioning_not_enabled_in_module"
+   ],
+   "tree05/c1085": [
+    "s3_versioning_suspended"
+   ],
+   "tree14/c1094": [
+    "customer_managed_key_missing"
+   ],
+   "tree16/c1096": [
+    "customer_managed_key_missing"
+   ],
+   "tree18/c1098": [
+    "iam_wildcard"
+   ],
+   "tree23/c1103": [
+    "customer_managed_key_missing"
+   ],
+   "tree02/c1106": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree14/c1142": [
+    "security_group_not_used"
+   ],
+   "tree15/c1143": [
+    "security_group_not_used"
+   ],
+   "tree16/c1144": [
+    "security_group_not_used"
+   ],
+   "tree17/c1145": [
+    "security_group_not_used"
+   ],
+   "tree18/c1146": [
+    "security_group_not_used"
+   ],
+   "tree19/c1147": [
+    "security_group_not_used"
+   ],
+   "tree20/c1148": [
+    "security_group_not_used"
+   ],
+   "tree21/c1149": [
+    "security_group_not_used"
+   ],
+   "tree05/c1157": [
+    "remote_module_made_public"
+   ],
+   "tree18/c1194": [
+    "remote_module_made_public"
+   ],
+   "tree19/c1195": [
+    "remote_module_made_public"
+   ],
+   "tree22/c1198": [
+    "remote_module_made_public"
+   ],
+   "tree23/c1199": [
+    "remote_module_made_public"
+   ],
+   "tree02/c1202": [
+    "sns_topic_not_encrypted"
+   ],
+   "tree05/c1205": [
+    "iam_wildcard"
+   ],
+   "tree06/c1206": [
+    "iam_wildcard"
+   ],
+   "tree17/c1217": [
+    "iam_wildcard"
+   ],
+   "tree18/c1218": [
+    "iam_wildcard"
+   ],
+   "tree20/c1220": [
+    "anonymous_access_under_condition"
+   ],
+   "tree08/c1232": [
+    "queue_without_customer_managed_key"
+   ],
+   "tree09/c1233": [
+    "queue_without_customer_managed_key"
+   ],
+   "tree10/c1234": [
+    "queue_without_customer_managed_key"
+   ],
+   "tree14/c1238": [
+    "stored_data_not_encrypted"
+   ],
+   "tree19/c1243": [
+    "session_too_long"
+   ],
+   "tree21/c1245": [
+    "administrator_access_granted"
+   ],
+   "tree01/c1249": [
+    "stack_without_notifications"
+   ],
+   "tree03/c1251": [
+    "stack_not_retained"
+   ],
+   "tree09/c1257": [
+    "snapshot_tags_not_copied"
+   ],
+   "tree10/c1258": [
+    "snapshot_tags_not_copied"
+   ],
+   "tree11/c1259": [
+    "snapshot_tags_not_copied"
+   ],
+   "tree12/c1260": [
+    "snapshot_tags_not_copied"
+   ],
+   "tree03/c1275": [
+    "open_cidr_in_block",
+    "open_ipv6_cidr_in_block"
+   ],
+   "tree04/c1276": [
+    "open_cidr",
+    "open_ipv6_cidr"
+   ],
+   "tree05/c1277": [
+    "open_cidr",
+    "open_ipv6_cidr"
+   ],
+   "tree06/c1278": [
+    "open_cidr",
+    "open_ipv6_cidr"
+   ],
+   "tree08/c1280": [
+    "image_scan_not_enabled"
+   ],
+   "tree14/c1286": [
+    "credential_in_encoded_user_data"
+   ],
+   "tree15/c1287": [
+    "credential_in_encoded_user_data"
+   ],
+   "tree16/c1288": [
+    "credential_in_encoded_user_data",
+    "credential_value_aws_secret_key"
+   ],
+   "tree18/c1290": [
+    "iam_privilege_escalation_path"
+   ],
+   "tree20/c1292": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree22/c1294": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree00/c1296": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree02/c1298": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree04/c1300": [
+    "iam_privilege_escalation_path"
+   ],
+   "tree06/c1302": [
+    "iam_privilege_escalation_path"
+   ],
+   "tree08/c1304": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree18/c1314": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree20/c1316": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree22/c1318": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree00/c1320": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree02/c1322": [
+    "iam_privilege_escalation_wildcard_roles"
+   ],
+   "tree04/c1324": [
+    "iam_privilege_escalation_path"
+   ],
+   "tree06/c1326": [
+    "iam_privilege_escalation_path"
+   ],
+   "tree09/c1329": [
+    "open_ipv6_cidr_in_block"
+   ],
+   "tree14/c1334": [
+    "vpc_flow_logs_not_enabled_in_module"
+   ],
+   "tree15/c1335": [
+    "vpc_flow_logs_not_enabled_in_module"
+   ],
+   "tree03/c1347": [
+    "subnet_public_ip_on_launch"
+   ],
+   "tree04/c1348": [
+    "public_subnets_in_module"
+   ],
+   "tree09/c1353": [
+    "cloudfront_default_certificate"
+   ],
+   "tree11/c1355": [
+    "stored_data_not_encrypted"
+   ],
+   "tree12/c1356": [
+    "stored_data_not_encrypted"
+   ],
+   "tree13/c1357": [
+    "stored_data_not_encrypted"
+   ],
+   "tree14/c1358": [
+    "stored_data_not_encrypted"
+   ],
+   "tree16/c1360": [
+    "azure_activity_alert_too_narrow"
+   ],
+   "tree17/c1361": [
+    "alarm_tells_nobody"
+   ],
+   "tree18/c1362": [
+    "alarm_tells_nobody"
+   ],
+   "tree20/c1364": [
+    "azure_activity_alert_too_narrow"
+   ],
+   "tree21/c1365": [
+    "alarm_tells_nobody"
+   ],
+   "tree22/c1366": [
+    "alarm_tells_nobody"
+   ],
+   "tree00/c1368": [
+    "azure_activity_alert_too_narrow"
+   ],
+   "tree01/c1369": [
+    "alarm_tells_nobody"
+   ],
+   "tree02/c1370": [
+    "alarm_tells_nobody"
+   ],
+   "tree04/c1372": [
+    "azure_activity_alert_too_narrow"
+   ],
+   "tree05/c1373": [
+    "alarm_tells_nobody"
+   ],
+   "tree06/c1374": [
+    "alarm_tells_nobody"
+   ],
+   "tree08/c1376": [
+    "azure_activity_alert_too_narrow"
+   ],
+   "tree09/c1377": [
+    "alarm_tells_nobody"
+   ],
+   "tree10/c1378": [
+    "alarm_tells_nobody"
+   ],
+   "tree12/c1380": [
+    "azure_activity_alert_too_narrow"
+   ],
+   "tree13/c1381": [
+    "alarm_tells_nobody"
+   ],
+   "tree14/c1382": [
+    "alarm_tells_nobody"
+   ],
+   "tree16/c1384": [
+    "azure_activity_alert_too_narrow"
+   ],
+   "tree17/c1385": [
+    "alarm_tells_nobody"
+   ],
+   "tree18/c1386": [
+    "alarm_tells_nobody"
+   ],
+   "tree20/c1388": [
+    "azure_activity_alert_too_narrow"
+   ],
+   "tree21/c1389": [
+    "alarm_tells_nobody"
+   ],
+   "tree22/c1390": [
+    "alarm_tells_nobody"
+   ],
+   "tree00/c1392": [
+    "azure_activity_alert_too_narrow"
+   ],
+   "tree01/c1393": [
+    "alarm_tells_nobody"
+   ],
+   "tree02/c1394": [
+    "alarm_tells_nobody"
+   ],
+   "tree04/c1396": [
+    "azure_activity_alert_too_narrow"
+   ],
+   "tree05/c1397": [
+    "alarm_tells_nobody"
+   ],
+   "tree06/c1398": [
+    "alarm_tells_nobody"
+   ],
+   "tree10/c1402": [
+    "alarm_tells_nobody"
+   ],
+   "tree12/c1404": [
+    "alarm_tells_nobody"
+   ],
+   "tree17/c1409": [
+    "weak_access_control"
+   ],
+   "tree19/c1411": [
+    "aks_disks_without_own_key"
+   ],
+   "tree21/c1413": [
+    "aks_network_policy_not_set"
+   ],
+   "tree23/c1415": [
+    "aks_public_api",
+    "cluster_api_open_to_internet"
+   ],
+   "tree00/c1416": [
+    "aks_public_api",
+    "cluster_api_open_to_internet"
+   ],
+   "tree02/c1418": [
+    "weak_access_control"
+   ],
+   "tree05/c1421": [
+    "aks_policy_not_enabled"
+   ],
+   "tree06/c1422": [
+    "aks_policy_not_enabled"
+   ],
+   "tree08/c1424": [
+    "aks_policy_not_enabled"
+   ],
+   "tree12/c1428": [
+    "cluster_audit_log_not_sent"
+   ],
+   "tree13/c1429": [
+    "cluster_audit_log_not_sent"
+   ],
+   "tree14/c1430": [
+    "cluster_audit_log_not_sent"
+   ],
+   "tree22/c1438": [
+    "app_authentication_disabled"
+   ],
+   "tree04/c1444": [
+    "app_authentication_disabled"
+   ],
+   "tree05/c1445": [
+    "app_authentication_disabled"
+   ],
+   "tree06/c1446": [
+    "app_authentication_disabled"
+   ],
+   "tree09/c1449": [
+    "app_authentication_disabled"
+   ],
+   "tree10/c1450": [
+    "app_authentication_disabled"
+   ],
+   "tree18/c1458": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree19/c1459": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree20/c1460": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree00/c1464": [
+    "app_http2_disabled"
+   ],
+   "tree01/c1465": [
+    "app_http2_disabled"
+   ],
+   "tree02/c1466": [
+    "app_http2_disabled"
+   ],
+   "tree03/c1467": [
+    "app_http2_disabled"
+   ],
+   "tree04/c1468": [
+    "app_http2_disabled"
+   ],
+   "tree05/c1469": [
+    "app_http2_disabled"
+   ],
+   "tree06/c1470": [
+    "app_http2_disabled"
+   ],
+   "tree07/c1471": [
+    "app_http2_disabled"
+   ],
+   "tree08/c1472": [
+    "app_http2_disabled"
+   ],
+   "tree10/c1474": [
+    "app_without_managed_identity"
+   ],
+   "tree14/c1478": [
+    "weak_tls_policy"
+   ],
+   "tree20/c1484": [
+    "app_without_managed_identity"
+   ],
+   "tree21/c1485": [
+    "app_without_managed_identity"
+   ],
+   "tree22/c1486": [
+    "app_without_managed_identity"
+   ],
+   "tree09/c1497": [
+    "app_runtime_outdated"
+   ],
+   "tree11/c1499": [
+    "app_runtime_outdated"
+   ],
+   "tree22/c1510": [
+    "public_network_access_allowed"
+   ],
+   "tree11/c1523": [
+    "weak_access_control"
+   ],
+   "tree12/c1524": [
+    "weak_access_control"
+   ],
+   "tree17/c1529": [
+    "recovery_not_enabled"
+   ],
+   "tree13/c1549": [
+    "cosmos_reachable_from_everywhere"
+   ],
+   "tree21/c1557": [
+    "diagnostics_not_sent"
+   ],
+   "tree00/c1560": [
+    "diagnostics_not_sent"
+   ],
+   "tree08/c1568": [
+    "public_network_access_allowed"
+   ],
+   "tree09/c1569": [
+    "public_network_access_allowed"
+   ],
+   "tree16/c1576": [
+    "disk_without_own_key"
+   ],
+   "tree18/c1578": [
+    "security_alerts_not_sent"
+   ],
+   "tree20/c1580": [
+    "disk_without_own_key"
+   ],
+   "tree00/c1584": [
+    "azure_database_open_to_internet"
+   ],
+   "tree04/c1588": [
+    "app_authentication_disabled"
+   ],
+   "tree05/c1589": [
+    "app_authentication_disabled"
+   ],
+   "tree06/c1590": [
+    "app_authentication_disabled"
+   ],
+   "tree19/c1603": [
+    "weak_tls_policy"
+   ],
+   "tree20/c1604": [
+    "weak_tls_policy"
+   ],
+   "tree00/c1608": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree01/c1609": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree02/c1610": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree06/c1614": [
+    "app_http2_disabled"
+   ],
+   "tree07/c1615": [
+    "app_http2_disabled"
+   ],
+   "tree08/c1616": [
+    "app_http2_disabled"
+   ],
+   "tree10/c1618": [
+    "app_without_managed_identity"
+   ],
+   "tree14/c1622": [
+    "weak_tls_policy"
+   ],
+   "tree15/c1623": [
+    "weak_tls_policy"
+   ],
+   "tree16/c1624": [
+    "weak_tls_policy"
+   ],
+   "tree18/c1626": [
+    "geo_redundant_backup_off"
+   ],
+   "tree20/c1628": [
+    "vault_content_never_expires"
+   ],
+   "tree22/c1630": [
+    "recovery_not_enabled"
+   ],
+   "tree23/c1631": [
+    "recovery_not_enabled"
+   ],
+   "tree01/c1633": [
+    "vault_secret_without_type"
+   ],
+   "tree08/c1640": [
+    "database_connection_logs_off"
+   ],
+   "tree12/c1644": [
+    "app_without_managed_identity"
+   ],
+   "tree14/c1646": [
+    "public_network_access_allowed"
+   ],
+   "tree15/c1647": [
+    "public_network_access_allowed"
+   ],
+   "tree17/c1649": [
+    "geo_redundant_backup_off"
+   ],
+   "tree18/c1650": [
+    "geo_redundant_backup_off"
+   ],
+   "tree21/c1653": [
+    "weak_tls_policy"
+   ],
+   "tree04/c1660": [
+    "security_alerts_disabled"
+   ],
+   "tree05/c1661": [
+    "security_alerts_disabled"
+   ],
+   "tree08/c1664": [
+    "public_network_access_allowed"
+   ],
+   "tree09/c1665": [
+    "public_network_access_allowed"
+   ],
+   "tree11/c1667": [
+    "public_network_access_allowed"
+   ],
+   "tree12/c1668": [
+    "public_network_access_allowed"
+   ],
+   "tree14/c1670": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree17/c1673": [
+    "public_network_access_allowed"
+   ],
+   "tree19/c1675": [
+    "machine_has_public_address"
+   ],
+   "tree21/c1677": [
+    "flow_log_disabled"
+   ],
+   "tree23/c1679": [
+    "database_connection_logs_off"
+   ],
+   "tree01/c1681": [
+    "database_connection_logs_off"
+   ],
+   "tree03/c1683": [
+    "database_connection_logs_off"
+   ],
+   "tree05/c1685": [
+    "database_connection_logs_off"
+   ],
+   "tree08/c1688": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree10/c1690": [
+    "infrastructure_encryption_off"
+   ],
+   "tree11/c1691": [
+    "infrastructure_encryption_off"
+   ],
+   "tree13/c1693": [
+    "database_threat_detection_off"
+   ],
+   "tree14/c1694": [
+    "database_threat_detection_off"
+   ],
+   "tree16/c1696": [
+    "database_connection_logs_off"
+   ],
+   "tree21/c1701": [
+    "azure_storage_public_blobs"
+   ],
+   "tree03/c1707": [
+    "vault_backups_not_immutable"
+   ],
+   "tree05/c1709": [
+    "recovery_not_enabled"
+   ],
+   "tree07/c1711": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree10/c1714": [
+    "cache_without_identity"
+   ],
+   "tree13/c1717": [
+    "weak_tls_policy"
+   ],
+   "tree18/c1722": [
+    "cache_without_patch_schedule"
+   ],
+   "tree20/c1724": [
+    "azure_database_open_to_internet"
+   ],
+   "tree00/c1728": [
+    "diagnostics_not_sent"
+   ],
+   "tree07/c1735": [
+    "vault_content_never_expires"
+   ],
+   "tree23/c1751": [
+    "diagnostics_not_sent"
+   ],
+   "tree02/c1754": [
+    "log_retention_too_short"
+   ],
+   "tree04/c1756": [
+    "flow_log_disabled",
+    "log_retention_too_short"
+   ],
+   "tree14/c1766": [
+    "stored_data_not_encrypted"
+   ],
+   "tree16/c1768": [
+    "security_alerts_not_sent"
+   ],
+   "tree17/c1769": [
+    "security_alerts_not_sent"
+   ],
+   "tree15/c1791": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree18/c1794": [
+    "encryption_in_transit_disabled"
+   ],
+   "tree19/c1795": [
+    "encryption_in_transit_disabled"
+   ],
+   "tree21/c1797": [
+    "transit_encryption_not_enforced"
+   ],
+   "tree23/c1799": [
+    "weak_tls_policy"
+   ],
+   "tree01/c1801": [
+    "storage_weak_smb_encryption"
+   ],
+   "tree05/c1805": [
+    "storage_shared_keys_allowed"
+   ],
+   "tree02/c1826": [
+    "workspace_outside_managed_network"
+   ],
+   "tree03/c1827": [
+    "workspace_outside_managed_network"
+   ],
+   "tree05/c1829": [
+    "trusted_services_not_admitted"
+   ],
+   "tree12/c1836": [
+    "azure_database_open_to_internet"
+   ],
+   "tree13/c1837": [
+    "azure_database_open_to_internet"
+   ],
+   "tree14/c1838": [
+    "azure_database_open_to_internet"
+   ],
+   "tree15/c1839": [
+    "azure_database_open_to_internet"
+   ],
+   "tree16/c1840": [
+    "azure_database_open_to_internet"
+   ],
+   "tree17/c1841": [
+    "azure_database_open_to_internet"
+   ],
+   "tree17/c1865": [
+    "diagnostics_not_sent"
+   ],
+   "tree18/c1866": [
+    "diagnostics_not_sent"
+   ],
+   "tree19/c1867": [
+    "diagnostics_not_sent"
+   ],
+   "tree20/c1868": [
+    "diagnostics_not_sent"
+   ],
+   "tree21/c1869": [
+    "diagnostics_not_sent"
+   ],
+   "tree00/c1872": [
+    "network_without_ddos_plan"
+   ],
+   "tree01/c1873": [
+    "network_without_ddos_plan"
+   ],
+   "tree05/c1877": [
+    "machine_updates_not_automatic"
+   ],
+   "tree16/c1888": [
+    "settings_refused_together"
+   ],
+   "tree22/c1894": [
+    "machine_disk_not_encrypted_on_host"
+   ],
+   "tree23/c1895": [
+    "machine_disk_not_encrypted_on_host"
+   ],
+   "tree00/c1896": [
+    "machine_disk_not_encrypted_on_host"
+   ],
+   "tree01/c1897": [
+    "machine_disk_not_encrypted_on_host"
+   ],
+   "tree08/c1904": [
+    "machine_without_managed_disk"
+   ],
+   "tree12/c1908": [
+    "machine_without_managed_disk"
+   ],
+   "tree13/c1909": [
+    "machine_without_managed_disk"
+   ],
+   "tree15/c1911": [
+    "gateway_without_firewall"
+   ],
+   "tree19/c1915": [
+    "azure_app_accepts_http",
+    "encryption_in_transit_disabled"
+   ],
+   "tree20/c1916": [
+    "azure_app_accepts_http",
+    "encryption_in_transit_disabled"
+   ],
+   "tree21/c1917": [
+    "azure_app_accepts_http",
+    "encryption_in_transit_disabled"
+   ],
+   "tree13/c1933": [
+    "weak_access_control"
+   ],
+   "tree15/c1935": [
+    "public_iam_member"
+   ],
+   "tree17/c1937": [
+    "public_iam_member"
+   ],
+   "tree21/c1941": [
+    "gcs_versioning_not_enabled"
+   ],
+   "tree23/c1943": [
+    "gke_without_labels"
+   ],
+   "tree01/c1945": [
+    "gke_network_policy_disabled"
+   ],
+   "tree00/c1968": [
+    "gke_release_channel_not_set"
+   ],
+   "tree01/c1969": [
+    "gke_release_channel_not_set"
+   ],
+   "tree05/c1973": [
+    "gke_legacy_abac"
+   ],
+   "tree07/c1975": [
+    "weak_access_control"
+   ],
+   "tree12/c1980": [
+    "firewall_rule_opens_every_port"
+   ],
+   "tree16/c1984": [
+    "weak_tls_policy"
+   ],
+   "tree18/c1986": [
+    "subnet_flow_logs_off"
+   ],
+   "tree20/c1988": [
+    "subnet_private_google_access_off"
+   ],
+   "tree21/c1989": [
+    "subnet_private_google_access_off"
+   ],
+   "tree04/c1996": [
+    "gke_alpha_features"
+   ],
+   "tree06/c1998": [
+    "project_with_default_network"
+   ],
+   "tree08/c2000": [
+    "google_service_account_impersonation"
+   ],
+   "tree10/c2002": [
+    "google_service_account_impersonation"
+   ],
+   "tree12/c2004": [
+    "google_service_account_impersonation"
+   ],
+   "tree14/c2006": [
+    "gcs_object_acls_allowed"
+   ],
+   "tree16/c2008": [
+    "kms_rotation_too_slow"
+   ],
+   "tree18/c2010": [
+    "audit_log_exempts_someone"
+   ],
+   "tree22/c2014": [
+    "public_network_access_allowed"
+   ],
+   "tree02/c2018": [
+    "public_iam_member",
+    "unknown_data_or_provider_argument"
+   ],
+   "tree03/c2019": [
+    "public_iam_member",
+    "unknown_data_or_provider_argument"
+   ],
+   "tree11/c2027": [
+    "gke_dashboard_enabled"
+   ],
+   "tree14/c2030": [
+    "gke_dashboard_enabled"
+   ],
+   "tree15/c2031": [
+    "gke_dashboard_enabled"
+   ],
+   "tree17/c2033": [
+    "weak_access_control"
+   ],
+   "tree17/c2057": [
+    "alarm_tells_nobody"
+   ],
+   "tree18/c2058": [
+    "alarm_tells_nobody"
+   ],
+   "tree06/c2070": [
+    "alarm_tells_nobody"
+   ],
+   "tree07/c2071": [
+    "alarm_tells_nobody"
+   ],
+   "tree02/c2090": [
+    "alarm_tells_nobody"
+   ],
+   "tree03/c2091": [
+    "alarm_tells_nobody"
+   ],
+   "tree04/c2092": [
+    "alarm_tells_nobody"
+   ],
+   "tree10/c2098": [
+    "gke_network_policy_disabled"
+   ],
+   "tree14/c2102": [
+    "personal_account_has_rights"
+   ],
+   "tree16/c2104": [
+    "weak_access_control"
+   ],
+   "tree18/c2106": [
+    "weak_access_control"
+   ],
+   "tree00/c2112": [
+    "cluster_api_open_to_internet",
+    "public_network_access_allowed"
+   ],
+   "tree02/c2114": [
+    "machine_accepts_project_keys"
+   ],
+   "tree04/c2116": [
+    "firewall_rule_opens_every_port",
+    "open_source_ranges"
+   ],
+   "tree08/c2120": [
+    "basic_role_granted"
+   ],
+   "tree09/c2121": [
+    "basic_role_granted"
+   ],
+   "tree10/c2122": [
+    "basic_role_granted"
+   ],
+   "tree11/c2123": [
+    "basic_role_granted"
+   ],
+   "tree23/c2135": [
+    "gke_shielded_nodes_disabled"
+   ],
+   "tree03/c2139": [
+    "recovery_not_enabled"
+   ],
+   "tree05/c2141": [
+    "open_authorized_network"
+   ],
+   "tree07/c2143": [
+    "weak_access_control"
+   ],
+   "tree11/c2147": [
+    "sql_server_flag_unsafe"
+   ],
+   "tree13/c2149": [
+    "sql_server_flag_unsafe"
+   ],
+   "tree19/c2155": [
+    "weak_access_control"
+   ],
+   "tree21/c2157": [
+    "sql_logs_incomplete"
+   ],
+   "tree23/c2159": [
+    "weak_access_control"
+   ],
+   "tree01/c2161": [
+    "sql_server_flag_unsafe"
+   ],
+   "tree05/c2165": [
+    "cloud_sql_ssl_not_required"
+   ],
+   "tree06/c2166": [
+    "cloud_sql_ssl_not_required"
+   ],
+   "tree07/c2167": [
+    "cloud_sql_ssl_not_required"
+   ],
+   "tree15/c2175": [
+    "sql_logs_incomplete"
+   ],
+   "tree17/c2177": [
+    "sql_logs_incomplete"
+   ],
+   "tree19/c2179": [
+    "firewall_rule_opens_every_port",
+    "open_source_ranges"
+   ],
+   "tree21/c2181": [
+    "audit_trail_incomplete"
+   ],
+   "tree02/c2186": [
+    "basic_role_granted",
+    "rights_given_to_one_person"
+   ],
+   "tree06/c2190": [
+    "weak_access_control"
+   ],
+   "tree13/c2197": [
+    "k8s_pod_security_policy_allows_takeover"
+   ],
+   "tree14/c2198": [
+    "k8s_unsafe_sysctl"
+   ],
+   "tree16/c2200": [
+    "k8s_host_namespace"
+   ],
+   "tree18/c2202": [
+    "k8s_privileged_container"
+   ],
+   "tree20/c2204": [
+    "k8s_no_resource_limits"
+   ],
+   "tree22/c2206": [
+    "k8s_pod_security_policy_allows_takeover"
+   ],
+   "tree02/c2210": [
+    "k8s_dangerous_capability"
+   ],
+   "tree04/c2212": [
+    "k8s_no_resource_limits"
+   ],
+   "tree06/c2214": [
+    "k8s_no_resource_requests"
+   ],
+   "tree08/c2216": [
+    "k8s_cron_deadline_not_set"
+   ],
+   "tree10/c2218": [
+    "k8s_token_mounted"
+   ],
+   "tree23/c2231": [
+    "k8s_image_not_pulled_again"
+   ],
+   "tree00/c2232": [
+    "k8s_image_not_pulled_again"
+   ],
+   "tree15/c2247": [
+    "k8s_no_liveness_probe"
+   ],
+   "tree16/c2248": [
+    "k8s_no_liveness_probe"
+   ],
+   "tree18/c2250": [
+    "k8s_no_resource_limits"
+   ],
+   "tree20/c2252": [
+    "k8s_no_resource_requests"
+   ],
+   "tree04/c2260": [
+    "k8s_capabilities_not_dropped"
+   ],
+   "tree08/c2264": [
+    "k8s_capabilities_not_dropped"
+   ],
+   "tree09/c2265": [
+    "k8s_capabilities_not_dropped"
+   ],
+   "tree10/c2266": [
+    "k8s_capabilities_not_dropped"
+   ],
+   "tree12/c2268": [
+    "k8s_host_path_volume"
+   ],
+   "tree15/c2271": [
+    "k8s_rbac_wildcard"
+   ],
+   "tree16/c2272": [
+    "k8s_rbac_wildcard"
+   ],
+   "tree18/c2274": [
+    "k8s_no_security_context"
+   ],
+   "tree20/c2276": [
+    "k8s_privilege_escalation_allowed"
+   ],
+   "tree22/c2278": [
+    "k8s_pod_security_policy_allows_takeover"
+   ],
+   "tree00/c2280": [
+    "k8s_pod_security_policy_allows_takeover"
+   ],
+   "tree02/c2282": [
+    "k8s_pod_security_policy_allows_takeover"
+   ],
+   "tree04/c2284": [
+    "k8s_pod_security_policy_allows_takeover"
+   ],
+   "tree08/c2288": [
+    "weak_access_control"
+   ],
+   "tree10/c2290": [
+    "k8s_no_readiness_probe"
+   ],
+   "tree14/c2294": [
+    "k8s_writable_root_filesystem"
+   ],
+   "tree16/c2296": [
+    "k8s_pod_security_policy_allows_takeover"
+   ],
+   "tree22/c2302": [
+    "k8s_rbac_wildcard",
+    "weak_access_control"
+   ],
+   "tree00/c2304": [
+    "k8s_default_service_account"
+   ],
+   "tree04/c2308": [
+    "k8s_token_mounted"
+   ],
+   "tree06/c2310": [
+    "k8s_node_port"
+   ],
+   "tree12/c2316": [
+    "k8s_host_namespace"
+   ],
+   "tree14/c2318": [
+    "k8s_host_namespace"
+   ],
+   "tree02/c2330": [
+    "k8s_default_namespace"
+   ],
+   "tree04/c2332": [
+    "k8s_host_directory_writable"
+   ],
+   "tree05/c2333": [
+    "k8s_host_directory_writable"
+   ],
+   "tree11/c2339": [
+    "k8s_host_path_volume"
+   ]
+  }
+ },
+ "trivy": {
+  "version": "0.76.2",
+  "caught": {
+   "tree16/c0016": [
+    "AWS-0054"
+   ],
+   "tree22/c0022": [
+    "AWS-0052"
+   ],
+   "tree23/c0023": [
+    "AWS-0052"
+   ],
+   "tree00/c0024": [
+    "AWS-0052"
+   ],
+   "tree14/c0038": [
+    "AWS-0001"
+   ],
+   "tree23/c0047": [
+    "AWS-0001"
+   ],
+   "tree08/c0056": [
+    "AWS-0002"
+   ],
+   "tree03/c0075": [
+    "AWS-0005"
+   ],
+   "tree04/c0076": [
+    "AWS-0005"
+   ],
+   "tree13/c0085": [
+    "AWS-0006"
+   ],
+   "tree15/c0087": [
+    "AWS-0006",
+    "AWS-0007"
+   ],
+   "tree18/c0162": [
+    "AWS-0010"
+   ],
+   "tree20/c0164": [
+    "AWS-0012"
+   ],
+   "tree03/c0171": [
+    "AWS-0011"
+   ],
+   "tree05/c0173": [
+    "AWS-0016"
+   ],
+   "tree07/c0175": [
+    "AWS-0015"
+   ],
+   "tree10/c0178": [
+    "AWS-0092",
+    "AWS-0161"
+   ],
+   "tree16/c0184": [
+    "AWS-0089",
+    "AWS-0163"
+   ],
+   "tree18/c0186": [
+    "AWS-0089",
+    "AWS-0163"
+   ],
+   "tree22/c0190": [
+    "AWS-0014"
+   ],
+   "tree23/c0191": [
+    "AWS-0014"
+   ],
+   "tree02/c0194": [
+    "AWS-0162"
+   ],
+   "tree04/c0220": [
+    "AWS-0017"
+   ],
+   "tree00/c0288": [
+    "AWS-0019"
+   ],
+   "tree09/c0297": [
+    "AWS-0023"
+   ],
+   "tree23/c0311": [
+    "AWS-0104",
+    "AWS-0107"
+   ],
+   "tree02/c0314": [
+    "AWS-0101"
+   ],
+   "tree07/c0319": [
+    "AWS-0021"
+   ],
+   "tree09/c0321": [
+    "AWS-0021",
+    "AWS-0022"
+   ],
+   "tree11/c0323": [
+    "AWS-0020"
+   ],
+   "tree12/c0324": [
+    "AWS-0020"
+   ],
+   "tree18/c0330": [
+    "AWS-0024"
+   ],
+   "tree19/c0331": [
+    "AWS-0024"
+   ],
+   "tree01/c0337": [
+    "AWS-0026"
+   ],
+   "tree02/c0338": [
+    "AWS-0026"
+   ],
+   "tree04/c0340": [
+    "AWS-0026"
+   ],
+   "tree05/c0341": [
+    "AWS-0026"
+   ],
+   "tree03/c0387": [
+    "AWS-0031"
+   ],
+   "tree07/c0391": [
+    "AWS-0033"
+   ],
+   "tree12/c0396": [
+    "AWS-0034"
+   ],
+   "tree04/c0412": [
+    "AWS-0037"
+   ],
+   "tree07/c0415": [
+    "AWS-0035"
+   ],
+   "tree08/c0416": [
+    "AWS-0035"
+   ],
+   "tree10/c0418": [
+    "AWS-0035"
+   ],
+   "tree11/c0419": [
+    "AWS-0035"
+   ],
+   "tree13/c0421": [
+    "AWS-0035"
+   ],
+   "tree19/c0427": [
+    "AWS-0039"
+   ],
+   "tree20/c0428": [
+    "AWS-0039"
+   ],
+   "tree22/c0430": [
+    "AWS-0040",
+    "AWS-0041"
+   ],
+   "tree02/c0434": [
+    "AWS-0038"
+   ],
+   "tree08/c0440": [
+    "AWS-0050"
+   ],
+   "tree10/c0442": [
+    "AWS-0045"
+   ],
+   "tree11/c0443": [
+    "AWS-0045"
+   ],
+   "tree13/c0445": [
+    "AWS-0051"
+   ],
+   "tree14/c0446": [
+    "AWS-0051"
+   ],
+   "tree00/c0456": [
+    "AWS-0043"
+   ],
+   "tree01/c0457": [
+    "AWS-0043"
+   ],
+   "tree10/c0466": [
+    "AWS-0048"
+   ],
+   "tree12/c0468": [
+    "AWS-0046"
+   ],
+   "tree04/c0556": [
+    "aws-access-key-id"
+   ],
+   "tree21/c0573": [
+    "AWS-0176"
+   ],
+   "tree22/c0574": [
+    "AWS-0176"
+   ],
+   "tree12/c0612": [
+    "AWS-0063"
+   ],
+   "tree16/c0616": [
+    "AWS-0143"
+   ],
+   "tree03/c0675": [
+    "AWS-0028",
+    "AWS-0130"
+   ],
+   "tree05/c0677": [
+    "AWS-0028",
+    "AWS-0130"
+   ],
+   "tree06/c0678": [
+    "AWS-0028",
+    "AWS-0130"
+   ],
+   "tree07/c0679": [
+    "AWS-0028",
+    "AWS-0130"
+   ],
+   "tree08/c0680": [
+    "AWS-0028",
+    "AWS-0130"
+   ],
+   "tree09/c0681": [
+    "AWS-0130"
+   ],
+   "tree10/c0682": [
+    "AWS-0130"
+   ],
+   "tree18/c0690": [
+    "AWS-0064"
+   ],
+   "tree12/c0708": [
+    "AWS-0066"
+   ],
+   "tree05/c0725": [
+    "AWS-0062"
+   ],
+   "tree07/c0727": [
+    "AWS-0038"
+   ],
+   "tree09/c0729": [
+    "AWS-0072"
+   ],
+   "tree11/c0731": [
+    "AWS-0070",
+    "AWS-0071"
+   ],
+   "tree16/c0736": [
+    "AWS-0179"
+   ],
+   "tree18/c0738": [
+    "AWS-0074"
+   ],
+   "tree00/c0744": [
+    "AWS-0076"
+   ],
+   "tree02/c0746": [
+    "AWS-0075"
+   ],
+   "tree03/c0747": [
+    "AWS-0075"
+   ],
+   "tree04/c0748": [
+    "AWS-0075"
+   ],
+   "tree05/c0749": [
+    "AWS-0075"
+   ],
+   "tree20/c0764": [
+    "AWS-0105"
+   ],
+   "tree00/c0768": [
+    "AWS-0105"
+   ],
+   "tree01/c0769": [
+    "AWS-0105"
+   ],
+   "tree18/c0786": [
+    "AWS-0105"
+   ],
+   "tree22/c0790": [
+    "AWS-0105"
+   ],
+   "tree23/c0791": [
+    "AWS-0105"
+   ],
+   "tree06/c0822": [
+    "AWS-0077"
+   ],
+   "tree12/c0828": [
+    "AWS-0180"
+   ],
+   "tree04/c0844": [
+    "AWS-0077"
+   ],
+   "tree06/c0846": [
+    "AWS-0077"
+   ],
+   "tree22/c0862": [
+    "AWS-0127"
+   ],
+   "tree20/c0932": [
+    "AWS-0092"
+   ],
+   "tree21/c0933": [
+    "AWS-0092"
+   ],
+   "tree00/c0936": [
+    "AWS-0092"
+   ],
+   "tree01/c0937": [
+    "AWS-0092"
+   ],
+   "tree05/c0941": [
+    "AWS-0092"
+   ],
+   "tree07/c0943": [
+    "AWS-0092"
+   ],
+   "tree23/c1079": [
+    "AWS-0090"
+   ],
+   "tree00/c1080": [
+    "AWS-0090"
+   ],
+   "tree05/c1085": [
+    "AWS-0090"
+   ],
+   "tree06/c1086": [
+    "AWS-0090"
+   ],
+   "tree20/c1100": [
+    "AWS-0098"
+   ],
+   "tree23/c1103": [
+    "AWS-0098"
+   ],
+   "tree02/c1106": [
+    "AWS-0013"
+   ],
+   "tree08/c1112": [
+    "AWS-0124"
+   ],
+   "tree09/c1113": [
+    "AWS-0124"
+   ],
+   "tree10/c1114": [
+    "AWS-0124"
+   ],
+   "tree23/c1127": [
+    "AWS-0099"
+   ],
+   "tree07/c1183": [
+    "AWS-0136"
+   ],
+   "tree01/c1201": [
+    "AWS-0095"
+   ],
+   "tree02/c1202": [
+    "AWS-0095"
+   ],
+   "tree08/c1232": [
+    "AWS-0096"
+   ],
+   "tree09/c1233": [
+    "AWS-0096"
+   ],
+   "tree14/c1238": [
+    "AWS-0096"
+   ],
+   "tree08/c1280": [
+    "AWS-0030"
+   ],
+   "tree13/c1333": [
+    "AWS-0178"
+   ],
+   "tree03/c1347": [
+    "AWS-0164"
+   ],
+   "tree11/c1355": [
+    "AWS-0109"
+   ],
+   "tree12/c1356": [
+    "AWS-0109"
+   ],
+   "tree13/c1357": [
+    "AWS-0109"
+   ],
+   "tree14/c1358": [
+    "AWS-0109"
+   ],
+   "tree19/c1411": [
+    "AZU-0067"
+   ],
+   "tree21/c1413": [
+    "AZU-0043"
+   ],
+   "tree23/c1415": [
+    "AZU-0041",
+    "AZU-0065"
+   ],
+   "tree00/c1416": [
+    "AZU-0041",
+    "AZU-0065"
+   ],
+   "tree02/c1418": [
+    "AZU-0042"
+   ],
+   "tree05/c1421": [
+    "AZU-0066"
+   ],
+   "tree06/c1422": [
+    "AZU-0066"
+   ],
+   "tree07/c1423": [
+    "AZU-0066"
+   ],
+   "tree08/c1424": [
+    "AZU-0066"
+   ],
+   "tree18/c1458": [
+    "AZU-0071"
+   ],
+   "tree19/c1459": [
+    "AZU-0071"
+   ],
+   "tree20/c1460": [
+    "AZU-0071"
+   ],
+   "tree00/c1464": [
+    "AZU-0005"
+   ],
+   "tree01/c1465": [
+    "AZU-0005"
+   ],
+   "tree02/c1466": [
+    "AZU-0005"
+   ],
+   "tree03/c1467": [
+    "AZU-0005"
+   ],
+   "tree04/c1468": [
+    "AZU-0005"
+   ],
+   "tree05/c1469": [
+    "AZU-0005"
+   ],
+   "tree06/c1470": [
+    "AZU-0005"
+   ],
+   "tree07/c1471": [
+    "AZU-0005"
+   ],
+   "tree08/c1472": [
+    "AZU-0005"
+   ],
+   "tree10/c1474": [
+    "AZU-0002"
+   ],
+   "tree02/c1490": [
+    "AZU-0069"
+   ],
+   "tree04/c1492": [
+    "AZU-0069"
+   ],
+   "tree09/c1497": [
+    "AZU-0070"
+   ],
+   "tree11/c1499": [
+    "AZU-0070"
+   ],
+   "tree10/c1522": [
+    "AZU-0039"
+   ],
+   "tree11/c1523": [
+    "AZU-0039"
+   ],
+   "tree08/c1568": [
+    "AZU-0012"
+   ],
+   "tree09/c1569": [
+    "AZU-0012"
+   ],
+   "tree10/c1570": [
+    "AZU-0012"
+   ],
+   "tree11/c1571": [
+    "AZU-0012"
+   ],
+   "tree18/c1578": [
+    "AZU-0044"
+   ],
+   "tree20/c1580": [
+    "AZU-0038"
+   ],
+   "tree20/c1628": [
+    "AZU-0014"
+   ],
+   "tree22/c1630": [
+    "AZU-0016"
+   ],
+   "tree23/c1631": [
+    "AZU-0016"
+   ],
+   "tree01/c1633": [
+    "AZU-0015"
+   ],
+   "tree14/c1646": [
+    "AZU-0022"
+   ],
+   "tree15/c1647": [
+    "AZU-0022"
+   ],
+   "tree21/c1653": [
+    "AZU-0026"
+   ],
+   "tree23/c1655": [
+    "AZU-0027"
+   ],
+   "tree00/c1656": [
+    "AZU-0027"
+   ],
+   "tree08/c1664": [
+    "AZU-0022"
+   ],
+   "tree09/c1665": [
+    "AZU-0022"
+   ],
+   "tree11/c1667": [
+    "AZU-0022"
+   ],
+   "tree12/c1668": [
+    "AZU-0022"
+   ],
+   "tree14/c1670": [
+    "AZU-0020"
+   ],
+   "tree17/c1673": [
+    "AZU-0075"
+   ],
+   "tree19/c1675": [
+    "AZU-0076"
+   ],
+   "tree21/c1677": [
+    "AZU-0073"
+   ],
+   "tree08/c1688": [
+    "AZU-0026"
+   ],
+   "tree04/c1732": [
+    "AZU-0052"
+   ],
+   "tree05/c1733": [
+    "AZU-0052"
+   ],
+   "tree07/c1735": [
+    "AZU-0017"
+   ],
+   "tree09/c1737": [
+    "AZU-0045"
+   ],
+   "tree11/c1739": [
+    "AZU-0062"
+   ],
+   "tree15/c1743": [
+    "AZU-0074"
+   ],
+   "tree04/c1756": [
+    "AZU-0049"
+   ],
+   "tree06/c1758": [
+    "AZU-0025"
+   ],
+   "tree08/c1760": [
+    "AZU-0025"
+   ],
+   "tree19/c1771": [
+    "AZU-0027"
+   ],
+   "tree15/c1791": [
+    "AZU-0020"
+   ],
+   "tree18/c1794": [
+    "AZU-0008",
+    "AZU-0059"
+   ],
+   "tree19/c1795": [
+    "AZU-0008",
+    "AZU-0059"
+   ],
+   "tree23/c1799": [
+    "AZU-0011",
+    "AZU-0059"
+   ],
+   "tree19/c1819": [
+    "AZU-0007"
+   ],
+   "tree02/c1826": [
+    "AZU-0034"
+   ],
+   "tree03/c1827": [
+    "AZU-0034"
+   ],
+   "tree05/c1829": [
+    "AZU-0010"
+   ],
+   "tree13/c1837": [
+    "AZU-0029"
+   ],
+   "tree14/c1838": [
+    "AZU-0029"
+   ],
+   "tree15/c1839": [
+    "AZU-0029"
+   ],
+   "tree16/c1840": [
+    "AZU-0029"
+   ],
+   "tree17/c1841": [
+    "AZU-0029"
+   ],
+   "tree19/c1915": [
+    "AZU-0072"
+   ],
+   "tree20/c1916": [
+    "AZU-0072"
+   ],
+   "tree21/c1917": [
+    "AZU-0072"
+   ],
+   "tree23/c1919": [
+    "GCP-0046"
+   ],
+   "tree13/c1933": [
+    "GCP-0013"
+   ],
+   "tree01/c1945": [
+    "GCP-0056"
+   ],
+   "tree05/c1973": [
+    "GCP-0062"
+   ],
+   "tree12/c1980": [
+    "GCP-0071"
+   ],
+   "tree16/c1984": [
+    "GCP-0039"
+   ],
+   "tree18/c1986": [
+    "GCP-0029",
+    "GCP-0076"
+   ],
+   "tree20/c1988": [
+    "GCP-0075"
+   ],
+   "tree21/c1989": [
+    "GCP-0075"
+   ],
+   "tree06/c1998": [
+    "GCP-0010"
+   ],
+   "tree08/c2000": [
+    "GCP-0011"
+   ],
+   "tree10/c2002": [
+    "GCP-0007"
+   ],
+   "tree12/c2004": [
+    "GCP-0011"
+   ],
+   "tree14/c2006": [
+    "GCP-0002"
+   ],
+   "tree20/c2012": [
+    "GCP-0049"
+   ],
+   "tree22/c2014": [
+    "GCP-0043"
+   ],
+   "tree17/c2033": [
+    "GCP-0064"
+   ],
+   "tree10/c2098": [
+    "GCP-0056"
+   ],
+   "tree14/c2102": [
+    "GCP-0069"
+   ],
+   "tree16/c2104": [
+    "GCP-0042"
+   ],
+   "tree18/c2106": [
+    "GCP-0036"
+   ],
+   "tree00/c2112": [
+    "GCP-0059"
+   ],
+   "tree02/c2114": [
+    "GCP-0030"
+   ],
+   "tree04/c2116": [
+    "GCP-0071"
+   ],
+   "tree09/c2121": [
+    "GCP-0007"
+   ],
+   "tree23/c2135": [
+    "GCP-0055"
+   ],
+   "tree03/c2139": [
+    "GCP-0024"
+   ],
+   "tree19/c2155": [
+    "GCP-0026"
+   ],
+   "tree21/c2157": [
+    "GCP-0021"
+   ],
+   "tree05/c2165": [
+    "GCP-0015"
+   ],
+   "tree06/c2166": [
+    "GCP-0015"
+   ],
+   "tree07/c2167": [
+    "GCP-0015"
+   ],
+   "tree15/c2175": [
+    "GCP-0016"
+   ],
+   "tree17/c2177": [
+    "GCP-0022"
+   ],
+   "tree19/c2179": [
+    "GCP-0071"
+   ],
+   "tree21/c2181": [
+    "GCP-0060"
+   ],
+   "tree23/c2183": [
+    "GCP-0052"
+   ],
+   "tree02/c2186": [
+    "GCP-0003"
+   ],
+   "tree04/c2188": [
+    "GCP-0044"
+   ],
+   "tree06/c2190": [
+    "GCP-0032"
+   ]
+  }
+ },
+ "checkov": {
+  "version": "3.4.11",
+  "caught": {
+   "tree03/c0003": [
+    "CKV_AWS_150"
+   ],
+   "tree04/c0004": [
+    "CKV_AWS_150"
+   ],
+   "tree05/c0005": [
+    "CKV_AWS_150"
+   ],
+   "tree06/c0006": [
+    "CKV_AWS_150"
+   ],
+   "tree11/c0011": [
+    "CKV2_AWS_28"
+   ],
+   "tree12/c0012": [
+    "CKV2_AWS_28"
+   ],
+   "tree22/c0022": [
+    "CKV_AWS_131"
+   ],
+   "tree23/c0023": [
+    "CKV_AWS_131"
+   ],
+   "tree00/c0024": [
+    "CKV_AWS_131"
+   ],
+   "tree06/c0030": [
+    "CKV_AWS_89"
+   ],
+   "tree14/c0038": [
+    "CKV2_AWS_4",
+    "CKV_AWS_76"
+   ],
+   "tree15/c0039": [
+    "CKV2_AWS_4"
+   ],
+   "tree16/c0040": [
+    "CKV2_AWS_4"
+   ],
+   "tree17/c0041": [
+    "CKV2_AWS_4"
+   ],
+   "tree18/c0042": [
+    "CKV2_AWS_4"
+   ],
+   "tree19/c0043": [
+    "CKV2_AWS_4"
+   ],
+   "tree20/c0044": [
+    "CKV2_AWS_4"
+   ],
+   "tree23/c0047": [
+    "CKV_AWS_76"
+   ],
+   "tree06/c0054": [
+    "CKV_AWS_59"
+   ],
+   "tree08/c0056": [
+    "CKV_AWS_308"
+   ],
+   "tree23/c0071": [
+    "CKV_AWS_59"
+   ],
+   "tree03/c0075": [
+    "CKV_AWS_206"
+   ],
+   "tree04/c0076": [
+    "CKV_AWS_206"
+   ],
+   "tree06/c0078": [
+    "CKV2_AWS_51"
+   ],
+   "tree11/c0083": [
+    "CKV_AWS_73"
+   ],
+   "tree13/c0085": [
+    "CKV_AWS_77"
+   ],
+   "tree15/c0087": [
+    "CKV_AWS_159"
+   ],
+   "tree17/c0089": [
+    "CKV_AWS_96"
+   ],
+   "tree18/c0090": [
+    "CKV_AWS_96"
+   ],
+   "tree10/c0106": [
+    "CKV_AWS_226"
+   ],
+   "tree16/c0112": [
+    "CKV_AWS_153"
+   ],
+   "tree12/c0132": [
+    "CKV_AWS_210"
+   ],
+   "tree10/c0154": [
+    "CKV_AWS_216"
+   ],
+   "tree18/c0162": [
+    "CKV_AWS_86"
+   ],
+   "tree20/c0164": [
+    "CKV_AWS_34"
+   ],
+   "tree22/c0166": [
+    "CKV_AWS_174"
+   ],
+   "tree23/c0167": [
+    "CKV_AWS_174"
+   ],
+   "tree00/c0168": [
+    "CKV_AWS_174"
+   ],
+   "tree01/c0169": [
+    "CKV_AWS_174"
+   ],
+   "tree03/c0171": [
+    "CKV_AWS_68"
+   ],
+   "tree05/c0173": [
+    "CKV_AWS_36"
+   ],
+   "tree07/c0175": [
+    "CKV_AWS_35"
+   ],
+   "tree10/c0178": [
+    "CKV_AWS_20"
+   ],
+   "tree20/c0188": [
+    "CKV_AWS_251"
+   ],
+   "tree22/c0190": [
+    "CKV_AWS_67"
+   ],
+   "tree23/c0191": [
+    "CKV_AWS_67"
+   ],
+   "tree02/c0194": [
+    "CKV2_AWS_10"
+   ],
+   "tree04/c0196": [
+    "CKV_AWS_252"
+   ],
+   "tree04/c0220": [
+    "CKV_AWS_158"
+   ],
+   "tree06/c0222": [
+    "CKV2_AWS_39"
+   ],
+   "tree06/c0270": [
+    "CKV_AWS_66"
+   ],
+   "tree08/c0272": [
+    "CKV_AWS_227"
+   ],
+   "tree14/c0278": [
+    "CKV_AWS_7"
+   ],
+   "tree15/c0279": [
+    "CKV_AWS_7"
+   ],
+   "tree16/c0280": [
+    "CKV_AWS_7"
+   ],
+   "tree17/c0281": [
+    "CKV_AWS_7"
+   ],
+   "tree00/c0288": [
+    "CKV_AWS_121"
+   ],
+   "tree09/c0297": [
+    "CKV_AWS_47"
+   ],
+   "tree02/c0314": [
+    "CKV_AWS_148"
+   ],
+   "tree07/c0319": [
+    "CKV_AWS_74"
+   ],
+   "tree09/c0321": [
+    "CKV_AWS_182",
+    "CKV_AWS_74"
+   ],
+   "tree11/c0323": [
+    "CKV_AWS_85"
+   ],
+   "tree12/c0324": [
+    "CKV_AWS_85"
+   ],
+   "tree18/c0330": [
+    "CKV_AWS_28"
+   ],
+   "tree19/c0331": [
+    "CKV_AWS_28"
+   ],
+   "tree23/c0335": [
+    "CKV_AWS_106"
+   ],
+   "tree01/c0337": [
+    "CKV_AWS_3"
+   ],
+   "tree02/c0338": [
+    "CKV_AWS_3"
+   ],
+   "tree04/c0340": [
+    "CKV_AWS_3"
+   ],
+   "tree05/c0341": [
+    "CKV_AWS_3"
+   ],
+   "tree09/c0345": [
+    "CKV_AWS_88"
+   ],
+   "tree14/c0350": [
+    "CKV_AWS_126"
+   ],
+   "tree15/c0351": [
+    "CKV_AWS_126"
+   ],
+   "tree22/c0358": [
+    "CKV2_AWS_41"
+   ],
+   "tree02/c0362": [
+    "CKV2_AWS_41"
+   ],
+   "tree03/c0363": [
+    "CKV2_AWS_41"
+   ],
+   "tree04/c0364": [
+    "CKV2_AWS_41"
+   ],
+   "tree05/c0365": [
+    "CKV2_AWS_41"
+   ],
+   "tree06/c0366": [
+    "CKV2_AWS_41"
+   ],
+   "tree07/c0367": [
+    "CKV2_AWS_41"
+   ],
+   "tree08/c0368": [
+    "CKV2_AWS_41"
+   ],
+   "tree09/c0369": [
+    "CKV2_AWS_41"
+   ],
+   "tree03/c0387": [
+    "CKV_AWS_51"
+   ],
+   "tree05/c0389": [
+    "CKV_AWS_32"
+   ],
+   "tree07/c0391": [
+    "CKV_AWS_136"
+   ],
+   "tree12/c0396": [
+    "CKV_AWS_65"
+   ],
+   "tree23/c0407": [
+    "CKV_AWS_333"
+   ],
+   "tree04/c0412": [
+    "CKV_AWS_42"
+   ],
+   "tree07/c0415": [
+    "CKV_AWS_97"
+   ],
+   "tree08/c0416": [
+    "CKV_AWS_97"
+   ],
+   "tree10/c0418": [
+    "CKV_AWS_97"
+   ],
+   "tree11/c0419": [
+    "CKV_AWS_97"
+   ],
+   "tree17/c0425": [
+    "CKV_AWS_184"
+   ],
+   "tree19/c0427": [
+    "CKV_AWS_58"
+   ],
+   "tree20/c0428": [
+    "CKV_AWS_58"
+   ],
+   "tree22/c0430": [
+    "CKV_AWS_38",
+    "CKV_AWS_39"
+   ],
+   "tree00/c0432": [
+    "CKV_AWS_38"
+   ],
+   "tree02/c0434": [
+    "CKV_AWS_37"
+   ],
+   "tree08/c0440": [
+    "CKV_AWS_134"
+   ],
+   "tree10/c0442": [
+    "CKV_AWS_29"
+   ],
+   "tree11/c0443": [
+    "CKV_AWS_29"
+   ],
+   "tree13/c0445": [
+    "CKV_AWS_30"
+   ],
+   "tree14/c0446": [
+    "CKV_AWS_30"
+   ],
+   "tree22/c0454": [
+    "CKV_AWS_323"
+   ],
+   "tree05/c0461": [
+    "CKV_AWS_247"
+   ],
+   "tree07/c0463": [
+    "CKV_AWS_84"
+   ],
+   "tree08/c0464": [
+    "CKV_AWS_84"
+   ],
+   "tree10/c0466": [
+    "CKV_AWS_5"
+   ],
+   "tree12/c0468": [
+    "CKV_AWS_83"
+   ],
+   "tree22/c0478": [
+    "CKV_AWS_92"
+   ],
+   "tree23/c0479": [
+    "CKV_AWS_92"
+   ],
+   "tree08/c0488": [
+    "CKV_AWS_91"
+   ],
+   "tree09/c0489": [
+    "CKV_AWS_91"
+   ],
+   "tree10/c0490": [
+    "CKV_AWS_91"
+   ],
+   "tree11/c0491": [
+    "CKV_AWS_91"
+   ],
+   "tree12/c0492": [
+    "CKV_AWS_91"
+   ],
+   "tree13/c0493": [
+    "CKV_AWS_91"
+   ],
+   "tree17/c0497": [
+    "CKV_AWS_75"
+   ],
+   "tree18/c0498": [
+    "CKV_AWS_75"
+   ],
+   "tree19/c0499": [
+    "CKV_AWS_75"
+   ],
+   "tree21/c0501": [
+    "CKV_AWS_94"
+   ],
+   "tree22/c0502": [
+    "CKV_AWS_94"
+   ],
+   "tree23/c0503": [
+    "CKV_AWS_94"
+   ],
+   "tree00/c0504": [
+    "CKV_AWS_94"
+   ],
+   "tree02/c0506": [
+    "CKV_AWS_99"
+   ],
+   "tree03/c0507": [
+    "CKV_AWS_99"
+   ],
+   "tree04/c0508": [
+    "CKV_AWS_99"
+   ],
+   "tree06/c0510": [
+    "CKV_AWS_283"
+   ],
+   "tree08/c0512": [
+    "CKV_AWS_286",
+    "CKV_AWS_290"
+   ],
+   "tree10/c0514": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree12/c0516": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree14/c0518": [
+    "CKV_AWS_289"
+   ],
+   "tree16/c0520": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree18/c0522": [
+    "CKV_AWS_286",
+    "CKV_AWS_287",
+    "CKV_AWS_289"
+   ],
+   "tree20/c0524": [
+    "CKV_AWS_286",
+    "CKV_AWS_287",
+    "CKV_AWS_289"
+   ],
+   "tree22/c0526": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree00/c0528": [
+    "CKV_AWS_290"
+   ],
+   "tree02/c0530": [
+    "CKV_AWS_290"
+   ],
+   "tree06/c0534": [
+    "CKV_AWS_290"
+   ],
+   "tree08/c0536": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree10/c0538": [
+    "CKV_AWS_289"
+   ],
+   "tree12/c0540": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree14/c0542": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree16/c0544": [
+    "CKV_AWS_289"
+   ],
+   "tree18/c0546": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree20/c0548": [
+    "CKV_AWS_286",
+    "CKV_AWS_290"
+   ],
+   "tree22/c0550": [
+    "CKV_AWS_238"
+   ],
+   "tree02/c0554": [
+    "CKV_AWS_46"
+   ],
+   "tree04/c0556": [
+    "CKV_AWS_45",
+    "CKV_SECRET_2"
+   ],
+   "tree21/c0573": [
+    "CKV_AWS_161"
+   ],
+   "tree22/c0574": [
+    "CKV_AWS_161"
+   ],
+   "tree09/c0609": [
+    "CKV2_AWS_14",
+    "CKV2_AWS_21"
+   ],
+   "tree10/c0610": [
+    "CKV2_AWS_14",
+    "CKV2_AWS_21"
+   ],
+   "tree12/c0612": [
+    "CKV_AWS_10"
+   ],
+   "tree14/c0614": [
+    "CKV_AWS_40"
+   ],
+   "tree15/c0615": [
+    "CKV_AWS_40"
+   ],
+   "tree16/c0616": [
+    "CKV_AWS_40"
+   ],
+   "tree22/c0622": [
+    "CKV_AWS_1",
+    "CKV_AWS_108",
+    "CKV_AWS_109",
+    "CKV_AWS_110",
+    "CKV_AWS_111",
+    "CKV_AWS_286",
+    "CKV_AWS_288",
+    "CKV_AWS_289",
+    "CKV_AWS_290",
+    "CKV_AWS_355",
+    "CKV_AWS_356",
+    "CKV_AWS_62"
+   ],
+   "tree23/c0623": [
+    "CKV_AWS_1"
+   ],
+   "tree00/c0624": [
+    "CKV_AWS_109",
+    "CKV_AWS_110",
+    "CKV_AWS_286",
+    "CKV_AWS_289",
+    "CKV_AWS_355",
+    "CKV_AWS_356"
+   ],
+   "tree01/c0625": [
+    "CKV_AWS_286",
+    "CKV_AWS_288",
+    "CKV_AWS_289",
+    "CKV_AWS_290",
+    "CKV_AWS_355",
+    "CKV_AWS_62"
+   ],
+   "tree02/c0626": [
+    "CKV_AWS_286",
+    "CKV_AWS_288",
+    "CKV_AWS_289",
+    "CKV_AWS_290",
+    "CKV_AWS_355",
+    "CKV_AWS_62"
+   ],
+   "tree03/c0627": [
+    "CKV_AWS_286",
+    "CKV_AWS_288",
+    "CKV_AWS_289",
+    "CKV_AWS_290",
+    "CKV_AWS_355",
+    "CKV_AWS_62"
+   ],
+   "tree17/c0641": [
+    "CKV_AWS_288",
+    "CKV_AWS_290",
+    "CKV_AWS_355"
+   ],
+   "tree18/c0642": [
+    "CKV2_AWS_40",
+    "CKV_AWS_286",
+    "CKV_AWS_287",
+    "CKV_AWS_288",
+    "CKV_AWS_289",
+    "CKV_AWS_290",
+    "CKV_AWS_355",
+    "CKV_AWS_62",
+    "CKV_AWS_63"
+   ],
+   "tree19/c0643": [
+    "CKV2_AWS_40",
+    "CKV_AWS_286",
+    "CKV_AWS_287",
+    "CKV_AWS_288",
+    "CKV_AWS_289",
+    "CKV_AWS_290",
+    "CKV_AWS_355",
+    "CKV_AWS_62",
+    "CKV_AWS_63"
+   ],
+   "tree20/c0644": [
+    "CKV_AWS_288",
+    "CKV_AWS_355"
+   ],
+   "tree21/c0645": [
+    "CKV_AWS_288",
+    "CKV_AWS_355"
+   ],
+   "tree22/c0646": [
+    "CKV2_AWS_40",
+    "CKV_AWS_1",
+    "CKV_AWS_107",
+    "CKV_AWS_108",
+    "CKV_AWS_109",
+    "CKV_AWS_110",
+    "CKV_AWS_111",
+    "CKV_AWS_356",
+    "CKV_AWS_49"
+   ],
+   "tree01/c0649": [
+    "CKV_AWS_60"
+   ],
+   "tree06/c0654": [
+    "CKV_AWS_286",
+    "CKV_AWS_288",
+    "CKV_AWS_289",
+    "CKV_AWS_290",
+    "CKV_AWS_355",
+    "CKV_AWS_62"
+   ],
+   "tree07/c0655": [
+    "CKV_AWS_286",
+    "CKV_AWS_288",
+    "CKV_AWS_289",
+    "CKV_AWS_290",
+    "CKV_AWS_355",
+    "CKV_AWS_62"
+   ],
+   "tree12/c0660": [
+    "CKV_AWS_289",
+    "CKV_AWS_355"
+   ],
+   "tree20/c0668": [
+    "CKV2_AWS_22"
+   ],
+   "tree03/c0675": [
+    "CKV_AWS_79"
+   ],
+   "tree05/c0677": [
+    "CKV_AWS_79"
+   ],
+   "tree06/c0678": [
+    "CKV_AWS_79"
+   ],
+   "tree07/c0679": [
+    "CKV_AWS_79"
+   ],
+   "tree08/c0680": [
+    "CKV_AWS_79"
+   ],
+   "tree18/c0690": [
+    "CKV_AWS_185",
+    "CKV_AWS_43"
+   ],
+   "tree20/c0692": [
+    "CKV_AWS_240"
+   ],
+   "tree22/c0694": [
+    "CKV_AWS_33"
+   ],
+   "tree23/c0695": [
+    "CKV_AWS_33"
+   ],
+   "tree07/c0703": [
+    "CKV_AWS_116"
+   ],
+   "tree08/c0704": [
+    "CKV_AWS_116"
+   ],
+   "tree12/c0708": [
+    "CKV_AWS_50"
+   ],
+   "tree20/c0716": [
+    "CKV2_AWS_40",
+    "CKV_AWS_287",
+    "CKV_AWS_63"
+   ],
+   "tree01/c0721": [
+    "CKV_AWS_301"
+   ],
+   "tree05/c0725": [
+    "CKV_AWS_9"
+   ],
+   "tree07/c0727": [
+    "CKV_AWS_37"
+   ],
+   "tree09/c0729": [
+    "CKV_AWS_69"
+   ],
+   "tree11/c0731": [
+    "CKV_AWS_197",
+    "CKV_AWS_48"
+   ],
+   "tree14/c0734": [
+    "CKV_AWS_291"
+   ],
+   "tree16/c0736": [
+    "CKV_AWS_81"
+   ],
+   "tree18/c0738": [
+    "CKV_AWS_80"
+   ],
+   "tree20/c0740": [
+    "CKV_AWS_102"
+   ],
+   "tree22/c0742": [
+    "CKV_AWS_359"
+   ],
+   "tree00/c0744": [
+    "CKV_AWS_44"
+   ],
+   "tree02/c0746": [
+    "CKV_AWS_101"
+   ],
+   "tree03/c0747": [
+    "CKV_AWS_101"
+   ],
+   "tree04/c0748": [
+    "CKV_AWS_101"
+   ],
+   "tree05/c0749": [
+    "CKV_AWS_101"
+   ],
+   "tree20/c0764": [
+    "CKV_AWS_231"
+   ],
+   "tree21/c0765": [
+    "CKV_AWS_231"
+   ],
+   "tree22/c0766": [
+    "CKV_AWS_231"
+   ],
+   "tree23/c0767": [
+    "CKV_AWS_231"
+   ],
+   "tree00/c0768": [
+    "CKV_AWS_231"
+   ],
+   "tree01/c0769": [
+    "CKV_AWS_231"
+   ],
+   "tree18/c0786": [
+    "CKV_AWS_232"
+   ],
+   "tree19/c0787": [
+    "CKV_AWS_232"
+   ],
+   "tree20/c0788": [
+    "CKV_AWS_232"
+   ],
+   "tree21/c0789": [
+    "CKV_AWS_232"
+   ],
+   "tree22/c0790": [
+    "CKV_AWS_232"
+   ],
+   "tree23/c0791": [
+    "CKV_AWS_232"
+   ],
+   "tree07/c0799": [
+    "CKV_AWS_13"
+   ],
+   "tree08/c0824": [
+    "CKV_AWS_96"
+   ],
+   "tree09/c0825": [
+    "CKV_AWS_96"
+   ],
+   "tree12/c0828": [
+    "CKV_AWS_17"
+   ],
+   "tree16/c0832": [
+    "CKV_AWS_96"
+   ],
+   "tree17/c0833": [
+    "CKV_AWS_96"
+   ],
+   "tree04/c0844": [
+    "CKV_AWS_133"
+   ],
+   "tree11/c0851": [
+    "CKV_AWS_129"
+   ],
+   "tree12/c0852": [
+    "CKV_AWS_129"
+   ],
+   "tree20/c0860": [
+    "CKV_AWS_71"
+   ],
+   "tree22/c0862": [
+    "CKV_AWS_154"
+   ],
+   "tree00/c0864": [
+    "CKV_AWS_64"
+   ],
+   "tree02/c0866": [
+    "CKV_AWS_87"
+   ],
+   "tree19/c0883": [
+    "CKV_AWS_286",
+    "CKV_AWS_290"
+   ],
+   "tree21/c0885": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree23/c0887": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree01/c0889": [
+    "CKV_AWS_289"
+   ],
+   "tree03/c0891": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree05/c0893": [
+    "CKV_AWS_286",
+    "CKV_AWS_287",
+    "CKV_AWS_289"
+   ],
+   "tree07/c0895": [
+    "CKV_AWS_286",
+    "CKV_AWS_287",
+    "CKV_AWS_289"
+   ],
+   "tree09/c0897": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree11/c0899": [
+    "CKV_AWS_290"
+   ],
+   "tree13/c0901": [
+    "CKV_AWS_290"
+   ],
+   "tree17/c0905": [
+    "CKV_AWS_290"
+   ],
+   "tree19/c0907": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree21/c0909": [
+    "CKV_AWS_289"
+   ],
+   "tree23/c0911": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree01/c0913": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree03/c0915": [
+    "CKV_AWS_289"
+   ],
+   "tree05/c0917": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree07/c0919": [
+    "CKV_AWS_286",
+    "CKV_AWS_290"
+   ],
+   "tree09/c0921": [
+    "CKV_AWS_348"
+   ],
+   "tree10/c0922": [
+    "CKV_AWS_348"
+   ],
+   "tree15/c0927": [
+    "CKV_AWS_70"
+   ],
+   "tree20/c0932": [
+    "CKV_AWS_20"
+   ],
+   "tree21/c0933": [
+    "CKV_AWS_20",
+    "CKV_AWS_57"
+   ],
+   "tree00/c0936": [
+    "CKV_AWS_20"
+   ],
+   "tree01/c0937": [
+    "CKV_AWS_20",
+    "CKV_AWS_57"
+   ],
+   "tree05/c0941": [
+    "CKV_AWS_20"
+   ],
+   "tree07/c0943": [
+    "CKV_AWS_20"
+   ],
+   "tree14/c0950": [
+    "CKV_AWS_70"
+   ],
+   "tree15/c0951": [
+    "CKV_AWS_70"
+   ],
+   "tree17/c0953": [
+    "CKV_AWS_283"
+   ],
+   "tree18/c0954": [
+    "CKV_AWS_283"
+   ],
+   "tree19/c0955": [
+    "CKV2_AWS_40",
+    "CKV_AWS_107",
+    "CKV_AWS_283",
+    "CKV_AWS_49"
+   ],
+   "tree22/c0958": [
+    "CKV_AWS_70"
+   ],
+   "tree02/c0962": [
+    "CKV_AWS_70"
+   ],
+   "tree03/c0963": [
+    "CKV_AWS_70"
+   ],
+   "tree07/c0967": [
+    "CKV_AWS_53"
+   ],
+   "tree12/c0972": [
+    "CKV_AWS_70"
+   ],
+   "tree13/c0973": [
+    "CKV_AWS_70"
+   ],
+   "tree19/c0979": [
+    "CKV_AWS_18"
+   ],
+   "tree21/c0981": [
+    "CKV_AWS_18"
+   ],
+   "tree12/c1068": [
+    "CKV_AWS_55"
+   ],
+   "tree15/c1071": [
+    "CKV_AWS_55"
+   ],
+   "tree23/c1079": [
+    "CKV_AWS_21"
+   ],
+   "tree00/c1080": [
+    "CKV_AWS_21"
+   ],
+   "tree01/c1081": [
+    "CKV_AWS_21"
+   ],
+   "tree05/c1085": [
+    "CKV_AWS_21"
+   ],
+   "tree06/c1086": [
+    "CKV_AWS_21"
+   ],
+   "tree14/c1094": [
+    "CKV_AWS_98"
+   ],
+   "tree16/c1096": [
+    "CKV_AWS_187",
+    "CKV_AWS_22"
+   ],
+   "tree20/c1100": [
+    "CKV_AWS_149"
+   ],
+   "tree23/c1103": [
+    "CKV_AWS_149"
+   ],
+   "tree23/c1127": [
+    "CKV_AWS_23"
+   ],
+   "tree01/c1201": [
+    "CKV_AWS_26"
+   ],
+   "tree02/c1202": [
+    "CKV_AWS_26"
+   ],
+   "tree17/c1217": [
+    "CKV_AWS_72"
+   ],
+   "tree08/c1232": [
+    "CKV_AWS_27"
+   ],
+   "tree09/c1233": [
+    "CKV_AWS_27"
+   ],
+   "tree10/c1234": [
+    "CKV_AWS_27"
+   ],
+   "tree14/c1238": [
+    "CKV_AWS_27"
+   ],
+   "tree17/c1241": [
+    "CKV_AWS_112"
+   ],
+   "tree21/c1245": [
+    "CKV2_AWS_40",
+    "CKV_AWS_286",
+    "CKV_AWS_287",
+    "CKV_AWS_288",
+    "CKV_AWS_289",
+    "CKV_AWS_290",
+    "CKV_AWS_355",
+    "CKV_AWS_62",
+    "CKV_AWS_63"
+   ],
+   "tree01/c1249": [
+    "CKV_AWS_124"
+   ],
+   "tree09/c1257": [
+    "CKV_AWS_313"
+   ],
+   "tree10/c1258": [
+    "CKV_AWS_313"
+   ],
+   "tree11/c1259": [
+    "CKV2_AWS_60"
+   ],
+   "tree12/c1260": [
+    "CKV2_AWS_60"
+   ],
+   "tree19/c1267": [
+    "CKV_AWS_260"
+   ],
+   "tree20/c1268": [
+    "CKV_AWS_260"
+   ],
+   "tree21/c1269": [
+    "CKV_AWS_260"
+   ],
+   "tree08/c1280": [
+    "CKV_AWS_163"
+   ],
+   "tree18/c1290": [
+    "CKV_AWS_286",
+    "CKV_AWS_290"
+   ],
+   "tree20/c1292": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree22/c1294": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree00/c1296": [
+    "CKV_AWS_289"
+   ],
+   "tree02/c1298": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree04/c1300": [
+    "CKV_AWS_286",
+    "CKV_AWS_287",
+    "CKV_AWS_289"
+   ],
+   "tree06/c1302": [
+    "CKV_AWS_286",
+    "CKV_AWS_287",
+    "CKV_AWS_289"
+   ],
+   "tree08/c1304": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree10/c1306": [
+    "CKV_AWS_290"
+   ],
+   "tree12/c1308": [
+    "CKV_AWS_290"
+   ],
+   "tree16/c1312": [
+    "CKV_AWS_290"
+   ],
+   "tree18/c1314": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree20/c1316": [
+    "CKV_AWS_289"
+   ],
+   "tree22/c1318": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree00/c1320": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree02/c1322": [
+    "CKV_AWS_289"
+   ],
+   "tree04/c1324": [
+    "CKV_AWS_286",
+    "CKV_AWS_289"
+   ],
+   "tree06/c1326": [
+    "CKV_AWS_286",
+    "CKV_AWS_290"
+   ],
+   "tree13/c1333": [
+    "CKV2_AWS_11"
+   ],
+   "tree03/c1347": [
+    "CKV_AWS_130"
+   ],
+   "tree09/c1353": [
+    "CKV2_AWS_42",
+    "CKV_AWS_174"
+   ],
+   "tree11/c1355": [
+    "CKV_AWS_155"
+   ],
+   "tree12/c1356": [
+    "CKV_AWS_156"
+   ],
+   "tree13/c1357": [
+    "CKV_AWS_155",
+    "CKV_AWS_156"
+   ],
+   "tree14/c1358": [
+    "CKV_AWS_155",
+    "CKV_AWS_156"
+   ],
+   "tree17/c1409": [
+    "CKV_AZURE_137"
+   ],
+   "tree19/c1411": [
+    "CKV_AZURE_117"
+   ],
+   "tree21/c1413": [
+    "CKV_AZURE_7"
+   ],
+   "tree23/c1415": [
+    "CKV_AZURE_115",
+    "CKV_AZURE_6"
+   ],
+   "tree00/c1416": [
+    "CKV_AZURE_115",
+    "CKV_AZURE_6"
+   ],
+   "tree02/c1418": [
+    "CKV_AZURE_5"
+   ],
+   "tree05/c1421": [
+    "CKV_AZURE_116"
+   ],
+   "tree06/c1422": [
+    "CKV_AZURE_116"
+   ],
+   "tree07/c1423": [
+    "CKV_AZURE_116"
+   ],
+   "tree08/c1424": [
+    "CKV_AZURE_116"
+   ],
+   "tree18/c1458": [
+    "CKV_AZURE_78"
+   ],
+   "tree19/c1459": [
+    "CKV_AZURE_78"
+   ],
+   "tree20/c1460": [
+    "CKV_AZURE_78"
+   ],
+   "tree00/c1464": [
+    "CKV_AZURE_18"
+   ],
+   "tree01/c1465": [
+    "CKV_AZURE_18"
+   ],
+   "tree02/c1466": [
+    "CKV_AZURE_18"
+   ],
+   "tree03/c1467": [
+    "CKV_AZURE_18"
+   ],
+   "tree04/c1468": [
+    "CKV_AZURE_18"
+   ],
+   "tree05/c1469": [
+    "CKV_AZURE_18"
+   ],
+   "tree06/c1470": [
+    "CKV_AZURE_18"
+   ],
+   "tree07/c1471": [
+    "CKV_AZURE_18"
+   ],
+   "tree08/c1472": [
+    "CKV_AZURE_18"
+   ],
+   "tree10/c1474": [
+    "CKV_AZURE_16",
+    "CKV_AZURE_71"
+   ],
+   "tree14/c1478": [
+    "CKV_AZURE_15"
+   ],
+   "tree13/c1501": [
+    "CKV_AZURE_126"
+   ],
+   "tree14/c1502": [
+    "CKV_AZURE_126"
+   ],
+   "tree22/c1510": [
+    "CKV_AZURE_124"
+   ],
+   "tree23/c1511": [
+    "CKV_AZURE_124"
+   ],
+   "tree05/c1517": [
+    "CKV_AZURE_121"
+   ],
+   "tree10/c1522": [
+    "CKV_AZURE_1"
+   ],
+   "tree11/c1523": [
+    "CKV_AZURE_1",
+    "CKV_AZURE_149"
+   ],
+   "tree12/c1524": [
+    "CKV_AZURE_149"
+   ],
+   "tree03/c1539": [
+    "CKV2_AZURE_28"
+   ],
+   "tree05/c1541": [
+    "CKV_AZURE_245",
+    "CKV_AZURE_98"
+   ],
+   "tree06/c1542": [
+    "CKV_AZURE_245",
+    "CKV_AZURE_98"
+   ],
+   "tree07/c1543": [
+    "CKV_AZURE_98"
+   ],
+   "tree13/c1549": [
+    "CKV_AZURE_99"
+   ],
+   "tree15/c1551": [
+    "CKV_AZURE_8"
+   ],
+   "tree08/c1568": [
+    "CKV_AZURE_35"
+   ],
+   "tree09/c1569": [
+    "CKV_AZURE_35"
+   ],
+   "tree18/c1578": [
+    "CKV_AZURE_21"
+   ],
+   "tree20/c1580": [
+    "CKV_AZURE_2"
+   ],
+   "tree04/c1588": [
+    "CKV_AZURE_56"
+   ],
+   "tree19/c1603": [
+    "CKV_AZURE_145"
+   ],
+   "tree20/c1604": [
+    "CKV_AZURE_145"
+   ],
+   "tree06/c1614": [
+    "CKV_AZURE_67"
+   ],
+   "tree14/c1622": [
+    "CKV_AZURE_145"
+   ],
+   "tree15/c1623": [
+    "CKV_AZURE_145"
+   ],
+   "tree16/c1624": [
+    "CKV_AZURE_145"
+   ],
+   "tree18/c1626": [
+    "CKV_AZURE_102"
+   ],
+   "tree20/c1628": [
+    "CKV_AZURE_40"
+   ],
+   "tree22/c1630": [
+    "CKV_AZURE_110",
+    "CKV_AZURE_42"
+   ],
+   "tree23/c1631": [
+    "CKV_AZURE_110",
+    "CKV_AZURE_42"
+   ],
+   "tree01/c1633": [
+    "CKV_AZURE_114"
+   ],
+   "tree03/c1635": [
+    "CKV_AZURE_112"
+   ],
+   "tree08/c1640": [
+    "CKV_AZURE_146"
+   ],
+   "tree14/c1646": [
+    "CKV_AZURE_48"
+   ],
+   "tree15/c1647": [
+    "CKV_AZURE_48"
+   ],
+   "tree17/c1649": [
+    "CKV_AZURE_129"
+   ],
+   "tree18/c1650": [
+    "CKV_AZURE_129"
+   ],
+   "tree23/c1655": [
+    "CKV_AZURE_23",
+    "CKV_AZURE_24"
+   ],
+   "tree04/c1660": [
+    "CKV_AZURE_25",
+    "CKV_AZURE_27"
+   ],
+   "tree05/c1661": [
+    "CKV_AZURE_27"
+   ],
+   "tree08/c1664": [
+    "CKV_AZURE_113"
+   ],
+   "tree09/c1665": [
+    "CKV_AZURE_113"
+   ],
+   "tree11/c1667": [
+    "CKV_AZURE_53"
+   ],
+   "tree12/c1668": [
+    "CKV_AZURE_53"
+   ],
+   "tree14/c1670": [
+    "CKV_AZURE_28"
+   ],
+   "tree17/c1673": [
+    "CKV_AZURE_118"
+   ],
+   "tree19/c1675": [
+    "CKV2_AZURE_39"
+   ],
+   "tree23/c1679": [
+    "CKV_AZURE_30"
+   ],
+   "tree01/c1681": [
+    "CKV_AZURE_31"
+   ],
+   "tree10/c1690": [
+    "CKV_AZURE_130"
+   ],
+   "tree11/c1691": [
+    "CKV_AZURE_130"
+   ],
+   "tree13/c1693": [
+    "CKV_AZURE_128"
+   ],
+   "tree14/c1694": [
+    "CKV_AZURE_128"
+   ],
+   "tree16/c1696": [
+    "CKV_AZURE_32"
+   ],
+   "tree23/c1703": [
+    "CKV_AZURE_9"
+   ],
+   "tree07/c1711": [
+    "CKV_AZURE_91"
+   ],
+   "tree13/c1717": [
+    "CKV_AZURE_148"
+   ],
+   "tree14/c1718": [
+    "CKV_AZURE_148"
+   ],
+   "tree05/c1733": [
+    "CKV_AZURE_39"
+   ],
+   "tree07/c1735": [
+    "CKV_AZURE_41"
+   ],
+   "tree09/c1737": [
+    "CKV_AZURE_19"
+   ],
+   "tree11/c1739": [
+    "CKV_AZURE_131"
+   ],
+   "tree15/c1743": [
+    "CKV_AZURE_77"
+   ],
+   "tree04/c1756": [
+    "CKV_AZURE_12"
+   ],
+   "tree06/c1758": [
+    "CKV_AZURE_24"
+   ],
+   "tree08/c1760": [
+    "CKV_AZURE_24"
+   ],
+   "tree14/c1766": [
+    "CKV2_AZURE_25"
+   ],
+   "tree16/c1768": [
+    "CKV_AZURE_27"
+   ],
+   "tree17/c1769": [
+    "CKV_AZURE_27"
+   ],
+   "tree19/c1771": [
+    "CKV_AZURE_23",
+    "CKV_AZURE_24"
+   ],
+   "tree02/c1778": [
+    "CKV_AZURE_11"
+   ],
+   "tree03/c1779": [
+    "CKV_AZURE_11"
+   ],
+   "tree04/c1780": [
+    "CKV_AZURE_11"
+   ],
+   "tree05/c1781": [
+    "CKV_AZURE_11"
+   ],
+   "tree07/c1783": [
+    "CKV_AZURE_11"
+   ],
+   "tree13/c1789": [
+    "CKV_AZURE_10"
+   ],
+   "tree15/c1791": [
+    "CKV_AZURE_29"
+   ],
+   "tree18/c1794": [
+    "CKV_AZURE_3"
+   ],
+   "tree23/c1799": [
+    "CKV_AZURE_44"
+   ],
+   "tree05/c1805": [
+    "CKV2_AZURE_40"
+   ],
+   "tree19/c1819": [
+    "CKV2_AZURE_8",
+    "CKV_AZURE_34"
+   ],
+   "tree02/c1826": [
+    "CKV_AZURE_58"
+   ],
+   "tree03/c1827": [
+    "CKV_AZURE_58"
+   ],
+   "tree05/c1829": [
+    "CKV_AZURE_36"
+   ],
+   "tree12/c1836": [
+    "CKV2_AZURE_34"
+   ],
+   "tree13/c1837": [
+    "CKV2_AZURE_34"
+   ],
+   "tree16/c1840": [
+    "CKV2_AZURE_26"
+   ],
+   "tree05/c1877": [
+    "CKV_AZURE_177"
+   ],
+   "tree10/c1882": [
+    "CKV_AZURE_50"
+   ],
+   "tree12/c1884": [
+    "CKV_AZURE_50"
+   ],
+   "tree16/c1888": [
+    "CKV_AZURE_178"
+   ],
+   "tree17/c1889": [
+    "CKV_AZURE_178"
+   ],
+   "tree23/c1895": [
+    "CKV_AZURE_97"
+   ],
+   "tree00/c1896": [
+    "CKV_AZURE_151"
+   ],
+   "tree01/c1897": [
+    "CKV_AZURE_97"
+   ],
+   "tree15/c1911": [
+    "CKV_AZURE_120"
+   ],
+   "tree19/c1915": [
+    "CKV_AZURE_14"
+   ],
+   "tree20/c1916": [
+    "CKV_AZURE_14"
+   ],
+   "tree21/c1917": [
+    "CKV_AZURE_14"
+   ],
+   "tree23/c1919": [
+    "CKV_GCP_15"
+   ],
+   "tree13/c1933": [
+    "CKV_GCP_16"
+   ],
+   "tree15/c1935": [
+    "CKV_GCP_28"
+   ],
+   "tree17/c1937": [
+    "CKV_GCP_28"
+   ],
+   "tree19/c1939": [
+    "CKV_GCP_62"
+   ],
+   "tree21/c1941": [
+    "CKV_GCP_78"
+   ],
+   "tree01/c1945": [
+    "CKV_GCP_12"
+   ],
+   "tree06/c1950": [
+    "CKV_GCP_37"
+   ],
+   "tree10/c1954": [
+    "CKV_GCP_17"
+   ],
+   "tree00/c1968": [
+    "CKV_GCP_70"
+   ],
+   "tree05/c1973": [
+    "CKV_GCP_7"
+   ],
+   "tree18/c1986": [
+    "CKV_GCP_26"
+   ],
+   "tree20/c1988": [
+    "CKV_GCP_74"
+   ],
+   "tree21/c1989": [
+    "CKV_GCP_74"
+   ],
+   "tree23/c1991": [
+    "CKV_GCP_9"
+   ],
+   "tree04/c1996": [
+    "CKV2_GCP_19"
+   ],
+   "tree06/c1998": [
+    "CKV_GCP_27"
+   ],
+   "tree08/c2000": [
+    "CKV_GCP_41"
+   ],
+   "tree12/c2004": [
+    "CKV_GCP_41"
+   ],
+   "tree14/c2006": [
+    "CKV_GCP_29"
+   ],
+   "tree16/c2008": [
+    "CKV_GCP_43"
+   ],
+   "tree20/c2012": [
+    "CKV_GCP_23"
+   ],
+   "tree22/c2014": [
+    "CKV_GCP_36"
+   ],
+   "tree23/c2039": [
+    "CKV2_GCP_2"
+   ],
+   "tree10/c2098": [
+    "CKV_GCP_12"
+   ],
+   "tree12/c2100": [
+    "CKV_GCP_10"
+   ],
+   "tree00/c2112": [
+    "CKV_GCP_25",
+    "CKV_GCP_64"
+   ],
+   "tree02/c2114": [
+    "CKV_GCP_32"
+   ],
+   "tree04/c2116": [
+    "CKV2_GCP_12",
+    "CKV_GCP_3"
+   ],
+   "tree09/c2121": [
+    "CKV_GCP_49"
+   ],
+   "tree23/c2135": [
+    "CKV_GCP_71"
+   ],
+   "tree03/c2139": [
+    "CKV_GCP_14"
+   ],
+   "tree05/c2141": [
+    "CKV_GCP_11",
+    "CKV_GCP_60"
+   ],
+   "tree07/c2143": [
+    "CKV_GCP_59"
+   ],
+   "tree19/c2155": [
+    "CKV_GCP_50"
+   ],
+   "tree21/c2157": [
+    "CKV_GCP_57"
+   ],
+   "tree23/c2159": [
+    "CKV_GCP_58"
+   ],
+   "tree13/c2173": [
+    "CKV_GCP_110"
+   ],
+   "tree15/c2175": [
+    "CKV_GCP_52"
+   ],
+   "tree17/c2177": [
+    "CKV_GCP_53"
+   ],
+   "tree19/c2179": [
+    "CKV_GCP_2"
+   ],
+   "tree21/c2181": [
+    "CKV_GCP_1"
+   ],
+   "tree23/c2183": [
+    "CKV_GCP_8"
+   ],
+   "tree02/c2186": [
+    "CKV_GCP_117",
+    "CKV_GCP_49"
+   ],
+   "tree04/c2188": [
+    "CKV_GCP_30"
+   ],
+   "tree06/c2190": [
+    "CKV_GCP_35"
+   ],
+   "tree08/c2192": [
+    "CKV_GCP_31"
+   ],
+   "tree16/c2200": [
+    "CKV_K8S_17"
+   ],
+   "tree20/c2204": [
+    "CKV_K8S_11",
+    "CKV_K8S_12"
+   ],
+   "tree00/c2208": [
+    "CKV_K8S_25",
+    "CKV_K8S_37"
+   ],
+   "tree02/c2210": [
+    "CKV_K8S_25",
+    "CKV_K8S_37",
+    "CKV_K8S_39"
+   ],
+   "tree04/c2212": [
+    "CKV_K8S_11"
+   ],
+   "tree06/c2214": [
+    "CKV_K8S_10"
+   ],
+   "tree10/c2218": [
+    "CKV_K8S_41"
+   ],
+   "tree19/c2227": [
+    "CKV_K8S_27"
+   ],
+   "tree23/c2231": [
+    "CKV_K8S_15"
+   ],
+   "tree00/c2232": [
+    "CKV_K8S_15"
+   ],
+   "tree02/c2234": [
+    "CKV_K8S_43"
+   ],
+   "tree12/c2244": [
+    "CKV_K8S_14"
+   ],
+   "tree15/c2247": [
+    "CKV_K8S_8"
+   ],
+   "tree16/c2248": [
+    "CKV_K8S_8"
+   ],
+   "tree18/c2250": [
+    "CKV_K8S_12"
+   ],
+   "tree20/c2252": [
+    "CKV_K8S_13"
+   ],
+   "tree02/c2258": [
+    "CKV_K8S_7"
+   ],
+   "tree04/c2260": [
+    "CKV_K8S_28",
+    "CKV_K8S_37"
+   ],
+   "tree08/c2264": [
+    "CKV_K8S_25",
+    "CKV_K8S_28",
+    "CKV_K8S_37"
+   ],
+   "tree09/c2265": [
+    "CKV_K8S_28"
+   ],
+   "tree10/c2266": [
+    "CKV_K8S_28"
+   ],
+   "tree15/c2271": [
+    "CKV_K8S_49"
+   ],
+   "tree16/c2272": [
+    "CKV_K8S_49"
+   ],
+   "tree18/c2274": [
+    "CKV_K8S_29",
+    "CKV_K8S_30"
+   ],
+   "tree22/c2278": [
+    "CKV_K8S_4"
+   ],
+   "tree00/c2280": [
+    "CKV_K8S_5"
+   ],
+   "tree02/c2282": [
+    "CKV_K8S_3"
+   ],
+   "tree04/c2284": [
+    "CKV_K8S_2"
+   ],
+   "tree06/c2286": [
+    "CKV_K8S_24"
+   ],
+   "tree10/c2290": [
+    "CKV_K8S_9"
+   ],
+   "tree12/c2292": [
+    "CKV_K8S_42"
+   ],
+   "tree16/c2296": [
+    "CKV_K8S_6"
+   ],
+   "tree20/c2300": [
+    "CKV_K8S_35"
+   ],
+   "tree22/c2302": [
+    "CKV_K8S_49"
+   ],
+   "tree12/c2316": [
+    "CKV_K8S_18"
+   ],
+   "tree14/c2318": [
+    "CKV_K8S_19"
+   ],
+   "tree00/c2328": [
+    "CKV_K8S_34"
+   ],
+   "tree02/c2330": [
+    "CKV_K8S_21"
+   ]
+  }
+ }
+}

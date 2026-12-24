@@ -183,3 +183,22 @@ def test_a_pipe_still_receives_the_markdown_byte_for_byte(tmp_path: Path) -> Non
     # Captured subprocess output is not a TTY and must retain Markdown.
     assert "<!-- tf-predeploy-firewall:report -->" in result.stdout
     assert "| Severity | File | Line |" in result.stdout
+
+
+def test_recommended_settings_take_one_line_for_each_rule() -> None:
+    findings = [
+        Finding(
+            file="main.tf",
+            line=line,
+            category=Category.RECOMMENDED_SETTING,
+            rule_name="log_retention_not_set",
+            severity=Severity.LOW,
+            resource="aws_cloudwatch_log_group.app",
+            message="retention_in_days is not set",
+        )
+        for line in (4, 9, 12)
+    ]
+    out = render_terminal(findings, Severity.HIGH, False, color=False, width=100)
+    assert "3 recommended setting(s) not enabled" in out
+    assert "  log_retention_not_set: main.tf:4 and 2 more" in out
+    assert out.count("log_retention_not_set") == 1

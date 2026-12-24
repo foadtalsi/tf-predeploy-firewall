@@ -136,6 +136,171 @@ def credential_value_match(*, also_not_secret_names: str = "", **conditions: obj
     )
 
 
+# The rules of rules/recommended_settings.py and rules/recommended_wiring.py. All are low and
+# experimental: none blocks.
+_RECOMMENDED_SETTINGS = (
+    "customer_managed_key_missing",
+    "queue_without_customer_managed_key",
+    "athena_results_not_encrypted",
+    "build_artifacts_not_encrypted",
+    "tracing_not_enabled",
+    "function_without_dead_letter_queue",
+    "api_client_certificate_missing",
+    "api_compression_not_set",
+    "api_cache_not_encrypted",
+    "api_metrics_disabled",
+    "instance_group_without_tags",
+    "password_policy_too_weak",
+    "password_reuse_allowed",
+    "password_never_expires",
+    "trail_not_sent_to_cloudwatch",
+    "trail_without_object_events",
+    "log_retention_not_set",
+    "point_in_time_recovery_not_enabled",
+    "detailed_monitoring_not_enabled",
+    "container_insights_not_enabled",
+    "task_network_mode_shared",
+    "image_tag_mutable",
+    "image_scan_not_enabled",
+    "cluster_logs_not_enabled",
+    "cluster_secrets_not_encrypted",
+    "node_ssh_open_to_all_sources",
+    "cache_without_backup",
+    "cache_outside_vpc",
+    "automatic_failover_not_enabled",
+    "search_logs_disabled",
+    "search_nodes_talk_in_clear",
+    "load_balancer_logs_disabled",
+    "invalid_headers_not_dropped",
+    "load_balancer_deletion_allowed",
+    "graph_database_iam_auth_disabled",
+    "database_iam_auth_disabled",
+    "database_logs_not_exported",
+    "minor_upgrades_disabled",
+    "database_deletion_protection_off",
+    "snapshot_tags_not_copied",
+    "database_backup_too_short",
+    "notebook_root_access",
+    "session_too_long",
+    "stack_without_notifications",
+    "stack_not_retained",
+    "api_access_logs_disabled",
+    "cors_admits_every_header",
+    "instance_in_default_security_group",
+    "alarm_tells_nobody",
+    "flow_log_partial",
+    "vpc_flow_logs_not_enabled_in_module",
+    "public_subnets_in_module",
+    "bucket_versioning_not_enabled_in_module",
+    "termination_protection_off",
+    "workflow_logs_disabled",
+    "accelerator_flow_logs_disabled",
+    "delivery_stream_not_encrypted",
+    "transfer_server_public",
+    "ecs_service_public_address",
+    "build_runs_privileged",
+    "app_http2_disabled",
+    "app_without_managed_identity",
+    "app_client_certificate_not_required",
+    "app_authentication_disabled",
+    "app_logs_disabled",
+    "app_remote_debugging_enabled",
+    "app_tls_version_not_latest",
+    "app_runtime_outdated",
+    "aks_policy_not_enabled",
+    "aks_disks_without_own_key",
+    "aks_public_api",
+    "aks_local_accounts",
+    "aks_network_policy_not_set",
+    "aks_upgrades_not_automatic",
+    "geo_redundant_backup_off",
+    "infrastructure_encryption_off",
+    "database_threat_detection_off",
+    "security_alerts_disabled",
+    "security_alerts_not_sent",
+    "database_connection_logs_off",
+    "log_retention_too_short",
+    "flow_log_disabled",
+    "vault_secret_without_type",
+    "vault_content_never_expires",
+    "vault_reachable_from_everywhere",
+    "trusted_services_not_admitted",
+    "storage_shared_keys_allowed",
+    "storage_deleted_data_not_kept",
+    "storage_weak_smb_encryption",
+    "share_grants_every_permission",
+    "machine_disk_not_encrypted_on_host",
+    "machine_updates_not_automatic",
+    "machine_without_managed_disk",
+    "disk_without_own_key",
+    "cache_without_identity",
+    "cache_without_patch_schedule",
+    "cosmos_reachable_from_everywhere",
+    "local_authentication_enabled",
+    "workspace_outside_managed_network",
+    "vault_backups_not_immutable",
+    "network_without_ddos_plan",
+    "gateway_without_firewall",
+    "firewall_only_detects",
+    "azure_activity_alert_too_narrow",
+    "gcs_versioning_not_enabled",
+    "gcs_object_acls_allowed",
+    "gcs_public_access_possible",
+    "gke_release_channel_not_set",
+    "gke_without_labels",
+    "gke_alpha_features",
+    "gke_dashboard_enabled",
+    "gke_network_policy_disabled",
+    "gke_shielded_nodes_disabled",
+    "gke_workload_identity_off",
+    "gke_node_maintenance_off",
+    "gke_node_image_not_hardened",
+    "gke_version_outdated",
+    "subnet_flow_logs_off",
+    "subnet_private_google_access_off",
+    "network_with_automatic_subnets",
+    "project_with_default_network",
+    "kms_rotation_too_slow",
+    "machine_accepts_project_keys",
+    "machine_not_shielded",
+    "sql_logs_incomplete",
+    "sql_server_flag_unsafe",
+    "redis_hardening_missing",
+    "rights_given_to_one_person",
+    "personal_account_has_rights",
+    "audit_log_exempts_someone",
+    "firewall_rule_opens_every_port",
+    "k8s_no_resource_limits",
+    "k8s_no_resource_requests",
+    "k8s_no_liveness_probe",
+    "k8s_no_readiness_probe",
+    "k8s_image_not_pulled_again",
+    "k8s_no_security_context",
+    "k8s_may_run_as_root",
+    "k8s_writable_root_filesystem",
+    "k8s_capabilities_not_dropped",
+    "k8s_capability_added",
+    "k8s_seccomp_not_set",
+    "k8s_default_service_account",
+    "k8s_token_mounted",
+    "k8s_default_namespace",
+    "k8s_node_port",
+    "k8s_host_port",
+    "k8s_public_load_balancer",
+    "k8s_cron_deadline_not_set",
+    "k8s_host_directory_writable",
+    "log_metric_without_alarm",
+    "logging_metric_without_alert",
+    "elastic_ip_not_attached",
+    "security_group_not_used",
+    "policy_attached_to_user",
+    "machine_given_access_key",
+    "anonymous_access_under_condition",
+    "diagnostics_not_sent",
+    "cluster_audit_log_not_sent",
+    "default_vpc_used",
+)
+
 RULES: list[Rule] = [
     # ---------------------------------------------------------------------
     # tutorial_pattern — values that look copied rather than chosen
@@ -1188,6 +1353,8 @@ RULES: list[Rule] = [
             attr_names=["http_tokens"],
             literal=True,
             value_matches="^optional$",
+            # Without the endpoint there is no metadata service to attack.
+            skip_when_block_attribute_equals={"http_endpoint": "disabled"},
         ),
         fix=Fix(
             action="replace_attr_line",
@@ -2752,6 +2919,16 @@ RULES: list[Rule] = [
             value_matches="^true$|Unmasked|[a-z]+\\.|\\*",
         ),
     ),
+    *(
+        Rule(
+            id=name,
+            category="recommended_setting",
+            severity="low",
+            engine=name,
+            maturity="experimental",
+        )
+        for name in _RECOMMENDED_SETTINGS
+    ),
 ]
 
 
@@ -3564,6 +3741,41 @@ DOCS: list[CategoryDoc] = [
             "A team that relies on ECS Exec for debugging, or whose image cannot run read-only\n"
             "yet, can put `# tf-firewall-ignore: hardening_missing` on the line, or add the\n"
             "category to `ignore_rules`."
+        ),
+    ),
+    CategoryDoc(
+        category="recommended_setting",
+        title="Recommended setting not enabled",
+        full_description="A setting that the CIS benchmarks or the provider recommend is left off. Nothing is broken or open because of it alone.",
+        markdown=(
+            "## What this means\n"
+            "\n"
+            "The configuration works, and nothing is exposed by this setting alone. A security\n"
+            "review or a compliance audit would still ask for it: logs that are not kept, a key\n"
+            "that is not yours, a probe or a limit that a Kubernetes container lacks, an alarm\n"
+            "that nobody receives.\n"
+            "\n"
+            "## Why it matters\n"
+            "\n"
+            "Each setting decides how fast a mistake or an intrusion is noticed, and how far it\n"
+            "goes. They are easy to add while the resource is being written and easily forgotten\n"
+            "afterwards. The rules are always `low` and experimental: they never block a merge,\n"
+            "and the pull request comment folds them away under the findings that need an answer.\n"
+            "\n"
+            "## How to fix it\n"
+            "\n"
+            "Every finding names the argument and suggests the lines to add.\n"
+            "\n"
+            "## If you disagree\n"
+            "\n"
+            "Turn the whole category off in `.github/tf-firewall.yml`:\n"
+            "\n"
+            "```yaml\n"
+            "ignore_rules:\n"
+            "  - recommended_setting\n"
+            "```\n"
+            "\n"
+            "or put `# tf-firewall-ignore: recommended_setting` on one line."
         ),
     ),
 ]
