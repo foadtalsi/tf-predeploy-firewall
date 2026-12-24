@@ -191,6 +191,7 @@ ADDED_FIXTURE_FINDINGS = frozenset(
         ("missing_lifecycle", "main.tf", 5, "backup_retention_period is not set"),
         ("tutorial_pattern", "main.tf", 7, 'PostgreSQL reserves the user name "admin"'),
         ("unknown_attribute", "main.tf", 35, 'module.rds does not pass "identifier"'),
+        ("missing_lifecycle", "main.tf", 35, "backup_retention_period is not set on module.rds"),
     }
 )
 
