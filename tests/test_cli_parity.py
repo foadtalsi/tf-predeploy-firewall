@@ -21,8 +21,6 @@ from typing import Any
 
 import pytest
 
-from tfpdf.report.markdown import ADVISORY_NOTE
-
 GO_BINARY = os.environ.get("TFPDF_GO_BINARY", "")
 
 pytestmark = pytest.mark.skipif(
@@ -190,6 +188,7 @@ ADDED_FIXTURE_FINDINGS = frozenset(
         ("unknown_attribute", "main.tf", 5, 'does not set "instance_class"'),
         ("missing_lifecycle", "main.tf", 5, "backup_retention_period is not set"),
         ("tutorial_pattern", "main.tf", 7, 'PostgreSQL reserves the user name "admin"'),
+        ("unknown_attribute", "main.tf", 35, 'module.rds does not pass "identifier"'),
     }
 )
 
@@ -243,6 +242,7 @@ REWRITTEN_HELP = frozenset(
         "public_exposure",
         "missing_lifecycle",
         "encryption_disabled",
+        "force_new_change",
     }
 )
 
@@ -351,16 +351,13 @@ def test_the_pr_comment_reports_exactly_the_same_findings(both: Path) -> None:
     """
     go = _rows(both / "go.md")
     # The report shows category titles, not ids, so an added finding is recognised by its
-    # place, its message and the advisory note every rule added after the port carries.
+    # place and its message.
     py = [
         row
         for row in _rows(both / "py.md")
-        if not (
-            row[5].endswith(ADVISORY_NOTE.strip())
-            and any(
-                (row[1].strip("`"), int(row[2])) == (path, line) and phrase in row[5]
-                for _, path, line, phrase in ADDED_FIXTURE_FINDINGS
-            )
+        if not any(
+            (row[1].strip("`"), int(row[2])) == (path, line) and phrase in row[5]
+            for _, path, line, phrase in ADDED_FIXTURE_FINDINGS
         )
     ]
 

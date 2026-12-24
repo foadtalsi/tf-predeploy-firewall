@@ -41,8 +41,9 @@ computed key are not judged.
 
 The same check covers `data` sources, `provider` blocks
 (`unknown_data_or_provider_argument`) and the inputs and outputs of the most
-used public registry modules (`registry_module_mismatch`). A module is judged
-only when its `version` leads to a release this scanner knows.
+used public registry modules (`registry_module_mismatch`). A call without a
+`version`, or open to releases newer than this scanner knows, is reported only
+for a missing required input or a likely misspelling.
 
 Other findings here are errors `terraform validate` stops on: a function that
 does not exist, a missing required argument, an unknown block, a name that is
