@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| v1.18.0 | 2026-12-25 | `--provider-upgrade` reports what a provider upgrade breaks, rules shared between the repositories of an organization, templates with `~` read |
 | v1.17.0 | 2026-12-24 | 157 more recommended settings, public AWS modules read by the rules on AWS settings, six new experimental rules, false positives and misreadings fixed |
 | v1.16.0 | 2026-12-24 | 160 recommended settings that never block, a public benchmark against Checkov and Trivy, JSON syntax read by every rule, seven more rules block, a pull request cannot change its own settings |
 | v1.15.0 | 2026-12-23 | 38 more experimental rules (weak settings, far-reaching grants, values the cloud refuses, unknown IAM actions), current AWS, Azure and Cloudflare schemas, valid code no longer blocked, a crash fixed |
@@ -30,15 +31,15 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.3.0 | 2026-09-13 | See below |
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
 
-## [Unreleased]
+## [v1.18.0] - 2026-12-25
 
 ### Added
 
 - `--provider-upgrade aws` (or `aws@6`) reports what moving a provider to another version breaks in
   the whole repository: resource types, arguments and attributes that are gone, new required
   arguments, blocks to rewrite, and arguments that now recreate a resource. Data sources and
-  `provider` blocks are compared too. The GitHub Action has
-  a `provider-upgrade` input. Needs the Starter plan or above.
+  `provider` blocks are compared too. The GitHub Action has a `provider-upgrade` input. Needs the
+  Starter plan or above.
 - Scans made with a license key follow the rules an organization shares between its repositories:
   a minimum blocking severity and categories a repository cannot turn off, with dated exceptions.
   Starter plan and above.
