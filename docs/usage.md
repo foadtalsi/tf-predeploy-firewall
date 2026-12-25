@@ -365,7 +365,7 @@ The exit code is 0 when nothing breaks, 1 when something does, and 2 when the ch
 The result is sent to the dashboard: repository name, versions, file names, resource names, the
 messages of the report, and the sources of external modules. The code itself is not sent.
 
-## AI auto-fix: Starter, Growth and Scale
+## AI auto-fix: Starter and Scale
 
 This feature requires a CLI or Action revision containing auto-fix support and the
 hosted `/v1/autofix` endpoint. Older `@v1` releases may not include it.
@@ -375,8 +375,8 @@ export TFPDF_LICENSE_KEY="your-api-key"
 tf-predeploy-firewall --uncommitted --autofix
 ```
 
-The server checks for an active Starter, Growth or Scale subscription and counts one
-request per file: 25 a month on Starter, 1,000 on Growth, 5,000 on Scale. Past that limit, the server answers
+The server checks for an active Starter or Scale subscription and counts one
+request per file: 100 a month on Starter, unlimited on Scale. Past that limit, the server answers
 429 and the scan continues without auto-fix. Enabling auto-fix sends affected
 Terraform files and their unwaived findings to the hosted service for Bedrock processing.
 There is one proposal per file. The CLI displays a diff and asks for confirmation;

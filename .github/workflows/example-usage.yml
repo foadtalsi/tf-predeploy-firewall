@@ -48,7 +48,7 @@ jobs:
           block-threshold: high
           github-token: ${{ secrets.GITHUB_TOKEN }}
           sarif-output: tf-firewall.sarif
-          # Opt in with an active Growth license. Review and commit suggestions in the PR.
+          # Opt in with an active Starter or Scale license. Review and commit suggestions in the PR.
           autofix: "true"
           license-key: ${{ secrets.TFPDF_LICENSE_KEY }}
 

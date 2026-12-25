@@ -138,7 +138,7 @@ def test_server_refusal_preserves_existing_fix(proposal):
     args, finding, request, source, _ = proposal
     original_fix = Fix(2, 2, ["  force_destroy = false"])
     finding.fix = original_fix
-    request.side_effect = HTTPError("403 Growth plan required")
+    request.side_effect = HTTPError("403 Starter plan required")
     autofix.propose(args, [finding], True)
     assert finding.fix is original_fix
     assert (autofix.Path(args.repo_dir) / "main.tf").read_bytes() == source
@@ -196,7 +196,7 @@ def test_a_plan_without_auto_fix_never_reaches_the_own_model(own_model):
     from tfpdf._httpjson import HTTPError
 
     args, finding, request, entitlement, _, _ = own_model
-    entitlement.side_effect = HTTPError("403 an active Starter, Growth or Scale plan is required")
+    entitlement.side_effect = HTTPError("403 an active Starter or Scale plan is required")
 
     autofix.propose(args, [finding], True)
 

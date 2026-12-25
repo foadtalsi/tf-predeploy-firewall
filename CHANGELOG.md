@@ -31,6 +31,14 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.3.0 | 2026-09-13 | See below |
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
 
+## [Unreleased]
+
+### Changed
+
+- The help, the messages and the documentation name the two paid plans, Starter and Scale. The
+  auto-fix allowance in the usage guide is corrected: 100 requests a month on Starter, unlimited
+  on Scale.
+
 ## [v1.18.0] - 2026-12-25
 
 ### Added

@@ -215,9 +215,9 @@ For narrower exclusions, configuration, reports, and pre-commit setup, read the
 | Full provider schemas, `google-beta` pack | No | Yes |
 | Signed packs for scans without network access (`--pack-file`) | No | Yes |
 | Scan history, dashboard waivers | No | Yes |
-| [Rules shared by an organization's repositories](docs/usage.md#rules-shared-by-an-organization) | No | Starter, Growth and Scale plans |
-| [What a provider upgrade breaks](docs/usage.md#what-a-provider-upgrade-breaks) (`--provider-upgrade`) | No | Starter, Growth and Scale plans |
-| AI auto-fix (hosted in the US or the EU, or your own model) | No | Starter, Growth and Scale plans |
+| [Rules shared by an organization's repositories](docs/usage.md#rules-shared-by-an-organization) | No | Starter and Scale plans |
+| [What a provider upgrade breaks](docs/usage.md#what-a-provider-upgrade-breaks) (`--provider-upgrade`) | No | Starter and Scale plans |
+| AI auto-fix (hosted in the US or the EU, or your own model) | No | Starter and Scale plans |
 | AWS read-only severity adjustment | Yes (optional extra) | Yes |
 
 When a changed resource has a type outside the embedded packs, the report says how many
@@ -227,7 +227,7 @@ resources were not checked for unknown arguments or ForceNew changes, and which 
 
 The local scanner works independently of the hosted service. A license key enables
 extended provider coverage, scan history, and dashboard waivers. AI-generated
-fixes require explicit opt-in and an active **Starter**, **Growth**, or **Scale** plan; users
+fixes require explicit opt-in and an active **Starter** or **Scale** plan; users
 accept the proposed code in the CLI or GitHub. The scanner never touches your cloud accounts.
 The cloud backend is a separate project.
 

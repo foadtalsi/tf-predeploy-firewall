@@ -207,7 +207,7 @@ def build_parser() -> argparse.ArgumentParser:
     flag_bool(
         "--autofix",
         False,
-        "send Terraform to Bedrock for reviewable corrections (Starter, Growth and Scale plans)",
+        "send Terraform to Bedrock for reviewable corrections (Starter and Scale plans)",
     )
     parser.add_argument(
         "--autofix-region",
