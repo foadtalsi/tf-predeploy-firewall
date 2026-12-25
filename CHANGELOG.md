@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| v1.19.0 | 2026-12-25 | Far fewer false blocks: guarded `[0]` reads, public values in `.tfvars`, references to a secret, folders shared between modules |
 | v1.18.0 | 2026-12-25 | `--provider-upgrade` reports what a provider upgrade breaks, rules shared between the repositories of an organization, templates with `~` read |
 | v1.17.0 | 2026-12-24 | 157 more recommended settings, public AWS modules read by the rules on AWS settings, six new experimental rules, false positives and misreadings fixed |
 | v1.16.0 | 2026-12-24 | 160 recommended settings that never block, a public benchmark against Checkov and Trivy, JSON syntax read by every rule, seven more rules block, a pull request cannot change its own settings |
@@ -32,6 +33,8 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
 
 ## [Unreleased]
+
+## [v1.19.0] - 2026-12-25
 
 ### Changed
 
