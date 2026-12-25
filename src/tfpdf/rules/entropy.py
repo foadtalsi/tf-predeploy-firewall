@@ -50,6 +50,7 @@ BENIGN_PREFIXES = (
     "projects/",
     "organizations/",
     "folders/",
+    "locations/",
     # Azure resource IDs and the GUID-heavy strings around them.
     "/subscriptions/",
     "urn:",
@@ -86,6 +87,7 @@ ORDINARY_PLACEHOLDER_WORDS = (
     "todo",
     "fake",
     "sample",
+    "mock",
 )
 
 #: The ending of the keys the AWS documentation uses.
@@ -221,9 +223,14 @@ SETTING_WORDS = frozenset(
 SECRET_REFERENCE_PREFIXES = (
     # An ARN names something in AWS, whatever the service, and is never a credential itself.
     "arn:aws",
-    "{{resolve:",
+    # A template filled when the program starts: {{resolve:ssm:...}}, {{ .db_password }},
+    # ${DB_PASSWORD}, and Grafana's $__env{DB_PASSWORD}.
+    "{{",
+    "${",
+    "$__",
     "@microsoft.keyvault(",
     "vault:",
+    "bao:",
     "ssm:",
     "secretsmanager:",
     "sm://",
@@ -254,6 +261,10 @@ def _is_connection_string_without_credential(value: str) -> bool:
 _DOMAIN_NAME_RE = re.compile(r"(?:[a-z0-9-]+\.){2,}[a-z]{2,}")
 
 
+#: `HF_TOKEN`: the name of the environment variable that holds the credential.
+_CREDENTIAL_VARIABLE_NAME_RE = re.compile(r"[A-Z]+_(?:[A-Z]+_)*(?:KEY|PASSWORD|SECRET|TOKEN)")
+
+
 def could_be_a_secret(value: str) -> tuple[float, bool]:
     """Whether a literal under a credential name could hold the credential: not a setting word
     such as a unit of time, not a reference to a secret manager, not a domain name, and not a
@@ -270,6 +281,8 @@ def could_be_a_secret(value: str) -> tuple[float, bool]:
     if ".vault.azure.net/secrets/" in folded:
         return 0.0, False
     if _DOMAIN_NAME_RE.fullmatch(value.strip()):
+        return 0.0, False
+    if _CREDENTIAL_VARIABLE_NAME_RE.fullmatch(value.strip()):
         return 0.0, False
     if _is_connection_string_without_credential(value.strip()):
         return 0.0, False

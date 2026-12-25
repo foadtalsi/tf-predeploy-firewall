@@ -136,7 +136,7 @@ def _judge_string(path: str, name: str, value: str, line: int) -> list[Finding]:
             f'"{name}" is a hardcoded credential in a {file_kind} file' + remedy,
         )
 
-    label, ok = match_credential_value_pattern(value)
+    label, ok = match_credential_value_pattern(leaf, value)
     if ok and not placeholder:
         return finding(
             "tfvars_credential_value",

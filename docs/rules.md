@@ -727,7 +727,8 @@ The scanner could not analyse this file, or part of it:
   previous one does not parse, so changes that force a replacement were not
   detected.
 - `unreadable_file` (high): a changed file whose content could not be read,
-  such as a symbolic link pointing outside the repository.
+  such as a symbolic link pointing outside the repository. It is medium for
+  a link to a file that is not in the repository, which hides nothing.
 - `schema_version_mismatch` (high, or medium): the provider version in use,
   read from `required_providers`, a `provider` block and
   `.terraform.lock.hcl`, is not the one the schema describes, so

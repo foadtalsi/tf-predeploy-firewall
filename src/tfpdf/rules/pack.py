@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 from .. import ruledef
+from ..parser import Attribute
 from ..report.finding import Category
 from ..ruledef import Pack, RulePackError
 from ..ruledef import Rule as RuleSpec
@@ -706,23 +707,19 @@ def is_credential_attr_name(name: str) -> bool:
     return pattern is not None and pattern.search(name) is not None
 
 
-def match_credential_value_pattern(value: str) -> tuple[str, bool]:
-    """Match a value against known credential formats. Return (pattern label, True), or ("",
-    False).
+def match_credential_value_pattern(name: str, value: str) -> tuple[str, bool]:
+    """Match the value given to a name against known credential formats, under the conditions the
+    rules set for a resource argument. Return (pattern label, True), or ("", False).
     """
-    from .entropy import byte_len
+    from .declarative import matches_attr
+
+    attribute = Attribute(name=name, raw_value=value, is_literal=True)
 
     for spec in _load_builtin().credential_values:
         matcher = spec.match
-        assert matcher is not None and matcher.value_re is not None  # filtered at load
-        if matcher.min_length > 0 and byte_len(value) < matcher.min_length:
-            continue
-        found = matcher.value_re.search(value)
-        if found is None or not found.group(0):
-            continue
-        if matcher.confirm and not CONFIRM_PREDICATES[matcher.confirm](found.group(0)):
-            continue
-        return spec.label, True
+        assert matcher is not None  # filtered at load
+        if matches_attr(matcher, name, attribute)[1]:
+            return spec.label, True
     return "", False
 
 

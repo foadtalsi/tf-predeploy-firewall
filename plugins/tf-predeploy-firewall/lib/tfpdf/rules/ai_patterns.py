@@ -18,7 +18,7 @@ from ..ruledef.rules import REPLICA_ARGUMENTS
 from ..schema import KnowledgeBase
 from .base import FileInput
 from .declarative import is_certainly_set
-from .guards import conditions_of_reads
+from .guards import Guards, says_it_exists
 from .validity import parse_body
 
 # --- Helpers --------------------------------------------------------------
@@ -444,11 +444,6 @@ class ContainerImageLatestTagRule:
 
 # --- 8. unsafe_zero_index_on_conditional ----------------------------------
 
-_OUTPUT_BLOCK_RE = re.compile(r'\boutput\s+"?([^"\s{]+)"?\s*\{([^}]*)\}', re.DOTALL)
-_RESOURCE_ZERO_INDEX_RE = re.compile(
-    r"\b((?:aws|azurerm|google|kubernetes|helm|cloudflare)_[a-z0-9_]+\.[a-zA-Z0-9_-]+)\[0\]"
-)
-
 
 def _counts_in_module(file_input: FileInput) -> dict[str, Expression]:
     """The `count` of each resource of the module, by address."""
@@ -485,347 +480,48 @@ def _can_be_zero(count: Expression, scope: EvalContext | None) -> bool:
     )
 
 
-_GUARDED_VALUE_RE = re.compile(r"\bvalue\s*=\s*(?:try|one|can)\(")
-
-
 class UnsafeZeroIndexOnConditionalRule:
     """Detect unguarded `[0]` indexing on resources whose count can be zero (`... ? 1 : 0`)."""
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
-        if not file_input.head_source:
+        body = parse_body(file_input.path, file_input.head_source)
+        if body is None:
             return []
-        cleaned = "\n".join(
-            _strip_comments(file_input.head_source.decode("utf-8", errors="replace"))
-        )
-        lines = cleaned.splitlines()
+        guards = Guards(getattr(file_input.scope, "local_expressions", {}))
+        needed_by_address = {
+            address: guards.needed_by(count)
+            for address, count in _counts_in_module(file_input).items()
+            if _can_be_zero(count, file_input.scope)
+        }
         findings: list[Finding] = []
         reported: set[tuple[int, str]] = set()
-        never_empty = {
-            address
-            for address, count in _counts_in_module(file_input).items()
-            if not _can_be_zero(count, file_input.scope)
-        }
-
-        # 1. Output blocks indexing [0] without try()/one()/ternary guard.
-        # Run before resource scan so output lines are attributed to `output.<name>`
-        # rather than the preceding resource block.
-        for out_match in _OUTPUT_BLOCK_RE.finditer(cleaned):
-            out_name = out_match.group(1)
-            body = out_match.group(2)
-            body_offset = out_match.start(2)
-            for idx_match in _RESOURCE_ZERO_INDEX_RE.finditer(body):
-                addr = idx_match.group(1)
-                if addr in never_empty:
-                    continue
-                abs_offset = body_offset + idx_match.start()
-                line = _line_of_offset(cleaned, abs_offset)
-                line_text = lines[line - 1]
-                if "?" in line_text or "try(" in line_text or "one(" in line_text:
-                    continue
-                if _GUARDED_VALUE_RE.search(body, 0, idx_match.start()):
-                    continue  # The guard opens on an earlier line.
-                key = (line, addr)
-                if key in reported:
-                    continue
-                reported.add(key)
-                findings.append(
-                    Finding(
-                        file=file_input.path,
-                        line=line,
-                        category=Category.TUTORIAL_PATTERN,
-                        rule_name="unsafe_zero_index_on_conditional",
-                        severity=Severity.HIGH,
-                        resource=f"output.{out_name}",
-                        message=(
-                            f"output.{out_name} indexes {addr}[0] without try()/one() or a "
-                            "condition — it will crash whenever the resource has count = 0"
-                        ),
-                        suggestion=f"Use try({addr}[0]..., null) or one({addr}[*]...).",
-                    )
-                )
-
-        # 2. Resources in this file that declare a conditional count, with their guard condition.
-        conditional_guards: dict[str, str] = {}
-        resources_by_addr: dict[str, Resource] = {}
-        local_texts = _local_texts(file_input)
-        for res in file_input.head_resources:
-            addr = res.address()
-            resources_by_addr[addr] = res
-            if res.kind != Kind.RESOURCE:
+        for read in guards.reads(body):
+            address = read.address
+            needed = needed_by_address.get(address)
+            if needed is None or (read.line, address) in reported:
                 continue
-            count_attr = res.attributes.get("count")
-            if count_attr is not None and addr not in never_empty:
-                count_src = _attr_source(file_input.head_source, count_attr)
-                conditional_guards[addr] = _extract_guard_condition(count_src)
-
-        for match in _RESOURCE_ZERO_INDEX_RE.finditer(cleaned):
-            addr = match.group(1)
-            if addr not in conditional_guards:
+            if says_it_exists(read.conditions, address) or (needed and needed <= read.conditions):
                 continue
-            target_cond = conditional_guards[addr]
-            line = _line_of_offset(cleaned, match.start())
-            key = (line, addr)
-            if key in reported:
-                continue
-            enclosing_addr = _resource_at_line(file_input.head_resources, line)
-            enclosing_res = resources_by_addr.get(enclosing_addr) if enclosing_addr else None
-            if enclosing_res is not None and (
-                _is_guarded_by_enclosing(file_input.head_source, enclosing_res, line, target_cond)
-                or _repeats_under(
-                    file_input.head_source,
-                    enclosing_res,
-                    _argument_text(file_input.head_source, enclosing_res, line) or lines[line - 1],
-                    target_cond,
-                    local_texts,
-                    conditions_of_reads(file_input.head_source, file_input.path, addr, line),
-                )
-                or _repeats_over(file_input.head_source, enclosing_res, addr)
-            ):
-                continue
-            line_text = lines[line - 1]
-            if "try(" in line_text or "one(" in line_text:
-                continue
-            if "?" in line_text and _ternary_guards_target(line_text, addr, target_cond):
-                continue
-            reported.add(key)
+            reported.add((read.line, address))
+            # Read whatever happens, it fails as soon as the count is 0. Read under another
+            # condition, it fails for some values of the inputs only, which may never be given.
+            severity = Severity.MEDIUM if read.conditions else Severity.HIGH
             findings.append(
                 Finding(
                     file=file_input.path,
-                    line=line,
+                    line=read.line,
                     category=Category.TUTORIAL_PATTERN,
                     rule_name="unsafe_zero_index_on_conditional",
-                    severity=Severity.HIGH,
-                    resource=enclosing_addr or addr,
+                    severity=severity,
+                    resource=read.reader,
                     message=(
-                        f"{addr}[0] indexes a conditional resource without a guard — "
-                        "terraform plan/apply will fail with an index-out-of-range error whenever count is 0"
+                        f"{read.reader} reads {address}[0], which does not exist when its count "
+                        "is 0, and nothing here checks it first — the plan then fails"
                     ),
-                    suggestion=f"Wrap with try({addr}[0]..., null) or one({addr}[*]...).",
+                    suggestion=f"Wrap with try({address}[0]..., null) or one({address}[*]...).",
                 )
             )
-
         return findings
-
-
-_LEN_GT_ZERO_RE = re.compile(r"^length\s*\(\s*([^)]+?)\s*\)\s*(?:>|!=)\s*0$")
-
-
-def _strip_assignment(expr: str) -> str:
-    """Strip leading `<attr> = ` from a full attribute slice."""
-    norm = " ".join(expr.split())
-    if "=" in norm:
-        lhs, _, rhs = norm.partition("=")
-        if (
-            not lhs.endswith(("!", "<", ">"))
-            and not rhs.startswith("=")
-            and re.fullmatch(r"[a-zA-Z0-9_-]+\s*", lhs)
-        ):
-            return rhs.strip()
-    return norm
-
-
-def _norm_expr(expr: str) -> str:
-    return " ".join(_strip_assignment(expr).split()).strip("()")
-
-
-def _extract_guard_condition(expr: str) -> str:
-    """Extract the boolean predicate from `cond ? non_empty : empty` (or the whole expr)."""
-    norm = _norm_expr(expr)
-    if "?" in norm:
-        return _norm_expr(norm.split("?", 1)[0])
-    return norm
-
-
-def _condition_implies(caller_expr: str, target_cond: str) -> bool:
-    """Return True if `caller_expr` (from count/for_each) guarantees `target_cond` holds."""
-    if not caller_expr or not target_cond:
-        return False
-    caller_norm = _norm_expr(caller_expr)
-    target_norm = _norm_expr(target_cond)
-    # 1. Exact or conjunctive match on ternary predicate (`cond ? ... : ...`).
-    if "?" in caller_norm:
-        caller_cond = _extract_guard_condition(caller_norm)
-        if caller_cond == target_norm:
-            return True
-        # e.g., `var.create && var.share_resource` implies `var.create`.
-        conjuncts = [_norm_expr(part) for part in caller_cond.split("&&")]
-        if target_norm in conjuncts:
-            return True
-    # 2. Target is `length(X) > 0` and caller iterates `for_each = X` (or `toset(X)`).
-    len_match = _LEN_GT_ZERO_RE.match(target_norm)
-    if len_match:
-        collection = _norm_expr(len_match.group(1))
-        if caller_norm == collection or caller_norm == f"toset({collection})":
-            return True
-    # 3. Direct equality (e.g. both use `length(var.x)`).
-    return caller_norm == target_norm
-
-
-_LOCAL_REFERENCE_RE = re.compile(r"\blocal\.([A-Za-z0-9_-]+)")
-_MAX_LOCAL_EXPANSIONS = 5
-
-
-def _local_texts(file_input: FileInput) -> dict[str, str]:
-    """Each local's expression as written, by name."""
-    expressions = getattr(file_input.scope, "local_expressions", {})
-    texts: dict[str, str] = {}
-    for name, expression in expressions.items():
-        source = file_input.module_sources.get(expression.range.filename, file_input.head_source)
-        texts[name] = _norm_expr(
-            source[expression.range.start.byte : expression.range.end.byte].decode(
-                "utf-8", errors="replace"
-            )
-        )
-    return texts
-
-
-def _expanded(expression: str, local_texts: dict[str, str]) -> str:
-    """An expression followed by those of the locals it reads, so that a condition kept in a
-    local is seen."""
-    text = expression
-    for _ in range(_MAX_LOCAL_EXPANSIONS):
-        names = set(_LOCAL_REFERENCE_RE.findall(text))
-        added = [local_texts.pop(name) for name in sorted(names) if name in local_texts]
-        if not added:
-            break
-        text = " ; ".join([text, *added])
-    return text
-
-
-def _argument_text(source: bytes, res: Resource, line: int) -> str:
-    """The whole argument written around a line, which can start many lines above it."""
-    for attribute in res.attributes.values():
-        if attribute.range.start.line <= line <= attribute.range.end.line:
-            return attribute.range.slice(source).decode("utf-8", errors="replace")
-    return ""
-
-
-def _repeats_over(source: bytes, res: Resource, addr: str) -> bool:
-    """Whether a block has one instance per instance of the target, or none when the target has
-    none: `count = length(aws_eip.nat)`, `for_each = aws_eip.nat`."""
-    repetition = res.attributes.get("count") or res.attributes.get("for_each")
-    if repetition is None:
-        return False
-    target = re.escape(addr)
-    count = rf"length\(\s*{target}(?:(?:\[\*\]|\.\*)[\w.]*)?\s*\)"
-    written = _strip_assignment(_attr_source(source, repetition))
-    return bool(
-        re.fullmatch(rf"{count}|{target}|{count} (?:>|!=) 0 \? .+ : 0", written)
-        or re.match(rf"\{{ ?for [\w, ]+ in {target} :", written)
-    )
-
-
-def _repeats_under(
-    source: bytes,
-    res: Resource,
-    argument: str,
-    target_cond: str,
-    local_texts: dict[str, str],
-    conditions_by_read: list[list[str]],
-) -> bool:
-    """Whether the block that reads `addr[0]` is itself repeated under the target's condition:
-    `count = local.create_subnets ? 3 : 0` where `create_subnets = var.create && ...`, or
-    `for_each = { for k, v in var.rules : k => v if local.create_group }`. A condition on the
-    argument itself counts too, and so do those of the conditionals and `dynamic` blocks around
-    each read."""
-    if not target_cond:
-        return False
-    repetition = res.attributes.get("count") or res.attributes.get("for_each")
-    guards = _norm_expr(_attr_source(source, repetition)) if repetition is not None else ""
-    if "?" in argument:
-        guards += " ; " + _norm_expr(argument.partition("=")[2].split("?", 1)[0])
-    return all(
-        _guarantees(
-            _expanded(" ; ".join([guards, *conditions]), dict(local_texts)),
-            target_cond,
-            local_texts,
-            0,
-        )
-        for conditions in conditions_by_read or [[]]
-    )
-
-
-def _guarantees(guards: str, condition: str, local_texts: dict[str, str], depth: int) -> bool:
-    """Whether every part of a condition is written in the guards, directly or through the local
-    that holds it."""
-    for part in condition.split("&&"):
-        wanted = _norm_expr(part).strip("() ")
-        if _mentions(guards, wanted):
-            continue
-        name = wanted.removeprefix("local.")
-        written = local_texts.get(name) if name != wanted else None
-        if written is None or depth >= _MAX_LOCAL_EXPANSIONS:
-            return False
-        if not _guarantees(guards, written, local_texts, depth + 1):
-            return False
-    return True
-
-
-def _mentions(expression: str, condition: str) -> bool:
-    """Whether a condition is written in an expression, other than negated."""
-    return bool(
-        condition and re.search(rf"(?<![\w.!-]){re.escape(condition)}(?![\w-])", expression)
-    )
-
-
-def _is_guarded_by_enclosing(source: bytes, res: Resource, line: int, target_cond: str) -> bool:
-    """Return True if `res`'s count, for_each, or an enclosing dynamic block guards `target_cond`."""
-    count_attr = res.attributes.get("count")
-    if count_attr is not None and _condition_implies(_attr_source(source, count_attr), target_cond):
-        return True
-    for_each_attr = res.attributes.get("for_each")
-    if for_each_attr is not None and _condition_implies(
-        _attr_source(source, for_each_attr), target_cond
-    ):
-        return True
-    # Check enclosing `dynamic` blocks (recursively).
-    # Note: `block.range` covers the block header line, so check whether `line`
-    # appears inside any attribute (or nested block) under the `dynamic` block.
-    stack = list(res.blocks)
-    while stack:
-        block = stack.pop()
-        if block.type == "dynamic":
-            dyn_fe = block.attributes.get("for_each")
-            if (
-                dyn_fe is not None
-                and _block_contains_line(block, line)
-                and _condition_implies(_attr_source(source, dyn_fe), target_cond)
-            ):
-                return True
-        stack.extend(block.blocks)
-    return False
-
-
-def _block_contains_line(block: object, line: int) -> bool:
-    """Return True if `line` falls within any attribute or nested block of `block`."""
-    from ..parser import NestedBlock
-
-    assert isinstance(block, NestedBlock)
-    if block.range.start.line <= line <= block.range.end.line:
-        return True
-    for attr in block.attributes.values():
-        if attr.range.start.line <= line <= attr.range.end.line:
-            return True
-    return any(_block_contains_line(child, line) for child in block.blocks)
-
-
-def _ternary_guards_target(line_text: str, addr: str, target_cond: str) -> bool:
-    """Return True if an inline ternary on `line_text` actually guards `addr[0]`."""
-    cond_part = _norm_expr(line_text.split("?", 1)[0])
-    if addr in cond_part:
-        return True
-    if target_cond and (target_cond in cond_part or cond_part in target_cond):
-        return True
-    # Negated form: target has `x == null ? 1 : 0` and line has `x != null ? x : addr[0]`
-    if target_cond.endswith("== null"):
-        base = target_cond[: -len("== null")].strip()
-        if f"{base} != null" in cond_part:
-            return True
-    if target_cond.endswith("!= null"):
-        base = target_cond[: -len("!= null")].strip()
-        if f"{base} == null" in cond_part:
-            return True
-    return False
 
 
 # --- 9. relative_file_path_without_path_module ----------------------------

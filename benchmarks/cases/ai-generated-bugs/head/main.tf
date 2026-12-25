@@ -313,6 +313,12 @@ resource "aws_s3_bucket" "cond_bucket" {
   bucket = "cond-bucket-xyz"
 }
 
+resource "aws_db_instance" "other_shared" {
+  count             = var.enable_shared ? 1 : 0
+  instance_class    = "db.t3.micro"
+  storage_encrypted = true
+}
+
 resource "aws_ssm_parameter" "idx_bad_1" {
   name  = "/app/bucket1"
   type  = "String"

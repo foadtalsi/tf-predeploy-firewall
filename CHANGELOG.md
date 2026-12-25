@@ -38,6 +38,26 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 - The help, the messages and the documentation name the two paid plans, Starter and Scale. The
   auto-fix allowance in the usage guide is corrected: 100 requests a month on Starter, unlimited
   on Scale.
+- `unsafe_zero_index_on_conditional` compares the condition of the read with the condition of the
+  `count`, through locals, repeated blocks and nested conditionals. It also covers reads in `locals`
+  and in `module` blocks. It blocks when nothing guards the read, and is medium when the read is
+  under another condition.
+- `undeclared_reference` is medium in a folder written to be copied or linked elsewhere: no module
+  calls it, and its name starts with `_`, or it holds only resources and a folder above declares
+  the name.
+- `module_call_mismatch` is medium for a missing output read inside `try` or `can`, which uses its
+  fallback instead of failing.
+- `unreadable_file` is medium for a link to a file that is not in the repository.
+
+### Fixed
+
+- Values in `.tfvars` and Terragrunt files are judged like resource arguments: Google resource
+  names, identifiers, public keys and DNS record names are no longer reported as secrets.
+- Vault references (`bao:`), values filled at run time (`$__env{...}`, `${...}`, `{{ ... }}`), names
+  of environment variables such as `HF_TOKEN`, and `mock` values are no longer reported as
+  credentials.
+- Domain ownership proofs and Ed25519 public keys are no longer reported as AWS secret keys, nor the
+  path of a file in a bucket as a random secret.
 
 ## [v1.18.0] - 2026-12-25
 

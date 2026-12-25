@@ -72,6 +72,9 @@ NOT_A_SECRET_BY_NAME = f"(?i)(?:{_CREDENTIAL_NAME_BODY})|(?:{_PUBLIC_NAME_BODY})
 # literal under them.
 SECRET_LIKE_NAMES = r"(?i)(passw|secret|token|key|credential)"
 
+# Names of an object's path in a bucket: `s3_file_key = "plugins/connector-4.1.14.zip"`.
+OBJECT_PATH_NAMES = r"(^|_)(object|file|s3|bucket)_key$"
+
 PLACEHOLDER_NAMES = (
     r"(?i)^(example|test|demo|foo|bar|my[-_]?bucket|my[-_]?app|sample|tmp|temp"
     r"|placeholder)([-_].*)?$"
@@ -91,6 +94,9 @@ IDENTIFIER_NAMES = (
     # A commit is 40 hexadecimal characters, and a digest 32 to 128 of them. Both are written in
     # tags and image references to say what was deployed.
     r"|(^|_)(commit|sha|sha1|sha256|sha512|md5|revision|checksum|digest|fingerprint)$"
+    # The name a Cloudflare rule keeps when it is edited, and the name of a DNS record that
+    # proves a domain is yours.
+    r"|^(ref|name)$"
 )
 
 
@@ -697,8 +703,12 @@ RULES: list[Rule] = [
         message="{location}{attr_q} value matches pattern: {label}{via} — remove from source and use a secret reference",
         match=credential_value_match(
             # Not next to a dot, a dash or an underscore: the 40 characters are then a piece of
-            # a longer name, such as an Azure resource id holding a GUID.
-            value_matches="(?i)(?<![a-z0-9/+._-])[a-z0-9/+]{40}(?![._-])",
+            # a longer name, such as an Azure resource id holding a GUID. Nor the start of
+            # exactly 43: that is 32 bytes in base64, such as an Ed25519 public key or the
+            # proof that a domain is yours.
+            value_matches=(
+                "(?i)(?<![a-z0-9/+._-])[a-z0-9/+]{40}(?![._-])(?![a-z0-9/+]{3}=?(?![a-z0-9/+=]))"
+            ),
             value_not_encoded_text=True,
             confirm="base64_secret",
         ),
@@ -730,6 +740,7 @@ RULES: list[Rule] = [
         message="{location}{attr_q} value is a high-entropy string ({bits} bits/char over {length} chars){via} — this is the statistical signature of a machine-generated secret; if it is one, move it out of source and rotate it",
         match=credential_value_match(
             attr_name_matches=SECRET_LIKE_NAMES,
+            also_not_secret_names=OBJECT_PATH_NAMES,
             predicate="looks_like_secret",
         ),
     ),
@@ -3822,7 +3833,8 @@ DOCS: list[CategoryDoc] = [
             "  previous one does not parse, so changes that force a replacement were not\n"
             "  detected.\n"
             "- `unreadable_file` (high): a changed file whose content could not be read,\n"
-            "  such as a symbolic link pointing outside the repository.\n"
+            "  such as a symbolic link pointing outside the repository. It is medium for\n"
+            "  a link to a file that is not in the repository, which hides nothing.\n"
             "- `schema_version_mismatch` (high, or medium): the provider version in use,\n"
             "  read from `required_providers`, a `provider` block and\n"
             "  `.terraform.lock.hcl`, is not the one the schema describes, so\n"

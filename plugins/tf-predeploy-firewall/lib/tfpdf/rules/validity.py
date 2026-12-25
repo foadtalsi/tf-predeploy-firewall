@@ -26,6 +26,7 @@ from ..parser import Kind, Resource
 from ..report.finding import Category, Finding, Severity
 from ..schema import Constraints, KnowledgeBase, ResourceSchema, signatures
 from .base import FileInput
+from .guards import references_with_a_fallback
 from .known_aws import closest_known
 
 # --- against the provider's schema ----------------------------------------
@@ -356,18 +357,45 @@ class UndeclaredReferenceRule:
             if subject in reported:
                 continue  # Once per file: the declaration is what is missing.
             reported.add(subject)
+            # An attribute that does not exist is a mistake in whatever folder the file ends up.
+            is_a_missing_name = subject.rpartition(".")[0] not in declarations.names
+            is_a_piece = is_a_missing_name and _is_a_piece_of_a_module(file_input, subject)
             findings.append(
                 Finding(
                     file=file_input.path,
                     line=traversal.range.start.line,
                     category=Category.UNKNOWN_ATTRIBUTE,
                     rule_name="undeclared_reference",
-                    severity=Severity.HIGH,
+                    severity=Severity.MEDIUM if is_a_piece else Severity.HIGH,
                     resource=owner,
                     message=message,
                 )
             )
         return findings
+
+
+def _is_a_piece_of_a_module(file_input: FileInput, missing_name: str) -> bool:
+    """Whether a file is written to be copied or linked into another folder, where the name it
+    misses is declared.
+
+    Its folder is called by no module. Either its name starts with an underscore, as in
+    `_shared`, or it holds nothing but resources and a folder above declares the name.
+    """
+    if file_input.is_called_module or not file_input.repo_dir:
+        return False
+    folder = PurePosixPath(file_input.path).parent
+    if folder.name.startswith("_"):
+        return True
+    for path, source in file_input.module_sources.items():
+        body = parse_body(path, source)
+        if body is None or any(block.type not in ("resource", "data") for block in body.blocks):
+            return False
+    root = Path(file_input.repo_dir).resolve()
+    for above in folder.parents:
+        declarations = _declarations_in(root, root / above)
+        if declarations is not None and missing_name in declarations.names:
+            return True
+    return False
 
 
 def references(body: Body) -> Iterator[tuple[str, Traversal]]:
@@ -553,14 +581,14 @@ class ModuleCallMismatchRule:
         own = whole_module(file_input)
         findings: list[Finding] = []
 
-        def report(name: str, line: int, message: str) -> None:
+        def report(name: str, line: int, message: str, severity: Severity = Severity.HIGH) -> None:
             findings.append(
                 Finding(
                     file=file_input.path,
                     line=line,
                     category=Category.UNKNOWN_ATTRIBUTE,
                     rule_name="module_call_mismatch",
-                    severity=Severity.HIGH,
+                    severity=severity,
                     resource=f"module.{name}",
                     message=message,
                 )
@@ -604,6 +632,7 @@ class ModuleCallMismatchRule:
                 )
 
         reported: set[str] = set()
+        with_a_fallback = references_with_a_fallback(body)
         for _, traversal in references(body):
             output = module_output(traversal)
             if output is None or output[0] not in called or ".".join(output) in reported:
@@ -614,11 +643,14 @@ class ModuleCallMismatchRule:
             reported.add(".".join(output))
             closest = closest_known(output_name, called[name].outputs, 2)
             hint = f", did you mean {closest}?" if closest else ""
+            has_a_fallback = traversal.range.start.byte in with_a_fallback
+            consequence = "`try` always uses its fallback" if has_a_fallback else "the plan fails"
             report(
                 name,
                 traversal.range.start.line,
                 f"module.{name}.{output_name} does not exist: the module has no output "
-                f'"{output_name}"{hint} — the plan fails',
+                f'"{output_name}"{hint} — {consequence}',
+                Severity.MEDIUM if has_a_fallback else Severity.HIGH,
             )
         return findings
 
@@ -651,8 +683,16 @@ def _called_module(file_input: FileInput, block: Block) -> Declarations | None:
         directory = (root / Path(file_input.path).parent / written).resolve()
         if not directory.is_relative_to(root) or not directory.is_dir():
             return None  # missing_local_module_path reports it.
-        relative = directory.relative_to(root).as_posix()
-        sources: dict[str, bytes] = {}
+    except (OSError, ValueError):
+        return None
+    return _declarations_in(root, directory)
+
+
+def _declarations_in(root: Path, directory: Path) -> Declarations | None:
+    """What a directory of the repository declares, or None when that is not certain."""
+    relative = directory.relative_to(root).as_posix()
+    sources: dict[str, bytes] = {}
+    try:
         for file in sorted(directory.iterdir()):
             if not is_configuration(file.name):
                 continue

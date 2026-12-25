@@ -1495,7 +1495,8 @@ def _isolated_block_credentials(
         if diag.has_errors() or val.type is not hcl.STRING or val.is_null():
             return None
         raw = val.as_string()
-        if not raw or raw in ("true", "false") or looks_like_placeholder(raw):
+        # As for a resource argument, no credential fits in three characters.
+        if len(raw) < 4 or raw in ("true", "false") or looks_like_placeholder(raw):
             return None
         _, ok = could_be_a_secret(raw)
         return raw if ok else None

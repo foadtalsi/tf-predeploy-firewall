@@ -7,6 +7,7 @@ of these is a finding of its own. Their definitions in ruledef/rules.py carry th
 
 from __future__ import annotations
 
+from ..diff.git import BROKEN_LINK
 from ..hcl import HCLParseError
 from ..providerversion import ProviderPin
 from ..report.finding import Category, Finding, Severity
@@ -60,7 +61,7 @@ def unreadable_file(path: str, reason: str) -> Finding:
         line=1,
         category=Category.INCOMPLETE_ANALYSIS,
         rule_name="unreadable_file",
-        severity=UNPARSABLE_FILE_SEVERITY,
+        severity=Severity.MEDIUM if reason == BROKEN_LINK else UNPARSABLE_FILE_SEVERITY,
         resource="-",
         message=f"this changed file {reason} — no rule ran on it, so nothing in it was checked",
     )

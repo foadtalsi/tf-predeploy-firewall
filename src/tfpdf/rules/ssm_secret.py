@@ -48,7 +48,7 @@ class SsmParameterExposesSecretRule:
                 and len(stored.raw_value) >= _SHORTEST_SECRET
                 and not looks_like_placeholder(stored.raw_value)
                 # A recognized key format is reported by its own rule.
-                and not match_credential_value_pattern(stored.raw_value)[1]
+                and not match_credential_value_pattern("value", stored.raw_value)[1]
             )
             unencrypted = value(resource, "type") in ("String", "StringList")
             if not unencrypted and not written_here:

@@ -79,7 +79,7 @@ def _scan_map_expr(path: str, key_path: str, expr: Expression) -> list[Finding]:
             )
             continue
 
-        label, ok = match_credential_value_pattern(str_val)
+        label, ok = match_credential_value_pattern(key_name, str_val)
         if ok:
             findings.append(
                 Finding(

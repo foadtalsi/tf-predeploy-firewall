@@ -96,6 +96,10 @@ def _git_paths(repo_dir: str, *args: str) -> list[str]:
 
 _SYMLINK_MODE = "120000"
 
+#: Why a link has no content: each user creates the file it names, as with a shared
+#: `common.auto.tfvars`. Nothing in the repository goes unread.
+BROKEN_LINK = "is a symbolic link to a file that is not in the repository"
+
 
 def _is_symlink_at(repo_dir: str, ref: str, path: str) -> bool:
     """Whether path is a symbolic link at ref, or in the index when ref is empty."""
@@ -135,6 +139,8 @@ def _read_at(repo_dir: str, ref: str, path: str) -> tuple[bytes | None, str]:
     target = link_target_inside(path, os.fsdecode(content))
     if target is None:
         return None, "is a symbolic link pointing outside the repository, not followed"
+    if _blob_size(repo_dir, ref, target) is None:
+        return None, BROKEN_LINK
     followed = show_file(repo_dir, ref, target)
     if followed is None:
         return None, "is a symbolic link whose target could not be read"
@@ -164,6 +170,8 @@ def read_worktree_file(root: Path, relative: str) -> tuple[bytes | None, str]:
     path = root / relative
     if not path.resolve().is_relative_to(root.resolve()):
         return None, "is a symbolic link pointing outside the repository, not followed"
+    if path.is_symlink() and not path.exists():
+        return None, BROKEN_LINK
     try:
         size = path.stat().st_size
         if size > MAX_FILE_BYTES:
