@@ -349,8 +349,9 @@ def _rows(path: Path) -> list[tuple[str, ...]]:
 
 
 def test_the_pr_comment_reports_exactly_the_same_findings(both: Path) -> None:
-    """Compare report lines as a multiset: historical Go sorting leaves equal file/line ties
-    unstable, while Python uses a total sort order.
+    """Compare report lines whatever their order: a report with more than ten problems starts
+    with the ten to fix first, which the Go scanner did not do. tests/test_fix_first.py checks
+    that order.
     """
     go = _rows(both / "go.md")
     # The report shows category titles, not ids, so an added finding is recognised by its
@@ -366,12 +367,6 @@ def test_the_pr_comment_reports_exactly_the_same_findings(both: Path) -> None:
 
     assert len(go) == len(py)
     assert Counter(go) == Counter(py), "the same findings, exactly"
-
-    key = [(r[1], int(r[2])) for r in go]
-    assert key == [(r[1], int(r[2])) for r in py], (
-        "the (file, line) sequence is identical — any difference is inside a group "
-        "sharing one, never a finding in the wrong place"
-    )
 
 
 def test_the_python_report_is_stable_across_runs(repo: Path, tmp_path: Path) -> None:
