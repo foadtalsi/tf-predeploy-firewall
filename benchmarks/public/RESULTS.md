@@ -2,7 +2,7 @@
 
 # Results on the public KICS cases
 
-1274 wrong examples and 1066 correct ones, from 632 KICS queries. This scanner 1.19.0, Checkov 3.4.11, Trivy 0.76.2. Cases a tool crashed on: This scanner 0, Checkov 0, Trivy 2. See [README.md](README.md) for the method and limits.
+1274 wrong examples and 1066 correct ones, from 632 KICS queries. This scanner 1.20.0, Checkov 3.4.11, Trivy 0.76.2. Cases a tool crashed on: This scanner 0, Checkov 0, Trivy 2. See [README.md](README.md) for the method and limits.
 
 | Problems caught | Problems | This scanner | Checkov | Trivy |
 |---|---:|---:|---:|---:|
