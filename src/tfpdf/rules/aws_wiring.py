@@ -119,12 +119,13 @@ def deliveries(graph: ModuleGraph) -> list[Delivery]:
 
 def _service_pattern(service: str) -> re.Pattern[str]:
     """Match a service principal as written, with or without a region in it:
-    logs.amazonaws.com, logs.eu-west-3.amazonaws.com, logs.${local.region}.amazonaws.com."""
+    logs.amazonaws.com, logs.eu-west-3.amazonaws.com, logs.${local.region}.amazonaws.com, or with
+    the suffix of the partition: logs.${data.aws_partition.current.dns_suffix}."""
     short = service.removesuffix(".amazonaws.com")
     return re.compile(
         r"(?<![\w.-])"
         + re.escape(short)
-        + r"(?:\.[a-z0-9-]+|\.\$\{[^}]+\})?\.amazonaws\.com(?:\.cn)?\b"
+        + r"(?:\.[a-z0-9-]+|\.\$\{[^}]+\})?\.(?:amazonaws\.com(?:\.cn)?\b|\$\{[^}]*dns_suffix\})"
     )
 
 

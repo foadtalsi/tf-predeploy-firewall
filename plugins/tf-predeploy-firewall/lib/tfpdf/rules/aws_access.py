@@ -141,7 +141,9 @@ def _is_wildcard_identity(resource_text: str) -> bool:
     if text == "*":
         return True
     match = _IAM_IDENTITY_ARN_RE.search(text)
-    return match is not None and "*" in match.group(2)
+    if match is None or match.group(2).startswith("aws-service-role/"):
+        return False  # Only an AWS service can take a service-linked role.
+    return "*" in match.group(2)
 
 
 # --- apigatewayv2_route_without_authorizer ------------------------------------------

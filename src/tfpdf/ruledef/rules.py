@@ -25,9 +25,10 @@ CREDENTIAL_ATTRIBUTE_NAMES = "(?i)" + _CREDENTIAL_NAME_BODY
 # picks a readable string so that a retried create does not create twice.
 # page_token is a pagination cursor a list data source returns and is given back.
 # Cloud Run's execution tokens are a suffix for the name of the execution they start.
+# TS_KUBE_SECRET is the name of the Kubernetes secret where Tailscale keeps its state.
 NOT_A_CREDENTIAL_DESPITE_NAME = (
     r"(?i)^(creation_token|client_token|idempotency_token|page_token"
-    r"|start_execution_token|run_execution_token)$"
+    r"|start_execution_token|run_execution_token|(.*_)?(kube|k8s|kubernetes)_secret)$"
 )
 
 # Blocks whose `secret` argument is the NAME of a secret in a secret manager, the way Cloud
@@ -782,7 +783,14 @@ RULES: list[Rule] = [
             # an egress network ACL entry are left out. The benchmark case
             # open-cidr-egress-and-routes holds them. A network ACL entry that denies
             # 0.0.0.0/0 closes the network.
-            skip_resource_types=["aws_vpc_security_group_egress_rule"],
+            # The range of a network is not an opening either: value_refused_by_cloud says that
+            # AWS refuses this one.
+            skip_resource_types=[
+                "aws_vpc_security_group_egress_rule",
+                "aws_vpc",
+                "aws_vpc_ipv4_cidr_block_association",
+                "aws_subnet",
+            ],
             skip_when_attribute_equals={
                 "type": "egress",
                 "egress": "true",

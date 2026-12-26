@@ -93,6 +93,9 @@ ORDINARY_PLACEHOLDER_WORDS = (
 #: The ending of the keys the AWS documentation uses.
 _DOCUMENTATION_KEY_ENDINGS = ("EXAMPLE", "EXAMPLEKEY")
 
+#: "PLEASE ENTER CLIENT SECRET", "PASTE TOKEN FROM THE PORTAL": a sentence that says what to do.
+_INSTRUCTION_RE = re.compile(r"(?:please\s+(?:enter|provide)|paste)\s+\S", re.IGNORECASE)
+
 _WORD_RE = re.compile(r"[a-z0-9]+")
 _DIGIT_BEFORE_A_LETTER_RE = re.compile(r"[0-9].*[a-z]", re.DOTALL)
 
@@ -109,7 +112,7 @@ def looks_like_placeholder(value: str) -> bool:
     # <YOUR_API_KEY>, <redacted>: a name in angle brackets is a slot to fill in.
     if stripped.startswith("<") and stripped.endswith(">"):
         return True
-    if set(stripped) <= _MASK_CHARACTERS:
+    if set(stripped) <= _MASK_CHARACTERS or _INSTRUCTION_RE.match(stripped):
         return True
     letters_and_digits = "".join(character for character in stripped.lower() if character.isalnum())
     if any(word in letters_and_digits for word in PLACEHOLDER_WORDS):
@@ -196,6 +199,8 @@ SETTING_WORDS = frozenset(
         "disable",
         "none",
         "null",
+        "undefined",
+        "notset",
         "auto",
         "automatic",
         "manual",
@@ -265,6 +270,30 @@ _DOMAIN_NAME_RE = re.compile(r"(?:[a-z0-9-]+\.){2,}[a-z]{2,}")
 _CREDENTIAL_VARIABLE_NAME_RE = re.compile(r"[A-Z]+_(?:[A-Z]+_)*(?:KEY|PASSWORD|SECRET|TOKEN)")
 
 
+#: `my-client-secret`, `billing-api-key`: words that say which secret goes there.
+_NAME_OF_A_SECRET_RE = re.compile(
+    r"(?:[a-z]+[-_])*(?:client|api|access|auth|private|oauth)[-_](?:key|secret|token)"
+)
+#: `$secrets:mcp-client-secret`: a name that the module looks up in one of its inputs.
+_LOOKUP_RE = re.compile(r"\$[a-z_]+:[\w./-]+")
+
+#: `/prod/billing/api-token`: the path of a parameter, in lowercase words. A random value that
+#: starts with a slash has capitals or digits in it.
+_PARAMETER_PATH_RE = re.compile(r"(?:/[a-z]+(?:[-_.][a-z]+)*){2,}")
+
+_ISSUED_KEY_NAME_RE = re.compile(r"(?:key|token)$", re.IGNORECASE)
+_ACCESS_KEY_NAME_RE = re.compile(r"(?<!secret_)access_key$", re.IGNORECASE)
+
+
+def is_no_key(name: str, value: str) -> bool:
+    """Whether a key or a token is given a value nobody issued: `api_key = "test"`, which a
+    provider that is only read needs, or the user name MinIO takes as an access key. A password is
+    chosen by a person, and can be "test"."""
+    if _ACCESS_KEY_NAME_RE.search(name):
+        return value.isalpha() and len(value) < 16
+    return _ISSUED_KEY_NAME_RE.search(name) is not None and value.lower() == "test"
+
+
 def could_be_a_secret(value: str) -> tuple[float, bool]:
     """Whether a literal under a credential name could hold the credential: not a setting word
     such as a unit of time, not a reference to a secret manager, not a domain name, and not a
@@ -285,6 +314,10 @@ def could_be_a_secret(value: str) -> tuple[float, bool]:
     if _CREDENTIAL_VARIABLE_NAME_RE.fullmatch(value.strip()):
         return 0.0, False
     if _is_connection_string_without_credential(value.strip()):
+        return 0.0, False
+    if _NAME_OF_A_SECRET_RE.fullmatch(value.strip()) or _LOOKUP_RE.fullmatch(value.strip()):
+        return 0.0, False
+    if _PARAMETER_PATH_RE.fullmatch(value.strip()):
         return 0.0, False
     return 0.0, True
 

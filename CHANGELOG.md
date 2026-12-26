@@ -50,6 +50,31 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 - `unknown_function_call` no longer says that `terraform validate` refuses the file: a wrong number of
   arguments can go unnoticed until the call is evaluated.
 - `invalid_cross_module_reference` no longer reports a resource named `modules`.
+- Every blocking finding on 34 public repositories was reviewed. These no longer block:
+  - a name or a Google member built from a module input left empty, and `0.0.0.0/0` given as the range
+    of a network, which `value_refused_by_cloud` already reports;
+  - `nonsensitive` on a list of names, or on a public AWS parameter read through a variable;
+  - the name of a secret under a credential argument (`my-client-secret`, `$secrets:name`), and `test`
+    given as a key or a token. A password set to `test` still blocks;
+  - an identifier read through a variable such as `var.account_id`;
+  - `aws_iam_policy_attachment` on a policy the module creates and attaches once: now medium;
+  - IAM writes limited to service-linked roles;
+  - `events.${local.dns_suffix}`, now recognized as the EventBridge principal;
+  - a Secrets Manager wildcard after a prefix, `secret:${local.name_prefix}*`;
+  - a security group that only receives database or file system traffic and has no egress rule;
+  - a `name` holding a random part with `keepers`, with `create_before_destroy`;
+  - a shell variable that a `local-exec` script fills itself.
+- The scanner was then run on 30 other public repositories. These no longer block either:
+  - an instruction or an empty word under a credential name (`PLEASE ENTER CLIENT SECRET`, `notset`),
+    and the path of a parameter (`/prod/billing/api-token`);
+  - a target group whose name starts with `internal-`, which only a load balancer is refused;
+  - `nonsensitive` on a digest, a user name or an SSM parameter of type `String`;
+  - an `aws_network_acl` entry that admits all traffic, which is how AWS creates them. An entry that
+    opens one port, such as SSH, still blocks;
+  - a security group without egress that is passed to a module as an additional one;
+  - a `name` holding `uuid()` or `timestamp()`, with `create_before_destroy`.
+- An argument the provider removed, such as `vpc = true` on `aws_eip`, is reported once, with what
+  replaces it, and no longer a second time as an unknown argument.
 
 ## [v1.19.0] - 2026-12-25
 

@@ -33,12 +33,16 @@ from ..parser import (
 )
 from ..parser.partial import literal_fragments
 from ..providerversion import ProviderPin
-from ..report.finding import Finding
+from ..report.finding import Finding, Severity
 from ..schema import KnowledgeBase
 from . import incomplete
 from .base import FileInput, Rule, RunOptions
 from .changedattrs import ChangedAttrKey, changed_attrs_for_resource
-from .context import adjust_for_resource_context, drop_web_ingress_of_public_load_balancers
+from .context import (
+    adjust_for_resource_context,
+    drop_network_acls_left_open,
+    drop_web_ingress_of_public_load_balancers,
+)
 from .declarative import nested_blocks_with_enclosing
 from .destroyed import (
     DirectoryRevision,
@@ -764,6 +768,7 @@ def _run(
                 findings.append(finding)
 
     if options.contextual_severity:
+        findings = drop_network_acls_left_open(findings, resources_by_key)
         findings = drop_web_ingress_of_public_load_balancers(
             findings, resources_by_key, module_resources_by_file
         )
@@ -788,6 +793,7 @@ def _run(
         repinned_by_file=repinned_by_file,
         accepted=frozenset(options.accept_provider_version_mismatch),
     )
+    findings = _without_arguments_reported_as_removed(findings)
 
     if unchecked_resources_by_type:
         notes.append(note_for_types_without_schema(unchecked_resources_by_type))
@@ -1170,6 +1176,22 @@ def _without_repeats(findings: list[Finding]) -> list[Finding]:
     return kept
 
 
+def _without_arguments_reported_as_removed(findings: list[Finding]) -> list[Finding]:
+    """Drop "unknown argument" where another finding already says that the provider removed the
+    argument and what replaces it: `vpc = true` on an aws_eip."""
+    removed = {
+        (finding.file, finding.line, finding.resource)
+        for finding in findings
+        if finding.rule_name == "deprecated_attribute" and finding.severity is Severity.HIGH
+    }
+    return [
+        finding
+        for finding in findings
+        if finding.rule_name != "unknown_attribute"
+        or (finding.file, finding.line, finding.resource) not in removed
+    ]
+
+
 def _finding_key(finding: Finding) -> tuple[str, str, str, int, str]:
     return (finding.rule_name, str(finding.category), finding.file, finding.line, finding.resource)
 
@@ -1460,7 +1482,7 @@ def _isolated_block_credentials(
 
     from ..report.finding import Category, Severity
     from ..ruledef.rules import CREDENTIAL_ATTRIBUTE_NAMES, NOT_A_CREDENTIAL_DESPITE_NAME
-    from .entropy import could_be_a_secret, looks_like_placeholder
+    from .entropy import could_be_a_secret, is_no_key, looks_like_placeholder
     from .pack import recognized_credential_in_text
 
     if not source:
@@ -1497,6 +1519,8 @@ def _isolated_block_credentials(
         raw = val.as_string()
         # As for a resource argument, no credential fits in three characters.
         if len(raw) < 4 or raw in ("true", "false") or looks_like_placeholder(raw):
+            return None
+        if is_no_key(name, raw):
             return None
         _, ok = could_be_a_secret(raw)
         return raw if ok else None

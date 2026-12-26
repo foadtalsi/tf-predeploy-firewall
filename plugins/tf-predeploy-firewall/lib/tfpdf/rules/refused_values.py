@@ -11,8 +11,9 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from .. import hcl
 from ..hcl.ast import TupleConsExpr
-from ..parser import Kind, NestedBlock, Resource
+from ..parser import Attribute, Kind, NestedBlock, Resource
 from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
 from .aws_graph import ModuleGraph
@@ -36,6 +37,12 @@ _LOAD_BALANCER_NAME = _NameRule(
     r"(?!internal-)[A-Za-z0-9](?:[A-Za-z0-9-]{0,30}[A-Za-z0-9])?",
     "at most 32 letters, digits and hyphens, without a hyphen at either end",
 )
+#: Only a load balancer is refused a name that starts with "internal-".
+_TARGET_GROUP_NAME = _NameRule(
+    "name",
+    _LOAD_BALANCER_NAME.pattern.removeprefix("(?!internal-)"),
+    _LOAD_BALANCER_NAME.explanation,
+)
 _DATABASE_NAME = "(?!.*--)[A-Za-z](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
 _DATABASE_NAME_EXPLANATION = (
     "at most 63 letters, digits and single hyphens, starting with a letter and not ending with a "
@@ -57,7 +64,7 @@ _NAME_RULES: dict[str, _NameRule] = {
     "aws_lb": _LOAD_BALANCER_NAME,
     "aws_alb": _LOAD_BALANCER_NAME,
     "aws_elb": _LOAD_BALANCER_NAME,
-    "aws_lb_target_group": _LOAD_BALANCER_NAME,
+    "aws_lb_target_group": _TARGET_GROUP_NAME,
     "aws_alb_target_group": _LOAD_BALANCER_NAME,
     "aws_s3_bucket": _NameRule(
         "bucket",
@@ -113,16 +120,39 @@ _NAME_RULES: dict[str, _NameRule] = {
 }
 
 
+_VARIABLE_REFERENCE_RE = re.compile(r"(?<![\w.])var\.([\w-]+)")
+
+
+def _waits_for_an_input(graph: ModuleGraph, resource: Resource, attribute: Attribute) -> bool:
+    """Whether the value is built from a variable whose default is "": a module leaves its input
+    empty for the caller to fill, and the value it gives until then is not the real one."""
+    scope = attribute.context
+    while scope is not None and "var" not in scope.variables:
+        scope = scope.parent
+    if scope is None:
+        return False
+    inputs = scope.variables["var"].as_value_map()
+    text = graph.with_locals_written_out(graph.value_text(resource, attribute))
+    for name in _VARIABLE_REFERENCE_RE.findall(text):
+        given = inputs.get(name)
+        if given is not None and given.is_wholly_known() and hcl.to_string(given)[0] == "":
+            return True
+    return False
+
+
 class NameRefusedByCloudRule:
     """A resource name with a character or a length the cloud does not accept."""
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         findings: list[Finding] = []
+        graph = ModuleGraph(file_input)
         for resource in managed(file_input, *_NAME_RULES):
             rule = _NAME_RULES[resource.type]
             for holder in _holders(resource, rule.block):
                 name = value(holder, rule.argument)
                 if not name or re.fullmatch(rule.pattern, name):
+                    continue
+                if _waits_for_an_input(graph, resource, holder.attributes[rule.argument]):
                     continue
                 findings.append(
                     finding(
@@ -450,6 +480,8 @@ _GOOGLE_ROLE_RE = re.compile(r"(?:roles|projects/[^/]+/roles|organizations/[^/]+
 def _google_grant(graph: ModuleGraph, resource: Resource) -> _Problem | None:
     for argument in ("member", "members"):
         attribute = resource.attributes.get(argument)
+        if attribute is not None and _waits_for_an_input(graph, resource, attribute):
+            continue
         for member in values(attribute):
             if member and not _GOOGLE_MEMBER_RE.fullmatch(member):
                 return _line(resource, argument), (

@@ -140,6 +140,35 @@ def drop_web_ingress_of_public_load_balancers(
     return kept
 
 
+def drop_network_acls_left_open(
+    findings: list[Finding], resources_by_key: dict[tuple[str, str], Resource]
+) -> list[Finding]:
+    """Drop open-ingress findings on a network ACL entry that admits all traffic.
+
+    AWS creates network ACLs that way and leaves the filtering to security groups. An ACL does not
+    remember connections, so closing it also stops the answers to what the subnet asks for. An
+    entry that opens one port, such as SSH, stays reported.
+    """
+    return [
+        finding
+        for finding in findings
+        if finding.rule_name not in OPEN_INGRESS_RULES
+        or not _is_acl_entry_for_all_traffic(
+            resources_by_key.get((finding.file, finding.resource)), finding.line
+        )
+    ]
+
+
+def _is_acl_entry_for_all_traffic(resource: Resource | None, line: int) -> bool:
+    if resource is None or resource.type != "aws_network_acl":
+        return False
+    return any(
+        _aws_port_range(block.attributes, "protocol") == "all"
+        for block in resource.blocks
+        if block.type == "ingress" and _block_has_attribute_on_line(block, line)
+    )
+
+
 def _opens_only_a_web_port(resource: Resource, line: int) -> bool:
     ports = exposed_ports(resource, line)
     return isinstance(ports, tuple) and ports[0] == ports[1] and ports[0] in WEB_PORTS

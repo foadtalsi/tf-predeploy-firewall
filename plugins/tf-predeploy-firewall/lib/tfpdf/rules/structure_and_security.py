@@ -9,10 +9,11 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from ..parser import Kind
+from ..parser import Kind, Resource
 from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
 from .ai_patterns import _line_of_offset, _resource_at_line, _strip_comments
+from .aws_graph import ModuleGraph
 from .base import FileInput
 from .cross_resource import _attr_text, _module_context
 from .known_aws import (
@@ -393,22 +394,47 @@ class InvalidCrossModuleReferenceRule:
 # --- 6. iam_policy_attachment_exclusive -----------------------------------
 
 
+_OWN_POLICY_RE = re.compile(r"(?<![\w.])aws_iam_policy\.([\w-]+)")
+
+
+def _attaches_its_own_policy(graph: ModuleGraph, attachment: Resource) -> bool:
+    """Whether the policy is created by this module and attached nowhere else in it: there is then
+    nothing to detach, until someone attaches the policy elsewhere."""
+    policy_arn = attachment.attributes.get("policy_arn")
+    if policy_arn is None:
+        return False
+    policies = set(_OWN_POLICY_RE.findall(graph.value_text(attachment, policy_arn)))
+    if len(policies) != 1:
+        return False
+    attached_elsewhere = {
+        name
+        for resource in graph.resources
+        if resource.address() != attachment.address() and "policy_arn" in resource.attributes
+        for name in _OWN_POLICY_RE.findall(
+            graph.value_text(resource, resource.attributes["policy_arn"])
+        )
+    }
+    return policies.isdisjoint(attached_elsewhere)
+
+
 class IamPolicyAttachmentExclusiveRule:
     """Detect `aws_iam_policy_attachment` which exclusively manages a policy account-wide."""
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         findings: list[Finding] = []
+        graph = ModuleGraph(file_input)
         for res in file_input.head_resources:
             if res.kind != Kind.RESOURCE or res.type != "aws_iam_policy_attachment":
                 continue
             addr = res.address()
+            attached_here_only = _attaches_its_own_policy(graph, res)
             findings.append(
                 Finding(
                     file=file_input.path,
                     line=res.def_range.start.line,
                     category=Category.PERMISSIVE_IAM,
                     rule_name="iam_policy_attachment_exclusive",
-                    severity=Severity.HIGH,
+                    severity=Severity.MEDIUM if attached_here_only else Severity.HIGH,
                     resource=addr,
                     message=(
                         f"{addr} uses `aws_iam_policy_attachment`, which takes exclusive ownership "

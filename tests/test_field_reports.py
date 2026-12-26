@@ -8,7 +8,7 @@ import pytest
 
 from tfpdf import providerversion
 from tfpdf.diff import ChangedFile
-from tfpdf.report.finding import Finding
+from tfpdf.report.finding import Finding, Severity
 from tfpdf.rules import default_rules, run
 from tfpdf.schema import KnowledgeBase
 from tfpdf.schema import load as load_schema
@@ -147,7 +147,10 @@ def test_a_pin_that_covers_our_schema_is_still_judged(kb: KnowledgeBase) -> None
     """Continue schema checks when the pinned range includes the loaded schema."""
     pinned_6 = PINNED_3.replace("~> 3.0", "~> 6.0")
     findings = _scan(kb, EIP, **{"versions.tf": pinned_6})
-    assert [f for f in findings if f.rule_name == "unknown_attribute"]
+    # The provider removed the argument, which is said once, with what replaces it.
+    assert [f.severity for f in findings if f.rule_name == "deprecated_attribute"] == [
+        Severity.HIGH
+    ]
 
 
 def test_a_pinned_provider_does_not_silence_value_rules(kb: KnowledgeBase) -> None:

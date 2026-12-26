@@ -280,3 +280,441 @@ def test_plural_modules(
     files = {"main.tf": f'output "id" {{ value = {value} }}\n'}
     found = _severities(knowledge_base, "invalid_cross_module_reference", files, tmp_path)
     assert len(found) == expected
+
+
+# --- the review of every blocking finding on the public repositories --------
+
+MODULE_INPUT_LEFT_EMPTY = """
+variable "name" { default = %s }
+resource "aws_db_instance" "replica" { identifier = "${var.name}-Read-replica" }
+"""
+
+
+@pytest.mark.parametrize(("default", "expected"), [('""', 0), ('"orders_db"', 1)])
+def test_a_name_whose_input_is_left_empty(
+    knowledge_base: KnowledgeBase, tmp_path: Path, default: str, expected: int
+) -> None:
+    files = {"main.tf": MODULE_INPUT_LEFT_EMPTY % default}
+    assert len(_severities(knowledge_base, "name_refused_by_cloud", files, tmp_path)) == expected
+
+
+def test_a_role_name_reached_through_a_local(knowledge_base: KnowledgeBase, tmp_path: Path) -> None:
+    source = """
+variable "role_name" { default = "" }
+locals { role_name = coalesce(var.role_name, "*") }
+resource "aws_iam_role" "this" { name = local.role_name }
+"""
+    assert not _severities(knowledge_base, "name_refused_by_cloud", {"main.tf": source}, tmp_path)
+
+
+@pytest.mark.parametrize(("default", "expected"), [('""', 0), ('"robot@"', 0), (None, 1)])
+def test_a_member_whose_account_is_left_empty(
+    knowledge_base: KnowledgeBase, tmp_path: Path, default: str | None, expected: int
+) -> None:
+    member = "serviceAccount:" if default is None else "serviceAccount:${var.account}"
+    source = f"""
+variable "account" {{ default = {default or '"unused"'} }}
+resource "google_project_iam_member" "builder" {{
+  project = "orders"
+  role    = "roles/viewer"
+  member  = "{member}"
+}}
+"""
+    found = _severities(knowledge_base, "value_refused_by_cloud", {"main.tf": source}, tmp_path)
+    assert len(found) == expected
+
+
+@pytest.mark.parametrize(
+    ("resource", "expected"),
+    [
+        ('resource "aws_vpc" "main" { cidr_block = "0.0.0.0/0" }', 0),
+        ('resource "aws_example" "main" { cidr_block = "0.0.0.0/0" }', 1),
+    ],
+)
+def test_the_range_of_a_network_is_not_an_opening(
+    knowledge_base: KnowledgeBase, tmp_path: Path, resource: str, expected: int
+) -> None:
+    found = _severities(knowledge_base, "open_cidr", {"main.tf": resource + "\n"}, tmp_path)
+    assert len(found) == expected
+
+
+@pytest.mark.parametrize(
+    ("call", "expected"),
+    [
+        ('[for db in local.databases : db.user if db.password == ""]', 0),
+        ('[for db in local.databases : db.password if db.user != ""]', 1),
+        ("[for db in random_password.all : db.result]", 1),
+        ("data.aws_ssm_parameter.image.value", 0),
+        ("data.aws_ssm_parameter.other.value", 1),
+    ],
+)
+def test_nonsensitive_on_what_is_no_secret(
+    knowledge_base: KnowledgeBase, tmp_path: Path, call: str, expected: int
+) -> None:
+    source = f"""
+variable "image" {{ default = "/aws/service/ami-amazon-linux-latest/al2023" }}
+variable "other" {{ default = "/orders/database" }}
+data "aws_ssm_parameter" "image" {{ name = var.image }}
+data "aws_ssm_parameter" "other" {{ name = var.other }}
+output "shown" {{ value = nonsensitive({call}) }}
+"""
+    found = _severities(knowledge_base, "nonsensitive_on_secret", {"main.tf": source}, tmp_path)
+    assert len(found) == expected
+
+
+@pytest.mark.parametrize(
+    ("argument", "expected"),
+    [
+        ('api_key = "test"', 0),
+        ('auth_token = "test"', 0),
+        ('password = "test"', 1),
+        ('api_key = "k9Fz2LqW8x"', 1),
+        ('aws_access_key = "minio"', 0),
+        ('aws_secret_access_key = "minio"', 1),
+        ('client_secret = "my-client-secret"', 0),
+        ('client_secret = "super-secret"', 1),
+        ('client_secret = "$secrets:mcp-client-secret"', 0),
+        ('TS_KUBE_SECRET = "tailscale-state"', 0),
+        ('APP_SECRET = "tailscale-state"', 1),
+    ],
+)
+@pytest.mark.parametrize("place", ["resource", "locals", "tfvars"])
+def test_the_name_of_a_secret_is_not_the_secret(
+    knowledge_base: KnowledgeBase, tmp_path: Path, place: str, argument: str, expected: int
+) -> None:
+    if place == "tfvars":
+        found = scan_file("terraform.tfvars", (argument + "\n").encode())
+        assert len(found) == expected
+        return
+    header = 'resource "aws_example" "main"' if place == "resource" else "locals"
+    files = {"main.tf": f"{header} {{\n  {argument}\n}}\n"}
+    assert len(_severities(knowledge_base, "hardcoded_credential", files, tmp_path)) == expected
+
+
+@pytest.mark.parametrize(("variable", "expected"), [("account_id", 0), ("seed", 1)])
+def test_an_identifier_reached_through_a_variable(
+    knowledge_base: KnowledgeBase, tmp_path: Path, variable: str, expected: int
+) -> None:
+    source = (
+        f'variable "{variable}" {{ default = "{HEX_SECRET}" }}\n'
+        f'resource "aws_example" "main" {{ text = var.{variable} }}\n'
+    )
+    found = _severities(knowledge_base, "credential_value_hex", {"main.tf": source}, tmp_path)
+    assert len(found) == expected
+
+
+@pytest.mark.parametrize(
+    ("policy_arn", "more", "expected"),
+    [
+        ("aws_iam_policy.own.arn", "", ["medium"]),
+        ("element(aws_iam_policy.own[*].arn, 0)", "", ["medium"]),
+        ('"arn:aws:iam::aws:policy/ReadOnlyAccess"', "", ["high"]),
+        ("var.policy_arn", "", ["high"]),
+        # The two attachments undo each other at every apply.
+        (
+            "aws_iam_policy.own.arn",
+            'resource "aws_iam_role_policy_attachment" "again" {\n'
+            '  role = "other"\n  policy_arn = aws_iam_policy.own.arn\n}\n',
+            ["high"],
+        ),
+    ],
+)
+def test_exclusive_attachment_of_a_policy(
+    knowledge_base: KnowledgeBase, tmp_path: Path, policy_arn: str, more: str, expected: list[str]
+) -> None:
+    source = f"""
+resource "aws_iam_policy" "own" {{ policy = "{{}}" }}
+resource "aws_iam_policy_attachment" "main" {{
+  name       = "main"
+  roles      = ["app"]
+  policy_arn = {policy_arn}
+}}
+{more}"""
+    found = _severities(
+        knowledge_base, "iam_policy_attachment_exclusive", {"main.tf": source}, tmp_path
+    )
+    assert [severity.value for severity in found] == expected
+
+
+@pytest.mark.parametrize(
+    ("role", "expected"),
+    [("role/aws-service-role/s3.fsx.amazonaws.com/*", 0), ("role/*", 1), ("role/app-*", 1)],
+)
+def test_service_linked_roles_raise_no_permission(
+    knowledge_base: KnowledgeBase, tmp_path: Path, role: str, expected: int
+) -> None:
+    source = f"""
+data "aws_iam_policy_document" "main" {{
+  statement {{
+    actions   = ["iam:AttachRolePolicy", "iam:PutRolePolicy"]
+    resources = ["arn:aws:iam::*:{role}"]
+  }}
+}}
+"""
+    rule = "iam_privilege_escalation_wildcard_roles"
+    assert len(_severities(knowledge_base, rule, {"main.tf": source}, tmp_path)) == expected
+
+
+@pytest.mark.parametrize(
+    ("principal", "expected"),
+    [("events.${local.dns_suffix}", 0), ("sqs.${local.dns_suffix}", 1)],
+)
+def test_a_service_principal_with_the_suffix_of_the_partition(
+    knowledge_base: KnowledgeBase, tmp_path: Path, principal: str, expected: int
+) -> None:
+    source = f"""
+data "aws_partition" "current" {{}}
+locals {{ dns_suffix = data.aws_partition.current.dns_suffix }}
+resource "aws_sqs_queue" "main" {{ name = "events" }}
+resource "aws_cloudwatch_event_rule" "main" {{ schedule_expression = "rate(1 hour)" }}
+resource "aws_cloudwatch_event_target" "main" {{
+  rule = aws_cloudwatch_event_rule.main.name
+  arn  = aws_sqs_queue.main.arn
+}}
+data "aws_iam_policy_document" "main" {{
+  statement {{
+    actions   = ["sqs:SendMessage"]
+    resources = [aws_sqs_queue.main.arn]
+    principals {{
+      type        = "Service"
+      identifiers = ["{principal}"]
+    }}
+  }}
+}}
+resource "aws_sqs_queue_policy" "main" {{
+  queue_url = aws_sqs_queue.main.url
+  policy    = data.aws_iam_policy_document.main.json
+}}
+"""
+    rule = "queue_or_topic_policy_missing_publisher"
+    assert len(_severities(knowledge_base, rule, {"main.tf": source}, tmp_path)) == expected
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"), [("${local.name_prefix}*", 0), ("${local.name}*", 1), ("database*", 1)]
+)
+def test_a_wildcard_after_a_prefix(
+    knowledge_base: KnowledgeBase, tmp_path: Path, name: str, expected: int
+) -> None:
+    source = (
+        'locals {\n  name_prefix = "orders-"\n  name = "orders"\n}\n'
+        f'output "arn" {{ value = "arn:aws:secretsmanager:*:123456789012:secret:{name}" }}\n'
+    )
+    rule = "secretsmanager_wildcard_without_dash"
+    assert len(_severities(knowledge_base, rule, {"main.tf": source}, tmp_path)) == expected
+
+
+@pytest.mark.parametrize(
+    ("ports", "expected"), [([5432], 0), ([2049], 0), ([443], 1), ([5432, 443], 1)]
+)
+def test_a_group_that_only_receives_database_traffic(
+    knowledge_base: KnowledgeBase, tmp_path: Path, ports: list[int], expected: int
+) -> None:
+    ingress = "".join(
+        f'  ingress {{\n    from_port = {port}\n    to_port = {port}\n    protocol = "tcp"\n'
+        '    cidr_blocks = ["10.0.0.0/8"]\n  }\n'
+        for port in ports
+    )
+    files = {"main.tf": f'resource "aws_security_group" "main" {{\n{ingress}}}\n'}
+    assert len(_severities(knowledge_base, "sg_egress_dropped", files, tmp_path)) == expected
+
+
+@pytest.mark.parametrize(
+    ("keepers", "expected"), [("keepers = { family = var.family }", 0), ("", 1)]
+)
+def test_a_name_that_changes_with_the_resource(
+    knowledge_base: KnowledgeBase, tmp_path: Path, keepers: str, expected: int
+) -> None:
+    source = f"""
+variable "family" {{ default = "redis7" }}
+resource "random_id" "suffix" {{
+  byte_length = 2
+  {keepers}
+}}
+resource "aws_elasticache_parameter_group" "main" {{
+  name   = "orders-${{random_id.suffix.hex}}"
+  family = var.family
+  lifecycle {{ create_before_destroy = true }}
+}}
+"""
+    rule = "static_name_with_create_before_destroy"
+    assert len(_severities(knowledge_base, rule, {"main.tf": source}, tmp_path)) == expected
+
+
+@pytest.mark.parametrize(
+    ("command", "expected"),
+    [
+        ("SECRETS=$(curl -s https://example.com/names)\\necho $SECRETS", 0),
+        ("for SECRET in A B; do echo $SECRET; done", 0),
+        ("curl -d $DB_SECRET https://example.com", 1),
+        ("psql -c 'select 1'", 1),
+    ],
+)
+def test_a_shell_variable_the_script_fills_itself(
+    knowledge_base: KnowledgeBase, tmp_path: Path, command: str, expected: int
+) -> None:
+    source = (
+        'resource "null_resource" "main" {\n  provisioner "local-exec" {\n'
+        f'    command = "{command}"\n  }}\n}}\n'
+    )
+    found = _severities(knowledge_base, "local_exec_db_or_secret", {"main.tf": source}, tmp_path)
+    assert len(found) == expected
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("PLEASE ENTER CLIENT SECRET", 0),
+        ("PASTE TOKEN FROM THE PORTAL", 0),
+        ("notset", 0),
+        ("undefined", 0),
+        ("/prod/billing/github-token", 0),
+        ("pasteurized-milk-42", 1),
+        ("enter-sandman-1991", 1),
+        ("/kQ9/xT2mVbR7+Lw", 1),
+    ],
+)
+def test_a_value_that_is_still_to_be_filled_in(
+    knowledge_base: KnowledgeBase, tmp_path: Path, value: str, expected: int
+) -> None:
+    source = """
+variable "client_secret" {}
+provider "azurerm" {
+  features {}
+  client_secret = var.client_secret
+}
+"""
+    assignment = f'client_secret = "{value}"\n'
+    written = f'module "app" {{\n  source = "./app"\n  client_secret = "{value}"\n}}\n'
+    assert len(scan_file("terraform.tfvars", assignment.encode())) == expected
+    for files in ({"main.tf": source, "terraform.tfvars": assignment}, {"main.tf": written}):
+        found = _severities(knowledge_base, "hardcoded_credential", files, tmp_path)
+        assert len(found) == expected
+
+
+@pytest.mark.parametrize(("resource_type", "expected"), [("aws_lb_target_group", 0), ("aws_lb", 1)])
+def test_a_name_that_starts_with_internal(
+    knowledge_base: KnowledgeBase, tmp_path: Path, resource_type: str, expected: int
+) -> None:
+    source = f'resource "{resource_type}" "main" {{\n  name = "internal-orders"\n}}\n'
+    found = _severities(knowledge_base, "name_refused_by_cloud", {"main.tf": source}, tmp_path)
+    assert len(found) == expected
+
+
+def test_a_target_group_name_keeps_its_other_limits(
+    knowledge_base: KnowledgeBase, tmp_path: Path
+) -> None:
+    source = f'resource "aws_lb_target_group" "main" {{\n  name = "{"a" * 33}"\n}}\n'
+    assert _severities(knowledge_base, "name_refused_by_cloud", {"main.tf": source}, tmp_path)
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"), [("orders-${substr(uuid(), 0, 8)}", 0), ("orders-uuid", 1)]
+)
+def test_a_name_that_is_new_on_each_run(
+    knowledge_base: KnowledgeBase, tmp_path: Path, name: str, expected: int
+) -> None:
+    source = f"""
+resource "aws_lb_target_group" "main" {{
+  name = "{name}"
+  lifecycle {{ create_before_destroy = true }}
+}}
+"""
+    rule = "static_name_with_create_before_destroy"
+    assert len(_severities(knowledge_base, rule, {"main.tf": source}, tmp_path)) == expected
+
+
+@pytest.mark.parametrize(
+    ("argument", "expected"),
+    [
+        ("sha256(random_password.main.result)", 0),
+        ('"ssh ${local.secrets.admin.username}@example.com"', 0),
+        ('data.aws_secretsmanager_secret_version.all["db_username"].secret_string', 0),
+        ("aws_ssm_parameter.plain.value", 0),
+        ("aws_ssm_parameter.secure.value", 1),
+        ("base64encode(random_password.main.result)", 1),
+        ('"${sha256(random_password.main.result)}${random_password.main.result}"', 1),
+        ('"${local.secrets.admin.username}:${local.secrets.admin.password}"', 1),
+        ('data.aws_secretsmanager_secret_version.all["db_password"].secret_string', 1),
+    ],
+)
+def test_nonsensitive_on_what_holds_no_secret(
+    knowledge_base: KnowledgeBase, tmp_path: Path, argument: str, expected: int
+) -> None:
+    source = f"""
+resource "aws_ssm_parameter" "plain" {{
+  name  = "plain"
+  type  = "String"
+  value = "blue"
+}}
+resource "aws_ssm_parameter" "secure" {{
+  name  = "secure"
+  type  = "SecureString"
+  value = var.token
+}}
+output "shown" {{ value = nonsensitive({argument}) }}
+"""
+    found = _severities(knowledge_base, "nonsensitive_on_secret", {"main.tf": source}, tmp_path)
+    assert len(found) == expected
+
+
+@pytest.mark.parametrize(
+    ("resource_type", "protocol", "port", "expected"),
+    [
+        ("aws_network_acl", "-1", 0, 0),
+        ("aws_network_acl", "all", 0, 0),
+        ("aws_network_acl", "tcp", 22, 1),
+        ("aws_security_group", "-1", 0, 1),
+    ],
+)
+def test_a_network_acl_that_admits_the_internet(
+    knowledge_base: KnowledgeBase,
+    tmp_path: Path,
+    resource_type: str,
+    protocol: str,
+    port: int,
+    expected: int,
+) -> None:
+    source = f"""
+resource "{resource_type}" "main" {{
+  vpc_id = "vpc-1"
+  ingress {{
+    protocol   = "{protocol}"
+    from_port  = {port}
+    to_port    = {port}
+    cidr_block = "0.0.0.0/0"
+  }}
+}}
+"""
+    found = _severities(knowledge_base, "open_cidr_in_block", {"main.tf": source}, tmp_path)
+    assert len(found) == expected
+
+
+@pytest.mark.parametrize(
+    ("argument", "expected"), [("additional_security_group_ids", 0), ("security_group_ids", 1)]
+)
+def test_a_group_added_to_the_ones_of_a_module(
+    knowledge_base: KnowledgeBase, tmp_path: Path, argument: str, expected: int
+) -> None:
+    source = f"""
+resource "aws_security_group" "scraping" {{
+  ingress {{
+    from_port   = 8080
+    to_port     = 8080
+    protocol    = "tcp"
+    cidr_blocks = ["10.0.0.0/8"]
+  }}
+}}
+module "service" {{
+  source = "./service"
+  {argument} = [aws_security_group.scraping.id]
+}}
+"""
+    found = _severities(knowledge_base, "sg_egress_dropped", {"main.tf": source}, tmp_path)
+    assert len(found) == expected
+
+
+def test_a_removed_argument_is_reported_once(knowledge_base: KnowledgeBase, tmp_path: Path) -> None:
+    files = {"main.tf": 'resource "aws_eip" "main" {\n  vpc   = true\n  speed = 3\n}\n'}
+    assert _severities(knowledge_base, "deprecated_attribute", files, tmp_path) == [Severity.HIGH]
+    assert len(_severities(knowledge_base, "unknown_attribute", files, tmp_path)) == 1

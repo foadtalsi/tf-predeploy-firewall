@@ -11,9 +11,10 @@ from __future__ import annotations
 import ipaddress
 import re
 
-from ..parser import Kind, NestedBlock
+from ..parser import Attribute, Kind, NestedBlock, Resource
 from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
+from .aws_graph import ModuleGraph
 from .base import FileInput
 from .cross_resource import _attr_text, _module_context
 
@@ -658,6 +659,23 @@ _NAME_PREFIX_SUPPORTED_TYPES = frozenset(
 )
 
 
+_NEW_ON_EACH_RUN_RE = re.compile(r"\b(?:uuid|timestamp)\(\)")
+_RANDOM_REFERENCE_RE = re.compile(r"(?<![\w.])(random_\w+)\.([\w-]+)")
+
+
+def _name_is_drawn_again(graph: ModuleGraph, resource: Resource, name: Attribute) -> bool:
+    """Whether the name holds a part that is new on each run, or a random part drawn again when its
+    `keepers` change, which is how a replacement gets another name."""
+    text = graph.with_locals_written_out(graph.value_text(resource, name))
+    if _NEW_ON_EACH_RUN_RE.search(text):
+        return True
+    for random_type, random_name in _RANDOM_REFERENCE_RE.findall(text):
+        random_part = graph.find(Kind.RESOURCE, random_type, random_name)
+        if random_part is not None and "keepers" in random_part.attributes:
+            return True
+    return False
+
+
 class StaticNameCreateBeforeDestroyRule:
     """Detect static `name` paired with `lifecycle { create_before_destroy = true }`."""
 
@@ -665,6 +683,7 @@ class StaticNameCreateBeforeDestroyRule:
         from .cross_resource import _resource_text
 
         _, sources = _module_context(file_input)
+        graph = ModuleGraph(file_input)
         findings: list[Finding] = []
         for res in file_input.head_resources:
             if res.kind != Kind.RESOURCE or res.type not in _NAME_PREFIX_SUPPORTED_TYPES:
@@ -675,6 +694,8 @@ class StaticNameCreateBeforeDestroyRule:
             if not re.search(r"\bcreate_before_destroy\s*=\s*true\b", text):
                 continue
             name_attr = res.attributes["name"]
+            if _name_is_drawn_again(graph, res, name_attr):
+                continue
             addr = res.address()
             findings.append(
                 Finding(

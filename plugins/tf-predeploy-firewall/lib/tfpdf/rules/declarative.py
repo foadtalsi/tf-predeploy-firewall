@@ -11,10 +11,12 @@ from .. import cloudname
 from ..parser import VALUE_SET_ELSEWHERE, Attribute, Kind, NestedBlock, Resource
 from ..report.finding import Category, Finding, Fix, Severity
 from ..ruledef import Match, Rule
+from ..ruledef.rules import IDENTIFIER_NAMES
 from ..schema import KnowledgeBase
 from .base import FileInput
 from .entropy import (
     byte_len,
+    is_no_key,
     is_public_by_shape,
     looks_like_placeholder,
     without_public_key_material,
@@ -140,6 +142,12 @@ class DeclarativeRule:
                         effective_name = sibling.raw_value
                         break
             for attribute in judged_forms(matcher, location.attribute):
+                if spec.id == "hardcoded_credential" and is_no_key(
+                    effective_name, attribute.raw_value
+                ):
+                    continue
+                if spec.id == "credential_value_hex" and _comes_from_an_identifier(attribute):
+                    continue
                 bits, ok = matches_attr(matcher, effective_name, attribute)
                 if ok:
                     found = replace(location, attribute=attribute)
@@ -399,6 +407,13 @@ def contains_value(attribute: Attribute, wanted: str) -> bool:
 
 #: How much text after a match is read to tell whether it is a placeholder.
 _PLACEHOLDER_WINDOW = 64
+
+
+def _comes_from_an_identifier(attribute: Attribute) -> bool:
+    """Whether the value is read from a variable or a local that holds an identifier:
+    `text = var.account_id`."""
+    source = attribute.resolved_from.partition(VALUE_SET_ELSEWHERE)[0]
+    return _compiled(IDENTIFIER_NAMES).search(source.rpartition(".")[2]) is not None
 
 
 def is_placeholder(m: Match, value: str) -> bool:

@@ -155,6 +155,36 @@ _SG_LOCKDOWN_HINT_RE = re.compile(
 )
 
 
+#: Where databases, caches and shared file systems listen. They answer, and call nobody.
+_DATA_STORE_PORTS = frozenset(
+    {"1433", "1521", "2049", "3306", "5432", "5439", "6379", "9042", "11211", "27017"}
+)
+
+
+def _receives_only_data_store_traffic(group: Resource) -> bool:
+    ports = [block.attributes.get("from_port") for block in group.blocks if block.type == "ingress"]
+    return all(port is not None and port.raw_value in _DATA_STORE_PORTS for port in ports)
+
+
+#: `additional_security_group_ids = [aws_security_group.scraping.id]`: the module that receives the
+#: group has one of its own, which lets traffic out.
+_ADDITIONAL_GROUPS_RE = re.compile(r"\badditional_security_groups?(?:_ids)?\s*=")
+
+
+def _is_added_to_other_groups(file_input: FileInput, group: Resource) -> bool:
+    """Whether the group is passed to a module as an additional one."""
+    for module in file_input.head_resources:
+        if module.kind != Kind.MODULE:
+            continue
+        for attribute in module.attributes.values():
+            text = _attr_source(file_input.head_source, attribute)
+            if _ADDITIONAL_GROUPS_RE.match(text) and re.search(
+                rf"\baws_security_group\.{re.escape(group.name)}\b", text
+            ):
+                return True
+    return False
+
+
 class SgEgressDroppedRule:
     """Detect `aws_security_group` with ingress rules but no egress rule."""
 
@@ -186,7 +216,9 @@ class SgEgressDroppedRule:
             if has_egress:
                 continue
             has_ingress = any(b.type == "ingress" for b in res.blocks)
-            if not has_ingress:
+            if not has_ingress or _receives_only_data_store_traffic(res):
+                continue
+            if _is_added_to_other_groups(file_input, res):
                 continue
             # Skip if a standalone egress rule in this file targets this security group.
             ref_prefix = f"aws_security_group.{res.name}"
@@ -289,7 +321,8 @@ class SecretsManagerWildcardRule:
         for match in _SECRETSMANAGER_WILDCARD_RE.finditer(cleaned):
             prefix = match.group(1)
             # `secret:*` (empty prefix) or `secret:app/*` (directory) or `secret:foo-*` (proper suffix)
-            if not prefix or prefix.endswith("-") or prefix.endswith("/"):
+            # or `secret:${local.name_prefix}*`, which says that several secrets are meant.
+            if not prefix or prefix.endswith(("-", "/", "prefix}")):
                 continue
             line = _line_of_offset(cleaned, match.start())
             findings.append(
@@ -571,9 +604,22 @@ class RelativeFilePathRule:
 # --- 10. local_exec_db_or_secret ------------------------------------------
 
 _LOCAL_EXEC_RISKY_RE = re.compile(
-    r"\b(psql|mysql|mongosh|sqlcmd)\b|WITH\s+PASSWORD\b|\$(?:PGPASSWORD|[A-Z_]*PASSWORD|[A-Z_]*SECRET)",
+    r"\b(psql|mysql|mongosh|sqlcmd)\b|WITH\s+PASSWORD\b"
+    r"|\$(?P<variable>(?:PGPASSWORD|[A-Z_]*PASSWORD|[A-Z_]*SECRET)\w*)",
     re.IGNORECASE,
 )
+
+
+def _handles_a_database_or_a_secret(command: str) -> bool:
+    for match in _LOCAL_EXEC_RISKY_RE.finditer(command):
+        variable = match.group("variable")
+        # SECRETS=$(curl ...) and `for SECRET in ...` fill a variable of the script, which holds
+        # whatever the script put there and not a secret given to it.
+        if variable is None or not re.search(
+            rf"\b{variable}=[\"']?\$\(|\bfor\s+{variable}\s+in\b", command
+        ):
+            return True
+    return False
 
 
 class LocalExecDbOrSecretRule:
@@ -591,7 +637,7 @@ class LocalExecDbOrSecretRule:
                 if cmd_attr is None:
                     continue
                 cmd_text = _attr_source(file_input.head_source, cmd_attr)
-                if not _LOCAL_EXEC_RISKY_RE.search(cmd_text):
+                if not _handles_a_database_or_a_secret(cmd_text):
                     continue
                 addr = res.address()
                 findings.append(

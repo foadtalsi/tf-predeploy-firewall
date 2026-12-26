@@ -11,6 +11,7 @@ from ..parser import Attribute
 from ..report.finding import Category
 from ..ruledef import Pack, RulePackError
 from ..ruledef import Rule as RuleSpec
+from ..ruledef.rules import NOT_A_CREDENTIAL_DESPITE_NAME
 from .ai_patterns import (
     ContainerImageLatestTagRule,
     DuplicateSidInForLoopRule,
@@ -704,6 +705,8 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
 def is_credential_attr_name(name: str) -> bool:
     """Check whether an attribute name suggests credentials, such as password, api_key, or token."""
     pattern = _load_builtin().credential_name
+    if re.search(NOT_A_CREDENTIAL_DESPITE_NAME, name):
+        return False
     return pattern is not None and pattern.search(name) is not None
 
 
