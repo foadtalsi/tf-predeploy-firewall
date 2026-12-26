@@ -13,8 +13,8 @@ credentials, or a plan. It includes its parser, rules, provider schema packs, an
 report renderers. GitHub comments, AWS lookups, and hosted features use network
 access when enabled.
 
-[Usage](docs/usage.md) · [Rules](docs/rules.md) · [Coding agents](docs/coding-agents.md) · [Architecture](docs/architecture.md) ·
-[Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+[Usage](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/docs/usage.md) · [Rules](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/docs/rules.md) · [Coding agents](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/docs/coding-agents.md) · [Architecture](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/docs/architecture.md) ·
+[Contributing](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/CONTRIBUTING.md) · [Roadmap](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/ROADMAP.md) · [Security](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/SECURITY.md) · [Changelog](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/CHANGELOG.md)
 
 ## Run your first scan
 
@@ -50,7 +50,7 @@ Code, one command adds the server, a hook that scans after every Terraform edit,
 claude plugin install tf-predeploy-firewall --marketplace foadtalsi/tf-predeploy-firewall
 ```
 
-See [Checking Terraform written by coding agents](docs/coding-agents.md) for Codex, OpenCode
+See [Checking Terraform written by coding agents](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/docs/coding-agents.md) for Codex, OpenCode
 and older Claude Code versions.
 
 [![TF Pre-Deploy Firewall MCP server](https://glama.ai/mcp/servers/foadtalsi/tf-predeploy-firewall/badges/score.svg)](https://glama.ai/mcp/servers/foadtalsi/tf-predeploy-firewall)
@@ -73,23 +73,35 @@ Use `--help` for all options and `--format text` for a compact report in CI logs
 
 ## What a finding looks like
 
-A real run on the [demo configuration](https://github.com/foadtalsi/tf-predeploy-firewall/tree/main/demo)
-(`--format text`; in a pull request the same findings become one summary comment plus inline
-suggestions):
+Try it on the [demo configuration](https://github.com/foadtalsi/tf-predeploy-firewall/tree/main/demo),
+a small file with the mistakes the scanner looks for:
+
+```sh
+git clone https://github.com/foadtalsi/tf-predeploy-firewall
+tf-predeploy-firewall --repo-dir tf-predeploy-firewall/demo --full-repo-scan
+```
+
+It finds six problems that block, three warnings and ten recommended settings. Three of them:
 
 ```text
-42 finding(s) — 4 critical, 19 high, 12 medium, 7 low  ✗ blocked at high
+critical  Tutorial-copy pattern · hardcoded_credential
+  "password" resolves to a hardcoded string literal, not a secret reference — credentials must not
+  be committed in plain text
+  main.tf:26  aws_db_instance.billing
 
-critical  hardcoded_credential
-  "password" resolves to a hardcoded string literal, not a secret reference — credentials must
-  not be committed in plain text
-  credentials.tf:16  aws_db_instance.billing_primary
+high  Unknown/hallucinated attribute
+  attribute "enable_deletion_protection" is not a known argument of aws_db_instance — likely
+  hallucinated or deprecated; verify against the provider docs
+  main.tf:33  aws_db_instance.billing
 
-high  public_data_store
-  aws_db_instance.analytics sets publicly_accessible = true — this attaches a public IP and puts
-  the data store on the internet, where only its security group stands between it and the world
-  insecure.tf:11  aws_db_instance.analytics
+high  Tutorial-copy pattern · unsafe_zero_index_on_conditional
+  output.logs_bucket reads aws_s3_bucket.logs[0], which does not exist when its count is 0, and
+  nothing here checks it first — the plan then fails
+  main.tf:65  output.logs_bucket
 ```
+
+A report with more than ten problems names the ten to fix first: at the end in a terminal, at the
+top in a pull request. There the findings are one summary comment, plus inline suggestions.
 
 ## How it differs from other scanners
 
@@ -104,7 +116,7 @@ libraries and scan the files as they are. This scanner is narrower and works on 
 - it needs no Terraform binary, plan or cloud credentials for the default checks.
 
 Its built-in policy library is deliberately small and each rule is scored in the
-[benchmark](docs/benchmark.md). Use a broad scanner for breadth and this one to review what a
+[benchmark](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/docs/benchmark.md). Use a broad scanner for breadth and this one to review what a
 pull request changes; they do not replace each other.
 
 ## GitHub Actions
@@ -144,14 +156,14 @@ jobs:
 
 The full checkout makes the base revision available. Pin each action to a full commit SHA
 if your policy requires immutable references, `foadtalsi/tf-predeploy-firewall` included;
-see [Verify a release](docs/usage.md#verify-a-release). The action creates or updates
+see [Verify a release](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/docs/usage.md#verify-a-release). The action creates or updates
 a summary comment and posts exact fixes as review suggestions. Review a suggestion
 before accepting it with **Commit suggestion**. Repository branch protection controls
 whether a failed scan prevents merging.
 
 These docs describe the current source. Installation examples use `@v1`; newer
 features such as AI auto-fix require a release or commit containing them.
-See [the Action inputs](action.yml) and [usage guide](docs/usage.md).
+See [the Action inputs](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/action.yml) and [usage guide](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/docs/usage.md).
 
 ## What it checks
 
@@ -165,12 +177,12 @@ See [the Action inputs](action.yml) and [usage guide](docs/usage.md).
 | Unsafe configuration | Public access, disabled encryption, broad IAM permissions |
 | Optional plan checks | Confirmed replacement, unexplained drift, large blast radius |
 
-The [rule reference](docs/rules.md) explains each category and suggested remediation.
+The [rule reference](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/docs/rules.md) explains each category and suggested remediation.
 Severity is ordered **low → medium → high → critical**. By default, an unaccepted
 finding at **high** or **critical** makes the scan fail. Severity follows context: an
 internet-facing SSH or database port is critical while a public port 443 is medium, and
 findings under `examples/` or `test/` drop to low except credentials. Each moved finding says
-why; see [contextual severity](docs/usage.md#contextual-severity).
+why; see [contextual severity](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/docs/usage.md#contextual-severity).
 
 Static analysis has limits. Unresolved expressions are not guessed. Schema checks
 cover the resource types in the loaded packs: the scanner embeds packs for AWS, Azure
@@ -204,7 +216,7 @@ visible without blocking; new findings still count. Entries match rule, category
 resource, and file, so moving a line does not invalidate them.
 
 For narrower exclusions, configuration, reports, and pre-commit setup, read the
-[usage guide](docs/usage.md).
+[usage guide](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/docs/usage.md).
 
 ## What is free and what needs a key
 
@@ -215,8 +227,8 @@ For narrower exclusions, configuration, reports, and pre-commit setup, read the
 | Full provider schemas, `google-beta` pack | No | Yes |
 | Signed packs for scans without network access (`--pack-file`) | No | Yes |
 | Scan history, dashboard waivers | No | Yes |
-| [Rules shared by an organization's repositories](docs/usage.md#rules-shared-by-an-organization) | No | Starter and Scale plans |
-| [What a provider upgrade breaks](docs/usage.md#what-a-provider-upgrade-breaks) (`--provider-upgrade`) | No | Starter and Scale plans |
+| [Rules shared by an organization's repositories](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/docs/usage.md#rules-shared-by-an-organization) | No | Starter and Scale plans |
+| [What a provider upgrade breaks](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/docs/usage.md#what-a-provider-upgrade-breaks) (`--provider-upgrade`) | No | Starter and Scale plans |
 | AI auto-fix (hosted in the US or the EU, or your own model) | No | Starter and Scale plans |
 | AWS read-only severity adjustment | Yes (optional extra) | Yes |
 
@@ -233,12 +245,12 @@ The cloud backend is a separate project.
 
 ## Read and contribute to the code
 
-Start with the [architecture guide](docs/architecture.md) to follow a scan from Git
-changes to findings. [CONTRIBUTING.md](CONTRIBUTING.md) covers local setup, tests, rule
+Start with the [architecture guide](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/docs/architecture.md) to follow a scan from Git
+changes to findings. [CONTRIBUTING.md](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/CONTRIBUTING.md) covers local setup, tests, rule
 changes, and generated documentation.
 
 ## License
 
-[MIT](LICENSE).
+[MIT](https://github.com/foadtalsi/tf-predeploy-firewall/blob/main/LICENSE).
 
 <!-- mcp-name: io.github.foadtalsi/tf-predeploy-firewall -->

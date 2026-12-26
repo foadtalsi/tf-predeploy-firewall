@@ -251,3 +251,32 @@ def test_link_to_a_missing_file_is_reported_without_blocking(tmp_path: Path) -> 
         in_the_index = head_file(str(tmp_path), "", path)
         for file in (on_disk[path], in_the_index):
             assert unreadable_file(path, file.read_error).severity is expected
+
+
+# --- another provider, a resource named "modules" ---------------------------
+
+
+@pytest.mark.parametrize(
+    ("provider", "expected"), [("google", ["high"]), ("google-nightly", []), ("google-beta", [])]
+)
+def test_block_of_a_provider_variant(
+    knowledge_base: KnowledgeBase, tmp_path: Path, provider: str, expected: list[str]
+) -> None:
+    source = (
+        f'resource "google_compute_instance" "main" {{\n  provider = {provider}\n'
+        '  name = "main"\n  machine_type = "e2-micro"\n'
+        '  zones {\n    zone = "us-central1-a"\n  }\n}\n'
+    )
+    found = _severities(knowledge_base, "unknown_block", {"main.tf": source}, tmp_path)
+    assert [severity.value for severity in found] == expected
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"), [("modules.network.id", 1), ("gitlab_project.modules.id", 0)]
+)
+def test_plural_modules(
+    knowledge_base: KnowledgeBase, tmp_path: Path, value: str, expected: int
+) -> None:
+    files = {"main.tf": f'output "id" {{ value = {value} }}\n'}
+    found = _severities(knowledge_base, "invalid_cross_module_reference", files, tmp_path)
+    assert len(found) == expected

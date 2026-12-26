@@ -117,7 +117,7 @@ class UnknownFunctionCallRule:
                                 node.range.start.line,
                                 "unknown_function_call",
                                 _address(block),
-                                f"{problem} — terraform validate refuses it",
+                                f"{problem} — Terraform fails when it evaluates this call",
                             )
                         )
         return sorted(findings, key=lambda finding: finding.line)

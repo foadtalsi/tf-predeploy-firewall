@@ -536,7 +536,6 @@ def _publish_reports(
 ) -> None:
     """Display the verdict and publish the requested report formats."""
     # The PR always receives Markdown; stdout selects JSON, Markdown, or terminal text.
-    body = report.render_markdown(findings, config.block_threshold, blocked, unchecked)
     if arguments.format == "json":
         print(
             report.render_json(
@@ -550,7 +549,7 @@ def _publish_reports(
             end="",
         )
     elif _wants_markdown_on_stdout(arguments.format):
-        print(body)
+        print(report.render_markdown(findings, config.block_threshold, blocked, unchecked))
     else:
         print(
             report.render_terminal(findings, config.block_threshold, blocked, unchecked=unchecked)
@@ -561,7 +560,7 @@ def _publish_reports(
         from .forges import post_suggestions, post_to_pr, request_second_reviewer_if_critical
 
         try:
-            post_to_pr(body)
+            post_to_pr(report.render_comment(findings, config.block_threshold, blocked, unchecked))
         except Exception as exc:
             if getattr(arguments, "require_report", False):
                 raise ConfigError(f"failed to post PR comment: {exc}") from exc

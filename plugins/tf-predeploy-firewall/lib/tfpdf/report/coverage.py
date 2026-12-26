@@ -77,7 +77,9 @@ def _has_any(unchecked: UncheckedResources | None) -> bool:
     return unchecked is not None and bool(unchecked.resources_by_type)
 
 
-def render_unchecked_markdown(unchecked: UncheckedResources | None) -> str:
+def render_unchecked_markdown(
+    unchecked: UncheckedResources | None, max_types: int | None = None
+) -> str:
     """Return the informational section for the pull request comment, or "" when every
     resource was checked."""
     if unchecked is None or not _has_any(unchecked):
@@ -90,8 +92,11 @@ def render_unchecked_markdown(unchecked: UncheckedResources | None) -> str:
         "not change the result above.\n\n",
         "<details><summary>Types not checked</summary>\n\n",
     ]
-    for resource_type, count in unchecked.types_by_count():
+    types = unchecked.types_by_count()
+    for resource_type, count in types[:max_types]:
         lines.append(f"- `{resource_type}` ({count})\n")
+    if max_types is not None and len(types) > max_types:
+        lines.append(f"- and {len(types) - max_types} more types\n")
     lines.append("\n</details>\n")
     if not unchecked.licensed:
         lines.append(

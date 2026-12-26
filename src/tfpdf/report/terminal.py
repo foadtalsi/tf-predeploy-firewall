@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 from . import sanitize
 from .coverage import UncheckedResources, render_unchecked_terminal
 from .finding import Category, Severity
+from .priority import FIX_FIRST, to_fix_first
 from .ruledocs import category_display
 
 if TYPE_CHECKING:
@@ -103,6 +104,10 @@ def render_terminal(
         for finding in waived:
             lines.append(paint(_DIM, f"  {finding.file}:{finding.line}  {finding.resource}"))
 
+    if len(problems) > FIX_FIRST:
+        lines.append("")
+        lines.extend(_render_fix_first(to_fix_first(problems, threshold), width, paint))
+
     if live:
         lines.append("")
         lines.append(paint(_DIM, "Full detail, fixes and doc links: --format markdown"))
@@ -162,6 +167,16 @@ def _render_recommended_settings(recommended: list[Finding], width: int, paint: 
         others = f" and {len(group) - 1} more" if len(group) > 1 else ""
         place = f"{first.file}:{first.line}{others}"
         lines.append("  " + paint(_DIM, _fit(f"{first.rule_name}: {place}", width - 2)))
+    return lines
+
+
+def _render_fix_first(findings: list[Finding], width: int, paint: Paint) -> list[str]:
+    """Repeat the worst problems after a long list, where the reader's screen stops."""
+    lines = [paint(_BOLD, f"The {FIX_FIRST} to fix first")]
+    for finding in findings:
+        severity = paint(_COLOR[finding.severity], f"{finding.severity:<8}")
+        lines.append(f"  {severity}  {finding.file}:{finding.line}  {finding.resource}")
+        lines.append(" " * 12 + paint(_DIM, _fit(finding.message, width - 12)))
     return lines
 
 

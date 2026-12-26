@@ -58,6 +58,10 @@ tf-predeploy-firewall-mcp = "tfpdf.mcp:run"
 # to downstream type checkers.
 packages = ["src/tfpdf"]
 
+[tool.hatch.build.targets.sdist]
+# What the scanner is built from. The benchmarks and the tests stay in the repository.
+include = ["/src", "/README.md", "/LICENSE", "/CHANGELOG.md"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

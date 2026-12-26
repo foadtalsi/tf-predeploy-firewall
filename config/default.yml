@@ -1,7 +1,8 @@
-# Configuration for this repository's self-scan. Exclude intentionally insecure test fixtures
-# and benchmark cases only. This file is not copied into the Action image; other repositories
+# Configuration for this repository's self-scan. Exclude intentionally insecure test fixtures,
+# benchmark cases and the demo only. This file is not copied into the Action image; other repositories
 # use defaults unless they provide their own config.
 ignore_paths:
   - path: "tests/data/**"
   - path: "benchmarks/cases/**"
   - path: "benchmarks/comparison/corpus/**"
+  - path: "demo/**"

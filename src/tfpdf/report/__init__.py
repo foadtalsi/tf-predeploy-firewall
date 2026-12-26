@@ -8,6 +8,7 @@ from .markdown import (
     MARKER,
     SEVERITY_EMOJI,
     highest_severity,
+    render_comment,
     render_markdown,
     resource_cell,
 )
@@ -65,6 +66,7 @@ __all__ = [
     "highest_severity",
     "lookup_rule_help",
     "render_code_quality",
+    "render_comment",
     "render_json",
     "render_markdown",
     "render_rule_docs",

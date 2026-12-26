@@ -350,7 +350,8 @@ class MissingLocalModulePathRule:
 
 # --- 5. invalid_cross_module_reference ------------------------------------
 
-_PLURAL_MODULES_REF_RE = re.compile(r"\bmodules\.([a-zA-Z0-9_-]+)\.([a-zA-Z0-9_-]+)")
+# Not after a dot: `gitlab_project.modules.id` reads a resource named "modules".
+_PLURAL_MODULES_REF_RE = re.compile(r"(?<!\.)\bmodules\.([a-zA-Z0-9_-]+)\.([a-zA-Z0-9_-]+)")
 
 
 class InvalidCrossModuleReferenceRule:

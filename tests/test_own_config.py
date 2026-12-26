@@ -9,8 +9,8 @@ from tfpdf.cli.config import load_config
 CONFIG = Path(__file__).parent.parent / "config" / "default.yml"
 
 #: The only trees holding Terraform that is insecure on purpose: test fixtures, the labelled
-#: benchmark cases, and the corpus of the comparison with other tools.
-FIXTURE_ROOTS = ("tests/data/", "benchmarks/cases/", "benchmarks/comparison/corpus/")
+#: benchmark cases, the corpus of the comparison with other tools, and the demo.
+FIXTURE_ROOTS = ("tests/data/", "benchmarks/cases/", "benchmarks/comparison/corpus/", "demo/")
 
 
 def test_the_repo_scans_itself_clean() -> None:

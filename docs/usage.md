@@ -20,6 +20,10 @@ Run from the repository root, or pass `--repo-dir /path/to/repository`.
 The last three options are mutually exclusive. Ref scans require the base revision
 to exist locally. Local staged and uncommitted scans do not publish PR comments.
 
+When there are more than ten problems, the report names the ten to fix first: at the top of the
+PR comment, at the end of the terminal output. A comment too long for the forge is shortened, and says
+how many findings it leaves out; `--format json` always lists them all.
+
 ## Read the result
 
 | Exit code | Meaning |

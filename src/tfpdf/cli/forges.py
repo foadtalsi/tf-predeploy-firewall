@@ -159,7 +159,7 @@ def post_suggestions(findings: list[Finding]) -> None:
     if dropped:
         _warn(
             f"{dropped} applicable fix(es) beyond the first {MAX_INLINE_SUGGESTIONS} "
-            "were not posted inline; they are all in the summary comment"
+            "were not posted inline; --format json lists them all"
         )
 
     try:

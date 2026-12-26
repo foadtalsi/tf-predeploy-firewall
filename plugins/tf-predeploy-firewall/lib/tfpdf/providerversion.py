@@ -251,8 +251,10 @@ def schema_provider_of(resource_type: str, provider_reference: str = "") -> str:
     That is the resource type's prefix, unless the resource's `provider`
     meta-argument names a variant of that provider: `provider = google-beta`
     (or `google-beta.west`) on a google_* resource gives google-beta.
+    A variant without a schema here, such as google-nightly, gives its own name too: the resource
+    is then counted as not checked, instead of being judged against another provider.
     """
     prefix = provider_of(resource_type)
-    if provider_reference and PROVIDER_VARIANTS.get(provider_reference) == prefix:
+    if provider_reference.startswith(f"{prefix}-"):
         return provider_reference
     return prefix

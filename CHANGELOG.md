@@ -34,6 +34,23 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 ## [Unreleased]
 
+### Added
+
+- A report with more than ten problems names the ten to fix first: those that block, the most severe
+  first, each rule once before any rule twice. They are at the top of the pull request comment, with
+  the others folded below, and at the end of the terminal report.
+- A demo configuration in `demo/`, to try the scanner on.
+
+### Fixed
+
+- The pull request comment is shortened when it would exceed the length GitHub accepts. A long report
+  was refused and no comment appeared.
+- A resource of a provider variant such as `google-nightly` is no longer judged against the `google`
+  schema. It is counted among the resources not checked.
+- `unknown_function_call` no longer says that `terraform validate` refuses the file: a wrong number of
+  arguments can go unnoticed until the call is evaluated.
+- `invalid_cross_module_reference` no longer reports a resource named `modules`.
+
 ## [v1.19.0] - 2026-12-25
 
 ### Changed
