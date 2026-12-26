@@ -18,10 +18,10 @@ access when enabled.
 
 ## Run your first scan
 
-Requires Python 3.11 or later and Git. Install from this repository:
+Requires Python 3.11 or later and Git. Install from [PyPI](https://pypi.org/project/tf-predeploy-firewall/):
 
 ```sh
-pipx install "git+https://github.com/foadtalsi/tf-predeploy-firewall@v1"
+pipx install tf-predeploy-firewall
 cd /path/to/your/terraform-repository
 tf-predeploy-firewall --full-repo-scan
 ```

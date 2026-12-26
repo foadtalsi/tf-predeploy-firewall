@@ -65,14 +65,14 @@ so the agent fixes the cause instead of working around the message.
 With [uv](https://docs.astral.sh/uv/), the server runs without a separate install step:
 
 ```sh
-uvx --from "git+https://github.com/foadtalsi/tf-predeploy-firewall@v1" tf-predeploy-firewall-mcp
+uvx --from tf-predeploy-firewall@latest tf-predeploy-firewall-mcp
 ```
 
 Or install it once with pipx, which puts `tf-predeploy-firewall` and
 `tf-predeploy-firewall-mcp` on the PATH:
 
 ```sh
-pipx install "git+https://github.com/foadtalsi/tf-predeploy-firewall@v1"
+pipx install tf-predeploy-firewall
 ```
 
 The commands below use `uvx`. With pipx, replace everything after `--` by
@@ -81,7 +81,7 @@ The commands below use `uvx`. With pipx, replace everything after `--` by
 ### Claude Code, without the plugin
 
 ```sh
-claude mcp add --scope project tf-predeploy-firewall -- uvx --from "git+https://github.com/foadtalsi/tf-predeploy-firewall@v1" tf-predeploy-firewall-mcp
+claude mcp add --scope project tf-predeploy-firewall -- uvx --from tf-predeploy-firewall@latest tf-predeploy-firewall-mcp
 ```
 
 This writes `.mcp.json` at the repository root, so everyone working on the repository gets it.
@@ -108,7 +108,7 @@ is not Terraform, and answers only when the branch would be blocked.
 ### OpenAI Codex
 
 ```sh
-codex mcp add tf-predeploy-firewall -- uvx --from "git+https://github.com/foadtalsi/tf-predeploy-firewall@v1" tf-predeploy-firewall-mcp
+codex mcp add tf-predeploy-firewall -- uvx --from tf-predeploy-firewall@latest tf-predeploy-firewall-mcp
 ```
 
 The entry lands in `~/.codex/config.toml`, which the Codex CLI, desktop app and IDE extension
@@ -118,7 +118,7 @@ TFPDF_LICENSE_KEY=your-api-key` before `--`.
 ### OpenCode
 
 ```sh
-opencode mcp add tf-predeploy-firewall -- uvx --from "git+https://github.com/foadtalsi/tf-predeploy-firewall@v1" tf-predeploy-firewall-mcp
+opencode mcp add tf-predeploy-firewall -- uvx --from tf-predeploy-firewall@latest tf-predeploy-firewall-mcp
 ```
 
 Add `--global` for every project. A key is optional: OpenCode passes its own environment to the
