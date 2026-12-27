@@ -8,6 +8,7 @@ the answer is certain, and starts `experimental`.
 from __future__ import annotations
 
 import dataclasses
+import re
 from collections.abc import Iterator, Mapping
 
 from .. import hcl
@@ -46,7 +47,7 @@ _MAX_DEPTH = 10
 _LOOPING_BLOCKS = ("resource", "data", "module", "ephemeral")
 
 
-def _finding(
+def refused_finding(
     file_input: FileInput, line: int, rule_name: str, resource: str, message: str
 ) -> Finding:
     return Finding(
@@ -60,14 +61,14 @@ def _finding(
     )
 
 
-def _address(block: Block) -> str:
+def address_of(block: Block) -> str:
     if block.type == "resource":
         return ".".join(block.labels)
     prefix = {"variable": "var"}.get(block.type, block.type)
     return ".".join((prefix, *block.labels))
 
 
-def _within(expression: Expression) -> Iterator[Expression]:
+def expressions_within(expression: Expression) -> Iterator[Expression]:
     """An expression and every expression inside it."""
     pending: list[object] = [expression]
     while pending:
@@ -81,11 +82,11 @@ def _within(expression: Expression) -> Iterator[Expression]:
             pending.extend(getattr(node, name) for name in names)
 
 
-def _attributes(block: Block) -> Iterator[tuple[str, hcl.Attribute]]:
+def attributes_within(block: Block) -> Iterator[tuple[str, hcl.Attribute]]:
     """The arguments of a block and of the blocks inside it."""
     yield from block.body.attributes.items()
     for nested in block.body.blocks:
-        yield from _attributes(nested)
+        yield from attributes_within(nested)
 
 
 # --- functions ------------------------------------------------------------
@@ -103,20 +104,20 @@ class UnknownFunctionCallRule:
             known.update(dict.fromkeys(_REMOVED_FUNCTIONS, (0, None)))
         findings: list[Finding] = []
         for block in body.blocks:
-            for name, attribute in _attributes(block):
+            for name, attribute in attributes_within(block):
                 if block.type == "variable" and name == "type":
                     continue  # list(string) is a type, not a call.
-                for node in _within(attribute.expr):
+                for node in expressions_within(attribute.expr):
                     if not isinstance(node, FunctionCallExpr):
                         continue
                     problem = _problem_with_call(node, known)
                     if problem:
                         findings.append(
-                            _finding(
+                            refused_finding(
                                 file_input,
                                 node.range.start.line,
                                 "unknown_function_call",
-                                _address(block),
+                                address_of(block),
                                 f"{problem} — Terraform fails when it evaluates this call",
                             )
                         )
@@ -160,12 +161,34 @@ def _problem_with_call(call: FunctionCallExpr, known: Mapping[str, tuple[int, in
         given -= 1
         fewest = 0
     if fewest <= given and (most is None or given <= most):
-        return ""
+        return _format_mismatch(call) if name == "format" else ""
     if most is None:
         expected = f"at least {fewest}"
     else:
         expected = str(fewest) if fewest == most else f"{fewest} to {most}"
     return f"{name}() takes {expected} argument(s) and is given {given}"
+
+
+#: What format() replaces with a value: "%s", "%03d", "%.2f". "%%" is a percent sign.
+_FORMAT_VERB_RE = re.compile(r"%(?:%|[-+# 0]*\d*(?:\.\d+)?[a-zA-Z])")
+
+
+def _format_mismatch(call: FunctionCallExpr) -> str:
+    """`format("%s-%s", var.name)`. Says nothing of a text that is not written there in full, or that
+    numbers its values, "%[1]s"."""
+    written = call.args[0]
+    if call.expand_final or not isinstance(written, TemplateExpr):
+        return ""
+    if not all(isinstance(part, LiteralValueExpr) for part in written.parts):
+        return ""
+    text = "".join(str(part.value_.raw) for part in written.parts)  # type: ignore[attr-defined]
+    if "%[" in text or "*" in "".join(re.findall(r"%\S{0,4}", text)):
+        return ""
+    wanted = sum(verb != "%%" for verb in _FORMAT_VERB_RE.findall(text))
+    given = len(call.args) - 1
+    if wanted == given:
+        return ""
+    return f"the text of format() takes {wanted} value(s) and is given {given}"
 
 
 # --- cycles ---------------------------------------------------------------
@@ -198,7 +221,7 @@ class DependencyCycleRule:
                 else f"these need each other to be known first: {shown}"
             )
             findings.append(
-                _finding(
+                refused_finding(
                     file_input,
                     line,
                     "dependency_cycle",
@@ -228,7 +251,7 @@ def _add_dependencies(needs: dict[str, list[str]], body: Body, declarations: Dec
             for name, attribute in block.body.attributes.items():
                 add(f"local.{name}", iter(attribute.expr.variables()))
         elif block.type in ("resource", "data") and len(block.labels) == 2:
-            address = _address(block)
+            address = address_of(block)
             add(address, references_in(_without_provisioners(block), frozenset()))
             # A provisioner runs once its resource exists, so it may read it by name.
             for nested in block.body.blocks:
@@ -299,7 +322,7 @@ class InvalidForEachTypeRule:
         declarations = whole_module(file_input)
         if body is None or declarations is None:
             return []
-        locals_by_name = _locals(file_input)
+        locals_by_name = locals_of(file_input)
         findings: list[Finding] = []
         for block in body.blocks:
             # A `dynamic` block does take a list.
@@ -311,19 +334,20 @@ class InvalidForEachTypeRule:
                 continue
             fix = "wrap it in toset(), or build a map" if kind == "list" else "give it a map or set"
             findings.append(
-                _finding(
+                refused_finding(
                     file_input,
                     written.src_range.start.line,
                     "invalid_for_each_type",
-                    _address(block),
-                    f"for_each on {_address(block)} is given a {kind}, and takes a map or a set of "
+                    address_of(block),
+                    f"for_each on {address_of(block)} is given a {kind}, and takes a map or a set of "
                     f"strings — {fix}",
                 )
             )
         return findings
 
 
-def _locals(file_input: FileInput) -> dict[str, Expression]:
+def locals_of(file_input: FileInput) -> dict[str, Expression]:
+    """What each local of the module is given."""
     found: dict[str, Expression] = {}
     for path, source in file_input.module_sources.items():
         body = parse_body(path, source)
@@ -418,16 +442,16 @@ class LoopValueOutsideLoopRule:
                     continue
                 reported.add(root)
                 where = (
-                    f"{_address(block)} has no {argument}"
+                    f"{address_of(block)} has no {argument}"
                     if loops
                     else f"a {block.type} block cannot have one"
                 )
                 findings.append(
-                    _finding(
+                    refused_finding(
                         file_input,
                         traversal.range.start.line,
                         "loop_value_outside_loop",
-                        _address(block),
+                        address_of(block),
                         f"{traversal.render()} only exists in a block with {argument}, and {where} "
                         "— terraform validate refuses it",
                     )
@@ -454,12 +478,12 @@ class InvalidVariableDefaultRule:
             problem = _mismatch(default.expr, constraint.expr, "the default")
             if problem:
                 findings.append(
-                    _finding(
+                    refused_finding(
                         file_input,
                         default.src_range.start.line,
                         "invalid_variable_default",
-                        _address(block),
-                        f"{_address(block)}: {problem} — terraform validate refuses it",
+                        address_of(block),
+                        f"{address_of(block)}: {problem} — terraform validate refuses it",
                     )
                 )
         return findings
@@ -592,7 +616,7 @@ class SensitiveOutputNotMarkedRule:
         declarations = whole_module(file_input)
         if body is None or declarations is None:
             return []
-        locals_by_name = _locals(file_input)
+        locals_by_name = locals_of(file_input)
         findings: list[Finding] = []
         for block in body.blocks_of_type("output"):
             value = block.body.attributes.get("value")
@@ -601,12 +625,12 @@ class SensitiveOutputNotMarkedRule:
             source = _sensitive_source(value.expr, declarations, locals_by_name, 0)
             if source:
                 findings.append(
-                    _finding(
+                    refused_finding(
                         file_input,
                         value.src_range.start.line,
                         "sensitive_output_not_marked",
-                        _address(block),
-                        f"{_address(block)} shows {source}, which is sensitive, without "
+                        address_of(block),
+                        f"{address_of(block)} shows {source}, which is sensitive, without "
                         "sensitive = true — the plan fails",
                     )
                 )
@@ -620,7 +644,7 @@ def _sensitive_source(
     depth: int,
 ) -> str:
     """The sensitive value an expression is certain to carry, or ""."""
-    nodes = list(_within(expression))
+    nodes = list(expressions_within(expression))
     if depth > _MAX_DEPTH or any(
         isinstance(node, (ForExpr, SplatExpr))
         or (isinstance(node, FunctionCallExpr) and node.name in ("nonsensitive", "issensitive"))

@@ -599,8 +599,10 @@ class SecurityGroupInlineAndStandaloneRulesRule:
         for group in file_input.head_resources:
             if group.kind is not Kind.RESOURCE or group.type != "aws_security_group":
                 continue
-            inline_directions = {
-                block.type for block in group.blocks if block.type in ("ingress", "egress")
+            # `ingress = []` is inline too: it says that the group has no rule at all.
+            inline_directions = {"ingress", "egress"} & {
+                *group.attributes,
+                *(block.type for block in group.blocks),
             } | {
                 block.labels[0]
                 for block in group.blocks

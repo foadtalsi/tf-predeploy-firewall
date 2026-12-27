@@ -32,6 +32,7 @@ from ..hcl.ast import (
     RelativeTraversalExpr,
     ScopeTraversalExpr,
     SplatExpr,
+    TemplateExpr,
     TupleConsExpr,
     UnaryOpExpr,
 )
@@ -246,7 +247,7 @@ class Guards:
                 if part is not None:
                     yield from self._reads_in(part, reader, inside)
             return
-        for child in _children(expression):
+        for child in children_of(expression):
             yield from self._reads_in(child, reader, conditions)
 
 
@@ -264,7 +265,7 @@ def references_with_a_fallback(body: Body) -> set[int]:
             ):
                 starts |= {traversal.range.start.byte for traversal in expression.variables()}
             else:
-                expressions.extend(_children(expression))
+                expressions.extend(children_of(expression))
     for block in body.blocks:
         starts |= references_with_a_fallback(block.body)
     return starts
@@ -285,14 +286,15 @@ def _name_of(block: Block) -> str:
     return ".".join([block.type, *block.labels])
 
 
-def _children(expression: Expression | ObjectConsItem) -> Iterator[Expression]:
+def children_of(expression: Expression | ObjectConsItem) -> Iterator[Expression]:
+    """The expressions written directly inside another."""
     for field in dataclasses.fields(expression):  # type: ignore[arg-type]
         value = getattr(expression, field.name)
         for element in value if isinstance(value, list) else [value]:
             if isinstance(element, Expression):
                 yield element
             elif isinstance(element, ObjectConsItem):
-                yield from _children(element)
+                yield from children_of(element)
 
 
 def _address_of_first_instance(expression: Expression) -> str:
@@ -345,6 +347,8 @@ def _form(node: object) -> str:
         return f"{_form(node.source)}.{_form(node.traversal)}"
     if isinstance(node, IndexExpr):
         return f"{_form(node.collection)}.{_form(node.key)}"
+    if isinstance(node, TemplateExpr) and len(node.parts) == 1:
+        return _form(node.parts[0])
     if isinstance(node, LiteralValueExpr):
         return _form(node.value_)
     if isinstance(node, Value):

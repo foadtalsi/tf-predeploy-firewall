@@ -14,7 +14,14 @@ from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase, signatures
 from .base import FileInput
 from .known_aws import closest_known
-from .validity import MODULE_ARGUMENTS, module_output, parse_body, references, whole_module
+from .validity import (
+    MODULE_ARGUMENTS,
+    module_output,
+    parse_body,
+    references,
+    references_of_depends_on,
+    whole_module,
+)
 
 #: Terraform's own arguments and blocks.
 _DATA_META = frozenset({"count", "depends_on", "for_each", "lifecycle", "provider"})
@@ -198,8 +205,11 @@ def _unknown_outputs(file_input: FileInput, body: Body) -> list[Finding]:
     calls = declarations.modules if declarations is not None else {}
     findings: list[Finding] = []
     reported: set[tuple[str, str]] = set()
+    only_ordered = references_of_depends_on(body)
     for _, traversal in references(body):
         reference = module_output(traversal)
+        if traversal.range.start.byte in only_ordered:
+            continue
         if reference is None or reference in reported or reference[0] not in calls:
             continue
         name, output = reference

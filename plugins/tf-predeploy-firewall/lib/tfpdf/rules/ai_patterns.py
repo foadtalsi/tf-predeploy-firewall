@@ -479,15 +479,17 @@ class ContainerImageLatestTagRule:
 
 
 def _counts_in_module(file_input: FileInput) -> dict[str, Expression]:
-    """The `count` of each resource of the module, by address."""
+    """The `count` of each resource and each module called, by address."""
     counts: dict[str, Expression] = {}
     sources = file_input.module_sources or {file_input.path: file_input.head_source}
     for path, source in sources.items():
         body = parse_body(path, source)
-        for block in body.blocks_of_type("resource") if body is not None else []:
+        for block in body.blocks if body is not None else []:
             count = block.body.attributes.get("count")
-            if count is not None and len(block.labels) == 2:
+            if count is not None and block.type == "resource":
                 counts[".".join(block.labels)] = count.expr
+            elif count is not None and block.type == "module":
+                counts[f"module.{block.labels[0]}"] = count.expr
     return counts
 
 
@@ -514,7 +516,7 @@ def _can_be_zero(count: Expression, scope: EvalContext | None) -> bool:
 
 
 class UnsafeZeroIndexOnConditionalRule:
-    """Detect unguarded `[0]` indexing on resources whose count can be zero (`... ? 1 : 0`)."""
+    """Detect unguarded `[0]` indexing on resources and modules whose count can be zero (`... ? 1 : 0`)."""
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         body = parse_body(file_input.path, file_input.head_source)
@@ -538,7 +540,9 @@ class UnsafeZeroIndexOnConditionalRule:
             reported.add((read.line, address))
             # Read whatever happens, it fails as soon as the count is 0. Read under another
             # condition, it fails for some values of the inputs only, which may never be given.
-            severity = Severity.MEDIUM if read.conditions else Severity.HIGH
+            # The switch of a module is often on in every environment, so that one never blocks.
+            is_certain = not read.conditions and not address.startswith("module.")
+            severity = Severity.HIGH if is_certain else Severity.MEDIUM
             findings.append(
                 Finding(
                     file=file_input.path,
@@ -598,6 +602,32 @@ class RelativeFilePathRule:
                     suggestion=f'Prefix with "${{path.module}}/{path_arg}".',
                 )
             )
+        # A configuration run on its own finds "./lambda/app.py"; one called as a module does not.
+        archives = [
+            resource
+            for resource in file_input.head_resources
+            if file_input.is_called_module and resource.type == "archive_file"
+        ]
+        for archive in archives:
+            for argument in ("source_file", "source_dir"):
+                given = archive.attributes.get(argument)
+                if given is None or not given.is_literal or not given.raw_value.startswith("."):
+                    continue
+                findings.append(
+                    Finding(
+                        file=file_input.path,
+                        line=given.range.start.line,
+                        category=Category.TUTORIAL_PATTERN,
+                        rule_name="relative_file_path_without_path_module",
+                        severity=Severity.MEDIUM,
+                        resource=archive.address(),
+                        message=(
+                            f'{argument} = "{given.raw_value}" is read from the folder where '
+                            "Terraform runs, and this folder is called as a module from another one"
+                        ),
+                        suggestion=f'Prefix with "${{path.module}}/{given.raw_value}".',
+                    )
+                )
         return findings
 
 

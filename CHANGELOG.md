@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| v1.21.0 | 2026-12-28 | Fourteen experimental rules for mistakes public repositories had to repair, and no more false blocks on Terragrunt projects and on modules under `.terraform` |
 | v1.20.0 | 2026-12-26 | Reports name what to fix first, long pull request comments are posted, fewer false blocks after reading the findings of 64 public repositories |
 | v1.19.0 | 2026-12-25 | Far fewer false blocks: guarded `[0]` reads, public values in `.tfvars`, references to a secret, folders shared between modules |
 | v1.18.0 | 2026-12-25 | `--provider-upgrade` reports what a provider upgrade breaks, rules shared between the repositories of an organization, templates with `~` read |
@@ -34,6 +35,78 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
 
 ## [Unreleased]
+
+## [v1.21.0] - 2026-12-28
+
+### Added
+
+- Fourteen experimental rules for mistakes that public repositories had to repair after the fact:
+  - `instance_key_mismatch`: a resource or module with `count` or `for_each` read without the key of
+    an instance, read with a key when it has neither, or read one past the last, as in
+    `aws_eip.nat[var.zones]` with `count = var.zones`;
+  - `undeclared_provider`: `provider = aws.logs` in a folder that configures `aws` and has no
+    provider with this alias;
+  - `moved_to_nothing`: a `moved` or `import` block whose destination does not exist. Terraform
+    accepts such a `moved` block and destroys the resource;
+  - `unknown_object_key`: `local.settings.x` or `each.value.x` when the object written in the module
+    has no `x`;
+  - `reference_in_quotes`: a reference written between quotes, which makes it plain text, or a `depends_on`
+    between quotes that names nothing;
+  - `lifecycle_not_literal`: `prevent_destroy` or `create_before_destroy` taken from a variable;
+  - `incomplete_block`: an output without a value, or a module without a source;
+  - `empty_value_in_policy`: an empty text in a list of an `aws_iam_policy_document`;
+  - `policy_resource_not_arn`: a policy that names a resource by its name, its id or its URL;
+  - `policy_document_malformed`: an argument of an `aws_iam_policy_document` outside its statement, a
+    `principals` or `condition` block with an argument missing, or a principal ending with `:*`;
+  - `text_without_quotes`: `metric_name = login-errors`, which Terraform reads as a reference;
+  - `whole_resource_as_value`: `role = aws_iam_role.app`, without the attribute to read, or a
+    whole module in a list of values read from modules;
+  - `same_setting_twice`: two permissions of a function with the same `statement_id`, two alarms with
+    the same name, two logging configurations of a firewall, two policies of an API operation, or
+    two roles, buckets, queues, functions or Google forwarding rules that ask for the same name;
+  - `mistyped_value`: `pods/logs` in a Kubernetes role, an SPF record that does not start with
+    `v=spf1` and a space, `rate(30 day)`, a log group ARN of another service than `logs`, the mail
+    server of Amazon SES under `amazonaws.com`, a date with a fourth number after the hour, and
+    `valueFrom` in the `environment` of a container, `for_each = var.on ? [1] : [0]`, a comparison
+    given as a host name or a URL, and `data.terraform_remote_state.network.vpc_id` without `outputs`.
+- `duplicate_declaration` reports two configurations of the same provider with the same alias.
+- `security_group_inline_and_standalone_rules` reports `ingress = []` on a group that also has
+  standalone rules: the empty list deletes them.
+- `s3_object_action_on_bucket_arn` follows a bucket ARN given through a local, or by the public S3
+  module.
+- `value_refused_by_cloud` and `name_refused_by_cloud` know the name of an IAM Identity Center
+  permission set, the name of a BigQuery dataset, the `cutoff_behavior` of a maintenance window task,
+  the permission a custom role of a Google project cannot hold, the name of an Azure network security
+  rule, the settings of a CloudWatch alarm, `rate(1 days)` in an EventBridge rule, the version of the
+  event Cognito sends to a function, the subject of a Key Vault certificate, and `timestamp()` as the
+  version of a policy, the description of a security group, a web ACL rule for a group of rules
+  without `override_action`, a role assignment given the id of the role definition instead of its
+  resource id, and an alarm or a subscription in another region than its SNS topic. They also know the path of
+  the common policies AWS manages, the dimensions of a load balancer alarm, the ARN and the log bucket
+  of a CloudFront distribution, the description of AWS WAF resources, and a web ACL for CloudFront
+  that uses a set made for a region.
+- `missing_local_module_path` reports a module read from `/Users/…` or `/home/…`.
+- `undeclared_reference` reports `provider.aws.default_tags`: a provider cannot be read.
+- `relative_file_path_without_path_module` reads the `source_file` and `source_dir` of an
+  `archive_file` in a folder called as a module.
+- `unknown_function_call` counts the values given to `format`.
+- `invalid_network_value` reads the addresses of an AWS WAF IP set.
+- `unsafe_zero_index_on_conditional` also reads modules: `module.network[0]` when its `count` can
+  be 0. Such a read is reported and never blocks.
+
+### Fixed
+
+- `missing_local_module_path` no longer blocks a module read from `.terraform/modules`, a folder
+  `terraform init` writes.
+- `undeclared_reference` no longer blocks for a name read by a provider with an alias that nothing
+  uses, which Terraform leaves out. In a folder such as `pipeline-templates`, it no longer blocks.
+- `registry_module_mismatch` and `module_call_mismatch` accept `depends_on = [module.eks.cluster]`:
+  Terraform waits for the whole module, whatever follows its name.
+- `MANAGED_IN_CONSOLE` under a credential name is no longer taken for a password.
+- `undeclared_reference` no longer blocks a Terragrunt project for a name declared in a file that a
+  `generate` block writes, or in a template beside the file such as `main.tf.jinja`, and reads `resource.aws_vpc.main` as `aws_vpc.main`.
+- `unsafe_zero_index_on_conditional` takes `var.bucket["create"]` and `var.bucket.create` for the same
+  condition, and no longer reports a read that one of them protects when the `count` has the other.
 
 ## [v1.20.0] - 2026-12-26
 

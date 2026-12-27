@@ -196,6 +196,20 @@ precision ≥ 95% and recall ≥ 90%.
 | `loop_value_outside_loop` | experimental | 1 | 2 | 1 | 2 | 0 | 0 | 100% | 100% |
 | `invalid_variable_default` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `sensitive_output_not_marked` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `instance_key_mismatch` | experimental | 1 | 2 | 2 | 2 | 0 | 0 | 100% | 100% |
+| `lifecycle_not_literal` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `incomplete_block` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `moved_to_nothing` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `reference_in_quotes` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `unknown_object_key` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `mistyped_value` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `policy_resource_not_arn` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `policy_document_malformed` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `text_without_quotes` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `whole_resource_as_value` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `undeclared_provider` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `same_setting_twice` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `empty_value_in_policy` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `dynamodb_key_attribute_mismatch` | experimental | 1 | 2 | 1 | 2 | 0 | 0 | 100% | 100% |
 | `subnet_range_conflict` | experimental | 1 | 2 | 1 | 2 | 0 | 0 | 100% | 100% |
 | `aws_limit_exceeded` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
@@ -570,7 +584,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `bucket_rights_changes_not_watched` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `sql_changes_not_watched` | experimental | 2 | 1 | 3 | 1 | 0 | 0 | 100% | 100% |
 
-All rules: 1179 positives, 1010 near misses, 1179 true positives, 0 false positives, 0 false negatives.
+All rules: 1194 positives, 1025 near misses, 1194 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 

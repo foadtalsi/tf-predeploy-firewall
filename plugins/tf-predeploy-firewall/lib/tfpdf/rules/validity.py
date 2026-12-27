@@ -12,6 +12,7 @@ another one: a declaration could be there. They start `experimental`, so they ne
 from __future__ import annotations
 
 import posixpath
+import re
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -19,13 +20,14 @@ from pathlib import Path, PurePosixPath
 
 from .. import cloudname, hcl, providerversion
 from ..configfile import is_configuration, without_replaced_files
-from ..hcl.ast import Block, Body
-from ..hcl.traversal import Traversal, TraverseAttr, TraverseIndex
+from ..hcl.ast import Attribute, Block, Body, Expression
+from ..hcl.traversal import Traversal, TraverseAttr, TraverseIndex, TraverseRoot
 from ..jsonconfig import as_hcl
 from ..parser import Kind, Resource
 from ..report.finding import Category, Finding, Severity
 from ..schema import Constraints, KnowledgeBase, ResourceSchema, signatures
 from .base import FileInput
+from .generated_files import declares, generated_texts
 from .guards import references_with_a_fallback
 from .known_aws import closest_known
 
@@ -217,6 +219,9 @@ class Declarations:
     variables: dict[str, Block] = field(default_factory=dict)
     outputs: set[str] = field(default_factory=set)
     modules: dict[str, Block] = field(default_factory=dict)
+    #: "count" or "for_each", by address, for what is declared with one of them.
+    loops: dict[str, str] = field(default_factory=dict)
+    counts: dict[str, Expression] = field(default_factory=dict)
 
     def add(self, address: str, path: str, line: int) -> None:
         if address in self.names:
@@ -263,9 +268,14 @@ def _declarations_of(sources: tuple[tuple[str, bytes], ...]) -> Declarations | N
 def _declare(declarations: Declarations, path: str, block: Block) -> None:
     line = block.def_range().start.line
     labels = block.labels
+    prefix = "" if block.type == "resource" else f"{block.type}."
+    address = prefix + ".".join(labels)
+    for loop in ("count", "for_each"):
+        if loop in block.body.attributes:
+            declarations.loops[address] = loop
+    if "count" in block.body.attributes:
+        declarations.counts[address] = block.body.attributes["count"].expr
     if block.type in ("resource", "data", "ephemeral") and len(labels) == 2:
-        prefix = "" if block.type == "resource" else f"{block.type}."
-        address = f"{prefix}{labels[0]}.{labels[1]}"
         declarations.add(address, path, line)
         provider = block.body.attributes.get("provider")
         if provider is not None:
@@ -281,6 +291,10 @@ def _declare(declarations: Declarations, path: str, block: Block) -> None:
     elif block.type == "module" and len(labels) == 1:
         declarations.add(f"module.{labels[0]}", path, line)
         declarations.modules.setdefault(labels[0], block)
+    elif block.type == "provider" and len(labels) == 1:
+        alias = block.body.attributes.get("alias")
+        name = f"{address}.{_text(alias)}" if alias is not None else address
+        declarations.add(name, path, line)
     elif block.type == "locals":
         for name, attribute in block.body.attributes.items():
             declarations.add(f"local.{name}", path, attribute.src_range.start.line)
@@ -288,6 +302,11 @@ def _declare(declarations: Declarations, path: str, block: Block) -> None:
         for nested in block.body.blocks:
             if nested.type == "data":
                 _declare(declarations, path, nested)
+
+
+def _text(attribute: Attribute) -> str:
+    value, diagnostics = attribute.expr.value(None)
+    return "" if diagnostics.has_errors() else hcl.to_string(value)[0]
 
 
 def whole_module(file_input: FileInput) -> Declarations | None:
@@ -302,7 +321,7 @@ def whole_module(file_input: FileInput) -> Declarations | None:
 
 
 class DuplicateDeclarationRule:
-    """Two resources, data sources, modules, outputs or locals with the same name."""
+    """Two resources, data sources, modules, providers, outputs or locals with the same name."""
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         declarations = whole_module(file_input)
@@ -347,7 +366,16 @@ class UndeclaredReferenceRule:
             return []
         findings: list[Finding] = []
         reported: set[str] = set()
+        generated: list[str] | None = None
+        unused_providers = _unused_providers(file_input, body)
         for owner, traversal in references(body):
+            if any(
+                block.type_range.start.byte
+                <= traversal.range.start.byte
+                < block.close_brace_range.end.byte
+                for block in unused_providers
+            ):
+                continue  # Terraform leaves out a provider nothing uses, and never reads it.
             problem = _problem_with(
                 traversal, declarations, knowledge_base, file_input.provider_constraints
             )
@@ -359,6 +387,16 @@ class UndeclaredReferenceRule:
             reported.add(subject)
             # An attribute that does not exist is a mistake in whatever folder the file ends up.
             is_a_missing_name = subject.rpartition(".")[0] not in declarations.names
+            if is_a_missing_name and file_input.repo_dir:
+                if generated is None:
+                    folder = posixpath.dirname(file_input.path)
+                    generated = generated_texts(file_input.repo_dir, folder)
+                if (
+                    generated is None
+                    or file_input.head_source.decode(errors="replace") in generated
+                    or any(declares(text, subject) for text in generated)
+                ):
+                    continue  # Another tool writes this file, or the one that declares the name.
             is_a_piece = is_a_missing_name and _is_a_piece_of_a_module(file_input, subject)
             findings.append(
                 Finding(
@@ -374,17 +412,36 @@ class UndeclaredReferenceRule:
         return findings
 
 
+def _unused_providers(file_input: FileInput, body: Body) -> list[Block]:
+    """The `provider` blocks with an alias that nothing in the module names."""
+    module = "\n".join(
+        source.decode(errors="replace") for source in file_input.module_sources.values()
+    )
+    unused = []
+    for block in body.blocks_of_type("provider"):
+        alias = block.body.attributes.get("alias")
+        if alias is None or len(block.labels) != 1:
+            continue
+        name = rf"\b{re.escape(block.labels[0])}\.{re.escape(_text(alias))}(?![\w-])"
+        if not re.search(name, module):
+            unused.append(block)
+    return unused
+
+
 def _is_a_piece_of_a_module(file_input: FileInput, missing_name: str) -> bool:
     """Whether a file is written to be copied or linked into another folder, where the name it
     misses is declared.
 
     Its folder is called by no module. Either its name starts with an underscore, as in
-    `_shared`, or it holds nothing but resources and a folder above declares the name.
+    `_shared`, or it is under a folder named `templates` or `pipeline-templates`, or it holds nothing
+    but resources and a folder above declares the name.
     """
     if file_input.is_called_module or not file_input.repo_dir:
         return False
     folder = PurePosixPath(file_input.path).parent
     if folder.name.startswith("_"):
+        return True
+    if any(part == "templates" or part.endswith("-templates") for part in folder.parts):
         return True
     for path, source in file_input.module_sources.items():
         body = parse_body(path, source)
@@ -440,8 +497,21 @@ def _problem_with(
 ) -> tuple[str, str] | None:
     """What a reference names that does not exist, and how to say it. None when it is fine, or
     when it is not certain."""
+    if (
+        traversal.root_name == "resource"
+        and len(traversal) > 1
+        and isinstance(traversal[1], TraverseAttr)
+    ):
+        # `resource.aws_vpc.main` is another way to write `aws_vpc.main`.
+        traversal = Traversal([TraverseRoot(traversal[1].name), *traversal[2:]])
     steps = [step.name for step in traversal[1:] if isinstance(step, TraverseAttr)]
     root = traversal.root_name
+    if root == "provider" and len(steps) > 1:
+        address = f"provider.{steps[0]}"
+        return address, (
+            f"{address}.{steps[1]} cannot be read: Terraform has no reference to a provider, so the "
+            "plan fails"
+        )
     if root in ("var", "local", "module"):
         if len(traversal) < 2 or not isinstance(traversal[1], TraverseAttr):
             return None
@@ -595,7 +665,7 @@ class ModuleCallMismatchRule:
             )
 
         for name, block in (own.modules if own is not None else {}).items():
-            declarations = _called_module(file_input, block)
+            declarations = called_module(file_input, block)
             if declarations is not None:
                 called[name] = declarations
         for block in body.blocks:
@@ -633,8 +703,11 @@ class ModuleCallMismatchRule:
 
         reported: set[str] = set()
         with_a_fallback = references_with_a_fallback(body)
+        only_ordered = references_of_depends_on(body)
         for _, traversal in references(body):
             output = module_output(traversal)
+            if traversal.range.start.byte in only_ordered:
+                continue
             if output is None or output[0] not in called or ".".join(output) in reported:
                 continue
             name, output_name = output
@@ -655,6 +728,17 @@ class ModuleCallMismatchRule:
         return findings
 
 
+def references_of_depends_on(body: Body) -> set[int]:
+    """Where the references of `depends_on` start. Terraform waits for the whole module there, and
+    does not look for the output."""
+    return {
+        traversal.range.start.byte
+        for block in body.blocks
+        if "depends_on" in block.body.attributes
+        for traversal in block.body.attributes["depends_on"].expr.variables()
+    }
+
+
 def module_output(traversal: Traversal) -> tuple[str, str] | None:
     """The module and output a reference names: module.a.b, module.a[0].b or module.a["k"].b."""
     if traversal.root_name != "module" or len(traversal) < 3:
@@ -667,7 +751,7 @@ def module_output(traversal: Traversal) -> tuple[str, str] | None:
     return name.name, output.name
 
 
-def _called_module(file_input: FileInput, block: Block) -> Declarations | None:
+def called_module(file_input: FileInput, block: Block) -> Declarations | None:
     """The declarations of the local directory a `module` block calls."""
     source = block.body.attributes.get("source")
     if source is None:

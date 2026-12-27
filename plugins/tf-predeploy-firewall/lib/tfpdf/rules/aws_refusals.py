@@ -239,6 +239,7 @@ class AwsLimitExceededRule:
 
 _ADDRESS_RE = re.compile(r"[\d.]+(?:/\d+)?|[0-9A-Fa-f:]*:[0-9A-Fa-f:]*(?:/\d+)?")
 _RANGE_ARGUMENTS = (
+    "addresses",
     "cidr_block",
     "cidr_blocks",
     "ipv6_cidr_blocks",

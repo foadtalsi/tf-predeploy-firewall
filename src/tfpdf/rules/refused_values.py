@@ -18,7 +18,9 @@ from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
 from .aws_graph import ModuleGraph
 from .base import FileInput
+from .known_aws import KNOWN_AWS_MANAGED_POLICIES
 from .missing_protection import finding, managed, registry_modules, value, values
+from .refused_wiring import child_blocks
 
 # --- names ----------------------------------------------------------------
 
@@ -81,6 +83,9 @@ _NAME_RULES: dict[str, _NameRule] = {
     "aws_iam_role": _NameRule(
         "name", r"[\w+=,.@-]{1,64}", "at most 64 letters, digits and the characters +=,.@_-"
     ),
+    "aws_ssoadmin_permission_set": _NameRule(
+        "name", r"[\w+=,.@-]{1,32}", "at most 32 letters, digits and the characters +=,.@_-"
+    ),
     "aws_sqs_queue": _NameRule(
         "name", r"[\w-]{1,80}|[\w-]{1,75}\.fifo", "at most 80 letters, digits, hyphens and _"
     ),
@@ -92,8 +97,16 @@ _NAME_RULES: dict[str, _NameRule] = {
         r"(?!.*--)[A-Za-z][A-Za-z0-9-]{1,22}[A-Za-z0-9]",
         "3 to 24 letters, digits and hyphens, starting with a letter",
     ),
+    "azurerm_network_security_rule": _NameRule(
+        "name",
+        r"[A-Za-z0-9](?:[\w.-]{0,78}\w)?",
+        "at most 80 letters, digits, dots, hyphens and underscores",
+    ),
     "azurerm_container_registry": _NameRule(
         "name", r"[A-Za-z0-9]{5,50}", "5 to 50 letters and digits, nothing else"
+    ),
+    "google_bigquery_dataset": _NameRule(
+        "dataset_id", r"\w{1,1024}", "letters, digits and underscores only"
     ),
     "google_storage_bucket": _NameRule(
         "name",
@@ -213,6 +226,10 @@ def _log_retention(graph: ModuleGraph, resource: Resource) -> _Problem | None:
 def _schedule(graph: ModuleGraph, resource: Resource) -> _Problem | None:
     """https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-scheduled-rule-pattern.html"""
     schedule = value(resource, "schedule_expression") or ""
+    if schedule in ("rate(1 minutes)", "rate(1 hours)", "rate(1 days)"):
+        return _line(resource, "schedule_expression"), (
+            f'"{schedule}" has a plural unit after 1, where a rule wants the singular'
+        )
     cron = re.fullmatch(r"cron\((.*)\)", schedule.strip())
     if cron is None:
         return None
@@ -315,7 +332,7 @@ def _single_subnet(graph: ModuleGraph, resource: Resource) -> _Problem | None:
         return None
     written = graph.value_text(resource, subnets)
     # `aws_subnet.a.id` is one subnet; a variable, a splat or a call may be several.
-    one_subnet = r'\[\s*(?:aws_subnet\.[\w-]+(?:\[[\w".]+\])?\.id|"subnet-\w+")\s*,?\s*\]'
+    one_subnet = r'\[\s*(?:(?:var|local|module)\.[\w.-]+\[\d+\]|aws_subnet\.[\w-]+(?:\[[\w".]+\])?\.id|"subnet-\w+")\s*,?\s*\]'
     if not re.fullmatch(one_subnet, written):
         return None
     return _line(resource, argument), "AWS wants subnets in at least two availability zones"
@@ -403,7 +420,7 @@ def _instance_type(graph: ModuleGraph, resource: Resource) -> _Problem | None:
     return _line(resource, argument), f'"{written}" is not an instance type'
 
 
-_POLICY_VERSION_RE = re.compile(r'\bVersion"?\s*[:=]\s*"([\d-]+)"')
+_POLICY_VERSION_RE = re.compile(r'\bVersion"?\s*[:=]\s*(?:"([\d-]+)"|(?=timestamp\())')
 _POLICY_VERSIONS = ("2012-10-17", "2008-10-17")
 
 
@@ -413,6 +430,11 @@ def _policy_version(graph: ModuleGraph, resource: Resource) -> _Problem | None:
         if attribute is None:
             continue
         for version in _POLICY_VERSION_RE.findall(graph.value_text(resource, attribute)):
+            if not version:
+                return attribute.range.start.line, (
+                    "Version is the version of the policy language, 2012-10-17, and timestamp() "
+                    "gives the current date"
+                )
             if version not in _POLICY_VERSIONS:
                 return attribute.range.start.line, (
                     f'"{version}" is not a version of the policy language, whose current one is '
@@ -491,6 +513,172 @@ def _google_grant(graph: ModuleGraph, resource: Resource) -> _Problem | None:
     role = value(resource, "role")
     if role and not _GOOGLE_ROLE_RE.fullmatch(role):
         return _line(resource, "role"), f'"{role}" is not a full role name, as in roles/viewer'
+    return None
+
+
+def _dataset_with_its_project(graph: ModuleGraph, grant: Resource) -> _Problem | None:
+    written = grant.attributes.get("dataset_id")
+    if written is None or not re.fullmatch(r'"[^"]+\.\w+"', graph.value_text(grant, written)):
+        return None
+    return _line(grant, "dataset_id"), (
+        "dataset_id is the name of the dataset alone; its project goes in the project argument"
+    )
+
+
+def _custom_role_permissions(graph: ModuleGraph, role: Resource) -> _Problem | None:
+    """https://cloud.google.com/iam/docs/custom-roles-permissions-support"""
+    if "resourcemanager.projects.list" not in values(role.attributes.get("permissions")):
+        return None
+    return _line(role, "permissions"), (
+        "resourcemanager.projects.list can only be in the custom role of an organization, not of "
+        "a project"
+    )
+
+
+#: Resource type and argument -> every value it accepts.
+_ACCEPTED_VALUES = {
+    ("aws_cloudwatch_metric_alarm", "comparison_operator"): (
+        "GreaterThanOrEqualToThreshold",
+        "GreaterThanThreshold",
+        "GreaterThanUpperThreshold",
+        "LessThanLowerOrGreaterThanUpperThreshold",
+        "LessThanLowerThreshold",
+        "LessThanOrEqualToThreshold",
+        "LessThanThreshold",
+    ),
+    ("aws_cloudwatch_metric_alarm", "statistic"): (
+        *("Average", "Maximum", "Minimum", "SampleCount", "Sum"),
+    ),
+    ("aws_cloudwatch_metric_alarm", "treat_missing_data"): (
+        *("breaching", "ignore", "missing", "notBreaching"),
+    ),
+    ("aws_ssm_maintenance_window_task", "cutoff_behavior"): ("CANCEL_TASK", "CONTINUE_TASK"),
+}
+
+
+def _accepted_value(graph: ModuleGraph, resource: Resource) -> _Problem | None:
+    for (resource_type, argument), accepted in _ACCEPTED_VALUES.items():
+        written = value(resource, argument) if resource.type == resource_type else None
+        if written and written not in accepted:
+            return _line(resource, argument), (
+                f'{argument} is one of {", ".join(accepted)}, not "{written}"'
+            )
+    return None
+
+
+def _sender_version(graph: ModuleGraph, pool: Resource) -> _Problem | None:
+    """https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-custom-email-sender.html"""
+    for sender in ("custom_email_sender", "custom_sms_sender"):
+        for block in child_blocks(pool, "lambda_config", sender):
+            version = block.attributes.get("lambda_version")
+            if version is None:
+                continue
+            written = graph.value_text(pool, version)
+            if value(block, "lambda_version") not in (None, "V1_0") or re.fullmatch(
+                r"aws_lambda_function\..*\.version", written
+            ):
+                return version.range.start.line, (
+                    f'lambda_version of {sender} is the version of the event, "V1_0", and not the '
+                    "version of the function"
+                )
+    return None
+
+
+def _group_description(graph: ModuleGraph, group: Resource) -> _Problem | None:
+    """https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateSecurityGroup.html"""
+    holders: list[Resource | NestedBlock] = [
+        group,
+        *child_blocks(group, "ingress"),
+        *child_blocks(group, "egress"),
+    ]
+    for holder in holders:
+        description = value(holder, "description")
+        if description and not re.fullmatch(
+            r"[\w .:/()#,@\[\]+=&;{}!$*-]{1,255}", description, re.A
+        ):
+            return _line(holder, "description"), (
+                f'the description "{description}" holds a character AWS does not accept: letters, '
+                "digits, spaces and ._-:/()#,@[]+=&;{}!$* only, 255 at most"
+            )
+    return None
+
+
+def _rule_without_override(graph: ModuleGraph, web_acl: Resource) -> _Problem | None:
+    """A group of rules has its own actions: the rule that names it takes `override_action`."""
+    for rule in child_blocks(web_acl, "rule"):
+        written = {block.type for block in rule.blocks}
+        names_a_group = any(
+            child_blocks(rule, "statement", statement)
+            for statement in ("managed_rule_group_statement", "rule_group_reference_statement")
+        )
+        if names_a_group and "override_action" not in written and "dynamic" not in written:
+            return rule.range.start.line, (
+                "a rule that applies a group of rules needs an override_action block, such as "
+                "none {} to keep the actions of the group"
+            )
+    return None
+
+
+def _role_definition(graph: ModuleGraph, assignment: Resource) -> _Problem | None:
+    given = assignment.attributes.get("role_definition_id")
+    if given is None or not re.fullmatch(
+        r"azurerm_role_definition\..*\.role_definition_id", graph.value_text(assignment, given)
+    ):
+        return None
+    return given.range.start.line, (
+        "role_definition_id wants the full id of the role definition, which it exports as "
+        "role_definition_resource_id"
+    )
+
+
+_REGION_IN_AN_ALIAS_RE = re.compile(r"\.([a-z]{2})[-_]([a-z]+)[-_](\d)$")
+
+
+def _provider_of(graph: ModuleGraph, resource: Resource) -> str:
+    """The provider a resource is created by, with its alias: "aws.us-west-2"."""
+    provider = resource.attributes.get("provider")
+    return graph.value_text(resource, provider) if provider is not None else "aws"
+
+
+def _topic_in_another_region(graph: ModuleGraph, resource: Resource) -> _Problem | None:
+    """An SNS topic created by the provider `aws.us-west-2`, used by a resource that is not."""
+    provider = _provider_of(graph, resource)
+    region = _REGION_IN_AN_ALIAS_RE.search(provider)
+    for argument in ("topic_arn", "alarm_actions", "ok_actions", "insufficient_data_actions"):
+        attribute = resource.attributes.get(argument)
+        if attribute is None:
+            continue
+        for name in re.findall(r"aws_sns_topic\.([\w-]+)", graph.value_text(resource, attribute)):
+            topic = graph.find(Kind.RESOURCE, "aws_sns_topic", name)
+            if topic is None or "region" in {*topic.attributes, *resource.attributes}:
+                continue
+            provider_of_topic = _provider_of(graph, topic)
+            region_of_topic = _REGION_IN_AN_ALIAS_RE.search(provider_of_topic)
+            same = region_of_topic and region and region_of_topic.groups() == region.groups()
+            # A provider whose name says nothing may be in the same region.
+            unknown = [
+                reference
+                for reference, found in (
+                    (provider_of_topic, region_of_topic),
+                    (provider, region),
+                )
+                if "." in reference and not found
+            ]
+            if (region_of_topic or region) and not same and not unknown:
+                return attribute.range.start.line, (
+                    f"aws_sns_topic.{name} is created by the provider "
+                    f"{provider_of_topic} and this resource by {provider}, and AWS wants both in one region"
+                )
+    return None
+
+
+def _certificate_subject(graph: ModuleGraph, certificate: Resource) -> _Problem | None:
+    for block in child_blocks(certificate, "certificate_policy", "x509_certificate_properties"):
+        subject = value(block, "subject")
+        if subject and "=" not in subject:
+            return _line(block, "subject"), (
+                f'subject is a distinguished name such as "CN={subject}", not "{subject}"'
+            )
     return None
 
 
@@ -576,13 +764,147 @@ def _key_deletion_window(graph: ModuleGraph, key: Resource) -> _Problem | None:
     )
 
 
+#: https://docs.aws.amazon.com/aws-managed-policy/latest/reference/policy-list.html
+#: The name of a policy of AWS -> its path and its name.
+_MANAGED_POLICIES = {
+    **{name: name for name in KNOWN_AWS_MANAGED_POLICIES if name.endswith("Access")},
+    **{
+        name: f"service-role/{name}"
+        for name in (
+            "AWSBackupServiceRolePolicyForBackup",
+            "AWSCodeDeployRole",
+            "AWSGlueServiceRole",
+            "AWSLambdaBasicExecutionRole",
+            "AWSLambdaVPCAccessExecutionRole",
+            "AWS_ConfigRole",
+            "AmazonAPIGatewayPushToCloudWatchLogs",
+            "AmazonEBSCSIDriverPolicy",
+            "AmazonEC2ContainerServiceforEC2Role",
+            "AmazonECSTaskExecutionRolePolicy",
+            "AmazonRDSEnhancedMonitoringRole",
+            "AmazonSSMMaintenanceWindowRole",
+        )
+    },
+    "ViewOnlyAccess": "job-function/ViewOnlyAccess",
+}
+
+
+def _managed_policy(graph: ModuleGraph, resource: Resource) -> _Problem | None:
+    """`arn:aws:iam::123456789012:policy/IAMFullAccess`: AWS owns this policy, not the account."""
+    given = resource.attributes.get("policy_arn")
+    if given is None:
+        return None
+    found = re.fullmatch(
+        r'"arn:aws[\w-]*:iam::(?P<account>[^"]*):policy/(?P<name>[\w/-]+)"',
+        graph.value_text(resource, given),
+    )
+    if found is None:
+        return None
+    account, name = found.groups()
+    policy = _MANAGED_POLICIES.get(name.rpartition("/")[2])
+    if policy is None or (account, name) == ("aws", policy):
+        return None
+    return given.range.start.line, (
+        f"{policy} is a policy of AWS, whose ARN is arn:aws:iam::aws:policy/{policy}"
+    )
+
+
+#: Where a dimension of a load balancer metric is read from.
+_LOAD_BALANCER_DIMENSION_RE = re.compile(
+    r"\b(?:LoadBalancer|TargetGroup)\"?\s*[=:]\s*\"?(?:\$\{)?"
+    r"(?P<read>aws_(?:alb|lb)(?:_target_group)?\.[\w-]+(?:\[[^\]]*\])?)\.(?P<name>id|arn|name)\b"
+)
+
+
+def _load_balancer_dimension(graph: ModuleGraph, alarm: Resource) -> _Problem | None:
+    dimensions = alarm.attributes.get("dimensions")
+    if dimensions is None:
+        return None
+    found = _LOAD_BALANCER_DIMENSION_RE.search(graph.value_text(alarm, dimensions))
+    if found is None:
+        return None
+    return dimensions.range.start.line, (
+        f"CloudWatch names a load balancer and a target group by the end of their ARN, so an alarm "
+        f"on {found['read']}.{found['name']} never receives a metric; read {found['read']}.arn_suffix"
+    )
+
+
+def _web_acl_given_by_id(graph: ModuleGraph, distribution: Resource) -> _Problem | None:
+    given = distribution.attributes.get("web_acl_id")
+    if given is None or not re.fullmatch(
+        r"aws_wafv2_web_acl\..*\.(?:id|name)", graph.value_text(distribution, given)
+    ):
+        return None
+    return given.range.start.line, "web_acl_id takes the ARN of a WAFv2 web ACL, not its id"
+
+
+def _log_bucket_given_by_name(graph: ModuleGraph, distribution: Resource) -> _Problem | None:
+    for logging in child_blocks(distribution, "logging_config"):
+        given = logging.attributes.get("bucket")
+        if given is not None and re.fullmatch(
+            r"aws_s3_bucket\..*\.(?:id|bucket)|module\..*bucket_(?:id|name)",
+            graph.value_text(distribution, given),
+        ):
+            return given.range.start.line, (
+                "the bucket of logging_config is a domain name, such as the bucket_domain_name of "
+                "the bucket, not its name"
+            )
+    return None
+
+
+def _waf_description(graph: ModuleGraph, resource: Resource) -> _Problem | None:
+    """https://docs.aws.amazon.com/waf/latest/APIReference/API_CreateIPSet.html"""
+    description = value(resource, "description")
+    if not description or re.fullmatch(
+        r"[\w+=:#@/\-,.][\w+=:#@/\-,.\s]+[\w+=:#@/\-,.]", description
+    ):
+        return None
+    return _line(resource, "description"), (
+        f'the description "{description}" holds a character AWS WAF does not accept: letters, '
+        "digits, spaces and _+=:#@/-,. only"
+    )
+
+
+def _scope_of_what_it_names(graph: ModuleGraph, web_acl: Resource) -> _Problem | None:
+    """A web ACL for CloudFront uses sets and groups made for CloudFront."""
+    scope = value(web_acl, "scope")
+    text = graph.resource_text(web_acl)
+    for resource_type in (
+        "aws_wafv2_ip_set",
+        "aws_wafv2_regex_pattern_set",
+        "aws_wafv2_rule_group",
+    ):
+        for named in graph.managed(resource_type):
+            other_scope = value(named, "scope")
+            if not re.search(rf"\b{re.escape(named.address())}(?![\w-])", text):
+                continue
+            if scope and other_scope and scope != other_scope:
+                return web_acl.def_range.start.line, (
+                    f"its scope is {scope}, and {named.address()}, which it uses, has the scope "
+                    f"{other_scope}"
+                )
+    return None
+
+
 _VALUE_CHECKS: dict[str, tuple[_Check, ...]] = {
     "aws_alb": (_single_subnet,),
     "aws_appautoscaling_target": (_group_sizes,),
     "aws_autoscaling_group": (_group_sizes,),
-    "aws_cloudfront_distribution": (_unknown_origin,),
+    "aws_cloudfront_distribution": (
+        _unknown_origin,
+        _web_acl_given_by_id,
+        _log_bucket_given_by_name,
+    ),
     "aws_cloudwatch_event_rule": (_schedule,),
     "aws_cloudwatch_log_group": (_log_retention,),
+    "aws_cloudwatch_metric_alarm": (
+        _accepted_value,
+        _load_balancer_dimension,
+        _topic_in_another_region,
+    ),
+    "aws_iam_group_policy_attachment": (_managed_policy,),
+    "aws_iam_user_policy_attachment": (_managed_policy,),
+    "aws_cognito_user_pool": (_sender_version,),
     "aws_db_instance": (_reserved_username, _database_storage),
     "aws_db_subnet_group": (_single_subnet,),
     "aws_dynamodb_table": (_table_capacity,),
@@ -593,7 +915,7 @@ _VALUE_CHECKS: dict[str, tuple[_Check, ...]] = {
     "aws_iam_policy": (_policy_version,),
     "aws_iam_role": (_policy_version,),
     "aws_iam_role_policy": (_role_given_by_arn, _policy_version),
-    "aws_iam_role_policy_attachment": (_role_given_by_arn,),
+    "aws_iam_role_policy_attachment": (_role_given_by_arn, _managed_policy),
     "aws_instance": (_instance_type,),
     "aws_kms_key": (_policy_version, _key_deletion_window),
     "aws_launch_template": (_instance_type,),
@@ -602,16 +924,32 @@ _VALUE_CHECKS: dict[str, tuple[_Check, ...]] = {
     "aws_route53_record": (_alias_at_zone_apex,),
     "aws_s3_bucket_policy": (_policy_version,),
     "aws_scheduler_schedule": (_schedule,),
+    "aws_security_group": (_group_description,),
+    "aws_security_group_rule": (_group_description,),
     "aws_sns_topic": (_fifo_name,),
+    "aws_sns_topic_subscription": (_topic_in_another_region,),
     "aws_sqs_queue": (_fifo_name,),
+    "aws_ssm_maintenance_window_task": (_accepted_value,),
     "aws_subnet": (_network_size,),
     "aws_vpc": (_network_size,),
+    "aws_vpc_security_group_egress_rule": (_group_description,),
+    "aws_vpc_security_group_ingress_rule": (_group_description,),
+    "aws_wafv2_ip_set": (_waf_description,),
+    "aws_wafv2_regex_pattern_set": (_waf_description,),
+    "aws_wafv2_rule_group": (_waf_description,),
+    "aws_wafv2_web_acl": (_rule_without_override, _waf_description, _scope_of_what_it_names),
+    "azurerm_key_vault_certificate": (_certificate_subject,),
     "azurerm_linux_virtual_machine": (_azure_user_name,),
+    "azurerm_role_assignment": (_role_definition,),
     "azurerm_subnet": (_azure_subnet,),
     "azurerm_windows_virtual_machine": (_azure_user_name,),
     "google_compute_disk": (_google_zone,),
     "google_compute_instance": (_google_zone,),
     "google_project_iam_binding": (_google_grant,),
+    "google_bigquery_dataset_iam_binding": (_dataset_with_its_project,),
+    "google_bigquery_dataset_iam_member": (_dataset_with_its_project,),
+    "google_bigquery_dataset_iam_policy": (_dataset_with_its_project,),
+    "google_project_iam_custom_role": (_custom_role_permissions,),
     "google_project_iam_member": (_google_grant,),
     "google_service_account_iam_member": (_google_grant,),
     "google_storage_bucket_iam_member": (_google_grant,),

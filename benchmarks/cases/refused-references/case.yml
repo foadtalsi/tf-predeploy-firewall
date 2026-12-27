@@ -1,0 +1,33 @@
+description: References Terraform refuses or that quietly name nothing, beside the correct form.
+expect:
+  - {rule: instance_key_mismatch, target: output.counted}
+  - {rule: instance_key_mismatch, target: output.single}
+  - {rule: unknown_object_key, target: terraform_data.server}
+  - {rule: moved_to_nothing, target: terraform_data.sngle}
+  - {rule: reference_in_quotes, target: terraform_data.quoted}
+  - {rule: lifecycle_not_literal, target: terraform_data.protected}
+  - {rule: incomplete_block, target: output.nothing}
+  - {rule: empty_value_in_policy, target: data.aws_iam_policy_document.may_be_empty}
+  - {rule: mistyped_value, target: kubernetes_role.logs}
+  - {rule: policy_resource_not_arn, target: data.aws_iam_policy_document.by_name}
+  - {rule: policy_document_malformed, target: data.aws_iam_policy_document.outside}
+  - {rule: text_without_quotes, target: terraform_data.bare}
+  - {rule: whole_resource_as_value, target: aws_sqs_queue_policy.whole}
+  - {rule: same_setting_twice, target: aws_lambda_permission.second}
+  - {rule: undeclared_provider, target: aws_sqs_queue.unknown_alias}
+must_not_report:
+  - {rule: undeclared_provider, target: aws_sqs_queue.known_alias}
+  - {rule: policy_resource_not_arn, target: data.aws_iam_policy_document.by_arn}
+  - {rule: policy_document_malformed, target: data.aws_iam_policy_document.by_arn}
+  - {rule: text_without_quotes, target: terraform_data.read}
+  - {rule: whole_resource_as_value, target: aws_sqs_queue_policy.by_url}
+  - {rule: same_setting_twice, target: aws_lambda_permission.third}
+  - {rule: instance_key_mismatch, target: output.counted_read_well}
+  - {rule: instance_key_mismatch, target: output.all_of_them}
+  - {rule: unknown_object_key, target: terraform_data.server_with_default}
+  - {rule: moved_to_nothing, target: terraform_data.single}
+  - {rule: reference_in_quotes, target: terraform_data.read}
+  - {rule: lifecycle_not_literal, target: terraform_data.read}
+  - {rule: incomplete_block, target: output.counted_read_well}
+  - {rule: empty_value_in_policy, target: data.aws_iam_policy_document.compact}
+  - {rule: mistyped_value, target: kubernetes_role.log}

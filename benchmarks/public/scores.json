@@ -1,6 +1,6 @@
 {
  "scanner": {
-  "version": "1.20.0",
+  "version": "1.21.0",
   "caught": {
    "tree03/c0003": [
     "load_balancer_deletion_allowed"
@@ -632,7 +632,8 @@
     "audit_trail_incomplete"
    ],
    "tree04/c0556": [
-    "credential_value_aws_access_key"
+    "credential_value_aws_access_key",
+    "same_setting_twice"
    ],
    "tree21/c0573": [
     "rds_iam_auth_disabled"
@@ -753,7 +754,8 @@
     "iam_reads_all_data"
    ],
    "tree01/c0649": [
-    "iam_wildcard"
+    "iam_wildcard",
+    "same_setting_twice"
    ],
    "tree12/c0660": [
     "iam_privilege_escalation_path"
@@ -805,6 +807,7 @@
     "function_without_dead_letter_queue"
    ],
    "tree12/c0708": [
+    "same_setting_twice",
     "tracing_not_enabled"
    ],
    "tree20/c0716": [
@@ -2055,7 +2058,8 @@
     "public_iam_member"
    ],
    "tree21/c1941": [
-    "gcs_versioning_not_enabled"
+    "gcs_versioning_not_enabled",
+    "same_setting_twice"
    ],
    "tree23/c1943": [
     "gke_without_labels"
@@ -2116,7 +2120,8 @@
     "google_service_account_impersonation"
    ],
    "tree14/c2006": [
-    "gcs_object_acls_allowed"
+    "gcs_object_acls_allowed",
+    "same_setting_twice"
    ],
    "tree16/c2008": [
     "kms_rotation_too_slow"

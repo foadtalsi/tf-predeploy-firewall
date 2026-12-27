@@ -318,10 +318,27 @@ class MissingLocalModulePathRule:
             if src is None or not src.is_literal:
                 continue
             val = src.raw_value
+            if val.startswith(("/Users/", "/home/")) and not Path(val).is_dir():
+                findings.append(
+                    Finding(
+                        file=file_input.path,
+                        line=src.range.start.line or res.def_range.start.line,
+                        category=Category.TUTORIAL_PATTERN,
+                        rule_name="missing_local_module_path",
+                        severity=Severity.HIGH,
+                        resource=res.address(),
+                        message=(
+                            f'{res.address()} reads its module from "{val}", a folder of one '
+                            "person's computer — terraform init fails everywhere else"
+                        ),
+                        suggestion="Name the module by its path in the repository or by its URL.",
+                    )
+                )
+                continue
             if not (val.startswith("./") or val.startswith("../")):
                 continue
-            if "${" in val:
-                continue
+            if "${" in val or ".terraform" in Path(val).parts:
+                continue  # `terraform init` writes what is under .terraform.
             target = (base_dir / val).resolve()
             # Stay inside repo_root when checking existence.
             try:

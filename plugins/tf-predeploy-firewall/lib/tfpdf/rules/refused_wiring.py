@@ -245,10 +245,12 @@ def _may_change_key_policy(action: str) -> bool:
 _OBJECT_ACTION_RE = re.compile(
     r"s3:(?:Get|Put|Delete|Restore|Replicate)Object\w*\*?|s3:AbortMultipartUpload", re.IGNORECASE
 )
-#: A bucket and nothing after it: "arn:aws:s3:::data" or aws_s3_bucket.data.arn.
+#: A bucket and nothing after it: "arn:aws:s3:::data", aws_s3_bucket.data.arn, or the output of the
+#: registry module.
 _BUCKET_ONLY_RE = re.compile(
     r"arn:aws[\w-]*:s3:::[^/*]+"
     r"|(?:\$\{)?(?:data\.)?aws_s3_bucket\.[\w-]+(?:\[[^\]]*\])?\.arn\}?"
+    r"|(?:\$\{)?module\.[\w-]+(?:\[[^\]]*\])?\.s3_bucket_arn\}?"
 )
 
 
@@ -262,7 +264,7 @@ class S3ObjectActionOnBucketArnRule:
             if not resource.type.startswith(("aws_iam_", "aws_s3_bucket_policy")):
                 continue
             for statement in graph.statements(resource):
-                action = _uncovered_object_action(statement)
+                action = _uncovered_object_action(graph, statement)
                 if not action:
                     continue
                 findings.append(
@@ -282,10 +284,11 @@ class S3ObjectActionOnBucketArnRule:
         return findings
 
 
-def _uncovered_object_action(statement: Statement) -> str:
-    if not statement.resources or not all(
+def _uncovered_object_action(graph: ModuleGraph, statement: Statement) -> str:
+    resources = [graph.with_locals_written_out(written) for written in statement.resources]
+    if not resources or not all(
         _BUCKET_ONLY_RE.fullmatch(written) and "${" not in written.removeprefix("${")
-        for written in statement.resources
+        for written in resources
     ):
         return ""
     return next((action for action in statement.actions if _OBJECT_ACTION_RE.fullmatch(action)), "")
@@ -516,6 +519,91 @@ def _statements_naming_someone(
         for statement in policy_statements_of(file_input, policy)
         if "Effect" in statement
     ]
+
+
+#: Resource type -> the arguments that name what it sets, and what happens when two of them name the
+#: same thing.
+_NAMED_ONCE: dict[str, tuple[tuple[str, ...], str]] = {
+    "aws_cloudwatch_metric_alarm": (
+        ("alarm_name",),
+        "an account has one alarm of a name, so the second replaces the first",
+    ),
+    "aws_lambda_permission": (
+        ("function_name", "statement_id"),
+        "AWS refuses the second statement it receives",
+    ),
+    "aws_networkfirewall_logging_configuration": (
+        ("firewall_arn",),
+        "a firewall has one logging configuration, so each apply undoes one of the two",
+    ),
+    **{
+        resource_type: ((argument,), "both ask for the same name, and the cloud gives it only once")
+        for resource_type, argument in (
+            ("aws_iam_role", "name"),
+            ("aws_lambda_function", "function_name"),
+            ("aws_s3_bucket", "bucket"),
+            ("aws_sqs_queue", "name"),
+            ("elasticsearch_index_template", "name"),
+            ("google_compute_global_address", "name"),
+            ("google_compute_global_forwarding_rule", "name"),
+            ("google_service_account", "account_id"),
+            ("google_storage_bucket", "name"),
+            ("opensearch_index_template", "name"),
+        )
+    },
+    "azurerm_api_management_api_operation_policy": (
+        ("api_management_name", "resource_group_name", "api_name", "operation_id"),
+        "an operation has one policy, so Azure keeps one of the two",
+    ),
+}
+#: What tells apart two resources that name the same thing.
+_TELLING_APART = ("count", "for_each", "provider", "project", "region", "qualifier")
+
+
+class SameSettingTwiceRule:
+    """Two resources that set the same thing, where there is only one: usually a copied block whose
+    name was not changed."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        graph = ModuleGraph(file_input)
+        findings: list[Finding] = []
+        for resource in managed(file_input, *_NAMED_ONCE):
+            names, consequence = _NAMED_ONCE[resource.type]
+            what_it_sets = _what_it_sets(graph, resource)
+            others = [
+                other.address()
+                for other in graph.managed(resource.type)
+                if other.address() < resource.address()
+                and _what_it_sets(graph, other) == what_it_sets
+            ]
+            if what_it_sets is None or not others:
+                continue
+            findings.append(
+                finding(
+                    file_input,
+                    resource,
+                    resource.attributes[names[-1]].range.start.line,
+                    "same_setting_twice",
+                    Category.TUTORIAL_PATTERN,
+                    Severity.HIGH,
+                    f"{resource.address()} has the same {' and '.join(names)} as {others[0]}: "
+                    f"{consequence}",
+                )
+            )
+        return findings
+
+
+def _what_it_sets(graph: ModuleGraph, resource: Resource) -> tuple[str, ...] | None:
+    """The text of the arguments that name what a resource sets, or None when one is absent or
+    changes with each instance."""
+    names, _ = _NAMED_ONCE[resource.type]
+    if not {*names} <= {*resource.attributes}:
+        return None
+    texts = tuple(
+        graph.value_text(resource, resource.attributes[name]) if name in resource.attributes else ""
+        for name in (*names, *_TELLING_APART)
+    )
+    return None if any("count.index" in text for text in texts) else texts
 
 
 # --- labels -----------------------------------------------------------------

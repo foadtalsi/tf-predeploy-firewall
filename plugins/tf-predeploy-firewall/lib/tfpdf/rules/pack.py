@@ -144,6 +144,11 @@ from .open_access import (
     ModuleNetworkAclOpenRule,
     ModulePolicyOpenToEveryoneRule,
 )
+from .policy_documents import (
+    EmptyValueInPolicyRule,
+    PolicyDocumentMalformedRule,
+    PolicyResourceNotArnRule,
+)
 from .predicates import CONFIRM_PREDICATES, VALUE_PREDICATES, known_predicates
 from .public_endpoints import (
     ClusterApiOpenToInternetRule,
@@ -152,6 +157,18 @@ from .public_endpoints import (
 )
 from .recommended_settings import RECOMMENDED_SETTINGS
 from .recommended_wiring import RECOMMENDED_WIRING, RecommendedWiringRule
+from .refused_references import (
+    IncompleteBlockRule,
+    InstanceKeyMismatchRule,
+    LifecycleNotLiteralRule,
+    MistypedValueRule,
+    MovedToNothingRule,
+    ReferenceInQuotesRule,
+    TextWithoutQuotesRule,
+    UndeclaredProviderRule,
+    UnknownObjectKeyRule,
+    WholeResourceAsValueRule,
+)
 from .refused_values import (
     NameRefusedByCloudRule,
     RetiredEngineVersionRule,
@@ -166,6 +183,7 @@ from .refused_wiring import (
     LambdaVpcPermissionMissingRule,
     PolicyPrincipalRefusedRule,
     S3ObjectActionOnBucketArnRule,
+    SameSettingTwiceRule,
 )
 from .registry_settings import settings_of_registry_modules
 from .remote_module import RemoteModuleDataLossRule, RemoteModuleMadePublicRule
@@ -636,6 +654,34 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
         return InvalidVariableDefaultRule()
     if engine == "sensitive_output_not_marked":
         return SensitiveOutputNotMarkedRule()
+    if engine == "instance_key_mismatch":
+        return InstanceKeyMismatchRule()
+    if engine == "lifecycle_not_literal":
+        return LifecycleNotLiteralRule()
+    if engine == "incomplete_block":
+        return IncompleteBlockRule()
+    if engine == "moved_to_nothing":
+        return MovedToNothingRule()
+    if engine == "reference_in_quotes":
+        return ReferenceInQuotesRule()
+    if engine == "unknown_object_key":
+        return UnknownObjectKeyRule()
+    if engine == "mistyped_value":
+        return MistypedValueRule()
+    if engine == "policy_resource_not_arn":
+        return PolicyResourceNotArnRule()
+    if engine == "policy_document_malformed":
+        return PolicyDocumentMalformedRule()
+    if engine == "text_without_quotes":
+        return TextWithoutQuotesRule()
+    if engine == "whole_resource_as_value":
+        return WholeResourceAsValueRule()
+    if engine == "undeclared_provider":
+        return UndeclaredProviderRule()
+    if engine == "same_setting_twice":
+        return SameSettingTwiceRule()
+    if engine == "empty_value_in_policy":
+        return EmptyValueInPolicyRule()
     if engine == "dynamodb_key_attribute_mismatch":
         return DynamodbKeyAttributeMismatchRule()
     if engine == "subnet_range_conflict":
