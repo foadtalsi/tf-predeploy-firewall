@@ -1,0 +1,162 @@
+{
+ "format_version": 1,
+ "id": "local-base",
+ "provider": "local",
+ "provider_version": "2.9.1",
+ "resources": {
+  "local_file": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "string": [
+       "content",
+       "content_base64",
+       "content_base64sha256",
+       "content_base64sha512",
+       "content_md5",
+       "content_sha1",
+       "content_sha256",
+       "content_sha512",
+       "directory_permission",
+       "file_permission",
+       "filename",
+       "id",
+       "sensitive_content",
+       "source"
+      ]
+     },
+     "one_of": [
+      [
+       "content",
+       "content_base64",
+       "sensitive_content",
+       "source"
+      ]
+     ],
+     "required": [
+      "filename"
+     ],
+     "sensitive": [
+      "sensitive_content"
+     ]
+    }
+   },
+   "computed_when_absent": [
+    "directory_permission",
+    "file_permission"
+   ],
+   "read_only": [
+    "content_base64sha256",
+    "content_base64sha512",
+    "content_md5",
+    "content_sha1",
+    "content_sha256",
+    "content_sha512",
+    "id"
+   ],
+   "required": [
+    "filename"
+   ],
+   "top_level": [
+    "connection",
+    "content",
+    "content_base64",
+    "content_base64sha256",
+    "content_base64sha512",
+    "content_md5",
+    "content_sha1",
+    "content_sha256",
+    "content_sha512",
+    "count",
+    "depends_on",
+    "directory_permission",
+    "dynamic",
+    "file_permission",
+    "filename",
+    "for_each",
+    "id",
+    "lifecycle",
+    "provider",
+    "provisioner",
+    "sensitive_content",
+    "source"
+   ]
+  },
+  "local_sensitive_file": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "string": [
+       "content",
+       "content_base64",
+       "content_base64sha256",
+       "content_base64sha512",
+       "content_md5",
+       "content_sha1",
+       "content_sha256",
+       "content_sha512",
+       "directory_permission",
+       "file_permission",
+       "filename",
+       "id",
+       "source"
+      ]
+     },
+     "one_of": [
+      [
+       "content",
+       "content_base64",
+       "source"
+      ]
+     ],
+     "required": [
+      "filename"
+     ],
+     "sensitive": [
+      "content",
+      "content_base64"
+     ]
+    }
+   },
+   "computed_when_absent": [
+    "directory_permission",
+    "file_permission"
+   ],
+   "read_only": [
+    "content_base64sha256",
+    "content_base64sha512",
+    "content_md5",
+    "content_sha1",
+    "content_sha256",
+    "content_sha512",
+    "id"
+   ],
+   "required": [
+    "filename"
+   ],
+   "top_level": [
+    "connection",
+    "content",
+    "content_base64",
+    "content_base64sha256",
+    "content_base64sha512",
+    "content_md5",
+    "content_sha1",
+    "content_sha256",
+    "content_sha512",
+    "count",
+    "depends_on",
+    "directory_permission",
+    "dynamic",
+    "file_permission",
+    "filename",
+    "for_each",
+    "id",
+    "lifecycle",
+    "provider",
+    "provisioner",
+    "source"
+   ]
+  }
+ }
+}

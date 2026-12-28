@@ -187,6 +187,27 @@ precision ≥ 95% and recall ≥ 90%.
 | `read_only_attribute_set` | validated | 2 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `unknown_block` | stable | 2 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
 | `invalid_argument_type` | validated | 2 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
+| `unknown_resource_type` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `invalid_variable_type` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `provider_chosen_by_value` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `attribute_misread` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `module_argument_type` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `combination_not_accepted` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `function_argument_type` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `expression_refused` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `invalid_version_constraint` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `terraform_block_refused` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `known_after_apply` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `default_refused_by_validation` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `function_value_refused` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `module_provider_refused` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `refused_at_apply` | experimental | 1 | 3 | 3 | 3 | 0 | 0 | 100% | 100% |
+| `linked_resources_refused` | experimental | 1 | 4 | 4 | 4 | 0 | 0 | 100% | 100% |
+| `wrong_identifier` | experimental | 1 | 3 | 3 | 3 | 0 | 0 | 100% | 100% |
+| `missing_file` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `backend_refused` | experimental | 1 | 1 | 0 | 1 | 0 | 0 | 100% | 100% |
+| `block_written_twice` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
+| `value_not_accepted` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `duplicate_declaration` | stable | 2 | 6 | 4 | 6 | 0 | 0 | 100% | 100% |
 | `undeclared_reference` | stable | 3 | 7 | 5 | 7 | 0 | 0 | 100% | 100% |
 | `module_call_mismatch` | stable | 2 | 5 | 3 | 5 | 0 | 0 | 100% | 100% |
@@ -584,7 +605,7 @@ precision ≥ 95% and recall ≥ 90%.
 | `bucket_rights_changes_not_watched` | experimental | 1 | 1 | 1 | 1 | 0 | 0 | 100% | 100% |
 | `sql_changes_not_watched` | experimental | 2 | 1 | 3 | 1 | 0 | 0 | 100% | 100% |
 
-All rules: 1194 positives, 1025 near misses, 1194 true positives, 0 false positives, 0 false negatives.
+All rules: 1222 positives, 1052 near misses, 1222 true positives, 0 false positives, 0 false negatives.
 
 ## Known misses
 

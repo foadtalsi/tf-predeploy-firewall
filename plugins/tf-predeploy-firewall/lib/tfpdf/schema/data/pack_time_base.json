@@ -1,0 +1,322 @@
+{
+ "format_version": 1,
+ "id": "time-base",
+ "provider": "time",
+ "provider_version": "0.14.2",
+ "resources": {
+  "time_offset": {
+   "arguments": {
+    "": {
+     "formats": {
+      "base_rfc3339": "rfc3339"
+     },
+     "kinds": {
+      "map(string)": [
+       "triggers"
+      ],
+      "number": [
+       "day",
+       "hour",
+       "minute",
+       "month",
+       "offset_days",
+       "offset_hours",
+       "offset_minutes",
+       "offset_months",
+       "offset_seconds",
+       "offset_years",
+       "second",
+       "unix",
+       "year"
+      ],
+      "string": [
+       "base_rfc3339",
+       "id",
+       "rfc3339"
+      ]
+     },
+     "one_of": [
+      [
+       "offset_days",
+       "offset_hours",
+       "offset_minutes",
+       "offset_months",
+       "offset_seconds",
+       "offset_years"
+      ]
+     ],
+     "whole": [
+      "offset_days",
+      "offset_hours",
+      "offset_minutes",
+      "offset_months",
+      "offset_seconds",
+      "offset_years"
+     ]
+    }
+   },
+   "computed_when_absent": [
+    "base_rfc3339"
+   ],
+   "numbers": [
+    "offset_days",
+    "offset_hours",
+    "offset_minutes",
+    "offset_months",
+    "offset_seconds",
+    "offset_years"
+   ],
+   "read_only": [
+    "day",
+    "hour",
+    "id",
+    "minute",
+    "month",
+    "rfc3339",
+    "second",
+    "unix",
+    "year"
+   ],
+   "top_level": [
+    "base_rfc3339",
+    "connection",
+    "count",
+    "day",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "hour",
+    "id",
+    "lifecycle",
+    "minute",
+    "month",
+    "offset_days",
+    "offset_hours",
+    "offset_minutes",
+    "offset_months",
+    "offset_seconds",
+    "offset_years",
+    "provider",
+    "provisioner",
+    "rfc3339",
+    "second",
+    "triggers",
+    "unix",
+    "year"
+   ]
+  },
+  "time_rotating": {
+   "arguments": {
+    "": {
+     "formats": {
+      "rfc3339": "rfc3339",
+      "rotation_rfc3339": "rfc3339"
+     },
+     "kinds": {
+      "map(string)": [
+       "triggers"
+      ],
+      "number": [
+       "day",
+       "hour",
+       "minute",
+       "month",
+       "rotation_days",
+       "rotation_hours",
+       "rotation_minutes",
+       "rotation_months",
+       "rotation_years",
+       "second",
+       "unix",
+       "year"
+      ],
+      "string": [
+       "id",
+       "rfc3339",
+       "rotation_rfc3339"
+      ]
+     },
+     "one_of": [
+      [
+       "rotation_days",
+       "rotation_hours",
+       "rotation_minutes",
+       "rotation_months",
+       "rotation_rfc3339",
+       "rotation_years"
+      ]
+     ],
+     "ranges": {
+      "rotation_days": [
+       1,
+       null
+      ],
+      "rotation_hours": [
+       1,
+       null
+      ],
+      "rotation_minutes": [
+       1,
+       null
+      ],
+      "rotation_months": [
+       1,
+       null
+      ],
+      "rotation_years": [
+       1,
+       null
+      ]
+     },
+     "whole": [
+      "rotation_days",
+      "rotation_hours",
+      "rotation_minutes",
+      "rotation_months",
+      "rotation_years"
+     ]
+    }
+   },
+   "computed_when_absent": [
+    "rfc3339",
+    "rotation_rfc3339"
+   ],
+   "numbers": [
+    "rotation_days",
+    "rotation_hours",
+    "rotation_minutes",
+    "rotation_months",
+    "rotation_years"
+   ],
+   "read_only": [
+    "day",
+    "hour",
+    "id",
+    "minute",
+    "month",
+    "second",
+    "unix",
+    "year"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "day",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "hour",
+    "id",
+    "lifecycle",
+    "minute",
+    "month",
+    "provider",
+    "provisioner",
+    "rfc3339",
+    "rotation_days",
+    "rotation_hours",
+    "rotation_minutes",
+    "rotation_months",
+    "rotation_rfc3339",
+    "rotation_years",
+    "second",
+    "triggers",
+    "unix",
+    "year"
+   ]
+  },
+  "time_sleep": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "map(string)": [
+       "triggers"
+      ],
+      "string": [
+       "create_duration",
+       "destroy_duration",
+       "id"
+      ]
+     }
+    }
+   },
+   "read_only": [
+    "id"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "create_duration",
+    "depends_on",
+    "destroy_duration",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "provider",
+    "provisioner",
+    "triggers"
+   ]
+  },
+  "time_static": {
+   "arguments": {
+    "": {
+     "formats": {
+      "rfc3339": "rfc3339"
+     },
+     "kinds": {
+      "map(string)": [
+       "triggers"
+      ],
+      "number": [
+       "day",
+       "hour",
+       "minute",
+       "month",
+       "second",
+       "unix",
+       "year"
+      ],
+      "string": [
+       "id",
+       "rfc3339"
+      ]
+     }
+    }
+   },
+   "computed_when_absent": [
+    "rfc3339"
+   ],
+   "read_only": [
+    "day",
+    "hour",
+    "id",
+    "minute",
+    "month",
+    "second",
+    "unix",
+    "year"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "day",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "hour",
+    "id",
+    "lifecycle",
+    "minute",
+    "month",
+    "provider",
+    "provisioner",
+    "rfc3339",
+    "second",
+    "triggers",
+    "unix",
+    "year"
+   ]
+  }
+ }
+}

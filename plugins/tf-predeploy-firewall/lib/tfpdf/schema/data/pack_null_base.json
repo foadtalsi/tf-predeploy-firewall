@@ -1,0 +1,37 @@
+{
+ "format_version": 1,
+ "id": "null-base",
+ "provider": "null",
+ "provider_version": "3.3.2",
+ "resources": {
+  "null_resource": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "map(string)": [
+       "triggers"
+      ],
+      "string": [
+       "id"
+      ]
+     }
+    }
+   },
+   "read_only": [
+    "id"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "provider",
+    "provisioner",
+    "triggers"
+   ]
+  }
+ }
+}

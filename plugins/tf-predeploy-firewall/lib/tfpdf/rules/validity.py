@@ -20,7 +20,8 @@ from pathlib import Path, PurePosixPath
 
 from .. import cloudname, hcl, providerversion
 from ..configfile import is_configuration, without_replaced_files
-from ..hcl.ast import Attribute, Block, Body, Expression
+from ..hcl.ast import Attribute, Block, Body, Expression, FunctionCallExpr
+from ..hcl.pos import Range
 from ..hcl.traversal import Traversal, TraverseAttr, TraverseIndex, TraverseRoot
 from ..jsonconfig import as_hcl
 from ..parser import Kind, Resource
@@ -30,6 +31,7 @@ from .base import FileInput
 from .generated_files import declares, generated_texts
 from .guards import references_with_a_fallback
 from .known_aws import closest_known
+from .walk import attributes_within, expressions_within
 
 # --- against the provider's schema ----------------------------------------
 
@@ -42,9 +44,11 @@ class _Judged:
     block: Block
     schema: ResourceSchema
     constraints: Constraints
+    #: Whether the kind of value of every argument is known.
+    kinds_are_known: bool
 
 
-def _judged_resources(
+def judged_resources(
     file_input: FileInput, knowledge_base: KnowledgeBase | None
 ) -> Iterator[_Judged]:
     body = parse_body(file_input.path, file_input.head_source)
@@ -63,41 +67,15 @@ def _judged_resources(
         schema = knowledge_base.resource_schema(resource.type, provider)
         constraints = knowledge_base.constraints(resource.type, provider)
         if schema is not None and constraints is not None:
-            yield _Judged(resource, block, schema, constraints)
+            kinds_are_known = knowledge_base.arguments(resource.type, provider) is not None
+            yield _Judged(resource, block, schema, constraints, kinds_are_known)
 
 
-def _written_blocks(block: Block) -> Iterator[tuple[str, int]]:
+def written_blocks(block: Block) -> Iterator[tuple[str, int]]:
     """The type and line of each nested block, a `dynamic` one counting as what it generates."""
     for nested in block.body.blocks:
         name = nested.labels[0] if nested.type == "dynamic" and nested.labels else nested.type
         yield name, nested.def_range().start.line
-
-
-class MissingRequiredArgumentRule:
-    """A resource without an argument or block its provider requires."""
-
-    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
-        findings: list[Finding] = []
-        for judged in _judged_resources(file_input, knowledge_base):
-            written = {
-                *judged.block.body.attributes,
-                *(n for n, _ in _written_blocks(judged.block)),
-            }
-            missing = [name for name in judged.constraints.required if name not in written]
-            if not missing:
-                continue
-            names = ", ".join(f'"{name}"' for name in missing)
-            findings.append(
-                _schema_finding(
-                    file_input,
-                    judged.resource,
-                    judged.resource.def_range.start.line,
-                    "missing_required_argument",
-                    f"{judged.resource.address()} does not set {names}, which "
-                    f"{judged.resource.type} requires — terraform validate refuses it",
-                )
-            )
-        return findings
 
 
 class ReadOnlyAttributeRule:
@@ -105,7 +83,7 @@ class ReadOnlyAttributeRule:
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         return [
-            _schema_finding(
+            schema_finding(
                 file_input,
                 judged.resource,
                 attribute.src_range.start.line,
@@ -113,83 +91,13 @@ class ReadOnlyAttributeRule:
                 f'"{name}" on {judged.resource.type} is computed by the provider and cannot be '
                 "set — terraform validate refuses it",
             )
-            for judged in _judged_resources(file_input, knowledge_base)
+            for judged in judged_resources(file_input, knowledge_base)
             for name, attribute in judged.block.body.attributes.items()
             if name in judged.constraints.read_only
         ]
 
 
-class UnknownBlockRule:
-    """A block at the top of a resource that its type does not have."""
-
-    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
-        findings: list[Finding] = []
-        for judged in _judged_resources(file_input, knowledge_base):
-            allowed = set(judged.schema.top_level)
-            for name, line in _written_blocks(judged.block):
-                if name in allowed:
-                    continue
-                closest = closest_known(name, allowed, 2)
-                hint = f', did you mean "{closest}"?' if closest else ""
-                findings.append(
-                    _schema_finding(
-                        file_input,
-                        judged.resource,
-                        line,
-                        "unknown_block",
-                        f'block "{name}" is not a known block of {judged.resource.type}{hint} — '
-                        "terraform validate refuses it",
-                    )
-                )
-        return findings
-
-
-class InvalidArgumentTypeRule:
-    """Text where the provider wants a number or a bool."""
-
-    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
-        findings: list[Finding] = []
-        for judged in _judged_resources(file_input, knowledge_base):
-            for name, attribute in judged.block.body.attributes.items():
-                # Read as written: a value that comes from a variable is that variable's doing.
-                value, diagnostics = attribute.expr.value(None)
-                if diagnostics.has_errors() or value.is_null() or not value.is_wholly_known():
-                    continue
-                if value.type is not hcl.STRING:
-                    continue
-                text = value.as_string()
-                if name in judged.constraints.numbers and not _is_number(text):
-                    wanted = "a number"
-                elif name in judged.constraints.booleans and text not in _BOOLEAN_TEXTS:
-                    wanted = "true or false"
-                else:
-                    continue
-                findings.append(
-                    _schema_finding(
-                        file_input,
-                        judged.resource,
-                        attribute.src_range.start.line,
-                        "invalid_argument_type",
-                        f'"{name}" on {judged.resource.type} takes {wanted}, not "{text[:60]}" — '
-                        "terraform validate refuses it",
-                    )
-                )
-        return findings
-
-
-#: The texts Terraform converts to a bool.
-_BOOLEAN_TEXTS = frozenset({"true", "false", "1", "0"})
-
-
-def _is_number(text: str) -> bool:
-    try:
-        float(text)
-    except ValueError:
-        return False
-    return text.strip() == text and text.lower().lstrip("+-") not in ("nan", "inf", "infinity")
-
-
-def _schema_finding(
+def schema_finding(
     file_input: FileInput, resource: Resource, line: int, rule_name: str, message: str
 ) -> Finding:
     return Finding(
@@ -218,16 +126,32 @@ class Declarations:
     provider_references: dict[str, str] = field(default_factory=dict)
     variables: dict[str, Block] = field(default_factory=dict)
     outputs: set[str] = field(default_factory=set)
+    #: What each output and each local is given.
+    output_values: dict[str, Expression] = field(default_factory=dict)
+    local_values: dict[str, Expression] = field(default_factory=dict)
     modules: dict[str, Block] = field(default_factory=dict)
+    #: The provider blocks by name, "aws" or "aws.logs"; the names `configuration_aliases`
+    #: announces; and the names with an alias that resources and data sources ask for.
+    providers: dict[str, Block] = field(default_factory=dict)
+    announced_providers: set[str] = field(default_factory=set)
+    provider_aliases_used: set[str] = field(default_factory=set)
     #: "count" or "for_each", by address, for what is declared with one of them.
     loops: dict[str, str] = field(default_factory=dict)
     counts: dict[str, Expression] = field(default_factory=dict)
+    for_eachs: dict[str, Expression] = field(default_factory=dict)
 
     def add(self, address: str, path: str, line: int) -> None:
         if address in self.names:
             self.repeated.append((address, path, line))
         else:
             self.names[address] = (path, line)
+
+
+def provider_reference_of(block: Block) -> str:
+    """The provider a block names: "google-beta" in `provider = google-beta.west`."""
+    written = block.body.attributes.get("provider")
+    roots = [t.root_name for t in written.expr.variables()] if written is not None else []
+    return roots[0] if roots else ""
 
 
 def parse_body(path: str, source: bytes) -> Body | None:
@@ -275,12 +199,17 @@ def _declare(declarations: Declarations, path: str, block: Block) -> None:
             declarations.loops[address] = loop
     if "count" in block.body.attributes:
         declarations.counts[address] = block.body.attributes["count"].expr
+    if "for_each" in block.body.attributes:
+        declarations.for_eachs[address] = block.body.attributes["for_each"].expr
     if block.type in ("resource", "data", "ephemeral") and len(labels) == 2:
         declarations.add(address, path, line)
         provider = block.body.attributes.get("provider")
         if provider is not None:
             roots = [traversal.root_name for traversal in provider.expr.variables()]
             declarations.provider_references[address] = roots[0] if roots else ""
+            declarations.provider_aliases_used |= {
+                traversal.render() for traversal in provider.expr.variables() if len(traversal) == 2
+            }
     elif block.type == "variable" and len(labels) == 1:
         # A repeated variable is duplicate_block_declaration's to report.
         declarations.names.setdefault(f"var.{labels[0]}", (path, line))
@@ -288,6 +217,9 @@ def _declare(declarations: Declarations, path: str, block: Block) -> None:
     elif block.type == "output" and len(labels) == 1:
         declarations.add(f"output.{labels[0]}", path, line)
         declarations.outputs.add(labels[0])
+        value = block.body.attributes.get("value")
+        if value is not None:
+            declarations.output_values[labels[0]] = value.expr
     elif block.type == "module" and len(labels) == 1:
         declarations.add(f"module.{labels[0]}", path, line)
         declarations.modules.setdefault(labels[0], block)
@@ -295,9 +227,17 @@ def _declare(declarations: Declarations, path: str, block: Block) -> None:
         alias = block.body.attributes.get("alias")
         name = f"{address}.{_text(alias)}" if alias is not None else address
         declarations.add(name, path, line)
+        declarations.providers.setdefault(name.removeprefix("provider."), block)
+    elif block.type == "terraform":
+        for nested in block.body.blocks_of_type("required_providers"):
+            for attribute in nested.body.attributes.values():
+                declarations.announced_providers |= {
+                    traversal.render() for traversal in attribute.expr.variables()
+                }
     elif block.type == "locals":
         for name, attribute in block.body.attributes.items():
             declarations.add(f"local.{name}", path, attribute.src_range.start.line)
+            declarations.local_values[name] = attribute.expr
     elif block.type == "check":
         for nested in block.body.blocks:
             if nested.type == "data":
@@ -359,6 +299,8 @@ _SKIPPED_ARGUMENTS = frozenset({"ignore_changes", "provider", "providers", "type
 class UndeclaredReferenceRule:
     """A reference to a name, or an attribute, that does not exist."""
 
+    reads_only_the_text = True
+
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         body = parse_body(file_input.path, file_input.head_source)
         declarations = whole_module(file_input)
@@ -368,6 +310,13 @@ class UndeclaredReferenceRule:
         reported: set[str] = set()
         generated: list[str] | None = None
         unused_providers = _unused_providers(file_input, body)
+        tested = [
+            node.range
+            for block in body.blocks
+            for _, attribute in attributes_within(block)
+            for node in expressions_within(attribute.expr)
+            if isinstance(node, FunctionCallExpr) and node.name in ("try", "can")
+        ]
         for owner, traversal in references(body):
             if any(
                 block.type_range.start.byte
@@ -384,9 +333,11 @@ class UndeclaredReferenceRule:
             subject, message = problem
             if subject in reported:
                 continue  # Once per file: the declaration is what is missing.
-            reported.add(subject)
             # An attribute that does not exist is a mistake in whatever folder the file ends up.
             is_a_missing_name = subject.rpartition(".")[0] not in declarations.names
+            if not is_a_missing_name and _is_replaced_by_a_fallback(traversal, tested):
+                continue
+            reported.add(subject)
             if is_a_missing_name and file_input.repo_dir:
                 if generated is None:
                     folder = posixpath.dirname(file_input.path)
@@ -412,15 +363,30 @@ class UndeclaredReferenceRule:
         return findings
 
 
+def _is_replaced_by_a_fallback(traversal: Traversal, tested: list[Range]) -> bool:
+    """`try(aws_eip.a[each.key].name, null)`: Terraform reads the attribute of an instance during the
+    plan, where `try` and `can` replace what fails. It checks the others before."""
+    start = traversal.range.start.byte
+    return any(isinstance(step, TraverseIndex) for step in traversal) and any(
+        call.start.byte <= start < call.end.byte for call in tested
+    )
+
+
 def _unused_providers(file_input: FileInput, body: Body) -> list[Block]:
-    """The `provider` blocks with an alias that nothing in the module names."""
+    """The `provider` blocks nothing in the module uses. Terraform does not evaluate them."""
     module = "\n".join(
         source.decode(errors="replace") for source in file_input.module_sources.values()
     )
     unused = []
     for block in body.blocks_of_type("provider"):
         alias = block.body.attributes.get("alias")
-        if alias is None or len(block.labels) != 1:
+        if len(block.labels) != 1:
+            continue
+        if alias is None:
+            # Any module called may use the configuration without an alias.
+            used = rf'^\s*(module\s|(resource|data|ephemeral)\s+"{re.escape(block.labels[0])}[_"])'
+            if not re.search(used, module, re.MULTILINE):
+                unused.append(block)
             continue
         name = rf"\b{re.escape(block.labels[0])}\.{re.escape(_text(alias))}(?![\w-])"
         if not re.search(name, module):
@@ -524,9 +490,12 @@ def _problem_with(
         expected = 3
     elif "_" in root and len(traversal) >= 2 and isinstance(traversal[1], TraverseAttr):
         # Every resource type holds an underscore. Another name can hold one too, which is why
-        # only a well-known provider's prefix, or a type used in this module, is taken for a type.
-        is_type = root.startswith(_PROVIDER_PREFIXES) or any(
-            name.startswith(f"{root}.") for name in declarations.names
+        # only a well-known provider's prefix, a type a described provider has, or a type used in
+        # this module is taken for a type.
+        is_type = (
+            root.startswith(_PROVIDER_PREFIXES)
+            or root in signatures.resource_types(root.partition("_")[0])
+            or any(name.startswith(f"{root}.") for name in declarations.names)
         )
         if not is_type:
             return None
@@ -574,7 +543,7 @@ def _unknown_exported_attribute(
     if schema is None or step.name in schema.top_level or step.name == "id":
         return None
     versions = {pack.name: pack.version for pack in knowledge_base.coverage().providers}
-    if not _may_be_installed(provider, versions.get(provider, ""), provider_constraints):
+    if not may_be_installed(provider, versions.get(provider, ""), provider_constraints):
         return None
     closest = closest_known(step.name, set(schema.top_level), 2)
     hint = f", did you mean {closest}?" if closest else ""
@@ -593,7 +562,7 @@ def _attribute_after(traversal: Traversal, position: int) -> TraverseAttr | None
     return step if isinstance(step, TraverseAttr) else None
 
 
-def _may_be_installed(
+def may_be_installed(
     provider: str, known_version: str, provider_constraints: dict[str, str]
 ) -> bool:
     """Whether the module accepts the provider version whose attributes are known. Another
@@ -615,13 +584,15 @@ def _unknown_data_attribute(
     if step is None or step.name == "id":
         return None
     data_type = address.split(".")[1]
+    if data_type == "terraform_remote_state":
+        return None  # mistyped_value says to read it under `outputs`.
     provider = providerversion.schema_provider_of(
         data_type, declarations.provider_references.get(address, "")
     )
     names = signatures.data_sources(provider).get(data_type)
     if names is None or step.name in names[""]:
         return None
-    if not _may_be_installed(provider, signatures.provider_version(provider), provider_constraints):
+    if not may_be_installed(provider, signatures.provider_version(provider), provider_constraints):
         return None
     closest = closest_known(step.name, set(names[""]), 2)
     hint = f", did you mean {closest}?" if closest else ""
@@ -642,6 +613,8 @@ _MAX_MODULE_FILE_BYTES = 1024 * 1024
 
 class ModuleCallMismatchRule:
     """A call to a module of the repository that does not match its variables and outputs."""
+
+    reads_only_the_text = True
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         body = parse_body(file_input.path, file_input.head_source)
@@ -751,8 +724,9 @@ def module_output(traversal: Traversal) -> tuple[str, str] | None:
     return name.name, output.name
 
 
-def called_module(file_input: FileInput, block: Block) -> Declarations | None:
-    """The declarations of the local directory a `module` block calls."""
+def called_module(file_input: FileInput, block: Block, path: str = "") -> Declarations | None:
+    """The declarations of the local directory a `module` block calls. The path is that of the file
+    holding the block, when it is not the file under review."""
     source = block.body.attributes.get("source")
     if source is None:
         return None
@@ -764,7 +738,7 @@ def called_module(file_input: FileInput, block: Block) -> Declarations | None:
         return None
     try:
         root = Path(file_input.repo_dir).resolve()
-        directory = (root / Path(file_input.path).parent / written).resolve()
+        directory = (root / Path(path or file_input.path).parent / written).resolve()
         if not directory.is_relative_to(root) or not directory.is_dir():
             return None  # missing_local_module_path reports it.
     except (OSError, ValueError):
@@ -772,6 +746,12 @@ def called_module(file_input: FileInput, block: Block) -> Declarations | None:
     return _declarations_in(root, directory)
 
 
+def forget_called_modules() -> None:
+    """Read the directories of modules again: they may have changed since the last scan."""
+    _declarations_in.cache_clear()
+
+
+@lru_cache(maxsize=256)
 def _declarations_in(root: Path, directory: Path) -> Declarations | None:
     """What a directory of the repository declares, or None when that is not certain."""
     relative = directory.relative_to(root).as_posix()

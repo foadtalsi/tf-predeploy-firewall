@@ -16,6 +16,7 @@ from ..parser import Attribute, Kind, Resource
 from ..report.finding import Category, Finding, Severity
 from ..ruledef.rules import REPLICA_ARGUMENTS
 from ..schema import KnowledgeBase
+from .aws_graph import ModuleGraph
 from .base import FileInput
 from .declarative import is_certainly_set
 from .guards import Guards, says_it_exists
@@ -185,6 +186,17 @@ def _is_added_to_other_groups(file_input: FileInput, group: Resource) -> bool:
     return False
 
 
+def _is_the_group_of_an_endpoint(file_input: FileInput, group: Resource) -> bool:
+    """Whether the group protects an interface endpoint, which answers and calls nobody."""
+    reference = re.compile(rf"\baws_security_group\.{re.escape(group.name)}\b")
+    graph = ModuleGraph(file_input)
+    return any(
+        reference.search(graph.attribute_text(endpoint, groups))
+        for endpoint in graph.managed("aws_vpc_endpoint")
+        if (groups := endpoint.attributes.get("security_group_ids")) is not None
+    )
+
+
 class SgEgressDroppedRule:
     """Detect `aws_security_group` with ingress rules but no egress rule."""
 
@@ -219,6 +231,8 @@ class SgEgressDroppedRule:
             if not has_ingress or _receives_only_data_store_traffic(res):
                 continue
             if _is_added_to_other_groups(file_input, res):
+                continue
+            if _is_the_group_of_an_endpoint(file_input, res):
                 continue
             # Skip if a standalone egress rule in this file targets this security group.
             ref_prefix = f"aws_security_group.{res.name}"
@@ -697,7 +711,7 @@ class LocalExecDbOrSecretRule:
 
 _LOCAL_ASSIGN_RE = re.compile(r"^\s*([a-zA-Z0-9_-]+)\s*=\s*(.+)$", re.MULTILINE)
 _MANAGED_RES_ATTR_RE = re.compile(
-    r"\b((?:aws|azurerm|google|kubernetes|helm|cloudflare)_[a-z0-9_]+\.[a-zA-Z0-9_-]+)(?:\[[^\]]+\])?\.(?:id|arn)\b"
+    r"(?<!data\.)\b((?:aws|azurerm|google|kubernetes|helm|cloudflare)_[a-z0-9_]+\.[a-zA-Z0-9_-]+)(?:\[[^\]]+\])?\.(?:id|arn)\b"
 )
 #: Any attribute access on a managed resource, except through a data source
 #: (data reads usually resolve at plan time; flagging those would be noise).

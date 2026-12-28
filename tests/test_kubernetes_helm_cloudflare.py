@@ -195,7 +195,7 @@ def test_an_unknown_key_in_a_cloudflare_object_says_terraform_may_drop_it(
     assert "terraform validate" in messages[0]
 
 
-def test_map_keys_and_dynamic_blocks_are_not_judged(kb: schema.KnowledgeBase) -> None:
+def test_map_keys_are_not_judged_and_generated_blocks_are(kb: schema.KnowledgeBase) -> None:
     findings = _scan(
         'resource "kubernetes_config_map_v1" "a" {\n'
         '  metadata {\n    name = "a"\n  }\n'
@@ -213,7 +213,9 @@ def test_map_keys_and_dynamic_blocks_are_not_judged(kb: schema.KnowledgeBase) ->
         kb,
     )
 
-    assert _messages(findings, "unknown_attribute") == []
+    messages = _messages(findings, "unknown_attribute")
+    assert len(messages) == 1
+    assert '"invented" inside spec.port' in messages[0]
 
 
 # --- replacements at every depth --------------------------------------------------------------

@@ -1,0 +1,10965 @@
+{
+ "resources": {
+  "aws_accessanalyzer_analyzer": {
+   "type": [
+    "ACCOUNT",
+    "ACCOUNT_INTERNAL_ACCESS",
+    "ACCOUNT_UNUSED_ACCESS",
+    "ORGANIZATION",
+    "ORGANIZATION_INTERNAL_ACCESS",
+    "ORGANIZATION_UNUSED_ACCESS"
+   ]
+  },
+  "aws_account_alternate_contact": {
+   "alternate_contact_type": [
+    "BILLING",
+    "OPERATIONS",
+    "SECURITY"
+   ]
+  },
+  "aws_acm_certificate": {
+   "certificate_transparency_logging_preference": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "export": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_acmpca_certificate": {
+   "signing_algorithm": [
+    "SHA256WITHECDSA",
+    "SHA256WITHRSA",
+    "SHA384WITHECDSA",
+    "SHA384WITHRSA",
+    "SHA512WITHECDSA",
+    "SHA512WITHRSA"
+   ],
+   "type": [
+    "ABSOLUTE",
+    "DAYS",
+    "END_DATE",
+    "MONTHS",
+    "YEARS"
+   ]
+  },
+  "aws_acmpca_certificate_authority": {
+   "key_storage_security_standard": [
+    "FIPS_140_2_LEVEL_2_OR_HIGHER",
+    "FIPS_140_2_LEVEL_3_OR_HIGHER"
+   ],
+   "type": [
+    "ROOT",
+    "SUBORDINATE"
+   ],
+   "usage_mode": [
+    "GENERAL_PURPOSE",
+    "SHORT_LIVED_CERTIFICATE"
+   ]
+  },
+  "aws_agentregistry_registry": {
+   "authorizer_type": [
+    "AWS_IAM",
+    "CUSTOM_JWT"
+   ],
+   "claim_match_operator": [
+    "CONTAINS",
+    "CONTAINS_ANY",
+    "EQUALS"
+   ],
+   "endpoint_ip_address_type": [
+    "IPV4",
+    "IPV6"
+   ],
+   "inbound_token_claim_value_type": [
+    "STRING",
+    "STRING_ARRAY"
+   ]
+  },
+  "aws_ami": {
+   "virtualization_type": [
+    "hvm",
+    "paravirtual"
+   ]
+  },
+  "aws_amplify_app": {
+   "build_compute_type": [
+    "LARGE_16GB",
+    "STANDARD_8GB",
+    "XLARGE_72GB"
+   ],
+   "platform": [
+    "WEB",
+    "WEB_COMPUTE",
+    "WEB_DYNAMIC"
+   ],
+   "stage": [
+    "BETA",
+    "DEVELOPMENT",
+    "EXPERIMENTAL",
+    "PRODUCTION",
+    "PULL_REQUEST"
+   ],
+   "type": [
+    "AMPLIFY_MANAGED",
+    "AMPLIFY_MANAGED_NO_COOKIES"
+   ]
+  },
+  "aws_amplify_branch": {
+   "stage": [
+    "BETA",
+    "DEVELOPMENT",
+    "EXPERIMENTAL",
+    "PRODUCTION",
+    "PULL_REQUEST"
+   ]
+  },
+  "aws_amplify_domain_association": {
+   "type": [
+    "AMPLIFY_MANAGED",
+    "CUSTOM"
+   ]
+  },
+  "aws_api_gateway_authorizer": {
+   "type": [
+    "COGNITO_USER_POOLS",
+    "REQUEST",
+    "TOKEN"
+   ]
+  },
+  "aws_api_gateway_domain_name": {
+   "endpoint_access_mode": [
+    "BASIC",
+    "STRICT"
+   ],
+   "ip_address_type": [
+    "dualstack",
+    "ipv4"
+   ]
+  },
+  "aws_api_gateway_integration": {
+   "connection_type": [
+    "INTERNET",
+    "VPC_LINK"
+   ],
+   "content_handling": [
+    "CONVERT_TO_BINARY",
+    "CONVERT_TO_TEXT"
+   ],
+   "response_transfer_mode": [
+    "BUFFERED",
+    "STREAM"
+   ],
+   "type": [
+    "AWS",
+    "AWS_PROXY",
+    "HTTP",
+    "HTTP_PROXY",
+    "MOCK"
+   ]
+  },
+  "aws_api_gateway_integration_response": {
+   "content_handling": [
+    "CONVERT_TO_BINARY",
+    "CONVERT_TO_TEXT"
+   ]
+  },
+  "aws_api_gateway_method_settings": {
+   "unauthorized_cache_control_header_strategy": [
+    "FAIL_WITH_403",
+    "SUCCEED_WITHOUT_RESPONSE_HEADER",
+    "SUCCEED_WITH_RESPONSE_HEADER"
+   ]
+  },
+  "aws_api_gateway_rest_api": {
+   "api_key_source": [
+    "AUTHORIZER",
+    "HEADER"
+   ],
+   "endpoint_access_mode": [
+    "BASIC",
+    "STRICT"
+   ],
+   "ip_address_type": [
+    "dualstack",
+    "ipv4"
+   ],
+   "put_rest_api_mode": [
+    "merge",
+    "overwrite"
+   ],
+   "types": [
+    "EDGE",
+    "PRIVATE",
+    "REGIONAL"
+   ]
+  },
+  "aws_api_gateway_usage_plan": {
+   "period": [
+    "DAY",
+    "MONTH",
+    "WEEK"
+   ]
+  },
+  "aws_apigatewayv2_api": {
+   "ip_address_type": [
+    "dualstack",
+    "ipv4"
+   ],
+   "protocol_type": [
+    "HTTP",
+    "WEBSOCKET"
+   ]
+  },
+  "aws_apigatewayv2_authorizer": {
+   "authorizer_type": [
+    "JWT",
+    "REQUEST"
+   ]
+  },
+  "aws_apigatewayv2_domain_name": {
+   "ip_address_type": [
+    "dualstack",
+    "ipv4"
+   ]
+  },
+  "aws_apigatewayv2_integration": {
+   "connection_type": [
+    "INTERNET",
+    "VPC_LINK"
+   ],
+   "content_handling_strategy": [
+    "CONVERT_TO_BINARY",
+    "CONVERT_TO_TEXT"
+   ],
+   "integration_type": [
+    "AWS",
+    "AWS_PROXY",
+    "HTTP",
+    "HTTP_PROXY",
+    "MOCK"
+   ],
+   "passthrough_behavior": [
+    "NEVER",
+    "WHEN_NO_MATCH",
+    "WHEN_NO_TEMPLATES"
+   ]
+  },
+  "aws_apigatewayv2_integration_response": {
+   "content_handling_strategy": [
+    "CONVERT_TO_BINARY",
+    "CONVERT_TO_TEXT"
+   ]
+  },
+  "aws_apigatewayv2_route": {
+   "authorization_type": [
+    "AWS_IAM",
+    "CUSTOM",
+    "NONE"
+   ]
+  },
+  "aws_apigatewayv2_stage": {
+   "logging_level": [
+    "ERROR",
+    "INFO",
+    "OFF"
+   ]
+  },
+  "aws_appautoscaling_policy": {
+   "adjustment_type": [
+    "ChangeInCapacity",
+    "ExactCapacity",
+    "PercentChangeInCapacity"
+   ],
+   "max_capacity_breach_behavior": [
+    "HonorMaxCapacity",
+    "IncreaseMaxCapacity"
+   ],
+   "metric_aggregation_type": [
+    "Average",
+    "Maximum",
+    "Minimum"
+   ],
+   "mode": [
+    "ForecastAndScale",
+    "ForecastOnly"
+   ],
+   "policy_type": [
+    "PredictiveScaling",
+    "StepScaling",
+    "TargetTrackingScaling"
+   ],
+   "statistic": [
+    "Average",
+    "Maximum",
+    "Minimum",
+    "SampleCount",
+    "Sum"
+   ]
+  },
+  "aws_appconfig_configuration_profile": {
+   "type": [
+    "AWS.AppConfig.FeatureFlags",
+    "AWS.Freeform",
+    "JSON_SCHEMA",
+    "LAMBDA"
+   ]
+  },
+  "aws_appconfig_deployment_strategy": {
+   "growth_type": [
+    "EXPONENTIAL",
+    "LINEAR"
+   ],
+   "replicate_to": [
+    "NONE",
+    "SSM_DOCUMENT"
+   ]
+  },
+  "aws_appconfig_environment": {
+   "state": [
+    "DEPLOYING",
+    "READY_FOR_DEPLOYMENT",
+    "ROLLED_BACK",
+    "ROLLING_BACK"
+   ]
+  },
+  "aws_appfabric_app_authorization": {
+   "auth_type": [
+    "apiKey",
+    "oauth2"
+   ]
+  },
+  "aws_appfabric_ingestion_destination": {
+   "format": [
+    "json",
+    "parquet"
+   ],
+   "schema": [
+    "ocsf",
+    "raw"
+   ]
+  },
+  "aws_appflow_connector_profile": {
+   "authentication_type": [
+    "APIKEY",
+    "BASIC",
+    "CUSTOM",
+    "OAUTH2"
+   ],
+   "connection_mode": [
+    "Private",
+    "Public"
+   ],
+   "connector_type": [
+    "Amplitude",
+    "CustomConnector",
+    "CustomerProfiles",
+    "Datadog",
+    "Dynatrace",
+    "EventBridge",
+    "Googleanalytics",
+    "Honeycode",
+    "Infornexus",
+    "LookoutMetrics",
+    "Marketo",
+    "Redshift",
+    "S3",
+    "SAPOData",
+    "Salesforce",
+    "Servicenow",
+    "Singular",
+    "Slack",
+    "Snowflake",
+    "Trendmicro",
+    "Upsolver",
+    "Veeva",
+    "Zendesk"
+   ],
+   "oauth2_grant_type": [
+    "AUTHORIZATION_CODE",
+    "CLIENT_CREDENTIALS",
+    "JWT_BEARER"
+   ]
+  },
+  "aws_appflow_flow": {
+   "aggregation_type": [
+    "None",
+    "SingleFile"
+   ],
+   "connector_type": [
+    "Amplitude",
+    "CustomConnector",
+    "CustomerProfiles",
+    "Datadog",
+    "Dynatrace",
+    "EventBridge",
+    "Googleanalytics",
+    "Honeycode",
+    "Infornexus",
+    "LookoutMetrics",
+    "Marketo",
+    "Redshift",
+    "S3",
+    "SAPOData",
+    "Salesforce",
+    "Servicenow",
+    "Singular",
+    "Slack",
+    "Snowflake",
+    "Trendmicro",
+    "Upsolver",
+    "Veeva",
+    "Zendesk"
+   ],
+   "data_pull_mode": [
+    "Complete",
+    "Incremental"
+   ],
+   "file_type": [
+    "CSV",
+    "JSON",
+    "PARQUET"
+   ],
+   "prefix_format": [
+    "DAY",
+    "HOUR",
+    "MINUTE",
+    "MONTH",
+    "YEAR"
+   ],
+   "prefix_hierarchy": [
+    "EXECUTION_ID",
+    "SCHEMA_VERSION"
+   ],
+   "prefix_type": [
+    "FILENAME",
+    "PATH",
+    "PATH_AND_FILENAME"
+   ],
+   "s3_input_file_type": [
+    "CSV",
+    "JSON"
+   ],
+   "task_type": [
+    "Arithmetic",
+    "Filter",
+    "Map",
+    "Map_all",
+    "Mask",
+    "Merge",
+    "Passthrough",
+    "Truncate",
+    "Validate"
+   ],
+   "trigger_type": [
+    "Event",
+    "OnDemand",
+    "Scheduled"
+   ],
+   "write_operation_type": [
+    "DELETE",
+    "INSERT",
+    "UPDATE",
+    "UPSERT"
+   ]
+  },
+  "aws_appmesh_gateway_route": {
+   "default_prefix": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "default_target_hostname": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_appmesh_mesh": {
+   "ip_preference": [
+    "IPv4_ONLY",
+    "IPv4_PREFERRED",
+    "IPv6_ONLY",
+    "IPv6_PREFERRED"
+   ],
+   "type": [
+    "ALLOW_ALL",
+    "DROP_ALL"
+   ]
+  },
+  "aws_appmesh_route": {
+   "grpc_retry_events": [
+    "cancelled",
+    "deadline-exceeded",
+    "internal",
+    "resource-exhausted",
+    "unavailable"
+   ],
+   "http_retry_events": [
+    "client-error",
+    "gateway-error",
+    "server-error",
+    "stream-error"
+   ],
+   "method": [
+    "CONNECT",
+    "DELETE",
+    "GET",
+    "HEAD",
+    "OPTIONS",
+    "PATCH",
+    "POST",
+    "PUT",
+    "TRACE"
+   ],
+   "scheme": [
+    "http",
+    "https"
+   ],
+   "unit": [
+    "ms",
+    "s"
+   ]
+  },
+  "aws_appmesh_virtual_gateway": {
+   "mode": [
+    "DISABLED",
+    "PERMISSIVE",
+    "STRICT"
+   ]
+  },
+  "aws_appmesh_virtual_node": {
+   "ip_preference": [
+    "IPv4_ONLY",
+    "IPv4_PREFERRED",
+    "IPv6_ONLY",
+    "IPv6_PREFERRED"
+   ],
+   "mode": [
+    "DISABLED",
+    "PERMISSIVE",
+    "STRICT"
+   ],
+   "response_type": [
+    "ENDPOINTS",
+    "LOADBALANCER"
+   ],
+   "unit": [
+    "ms",
+    "s"
+   ]
+  },
+  "aws_appmesh_virtual_router": {
+   "protocol": [
+    "grpc",
+    "http",
+    "http2",
+    "tcp"
+   ]
+  },
+  "aws_apprunner_connection": {
+   "provider_type": [
+    "BITBUCKET",
+    "GITHUB"
+   ]
+  },
+  "aws_apprunner_service": {
+   "configuration_source": [
+    "API",
+    "REPOSITORY"
+   ],
+   "egress_type": [
+    "DEFAULT",
+    "VPC"
+   ],
+   "image_repository_type": [
+    "ECR",
+    "ECR_PUBLIC"
+   ],
+   "ip_address_type": [
+    "DUAL_STACK",
+    "IPV4"
+   ],
+   "protocol": [
+    "HTTP",
+    "TCP"
+   ],
+   "runtime": [
+    "CORRETTO_11",
+    "CORRETTO_8",
+    "DOTNET_6",
+    "GO_1",
+    "NODEJS_12",
+    "NODEJS_14",
+    "NODEJS_16",
+    "NODEJS_18",
+    "NODEJS_22",
+    "PHP_81",
+    "PYTHON_3",
+    "PYTHON_311",
+    "RUBY_31"
+   ]
+  },
+  "aws_appstream_fleet": {
+   "fleet_type": [
+    "ALWAYS_ON",
+    "ON_DEMAND"
+   ]
+  },
+  "aws_appstream_stack": {
+   "action": [
+    "AUTO_TIME_ZONE_REDIRECTION",
+    "CLIPBOARD_COPY_FROM_LOCAL_DEVICE",
+    "CLIPBOARD_COPY_TO_LOCAL_DEVICE",
+    "DOMAIN_PASSWORD_SIGNIN",
+    "DOMAIN_SMART_CARD_SIGNIN",
+    "FILE_DOWNLOAD",
+    "FILE_UPLOAD",
+    "PRINTING_TO_LOCAL_DEVICE"
+   ],
+   "connector_type": [
+    "GOOGLE_DRIVE",
+    "HOMEFOLDERS",
+    "ONE_DRIVE"
+   ],
+   "permission": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "preferred_protocol": [
+    "TCP",
+    "UDP"
+   ]
+  },
+  "aws_appstream_user": {
+   "authentication_type": [
+    "API",
+    "SAML",
+    "USERPOOL"
+   ]
+  },
+  "aws_appsync_api": {
+   "auth_type": [
+    "AMAZON_COGNITO_USER_POOLS",
+    "API_KEY",
+    "AWS_IAM",
+    "AWS_LAMBDA",
+    "OPENID_CONNECT"
+   ],
+   "log_level": [
+    "ALL",
+    "DEBUG",
+    "ERROR",
+    "INFO",
+    "NONE"
+   ]
+  },
+  "aws_appsync_api_cache": {
+   "api_caching_behavior": [
+    "FULL_REQUEST_CACHING",
+    "PER_RESOLVER_CACHING"
+   ],
+   "type": [
+    "LARGE",
+    "LARGE_12X",
+    "LARGE_2X",
+    "LARGE_4X",
+    "LARGE_8X",
+    "MEDIUM",
+    "R4_2XLARGE",
+    "R4_4XLARGE",
+    "R4_8XLARGE",
+    "R4_LARGE",
+    "R4_XLARGE",
+    "SMALL",
+    "T2_MEDIUM",
+    "T2_SMALL",
+    "XLARGE"
+   ]
+  },
+  "aws_appsync_channel_namespace": {
+   "auth_type": [
+    "AMAZON_COGNITO_USER_POOLS",
+    "API_KEY",
+    "AWS_IAM",
+    "AWS_LAMBDA",
+    "OPENID_CONNECT"
+   ],
+   "behavior": [
+    "CODE",
+    "DIRECT"
+   ],
+   "invoke_type": [
+    "EVENT",
+    "REQUEST_RESPONSE"
+   ]
+  },
+  "aws_appsync_datasource": {
+   "type": [
+    "AMAZON_DYNAMODB",
+    "AMAZON_ELASTICSEARCH",
+    "AMAZON_EVENTBRIDGE",
+    "AMAZON_OPENSEARCH_SERVICE",
+    "AWS_LAMBDA",
+    "HTTP",
+    "NONE",
+    "RELATIONAL_DATABASE"
+   ]
+  },
+  "aws_appsync_function": {
+   "conflict_detection": [
+    "NONE",
+    "VERSION"
+   ],
+   "conflict_handler": [
+    "AUTOMERGE",
+    "LAMBDA",
+    "NONE",
+    "OPTIMISTIC_CONCURRENCY"
+   ]
+  },
+  "aws_appsync_graphql_api": {
+   "api_type": [
+    "GRAPHQL",
+    "MERGED"
+   ],
+   "authentication_type": [
+    "AMAZON_COGNITO_USER_POOLS",
+    "API_KEY",
+    "AWS_IAM",
+    "AWS_LAMBDA",
+    "OPENID_CONNECT"
+   ],
+   "data_source_level_metrics_behavior": [
+    "FULL_REQUEST_DATA_SOURCE_METRICS",
+    "PER_DATA_SOURCE_METRICS"
+   ],
+   "field_log_level": [
+    "ALL",
+    "ERROR",
+    "NONE"
+   ],
+   "operation_level_metrics_config": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "resolver_level_metrics_behavior": [
+    "FULL_REQUEST_RESOLVER_METRICS",
+    "PER_RESOLVER_METRICS"
+   ]
+  },
+  "aws_appsync_resolver": {
+   "conflict_detection": [
+    "NONE",
+    "VERSION"
+   ],
+   "conflict_handler": [
+    "AUTOMERGE",
+    "LAMBDA",
+    "NONE",
+    "OPTIMISTIC_CONCURRENCY"
+   ],
+   "kind": [
+    "PIPELINE",
+    "UNIT"
+   ]
+  },
+  "aws_appsync_source_api_association": {
+   "merge_type": [
+    "AUTO_MERGE",
+    "MANUAL_MERGE"
+   ]
+  },
+  "aws_arcregionswitch_plan": {
+   "alarm_type": [
+    "applicationHealth",
+    "trigger"
+   ],
+   "capacity_monitoring_approach": [
+    "autoscalingMaxInLast24Hours",
+    "containerInsightsMaxInLast24Hours",
+    "sampledMaxInLast24Hours"
+   ],
+   "condition": [
+    "green",
+    "red"
+   ],
+   "execution_block_type": [
+    "ARCRegionSwitchPlan",
+    "ARCRoutingControl",
+    "AuroraGlobalDatabase",
+    "AuroraProvisionedScaling",
+    "AuroraServerlessScaling",
+    "CustomActionLambda",
+    "DocumentDb",
+    "EC2AutoScaling",
+    "ECSServiceScaling",
+    "EKSResourceScaling",
+    "LambdaEventSourceMapping",
+    "ManualApproval",
+    "NeptuneGlobalDatabase",
+    "Parallel",
+    "RdsCreateCrossRegionReplica",
+    "RdsPromoteReadReplica",
+    "RdsSwitchoverReadReplica",
+    "Route53HealthCheck",
+    "SSMSendCommand"
+   ],
+   "recovery_approach": [
+    "activeActive",
+    "activePassive"
+   ],
+   "region_to_run": [
+    "activatingRegion",
+    "deactivatingRegion"
+   ],
+   "state": [
+    "Off",
+    "On"
+   ],
+   "wait_elb_target_group_healthy": [
+    "disabled",
+    "enabled"
+   ],
+   "workflow_target_action": [
+    "activate",
+    "deactivate",
+    "postRecovery"
+   ]
+  },
+  "aws_arczonalshift_autoshift_observer_notification_status": {
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_arczonalshift_zonal_autoshift_configuration": {
+   "zonal_autoshift_status": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_athena_database": {
+   "encryption_option": [
+    "CSE_KMS",
+    "SSE_KMS",
+    "SSE_S3"
+   ]
+  },
+  "aws_athena_workgroup": {
+   "state": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_auditmanager_assessment": {
+   "status": [
+    "ACTIVE",
+    "INACTIVE"
+   ]
+  },
+  "aws_auditmanager_assessment_report": {
+   "status": [
+    "COMPLETE",
+    "FAILED",
+    "IN_PROGRESS"
+   ]
+  },
+  "aws_auditmanager_control": {
+   "keyword_input_type": [
+    "INPUT_TEXT",
+    "SELECT_FROM_LIST",
+    "UPLOAD_FILE"
+   ],
+   "source_frequency": [
+    "DAILY",
+    "MONTHLY",
+    "WEEKLY"
+   ],
+   "source_set_up_option": [
+    "Procedural_Controls_Mapping",
+    "System_Controls_Mapping"
+   ],
+   "source_type": [
+    "AWS_API_Call",
+    "AWS_Cloudtrail",
+    "AWS_Config",
+    "AWS_Security_Hub"
+   ]
+  },
+  "aws_autoscaling_group": {
+   "capacity_distribution_strategy": [
+    "balanced-best-effort",
+    "balanced-only",
+    "reservations-then-balanced"
+   ],
+   "capacity_reservation_preference": [
+    "capacity-reservations-first",
+    "capacity-reservations-only",
+    "default",
+    "none"
+   ],
+   "desired_capacity_type": [
+    "memory-mib",
+    "units",
+    "vcpu"
+   ],
+   "on_demand_allocation_strategy": [
+    "lowest-price",
+    "prioritized"
+   ],
+   "spot_allocation_strategy": [
+    "capacity-optimized",
+    "capacity-optimized-prioritized",
+    "lowest-price",
+    "price-capacity-optimized"
+   ],
+   "suspended_processes": [
+    "AZRebalance",
+    "AddToLoadBalancer",
+    "AlarmNotification",
+    "HealthCheck",
+    "InstanceRefresh",
+    "Launch",
+    "ReplaceUnhealthy",
+    "ScheduledActions",
+    "Terminate"
+   ],
+   "terminate_hook_abandon": [
+    "retain",
+    "terminate"
+   ],
+   "termination_policies": [
+    "AllocationStrategy",
+    "ClosestToNextInstanceHour",
+    "Default",
+    "NewestInstance",
+    "OldestInstance",
+    "OldestLaunchConfiguration",
+    "OldestLaunchTemplate"
+   ]
+  },
+  "aws_autoscaling_policy": {
+   "adjustment_type": [
+    "ChangeInCapacity",
+    "ExactCapacity",
+    "PercentChangeInCapacity"
+   ],
+   "max_capacity_breach_behavior": [
+    "HonorMaxCapacity",
+    "IncreaseMaxCapacity"
+   ],
+   "metric_aggregation_type": [
+    "Average",
+    "Maximum",
+    "Minimum"
+   ],
+   "mode": [
+    "ForecastAndScale",
+    "ForecastOnly"
+   ],
+   "policy_type": [
+    "PredictiveScaling",
+    "SimpleScaling",
+    "StepScaling",
+    "TargetTrackingScaling"
+   ]
+  },
+  "aws_autoscalingplans_scaling_plan": {
+   "predefined_load_metric_type": [
+    "ALBTargetGroupRequestCount",
+    "ASGTotalCPUUtilization",
+    "ASGTotalNetworkIn",
+    "ASGTotalNetworkOut"
+   ],
+   "predefined_scaling_metric_type": [
+    "ALBRequestCountPerTarget",
+    "ASGAverageCPUUtilization",
+    "ASGAverageNetworkIn",
+    "ASGAverageNetworkOut",
+    "DynamoDBReadCapacityUtilization",
+    "DynamoDBWriteCapacityUtilization",
+    "EC2SpotFleetRequestAverageCPUUtilization",
+    "EC2SpotFleetRequestAverageNetworkIn",
+    "EC2SpotFleetRequestAverageNetworkOut",
+    "ECSServiceAverageCPUUtilization",
+    "ECSServiceAverageMemoryUtilization",
+    "RDSReaderAverageCPUUtilization",
+    "RDSReaderAverageDatabaseConnections"
+   ],
+   "predictive_scaling_max_capacity_behavior": [
+    "SetForecastCapacityToMaxCapacity",
+    "SetMaxCapacityAboveForecastCapacity",
+    "SetMaxCapacityToForecastCapacity"
+   ],
+   "predictive_scaling_mode": [
+    "ForecastAndScale",
+    "ForecastOnly"
+   ],
+   "scalable_dimension": [
+    "autoscaling:autoScalingGroup:DesiredCapacity",
+    "dynamodb:index:ReadCapacityUnits",
+    "dynamodb:index:WriteCapacityUnits",
+    "dynamodb:table:ReadCapacityUnits",
+    "dynamodb:table:WriteCapacityUnits",
+    "ec2:spot-fleet-request:TargetCapacity",
+    "ecs:service:DesiredCount",
+    "rds:cluster:ReadReplicaCount"
+   ],
+   "scaling_policy_update_behavior": [
+    "KeepExternalPolicies",
+    "ReplaceExternalPolicies"
+   ],
+   "service_namespace": [
+    "autoscaling",
+    "dynamodb",
+    "ec2",
+    "ecs",
+    "rds"
+   ]
+  },
+  "aws_backup_plan": {
+   "resource_types": [
+    "ALL",
+    "EBS",
+    "EC2",
+    "S3"
+   ],
+   "scan_mode": [
+    "FULL_SCAN",
+    "INCREMENTAL_SCAN"
+   ]
+  },
+  "aws_backup_restore_testing_plan": {
+   "algorithm": [
+    "LATEST_WITHIN_WINDOW",
+    "RANDOM_WITHIN_WINDOW"
+   ],
+   "recovery_point_types": [
+    "CONTINUOUS",
+    "SNAPSHOT"
+   ]
+  },
+  "aws_batch_job_definition": {
+   "image_pull_policy": [
+    "Always",
+    "IfNotPresent",
+    "Never"
+   ]
+  },
+  "aws_bedrock_custom_model": {
+   "customization_type": [
+    "CONTINUED_PRE_TRAINING",
+    "FINE_TUNING"
+   ]
+  },
+  "aws_bedrock_enforced_guardrail_configuration": {
+   "messages": [
+    "COMPREHENSIVE",
+    "SELECTIVE"
+   ],
+   "system": [
+    "COMPREHENSIVE",
+    "SELECTIVE"
+   ]
+  },
+  "aws_bedrock_evaluation_job": {
+   "application_type": [
+    "ModelEvaluation",
+    "RagEvaluation"
+   ],
+   "latency": [
+    "optimized",
+    "standard"
+   ],
+   "rating_method": [
+    "ComparisonChoice",
+    "ComparisonLikertScale",
+    "ComparisonRank",
+    "IndividualLikertScale",
+    "ThumbsUpDown"
+   ],
+   "task_type": [
+    "Classification",
+    "Custom",
+    "Generation",
+    "QuestionAndAnswer",
+    "Summarization"
+   ]
+  },
+  "aws_bedrock_guardrail": {
+   "action": [
+    "ANONYMIZE",
+    "BLOCK",
+    "NONE"
+   ],
+   "input_action": [
+    "ANONYMIZE",
+    "BLOCK",
+    "NONE"
+   ],
+   "input_modalities": [
+    "IMAGE",
+    "TEXT"
+   ],
+   "input_strength": [
+    "HIGH",
+    "LOW",
+    "MEDIUM",
+    "NONE"
+   ],
+   "output_action": [
+    "ANONYMIZE",
+    "BLOCK",
+    "NONE"
+   ],
+   "output_modalities": [
+    "IMAGE",
+    "TEXT"
+   ],
+   "output_strength": [
+    "HIGH",
+    "LOW",
+    "MEDIUM",
+    "NONE"
+   ],
+   "tier_name": [
+    "CLASSIC",
+    "STANDARD"
+   ]
+  },
+  "aws_bedrock_provisioned_model_throughput": {
+   "commitment_duration": [
+    "OneMonth",
+    "SixMonths"
+   ]
+  },
+  "aws_bedrockagent_agent": {
+   "agent_collaboration": [
+    "DISABLED",
+    "SUPERVISOR",
+    "SUPERVISOR_ROUTER"
+   ],
+   "parser_mode": [
+    "DEFAULT",
+    "OVERRIDDEN"
+   ],
+   "prompt_creation_mode": [
+    "DEFAULT",
+    "OVERRIDDEN"
+   ],
+   "prompt_state": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "prompt_type": [
+    "KNOWLEDGE_BASE_RESPONSE_GENERATION",
+    "MEMORY_SUMMARIZATION",
+    "ORCHESTRATION",
+    "POST_PROCESSING",
+    "PRE_PROCESSING"
+   ]
+  },
+  "aws_bedrockagent_agent_action_group": {
+   "action_group_state": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "type": [
+    "array",
+    "boolean",
+    "integer",
+    "number",
+    "string"
+   ]
+  },
+  "aws_bedrockagent_agent_knowledge_base_association": {
+   "knowledge_base_state": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_bedrockagent_data_source": {
+   "audio_extraction_status": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "chunking_strategy": [
+    "FIXED_SIZE",
+    "HIERARCHICAL",
+    "NONE",
+    "SEMANTIC"
+   ],
+   "data_deletion_policy": [
+    "DELETE",
+    "RETAIN"
+   ],
+   "day_of_week": [
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ],
+   "deletion_protection_status": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "image_extraction_status": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "parsing_strategy": [
+    "BEDROCK_DATA_AUTOMATION",
+    "BEDROCK_FOUNDATION_MODEL",
+    "MULTI_MODAL_EMBEDDINGS",
+    "SMART_PARSING"
+   ],
+   "video_extraction_status": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_bedrockagent_flow": {
+   "template_type": [
+    "CHAT",
+    "TEXT"
+   ]
+  },
+  "aws_bedrockagent_knowledge_base": {
+   "embedding_data_type": [
+    "BINARY",
+    "FLOAT32"
+   ],
+   "embedding_model_type": [
+    "CUSTOM",
+    "MANAGED"
+   ]
+  },
+  "aws_bedrockagent_prompt": {
+   "template_type": [
+    "CHAT",
+    "TEXT"
+   ]
+  },
+  "aws_bedrockagentcore_agent_runtime": {
+   "claim_match_operator": [
+    "CONTAINS",
+    "CONTAINS_ANY",
+    "EQUALS"
+   ],
+   "endpoint_ip_address_type": [
+    "IPV4",
+    "IPV6"
+   ],
+   "inbound_token_claim_value_type": [
+    "STRING",
+    "STRING_ARRAY"
+   ],
+   "network_mode": [
+    "PUBLIC",
+    "VPC"
+   ],
+   "platform_version": [
+    "V1",
+    "V2"
+   ],
+   "runtime": [
+    "NODE_22",
+    "PYTHON_3_10",
+    "PYTHON_3_11",
+    "PYTHON_3_12",
+    "PYTHON_3_13",
+    "PYTHON_3_14"
+   ],
+   "server_protocol": [
+    "A2A",
+    "AGUI",
+    "HTTP",
+    "MCP"
+   ]
+  },
+  "aws_bedrockagentcore_browser": {
+   "network_mode": [
+    "PUBLIC",
+    "VPC"
+   ],
+   "type": [
+    "MANAGED",
+    "RECOMMENDED"
+   ]
+  },
+  "aws_bedrockagentcore_code_interpreter": {
+   "network_mode": [
+    "PUBLIC",
+    "SANDBOX",
+    "VPC"
+   ]
+  },
+  "aws_bedrockagentcore_evaluator": {
+   "level": [
+    "SESSION",
+    "TOOL_CALL",
+    "TRACE"
+   ]
+  },
+  "aws_bedrockagentcore_gateway": {
+   "authorizer_type": [
+    "AUTHENTICATE_ONLY",
+    "AWS_IAM",
+    "CUSTOM_JWT",
+    "NONE"
+   ],
+   "claim_match_operator": [
+    "CONTAINS",
+    "CONTAINS_ANY",
+    "EQUALS"
+   ],
+   "endpoint_ip_address_type": [
+    "IPV4",
+    "IPV6"
+   ],
+   "inbound_token_claim_value_type": [
+    "STRING",
+    "STRING_ARRAY"
+   ],
+   "interception_points": [
+    "REQUEST",
+    "RESPONSE"
+   ],
+   "mode": [
+    "ENFORCE",
+    "LOG_ONLY"
+   ]
+  },
+  "aws_bedrockagentcore_gateway_rule": {
+   "operator": [
+    "StringEquals",
+    "StringLike"
+   ]
+  },
+  "aws_bedrockagentcore_gateway_target": {
+   "credential_location": [
+    "HEADER",
+    "QUERY_PARAMETER"
+   ],
+   "endpoint_ip_address_type": [
+    "IPV4",
+    "IPV6"
+   ],
+   "grant_type": [
+    "AUTHORIZATION_CODE",
+    "CLIENT_CREDENTIALS",
+    "TOKEN_EXCHANGE"
+   ],
+   "listing_mode": [
+    "DEFAULT",
+    "DYNAMIC"
+   ],
+   "method": [
+    "DELETE",
+    "GET",
+    "HEAD",
+    "OPTIONS",
+    "PATCH",
+    "POST",
+    "PUT"
+   ],
+   "methods": [
+    "DELETE",
+    "GET",
+    "HEAD",
+    "OPTIONS",
+    "PATCH",
+    "POST",
+    "PUT"
+   ],
+   "protocol_type": [
+    "A2A",
+    "CUSTOM",
+    "INFERENCE",
+    "MCP"
+   ],
+   "static_query_parameter_conflict_resolution": [
+    "CLIENT_OVERRIDE",
+    "STATIC_OVERRIDE"
+   ]
+  },
+  "aws_bedrockagentcore_harness": {
+   "api_format": [
+    "chat_completions",
+    "converse_stream",
+    "responses"
+   ],
+   "claim_match_operator": [
+    "CONTAINS",
+    "CONTAINS_ANY",
+    "EQUALS"
+   ],
+   "endpoint_ip_address_type": [
+    "IPV4",
+    "IPV6"
+   ],
+   "inbound_token_claim_value_type": [
+    "STRING",
+    "STRING_ARRAY"
+   ]
+  },
+  "aws_bedrockagentcore_memory": {
+   "level": [
+    "FULL_CONTENT",
+    "METADATA_ONLY"
+   ]
+  },
+  "aws_bedrockagentcore_memory_strategy": {
+   "extraction_type": [
+    "LLM_INFERRED",
+    "STRICTLY_CONSISTENT"
+   ],
+   "type": [
+    "CUSTOM",
+    "EPISODIC",
+    "EPISODIC_OVERRIDE",
+    "NUMBER",
+    "SELF_MANAGED",
+    "SEMANTIC",
+    "SEMANTIC_OVERRIDE",
+    "STRING",
+    "STRINGLIST",
+    "SUMMARIZATION",
+    "SUMMARY_OVERRIDE",
+    "USER_PREFERENCE",
+    "USER_PREFERENCE_OVERRIDE"
+   ]
+  },
+  "aws_bedrockagentcore_oauth2_credential_provider": {
+   "actor_token_content": [
+    "AWS_IAM_ID_TOKEN_JWT",
+    "M2M",
+    "NONE"
+   ],
+   "client_authentication_method": [
+    "AWS_IAM_ID_TOKEN_JWT",
+    "CLIENT_SECRET_BASIC",
+    "CLIENT_SECRET_POST",
+    "PRIVATE_KEY_JWT"
+   ],
+   "client_secret_source": [
+    "EXTERNAL",
+    "MANAGED"
+   ],
+   "endpoint_ip_address_type": [
+    "IPV4",
+    "IPV6"
+   ],
+   "grant_type": [
+    "JWT_AUTHORIZATION_GRANT",
+    "TOKEN_EXCHANGE"
+   ]
+  },
+  "aws_bedrockagentcore_online_evaluation_config": {
+   "execution_status": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "operator": [
+    "Contains",
+    "Equals",
+    "GreaterThan",
+    "GreaterThanOrEqual",
+    "LessThan",
+    "LessThanOrEqual",
+    "NotContains",
+    "NotEquals"
+   ]
+  },
+  "aws_bedrockagentcore_policy": {
+   "validation_mode": [
+    "FAIL_ON_ANY_FINDINGS",
+    "IGNORE_ALL_FINDINGS"
+   ]
+  },
+  "aws_bedrockagentcore_registry": {
+   "authorizer_type": [
+    "AWS_IAM",
+    "CUSTOM_JWT"
+   ],
+   "claim_match_operator": [
+    "CONTAINS",
+    "CONTAINS_ANY",
+    "EQUALS"
+   ],
+   "endpoint_ip_address_type": [
+    "IPV4",
+    "IPV6"
+   ],
+   "inbound_token_claim_value_type": [
+    "STRING",
+    "STRING_ARRAY"
+   ]
+  },
+  "aws_bedrockagentcore_token_vault_cmk": {
+   "key_type": [
+    "CustomerManagedKey",
+    "ServiceManagedKey"
+   ]
+  },
+  "aws_bedrockdataautomation_blueprint": {
+   "type": [
+    "AUDIO",
+    "DOCUMENT",
+    "IMAGE",
+    "VIDEO"
+   ]
+  },
+  "aws_bedrockdataautomation_project": {
+   "blueprint_stage": [
+    "DEVELOPMENT",
+    "LIVE"
+   ],
+   "detection_mode": [
+    "DETECTION",
+    "DETECTION_AND_REDACTION"
+   ],
+   "detection_scope": [
+    "CUSTOM",
+    "STANDARD"
+   ],
+   "generative_output_language": [
+    "DEFAULT",
+    "EN"
+   ],
+   "input_languages": [
+    "CN",
+    "DE",
+    "EN",
+    "ES",
+    "FR",
+    "HK",
+    "IT",
+    "JA",
+    "KO",
+    "PT",
+    "TW"
+   ],
+   "redaction_mask_mode": [
+    "ENTITY_TYPE",
+    "PII"
+   ],
+   "state": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "type": [
+    "ASYNC",
+    "SYNC"
+   ],
+   "types": [
+    "AUDIO_CONTENT_MODERATION",
+    "AUDIO_SUMMARY",
+    "CHAPTER_SUMMARY",
+    "CONTENT_MODERATION",
+    "CSV",
+    "DOCUMENT",
+    "ELEMENT",
+    "HTML",
+    "IAB",
+    "IMAGE_SUMMARY",
+    "LINE",
+    "LOGOS",
+    "MARKDOWN",
+    "PAGE",
+    "PLAIN_TEXT",
+    "TEXT_DETECTION",
+    "TOPIC_CONTENT_MODERATION",
+    "TOPIC_SUMMARY",
+    "TRANSCRIPT",
+    "VIDEO_SUMMARY",
+    "WORD"
+   ]
+  },
+  "aws_budgets_budget": {
+   "auto_adjust_type": [
+    "FORECAST",
+    "HISTORICAL"
+   ],
+   "match_options": [
+    "CASE_INSENSITIVE",
+    "CASE_SENSITIVE",
+    "CONTAINS",
+    "ENDS_WITH",
+    "EQUALS",
+    "GREATER_THAN_OR_EQUAL",
+    "STARTS_WITH"
+   ],
+   "metrics": [
+    "AmortizedCost",
+    "BlendedCost",
+    "Hours",
+    "NetAmortizedCost",
+    "NetUnblendedCost",
+    "NormalizedUsageAmount",
+    "UnblendedCost",
+    "UsageQuantity"
+   ],
+   "time_unit": [
+    "ANNUALLY",
+    "DAILY",
+    "MONTHLY",
+    "QUARTERLY"
+   ]
+  },
+  "aws_budgets_budget_action": {
+   "action_sub_type": [
+    "STOP_EC2_INSTANCES",
+    "STOP_RDS_INSTANCES"
+   ],
+   "action_threshold_type": [
+    "ABSOLUTE_VALUE",
+    "PERCENTAGE"
+   ],
+   "action_type": [
+    "APPLY_IAM_POLICY",
+    "APPLY_SCP_POLICY",
+    "RUN_SSM_DOCUMENTS"
+   ],
+   "approval_model": [
+    "AUTOMATIC",
+    "MANUAL"
+   ],
+   "notification_type": [
+    "ACTUAL",
+    "FORECASTED"
+   ],
+   "subscription_type": [
+    "EMAIL",
+    "SNS"
+   ]
+  },
+  "aws_ce_anomaly_monitor": {
+   "monitor_dimension": [
+    "COST_CATEGORY",
+    "LINKED_ACCOUNT",
+    "SERVICE",
+    "TAG"
+   ],
+   "monitor_type": [
+    "CUSTOM",
+    "DIMENSIONAL"
+   ]
+  },
+  "aws_ce_anomaly_subscription": {
+   "frequency": [
+    "DAILY",
+    "IMMEDIATE",
+    "WEEKLY"
+   ],
+   "match_options": [
+    "ABSENT",
+    "CASE_INSENSITIVE",
+    "CASE_SENSITIVE",
+    "CONTAINS",
+    "ENDS_WITH",
+    "EQUALS",
+    "STARTS_WITH"
+   ],
+   "type": [
+    "EMAIL",
+    "SNS"
+   ]
+  },
+  "aws_ce_cost_allocation_tag": {
+   "status": [
+    "Active",
+    "Inactive"
+   ]
+  },
+  "aws_ce_cost_category": {
+   "dimension_name": [
+    "LINKED_ACCOUNT_NAME",
+    "TAG"
+   ],
+   "match_options": [
+    "ABSENT",
+    "CASE_INSENSITIVE",
+    "CASE_SENSITIVE",
+    "CONTAINS",
+    "ENDS_WITH",
+    "EQUALS",
+    "STARTS_WITH"
+   ],
+   "method": [
+    "EVEN",
+    "FIXED",
+    "PROPORTIONAL"
+   ]
+  },
+  "aws_chimesdkvoice_sip_rule": {
+   "trigger_type": [
+    "RequestUriHostname",
+    "ToPhoneNumber"
+   ]
+  },
+  "aws_cleanrooms_collaboration": {
+   "analytics_engine": [
+    "CLEAN_ROOMS_SQL",
+    "SPARK"
+   ]
+  },
+  "aws_cloud9_environment_ec2": {
+   "connection_type": [
+    "CONNECT_SSH",
+    "CONNECT_SSM"
+   ]
+  },
+  "aws_cloud9_environment_membership": {
+   "permissions": [
+    "read-only",
+    "read-write"
+   ]
+  },
+  "aws_cloudformation_stack": {
+   "capabilities": [
+    "CAPABILITY_AUTO_EXPAND",
+    "CAPABILITY_IAM",
+    "CAPABILITY_NAMED_IAM"
+   ],
+   "on_failure": [
+    "DELETE",
+    "DO_NOTHING",
+    "ROLLBACK"
+   ]
+  },
+  "aws_cloudformation_stack_instances": {
+   "account_filter_type": [
+    "DIFFERENCE",
+    "INTERSECTION",
+    "NONE",
+    "UNION"
+   ],
+   "call_as": [
+    "DELEGATED_ADMIN",
+    "SELF"
+   ],
+   "concurrency_mode": [
+    "SOFT_FAILURE_TOLERANCE",
+    "STRICT_FAILURE_TOLERANCE"
+   ],
+   "region_concurrency_type": [
+    "PARALLEL",
+    "SEQUENTIAL"
+   ]
+  },
+  "aws_cloudformation_stack_set": {
+   "call_as": [
+    "DELEGATED_ADMIN",
+    "SELF"
+   ],
+   "capabilities": [
+    "CAPABILITY_AUTO_EXPAND",
+    "CAPABILITY_IAM",
+    "CAPABILITY_NAMED_IAM"
+   ],
+   "permission_model": [
+    "SELF_MANAGED",
+    "SERVICE_MANAGED"
+   ]
+  },
+  "aws_cloudformation_stack_set_instance": {
+   "account_filter_type": [
+    "DIFFERENCE",
+    "INTERSECTION",
+    "NONE",
+    "UNION"
+   ],
+   "call_as": [
+    "DELEGATED_ADMIN",
+    "SELF"
+   ],
+   "concurrency_mode": [
+    "SOFT_FAILURE_TOLERANCE",
+    "STRICT_FAILURE_TOLERANCE"
+   ],
+   "region_concurrency_type": [
+    "PARALLEL",
+    "SEQUENTIAL"
+   ]
+  },
+  "aws_cloudfront_connection_function": {
+   "runtime": [
+    "cloudfront-js-1.0",
+    "cloudfront-js-2.0"
+   ]
+  },
+  "aws_cloudfront_continuous_deployment_policy": {
+   "type": [
+    "SingleHeader",
+    "SingleWeight"
+   ]
+  },
+  "aws_cloudfront_distribution": {
+   "event_type": [
+    "origin-request",
+    "origin-response",
+    "viewer-request",
+    "viewer-response"
+   ],
+   "http_version": [
+    "http1.1",
+    "http2",
+    "http2and3",
+    "http3"
+   ],
+   "ip_address_type": [
+    "dualstack",
+    "ipv4",
+    "ipv6"
+   ],
+   "locations": [
+    "blacklist",
+    "whitelist"
+   ],
+   "mode": [
+    "optional",
+    "required"
+   ],
+   "origin_protocol_policy": [
+    "http-only",
+    "https-only",
+    "match-viewer"
+   ],
+   "origin_ssl_protocols": [
+    "SSLv3",
+    "TLSv1",
+    "TLSv1.1",
+    "TLSv1.2"
+   ],
+   "price_class": [
+    "PriceClass_100",
+    "PriceClass_200",
+    "PriceClass_All"
+   ],
+   "ssl_support_method": [
+    "sni-only",
+    "static-ip",
+    "vip"
+   ],
+   "viewer_protocol_policy": [
+    "allow-all",
+    "https-only",
+    "redirect-to-https"
+   ]
+  },
+  "aws_cloudfront_distribution_tenant": {
+   "action": [
+    "allow",
+    "block"
+   ],
+   "validation_token_host": [
+    "cloudfront",
+    "self-hosted"
+   ]
+  },
+  "aws_cloudfront_function": {
+   "runtime": [
+    "cloudfront-js-1.0",
+    "cloudfront-js-2.0"
+   ]
+  },
+  "aws_cloudfront_monitoring_subscription": {
+   "realtime_metrics_subscription_status": [
+    "Disabled",
+    "Enabled"
+   ]
+  },
+  "aws_cloudfront_multitenant_distribution": {
+   "event_type": [
+    "origin-request",
+    "origin-response",
+    "viewer-request",
+    "viewer-response"
+   ],
+   "http_version": [
+    "http1.1",
+    "http2",
+    "http2and3",
+    "http3"
+   ],
+   "ip_address_type": [
+    "dualstack",
+    "ipv4"
+   ],
+   "origin_protocol_policy": [
+    "http-only",
+    "https-only",
+    "match-viewer"
+   ],
+   "restriction_type": [
+    "blacklist",
+    "none",
+    "whitelist"
+   ],
+   "ssl_support_method": [
+    "sni-only",
+    "vip"
+   ],
+   "viewer_protocol_policy": [
+    "allow-all",
+    "https-only",
+    "redirect-to-https"
+   ]
+  },
+  "aws_cloudfront_origin_access_control": {
+   "origin_access_control_origin_type": [
+    "lambda",
+    "mediapackagev2",
+    "mediastore",
+    "s3"
+   ],
+   "signing_behavior": [
+    "always",
+    "always-amz-auth",
+    "never",
+    "no-override"
+   ],
+   "signing_protocol": [
+    "sigv4",
+    "sigv4a"
+   ]
+  },
+  "aws_cloudfront_response_headers_policy": {
+   "access_control_allow_methods": [
+    "ALL",
+    "DELETE",
+    "GET",
+    "HEAD",
+    "OPTIONS",
+    "POST",
+    "PUT"
+   ],
+   "frame_option": [
+    "DENY",
+    "SAMEORIGIN"
+   ]
+  },
+  "aws_cloudhsm_v2_cluster": {
+   "mode": [
+    "FIPS",
+    "NON_FIPS"
+   ]
+  },
+  "aws_cloudsearch_domain": {
+   "type": [
+    "date",
+    "date-array",
+    "double",
+    "double-array",
+    "int",
+    "int-array",
+    "latlon",
+    "literal",
+    "literal-array",
+    "text",
+    "text-array"
+   ]
+  },
+  "aws_cloudtrail": {
+   "exclude_management_event_sources": [
+    "kms.amazonaws.com",
+    "rdsdata.amazonaws.com"
+   ],
+   "insight_type": [
+    "ApiCallRateInsight",
+    "ApiErrorRateInsight"
+   ],
+   "read_write_type": [
+    "All",
+    "ReadOnly",
+    "WriteOnly"
+   ]
+  },
+  "aws_cloudtrail_event_data_store": {
+   "billing_mode": [
+    "EXTENDABLE_RETENTION_PRICING",
+    "FIXED_RETENTION_PRICING"
+   ]
+  },
+  "aws_cloudwatch_alarm_mute_rule": {
+   "mute_type": [
+    "ONE_TIME",
+    "RECURRING"
+   ],
+   "status": [
+    "ACTIVE",
+    "EXPIRED",
+    "SCHEDULED"
+   ]
+  },
+  "aws_cloudwatch_contributor_insight_rule": {
+   "rule_state": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_cloudwatch_contributor_managed_insight_rule": {
+   "rule_state": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_cloudwatch_event_bus": {
+   "include_detail": [
+    "FULL",
+    "NONE"
+   ],
+   "level": [
+    "ERROR",
+    "INFO",
+    "OFF",
+    "TRACE"
+   ]
+  },
+  "aws_cloudwatch_event_connection": {
+   "authorization_type": [
+    "API_KEY",
+    "BASIC",
+    "OAUTH_CLIENT_CREDENTIALS"
+   ]
+  },
+  "aws_cloudwatch_event_endpoint": {
+   "state": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_cloudwatch_event_rule": {
+   "state": [
+    "DISABLED",
+    "ENABLED",
+    "ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS"
+   ]
+  },
+  "aws_cloudwatch_event_target": {
+   "field": [
+    "cpu",
+    "memory"
+   ],
+   "key": [
+    "InstanceIds",
+    "tag:tag-key"
+   ],
+   "launch_type": [
+    "EC2",
+    "EXTERNAL",
+    "FARGATE"
+   ]
+  },
+  "aws_cloudwatch_log_delivery_destination": {
+   "delivery_destination_type": [
+    "CWL",
+    "FH",
+    "S3",
+    "XRAY"
+   ],
+   "output_format": [
+    "json",
+    "parquet",
+    "plain",
+    "raw",
+    "w3c"
+   ]
+  },
+  "aws_cloudwatch_log_delivery_source": {
+   "log_type": [
+    "APPLICATION_LOGS",
+    "TRACES",
+    "USAGE_LOGS"
+   ]
+  },
+  "aws_cloudwatch_log_group": {
+   "log_group_class": [
+    "DELIVERY",
+    "INFREQUENT_ACCESS",
+    "STANDARD"
+   ]
+  },
+  "aws_cloudwatch_log_storage_tier_policy": {
+   "storage_tier": [
+    "INTELLIGENT_TIERING",
+    "STANDARD"
+   ]
+  },
+  "aws_cloudwatch_log_subscription_filter": {
+   "distribution": [
+    "ByLogStream",
+    "Random"
+   ]
+  },
+  "aws_cloudwatch_log_transformer": {
+   "event_source": [
+    "AWSWAF",
+    "CloudTrail",
+    "EKSAudit",
+    "Route53Resolver",
+    "VPCFlow"
+   ],
+   "flattened_element": [
+    "first",
+    "last"
+   ],
+   "type": [
+    "boolean",
+    "double",
+    "integer",
+    "string"
+   ]
+  },
+  "aws_cloudwatch_metric_alarm": {
+   "comparison_operator": [
+    "GreaterThanOrEqualToThreshold",
+    "GreaterThanThreshold",
+    "LessThanOrEqualToThreshold",
+    "LessThanThreshold"
+   ],
+   "statistic": [
+    "Average",
+    "Maximum",
+    "Minimum",
+    "SampleCount",
+    "Sum"
+   ]
+  },
+  "aws_cloudwatch_metric_stream": {
+   "output_format": [
+    "json",
+    "opentelemetry0.7",
+    "opentelemetry1.0"
+   ],
+   "state": [
+    "running",
+    "stopped"
+   ]
+  },
+  "aws_cloudwatchomni_access_grant": {
+   "permission": [
+    "CUSTOM",
+    "READ",
+    "READ_WRITE_DELETE",
+    "SPACE_ADMIN"
+   ],
+   "principal_type": [
+    "ACCESS_PROFILE",
+    "AGENT",
+    "ALERT",
+    "IAM_ROLE",
+    "IAM_ROOT",
+    "IAM_USER",
+    "IDC_GROUP",
+    "IDC_USER"
+   ],
+   "signal_types": [
+    "LOGS",
+    "TRACES"
+   ]
+  },
+  "aws_cloudwatchomni_access_profile": {
+   "assume_status": [
+    "ALLOWED",
+    "DENIED"
+   ],
+   "profile_type": [
+    "CUSTOMER_MANAGED",
+    "SERVICE_MANAGED"
+   ]
+  },
+  "aws_cloudwatchomni_alert": {
+   "comparator": [
+    "GT",
+    "GTE",
+    "LT",
+    "LTE"
+   ],
+   "language": [
+    "PROMQL",
+    "SQL"
+   ],
+   "state_values": [
+    "CRITICAL",
+    "NODATA",
+    "OK",
+    "WARNING"
+   ],
+   "threshold_mode": [
+    "COUNT_OF_RESULTS",
+    "FIELD_VALUE"
+   ],
+   "treat_as": [
+    "CRITICAL",
+    "NODATA",
+    "OK",
+    "WARNING"
+   ],
+   "type": [
+    "pagerduty",
+    "slack",
+    "sns"
+   ]
+  },
+  "aws_cloudwatchomni_domain": {
+   "identity_providers": [
+    "IAM",
+    "IDC"
+   ]
+  },
+  "aws_cloudwatchomni_organization_access_grant": {
+   "principal_type": [
+    "IAM_ROLE",
+    "IAM_ROOT",
+    "IAM_USER",
+    "IDC_GROUP",
+    "IDC_USER"
+   ]
+  },
+  "aws_cloudwatchomni_organization_domain": {
+   "identity_providers": [
+    "IAM",
+    "IDC"
+   ]
+  },
+  "aws_cloudwatchomni_space": {
+   "encryption_strategy": [
+    "AWS_OWNED",
+    "CUSTOMER_MANAGED"
+   ]
+  },
+  "aws_codebuild_fleet": {
+   "machine_type": [
+    "GENERAL",
+    "NVME"
+   ],
+   "overflow_behavior": [
+    "ON_DEMAND",
+    "QUEUE"
+   ]
+  },
+  "aws_codebuild_project": {
+   "bucket_owner_access": [
+    "FULL",
+    "NONE",
+    "READ_ONLY",
+    "s3:PutBucketAcl"
+   ],
+   "compute_type": [
+    "BUILD_GENERAL1_2XLARGE",
+    "BUILD_GENERAL1_LARGE",
+    "BUILD_GENERAL1_MEDIUM",
+    "BUILD_GENERAL1_SMALL",
+    "BUILD_GENERAL1_XLARGE",
+    "BUILD_LAMBDA_10GB",
+    "BUILD_LAMBDA_1GB",
+    "BUILD_LAMBDA_2GB",
+    "BUILD_LAMBDA_4GB",
+    "BUILD_LAMBDA_8GB"
+   ],
+   "host_kernel": [
+    "LINUX_KERNEL_4",
+    "LINUX_KERNEL_6",
+    "LINUX_KERNEL_LATEST"
+   ],
+   "image_pull_credentials_type": [
+    "CODEBUILD",
+    "SERVICE_ROLE"
+   ],
+   "modes": [
+    "LOCAL_CUSTOM_CACHE",
+    "LOCAL_DOCKER_LAYER_CACHE",
+    "LOCAL_SOURCE_CACHE"
+   ],
+   "namespace_type": [
+    "BUILD_ID",
+    "NONE"
+   ],
+   "packaging": [
+    "NONE",
+    "ZIP"
+   ],
+   "project_visibility": [
+    "PRIVATE",
+    "PUBLIC_READ"
+   ],
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_codebuild_report_group": {
+   "packaging": [
+    "NONE",
+    "ZIP"
+   ],
+   "type": [
+    "CODE_COVERAGE",
+    "NO_EXPORT",
+    "S3",
+    "TEST"
+   ]
+  },
+  "aws_codebuild_source_credential": {
+   "auth_type": [
+    "BASIC_AUTH",
+    "CODECONNECTIONS",
+    "PERSONAL_ACCESS_TOKEN",
+    "SECRETS_MANAGER"
+   ]
+  },
+  "aws_codebuild_webhook": {
+   "build_type": [
+    "BUILD",
+    "BUILD_BATCH",
+    "RUNNER_BUILDKITE_BUILD"
+   ],
+   "requires_comment_approval": [
+    "ALL_PULL_REQUESTS",
+    "DISABLED",
+    "FORK_PULL_REQUESTS"
+   ],
+   "scope": [
+    "GITHUB_GLOBAL",
+    "GITHUB_ORGANIZATION",
+    "GITLAB_GROUP"
+   ],
+   "type": [
+    "ACTOR_ACCOUNT_ID",
+    "BASE_REF",
+    "COMMIT_MESSAGE",
+    "EVENT",
+    "FILE_PATH",
+    "HEAD_REF",
+    "ORGANIZATION_NAME",
+    "RELEASE_NAME",
+    "REPOSITORY_NAME",
+    "TAG_NAME",
+    "WORKFLOW_NAME"
+   ]
+  },
+  "aws_codeconnections_connection": {
+   "connection_status": [
+    "AVAILABLE",
+    "ERROR",
+    "PENDING"
+   ]
+  },
+  "aws_codeconnections_host": {
+   "status": [
+    "AVAILABLE",
+    "PENDING",
+    "VPC_CONFIG_DELETING",
+    "VPC_CONFIG_FAILED_INITIALIZATION",
+    "VPC_CONFIG_INITIALIZING"
+   ]
+  },
+  "aws_codedeploy_app": {
+   "compute_platform": [
+    "ECS",
+    "Lambda",
+    "Server"
+   ]
+  },
+  "aws_codedeploy_deployment_config": {
+   "type": [
+    "AllAtOnce",
+    "FLEET_PERCENT",
+    "HOST_COUNT",
+    "TimeBasedCanary",
+    "TimeBasedLinear"
+   ]
+  },
+  "aws_codedeploy_deployment_group": {
+   "deployment_option": [
+    "WITHOUT_TRAFFIC_CONTROL",
+    "WITH_TRAFFIC_CONTROL"
+   ],
+   "deployment_type": [
+    "BLUE_GREEN",
+    "IN_PLACE"
+   ],
+   "events": [
+    "DEPLOYMENT_FAILURE",
+    "DEPLOYMENT_STOP_ON_ALARM",
+    "DEPLOYMENT_STOP_ON_REQUEST"
+   ],
+   "outdated_instances_strategy": [
+    "IGNORE",
+    "UPDATE"
+   ],
+   "type": [
+    "KEY_AND_VALUE",
+    "KEY_ONLY",
+    "VALUE_ONLY"
+   ]
+  },
+  "aws_codegurureviewer_repository_association": {
+   "encryption_option": [
+    "AWS_OWNED_CMK",
+    "CUSTOMER_MANAGED_CMK"
+   ],
+   "repository": [
+    "bitbucket",
+    "codecommit",
+    "github_enterprise_server",
+    "s3_bucket"
+   ]
+  },
+  "aws_codepipeline": {
+   "pipeline_type": [
+    "V1",
+    "V2"
+   ],
+   "result": [
+    "FAIL",
+    "RETRY",
+    "ROLLBACK",
+    "SKIP"
+   ],
+   "retry_mode": [
+    "ALL_ACTIONS",
+    "FAILED_ACTIONS"
+   ]
+  },
+  "aws_codepipeline_custom_action_type": {
+   "category": [
+    "Approval",
+    "Build",
+    "Deploy",
+    "Invoke",
+    "Source",
+    "Test"
+   ],
+   "type": [
+    "Boolean",
+    "Number",
+    "String"
+   ]
+  },
+  "aws_codepipeline_webhook": {
+   "authentication": [
+    "GITHUB_HMAC",
+    "IP",
+    "UNAUTHENTICATED"
+   ]
+  },
+  "aws_codestarconnections_connection": {
+   "connection_status": [
+    "AVAILABLE",
+    "ERROR",
+    "PENDING"
+   ],
+   "provider_type": [
+    "Bitbucket",
+    "GitHub",
+    "GitHubEnterpriseServer",
+    "GitLab",
+    "GitLabSelfManaged"
+   ]
+  },
+  "aws_codestarconnections_host": {
+   "status": [
+    "AVAILABLE",
+    "PENDING",
+    "VPC_CONFIG_DELETING",
+    "VPC_CONFIG_FAILED_INITIALIZATION",
+    "VPC_CONFIG_INITIALIZING"
+   ]
+  },
+  "aws_codestarnotifications_notification_rule": {
+   "detail_type": [
+    "BASIC",
+    "FULL"
+   ],
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "type": [
+    "AWSChatbotMicrosoftTeams",
+    "AWSChatbotSlack",
+    "SNS"
+   ]
+  },
+  "aws_cognito_identity_pool_roles_attachment": {
+   "roles": [
+    "authenticated",
+    "unauthenticated"
+   ]
+  },
+  "aws_cognito_log_delivery_configuration": {
+   "event_source": [
+    "userAuthEvents",
+    "userNotification"
+   ],
+   "log_level": [
+    "ERROR",
+    "INFO"
+   ]
+  },
+  "aws_cognito_managed_login_branding": {
+   "color_mode": [
+    "DARK",
+    "DYNAMIC",
+    "LIGHT"
+   ]
+  },
+  "aws_cognito_managed_user_pool_client": {
+   "feature": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_cognito_risk_configuration": {
+   "event_action": [
+    "BLOCK",
+    "MFA_IF_CONFIGURED",
+    "MFA_REQUIRED",
+    "NO_ACTION"
+   ],
+   "event_filter": [
+    "PASSWORD_CHANGE",
+    "SIGN_IN",
+    "SIGN_UP"
+   ]
+  },
+  "aws_cognito_user": {
+   "desired_delivery_mediums": [
+    "EMAIL",
+    "SMS"
+   ]
+  },
+  "aws_cognito_user_pool": {
+   "advanced_security_mode": [
+    "AUDIT",
+    "ENFORCED",
+    "OFF"
+   ],
+   "alias_attributes": [
+    "email",
+    "phone_number",
+    "preferred_username"
+   ],
+   "allowed_first_auth_factors": [
+    "EMAIL_OTP",
+    "PASSWORD",
+    "SMS_OTP",
+    "WEB_AUTHN"
+   ],
+   "attribute_data_type": [
+    "Boolean",
+    "DateTime",
+    "Number",
+    "String"
+   ],
+   "attributes_require_verification_before_update": [
+    "email",
+    "phone_number"
+   ],
+   "auto_verified_attributes": [
+    "email",
+    "phone_number"
+   ],
+   "custom_auth_mode": [
+    "AUDIT",
+    "ENFORCED"
+   ],
+   "default_email_option": [
+    "CONFIRM_WITH_CODE",
+    "CONFIRM_WITH_LINK"
+   ],
+   "deletion_protection": [
+    "ACTIVE",
+    "INACTIVE"
+   ],
+   "user_pool_tier": [
+    "ESSENTIALS",
+    "LITE",
+    "PLUS"
+   ]
+  },
+  "aws_cognito_user_pool_client": {
+   "explicit_auth_flows": [
+    "ADMIN_NO_SRP_AUTH",
+    "ALLOW_ADMIN_USER_PASSWORD_AUTH",
+    "ALLOW_CUSTOM_AUTH",
+    "ALLOW_REFRESH_TOKEN_AUTH",
+    "ALLOW_USER_AUTH",
+    "ALLOW_USER_PASSWORD_AUTH",
+    "ALLOW_USER_SRP_AUTH",
+    "CUSTOM_AUTH_FLOW_ONLY",
+    "USER_PASSWORD_AUTH"
+   ],
+   "feature": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_comprehend_document_classifier": {
+   "data_format": [
+    "AUGMENTED_MANIFEST",
+    "COMPREHEND_CSV"
+   ],
+   "document_type": [
+    "PLAIN_TEXT_DOCUMENT",
+    "SEMI_STRUCTURED_DOCUMENT"
+   ],
+   "language_code": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "pt"
+   ],
+   "mode": [
+    "MULTI_CLASS",
+    "MULTI_LABEL"
+   ],
+   "split": [
+    "TEST",
+    "TRAIN"
+   ]
+  },
+  "aws_comprehend_entity_recognizer": {
+   "data_format": [
+    "AUGMENTED_MANIFEST",
+    "COMPREHEND_CSV"
+   ],
+   "document_type": [
+    "PLAIN_TEXT_DOCUMENT",
+    "SEMI_STRUCTURED_DOCUMENT"
+   ],
+   "input_format": [
+    "ONE_DOC_PER_FILE",
+    "ONE_DOC_PER_LINE"
+   ],
+   "language_code": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "pt"
+   ],
+   "split": [
+    "TEST",
+    "TRAIN"
+   ]
+  },
+  "aws_computeoptimizer_enrollment_status": {
+   "status": [
+    "Active",
+    "Inactive"
+   ]
+  },
+  "aws_computeoptimizer_recommendation_preferences": {
+   "enhanced_infrastructure_metrics": [
+    "Active",
+    "Inactive"
+   ],
+   "headroom": [
+    "PERCENT_0",
+    "PERCENT_10",
+    "PERCENT_20",
+    "PERCENT_30"
+   ],
+   "inferred_workload_types": [
+    "Active",
+    "Inactive"
+   ],
+   "look_back_period": [
+    "DAYS_14",
+    "DAYS_32",
+    "DAYS_93"
+   ],
+   "metric_name": [
+    "CpuUtilization",
+    "MemoryUtilization"
+   ],
+   "resource_type": [
+    "AuroraDBClusterStorage",
+    "AutoScalingGroup",
+    "Ec2Instance",
+    "RdsDBInstance"
+   ],
+   "savings_estimation_mode": [
+    "AfterDiscounts",
+    "BeforeDiscounts"
+   ],
+   "source": [
+    "Datadog",
+    "Dynatrace",
+    "Instana",
+    "NewRelic"
+   ],
+   "threshold": [
+    "P90",
+    "P95",
+    "P99_5"
+   ]
+  },
+  "aws_config_config_rule": {
+   "owner": [
+    "AWS",
+    "CUSTOM_LAMBDA",
+    "CUSTOM_POLICY"
+   ]
+  },
+  "aws_config_organization_custom_policy_rule": {
+   "maximum_execution_frequency": [
+    "One_Hour",
+    "Six_Hours",
+    "Three_Hours",
+    "Twelve_Hours",
+    "TwentyFour_Hours"
+   ],
+   "trigger_types": [
+    "ConfigurationItemChangeNotification",
+    "OversizedConfigurationItemChangeNotification"
+   ]
+  },
+  "aws_config_organization_custom_rule": {
+   "maximum_execution_frequency": [
+    "One_Hour",
+    "Six_Hours",
+    "Three_Hours",
+    "Twelve_Hours",
+    "TwentyFour_Hours"
+   ],
+   "trigger_types": [
+    "ConfigurationItemChangeNotification",
+    "OversizedConfigurationItemChangeNotification",
+    "ScheduledNotification"
+   ]
+  },
+  "aws_config_organization_managed_rule": {
+   "maximum_execution_frequency": [
+    "One_Hour",
+    "Six_Hours",
+    "Three_Hours",
+    "Twelve_Hours",
+    "TwentyFour_Hours"
+   ]
+  },
+  "aws_connect_contact_flow": {
+   "type": [
+    "AGENT_HOLD",
+    "AGENT_TRANSFER",
+    "AGENT_WHISPER",
+    "CONTACT_FLOW",
+    "CUSTOMER_HOLD",
+    "CUSTOMER_QUEUE",
+    "CUSTOMER_WHISPER",
+    "OUTBOUND_WHISPER",
+    "QUEUE_TRANSFER"
+   ]
+  },
+  "aws_connect_instance": {
+   "identity_management_type": [
+    "CONNECT_MANAGED",
+    "EXISTING_DIRECTORY",
+    "SAML"
+   ]
+  },
+  "aws_connect_instance_storage_config": {
+   "resource_type": [
+    "AGENT_EVENTS",
+    "ATTACHMENTS",
+    "CALL_RECORDINGS",
+    "CHAT_TRANSCRIPTS",
+    "CONTACT_EVALUATIONS",
+    "CONTACT_TRACE_RECORDS",
+    "EMAIL_MESSAGES",
+    "MEDIA_STREAMS",
+    "REAL_TIME_CONTACT_ANALYSIS_CHAT_SEGMENTS",
+    "REAL_TIME_CONTACT_ANALYSIS_SEGMENTS",
+    "REAL_TIME_CONTACT_ANALYSIS_VOICE_SEGMENTS",
+    "SCHEDULED_REPORTS",
+    "SCREEN_RECORDINGS"
+   ],
+   "storage_type": [
+    "KINESIS_FIREHOSE",
+    "KINESIS_STREAM",
+    "KINESIS_VIDEO_STREAM",
+    "S3"
+   ]
+  },
+  "aws_connect_phone_number": {
+   "type": [
+    "DID",
+    "TOLL_FREE"
+   ]
+  },
+  "aws_connect_queue": {
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_connect_quick_connect": {
+   "quick_connect_type": [
+    "PHONE_NUMBER",
+    "QUEUE",
+    "USER"
+   ]
+  },
+  "aws_connect_routing_profile": {
+   "behavior_type": [
+    "ROUTE_ANY_CHANNEL",
+    "ROUTE_CURRENT_CHANNEL_ONLY"
+   ],
+   "channel": [
+    "CHAT",
+    "EMAIL",
+    "TASK",
+    "VOICE"
+   ]
+  },
+  "aws_connect_user": {
+   "phone_type": [
+    "DESK_PHONE",
+    "SOFT_PHONE"
+   ]
+  },
+  "aws_connect_vocabulary": {
+   "language_code": [
+    "ar-AE",
+    "de-CH",
+    "de-DE",
+    "en-AB",
+    "en-AU",
+    "en-GB",
+    "en-IE",
+    "en-IN",
+    "en-US",
+    "en-WL",
+    "es-ES",
+    "es-US",
+    "fr-CA",
+    "fr-FR",
+    "hi-IN",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "pt-BR",
+    "pt-PT",
+    "zh-CN"
+   ],
+   "state": [
+    "ACTIVE",
+    "CREATION_FAILED",
+    "CREATION_IN_PROGRESS",
+    "DELETE_IN_PROGRESS"
+   ]
+  },
+  "aws_continuum_integration": {
+   "target_type": [
+    "GROUP",
+    "PROJECT"
+   ]
+  },
+  "aws_costoptimizationhub_preferences": {
+   "member_account_discount_visibility": [
+    "All",
+    "None"
+   ],
+   "savings_estimation_mode": [
+    "AfterDiscounts",
+    "BeforeDiscounts"
+   ]
+  },
+  "aws_cur_report_definition": {
+   "additional_artifacts": [
+    "ATHENA",
+    "QUICKSIGHT",
+    "REDSHIFT"
+   ],
+   "additional_schema_elements": [
+    "MANUAL_DISCOUNT_COMPATIBILITY",
+    "RESOURCES",
+    "SPLIT_COST_ALLOCATION_DATA"
+   ],
+   "compression": [
+    "GZIP",
+    "Parquet",
+    "ZIP"
+   ],
+   "format": [
+    "Parquet",
+    "textORcsv"
+   ],
+   "report_versioning": [
+    "CREATE_NEW_REPORT",
+    "OVERWRITE_REPORT"
+   ],
+   "time_unit": [
+    "DAILY",
+    "HOURLY",
+    "MONTHLY"
+   ]
+  },
+  "aws_customerprofiles_domain": {
+   "attribute_matching_model": [
+    "MANY_TO_MANY",
+    "ONE_TO_ONE"
+   ],
+   "conflict_resolving_model": [
+    "RECENCY",
+    "SOURCE"
+   ]
+  },
+  "aws_dataexchange_data_set": {
+   "asset_type": [
+    "API_GATEWAY_API",
+    "LAKE_FORMATION_DATA_PERMISSION",
+    "REDSHIFT_DATA_SHARE",
+    "S3_DATA_ACCESS",
+    "S3_SNAPSHOT"
+   ]
+  },
+  "aws_dataexchange_event_action": {
+   "type": [
+    "aws:kms",
+    "aws:s3"
+   ]
+  },
+  "aws_datasync_location_azure_blob": {
+   "access_tier": [
+    "ARCHIVE",
+    "COOL",
+    "HOT"
+   ]
+  },
+  "aws_datasync_location_efs": {
+   "in_transit_encryption": [
+    "NONE",
+    "TLS1_2"
+   ]
+  },
+  "aws_datasync_location_fsx_openzfs_file_system": {
+   "version": [
+    "AUTOMATIC",
+    "NFS3",
+    "NFS4_0",
+    "NFS4_1",
+    "NFS4_2"
+   ]
+  },
+  "aws_datasync_location_hdfs": {
+   "authentication_type": [
+    "KERBEROS",
+    "SIMPLE"
+   ],
+   "data_transfer_protection": [
+    "AUTHENTICATION",
+    "DISABLED",
+    "INTEGRITY",
+    "PRIVACY"
+   ],
+   "rpc_protection": [
+    "AUTHENTICATION",
+    "DISABLED",
+    "INTEGRITY",
+    "PRIVACY"
+   ]
+  },
+  "aws_datasync_location_nfs": {
+   "version": [
+    "AUTOMATIC",
+    "NFS3",
+    "NFS4_0",
+    "NFS4_1",
+    "NFS4_2"
+   ]
+  },
+  "aws_datasync_location_object_storage": {
+   "server_protocol": [
+    "HTTP",
+    "HTTPS"
+   ]
+  },
+  "aws_datasync_location_smb": {
+   "version": [
+    "AUTOMATIC",
+    "SMB1",
+    "SMB2",
+    "SMB2_0",
+    "SMB3"
+   ]
+  },
+  "aws_datasync_task": {
+   "atime": [
+    "BEST_EFFORT",
+    "NONE"
+   ],
+   "deleted_override": [
+    "ERRORS_ONLY",
+    "SUCCESSES_AND_ERRORS"
+   ],
+   "gid": [
+    "BOTH",
+    "INT_VALUE",
+    "NAME",
+    "NONE"
+   ],
+   "object_tags": [
+    "NONE",
+    "PRESERVE"
+   ],
+   "output_type": [
+    "STANDARD",
+    "SUMMARY_ONLY"
+   ],
+   "overwrite_mode": [
+    "ALWAYS",
+    "NEVER"
+   ],
+   "posix_permissions": [
+    "NONE",
+    "PRESERVE"
+   ],
+   "preserve_deleted_files": [
+    "PRESERVE",
+    "REMOVE"
+   ],
+   "preserve_devices": [
+    "NONE",
+    "PRESERVE"
+   ],
+   "report_level": [
+    "ERRORS_ONLY",
+    "SUCCESSES_AND_ERRORS"
+   ],
+   "s3_object_versioning": [
+    "INCLUDE",
+    "NONE"
+   ],
+   "security_descriptor_copy_flags": [
+    "NONE",
+    "OWNER_DACL",
+    "OWNER_DACL_SACL"
+   ],
+   "skipped_override": [
+    "ERRORS_ONLY",
+    "SUCCESSES_AND_ERRORS"
+   ],
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "task_queueing": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "transfer_mode": [
+    "ALL",
+    "CHANGED"
+   ],
+   "transferred_override": [
+    "ERRORS_ONLY",
+    "SUCCESSES_AND_ERRORS"
+   ],
+   "uid": [
+    "BOTH",
+    "INT_VALUE",
+    "NAME",
+    "NONE"
+   ],
+   "verified_override": [
+    "ERRORS_ONLY",
+    "SUCCESSES_AND_ERRORS"
+   ],
+   "verify_mode": [
+    "NONE",
+    "ONLY_FILES_TRANSFERRED",
+    "POINT_IN_TIME_CONSISTENT"
+   ]
+  },
+  "aws_datazone_domain": {
+   "domain_version": [
+    "V1",
+    "V2"
+   ]
+  },
+  "aws_datazone_policy_grant": {
+   "project_designation": [
+    "CONTRIBUTOR",
+    "OWNER",
+    "PROJECT_CATALOG_STEWARD"
+   ]
+  },
+  "aws_dax_cluster": {
+   "cluster_endpoint_encryption_type": [
+    "NONE",
+    "TLS"
+   ]
+  },
+  "aws_db_event_subscription": {
+   "source_type": [
+    "blue-green-deployment",
+    "custom-engine-version",
+    "db-cluster",
+    "db-cluster-snapshot",
+    "db-instance",
+    "db-parameter-group",
+    "db-proxy",
+    "db-security-group",
+    "db-shard-group",
+    "db-snapshot",
+    "zero-etl"
+   ]
+  },
+  "aws_db_instance": {
+   "database_insights_mode": [
+    "advanced",
+    "standard"
+   ],
+   "engine_lifecycle_support": [
+    "open-source-rds-extended-support",
+    "open-source-rds-extended-support-disabled"
+   ],
+   "network_type": [
+    "DUAL",
+    "IPV4"
+   ],
+   "replica_mode": [
+    "mounted",
+    "open-read-only"
+   ],
+   "secret_status": [
+    "active",
+    "creating",
+    "impaired",
+    "rotating"
+   ]
+  },
+  "aws_db_proxy": {
+   "client_password_auth_type": [
+    "MYSQL_CACHING_SHA2_PASSWORD",
+    "MYSQL_NATIVE_PASSWORD",
+    "POSTGRES_MD5",
+    "POSTGRES_SCRAM_SHA_256",
+    "SQL_SERVER_AUTHENTICATION"
+   ],
+   "default_auth_scheme": [
+    "IAM_AUTH",
+    "NONE"
+   ],
+   "endpoint_network_type": [
+    "DUAL",
+    "IPV4",
+    "IPV6"
+   ],
+   "engine_family": [
+    "MYSQL",
+    "POSTGRESQL",
+    "SQLSERVER"
+   ],
+   "iam_auth": [
+    "DISABLED",
+    "REQUIRED"
+   ],
+   "target_connection_network_type": [
+    "IPV4",
+    "IPV6"
+   ]
+  },
+  "aws_db_proxy_endpoint": {
+   "target_role": [
+    "READ_ONLY",
+    "READ_WRITE"
+   ]
+  },
+  "aws_devicefarm_device_pool": {
+   "attribute": [
+    "APPIUM_VERSION",
+    "ARN",
+    "AVAILABILITY",
+    "FLEET_TYPE",
+    "FORM_FACTOR",
+    "INSTANCE_ARN",
+    "INSTANCE_LABELS",
+    "MANUFACTURER",
+    "MODEL",
+    "OS_VERSION",
+    "PLATFORM",
+    "REMOTE_ACCESS_ENABLED",
+    "REMOTE_DEBUG_ENABLED"
+   ],
+   "operator": [
+    "CONTAINS",
+    "EQUALS",
+    "GREATER_THAN",
+    "GREATER_THAN_OR_EQUALS",
+    "IN",
+    "LESS_THAN",
+    "LESS_THAN_OR_EQUALS",
+    "NOT_IN"
+   ]
+  },
+  "aws_devicefarm_network_profile": {
+   "type": [
+    "CURATED",
+    "PRIVATE"
+   ]
+  },
+  "aws_devopsguru_event_sources_config": {
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_devopsguru_notification_channel": {
+   "message_types": [
+    "CLOSED_INSIGHT",
+    "NEW_ASSOCIATION",
+    "NEW_INSIGHT",
+    "NEW_RECOMMENDATION",
+    "SEVERITY_UPGRADED"
+   ],
+   "severities": [
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ]
+  },
+  "aws_devopsguru_resource_collection": {
+   "type": [
+    "AWS_CLOUD_FORMATION",
+    "AWS_SERVICE",
+    "AWS_TAGS"
+   ]
+  },
+  "aws_devopsguru_service_integration": {
+   "opt_in_status": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "type": [
+    "AWS_OWNED_KMS_KEY",
+    "CUSTOMER_MANAGED_KEY"
+   ]
+  },
+  "aws_directory_service_radius_settings": {
+   "authentication_protocol": [
+    "CHAP",
+    "MS-CHAPv1",
+    "MS-CHAPv2",
+    "PAP"
+   ]
+  },
+  "aws_directory_service_shared_directory": {
+   "method": [
+    "HANDSHAKE",
+    "ORGANIZATIONS"
+   ]
+  },
+  "aws_directory_service_trust": {
+   "selective_auth": [
+    "Disabled",
+    "Enabled"
+   ],
+   "trust_state": [
+    "Created",
+    "Deleted",
+    "Failed",
+    "UpdateFailed",
+    "Updated",
+    "Verified",
+    "VerifyFailed"
+   ],
+   "trust_type": [
+    "External",
+    "Forest"
+   ]
+  },
+  "aws_directoryservicedata_group": {
+   "group_scope": [
+    "BuiltinLocal",
+    "DomainLocal",
+    "Global",
+    "Universal"
+   ],
+   "group_type": [
+    "Distribution",
+    "Security"
+   ]
+  },
+  "aws_dlm_lifecycle_policy": {
+   "default_policy": [
+    "INSTANCE",
+    "VOLUME"
+   ],
+   "location": [
+    "CLOUD",
+    "OUTPOST_LOCAL"
+   ],
+   "resource_locations": [
+    "CLOUD",
+    "LOCAL_ZONE",
+    "OUTPOST"
+   ],
+   "resource_type": [
+    "INSTANCE",
+    "VOLUME"
+   ],
+   "resource_types": [
+    "INSTANCE",
+    "VOLUME"
+   ],
+   "stages": [
+    "POST",
+    "PRE"
+   ],
+   "unshare_interval_unit": [
+    "DAYS",
+    "MONTHS",
+    "WEEKS",
+    "YEARS"
+   ]
+  },
+  "aws_dms_data_provider": {
+   "auth_mechanism": [
+    "default",
+    "mongodb_cr",
+    "scram_sha_1"
+   ],
+   "auth_type": [
+    "no",
+    "password"
+   ],
+   "engine": [
+    "aurora",
+    "aurora-postgresql",
+    "db2",
+    "db2-zos",
+    "docdb",
+    "mariadb",
+    "mongodb",
+    "mysql",
+    "oracle",
+    "postgres",
+    "redshift",
+    "sqlserver",
+    "sybase"
+   ],
+   "ssl_mode": [
+    "none",
+    "require",
+    "verify-ca",
+    "verify-full"
+   ]
+  },
+  "aws_dms_endpoint": {
+   "char_length_semantics": [
+    "byte",
+    "char",
+    "default"
+   ],
+   "encryption_mode": [
+    "SSE_KMS",
+    "SSE_S3"
+   ],
+   "endpoint_type": [
+    "source",
+    "target"
+   ],
+   "engine_name": [
+    "aurora",
+    "aurora-postgresql",
+    "aurora-postgresql-serverless",
+    "aurora-serverless",
+    "azure-sql-managed-instance",
+    "azuredb",
+    "babelfish",
+    "db2",
+    "db2-zos",
+    "docdb",
+    "dynamodb",
+    "elasticsearch",
+    "kafka",
+    "kinesis",
+    "mariadb",
+    "mongodb",
+    "mysql",
+    "neptune",
+    "opensearch",
+    "oracle",
+    "postgres",
+    "redshift",
+    "redshift-serverless",
+    "sqlserver",
+    "sybase"
+   ],
+   "map_long_varchar_as": [
+    "clob",
+    "nclob",
+    "wstring"
+   ],
+   "nesting_level": [
+    "none",
+    "one"
+   ],
+   "plugin_name": [
+    "pglogical",
+    "test-decoding"
+   ],
+   "ssl_mode": [
+    "none",
+    "require",
+    "verify-ca",
+    "verify-full"
+   ],
+   "target_db_type": [
+    "multiple-databases",
+    "specific-database"
+   ]
+  },
+  "aws_dms_event_subscription": {
+   "source_type": [
+    "replication-instance",
+    "replication-task"
+   ]
+  },
+  "aws_dms_instance_profile": {
+   "network_type": [
+    "DUAL",
+    "IPV4",
+    "IPV6"
+   ]
+  },
+  "aws_dms_replication_instance": {
+   "network_type": [
+    "DUAL",
+    "IPV4"
+   ]
+  },
+  "aws_dms_s3_endpoint": {
+   "data_format": [
+    "csv",
+    "parquet"
+   ],
+   "encryption_mode": [
+    "SSE_KMS",
+    "SSE_S3"
+   ],
+   "endpoint_type": [
+    "source",
+    "target"
+   ],
+   "parquet_version": [
+    "parquet-1-0",
+    "parquet-2-0"
+   ],
+   "ssl_mode": [
+    "none",
+    "require",
+    "verify-ca",
+    "verify-full"
+   ]
+  },
+  "aws_docdb_cluster": {
+   "restore_type": [
+    "copy-on-write",
+    "full-copy"
+   ],
+   "storage_type": [
+    "iopt1",
+    "standard"
+   ]
+  },
+  "aws_docdb_cluster_parameter_group": {
+   "apply_method": [
+    "immediate",
+    "pending-reboot"
+   ]
+  },
+  "aws_docdb_event_subscription": {
+   "source_type": [
+    "db-cluster",
+    "db-instance",
+    "db-parameter-group",
+    "db-security-group"
+   ]
+  },
+  "aws_docdbelastic_cluster": {
+   "auth_type": [
+    "PLAIN_TEXT",
+    "SECRET_ARN"
+   ]
+  },
+  "aws_drs_replication_configuration_template": {
+   "data_plane_routing": [
+    "PRIVATE_IP",
+    "PUBLIC_IP"
+   ],
+   "default_large_staging_disk_type": [
+    "AUTO",
+    "GP2",
+    "GP3",
+    "ST1"
+   ],
+   "ebs_encryption": [
+    "CUSTOM",
+    "DEFAULT"
+   ],
+   "units": [
+    "DAY",
+    "HOUR",
+    "MINUTE"
+   ]
+  },
+  "aws_dsql_stream": {
+   "status": [
+    "ACTIVE",
+    "CREATING",
+    "DELETED",
+    "DELETING",
+    "FAILED",
+    "IMPAIRED"
+   ]
+  },
+  "aws_dx_connection": {
+   "encryption_mode": [
+    "must_encrypt",
+    "no_encrypt",
+    "should_encrypt"
+   ]
+  },
+  "aws_dynamodb_global_secondary_index": {
+   "attribute_type": [
+    "B",
+    "N",
+    "S"
+   ],
+   "key_type": [
+    "HASH",
+    "RANGE"
+   ],
+   "projection_type": [
+    "ALL",
+    "INCLUDE",
+    "KEYS_ONLY"
+   ]
+  },
+  "aws_dynamodb_kinesis_streaming_destination": {
+   "approximate_creation_date_time_precision": [
+    "MICROSECOND",
+    "MILLISECOND"
+   ]
+  },
+  "aws_dynamodb_table": {
+   "billing_mode": [
+    "PAY_PER_REQUEST",
+    "PROVISIONED"
+   ],
+   "input_compression_type": [
+    "GZIP",
+    "NONE",
+    "ZSTD"
+   ],
+   "input_format": [
+    "CSV",
+    "DYNAMODB_JSON",
+    "ION"
+   ],
+   "key_type": [
+    "HASH",
+    "RANGE"
+   ],
+   "stream_view_type": [
+    "KEYS_ONLY",
+    "NEW_AND_OLD_IMAGES",
+    "NEW_IMAGE",
+    "OLD_IMAGE"
+   ],
+   "table_class": [
+    "STANDARD",
+    "STANDARD_INFREQUENT_ACCESS"
+   ],
+   "type": [
+    "B",
+    "N",
+    "S"
+   ]
+  },
+  "aws_dynamodb_table_export": {
+   "export_format": [
+    "DYNAMODB_JSON",
+    "ION"
+   ],
+   "export_status": [
+    "COMPLETED",
+    "FAILED",
+    "IN_PROGRESS"
+   ],
+   "export_type": [
+    "FULL_EXPORT",
+    "INCREMENTAL_EXPORT"
+   ],
+   "s3_sse_algorithm": [
+    "AES256",
+    "KMS"
+   ]
+  },
+  "aws_dynamodb_table_replica": {
+   "table_class_override": [
+    "STANDARD",
+    "STANDARD_INFREQUENT_ACCESS"
+   ]
+  },
+  "aws_ebs_fast_snapshot_restore": {
+   "state": [
+    "disabled",
+    "disabling",
+    "enabled",
+    "enabling",
+    "optimizing"
+   ]
+  },
+  "aws_ebs_snapshot": {
+   "storage_tier": [
+    "archive",
+    "standard"
+   ]
+  },
+  "aws_ebs_snapshot_block_public_access": {
+   "state": [
+    "block-all-sharing",
+    "block-new-sharing",
+    "unblocked"
+   ]
+  },
+  "aws_ebs_snapshot_copy": {
+   "storage_tier": [
+    "archive",
+    "standard"
+   ]
+  },
+  "aws_ebs_snapshot_import": {
+   "format": [
+    "VHD",
+    "VMDK"
+   ],
+   "storage_tier": [
+    "archive",
+    "standard"
+   ],
+   "url": [
+    "https://..",
+    "s3://.."
+   ]
+  },
+  "aws_ebs_volume_copy": {
+   "volume_type": [
+    "gp2",
+    "gp3",
+    "io1",
+    "io2",
+    "sc1",
+    "st1",
+    "standard"
+   ]
+  },
+  "aws_ec2_allowed_images_settings": {
+   "image_providers": [
+    "amazon",
+    "aws-backup-vault",
+    "aws-marketplace",
+    "none"
+   ],
+   "state": [
+    "audit-mode",
+    "enabled"
+   ]
+  },
+  "aws_ec2_availability_zone_group": {
+   "opt_in_status": [
+    "not-opted-in",
+    "opted-in"
+   ]
+  },
+  "aws_ec2_capacity_block_reservation": {
+   "tenancy": [
+    "dedicated",
+    "default"
+   ]
+  },
+  "aws_ec2_capacity_reservation": {
+   "end_date_type": [
+    "limited",
+    "unlimited"
+   ],
+   "instance_match_criteria": [
+    "open",
+    "targeted"
+   ],
+   "tenancy": [
+    "dedicated",
+    "default"
+   ]
+  },
+  "aws_ec2_client_vpn_endpoint": {
+   "endpoint_ip_address_type": [
+    "dual-stack",
+    "ipv4",
+    "ipv6"
+   ],
+   "traffic_ip_address_type": [
+    "dual-stack",
+    "ipv4",
+    "ipv6"
+   ]
+  },
+  "aws_ec2_default_credit_specification": {
+   "cpu_credits": [
+    "standard",
+    "unlimited"
+   ],
+   "instance_family": [
+    "t2",
+    "t3",
+    "t3a",
+    "t4g",
+    "t8i",
+    "t9g"
+   ]
+  },
+  "aws_ec2_fleet": {
+   "allocation_strategy": [
+    "capacity-optimized",
+    "capacity-optimized-prioritized",
+    "diversified",
+    "lowestPrice",
+    "price-capacity-optimized",
+    "prioritized"
+   ],
+   "default_target_capacity_type": [
+    "on-demand",
+    "spot"
+   ],
+   "excess_capacity_termination_policy": [
+    "no-termination",
+    "termination"
+   ],
+   "instance_generations": [
+    "current",
+    "previous"
+   ],
+   "instance_interruption_behavior": [
+    "hibernate",
+    "stop",
+    "terminate"
+   ],
+   "local_storage_types": [
+    "hdd",
+    "ssd"
+   ],
+   "type": [
+    "instant",
+    "maintain",
+    "request"
+   ]
+  },
+  "aws_ec2_host": {
+   "auto_placement": [
+    "off",
+    "on"
+   ],
+   "host_recovery": [
+    "off",
+    "on"
+   ]
+  },
+  "aws_ec2_image_block_public_access": {
+   "state": [
+    "block-new-sharing",
+    "unblocked"
+   ]
+  },
+  "aws_ec2_instance_connect_endpoint": {
+   "ip_address_type": [
+    "dualstack",
+    "ipv4",
+    "ipv6"
+   ]
+  },
+  "aws_ec2_instance_state": {
+   "state": [
+    "running",
+    "stopped"
+   ]
+  },
+  "aws_ec2_local_gateway_route_table": {
+   "mode": [
+    "coip",
+    "direct-vpc-routing"
+   ]
+  },
+  "aws_ec2_network_insights_access_scope": {
+   "protocols": [
+    "tcp",
+    "udp"
+   ]
+  },
+  "aws_ec2_network_insights_path": {
+   "protocol": [
+    "tcp",
+    "udp"
+   ]
+  },
+  "aws_ec2_subnet_cidr_reservation": {
+   "reservation_type": [
+    "explicit",
+    "prefix"
+   ]
+  },
+  "aws_ec2_traffic_mirror_filter_rule": {
+   "rule_action": [
+    "accept",
+    "reject"
+   ],
+   "traffic_direction": [
+    "egress",
+    "ingress"
+   ]
+  },
+  "aws_ec2_transit_gateway": {
+   "auto_accept_shared_attachments": [
+    "disable",
+    "enable"
+   ],
+   "default_route_table_association": [
+    "disable",
+    "enable"
+   ],
+   "default_route_table_propagation": [
+    "disable",
+    "enable"
+   ],
+   "dns_support": [
+    "disable",
+    "enable"
+   ],
+   "encryption_support": [
+    "disable",
+    "enable"
+   ],
+   "multicast_support": [
+    "disable",
+    "enable"
+   ],
+   "security_group_referencing_support": [
+    "disable",
+    "enable"
+   ],
+   "vpn_ecmp_support": [
+    "disable",
+    "enable"
+   ]
+  },
+  "aws_ec2_transit_gateway_metering_policy_entry": {
+   "destination_transit_gateway_attachment_type": [
+    "client-vpn",
+    "connect",
+    "direct-connect-gateway",
+    "network-function",
+    "peering",
+    "tgw-peering",
+    "vpc",
+    "vpn",
+    "vpn-concentrator"
+   ],
+   "metered_account": [
+    "destination-attachment-owner",
+    "source-attachment-owner",
+    "transit-gateway-owner"
+   ],
+   "source_transit_gateway_attachment_type": [
+    "client-vpn",
+    "connect",
+    "direct-connect-gateway",
+    "network-function",
+    "peering",
+    "tgw-peering",
+    "vpc",
+    "vpn",
+    "vpn-concentrator"
+   ]
+  },
+  "aws_ec2_transit_gateway_multicast_domain": {
+   "auto_accept_shared_associations": [
+    "disable",
+    "enable"
+   ],
+   "igmpv2_support": [
+    "disable",
+    "enable"
+   ],
+   "static_sources_support": [
+    "disable",
+    "enable"
+   ]
+  },
+  "aws_ec2_transit_gateway_vpc_attachment": {
+   "appliance_mode_support": [
+    "disable",
+    "enable"
+   ],
+   "dns_support": [
+    "disable",
+    "enable"
+   ],
+   "ipv6_support": [
+    "disable",
+    "enable"
+   ],
+   "security_group_referencing_support": [
+    "disable",
+    "enable"
+   ]
+  },
+  "aws_ec2_transit_gateway_vpc_attachment_accepter": {
+   "appliance_mode_support": [
+    "disable",
+    "enable"
+   ],
+   "dns_support": [
+    "disable",
+    "enable"
+   ],
+   "ipv6_support": [
+    "disable",
+    "enable"
+   ],
+   "security_group_referencing_support": [
+    "disable",
+    "enable"
+   ]
+  },
+  "aws_ecr_account_setting": {
+   "name": [
+    "BASIC_SCAN_TYPE_VERSION",
+    "BLOB_MOUNTING",
+    "REGISTRY_POLICY_SCOPE"
+   ]
+  },
+  "aws_ecr_registry_scanning_configuration": {
+   "scan_type": [
+    "BASIC",
+    "ENHANCED"
+   ]
+  },
+  "aws_ecr_repository": {
+   "encryption_type": [
+    "AES256",
+    "KMS",
+    "KMS_DSSE"
+   ],
+   "image_tag_mutability": [
+    "IMMUTABLE",
+    "IMMUTABLE_WITH_EXCLUSION",
+    "MUTABLE",
+    "MUTABLE_WITH_EXCLUSION"
+   ]
+  },
+  "aws_ecr_repository_creation_template": {
+   "encryption_type": [
+    "AES256",
+    "KMS",
+    "KMS_DSSE"
+   ],
+   "image_tag_mutability": [
+    "IMMUTABLE",
+    "IMMUTABLE_WITH_EXCLUSION",
+    "MUTABLE",
+    "MUTABLE_WITH_EXCLUSION"
+   ]
+  },
+  "aws_ecs_capacity_provider": {
+   "accelerator_manufacturers": [
+    "amazon-web-services",
+    "amd",
+    "habana",
+    "nvidia",
+    "xilinx"
+   ],
+   "accelerator_names": [
+    "a100",
+    "a10g",
+    "h100",
+    "inferentia",
+    "k520",
+    "k80",
+    "m60",
+    "radeon-pro-v520",
+    "t4",
+    "t4g",
+    "v100",
+    "vu9p"
+   ],
+   "accelerator_types": [
+    "fpga",
+    "gpu",
+    "inference"
+   ],
+   "actions_status": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "bare_metal": [
+    "excluded",
+    "included",
+    "required"
+   ],
+   "burstable_performance": [
+    "excluded",
+    "included",
+    "required"
+   ],
+   "capacity_option_type": [
+    "ON_DEMAND",
+    "RESERVED",
+    "SPOT"
+   ],
+   "cpu_manufacturers": [
+    "amazon-web-services",
+    "amd",
+    "intel"
+   ],
+   "instance_generations": [
+    "current",
+    "previous"
+   ],
+   "local_storage": [
+    "excluded",
+    "included",
+    "required"
+   ],
+   "local_storage_types": [
+    "hdd",
+    "ssd"
+   ],
+   "managed_draining": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "managed_termination_protection": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "monitoring": [
+    "BASIC",
+    "DETAILED"
+   ],
+   "propagate_tags": [
+    "CAPACITY_PROVIDER",
+    "NONE"
+   ],
+   "reservation_preference": [
+    "RESERVATIONS_EXCLUDED",
+    "RESERVATIONS_FIRST",
+    "RESERVATIONS_ONLY"
+   ],
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_ecs_cluster": {
+   "logging": [
+    "DEFAULT",
+    "NONE",
+    "OVERRIDE"
+   ],
+   "value": [
+    "disabled",
+    "enabled",
+    "enhanced"
+   ]
+  },
+  "aws_ecs_cluster_capacity_providers": {
+   "capacity_providers": [
+    "FARGATE",
+    "FARGATE_SPOT"
+   ]
+  },
+  "aws_ecs_daemon": {
+   "propagate_tags": [
+    "DAEMON",
+    "NONE"
+   ],
+   "status": [
+    "ACTIVE",
+    "DELETE_IN_PROGRESS"
+   ]
+  },
+  "aws_ecs_daemon_task_definition": {
+   "condition": [
+    "COMPLETE",
+    "HEALTHY",
+    "START",
+    "SUCCESS"
+   ],
+   "log_driver": [
+    "awsfirelens",
+    "awslogs",
+    "fluentd",
+    "gelf",
+    "journald",
+    "json-file",
+    "splunk",
+    "syslog"
+   ],
+   "permissions": [
+    "mknod",
+    "read",
+    "write"
+   ]
+  },
+  "aws_ecs_express_gateway_service": {
+   "auto_scaling_metric": [
+    "AVERAGE_CPU",
+    "AVERAGE_MEMORY",
+    "REQUEST_COUNT_PER_TARGET"
+   ],
+   "cpu_architecture": [
+    "ARM64",
+    "X86_64"
+   ]
+  },
+  "aws_ecs_service": {
+   "action": [
+    "CONTINUE",
+    "ROLLBACK"
+   ],
+   "availability_zone_rebalancing": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "field": [
+    "host",
+    "instanceId"
+   ],
+   "file_system_type": [
+    "ext3",
+    "ext4",
+    "xfs"
+   ],
+   "format": [
+    "JSON",
+    "TEXT"
+   ],
+   "include_query_parameters": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "launch_type": [
+    "EC2",
+    "EXTERNAL",
+    "FARGATE"
+   ],
+   "lifecycle_stages": [
+    "POST_PRODUCTION_TRAFFIC_SHIFT",
+    "POST_SCALE_UP",
+    "POST_TEST_TRAFFIC_SHIFT",
+    "PRE_PRODUCTION_TRAFFIC_SHIFT",
+    "PRE_SCALE_UP",
+    "PRODUCTION_TRAFFIC_SHIFT",
+    "RECONCILE_SERVICE",
+    "TEST_TRAFFIC_SHIFT"
+   ],
+   "scheduling_strategy": [
+    "DAEMON",
+    "REPLICA"
+   ],
+   "strategy": [
+    "BLUE_GREEN",
+    "CANARY",
+    "LINEAR",
+    "ROLLING"
+   ],
+   "target_type": [
+    "AWS_LAMBDA",
+    "PAUSE"
+   ]
+  },
+  "aws_ecs_task_definition": {
+   "cpu_architecture": [
+    "ARM64",
+    "X86_64"
+   ],
+   "iam": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "ipc_mode": [
+    "host",
+    "none",
+    "task"
+   ],
+   "network_mode": [
+    "awsvpc",
+    "bridge",
+    "host",
+    "none"
+   ],
+   "pid_mode": [
+    "host",
+    "task"
+   ],
+   "requires_compatibilities": [
+    "EC2",
+    "EXTERNAL",
+    "FARGATE",
+    "MANAGED_INSTANCES"
+   ],
+   "scope": [
+    "shared",
+    "task"
+   ],
+   "transit_encryption": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_ecs_task_set": {
+   "launch_type": [
+    "EC2",
+    "EXTERNAL",
+    "FARGATE"
+   ]
+  },
+  "aws_efs_backup_policy": {
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_efs_file_system": {
+   "performance_mode": [
+    "generalPurpose",
+    "maxIO"
+   ],
+   "replication_overwrite": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "throughput_mode": [
+    "bursting",
+    "elastic",
+    "provisioned"
+   ],
+   "transition_to_archive": [
+    "AFTER_14_DAYS",
+    "AFTER_180_DAYS",
+    "AFTER_1_DAY",
+    "AFTER_270_DAYS",
+    "AFTER_30_DAYS",
+    "AFTER_365_DAYS",
+    "AFTER_60_DAYS",
+    "AFTER_7_DAYS",
+    "AFTER_90_DAYS"
+   ],
+   "transition_to_ia": [
+    "AFTER_14_DAYS",
+    "AFTER_180_DAYS",
+    "AFTER_1_DAY",
+    "AFTER_270_DAYS",
+    "AFTER_30_DAYS",
+    "AFTER_365_DAYS",
+    "AFTER_60_DAYS",
+    "AFTER_7_DAYS",
+    "AFTER_90_DAYS"
+   ]
+  },
+  "aws_efs_mount_target": {
+   "ip_address_type": [
+    "DUAL_STACK",
+    "IPV4_ONLY",
+    "IPV6_ONLY"
+   ]
+  },
+  "aws_eks_access_policy_association": {
+   "type": [
+    "cluster",
+    "namespace"
+   ]
+  },
+  "aws_eks_addon": {
+   "resolve_conflicts_on_create": [
+    "NONE",
+    "OVERWRITE"
+   ],
+   "resolve_conflicts_on_update": [
+    "NONE",
+    "OVERWRITE",
+    "PRESERVE"
+   ]
+  },
+  "aws_eks_capability": {
+   "role": [
+    "ADMIN",
+    "EDITOR",
+    "VIEWER"
+   ],
+   "type": [
+    "ACK",
+    "ARGOCD",
+    "KRO",
+    "SSO_GROUP",
+    "SSO_USER"
+   ]
+  },
+  "aws_eks_cluster": {
+   "authentication_mode": [
+    "API",
+    "API_AND_CONFIG_MAP",
+    "CONFIG_MAP"
+   ],
+   "control_plane_egress_mode": [
+    "AWS_MANAGED",
+    "CUSTOMER_ROUTED"
+   ],
+   "ip_family": [
+    "ipv4",
+    "ipv6"
+   ],
+   "node_pools": [
+    "general-purpose",
+    "system"
+   ],
+   "spread_level": [
+    "host",
+    "rack"
+   ],
+   "status": [
+    "ACTIVE",
+    "CREATING",
+    "DELETING",
+    "FAILED"
+   ],
+   "support_type": [
+    "EXTENDED",
+    "STANDARD"
+   ],
+   "tier": [
+    "standard",
+    "tier-2xl",
+    "tier-4xl",
+    "tier-8xl",
+    "tier-xl"
+   ],
+   "type": [
+    "LeastAllocated",
+    "MostAllocated"
+   ]
+  },
+  "aws_eks_node_group": {
+   "capacity_type": [
+    "ON_DEMAND",
+    "SPOT"
+   ],
+   "effect": [
+    "NO_EXECUTE",
+    "NO_SCHEDULE",
+    "PREFER_NO_SCHEDULE"
+   ],
+   "pool_state": [
+    "HIBERNATED",
+    "RUNNING",
+    "STOPPED"
+   ],
+   "update_strategy": [
+    "DEFAULT",
+    "MINIMAL"
+   ]
+  },
+  "aws_elasticache_cluster": {
+   "az_mode": [
+    "cross-az",
+    "single-az"
+   ],
+   "engine": [
+    "memcached",
+    "redis"
+   ],
+   "ip_discovery": [
+    "ipv4",
+    "ipv6"
+   ],
+   "log_format": [
+    "json",
+    "text"
+   ],
+   "log_type": [
+    "engine-log",
+    "slow-log"
+   ],
+   "network_type": [
+    "dual_stack",
+    "ipv4",
+    "ipv6"
+   ],
+   "outpost_mode": [
+    "cross-outpost",
+    "single-outpost"
+   ]
+  },
+  "aws_elasticache_replication_group": {
+   "auth_token_update_strategy": [
+    "DELETE",
+    "ROTATE",
+    "SET"
+   ],
+   "cluster_mode": [
+    "compatible",
+    "disabled",
+    "enabled"
+   ],
+   "durability": [
+    "async",
+    "default",
+    "disabled",
+    "sync"
+   ],
+   "ip_discovery": [
+    "ipv4",
+    "ipv6"
+   ],
+   "log_format": [
+    "json",
+    "text"
+   ],
+   "log_type": [
+    "engine-log",
+    "slow-log"
+   ],
+   "network_type": [
+    "dual_stack",
+    "ipv4",
+    "ipv6"
+   ],
+   "transit_encryption_mode": [
+    "preferred",
+    "required"
+   ]
+  },
+  "aws_elasticache_serverless_cache": {
+   "connection_type": [
+    "public",
+    "valkey",
+    "vpc"
+   ],
+   "engine": [
+    "memcached",
+    "redis",
+    "valkey"
+   ],
+   "network_type": [
+    "dual_stack",
+    "ipv4",
+    "ipv6"
+   ]
+  },
+  "aws_elasticache_user": {
+   "type": [
+    "iam",
+    "no-password-required",
+    "password"
+   ]
+  },
+  "aws_elasticsearch_domain": {
+   "desired_state": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "log_type": [
+    "AUDIT_LOGS",
+    "ES_APPLICATION_LOGS",
+    "INDEX_SLOW_LOGS",
+    "SEARCH_SLOW_LOGS"
+   ],
+   "rollback_on_disable": [
+    "DEFAULT_ROLLBACK",
+    "NO_ROLLBACK"
+   ],
+   "tls_security_policy": [
+    "Policy-Min-TLS-1-0-2019-07",
+    "Policy-Min-TLS-1-2-2019-07",
+    "Policy-Min-TLS-1-2-PFS-2023-10"
+   ],
+   "warm_type": [
+    "ultrawarm1.large.elasticsearch",
+    "ultrawarm1.medium.elasticsearch",
+    "ultrawarm1.xlarge.elasticsearch"
+   ]
+  },
+  "aws_elastictranscoder_pipeline": {
+   "access": [
+    "FullControl",
+    "Read",
+    "ReadAcp",
+    "WriteAcp"
+   ],
+   "grantee_type": [
+    "Canonical",
+    "Email",
+    "Group"
+   ]
+  },
+  "aws_elastictranscoder_preset": {
+   "ChromaSubsampling": [
+    "yuv420p",
+    "yuv422p"
+   ],
+   "ColorSpaceConversion": [
+    "Auto",
+    "Bt601toBt709",
+    "Bt709toBt601",
+    "None"
+   ],
+   "codec": [
+    "AAC",
+    "H.264",
+    "flac",
+    "gif",
+    "mp2",
+    "mp3",
+    "mpeg2",
+    "pcm",
+    "vorbis",
+    "vp8",
+    "vp9"
+   ],
+   "container": [
+    "flac",
+    "flv",
+    "fmp4",
+    "gif",
+    "mp3",
+    "mp4",
+    "mpg",
+    "mxf",
+    "oga",
+    "ogg",
+    "ts",
+    "webm"
+   ],
+   "sizing_policy": [
+    "Fill",
+    "Fit",
+    "Keep",
+    "ShrinkToFill",
+    "ShrinkToFit",
+    "Stretch"
+   ],
+   "target": [
+    "Content",
+    "Frame"
+   ],
+   "vertical_align": [
+    "Bottom",
+    "Center",
+    "Top"
+   ]
+  },
+  "aws_elb": {
+   "desync_mitigation_mode": [
+    "defensive",
+    "monitor",
+    "strictest"
+   ]
+  },
+  "aws_emr_cluster": {
+   "action_on_failure": [
+    "CANCEL_AND_WAIT",
+    "CONTINUE",
+    "TERMINATE_CLUSTER",
+    "TERMINATE_JOB_FLOW"
+   ],
+   "instance_role": [
+    "CORE",
+    "MASTER",
+    "TASK"
+   ],
+   "placement_strategy": [
+    "CLUSTER",
+    "NONE",
+    "PARTITION",
+    "SPREAD"
+   ],
+   "timeout_action": [
+    "SWITCH_TO_ON_DEMAND",
+    "TERMINATE_CLUSTER"
+   ],
+   "type": [
+    "gp2",
+    "gp3",
+    "io1",
+    "io2",
+    "sc1",
+    "st1",
+    "standard"
+   ]
+  },
+  "aws_emr_instance_fleet": {
+   "timeout_action": [
+    "SWITCH_TO_ON_DEMAND",
+    "TERMINATE_CLUSTER"
+   ],
+   "type": [
+    "gp2",
+    "io1",
+    "st1",
+    "standard"
+   ]
+  },
+  "aws_emr_managed_scaling_policy": {
+   "scaling_strategy": [
+    "ADVANCED",
+    "DEFAULT"
+   ],
+   "unit_type": [
+    "InstanceFleetUnits",
+    "Instances",
+    "VCPU"
+   ]
+  },
+  "aws_emr_studio": {
+   "auth_mode": [
+    "IAM",
+    "SSO"
+   ]
+  },
+  "aws_emrserverless_application": {
+   "architecture": [
+    "ARM64",
+    "X86_64"
+   ],
+   "initial_capacity_type": [
+    "Driver",
+    "Executor"
+   ],
+   "values": [
+    "HIVE_LOG",
+    "STDERR",
+    "STDOUT",
+    "SYSTEM_LOGS",
+    "TEZ_AM"
+   ]
+  },
+  "aws_evidently_feature": {
+   "status": [
+    "AVAILABLE",
+    "UPDATING"
+   ],
+   "value_type": [
+    "BOOLEAN",
+    "DOUBLE",
+    "LONG",
+    "STRING"
+   ]
+  },
+  "aws_evidently_launch": {
+   "status": [
+    "CANCELLED",
+    "COMPLETED",
+    "CREATED",
+    "RUNNING",
+    "UPDATING"
+   ]
+  },
+  "aws_evidently_project": {
+   "status": [
+    "AVAILABLE",
+    "UPDATING"
+   ]
+  },
+  "aws_finspace_kx_cluster": {
+   "az_mode": [
+    "MULTI",
+    "SINGLE"
+   ],
+   "node_type": [
+    "kx.s.16xlarge",
+    "kx.s.2xlarge",
+    "kx.s.32xlarge",
+    "kx.s.4xlarge",
+    "kx.s.8xlarge",
+    "kx.s.large",
+    "kx.s.xlarge"
+   ]
+  },
+  "aws_finspace_kx_dataview": {
+   "az_mode": [
+    "MULTI",
+    "SINGLE"
+   ]
+  },
+  "aws_fis_experiment_template": {
+   "source": [
+    "aws:cloudwatch:alarm",
+    "none"
+   ]
+  },
+  "aws_fis_safety_lever_state": {
+   "status": [
+    "disengaged",
+    "engaged"
+   ]
+  },
+  "aws_flow_log": {
+   "file_format": [
+    "parquet",
+    "plain-text"
+   ],
+   "log_destination_type": [
+    "cloud-watch-logs",
+    "kinesis-data-firehose",
+    "s3"
+   ],
+   "resource_type": [
+    "auto-scaling-group",
+    "instance",
+    "network-interface"
+   ],
+   "traffic_type": [
+    "ACCEPT",
+    "ALL",
+    "REJECT"
+   ]
+  },
+  "aws_fms_policy": {
+   "firewall_deployment_model": [
+    "CENTRALIZED",
+    "DISTRIBUTED"
+   ],
+   "resource_tag_logical_operator": [
+    "AND",
+    "OR"
+   ],
+   "rule_action": [
+    "allow",
+    "deny"
+   ]
+  },
+  "aws_fms_resource_set": {
+   "resource_set_status": [
+    "ACTIVE",
+    "OUT_OF_ADMIN_SCOPE"
+   ]
+  },
+  "aws_fsx_data_repository_association": {
+   "events": [
+    "CHANGED",
+    "DELETED",
+    "NEW"
+   ]
+  },
+  "aws_fsx_lustre_file_system": {
+   "data_compression_type": [
+    "LZ4",
+    "NONE"
+   ],
+   "deployment_type": [
+    "PERSISTENT_1",
+    "PERSISTENT_2",
+    "SCRATCH_1",
+    "SCRATCH_2"
+   ],
+   "drive_cache_type": [
+    "NONE",
+    "READ"
+   ],
+   "level": [
+    "DISABLED",
+    "ERROR_ONLY",
+    "WARN_ERROR",
+    "WARN_ONLY"
+   ],
+   "mode": [
+    "AUTOMATIC",
+    "USER_PROVISIONED"
+   ],
+   "sizing_mode": [
+    "NO_CACHE",
+    "PROPORTIONAL_TO_THROUGHPUT_CAPACITY",
+    "USER_PROVISIONED"
+   ],
+   "storage_type": [
+    "HDD",
+    "INTELLIGENT_TIERING",
+    "SSD"
+   ]
+  },
+  "aws_fsx_ontap_file_system": {
+   "ha_pairs": [
+    "MULTI_AZ_1",
+    "MULTI_AZ_2",
+    "MULTI_AZ_3",
+    "SINGLE_AZ_1"
+   ],
+   "mode": [
+    "AUTOMATIC",
+    "USER_PROVISIONED"
+   ],
+   "network_type": [
+    "DUAL",
+    "IPV4"
+   ]
+  },
+  "aws_fsx_ontap_storage_virtual_machine": {
+   "root_volume_security_style": [
+    "MIXED",
+    "NTFS",
+    "UNIX"
+   ]
+  },
+  "aws_fsx_ontap_volume": {
+   "flexcache_endpoint_type": [
+    "CACHE",
+    "NONE",
+    "ORIGIN"
+   ],
+   "ontap_volume_type": [
+    "DP",
+    "RW"
+   ],
+   "privileged_delete": [
+    "DISABLED",
+    "ENABLED",
+    "PERMANENTLY_DISABLED"
+   ],
+   "security_style": [
+    "MIXED",
+    "NTFS",
+    "UNIX"
+   ],
+   "snaplock_type": [
+    "COMPLIANCE",
+    "ENTERPRISE"
+   ],
+   "type": [
+    "DAYS",
+    "HOURS",
+    "INFINITE",
+    "MINUTES",
+    "MONTHS",
+    "NONE",
+    "SECONDS",
+    "UNSPECIFIED",
+    "YEARS"
+   ],
+   "volume_style": [
+    "FLEXGROUP",
+    "FLEXVOL"
+   ]
+  },
+  "aws_fsx_openzfs_file_system": {
+   "data_compression_type": [
+    "LZ4",
+    "NONE",
+    "ZSTD"
+   ],
+   "mode": [
+    "AUTOMATIC",
+    "USER_PROVISIONED"
+   ],
+   "network_type": [
+    "DUAL",
+    "IPV4"
+   ],
+   "sizing_mode": [
+    "NO_CACHE",
+    "PROPORTIONAL_TO_THROUGHPUT_CAPACITY",
+    "USER_PROVISIONED"
+   ],
+   "storage_type": [
+    "INTELLIGENT_TIERING",
+    "SSD"
+   ],
+   "type": [
+    "GROUP",
+    "USER"
+   ]
+  },
+  "aws_fsx_openzfs_volume": {
+   "copy_strategy": [
+    "CLONE",
+    "FULL_COPY",
+    "INCREMENTAL_COPY"
+   ],
+   "data_compression_type": [
+    "LZ4",
+    "NONE",
+    "ZSTD"
+   ],
+   "type": [
+    "GROUP",
+    "USER"
+   ]
+  },
+  "aws_fsx_windows_file_system": {
+   "deployment_type": [
+    "MULTI_AZ_1",
+    "SINGLE_AZ_1",
+    "SINGLE_AZ_2"
+   ],
+   "file_access_audit_log_level": [
+    "DISABLED",
+    "FAILURE_ONLY",
+    "SUCCESS_AND_FAILURE",
+    "SUCCESS_ONLY"
+   ],
+   "file_share_access_audit_log_level": [
+    "DISABLED",
+    "FAILURE_ONLY",
+    "SUCCESS_AND_FAILURE",
+    "SUCCESS_ONLY"
+   ],
+   "mode": [
+    "AUTOMATIC",
+    "USER_PROVISIONED"
+   ],
+   "network_type": [
+    "DUAL",
+    "IPV4"
+   ],
+   "storage_type": [
+    "HDD",
+    "SSD"
+   ]
+  },
+  "aws_gamelift_build": {
+   "operating_system": [
+    "AMAZON_LINUX",
+    "AMAZON_LINUX_2",
+    "AMAZON_LINUX_2023",
+    "WINDOWS_2012",
+    "WINDOWS_2016"
+   ]
+  },
+  "aws_gamelift_fleet": {
+   "certificate_type": [
+    "DISABLED",
+    "GENERATED"
+   ]
+  },
+  "aws_gamelift_game_server_group": {
+   "balancing_strategy": [
+    "ON_DEMAND_ONLY",
+    "SPOT_ONLY",
+    "SPOT_PREFERRED"
+   ],
+   "game_server_protection_policy": [
+    "FULL_PROTECTION",
+    "NO_PROTECTION"
+   ]
+  },
+  "aws_globalaccelerator_accelerator": {
+   "ip_address_type": [
+    "DUAL_STACK",
+    "IPV4"
+   ]
+  },
+  "aws_globalaccelerator_custom_routing_endpoint_group": {
+   "protocols": [
+    "TCP",
+    "UDP"
+   ]
+  },
+  "aws_globalaccelerator_listener": {
+   "client_affinity": [
+    "NONE",
+    "SOURCE_IP"
+   ],
+   "protocol": [
+    "TCP",
+    "UDP"
+   ]
+  },
+  "aws_glue_catalog": {
+   "allow_full_table_external_data_access": [
+    "False",
+    "True"
+   ],
+   "overwrite_child_resource_permissions_with_default": [
+    "Accept",
+    "Deny"
+   ],
+   "permissions": [
+    "ALL",
+    "ALTER",
+    "CREATE_DATABASE",
+    "CREATE_TABLE",
+    "DATA_LOCATION_ACCESS",
+    "DELETE",
+    "DROP",
+    "INSERT",
+    "SELECT"
+   ]
+  },
+  "aws_glue_catalog_table": {
+   "dialect": [
+    "ATHENA",
+    "REDSHIFT",
+    "SPARK"
+   ],
+   "direction": [
+    "asc",
+    "desc"
+   ],
+   "last_refresh_type": [
+    "FULL",
+    "INCREMENTAL"
+   ],
+   "null_order": [
+    "nulls-first",
+    "nulls-last"
+   ]
+  },
+  "aws_glue_catalog_table_optimizer": {
+   "strategy": [
+    "binpack",
+    "sort",
+    "z-order"
+   ],
+   "type": [
+    "compaction",
+    "orphan_file_deletion",
+    "retention"
+   ]
+  },
+  "aws_glue_classifier": {
+   "contains_header": [
+    "ABSENT",
+    "PRESENT",
+    "UNKNOWN"
+   ],
+   "custom_datatypes": [
+    "BINARY",
+    "BOOLEAN",
+    "DATE",
+    "DECIMAL",
+    "DOUBLE",
+    "FLOAT",
+    "INT",
+    "LONG",
+    "SHORT",
+    "STRING",
+    "TIMESTAMP"
+   ],
+   "serde": [
+    "LazySimpleSerDe",
+    "None",
+    "OpenCSVSerDe"
+   ]
+  },
+  "aws_glue_connection": {
+   "authentication_type": [
+    "BASIC",
+    "CUSTOM",
+    "IAM",
+    "OAUTH2"
+   ],
+   "oauth2_grant_type": [
+    "AUTHORIZATION_CODE",
+    "CLIENT_CREDENTIALS",
+    "JWT_BEARER"
+   ]
+  },
+  "aws_glue_crawler": {
+   "crawler_lineage_settings": [
+    "DISABLE",
+    "ENABLE"
+   ],
+   "delete_behavior": [
+    "DELETE_FROM_DATABASE",
+    "DEPRECATE_IN_DATABASE",
+    "LOG"
+   ],
+   "recrawl_behavior": [
+    "CRAWL_EVENT_MODE",
+    "CRAWL_EVERYTHING",
+    "CRAWL_NEW_FOLDERS_ONLY"
+   ],
+   "update_behavior": [
+    "LOG",
+    "UPDATE_IN_DATABASE"
+   ]
+  },
+  "aws_glue_data_catalog_encryption_settings": {
+   "catalog_encryption_mode": [
+    "DISABLED",
+    "SSE-KMS",
+    "SSE-KMS-WITH-SERVICE-ROLE"
+   ]
+  },
+  "aws_glue_job": {
+   "auth_strategy": [
+    "AWS_SECRETS_MANAGER",
+    "PERSONAL_ACCESS_TOKEN"
+   ],
+   "execution_class": [
+    "FLEX",
+    "STANDARD"
+   ],
+   "job_mode": [
+    "NOTEBOOK",
+    "SCRIPT",
+    "VISUAL"
+   ],
+   "provider": [
+    "AWS_CODE_COMMIT",
+    "BITBUCKET",
+    "GITHUB",
+    "GITLAB"
+   ],
+   "worker_type": [
+    "G.025X",
+    "G.12X",
+    "G.16X",
+    "G.1X",
+    "G.2X",
+    "G.4X",
+    "G.8X",
+    "R.1X",
+    "R.2X",
+    "R.4X",
+    "R.8X",
+    "Standard",
+    "Z.2X"
+   ]
+  },
+  "aws_glue_resource_policy": {
+   "enable_hybrid": [
+    "FALSE",
+    "TRUE"
+   ]
+  },
+  "aws_glue_schema": {
+   "data_format": [
+    "AVRO",
+    "JSON",
+    "PROTOBUF"
+   ]
+  },
+  "aws_glue_security_configuration": {
+   "cloudwatch_encryption_mode": [
+    "DISABLED",
+    "SSE-KMS"
+   ],
+   "job_bookmarks_encryption_mode": [
+    "CSE-KMS",
+    "DISABLED"
+   ],
+   "s3_encryption_mode": [
+    "DISABLED",
+    "SSE-KMS",
+    "SSE-S3"
+   ]
+  },
+  "aws_glue_trigger": {
+   "logical": [
+    "AND",
+    "ANY"
+   ],
+   "type": [
+    "CONDITIONAL",
+    "EVENT",
+    "ON_DEMAND",
+    "SCHEDULED"
+   ]
+  },
+  "aws_glue_user_defined_function": {
+   "owner_type": [
+    "GROUP",
+    "ROLE",
+    "USER"
+   ],
+   "resource_type": [
+    "ARCHIVE",
+    "FILE",
+    "JAR"
+   ]
+  },
+  "aws_grafana_license_association": {
+   "license_type": [
+    "ENTERPRISE",
+    "ENTERPRISE_FREE_TRIAL"
+   ]
+  },
+  "aws_grafana_workspace": {
+   "account_access_type": [
+    "CURRENT_ACCOUNT",
+    "ORGANIZATION"
+   ],
+   "authentication_providers": [
+    "AWS_SSO",
+    "SAML"
+   ],
+   "data_sources": [
+    "AMAZON_OPENSEARCH_SERVICE",
+    "ATHENA",
+    "CLOUDWATCH",
+    "PROMETHEUS",
+    "REDSHIFT",
+    "SITEWISE",
+    "TIMESTREAM",
+    "TWINMAKER",
+    "XRAY"
+   ]
+  },
+  "aws_grafana_workspace_api_key": {
+   "key_role": [
+    "ADMIN",
+    "EDITOR",
+    "VIEWER"
+   ]
+  },
+  "aws_guardduty_detector_feature": {
+   "name": [
+    "AI_ANALYST",
+    "AI_PROTECTION",
+    "EBS_MALWARE_PROTECTION",
+    "EC2_AGENT_MANAGEMENT",
+    "ECS_FARGATE_AGENT_MANAGEMENT",
+    "EKS_ADDON_MANAGEMENT",
+    "EKS_AUDIT_LOGS",
+    "EKS_RUNTIME_MONITORING",
+    "LAMBDA_NETWORK_LOGS",
+    "RDS_DATA_RISK",
+    "RDS_LOGIN_EVENTS",
+    "RUNTIME_MONITORING",
+    "S3_DATA_EVENTS"
+   ],
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_guardduty_filter": {
+   "action": [
+    "ARCHIVE",
+    "NOOP"
+   ]
+  },
+  "aws_guardduty_ipset": {
+   "format": [
+    "ALIEN_VAULT",
+    "FIRE_EYE",
+    "OTX_CSV",
+    "PROOF_POINT",
+    "STIX",
+    "TXT"
+   ]
+  },
+  "aws_guardduty_malware_protection_plan": {
+   "status": [
+    "ACTIVE",
+    "DISABLED",
+    "ENABLED",
+    "ERROR",
+    "WARNING"
+   ]
+  },
+  "aws_guardduty_member_detector_feature": {
+   "name": [
+    "EBS_MALWARE_PROTECTION",
+    "ECS_FARGATE_AGENT_MANAGEMENT",
+    "EKS_ADDON_MANAGEMENT",
+    "EKS_AUDIT_LOGS",
+    "EKS_RUNTIME_MONITORING",
+    "LAMBDA_NETWORK_LOGS",
+    "RDS_DATA_RISK",
+    "RDS_LOGIN_EVENTS",
+    "RUNTIME_MONITORING",
+    "S3_DATA_EVENTS"
+   ],
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_guardduty_organization_configuration": {
+   "auto_enable_organization_members": [
+    "ALL",
+    "NEW",
+    "NONE"
+   ]
+  },
+  "aws_guardduty_organization_configuration_feature": {
+   "auto_enable": [
+    "ALL",
+    "NEW",
+    "NONE"
+   ],
+   "name": [
+    "AI_PROTECTION",
+    "EBS_MALWARE_PROTECTION",
+    "EC2_AGENT_MANAGEMENT",
+    "ECS_FARGATE_AGENT_MANAGEMENT",
+    "EKS_ADDON_MANAGEMENT",
+    "EKS_AUDIT_LOGS",
+    "EKS_RUNTIME_MONITORING",
+    "LAMBDA_NETWORK_LOGS",
+    "RDS_DATA_RISK",
+    "RDS_LOGIN_EVENTS",
+    "RUNTIME_MONITORING",
+    "S3_DATA_EVENTS"
+   ]
+  },
+  "aws_guardduty_threatintelset": {
+   "format": [
+    "ALIEN_VAULT",
+    "FIRE_EYE",
+    "OTX_CSV",
+    "PROOF_POINT",
+    "STIX",
+    "TXT"
+   ]
+  },
+  "aws_iam_access_key": {
+   "status": [
+    "Active",
+    "Inactive"
+   ]
+  },
+  "aws_iam_organizations_features": {
+   "enabled_features": [
+    "RootCredentialsManagement",
+    "RootSessions"
+   ]
+  },
+  "aws_iam_security_token_service_preferences": {
+   "global_endpoint_token_version": [
+    "v1Token",
+    "v2Token"
+   ]
+  },
+  "aws_iam_service_specific_credential": {
+   "status": [
+    "Active",
+    "Expired",
+    "Inactive"
+   ]
+  },
+  "aws_imagebuilder_distribution_configuration": {
+   "data_type": [
+    "aws:ec2:image",
+    "text"
+   ]
+  },
+  "aws_imagebuilder_image": {
+   "on_failure": [
+    "ABORT",
+    "CONTINUE"
+   ]
+  },
+  "aws_imagebuilder_image_pipeline": {
+   "on_failure": [
+    "ABORT",
+    "CONTINUE"
+   ],
+   "pipeline_execution_start_condition": [
+    "EXPRESSION_MATCH_AND_DEPENDENCY_UPDATES_AVAILABLE",
+    "EXPRESSION_MATCH_ONLY"
+   ],
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_imagebuilder_infrastructure_configuration": {
+   "http_tokens": [
+    "optional",
+    "required"
+   ],
+   "tenancy": [
+    "dedicated",
+    "default",
+    "host"
+   ]
+  },
+  "aws_imagebuilder_lifecycle_policy": {
+   "resource_type": [
+    "AMI_IMAGE",
+    "CONTAINER_IMAGE"
+   ],
+   "type": [
+    "AGE",
+    "COUNT",
+    "DELETE",
+    "DEPRECATE",
+    "DISABLE"
+   ],
+   "unit": [
+    "DAYS",
+    "MONTHS",
+    "WEEKS",
+    "YEARS"
+   ]
+  },
+  "aws_imagebuilder_workflow": {
+   "type": [
+    "BUILD",
+    "TEST"
+   ]
+  },
+  "aws_inspector2_enabler": {
+   "resource_types": [
+    "CODE_REPOSITORY",
+    "EC2",
+    "ECR",
+    "LAMBDA",
+    "LAMBDA_CODE"
+   ]
+  },
+  "aws_inspector2_filter": {
+   "action": [
+    "NONE",
+    "SUPPRESS"
+   ]
+  },
+  "aws_inspector_assessment_template": {
+   "event": [
+    "ASSESSMENT_RUN_COMPLETED",
+    "ASSESSMENT_RUN_STARTED",
+    "ASSESSMENT_RUN_STATE_CHANGED",
+    "FINDING_REPORTED"
+   ]
+  },
+  "aws_instance": {
+   "cpu_credits": [
+    "standard",
+    "unlimited"
+   ],
+   "hostname_type": [
+    "ip-name",
+    "resource-name"
+   ],
+   "http_tokens": [
+    "optional",
+    "required"
+   ],
+   "instance_interruption_behavior": [
+    "hibernate",
+    "stop",
+    "terminate"
+   ],
+   "instance_state": [
+    "pending",
+    "running",
+    "shutting-down",
+    "stopped",
+    "stopping",
+    "terminated"
+   ],
+   "market_type": [
+    "capacity-block",
+    "interruptible-capacity-reservation",
+    "spot"
+   ],
+   "spot_instance_type": [
+    "one-time",
+    "persistent"
+   ],
+   "tenancy": [
+    "dedicated",
+    "default",
+    "host"
+   ],
+   "volume_type": [
+    "gp2",
+    "gp3",
+    "io1",
+    "io2",
+    "sc1",
+    "st1",
+    "standard"
+   ]
+  },
+  "aws_iot_authorizer": {
+   "status": [
+    "ACTIVE",
+    "INACTIVE"
+   ]
+  },
+  "aws_iot_ca_certificate": {
+   "certificate_mode": [
+    "DEFAULT",
+    "SNI_ONLY"
+   ]
+  },
+  "aws_iot_domain_configuration": {
+   "application_protocol": [
+    "DEFAULT",
+    "HTTPS",
+    "MQTT_WSS",
+    "SECURE_MQTT"
+   ],
+   "authentication_type": [
+    "AWS_SIGV4",
+    "AWS_X509",
+    "CUSTOM_AUTH",
+    "CUSTOM_AUTH_X509",
+    "DEFAULT"
+   ],
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_iot_indexing_configuration": {
+   "device_defender_indexing_mode": [
+    "OFF",
+    "VIOLATIONS"
+   ],
+   "named_shadow_indexing_mode": [
+    "OFF",
+    "ON"
+   ],
+   "thing_connectivity_indexing_mode": [
+    "OFF",
+    "STATUS"
+   ],
+   "thing_group_indexing_mode": [
+    "OFF",
+    "ON"
+   ],
+   "thing_indexing_mode": [
+    "OFF",
+    "REGISTRY",
+    "REGISTRY_AND_SHADOW"
+   ],
+   "type": [
+    "Boolean",
+    "Number",
+    "String"
+   ]
+  },
+  "aws_iot_logging_options": {
+   "default_log_level": [
+    "DEBUG",
+    "DISABLED",
+    "ERROR",
+    "INFO",
+    "WARN"
+   ]
+  },
+  "aws_iot_thing_principal_attachment": {
+   "thing_principal_type": [
+    "EXCLUSIVE_THING",
+    "NON_EXCLUSIVE_THING"
+   ]
+  },
+  "aws_iot_topic_rule": {
+   "hash_key_type": [
+    "NUMBER",
+    "STRING"
+   ],
+   "message_format": [
+    "JSON",
+    "RAW"
+   ],
+   "operation": [
+    "DELETE",
+    "INSERT",
+    "UPDATE"
+   ],
+   "range_key_type": [
+    "NUMBER",
+    "STRING"
+   ],
+   "unit": [
+    "MICROSECONDS",
+    "MILLISECONDS",
+    "NANOSECONDS",
+    "SECONDS"
+   ]
+  },
+  "aws_ivs_channel": {
+   "latency_mode": [
+    "LOW",
+    "NORMAL"
+   ],
+   "type": [
+    "ADVANCED_HD",
+    "ADVANCED_SD",
+    "BASIC",
+    "STANDARD"
+   ]
+  },
+  "aws_ivs_recording_configuration": {
+   "recording_mode": [
+    "DISABLED",
+    "INTERVAL"
+   ]
+  },
+  "aws_ivschat_room": {
+   "fallback_result": [
+    "ALLOW",
+    "DENY"
+   ]
+  },
+  "aws_kendra_data_source": {
+   "operator": [
+    "BeginsWith",
+    "Contains",
+    "Equals",
+    "Exists",
+    "GreaterThan",
+    "GreaterThanOrEquals",
+    "LessThan",
+    "LessThanOrEquals",
+    "NotContains",
+    "NotEquals",
+    "NotExists"
+   ],
+   "web_crawler_mode": [
+    "EVERYTHING",
+    "HOST_ONLY",
+    "SUBDOMAINS"
+   ]
+  },
+  "aws_kendra_faq": {
+   "file_format": [
+    "CSV",
+    "CSV_WITH_HEADER",
+    "JSON"
+   ]
+  },
+  "aws_kendra_index": {
+   "key_location": [
+    "SECRET_MANAGER",
+    "URL"
+   ],
+   "type": [
+    "DATE_VALUE",
+    "LONG_VALUE",
+    "STRING_LIST_VALUE",
+    "STRING_VALUE"
+   ],
+   "user_context_policy": [
+    "ATTRIBUTE_FILTER",
+    "USER_TOKEN"
+   ],
+   "user_group_resolution_mode": [
+    "AWS_SSO",
+    "NONE"
+   ]
+  },
+  "aws_keyspaces_keyspace": {
+   "replication_strategy": [
+    "MULTI_REGION",
+    "SINGLE_REGION"
+   ]
+  },
+  "aws_keyspaces_table": {
+   "order_by": [
+    "ASC",
+    "DESC"
+   ],
+   "throughput_mode": [
+    "PAY_PER_REQUEST",
+    "PROVISIONED"
+   ]
+  },
+  "aws_kinesis_account_settings": {
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_kinesis_analytics_application": {
+   "starting_position": [
+    "LAST_STOPPED_POINT",
+    "NOW",
+    "TRIM_HORIZON"
+   ]
+  },
+  "aws_kinesis_firehose_delivery_stream": {
+   "compression_format": [
+    "GZIP",
+    "HADOOP_SNAPPY",
+    "Snappy",
+    "ZIP"
+   ],
+   "connectivity": [
+    "PRIVATE",
+    "PUBLIC"
+   ],
+   "content_encoding": [
+    "GZIP",
+    "NONE"
+   ],
+   "default_document_id_format": [
+    "FIREHOSE_DEFAULT",
+    "NO_DOCUMENT_ID"
+   ],
+   "format_version": [
+    "V0_11",
+    "V0_12"
+   ],
+   "hec_endpoint_type": [
+    "Event",
+    "Raw"
+   ],
+   "index_rotation_period": [
+    "NoRotation",
+    "OneDay",
+    "OneHour",
+    "OneMonth",
+    "OneWeek"
+   ],
+   "key_type": [
+    "AWS_OWNED_CMK",
+    "CUSTOMER_MANAGED_CMK"
+   ],
+   "parameter_name": [
+    "BufferIntervalInSeconds",
+    "BufferSizeInMBs",
+    "CompressionFormat",
+    "DataMessageExtraction",
+    "Delimiter",
+    "JsonParsingEngine",
+    "LambdaArn",
+    "MetadataExtractionQuery",
+    "NumberOfRetries",
+    "RoleArn",
+    "SubRecordType"
+   ],
+   "type": [
+    "AppendDelimiterToRecord",
+    "CloudWatchLogProcessing",
+    "Decompression",
+    "Lambda",
+    "MetadataExtraction",
+    "RecordDeAggregation"
+   ],
+   "writer_version": [
+    "V1",
+    "V2"
+   ]
+  },
+  "aws_kinesis_stream": {
+   "stream_mode": [
+    "ON_DEMAND",
+    "PROVISIONED"
+   ]
+  },
+  "aws_kinesisanalyticsv2_application": {
+   "application_mode": [
+    "INTERACTIVE",
+    "STREAMING"
+   ],
+   "application_restore_type": [
+    "RESTORE_FROM_CUSTOM_SNAPSHOT",
+    "RESTORE_FROM_LATEST_SNAPSHOT",
+    "SKIP_RESTORE_FROM_SNAPSHOT"
+   ],
+   "code_content_type": [
+    "PLAINTEXT",
+    "ZIPFILE"
+   ],
+   "configuration_type": [
+    "CUSTOM",
+    "DEFAULT"
+   ],
+   "input_starting_position": [
+    "LAST_STOPPED_POINT",
+    "NOW",
+    "TRIM_HORIZON"
+   ],
+   "key_type": [
+    "AWS_OWNED_KEY",
+    "CUSTOMER_MANAGED_KEY"
+   ],
+   "log_level": [
+    "DEBUG",
+    "ERROR",
+    "INFO",
+    "WARN"
+   ],
+   "metrics_level": [
+    "APPLICATION",
+    "OPERATOR",
+    "PARALLELISM",
+    "TASK"
+   ],
+   "record_format_type": [
+    "CSV",
+    "JSON"
+   ],
+   "runtime_environment": [
+    "FLINK-1_11",
+    "FLINK-1_13",
+    "FLINK-1_15",
+    "FLINK-1_18",
+    "FLINK-1_19",
+    "FLINK-1_20",
+    "FLINK-1_6",
+    "FLINK-1_8",
+    "FLINK-2_2",
+    "FLINK-2_3",
+    "SQL-1_0"
+   ]
+  },
+  "aws_kms_custom_key_store": {
+   "custom_key_store_type": [
+    "AWS_CLOUDHSM",
+    "EXTERNAL_KEY_STORE"
+   ]
+  },
+  "aws_kms_external_key": {
+   "key_spec": [
+    "ECC_NIST_P256",
+    "ECC_NIST_P384",
+    "ECC_NIST_P521",
+    "ECC_SECG_P256K1",
+    "HMAC_224",
+    "HMAC_256",
+    "HMAC_384",
+    "HMAC_512",
+    "ML_DSA_44",
+    "ML_DSA_65",
+    "ML_DSA_87",
+    "RSA_2048",
+    "RSA_3072",
+    "RSA_4096",
+    "SM2",
+    "SYMMETRIC_DEFAULT"
+   ],
+   "key_usage": [
+    "ENCRYPT_DECRYPT",
+    "GENERATE_VERIFY_MAC",
+    "SIGN_VERIFY"
+   ]
+  },
+  "aws_kms_grant": {
+   "operations": [
+    "CreateGrant",
+    "Decrypt",
+    "DescribeKey",
+    "Encrypt",
+    "GenerateDataKey",
+    "GenerateDataKeyPair",
+    "GenerateDataKeyPairWithoutPlaintext",
+    "GenerateDataKeyWithoutPlaintext",
+    "GetPublicKey",
+    "ReEncryptFrom",
+    "ReEncryptTo",
+    "RetireGrant",
+    "Sign",
+    "Verify"
+   ]
+  },
+  "aws_kms_key": {
+   "customer_master_key_spec": [
+    "ECC_NIST_EDWARDS25519",
+    "ECC_NIST_P256",
+    "ECC_NIST_P384",
+    "ECC_NIST_P521",
+    "ECC_SECG_P256K1",
+    "HMAC_224",
+    "HMAC_256",
+    "HMAC_384",
+    "HMAC_512",
+    "ML_DSA_44",
+    "ML_DSA_65",
+    "ML_DSA_87",
+    "RSA_2048",
+    "RSA_3072",
+    "RSA_4096",
+    "SM2",
+    "SYMMETRIC_DEFAULT"
+   ],
+   "key_usage": [
+    "ENCRYPT_DECRYPT",
+    "GENERATE_VERIFY_MAC",
+    "KEY_AGREEMENT",
+    "SIGN_VERIFY"
+   ]
+  },
+  "aws_lakeformation_data_lake_settings": {
+   "permissions": [
+    "ALL",
+    "ALTER",
+    "CREATE_TABLE",
+    "DELETE",
+    "DESCRIBE",
+    "DROP",
+    "INSERT",
+    "SELECT"
+   ]
+  },
+  "aws_lakeformation_permissions": {
+   "permissions": [
+    "ALL",
+    "ALTER",
+    "ASSOCIATE",
+    "CREATE_DATABASE",
+    "CREATE_TABLE",
+    "DATA_LOCATION_ACCESS",
+    "DELETE",
+    "DESCRIBE",
+    "DROP",
+    "INSERT",
+    "SELECT"
+   ],
+   "resource_type": [
+    "DATABASE",
+    "TABLE"
+   ]
+  },
+  "aws_lambda_capacity_provider": {
+   "architectures": [
+    "arm64",
+    "x86_64"
+   ],
+   "scaling_mode": [
+    "Auto",
+    "Manual"
+   ]
+  },
+  "aws_lambda_code_signing_config": {
+   "untrusted_artifact_on_deployment": [
+    "Enforce",
+    "Warn"
+   ]
+  },
+  "aws_lambda_event_source_mapping": {
+   "attribute": [
+    "KEY",
+    "VALUE"
+   ],
+   "event_record_format": [
+    "JSON",
+    "SOURCE"
+   ],
+   "full_document": [
+    "Default",
+    "UpdateLookup"
+   ],
+   "metrics": [
+    "ErrorCount",
+    "EventCount",
+    "KafkaMetrics"
+   ],
+   "starting_position": [
+    "AT_TIMESTAMP",
+    "LATEST",
+    "TRIM_HORIZON"
+   ]
+  },
+  "aws_lambda_function": {
+   "application_log_level": [
+    "DEBUG",
+    "ERROR",
+    "FATAL",
+    "INFO",
+    "TRACE",
+    "WARN"
+   ],
+   "architectures": [
+    "arm64",
+    "x86_64"
+   ],
+   "log_format": [
+    "JSON",
+    "Text"
+   ],
+   "mode": [
+    "Active",
+    "PassThrough"
+   ],
+   "package_type": [
+    "Image",
+    "Zip"
+   ],
+   "system_log_level": [
+    "DEBUG",
+    "INFO",
+    "WARN"
+   ]
+  },
+  "aws_lambda_function_recursion_config": {
+   "recursive_loop": [
+    "Allow",
+    "Terminate"
+   ]
+  },
+  "aws_lambda_function_url": {
+   "authorization_type": [
+    "AWS_IAM",
+    "NONE"
+   ],
+   "invoke_mode": [
+    "BUFFERED",
+    "RESPONSE_STREAM"
+   ]
+  },
+  "aws_lambda_invocation": {
+   "lifecycle_scope": [
+    "CREATE_ONLY",
+    "CRUD"
+   ]
+  },
+  "aws_lambda_permission": {
+   "function_url_auth_type": [
+    "AWS_IAM",
+    "NONE"
+   ]
+  },
+  "aws_lambda_runtime_management_config": {
+   "update_runtime_on": [
+    "Auto",
+    "FunctionUpdate",
+    "Manual"
+   ]
+  },
+  "aws_lambdacore_network_connector": {
+   "network_protocol": [
+    "DualStack",
+    "IPv4"
+   ]
+  },
+  "aws_lambdamicrovms_image": {
+   "architecture": [
+    "arm64",
+    "x86_64"
+   ]
+  },
+  "aws_lambdaweb_function_endpoint": {
+   "auth_type": [
+    "ApplicationManaged",
+    "IamAuth"
+   ],
+   "endpoint_type": [
+    "HomeRegion",
+    "MultiRegion",
+    "PerRegion"
+   ]
+  },
+  "aws_launch_configuration": {
+   "placement_tenancy": [
+    "dedicated",
+    "default"
+   ]
+  },
+  "aws_launch_template": {
+   "accelerator_types": [
+    "fpga",
+    "gpu",
+    "inference"
+   ],
+   "bandwidth_weighting": [
+    "default",
+    "ebs-1",
+    "vpc-1"
+   ],
+   "hostname_type": [
+    "ip-name",
+    "resource-name"
+   ],
+   "volume_type": [
+    "gp2",
+    "gp3",
+    "io1",
+    "io2",
+    "sc1",
+    "st1",
+    "standard"
+   ]
+  },
+  "aws_lb": {
+   "desync_mitigation_mode": [
+    "defensive",
+    "monitor",
+    "strictest"
+   ],
+   "dns_record_client_routing_policy": [
+    "any_availability_zone",
+    "availability_zone_affinity",
+    "partial_availability_zone_affinity"
+   ],
+   "enable_prefix_for_ipv6_source_nat": [
+    "off",
+    "on"
+   ],
+   "enforce_security_group_inbound_rules_on_private_link_traffic": [
+    "off",
+    "on"
+   ],
+   "load_balancer_type": [
+    "application",
+    "gateway",
+    "network"
+   ],
+   "xff_header_processing_mode": [
+    "append",
+    "preserve",
+    "remove"
+   ]
+  },
+  "aws_lb_listener": {
+   "advertise_trust_store_ca_names": [
+    "off",
+    "on"
+   ],
+   "content_type": [
+    "application/javascript",
+    "application/json",
+    "text/css",
+    "text/html",
+    "text/plain"
+   ],
+   "format": [
+    "single-string",
+    "space-separated-values",
+    "string-array"
+   ],
+   "routing_http_response_access_control_allow_methods_header_value": [
+    "CONNECT",
+    "DELETE",
+    "GET",
+    "HEAD",
+    "OPTIONS",
+    "PATCH",
+    "POST",
+    "TRACE"
+   ]
+  },
+  "aws_lb_listener_rule": {
+   "content_type": [
+    "application/javascript",
+    "application/json",
+    "text/css",
+    "text/html",
+    "text/plain"
+   ],
+   "format": [
+    "single-string",
+    "space-separated-values",
+    "string-array"
+   ],
+   "ip_address_type": [
+    "ipv4",
+    "ipv6"
+   ]
+  },
+  "aws_lb_target_group": {
+   "ip_address_type": [
+    "ipv4",
+    "ipv6"
+   ],
+   "on_deregistration": [
+    "no_rebalance",
+    "rebalance"
+   ],
+   "on_unhealthy": [
+    "no_rebalance",
+    "rebalance"
+   ],
+   "type": [
+    "app_cookie",
+    "lb_cookie",
+    "source_ip",
+    "source_ip_dest_ip",
+    "source_ip_dest_ip_proto"
+   ]
+  },
+  "aws_lex_intent": {
+   "type": [
+    "CodeHook",
+    "ReturnIntent"
+   ]
+  },
+  "aws_lexv2models_bot": {
+   "type": [
+    "Bot",
+    "BotNetwork"
+   ]
+  },
+  "aws_lexv2models_bot_locale": {
+   "engine": [
+    "neural",
+    "standard"
+   ]
+  },
+  "aws_lexv2models_intent": {
+   "message_selection_strategy": [
+    "Ordered",
+    "Random"
+   ],
+   "trace_status": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "type": [
+    "CloseIntent",
+    "ConfirmIntent",
+    "ElicitIntent",
+    "ElicitSlot",
+    "EndConversation",
+    "EvaluateConditional",
+    "FulfillIntent",
+    "InvokeDialogCodeHook",
+    "StartIntent"
+   ]
+  },
+  "aws_lexv2models_slot": {
+   "message_selection_strategy": [
+    "Ordered",
+    "Random"
+   ],
+   "obfuscation_setting_type": [
+    "DefaultObfuscation",
+    "None"
+   ],
+   "slot_constraint": [
+    "Optional",
+    "Required"
+   ],
+   "slot_resolution_strategy": [
+    "Default",
+    "EnhancedFallback"
+   ]
+  },
+  "aws_lexv2models_slot_type": {
+   "resolution_strategy": [
+    "Concatenation",
+    "OriginalValue",
+    "TopResolution"
+   ]
+  },
+  "aws_licensemanager_license_configuration": {
+   "license_counting_type": [
+    "Core",
+    "Instance",
+    "Socket",
+    "vCPU"
+   ],
+   "license_rules": [
+    "EC2-DedicatedHost",
+    "EC2-DedicatedInstance",
+    "EC2-Default",
+    "allowedTenancy",
+    "maximumCores",
+    "maximumSockets",
+    "maximumVcpus",
+    "minimumCores",
+    "minimumSockets",
+    "minimumVcpus"
+   ]
+  },
+  "aws_lightsail_container_service": {
+   "power": [
+    "large",
+    "medium",
+    "micro",
+    "nano",
+    "small",
+    "xlarge"
+   ]
+  },
+  "aws_lightsail_container_service_deployment_version": {
+   "ports": [
+    "HTTP",
+    "HTTPS",
+    "TCP",
+    "UDP"
+   ]
+  },
+  "aws_lightsail_distribution": {
+   "behavior": [
+    "cache",
+    "dont-cache"
+   ],
+   "ip_address_type": [
+    "dualstack",
+    "ipv4"
+   ]
+  },
+  "aws_lightsail_domain_entry": {
+   "type": [
+    "A",
+    "AAAA",
+    "CNAME",
+    "MX",
+    "NS",
+    "SOA",
+    "SRV",
+    "TXT"
+   ]
+  },
+  "aws_lightsail_instance": {
+   "ip_address_type": [
+    "dualstack",
+    "ipv4",
+    "ipv6"
+   ],
+   "status": [
+    "Disabled",
+    "Enabled"
+   ]
+  },
+  "aws_lightsail_instance_public_ports": {
+   "protocol": [
+    "all",
+    "icmp",
+    "icmpv6",
+    "tcp",
+    "udp"
+   ]
+  },
+  "aws_lightsail_lb": {
+   "ip_address_type": [
+    "dualstack",
+    "ipv4"
+   ]
+  },
+  "aws_location_place_index": {
+   "intended_use": [
+    "SingleUse",
+    "Storage"
+   ]
+  },
+  "aws_location_tracker": {
+   "position_filtering": [
+    "AccuracyBased",
+    "DistanceBased",
+    "TimeBased"
+   ]
+  },
+  "aws_macie2_account": {
+   "finding_publishing_frequency": [
+    "FIFTEEN_MINUTES",
+    "ONE_HOUR",
+    "SIX_HOURS"
+   ],
+   "status": [
+    "ENABLED",
+    "PAUSED"
+   ]
+  },
+  "aws_macie2_classification_job": {
+   "job_status": [
+    "CANCELLED",
+    "RUNNING",
+    "USER_PAUSED"
+   ],
+   "job_type": [
+    "ONE_TIME",
+    "SCHEDULED"
+   ]
+  },
+  "aws_macie2_findings_filter": {
+   "action": [
+    "ARCHIVE",
+    "NOOP"
+   ]
+  },
+  "aws_macie2_member": {
+   "status": [
+    "ENABLED",
+    "PAUSED"
+   ]
+  },
+  "aws_mailmanager_archive": {
+   "retention_period": [
+    "EIGHTEEN_MONTHS",
+    "EIGHT_YEARS",
+    "FIVE_YEARS",
+    "FOUR_YEARS",
+    "NINE_MONTHS",
+    "NINE_YEARS",
+    "ONE_YEAR",
+    "PERMANENT",
+    "SEVEN_YEARS",
+    "SIX_MONTHS",
+    "SIX_YEARS",
+    "TEN_YEARS",
+    "THIRTY_MONTHS",
+    "THREE_MONTHS",
+    "THREE_YEARS",
+    "TWO_YEARS"
+   ]
+  },
+  "aws_mailmanager_ingress_point": {
+   "ip_type": [
+    "DUAL_STACK",
+    "IPV4"
+   ],
+   "status_to_update": [
+    "ACTIVE",
+    "CLOSED"
+   ],
+   "tls_policy": [
+    "FIPS",
+    "OPTIONAL",
+    "REQUIRED"
+   ],
+   "type": [
+    "AUTH",
+    "MTLS",
+    "OPEN"
+   ]
+  },
+  "aws_mailmanager_rule_set": {
+   "client_certificate_attribute": [
+    "CN",
+    "SAN_DIRECTORY_NAME",
+    "SAN_DNS_NAME",
+    "SAN_IP_ADDRESS",
+    "SAN_REGISTERED_ID",
+    "SAN_RFC822_NAME",
+    "SAN_UNIFORM_RESOURCE_IDENTIFIER",
+    "SERIAL_NUMBER"
+   ],
+   "operator": [
+    "CIDR_MATCHES",
+    "CONTAINS",
+    "ENDS_WITH",
+    "EQUALS",
+    "GREATER_THAN",
+    "GREATER_THAN_OR_EQUAL",
+    "IS_FALSE",
+    "IS_TRUE",
+    "LESS_THAN",
+    "LESS_THAN_OR_EQUAL",
+    "NOT_CIDR_MATCHES",
+    "NOT_EQUALS",
+    "STARTS_WITH"
+   ]
+  },
+  "aws_mailmanager_traffic_policy": {
+   "action": [
+    "ALLOW",
+    "DENY"
+   ],
+   "default_action": [
+    "ALLOW",
+    "DENY"
+   ]
+  },
+  "aws_media_convert_queue": {
+   "pricing_plan": [
+    "ON_DEMAND",
+    "RESERVED"
+   ],
+   "renewal_type": [
+    "AUTO_RENEW",
+    "EXPIRE"
+   ],
+   "status": [
+    "ACTIVE",
+    "PAUSED"
+   ]
+  },
+  "aws_medialive_channel": {
+   "channel_class": [
+    "SINGLE_PIPELINE",
+    "STANDARD"
+   ]
+  },
+  "aws_memorydb_cluster": {
+   "engine": [
+    "redis",
+    "valkey"
+   ],
+   "ip_discovery": [
+    "ipv4",
+    "ipv6"
+   ],
+   "network_type": [
+    "dual_stack",
+    "ipv4",
+    "ipv6"
+   ]
+  },
+  "aws_memorydb_multi_region_cluster": {
+   "engine": [
+    "redis",
+    "valkey"
+   ],
+   "update_strategy": [
+    "coordinated",
+    "uncoordinated"
+   ]
+  },
+  "aws_memorydb_user": {
+   "type": [
+    "iam",
+    "password"
+   ]
+  },
+  "aws_mq_broker": {
+   "data_replication_mode": [
+    "CRDR",
+    "NONE"
+   ],
+   "type": [
+    "RESOURCE",
+    "RESOURCE_SHARE"
+   ]
+  },
+  "aws_msk_channel": {
+   "value_converter": [
+    "BYTE_ARRAY",
+    "JSON",
+    "JSON_SCHEMA_GSR",
+    "STRING"
+   ]
+  },
+  "aws_msk_cluster": {
+   "client_broker": [
+    "PLAINTEXT",
+    "TLS",
+    "TLS_PLAINTEXT"
+   ],
+   "customer_action_status": [
+    "ACTION_RECOMMENDED",
+    "CRITICAL_ACTION_REQUIRED",
+    "NONE"
+   ],
+   "network_type": [
+    "DUAL",
+    "IPV4"
+   ],
+   "status": [
+    "ACTIVE",
+    "PAUSED"
+   ],
+   "storage_mode": [
+    "LOCAL",
+    "TIERED"
+   ],
+   "type": [
+    "DISABLED",
+    "SERVICE_PROVIDED_EIPS"
+   ]
+  },
+  "aws_msk_replicator": {
+   "consumer_group_offset_sync_mode": [
+    "ENHANCED",
+    "LEGACY"
+   ],
+   "mechanism": [
+    "SHA256",
+    "SHA512"
+   ]
+  },
+  "aws_mskconnect_connector": {
+   "authentication_type": [
+    "IAM",
+    "NONE"
+   ],
+   "encryption_type": [
+    "PLAINTEXT",
+    "TLS"
+   ]
+  },
+  "aws_mskconnect_custom_plugin": {
+   "content_type": [
+    "JAR",
+    "ZIP"
+   ]
+  },
+  "aws_mwaa_environment": {
+   "environment_class": [
+    "mw1.large",
+    "mw1.medium",
+    "mw1.micro",
+    "mw1.small"
+   ],
+   "log_level": [
+    "CRITICAL",
+    "DEBUG",
+    "ERROR",
+    "INFO",
+    "WARNING"
+   ],
+   "webserver_access_mode": [
+    "PRIVATE_ONLY",
+    "PUBLIC_AND_PRIVATE",
+    "PUBLIC_ONLY"
+   ],
+   "worker_replacement_strategy": [
+    "FORCED",
+    "GRACEFUL"
+   ]
+  },
+  "aws_nat_gateway": {
+   "availability_mode": [
+    "regional",
+    "zonal"
+   ],
+   "connectivity_type": [
+    "private",
+    "public"
+   ]
+  },
+  "aws_neptune_cluster": {
+   "network_type": [
+    "DUAL",
+    "IPV4"
+   ]
+  },
+  "aws_neptune_cluster_endpoint": {
+   "endpoint_type": [
+    "ANY",
+    "READER",
+    "WRITER"
+   ]
+  },
+  "aws_neptune_cluster_parameter_group": {
+   "apply_method": [
+    "immediate",
+    "pending-reboot"
+   ]
+  },
+  "aws_neptune_event_subscription": {
+   "source_type": [
+    "db-cluster",
+    "db-cluster-snapshot",
+    "db-instance",
+    "db-parameter-group",
+    "db-security-group",
+    "db-snapshot"
+   ]
+  },
+  "aws_neptune_parameter_group": {
+   "apply_method": [
+    "immediate",
+    "pending-reboot"
+   ]
+  },
+  "aws_network_acl_rule": {
+   "rule_action": [
+    "allow",
+    "deny"
+   ]
+  },
+  "aws_network_interface_permission": {
+   "permission": [
+    "EIP-ASSOCIATE",
+    "INSTANCE-ATTACH"
+   ]
+  },
+  "aws_networkfirewall_container_association": {
+   "type": [
+    "ECS",
+    "EKS"
+   ]
+  },
+  "aws_networkfirewall_firewall": {
+   "enabled_analysis_types": [
+    "HTTP_HOST",
+    "TLS_SNI"
+   ],
+   "ip_address_type": [
+    "DUALSTACK",
+    "IPV4"
+   ],
+   "type": [
+    "AWS_OWNED_KMS_KEY",
+    "CUSTOMER_KMS"
+   ]
+  },
+  "aws_networkfirewall_firewall_policy": {
+   "dns_expiry_exception_policy": [
+    "CONTINUE",
+    "DROP",
+    "REJECT"
+   ],
+   "rule_order": [
+    "DEFAULT_ACTION_ORDER",
+    "STRICT_ORDER"
+   ],
+   "stateless_default_actions": [
+    "aws:drop",
+    "aws:forward_to_sfe",
+    "aws:pass"
+   ],
+   "stateless_fragment_default_actions": [
+    "aws:drop",
+    "aws:forward_to_sfe",
+    "aws:pass"
+   ],
+   "stream_exception_policy": [
+    "CONTINUE",
+    "DROP",
+    "REJECT"
+   ],
+   "type": [
+    "AWS_OWNED_KMS_KEY",
+    "CUSTOMER_KMS"
+   ]
+  },
+  "aws_networkfirewall_logging_configuration": {
+   "log_destination_type": [
+    "CloudWatchLogs",
+    "KinesisDataFirehose",
+    "S3"
+   ],
+   "log_type": [
+    "ALERT",
+    "FLOW",
+    "TLS"
+   ]
+  },
+  "aws_networkfirewall_rule_group": {
+   "action": [
+    "ALERT",
+    "DROP",
+    "PASS",
+    "REJECT"
+   ],
+   "direction": [
+    "ANY",
+    "FORWARD"
+   ],
+   "flags": [
+    "ACK",
+    "CWR",
+    "ECE",
+    "FIN",
+    "PSH",
+    "RST",
+    "SYN",
+    "URG"
+   ],
+   "generated_rules_type": [
+    "ALERTLIST",
+    "ALLOWLIST",
+    "DENYLIST",
+    "REJECTLIST"
+   ],
+   "masks": [
+    "ACK",
+    "CWR",
+    "ECE",
+    "FIN",
+    "PSH",
+    "RST",
+    "SYN",
+    "URG"
+   ],
+   "protocol": [
+    "DCERPC",
+    "DHCP",
+    "DNS",
+    "FTP",
+    "HTTP",
+    "ICMP",
+    "IKEV2",
+    "IMAP",
+    "IP",
+    "KRB5",
+    "MSN",
+    "NTP",
+    "SMB",
+    "SMTP",
+    "SSH",
+    "TCP",
+    "TFTP",
+    "TLS",
+    "UDP"
+   ],
+   "rule_order": [
+    "DEFAULT_ACTION_ORDER",
+    "STRICT_ORDER"
+   ],
+   "target_types": [
+    "AWS_ROUTE_53_RESOLVED_DOMAIN",
+    "HTTP_HOST",
+    "TLS_SNI"
+   ],
+   "type": [
+    "AWS_OWNED_KMS_KEY",
+    "CUSTOMER_KMS",
+    "STATEFUL",
+    "STATELESS"
+   ]
+  },
+  "aws_networkfirewall_tls_inspection_configuration": {
+   "revoked_status_action": [
+    "DROP",
+    "PASS",
+    "REJECT"
+   ],
+   "type": [
+    "AWS_OWNED_KMS_KEY",
+    "CUSTOMER_KMS"
+   ],
+   "unknown_status_action": [
+    "DROP",
+    "PASS",
+    "REJECT"
+   ]
+  },
+  "aws_networkfirewall_vpc_endpoint_association": {
+   "ip_address_type": [
+    "DUALSTACK",
+    "IPV4"
+   ]
+  },
+  "aws_networkflowmonitor_monitor": {
+   "type": [
+    "AWS::EC2::AvailabilityZone",
+    "AWS::EC2::Region",
+    "AWS::EC2::Subnet",
+    "AWS::EC2::VPC",
+    "AWS::EKS::Cluster"
+   ]
+  },
+  "aws_networkmanager_attachment_accepter": {
+   "attachment_type": [
+    "CONNECT",
+    "DIRECT_CONNECT_GATEWAY",
+    "SITE_TO_SITE_VPN",
+    "TRANSIT_GATEWAY_ROUTE_TABLE",
+    "VPC"
+   ]
+  },
+  "aws_networkmanager_connect_attachment": {
+   "protocol": [
+    "GRE",
+    "NO_ENCAP"
+   ]
+  },
+  "aws_networkmonitor_probe": {
+   "address_family": [
+    "IPV4",
+    "IPV6"
+   ]
+  },
+  "aws_networksecuritymanager_admin_account": {
+   "firewall_types": [
+    "SHIELD_ADVANCED",
+    "WAF"
+   ],
+   "status": [
+    "OFFBOARDED",
+    "ONBOARDED"
+   ]
+  },
+  "aws_networksecuritymanager_policy": {
+   "connectivity_type": [
+    "bidirectional",
+    "exclude",
+    "flexible",
+    "outbound-only"
+   ],
+   "default_subnet_connectivity": [
+    "bidirectional",
+    "flexible",
+    "outbound-only"
+   ],
+   "existing_customer_web_acl_resolution": [
+    "NO_REMEDIATION",
+    "OVERRIDE_ASSOCIATION",
+    "RETROFIT"
+   ],
+   "firewall_type": [
+    "IGW_FIREWALL",
+    "SHIELD_ADVANCED",
+    "WAF"
+   ]
+  },
+  "aws_networksecuritymanager_rule": {
+   "firewall_type": [
+    "IGW_FIREWALL",
+    "WAF"
+   ],
+   "type": [
+    "CONFIGURATION",
+    "INSPECTION"
+   ]
+  },
+  "aws_networksecuritymanager_scope": {
+   "ip_address_type": [
+    "dualstack",
+    "dualstack-without-public-ipv4",
+    "ipv4"
+   ],
+   "resource_type": [
+    "AWS::ApiGateway::Stage",
+    "AWS::CloudFront::Distribution",
+    "AWS::EC2::EIP",
+    "AWS::EC2::Subnet",
+    "AWS::EC2::VPC",
+    "AWS::ElasticLoadBalancing::LoadBalancer",
+    "AWS::ElasticLoadBalancingV2::LoadBalancer::application"
+   ],
+   "scheme": [
+    "internal",
+    "internet-facing"
+   ],
+   "specialized_scope_type": [
+    "IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE",
+    "subnet_connectivity_override"
+   ]
+  },
+  "aws_networksecuritymanager_template": {
+   "firewall_type": [
+    "IGW_FIREWALL",
+    "WAF"
+   ]
+  },
+  "aws_notifications_managed_notification_account_contact_association": {
+   "contact_identifier": [
+    "ACCOUNT_ALTERNATE_BILLING",
+    "ACCOUNT_ALTERNATE_OPERATIONS",
+    "ACCOUNT_ALTERNATE_SECURITY",
+    "ACCOUNT_PRIMARY"
+   ]
+  },
+  "aws_notifications_notification_configuration": {
+   "aggregation_duration": [
+    "LONG",
+    "NONE",
+    "SHORT"
+   ]
+  },
+  "aws_observabilityadmin_centralization_rule_for_organization": {
+   "encrypted_log_group_strategy": [
+    "ALLOW",
+    "SKIP"
+   ],
+   "encryption_conflict_resolution_strategy": [
+    "ALLOW",
+    "SKIP"
+   ],
+   "encryption_scope": [
+    "ENCRYPTED_SOURCE_ONLY",
+    "NEW_DESTINATION_LOG_GROUPS"
+   ],
+   "encryption_strategy": [
+    "AWS_OWNED",
+    "CUSTOMER_MANAGED"
+   ],
+   "tag_conflict_resolution_strategy": [
+    "ADD_ONLY",
+    "IN_SYNC",
+    "UPDATE_SYNC"
+   ]
+  },
+  "aws_observabilityadmin_s3_table_integration": {
+   "sse_algorithm": [
+    "AES256",
+    "aws:kms"
+   ]
+  },
+  "aws_observabilityadmin_telemetry_evaluation": {
+   "status": [
+    "FAILED_START",
+    "FAILED_STOP",
+    "NOT_STARTED",
+    "RUNNING",
+    "STARTING",
+    "STOPPED",
+    "STOPPING"
+   ]
+  },
+  "aws_observabilityadmin_telemetry_evaluation_for_organization": {
+   "status": [
+    "FAILED_START",
+    "FAILED_STOP",
+    "NOT_STARTED",
+    "RUNNING",
+    "STARTING",
+    "STOPPED",
+    "STOPPING"
+   ]
+  },
+  "aws_observabilityadmin_telemetry_rule": {
+   "action": [
+    "ALLOW",
+    "BLOCK",
+    "CAPTCHA",
+    "CHALLENGE",
+    "COUNT",
+    "EXCLUDED_AS_COUNT"
+   ],
+   "behavior": [
+    "DROP",
+    "KEEP"
+   ],
+   "default_behavior": [
+    "DROP",
+    "KEEP"
+   ],
+   "enhanced_monitoring": [
+    "DEFAULT",
+    "PER_BROKER",
+    "PER_TOPIC_PER_BROKER",
+    "PER_TOPIC_PER_PARTITION"
+   ],
+   "output_format": [
+    "json",
+    "plain-text"
+   ],
+   "requirement": [
+    "MEETS_ALL",
+    "MEETS_ANY"
+   ],
+   "telemetry_type": [
+    "Logs",
+    "Metrics",
+    "Traces"
+   ],
+   "traffic_type": [
+    "ACCEPT",
+    "ALL",
+    "REJECT"
+   ]
+  },
+  "aws_observabilityadmin_telemetry_rule_for_organization": {
+   "action": [
+    "ALLOW",
+    "BLOCK",
+    "CAPTCHA",
+    "CHALLENGE",
+    "COUNT",
+    "EXCLUDED_AS_COUNT"
+   ],
+   "behavior": [
+    "DROP",
+    "KEEP"
+   ],
+   "default_behavior": [
+    "DROP",
+    "KEEP"
+   ],
+   "enhanced_monitoring": [
+    "DEFAULT",
+    "PER_BROKER",
+    "PER_TOPIC_PER_BROKER",
+    "PER_TOPIC_PER_PARTITION"
+   ],
+   "output_format": [
+    "json",
+    "plain-text"
+   ],
+   "requirement": [
+    "MEETS_ALL",
+    "MEETS_ANY"
+   ],
+   "telemetry_type": [
+    "Logs",
+    "Metrics",
+    "Traces"
+   ],
+   "traffic_type": [
+    "ACCEPT",
+    "ALL",
+    "REJECT"
+   ]
+  },
+  "aws_odb_autonomous_database": {
+   "autonomous_maintenance_schedule_type": [
+    "EARLY",
+    "REGULAR"
+   ],
+   "compute_model": [
+    "ECPU",
+    "OCPU"
+   ],
+   "database_edition": [
+    "ENTERPRISE_EDITION",
+    "STANDARD_EDITION"
+   ],
+   "db_workload": [
+    "AJD",
+    "APEX",
+    "LH",
+    "OLTP"
+   ],
+   "encryption_key_provider": [
+    "AWS_KMS",
+    "ORACLE_MANAGED"
+   ],
+   "external_id_type": [
+    "compartment_ocid",
+    "database_ocid",
+    "tenant_ocid"
+   ],
+   "license_model": [
+    "BRING_YOUR_OWN_LICENSE",
+    "LICENSE_INCLUDED"
+   ],
+   "repeat_cadence": [
+    "MONTHLY",
+    "ONE_TIME",
+    "WEEKLY",
+    "YEARLY"
+   ],
+   "source": [
+    "BACKUP_FROM_ID",
+    "BACKUP_FROM_TIMESTAMP",
+    "CLONE_TO_REFRESHABLE",
+    "CROSS_REGION_DATAGUARD",
+    "CROSS_REGION_DISASTER_RECOVERY",
+    "DATABASE",
+    "NONE"
+   ],
+   "standby_allowlisted_ips_source": [
+    "NOT_APPLICABLE",
+    "PRIMARY",
+    "SEPARATE"
+   ]
+  },
+  "aws_odb_cloud_autonomous_vm_cluster": {
+   "name": [
+    "APRIL",
+    "AUGUST",
+    "DECEMBER",
+    "FEBRUARY",
+    "FRIDAY",
+    "JANUARY",
+    "JULY",
+    "JUNE",
+    "MARCH",
+    "MAY",
+    "MONDAY",
+    "NOVEMBER",
+    "OCTOBER",
+    "SATURDAY",
+    "SEPTEMBER",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ]
+  },
+  "aws_odb_cloud_exadata_infrastructure": {
+   "name": [
+    "APRIL",
+    "AUGUST",
+    "DECEMBER",
+    "FEBRUARY",
+    "FRIDAY",
+    "JANUARY",
+    "JULY",
+    "JUNE",
+    "MARCH",
+    "MAY",
+    "MONDAY",
+    "NOVEMBER",
+    "OCTOBER",
+    "SATURDAY",
+    "SEPTEMBER",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ]
+  },
+  "aws_opensearch_application": {
+   "key": [
+    "opensearchDashboards.dashboardAdmin.groups",
+    "opensearchDashboards.dashboardAdmin.users"
+   ]
+  },
+  "aws_opensearch_domain": {
+   "deployment_strategy": [
+    "CapacityOptimized",
+    "Default"
+   ],
+   "desired_state": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "engine_version": [
+    "Elasticsearch_X.Y",
+    "OpenSearch_X.Y"
+   ],
+   "ip_address_type": [
+    "dualstack",
+    "ipv4"
+   ],
+   "log_type": [
+    "AUDIT_LOGS",
+    "ES_APPLICATION_LOGS",
+    "INDEX_SLOW_LOGS",
+    "SEARCH_SLOW_LOGS"
+   ],
+   "rollback_on_disable": [
+    "DEFAULT_ROLLBACK",
+    "NO_ROLLBACK"
+   ]
+  },
+  "aws_opensearch_outbound_connection": {
+   "connection_mode": [
+    "DIRECT",
+    "VPC_ENDPOINT"
+   ],
+   "skip_unavailable": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_opensearch_package": {
+   "package_type": [
+    "PACKAGE-CONFIG",
+    "PACKAGE-LICENSE",
+    "TXT-DICTIONARY",
+    "ZIP-PLUGIN"
+   ]
+  },
+  "aws_opensearchserverless_collection": {
+   "serverless_vector_acceleration": [
+    "ALLOWED",
+    "DISABLED",
+    "ENABLED"
+   ],
+   "standby_replicas": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "type": [
+    "SEARCH",
+    "TIMESERIES",
+    "VECTORSEARCH"
+   ]
+  },
+  "aws_opensearchserverless_collection_group": {
+   "generation": [
+    "CLASSIC",
+    "NEXTGEN"
+   ],
+   "standby_replicas": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_organizations_policy": {
+   "type": [
+    "AISERVICES_OPT_OUT_POLICY",
+    "BACKUP_POLICY",
+    "BEDROCK_POLICY",
+    "CHATBOT_POLICY",
+    "DECLARATIVE_POLICY_EC2",
+    "GUARDDUTY_POLICY",
+    "INSPECTOR_POLICY",
+    "NETWORK_SECURITY_DIRECTOR_POLICY",
+    "RESOURCE_CONTROL_POLICY",
+    "S3_POLICY",
+    "SECURITYHUB_POLICY",
+    "SERVICE_CONTROL_POLICY",
+    "TAG_POLICY",
+    "UPGRADE_ROLLOUT_POLICY"
+   ]
+  },
+  "aws_osis_pipeline": {
+   "vpc_endpoint_management": [
+    "CUSTOMER",
+    "SERVICE"
+   ]
+  },
+  "aws_outposts_capacity_task": {
+   "status": [
+    "CANCELLATION_IN_PROGRESS",
+    "CANCELLED",
+    "COMPLETED",
+    "FAILED",
+    "IN_PROGRESS",
+    "REQUESTED",
+    "WAITING_FOR_EVACUATION"
+   ],
+   "task_action_on_blocking_instances": [
+    "FAIL_TASK",
+    "WAIT_FOR_EVACUATION"
+   ]
+  },
+  "aws_pinpoint_app": {
+   "mode": [
+    "DELIVERY",
+    "FILTER"
+   ]
+  },
+  "aws_pinpoint_gcm_channel": {
+   "default_authentication_method": [
+    "KEY",
+    "TOKEN"
+   ]
+  },
+  "aws_pinpointsmsvoicev2_configuration_set": {
+   "default_message_type": [
+    "PROMOTIONAL",
+    "TRANSACTIONAL"
+   ]
+  },
+  "aws_pinpointsmsvoicev2_keyword": {
+   "keyword_action": [
+    "AUTOMATIC_RESPONSE",
+    "OPT_IN",
+    "OPT_OUT"
+   ]
+  },
+  "aws_pinpointsmsvoicev2_phone_number": {
+   "message_type": [
+    "PROMOTIONAL",
+    "TRANSACTIONAL"
+   ],
+   "number_capabilities": [
+    "SMS",
+    "VOICE"
+   ],
+   "number_type": [
+    "LONG_CODE",
+    "SIMULATOR",
+    "TEN_DLC",
+    "TOLL_FREE"
+   ],
+   "status": [
+    "ACTIVE",
+    "ASSOCIATING",
+    "DELETED",
+    "DISASSOCIATING",
+    "PENDING"
+   ]
+  },
+  "aws_pinpointsmsvoicev2_pool": {
+   "message_type": [
+    "PROMOTIONAL",
+    "TRANSACTIONAL"
+   ]
+  },
+  "aws_pinpointsmsvoicev2_protect_configuration": {
+   "mms_country_rules": [
+    "ALLOW",
+    "BLOCK"
+   ],
+   "mms_default_status": [
+    "ALLOW",
+    "BLOCK"
+   ],
+   "rcs_country_rules": [
+    "ALLOW",
+    "BLOCK"
+   ],
+   "rcs_default_status": [
+    "ALLOW",
+    "BLOCK"
+   ],
+   "sms_country_rules": [
+    "ALLOW",
+    "BLOCK",
+    "FILTER",
+    "MONITOR"
+   ],
+   "sms_default_status": [
+    "ALLOW",
+    "BLOCK",
+    "FILTER",
+    "MONITOR"
+   ],
+   "voice_country_rules": [
+    "ALLOW",
+    "BLOCK"
+   ],
+   "voice_default_status": [
+    "ALLOW",
+    "BLOCK"
+   ]
+  },
+  "aws_pinpointsmsvoicev2_sender_id": {
+   "message_types": [
+    "PROMOTIONAL",
+    "TRANSACTIONAL"
+   ]
+  },
+  "aws_pipes_pipe": {
+   "desired_state": [
+    "RUNNING",
+    "STOPPED"
+   ]
+  },
+  "aws_pricingplanmanager_subscription": {
+   "approval_mode": [
+    "IMMEDIATE",
+    "MANUAL"
+   ],
+   "change_type": [
+    "CANCELLATION",
+    "DOWNGRADE"
+   ],
+   "status": [
+    "ACTIVE",
+    "FAILED",
+    "PENDING_APPROVAL",
+    "SYNC_IN_PROGRESS"
+   ]
+  },
+  "aws_prometheus_scraper_logging_configuration": {
+   "scraper_components": [
+    "COLLECTOR",
+    "EXPORTER",
+    "SERVICE_DISCOVERY"
+   ]
+  },
+  "aws_qbusiness_application": {
+   "attachments_control_mode": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_qldb_ledger": {
+   "permissions_mode": [
+    "ALLOW_ALL",
+    "STANDARD"
+   ]
+  },
+  "aws_quicksight_account_subscription": {
+   "authentication_method": [
+    "ACTIVE_DIRECTORY",
+    "IAM_AND_QUICKSIGHT",
+    "IAM_IDENTITY_CENTER",
+    "IAM_ONLY"
+   ]
+  },
+  "aws_quicksight_data_set": {
+   "column_geographic_role": [
+    "CITY",
+    "COUNTRY",
+    "COUNTY",
+    "LATITUDE",
+    "LONGITUDE",
+    "POSTCODE",
+    "STATE"
+   ],
+   "import_mode": [
+    "DIRECT_QUERY",
+    "SPICE"
+   ],
+   "new_column_type": [
+    "DATETIME",
+    "DECIMAL",
+    "INTEGER",
+    "STRING"
+   ],
+   "permission_policy": [
+    "DENY_ACCESS",
+    "GRANT_ACCESS"
+   ],
+   "size_unit": [
+    "DAY",
+    "HOUR",
+    "WEEK"
+   ],
+   "text_qualifier": [
+    "DOUBLE_QUOTE",
+    "SINGLE_QUOTE"
+   ]
+  },
+  "aws_quicksight_folder_membership": {
+   "member_type": [
+    "ANALYSIS",
+    "DASHBOARD",
+    "DATASET"
+   ]
+  },
+  "aws_quicksight_iam_policy_assignment": {
+   "assignment_status": [
+    "DISABLED",
+    "DRAFT",
+    "ENABLED"
+   ]
+  },
+  "aws_quicksight_ingestion": {
+   "ingestion_type": [
+    "FULL_REFRESH",
+    "INCREMENTAL_REFRESH"
+   ]
+  },
+  "aws_quicksight_refresh_schedule": {
+   "day_of_week": [
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ],
+   "interval": [
+    "DAILY",
+    "HOURLY",
+    "MINUTE15",
+    "MINUTE30",
+    "MONTHLY",
+    "WEEKLY"
+   ],
+   "refresh_type": [
+    "FULL_REFRESH",
+    "INCREMENTAL_REFRESH"
+   ]
+  },
+  "aws_quicksight_role_custom_permission": {
+   "role": [
+    "ADMIN",
+    "ADMIN_PRO",
+    "AUTHOR",
+    "AUTHOR_PRO",
+    "READER",
+    "READER_PRO"
+   ]
+  },
+  "aws_quicksight_role_membership": {
+   "role": [
+    "ADMIN",
+    "ADMIN_PRO",
+    "AUTHOR",
+    "AUTHOR_PRO",
+    "READER",
+    "READER_PRO"
+   ]
+  },
+  "aws_quicksight_user": {
+   "identity_type": [
+    "IAM",
+    "IAM_IDENTITY_CENTER",
+    "QUICKSIGHT"
+   ],
+   "user_role": [
+    "ADMIN",
+    "ADMIN_PRO",
+    "AUTHOR",
+    "AUTHOR_PRO",
+    "READER",
+    "READER_PRO",
+    "RESTRICTED_AUTHOR",
+    "RESTRICTED_READER"
+   ]
+  },
+  "aws_quicksight_vpc_connection": {
+   "availability_status": [
+    "AVAILABLE",
+    "PARTIALLY_AVAILABLE",
+    "UNAVAILABLE"
+   ]
+  },
+  "aws_rbin_rule": {
+   "lock_state": [
+    "locked",
+    "pending_unlock",
+    "unlocked"
+   ],
+   "resource_type": [
+    "EBS_SNAPSHOT",
+    "EC2_IMAGE"
+   ],
+   "status": [
+    "available",
+    "pending"
+   ]
+  },
+  "aws_rds_cluster": {
+   "cluster_scalability_type": [
+    "limitless",
+    "standard"
+   ],
+   "database_insights_mode": [
+    "advanced",
+    "standard"
+   ],
+   "engine": [
+    "aurora-mysql",
+    "aurora-postgresql",
+    "mysql",
+    "postgres"
+   ],
+   "engine_lifecycle_support": [
+    "open-source-rds-extended-support",
+    "open-source-rds-extended-support-disabled"
+   ],
+   "engine_mode": [
+    "global",
+    "parallelquery",
+    "provisioned",
+    "serverless"
+   ],
+   "network_type": [
+    "DUAL",
+    "IPV4"
+   ],
+   "restore_type": [
+    "copy-on-write",
+    "full-copy"
+   ],
+   "secret_status": [
+    "active",
+    "creating",
+    "impaired",
+    "rotating"
+   ],
+   "timeout_action": [
+    "ForceApplyCapacityChange",
+    "RollbackCapacityChange"
+   ]
+  },
+  "aws_rds_cluster_activity_stream": {
+   "mode": [
+    "async",
+    "sync"
+   ]
+  },
+  "aws_rds_cluster_instance": {
+   "engine": [
+    "aurora-mysql",
+    "aurora-postgresql",
+    "mysql",
+    "postgres"
+   ]
+  },
+  "aws_rds_custom_db_engine_version": {
+   "status": [
+    "available",
+    "inactive",
+    "inactive-except-restore"
+   ]
+  },
+  "aws_rds_global_cluster": {
+   "engine": [
+    "aurora",
+    "aurora-mysql",
+    "aurora-postgresql"
+   ],
+   "engine_lifecycle_support": [
+    "open-source-rds-extended-support",
+    "open-source-rds-extended-support-disabled"
+   ]
+  },
+  "aws_rds_instance_state": {
+   "state": [
+    "available",
+    "stopped"
+   ]
+  },
+  "aws_redshift_event_subscription": {
+   "severity": [
+    "ERROR",
+    "INFO"
+   ],
+   "source_type": [
+    "cluster",
+    "cluster-parameter-group",
+    "cluster-security-group",
+    "cluster-snapshot",
+    "scheduled-action"
+   ]
+  },
+  "aws_redshift_idc_application": {
+   "application_type": [
+    "Lakehouse",
+    "None"
+   ]
+  },
+  "aws_redshift_logging": {
+   "log_destination_type": [
+    "cloudwatch",
+    "s3"
+   ],
+   "log_exports": [
+    "connectionlog",
+    "useractivitylog",
+    "userlog"
+   ]
+  },
+  "aws_redshift_namespace_registration": {
+   "namespace_type": [
+    "provisioned",
+    "serverless"
+   ]
+  },
+  "aws_redshift_usage_limit": {
+   "breach_action": [
+    "disable",
+    "emit-metric",
+    "log"
+   ],
+   "feature_type": [
+    "concurrency-scaling",
+    "cross-region-datasharing",
+    "spectrum"
+   ],
+   "limit_type": [
+    "data-scanned",
+    "time"
+   ],
+   "period": [
+    "daily",
+    "monthly",
+    "weekly"
+   ]
+  },
+  "aws_redshiftserverless_namespace": {
+   "log_exports": [
+    "connectionlog",
+    "useractivitylog",
+    "userlog"
+   ]
+  },
+  "aws_redshiftserverless_usage_limit": {
+   "breach_action": [
+    "deactivate",
+    "emit-metric",
+    "log"
+   ],
+   "period": [
+    "daily",
+    "monthly",
+    "weekly"
+   ],
+   "usage_type": [
+    "cross-region-datasharing",
+    "serverless-compute"
+   ]
+  },
+  "aws_rekognition_project": {
+   "auto_update": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "feature": [
+    "CONTENT_MODERATION",
+    "CUSTOM_LABELS"
+   ]
+  },
+  "aws_resiliencehub_resiliency_policy": {
+   "data_location_constraint": [
+    "AnyLocation",
+    "SameContinent",
+    "SameCountry"
+   ],
+   "tier": [
+    "CoreServices",
+    "Critical",
+    "Important",
+    "MissionCritical",
+    "NonCritical",
+    "NotApplicable"
+   ]
+  },
+  "aws_resiliencehubv2_input_source": {
+   "operator": [
+    "DOES_NOT_EXIST",
+    "EXISTS",
+    "IN",
+    "NOT_IN"
+   ]
+  },
+  "aws_resiliencehubv2_policy": {
+   "disaster_recovery_approach": [
+    "ACTIVE_ACTIVE",
+    "BACKUP_AND_RESTORE",
+    "HOT_STANDBY",
+    "PILOT_LIGHT",
+    "WARM_STANDBY"
+   ]
+  },
+  "aws_resiliencehubv2_service": {
+   "dependency_discovery": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_resiliencehubv2_service_function": {
+   "criticality": [
+    "PRIMARY",
+    "SUPPLEMENTAL"
+   ]
+  },
+  "aws_resourceexplorer2_index": {
+   "type": [
+    "AGGREGATOR",
+    "LOCAL"
+   ]
+  },
+  "aws_rolesanywhere_trust_anchor": {
+   "source_type": [
+    "AWS_ACM_PCA",
+    "CERTIFICATE_BUNDLE"
+   ]
+  },
+  "aws_route53_health_check": {
+   "insufficient_data_health_status": [
+    "Healthy",
+    "LastKnownStatus",
+    "Unhealthy"
+   ],
+   "regions": [
+    "ap-northeast-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "eu-west-1",
+    "sa-east-1",
+    "us-east-1",
+    "us-west-1",
+    "us-west-2"
+   ],
+   "type": [
+    "CALCULATED",
+    "CLOUDWATCH_METRIC",
+    "HTTP",
+    "HTTPS",
+    "HTTPS_STR_MATCH",
+    "HTTP_STR_MATCH",
+    "RECOVERY_CONTROL",
+    "TCP"
+   ]
+  },
+  "aws_route53_hosted_zone_dnssec": {
+   "signing_status": [
+    "NOT_SIGNING",
+    "SIGNING"
+   ]
+  },
+  "aws_route53_key_signing_key": {
+   "status": [
+    "ACTIVE",
+    "INACTIVE"
+   ]
+  },
+  "aws_route53_records_exclusive": {
+   "failover": [
+    "PRIMARY",
+    "SECONDARY"
+   ],
+   "type": [
+    "A",
+    "AAAA",
+    "CAA",
+    "CNAME",
+    "DS",
+    "HTTPS",
+    "MX",
+    "NAPTR",
+    "NS",
+    "PTR",
+    "SOA",
+    "SPF",
+    "SRV",
+    "SSHFP",
+    "SVCB",
+    "TLSA",
+    "TXT"
+   ]
+  },
+  "aws_route53_resolver_config": {
+   "autodefined_reverse_flag": [
+    "DISABLE",
+    "ENABLE"
+   ]
+  },
+  "aws_route53_resolver_dnssec_config": {
+   "validation_status": [
+    "DISABLED",
+    "DISABLING",
+    "ENABLED",
+    "ENABLING"
+   ]
+  },
+  "aws_route53_resolver_endpoint": {
+   "direction": [
+    "INBOUND",
+    "INBOUND_DELEGATION",
+    "OUTBOUND"
+   ],
+   "protocols": [
+    "Do53",
+    "DoH",
+    "DoH-FIPS"
+   ],
+   "resolver_endpoint_type": [
+    "DUALSTACK",
+    "IPV4",
+    "IPV6"
+   ]
+  },
+  "aws_route53_resolver_firewall_config": {
+   "firewall_fail_open": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_route53_resolver_firewall_rule": {
+   "action": [
+    "ALERT",
+    "ALLOW",
+    "BLOCK"
+   ],
+   "block_response": [
+    "NODATA",
+    "NXDOMAIN",
+    "OVERRIDE"
+   ],
+   "confidence_threshold": [
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ],
+   "dns_threat_protection": [
+    "DGA",
+    "DICTIONARY_DGA",
+    "DNS_TUNNELING"
+   ],
+   "firewall_domain_redirection_action": [
+    "INSPECT_REDIRECTION_DOMAIN",
+    "TRUST_REDIRECTION_DOMAIN"
+   ]
+  },
+  "aws_route53_resolver_firewall_rule_group": {
+   "share_status": [
+    "NOT_SHARED",
+    "SHARED_BY_ME",
+    "SHARED_WITH_ME"
+   ]
+  },
+  "aws_route53_resolver_firewall_rule_group_association": {
+   "mutation_protection": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_route53_resolver_rule": {
+   "rule_type": [
+    "FORWARD",
+    "RECURSIVE",
+    "SYSTEM"
+   ]
+  },
+  "aws_route53recoverycontrolconfig_cluster": {
+   "network_type": [
+    "DUALSTACK",
+    "IPV4"
+   ]
+  },
+  "aws_route53recoverycontrolconfig_safety_rule": {
+   "type": [
+    "AND",
+    "ATLEAST",
+    "OR"
+   ]
+  },
+  "aws_rum_app_monitor": {
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "telemetries": [
+    "errors",
+    "http",
+    "performance"
+   ]
+  },
+  "aws_rum_metrics_destination": {
+   "destination": [
+    "CloudWatch",
+    "Evidently"
+   ]
+  },
+  "aws_s3_bucket": {
+   "acl": [
+    "authenticated-read",
+    "aws-exec-read",
+    "log-delivery-write",
+    "private",
+    "public-read",
+    "public-read-write"
+   ],
+   "bucket_namespace": [
+    "account-regional",
+    "global"
+   ],
+   "mode": [
+    "COMPLIANCE",
+    "GOVERNANCE"
+   ],
+   "permissions": [
+    "FULL_CONTROL",
+    "READ",
+    "READ_ACP",
+    "WRITE",
+    "WRITE_ACP"
+   ],
+   "request_payer": [
+    "BucketOwner",
+    "Requester"
+   ],
+   "sse_algorithm": [
+    "AES256",
+    "aws:kms"
+   ],
+   "status": [
+    "Disabled",
+    "Enabled"
+   ],
+   "type": [
+    "CanonicalUser",
+    "Group"
+   ]
+  },
+  "aws_s3_bucket_abac": {
+   "status": [
+    "Disabled",
+    "Enabled"
+   ]
+  },
+  "aws_s3_bucket_accelerate_configuration": {
+   "status": [
+    "Enabled",
+    "Suspended"
+   ]
+  },
+  "aws_s3_bucket_acl": {
+   "permission": [
+    "FULL_CONTROL",
+    "READ",
+    "READ_ACP",
+    "WRITE",
+    "WRITE_ACP"
+   ],
+   "type": [
+    "AmazonCustomerByEmail",
+    "CanonicalUser",
+    "Group"
+   ]
+  },
+  "aws_s3_bucket_cors_configuration": {
+   "allowed_methods": [
+    "DELETE",
+    "GET",
+    "HEAD",
+    "POST",
+    "PUT"
+   ]
+  },
+  "aws_s3_bucket_intelligent_tiering_configuration": {
+   "access_tier": [
+    "ARCHIVE_ACCESS",
+    "DEEP_ARCHIVE_ACCESS"
+   ],
+   "status": [
+    "Disabled",
+    "Enabled"
+   ]
+  },
+  "aws_s3_bucket_inventory": {
+   "format": [
+    "CSV",
+    "ORC",
+    "Parquet"
+   ],
+   "frequency": [
+    "Daily",
+    "Weekly"
+   ],
+   "included_object_versions": [
+    "All",
+    "Current"
+   ]
+  },
+  "aws_s3_bucket_lifecycle_configuration": {
+   "status": [
+    "Disabled",
+    "Enabled"
+   ],
+   "storage_class": [
+    "DEEP_ARCHIVE",
+    "GLACIER",
+    "GLACIER_IR",
+    "INTELLIGENT_TIERING",
+    "ONEZONE_IA",
+    "STANDARD_IA"
+   ],
+   "transition_default_minimum_object_size": [
+    "all_storage_classes_128K",
+    "varies_by_storage_class"
+   ]
+  },
+  "aws_s3_bucket_logging": {
+   "partition_date_source": [
+    "DeliveryTime",
+    "EventTime"
+   ],
+   "permission": [
+    "FULL_CONTROL",
+    "READ",
+    "WRITE"
+   ],
+   "type": [
+    "AmazonCustomerByEmail",
+    "CanonicalUser",
+    "Group"
+   ]
+  },
+  "aws_s3_bucket_metadata_configuration": {
+   "configuration_state": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "expiration": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "sse_algorithm": [
+    "AES256",
+    "aws:kms"
+   ]
+  },
+  "aws_s3_bucket_object": {
+   "acl": [
+    "authenticated-read",
+    "aws-exec-read",
+    "bucket-owner-full-control",
+    "bucket-owner-read",
+    "private",
+    "public-read",
+    "public-read-write"
+   ],
+   "object_lock_legal_hold_status": [
+    "OFF",
+    "ON"
+   ],
+   "object_lock_mode": [
+    "COMPLIANCE",
+    "GOVERNANCE"
+   ],
+   "server_side_encryption": [
+    "AES256",
+    "aws:kms"
+   ]
+  },
+  "aws_s3_bucket_object_lock_configuration": {
+   "mode": [
+    "COMPLIANCE",
+    "GOVERNANCE"
+   ]
+  },
+  "aws_s3_bucket_ownership_controls": {
+   "object_ownership": [
+    "BucketOwnerEnforced",
+    "BucketOwnerPreferred",
+    "ObjectWriter"
+   ]
+  },
+  "aws_s3_bucket_replication_configuration": {
+   "status": [
+    "Disabled",
+    "Enabled"
+   ]
+  },
+  "aws_s3_bucket_request_payment_configuration": {
+   "payer": [
+    "BucketOwner",
+    "Requester"
+   ]
+  },
+  "aws_s3_bucket_server_side_encryption_configuration": {
+   "blocked_encryption_types": [
+    "NONE",
+    "SSE-C"
+   ],
+   "sse_algorithm": [
+    "AES256",
+    "aws:kms",
+    "aws:kms:dsse"
+   ]
+  },
+  "aws_s3_bucket_versioning": {
+   "mfa_delete": [
+    "Disabled",
+    "Enabled"
+   ],
+   "status": [
+    "Disabled",
+    "Enabled",
+    "Suspended"
+   ]
+  },
+  "aws_s3_bucket_website_configuration": {
+   "protocol": [
+    "http",
+    "https"
+   ]
+  },
+  "aws_s3_directory_bucket": {
+   "data_redundancy": [
+    "SingleAvailabilityZone",
+    "SingleLocalZone"
+   ]
+  },
+  "aws_s3_object": {
+   "acl": [
+    "authenticated-read",
+    "aws-exec-read",
+    "bucket-owner-full-control",
+    "bucket-owner-read",
+    "private",
+    "public-read",
+    "public-read-write"
+   ],
+   "checksum_algorithm": [
+    "CRC32",
+    "CRC32C",
+    "CRC64NVME",
+    "SHA1",
+    "SHA256",
+    "SHA512"
+   ],
+   "object_lock_event_hold": [
+    "OFF",
+    "ON"
+   ],
+   "object_lock_legal_hold_status": [
+    "OFF",
+    "ON"
+   ],
+   "object_lock_mode": [
+    "COMPLIANCE",
+    "GOVERNANCE"
+   ],
+   "server_side_encryption": [
+    "AES256",
+    "aws:fsx",
+    "aws:kms",
+    "aws:kms:dsse"
+   ]
+  },
+  "aws_s3_object_copy": {
+   "acl": [
+    "authenticated-read",
+    "aws-exec-read",
+    "bucket-owner-full-control",
+    "bucket-owner-read",
+    "private",
+    "public-read",
+    "public-read-write"
+   ],
+   "checksum_algorithm": [
+    "CRC32",
+    "CRC32C",
+    "CRC64NVME",
+    "MD5",
+    "SHA1",
+    "SHA256",
+    "SHA512",
+    "XXHASH128",
+    "XXHASH3",
+    "XXHASH64"
+   ],
+   "metadata_directive": [
+    "COPY",
+    "REPLACE"
+   ],
+   "object_lock_event_hold": [
+    "OFF",
+    "ON"
+   ],
+   "object_lock_legal_hold_status": [
+    "OFF",
+    "ON"
+   ],
+   "object_lock_mode": [
+    "COMPLIANCE",
+    "GOVERNANCE"
+   ],
+   "permissions": [
+    "FULL_CONTROL",
+    "READ",
+    "READ_ACP",
+    "WRITE_ACP"
+   ],
+   "server_side_encryption": [
+    "AES256",
+    "aws:kms"
+   ],
+   "tagging_directive": [
+    "COPY",
+    "REPLACE"
+   ],
+   "type": [
+    "AmazonCustomerByEmail",
+    "CanonicalUser",
+    "Group"
+   ]
+  },
+  "aws_s3control_access_grant": {
+   "grantee_type": [
+    "DIRECTORY_GROUP",
+    "DIRECTORY_USER",
+    "IAM"
+   ],
+   "permission": [
+    "READ",
+    "READWRITE",
+    "WRITE"
+   ]
+  },
+  "aws_s3control_bucket_lifecycle_configuration": {
+   "status": [
+    "Disabled",
+    "Enabled"
+   ]
+  },
+  "aws_s3control_multi_region_access_point": {
+   "status": [
+    "CREATING",
+    "DELETING",
+    "INCONSISTENT_ACROSS_REGIONS",
+    "PARTIALLY_CREATED",
+    "PARTIALLY_DELETED",
+    "READY"
+   ]
+  },
+  "aws_s3control_object_lambda_access_point": {
+   "actions": [
+    "GetObject",
+    "HeadObject",
+    "ListObjects",
+    "ListObjectsV2"
+   ],
+   "allowed_features": [
+    "GetObject-PartNumber",
+    "GetObject-Range",
+    "HeadObject-PartNumber",
+    "HeadObject-Range"
+   ]
+  },
+  "aws_s3control_storage_lens_configuration": {
+   "format": [
+    "CSV",
+    "Parquet"
+   ]
+  },
+  "aws_s3outposts_endpoint": {
+   "access_type": [
+    "CustomerOwnedIp",
+    "Private"
+   ]
+  },
+  "aws_s3tables_table": {
+   "sse_algorithm": [
+    "AES256",
+    "aws:kms"
+   ],
+   "status": [
+    "disabled",
+    "enabled"
+   ]
+  },
+  "aws_s3tables_table_bucket": {
+   "sse_algorithm": [
+    "AES256",
+    "aws:kms"
+   ],
+   "status": [
+    "disabled",
+    "enabled"
+   ]
+  },
+  "aws_s3vectors_index": {
+   "distance_metric": [
+    "cosine",
+    "euclidean"
+   ],
+   "sse_type": [
+    "AES256",
+    "aws:kms"
+   ]
+  },
+  "aws_s3vectors_vector_bucket": {
+   "sse_type": [
+    "AES256",
+    "aws:kms"
+   ]
+  },
+  "aws_sagemaker_algorithm": {
+   "assemble_with": [
+    "Line",
+    "None"
+   ],
+   "batch_strategy": [
+    "MultiRecord",
+    "SingleRecord"
+   ],
+   "compression_type": [
+    "GZIP",
+    "Gzip",
+    "None"
+   ],
+   "input_mode": [
+    "FastFile",
+    "File",
+    "Pipe"
+   ],
+   "record_wrapper_type": [
+    "None",
+    "RecordIO"
+   ],
+   "s3_data_distribution_type": [
+    "FullyReplicated",
+    "ShardedByS3Key"
+   ],
+   "split_type": [
+    "Line",
+    "None",
+    "RecordIO",
+    "TFRecord"
+   ],
+   "supported_compression_types": [
+    "Gzip",
+    "None"
+   ],
+   "training_input_mode": [
+    "FastFile",
+    "File",
+    "Pipe"
+   ],
+   "type": [
+    "Categorical",
+    "Continuous",
+    "FreeText",
+    "Integer",
+    "Maximize",
+    "Minimize"
+   ]
+  },
+  "aws_sagemaker_app": {
+   "app_type": [
+    "Canvas",
+    "CodeEditor",
+    "DetailedProfiler",
+    "JupyterLab",
+    "JupyterServer",
+    "KernelGateway",
+    "RSessionGateway",
+    "RStudioServerPro",
+    "TensorBoard"
+   ]
+  },
+  "aws_sagemaker_data_quality_job_definition": {
+   "s3_data_distribution_type": [
+    "FullyReplicated",
+    "ShardedByS3Key"
+   ],
+   "s3_input_mode": [
+    "File",
+    "Pipe"
+   ],
+   "s3_upload_mode": [
+    "Continuous",
+    "EndOfJob"
+   ]
+  },
+  "aws_sagemaker_domain": {
+   "access_status": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "app_network_access_type": [
+    "PublicInternetOnly",
+    "VpcOnly"
+   ],
+   "app_security_group_management": [
+    "Customer",
+    "Service"
+   ],
+   "auth_mode": [
+    "IAM",
+    "SSO"
+   ],
+   "auto_mount_home_efs": [
+    "DefaultAsDomain",
+    "Disabled",
+    "Enabled"
+   ],
+   "data_source_name": [
+    "SalesforceGenie",
+    "Snowflake"
+   ],
+   "enable_docker_access": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "execution_role_identity_config": [
+    "DISABLED",
+    "USER_PROFILE_NAME"
+   ],
+   "home_efs_file_system": [
+    "Delete",
+    "Retain"
+   ],
+   "lifecycle_management": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "notebook_output_option": [
+    "Allowed",
+    "Disabled"
+   ],
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "studio_web_portal": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "tag_propagation": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "user_group": [
+    "R_STUDIO_ADMIN",
+    "R_STUDIO_USER"
+   ]
+  },
+  "aws_sagemaker_endpoint": {
+   "type": [
+    "ALL_AT_ONCE",
+    "CANARY",
+    "CAPACITY_PERCENT",
+    "INSTANCE_COUNT",
+    "LINEAR"
+   ]
+  },
+  "aws_sagemaker_endpoint_configuration": {
+   "capture_mode": [
+    "Input",
+    "InputAndOutput",
+    "Output"
+   ],
+   "include_inference_response_in": [
+    "ERROR_NOTIFICATION_TOPIC",
+    "SUCCESS_NOTIFICATION_TOPIC"
+   ],
+   "routing_strategy": [
+    "LEAST_OUTSTANDING_REQUESTS",
+    "RANDOM"
+   ],
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_sagemaker_feature_group": {
+   "feature_type": [
+    "Fractional",
+    "Integral",
+    "String"
+   ],
+   "storage_type": [
+    "InMemory",
+    "Standard"
+   ],
+   "unit": [
+    "Days",
+    "Hours",
+    "Minutes",
+    "Seconds",
+    "Weeks"
+   ]
+  },
+  "aws_sagemaker_flow_definition": {
+   "aws_managed_human_loop_request_source": [
+    "AWS/Rekognition/DetectModerationLabels/Image/V3",
+    "AWS/Textract/AnalyzeDocument/Forms/V1"
+   ]
+  },
+  "aws_sagemaker_hub_content_reference": {
+   "hub_content_status": [
+    "Available",
+    "DeleteFailed",
+    "Deleting",
+    "ImportFailed",
+    "Importing"
+   ]
+  },
+  "aws_sagemaker_hyper_parameter_tuning_job": {
+   "type": [
+    "Maximize",
+    "Minimize"
+   ]
+  },
+  "aws_sagemaker_image_version": {
+   "job_type": [
+    "INFERENCE",
+    "NOTEBOOK_KERNEL",
+    "TRAINING"
+   ],
+   "processor": [
+    "CPU",
+    "GPU"
+   ],
+   "vendor_guidance": [
+    "ARCHIVED",
+    "NOT_PROVIDED",
+    "STABLE",
+    "TO_BE_ARCHIVED"
+   ]
+  },
+  "aws_sagemaker_inference_component": {
+   "placement_strategy": [
+    "BINPACK",
+    "SPREAD"
+   ],
+   "type": [
+    "CAPACITY_PERCENT",
+    "COPY_COUNT"
+   ]
+  },
+  "aws_sagemaker_labeling_job": {
+   "content_classifiers": [
+    "FreeOfAdultContent",
+    "FreeOfPersonallyIdentifiableInformation"
+   ]
+  },
+  "aws_sagemaker_mlflow_app": {
+   "account_default_status": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "model_registration_mode": [
+    "AutoModelRegistrationDisabled",
+    "AutoModelRegistrationEnabled"
+   ]
+  },
+  "aws_sagemaker_model": {
+   "compression_type": [
+    "Gzip",
+    "None"
+   ],
+   "mode": [
+    "Direct",
+    "MultiModel",
+    "Serial",
+    "SingleModel"
+   ],
+   "model_cache_setting": [
+    "Disabled",
+    "Enabled"
+   ],
+   "repository_access_mode": [
+    "Platform",
+    "Vpc"
+   ],
+   "s3_data_type": [
+    "S3Object",
+    "S3Prefix"
+   ]
+  },
+  "aws_sagemaker_model_card": {
+   "model_card_status": [
+    "Approved",
+    "Archived",
+    "Draft",
+    "PendingReview"
+   ]
+  },
+  "aws_sagemaker_monitoring_schedule": {
+   "monitoring_type": [
+    "DataQuality",
+    "ModelBias",
+    "ModelExplainability",
+    "ModelQuality"
+   ],
+   "s3_data_distribution_type": [
+    "FullyReplicated",
+    "ShardedByS3Key"
+   ],
+   "s3_input_mode": [
+    "File",
+    "Pipe"
+   ],
+   "s3_upload_mode": [
+    "Continuous",
+    "EndOfJob"
+   ]
+  },
+  "aws_sagemaker_notebook_instance": {
+   "direct_internet_access": [
+    "Disabled",
+    "Enabled"
+   ],
+   "platform_identifier": [
+    "notebook-al1-v1",
+    "notebook-al2-v1",
+    "notebook-al2-v2",
+    "notebook-al2-v3",
+    "notebook-al2023-v1"
+   ]
+  },
+  "aws_sagemaker_servicecatalog_portfolio_status": {
+   "status": [
+    "Disabled",
+    "Enabled"
+   ]
+  },
+  "aws_sagemaker_space": {
+   "sharing_type": [
+    "Private",
+    "Shared"
+   ]
+  },
+  "aws_sagemaker_studio_lifecycle_config": {
+   "studio_lifecycle_config_app_type": [
+    "CodeEditor",
+    "JupyterLab",
+    "JupyterServer",
+    "KernelGateway"
+   ]
+  },
+  "aws_sagemaker_training_job": {
+   "compression_type": [
+    "GZIP",
+    "Gzip",
+    "NONE",
+    "None"
+   ],
+   "customization_technique": [
+    "DOMAIN_ADAPTION",
+    "FINE_TUNING"
+   ],
+   "evaluation_type": [
+    "AUTOMATIC",
+    "HUMAN",
+    "NONE"
+   ],
+   "file_system_access_mode": [
+    "ro",
+    "rw"
+   ],
+   "file_system_type": [
+    "EFS",
+    "FSxLustre"
+   ],
+   "input_mode": [
+    "FastFile",
+    "File",
+    "Pipe"
+   ],
+   "job_type": [
+    "DISTILLATION",
+    "EVALUATION",
+    "FINE_TUNING"
+   ],
+   "record_wrapper_type": [
+    "None",
+    "RecordIO"
+   ],
+   "s3_data_distribution_type": [
+    "FullyReplicated",
+    "ShardedByS3Key"
+   ],
+   "s3_data_type": [
+    "AugmentedManifestFile",
+    "ManifestFile",
+    "S3Prefix"
+   ],
+   "training_input_mode": [
+    "FastFile",
+    "File",
+    "Pipe"
+   ]
+  },
+  "aws_sagemaker_user_profile": {
+   "access_status": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "auto_mount_home_efs": [
+    "DefaultAsDomain",
+    "Disabled",
+    "Enabled"
+   ],
+   "data_source_name": [
+    "SalesforceGenie",
+    "Snowflake"
+   ],
+   "lifecycle_management": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "notebook_output_option": [
+    "Allowed",
+    "Disabled"
+   ],
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "studio_web_portal": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "user_group": [
+    "R_STUDIO_ADMIN",
+    "R_STUDIO_USER"
+   ]
+  },
+  "aws_sagemaker_workteam": {
+   "source_ip": [
+    "Disabled",
+    "Enabled"
+   ],
+   "vpc_source_ip": [
+    "Disabled",
+    "Enabled"
+   ]
+  },
+  "aws_scheduler_schedule": {
+   "action_after_completion": [
+    "DELETE",
+    "NONE"
+   ],
+   "launch_type": [
+    "EC2",
+    "EXTERNAL",
+    "FARGATE"
+   ],
+   "mode": [
+    "FLEXIBLE",
+    "OFF"
+   ],
+   "state": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "type": [
+    "binpack",
+    "distinctInstance",
+    "memberOf",
+    "random",
+    "spread"
+   ]
+  },
+  "aws_schemas_schema": {
+   "type": [
+    "JSONSchemaDraft4",
+    "OpenApi3"
+   ]
+  },
+  "aws_secretsmanager_secret": {
+   "type": [
+    "BigIDClientSecret",
+    "SalesforceClientSecret",
+    "SnowflakeKeyPairAuthentication"
+   ]
+  },
+  "aws_security_group_rule": {
+   "type": [
+    "egress",
+    "ingress"
+   ]
+  },
+  "aws_securityhub_aggregator_v2": {
+   "region_linking_mode": [
+    "ALL_REGIONS",
+    "ALL_REGIONS_EXCEPT_SPECIFIED",
+    "SPECIFIED_REGIONS"
+   ]
+  },
+  "aws_securityhub_automation_rule": {
+   "comparison": [
+    "CONTAINS",
+    "EQUALS",
+    "NOT_CONTAINS",
+    "NOT_EQUALS",
+    "PREFIX",
+    "PREFIX_NOT_EQUALS"
+   ],
+   "label": [
+    "CRITICAL",
+    "HIGH",
+    "INFORMATIONAL",
+    "LOW",
+    "MEDIUM"
+   ],
+   "status": [
+    "NEW",
+    "NOTIFIED",
+    "RESOLVED",
+    "SUPPRESSED"
+   ]
+  },
+  "aws_securityhub_automation_rule_v2": {
+   "rule_status": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "type": [
+    "EXTERNAL_INTEGRATION",
+    "FINDING_FIELDS_UPDATE"
+   ]
+  },
+  "aws_securityhub_configuration_policy": {
+   "value_type": [
+    "CUSTOM",
+    "DEFAULT"
+   ]
+  },
+  "aws_securityhub_connector_v2": {
+   "scope_type": [
+    "SUBSCRIPTION",
+    "TENANT"
+   ]
+  },
+  "aws_securityhub_feature_v2": {
+   "feature_status": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_securityhub_insight": {
+   "comparison": [
+    "CONTAINS",
+    "EQUALS",
+    "NOT_CONTAINS",
+    "NOT_EQUALS",
+    "PREFIX",
+    "PREFIX_NOT_EQUALS"
+   ]
+  },
+  "aws_securityhub_organization_configuration": {
+   "configuration_type": [
+    "CENTRAL",
+    "LOCAL"
+   ]
+  },
+  "aws_securityhub_standards_control_association": {
+   "association_status": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_securitylake_aws_log_source": {
+   "source_name": [
+    "CLOUD_TRAIL_MGMT",
+    "EKS_AUDIT",
+    "LAMBDA_EXECUTION",
+    "ROUTE53",
+    "S3_DATA",
+    "SH_FINDINGS",
+    "VPC_FLOW",
+    "WAF"
+   ]
+  },
+  "aws_securitylake_subscriber_notification": {
+   "http_method": [
+    "POST",
+    "PUT"
+   ]
+  },
+  "aws_serverlessapplicationrepository_cloudformation_stack": {
+   "capabilities": [
+    "CAPABILITY_AUTO_EXPAND",
+    "CAPABILITY_IAM",
+    "CAPABILITY_NAMED_IAM",
+    "CAPABILITY_RESOURCE_POLICY"
+   ]
+  },
+  "aws_servicecatalog_constraint": {
+   "accept_language": [
+    "en",
+    "jp",
+    "zh"
+   ]
+  },
+  "aws_servicecatalog_portfolio_share": {
+   "accept_language": [
+    "en",
+    "jp",
+    "zh"
+   ],
+   "type": [
+    "ACCOUNT",
+    "ORGANIZATION",
+    "ORGANIZATIONAL_UNIT",
+    "ORGANIZATION_MEMBER_ACCOUNT"
+   ]
+  },
+  "aws_servicecatalog_principal_portfolio_association": {
+   "accept_language": [
+    "en",
+    "jp",
+    "zh"
+   ],
+   "principal_type": [
+    "IAM",
+    "IAM_PATTERN"
+   ]
+  },
+  "aws_servicecatalog_product": {
+   "accept_language": [
+    "en",
+    "jp",
+    "zh"
+   ]
+  },
+  "aws_servicecatalog_product_portfolio_association": {
+   "accept_language": [
+    "en",
+    "jp",
+    "zh"
+   ]
+  },
+  "aws_servicecatalog_provisioned_product": {
+   "accept_language": [
+    "en",
+    "jp",
+    "zh"
+   ],
+   "type": [
+    "CFN_STACK",
+    "CFN_STACKSET"
+   ]
+  },
+  "aws_servicecatalog_provisioning_artifact": {
+   "accept_language": [
+    "en",
+    "jp",
+    "zh"
+   ],
+   "guidance": [
+    "DEFAULT",
+    "DEPRECATED"
+   ]
+  },
+  "aws_servicecatalog_service_action": {
+   "accept_language": [
+    "en",
+    "jp",
+    "zh"
+   ]
+  },
+  "aws_servicequotas_auto_management": {
+   "opt_in_type": [
+    "NotifyAndAdjust",
+    "NotifyOnly"
+   ]
+  },
+  "aws_ses_configuration_set": {
+   "tls_policy": [
+    "Optional",
+    "Require"
+   ]
+  },
+  "aws_ses_event_destination": {
+   "matching_types": [
+    "bounce",
+    "click",
+    "complaint",
+    "delivery",
+    "open",
+    "reject",
+    "renderingFailure",
+    "send"
+   ],
+   "value_source": [
+    "emailHeader",
+    "linkTag",
+    "messageTag"
+   ]
+  },
+  "aws_ses_identity_notification_topic": {
+   "notification_type": [
+    "Bounce",
+    "Complaint",
+    "Delivery"
+   ]
+  },
+  "aws_sesv2_account_suppression_attributes": {
+   "suppressed_reasons": [
+    "BOUNCE",
+    "COMPLAINT"
+   ]
+  },
+  "aws_sesv2_account_vdm_attributes": {
+   "engagement_metrics": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "optimized_shared_delivery": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "vdm_enabled": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_sesv2_configuration_set": {
+   "engagement_metrics": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "https_policy": [
+    "OPTIONAL",
+    "REQUIRE",
+    "REQUIRE_OPEN_ONLY"
+   ],
+   "optimized_shared_delivery": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "suppressed_reasons": [
+    "BOUNCE",
+    "COMPLAINT"
+   ],
+   "tls_policy": [
+    "OPTIONAL",
+    "REQUIRE"
+   ]
+  },
+  "aws_sesv2_configuration_set_event_destination": {
+   "dimension_value_source": [
+    "EMAIL_HEADER",
+    "LINK_TAG",
+    "MESSAGE_TAG"
+   ],
+   "matching_event_types": [
+    "BOUNCE",
+    "CLICK",
+    "COMPLAINT",
+    "DELIVERY",
+    "DELIVERY_DELAY",
+    "OPEN",
+    "REJECT",
+    "RENDERING_FAILURE",
+    "SEND",
+    "SUBSCRIPTION"
+   ]
+  },
+  "aws_sesv2_dedicated_ip_pool": {
+   "scaling_mode": [
+    "MANAGED",
+    "STANDARD"
+   ]
+  },
+  "aws_sesv2_email_identity": {
+   "identity_type": [
+    "DOMAIN",
+    "EMAIL_ADDRESS"
+   ],
+   "next_signing_key_length": [
+    "RSA_1024_BIT",
+    "RSA_2048_BIT"
+   ],
+   "verification_status": [
+    "FAILED",
+    "NOT_STARTED",
+    "PENDING",
+    "SUCCESS",
+    "TEMPORARY_FAILURE"
+   ]
+  },
+  "aws_sesv2_email_identity_mail_from_attributes": {
+   "behavior_on_mx_failure": [
+    "REJECT_MESSAGE",
+    "USE_DEFAULT_VALUE"
+   ]
+  },
+  "aws_sfn_activity": {
+   "type": [
+    "AWS_OWNED_KEY",
+    "CUSTOMER_MANAGED_KMS_KEY"
+   ]
+  },
+  "aws_sfn_state_machine": {
+   "level": [
+    "ALL",
+    "ERROR",
+    "FATAL",
+    "OFF"
+   ],
+   "status": [
+    "ACTIVE",
+    "DELETING"
+   ],
+   "type": [
+    "AWS_OWNED_KEY",
+    "CUSTOMER_MANAGED_KMS_KEY",
+    "EXPRESS",
+    "STANDARD"
+   ]
+  },
+  "aws_shield_application_layer_automatic_response": {
+   "action": [
+    "BLOCK",
+    "COUNT"
+   ]
+  },
+  "aws_shield_subscription": {
+   "auto_renew": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_signer_signing_profile": {
+   "type": [
+    "DAYS",
+    "MONTHS",
+    "YEARS"
+   ]
+  },
+  "aws_signer_signing_profile_permission": {
+   "action": [
+    "signer:GetSigningProfile",
+    "signer:RevokeSignature",
+    "signer:SignPayload",
+    "signer:StartSigningJob"
+   ]
+  },
+  "aws_sns_topic": {
+   "tracing_config": [
+    "Active",
+    "PassThrough"
+   ]
+  },
+  "aws_spot_fleet_request": {
+   "allocation_strategy": [
+    "capacityOptimized",
+    "capacityOptimizedPrioritized",
+    "diversified",
+    "lowestPrice",
+    "priceCapacityOptimized"
+   ],
+   "on_demand_allocation_strategy": [
+    "lowestPrice",
+    "prioritized"
+   ]
+  },
+  "aws_spot_instance_request": {
+   "instance_interruption_behavior": [
+    "hibernate",
+    "stop",
+    "terminate"
+   ]
+  },
+  "aws_sqs_queue": {
+   "deduplication_scope": [
+    "messageGroup",
+    "queue"
+   ],
+   "fifo_throughput_limit": [
+    "perMessageGroupId",
+    "perQueue"
+   ]
+  },
+  "aws_ssm_association": {
+   "compliance_severity": [
+    "CRITICAL",
+    "HIGH",
+    "LOW",
+    "MEDIUM",
+    "UNSPECIFIED"
+   ]
+  },
+  "aws_ssm_default_patch_baseline": {
+   "operating_system": [
+    "AMAZON_LINUX",
+    "AMAZON_LINUX_2",
+    "AMAZON_LINUX_2022",
+    "AMAZON_LINUX_2023",
+    "CENTOS",
+    "DEBIAN",
+    "MACOS",
+    "ORACLE_LINUX",
+    "RASPBIAN",
+    "REDHAT_ENTERPRISE_LINUX",
+    "ROCKY_LINUX",
+    "SUSE",
+    "UBUNTU",
+    "WINDOWS"
+   ]
+  },
+  "aws_ssm_document": {
+   "document_format": [
+    "JSON",
+    "TEXT",
+    "YAML"
+   ],
+   "hash_type": [
+    "Sha1",
+    "Sha256"
+   ],
+   "key": [
+    "AttachmentReference",
+    "S3FileUrl",
+    "SourceUrl"
+   ],
+   "platform_types": [
+    "Linux",
+    "MacOS",
+    "Windows"
+   ],
+   "status": [
+    "Active",
+    "Creating",
+    "Deleting",
+    "Failed",
+    "Updating"
+   ]
+  },
+  "aws_ssm_maintenance_window_target": {
+   "resource_type": [
+    "INSTANCE",
+    "RESOURCE_GROUP"
+   ]
+  },
+  "aws_ssm_maintenance_window_task": {
+   "cutoff_behavior": [
+    "CANCEL_TASK",
+    "CONTINUE_TASK"
+   ],
+   "document_hash_type": [
+    "Sha1",
+    "Sha256"
+   ],
+   "notification_events": [
+    "All",
+    "Cancelled",
+    "Failed",
+    "InProgress",
+    "Success",
+    "TimedOut"
+   ],
+   "notification_type": [
+    "Command",
+    "Invocation"
+   ],
+   "task_type": [
+    "AUTOMATION",
+    "LAMBDA",
+    "RUN_COMMAND",
+    "STEP_FUNCTIONS"
+   ]
+  },
+  "aws_ssm_parameter": {
+   "data_type": [
+    "aws:ec2:image",
+    "aws:ssm:integration",
+    "text"
+   ],
+   "type": [
+    "SecureString",
+    "String",
+    "StringList"
+   ]
+  },
+  "aws_ssm_patch_baseline": {
+   "approved_patches_compliance_level": [
+    "CRITICAL",
+    "HIGH",
+    "INFORMATIONAL",
+    "LOW",
+    "MEDIUM",
+    "UNSPECIFIED"
+   ],
+   "available_security_updates_compliance_status": [
+    "COMPLIANT",
+    "NON_COMPLIANT"
+   ],
+   "compliance_level": [
+    "CRITICAL",
+    "HIGH",
+    "INFORMATIONAL",
+    "LOW",
+    "MEDIUM",
+    "UNSPECIFIED"
+   ],
+   "operating_system": [
+    "ALMA_LINUX",
+    "AMAZON_LINUX",
+    "AMAZON_LINUX_2",
+    "AMAZON_LINUX_2022",
+    "AMAZON_LINUX_2023",
+    "CENTOS",
+    "DEBIAN",
+    "MACOS",
+    "ORACLE_LINUX",
+    "RASPBIAN",
+    "REDHAT_ENTERPRISE_LINUX",
+    "ROCKY_LINUX",
+    "SUSE",
+    "UBUNTU",
+    "WINDOWS"
+   ],
+   "rejected_patches_action": [
+    "ALLOW_AS_DEPENDENCY",
+    "BLOCK"
+   ]
+  },
+  "aws_ssmcontacts_contact_channel": {
+   "activation_status": [
+    "ACTIVATED",
+    "NOT_ACTIVATED"
+   ],
+   "type": [
+    "EMAIL",
+    "SMS",
+    "VOICE"
+   ]
+  },
+  "aws_ssmincidents_replication_set": {
+   "status": [
+    "ACTIVE",
+    "CREATING",
+    "DELETING",
+    "FAILED",
+    "UPDATING"
+   ]
+  },
+  "aws_ssoadmin_account_assignment": {
+   "principal_type": [
+    "GROUP",
+    "USER"
+   ]
+  },
+  "aws_ssoadmin_application": {
+   "origin": [
+    "APPLICATION",
+    "IDENTITY_CENTER"
+   ],
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "visibility": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_ssoadmin_application_assignment": {
+   "principal_type": [
+    "GROUP",
+    "USER"
+   ]
+  },
+  "aws_ssoadmin_region": {
+   "status": [
+    "ACTIVE",
+    "ADDING",
+    "REMOVING"
+   ]
+  },
+  "aws_storagegateway_gateway": {
+   "gateway_type": [
+    "CACHED",
+    "FILE_FSX_SMB",
+    "FILE_S3",
+    "STORED",
+    "VTL"
+   ],
+   "medium_changer_type": [
+    "AWS-Gateway-VTL",
+    "IBM-03584L32-0402",
+    "STK-L700"
+   ],
+   "smb_security_strategy": [
+    "ClientSpecified",
+    "MandatoryEncryption",
+    "MandatoryEncryptionNoAes128",
+    "MandatorySigning"
+   ]
+  },
+  "aws_storagegateway_nfs_file_share": {
+   "squash": [
+    "AllSquash",
+    "NoSquash",
+    "RootSquash"
+   ]
+  },
+  "aws_storagegateway_smb_file_share": {
+   "authentication": [
+    "ActiveDirectory",
+    "GuestAccess"
+   ]
+  },
+  "aws_storagegateway_tape_pool": {
+   "retention_lock_type": [
+    "COMPLIANCE",
+    "GOVERNANCE",
+    "NONE"
+   ],
+   "storage_class": [
+    "DEEP_ARCHIVE",
+    "GLACIER"
+   ]
+  },
+  "aws_subnet": {
+   "private_dns_hostname_type_on_launch": [
+    "ip-name",
+    "resource-name"
+   ]
+  },
+  "aws_synthetics_canary": {
+   "encryption_mode": [
+    "SSE_KMS",
+    "SSE_S3"
+   ]
+  },
+  "aws_timestreaminfluxdb_db_cluster": {
+   "db_instance_type": [
+    "db.influx.12xlarge",
+    "db.influx.16xlarge",
+    "db.influx.2xlarge",
+    "db.influx.4xlarge",
+    "db.influx.8xlarge",
+    "db.influx.large",
+    "db.influx.medium",
+    "db.influx.xlarge"
+   ],
+   "db_storage_type": [
+    "InfluxIOIncludedT1",
+    "InfluxIOIncludedT2",
+    "InfluxIOIncludedT3"
+   ],
+   "failover_mode": [
+    "AUTOMATIC",
+    "NO_FAILOVER"
+   ],
+   "preferred_maintenance_window": [
+    "Fri",
+    "Mon",
+    "Sat",
+    "Sun",
+    "Thu",
+    "Tue",
+    "Wed"
+   ],
+   "type": [
+    "CONTINUOUS",
+    "CUSTOM_SCHEDULE",
+    "DAILY",
+    "HOURLY",
+    "MONTHLY",
+    "WEEKLY"
+   ]
+  },
+  "aws_timestreaminfluxdb_db_instance": {
+   "db_instance_type": [
+    "db.influx.12xlarge",
+    "db.influx.16xlarge",
+    "db.influx.2xlarge",
+    "db.influx.4xlarge",
+    "db.influx.8xlarge",
+    "db.influx.large",
+    "db.influx.medium",
+    "db.influx.xlarge"
+   ],
+   "db_storage_type": [
+    "InfluxIOIncludedT1",
+    "InfluxIOIncludedT2",
+    "InfluxIOIncludedT3"
+   ],
+   "deployment_type": [
+    "SINGLE_AZ",
+    "WITH_MULTIAZ_STANDBY"
+   ],
+   "preferred_maintenance_window": [
+    "Fri",
+    "Mon",
+    "Sat",
+    "Sun",
+    "Thu",
+    "Tue",
+    "Wed"
+   ],
+   "type": [
+    "CONTINUOUS",
+    "CUSTOM_SCHEDULE",
+    "DAILY",
+    "HOURLY",
+    "MONTHLY",
+    "WEEKLY"
+   ]
+  },
+  "aws_timestreamquery_scheduled_query": {
+   "encryption_option": [
+    "SSE_KMS",
+    "SSE_S3"
+   ],
+   "measure_value_type": [
+    "BIGINT",
+    "BOOLEAN",
+    "DOUBLE",
+    "MULTI",
+    "TIMESTAMP",
+    "VARCHAR"
+   ],
+   "run_status": [
+    "AUTO_TRIGGER_FAILURE",
+    "AUTO_TRIGGER_SUCCESS",
+    "MANUAL_TRIGGER_FAILURE",
+    "MANUAL_TRIGGER_SUCCESS"
+   ],
+   "state": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_timestreamwrite_table": {
+   "encryption_option": [
+    "SSE_KMS",
+    "SSE_S3"
+   ],
+   "enforcement_in_record": [
+    "OPTIONAL",
+    "REQUIRED"
+   ],
+   "type": [
+    "DIMENSION",
+    "MEASURE"
+   ]
+  },
+  "aws_transfer_access": {
+   "home_directory_type": [
+    "LOGICAL",
+    "PATH"
+   ]
+  },
+  "aws_transfer_profile": {
+   "profile_type": [
+    "LOCAL",
+    "PARTNER"
+   ]
+  },
+  "aws_transfer_server": {
+   "directory_listing_optimization": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "domain": [
+    "EFS",
+    "S3"
+   ],
+   "ip_address_type": [
+    "DUALSTACK",
+    "IPV4"
+   ],
+   "set_stat_option": [
+    "DEFAULT",
+    "ENABLE_NO_OP"
+   ],
+   "sftp_authentication_methods": [
+    "PASSWORD",
+    "PUBLIC_KEY",
+    "PUBLIC_KEY_AND_PASSWORD",
+    "PUBLIC_KEY_OR_PASSWORD"
+   ],
+   "tls_session_resumption_mode": [
+    "DISABLED",
+    "ENABLED",
+    "ENFORCED"
+   ]
+  },
+  "aws_transfer_user": {
+   "home_directory_type": [
+    "LOGICAL",
+    "PATH"
+   ]
+  },
+  "aws_transfer_web_app": {
+   "web_app_endpoint_policy": [
+    "FIPS",
+    "STANDARD"
+   ]
+  },
+  "aws_transfer_workflow": {
+   "overwrite_existing": [
+    "FALSE",
+    "TRUE"
+   ]
+  },
+  "aws_uxc_account_customizations": {
+   "account_color": [
+    "darkBlue",
+    "green",
+    "lightBlue",
+    "none",
+    "orange",
+    "pink",
+    "purple",
+    "red",
+    "teal",
+    "yellow"
+   ]
+  },
+  "aws_verifiedpermissions_policy_store": {
+   "deletion_protection": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "mode": [
+    "OFF",
+    "STRICT"
+   ]
+  },
+  "aws_vpc_block_public_access_exclusion": {
+   "internet_gateway_exclusion_mode": [
+    "allow-bidirectional",
+    "allow-egress"
+   ]
+  },
+  "aws_vpc_block_public_access_options": {
+   "internet_gateway_block_mode": [
+    "block-bidirectional",
+    "block-ingress",
+    "off"
+   ]
+  },
+  "aws_vpc_encryption_control": {
+   "egress_only_internet_gateway_exclusion": [
+    "disable",
+    "enable"
+   ],
+   "elastic_file_system_exclusion": [
+    "disable",
+    "enable"
+   ],
+   "internet_gateway_exclusion": [
+    "disable",
+    "enable"
+   ],
+   "lambda_exclusion": [
+    "disable",
+    "enable"
+   ],
+   "mode": [
+    "enforce",
+    "monitor"
+   ],
+   "nat_gateway_exclusion": [
+    "disable",
+    "enable"
+   ],
+   "virtual_private_gateway_exclusion": [
+    "disable",
+    "enable"
+   ],
+   "vpc_lattice_exclusion": [
+    "disable",
+    "enable"
+   ],
+   "vpc_peering_exclusion": [
+    "disable",
+    "enable"
+   ]
+  },
+  "aws_vpc_endpoint": {
+   "private_dns_preference": [
+    "ALL_DOMAINS",
+    "SPECIFIED_DOMAINS_ONLY",
+    "VERIFIED_DOMAINS_AND_SPECIFIED_DOMAINS",
+    "VERIFIED_DOMAINS_ONLY"
+   ]
+  },
+  "aws_vpc_endpoint_service": {
+   "supported_ip_address_types": [
+    "ipv4",
+    "ipv6"
+   ]
+  },
+  "aws_vpc_ipam": {
+   "metered_account": [
+    "ipam-owner",
+    "resource-owner"
+   ],
+   "tier": [
+    "advanced",
+    "free"
+   ]
+  },
+  "aws_vpc_ipam_pool": {
+   "public_ip_source": [
+    "amazon",
+    "byoip"
+   ]
+  },
+  "aws_vpc_route_server": {
+   "persist_routes": [
+    "disable",
+    "enable",
+    "reset"
+   ]
+  },
+  "aws_vpc_route_server_peer": {
+   "peer_liveness_detection": [
+    "bfd",
+    "bgp-keepalive"
+   ]
+  },
+  "aws_vpclattice_access_log_subscription": {
+   "service_network_log_type": [
+    "RESOURCE",
+    "SERVICE"
+   ]
+  },
+  "aws_vpclattice_domain_verification": {
+   "status": [
+    "PENDING",
+    "VERIFICATION_TIMED_OUT",
+    "VERIFIED"
+   ]
+  },
+  "aws_vpclattice_listener": {
+   "protocol": [
+    "HTTP",
+    "HTTPS",
+    "TLS_PASSTHROUGH"
+   ]
+  },
+  "aws_vpclattice_resource_configuration": {
+   "ip_address_type": [
+    "IPV4",
+    "IPV6"
+   ],
+   "protocol": [
+    "TCP",
+    "TCP_UDP"
+   ],
+   "type": [
+    "ARN",
+    "CHILD",
+    "CIDR",
+    "GROUP",
+    "SINGLE"
+   ]
+  },
+  "aws_vpclattice_resource_gateway": {
+   "ip_address_type": [
+    "DUALSTACK",
+    "IPV4",
+    "IPV6"
+   ],
+   "resource_config_dns_resolution": [
+    "IN_VPC",
+    "PUBLIC"
+   ]
+  },
+  "aws_vpclattice_service": {
+   "auth_type": [
+    "AWS_IAM",
+    "NONE"
+   ]
+  },
+  "aws_vpclattice_service_network": {
+   "auth_type": [
+    "AWS_IAM",
+    "NONE"
+   ]
+  },
+  "aws_vpclattice_service_network_vpc_association": {
+   "private_dns_preference": [
+    "ALL_DOMAINS",
+    "SPECIFIED_DOMAINS_ONLY",
+    "VERIFIED_DOMAINS_AND_SPECIFIED_DOMAINS",
+    "VERIFIED_DOMAINS_ONLY"
+   ]
+  },
+  "aws_vpclattice_target_group": {
+   "ip_address_type": [
+    "IPV4",
+    "IPV6"
+   ],
+   "lambda_event_structure_version": [
+    "V1",
+    "V2"
+   ],
+   "type": [
+    "ALB",
+    "INSTANCE",
+    "IP",
+    "LAMBDA"
+   ]
+  },
+  "aws_vpn_connection": {
+   "bgp_log_output_format": [
+    "json",
+    "text"
+   ],
+   "log_output_format": [
+    "json",
+    "text"
+   ],
+   "preshared_key_storage": [
+    "SecretsManager",
+    "Standard"
+   ]
+  },
+  "aws_waf_rate_based_rule": {
+   "type": [
+    "ByteMatch",
+    "GeoMatch",
+    "IPMatch",
+    "RegexMatch",
+    "SizeConstraint",
+    "SqlInjectionMatch",
+    "XssMatch"
+   ]
+  },
+  "aws_waf_rule": {
+   "type": [
+    "ByteMatch",
+    "GeoMatch",
+    "IPMatch",
+    "RegexMatch",
+    "SizeConstraint",
+    "SqlInjectionMatch",
+    "XssMatch"
+   ]
+  },
+  "aws_wafregional_ipset": {
+   "type": [
+    "IPV4",
+    "IPV6"
+   ]
+  },
+  "aws_wafregional_rate_based_rule": {
+   "type": [
+    "ByteMatch",
+    "GeoMatch",
+    "IPMatch",
+    "RegexMatch",
+    "SizeConstraint",
+    "SqlInjectionMatch",
+    "XssMatch"
+   ]
+  },
+  "aws_wafregional_rule": {
+   "type": [
+    "ByteMatch",
+    "GeoMatch",
+    "IPMatch",
+    "RegexMatch",
+    "SizeConstraint",
+    "SqlInjectionMatch",
+    "XssMatch"
+   ]
+  },
+  "aws_wafv2_api_key": {
+   "scope": [
+    "CLOUDFRONT",
+    "REGIONAL"
+   ]
+  },
+  "aws_wafv2_ip_set": {
+   "ip_address_version": [
+    "IPV4",
+    "IPV6"
+   ]
+  },
+  "aws_wafv2_regex_pattern_set": {
+   "scope": [
+    "CLOUDFRONT",
+    "REGIONAL"
+   ]
+  },
+  "aws_wafv2_rule_group": {
+   "aggregate_key_type": [
+    "CONSTANT",
+    "CUSTOM_KEYS",
+    "FORWARDED_IP",
+    "IP"
+   ],
+   "chain": [
+    "BASE",
+    "BASE_SEPOLIA",
+    "SOLANA",
+    "SOLANA_DEVNET"
+   ],
+   "comparison_operator": [
+    "EQ",
+    "GE",
+    "GT",
+    "LE",
+    "LT",
+    "NE"
+   ],
+   "content_type": [
+    "APPLICATION_JSON",
+    "TEXT_HTML",
+    "TEXT_PLAIN"
+   ],
+   "currency_mode": [
+    "REAL",
+    "TEST"
+   ],
+   "fallback_behavior": [
+    "MATCH",
+    "NO_MATCH"
+   ],
+   "invalid_fallback_behavior": [
+    "EVALUATE_AS_STRING",
+    "MATCH",
+    "NO_MATCH"
+   ],
+   "match_scope": [
+    "ALL",
+    "KEY",
+    "Key",
+    "VALUE",
+    "Value"
+   ],
+   "oversize_handling": [
+    "CONTINUE",
+    "MATCH",
+    "NO_MATCH"
+   ],
+   "position": [
+    "ANY",
+    "FIRST",
+    "LAST"
+   ],
+   "scope": [
+    "CLOUDFRONT",
+    "LABEL",
+    "NAMESPACE",
+    "REGIONAL"
+   ],
+   "sensitivity_level": [
+    "HIGH",
+    "LOW"
+   ]
+  },
+  "aws_wafv2_web_acl": {
+   "aggregate_key_type": [
+    "CONSTANT",
+    "CUSTOM_KEYS",
+    "FORWARDED_IP",
+    "IP"
+   ],
+   "chain": [
+    "BASE",
+    "BASE_SEPOLIA",
+    "SOLANA",
+    "SOLANA_DEVNET"
+   ],
+   "comparison_operator": [
+    "EQ",
+    "GE",
+    "GT",
+    "LE",
+    "LT",
+    "NE"
+   ],
+   "content_type": [
+    "APPLICATION_JSON",
+    "TEXT_HTML",
+    "TEXT_PLAIN"
+   ],
+   "currency_mode": [
+    "REAL",
+    "TEST"
+   ],
+   "default_size_inspection_limit": [
+    "KB_16",
+    "KB_32",
+    "KB_48",
+    "KB_64"
+   ],
+   "fallback_behavior": [
+    "MATCH",
+    "NO_MATCH"
+   ],
+   "field_type": [
+    "BODY",
+    "QUERY_STRING",
+    "SINGLE_COOKIE",
+    "SINGLE_HEADER",
+    "SINGLE_QUERY_ARGUMENT"
+   ],
+   "invalid_fallback_behavior": [
+    "EVALUATE_AS_STRING",
+    "MATCH",
+    "NO_MATCH"
+   ],
+   "match_scope": [
+    "ALL",
+    "KEY",
+    "Key",
+    "VALUE",
+    "Value"
+   ],
+   "oversize_handling": [
+    "CONTINUE",
+    "MATCH",
+    "NO_MATCH"
+   ],
+   "position": [
+    "ANY",
+    "FIRST",
+    "LAST"
+   ],
+   "scope": [
+    "CLOUDFRONT",
+    "LABEL",
+    "NAMESPACE",
+    "REGIONAL"
+   ],
+   "sensitivity": [
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ],
+   "sensitivity_level": [
+    "HIGH",
+    "LOW"
+   ],
+   "sensitivity_to_block": [
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ],
+   "usage_of_action": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_wafv2_web_acl_rule": {
+   "aggregate_key_type": [
+    "CONSTANT",
+    "CUSTOM_KEYS",
+    "FORWARDED_IP",
+    "IP"
+   ],
+   "comparison_operator": [
+    "EQ",
+    "GE",
+    "GT",
+    "LE",
+    "LT",
+    "NE"
+   ],
+   "fallback_behavior": [
+    "MATCH",
+    "NO_MATCH"
+   ],
+   "invalid_fallback_behavior": [
+    "EVALUATE_AS_STRING",
+    "MATCH",
+    "NO_MATCH"
+   ],
+   "match_scope": [
+    "ALL",
+    "KEY",
+    "VALUE"
+   ],
+   "oversize_handling": [
+    "CONTINUE",
+    "MATCH",
+    "NO_MATCH"
+   ],
+   "position": [
+    "ANY",
+    "FIRST",
+    "LAST"
+   ],
+   "scope": [
+    "LABEL",
+    "NAMESPACE"
+   ],
+   "sensitivity_level": [
+    "HIGH",
+    "LOW"
+   ],
+   "type": [
+    "BASE64_DECODE",
+    "BASE64_DECODE_EXT",
+    "CMD_LINE",
+    "COMPRESS_WHITE_SPACE",
+    "CSS_DECODE",
+    "ESCAPE_SEQ_DECODE",
+    "HEX_DECODE",
+    "HTML_ENTITY_DECODE",
+    "JS_DECODE",
+    "LOWERCASE",
+    "MD5",
+    "NONE",
+    "NORMALIZE_PATH",
+    "NORMALIZE_PATH_WIN",
+    "REMOVE_NULLS",
+    "REPLACE_COMMENTS",
+    "REPLACE_NULLS",
+    "SQL_HEX_DECODE",
+    "URL_DECODE",
+    "URL_DECODE_UNI",
+    "UTF8_TO_UNICODE"
+   ]
+  },
+  "aws_wafv2_web_acl_rule_group_association": {
+   "sensitivity": [
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ],
+   "sensitivity_to_block": [
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ],
+   "usage_of_action": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_workmail_user": {
+   "user_role": [
+    "REMOTE_USER",
+    "RESOURCE",
+    "SYSTEM_USER",
+    "USER"
+   ]
+  },
+  "aws_workspaces_directory": {
+   "tenancy": [
+    "DEDICATED",
+    "SHARED"
+   ],
+   "user_identity_type": [
+    "AWS_DIRECTORY_SERVICE",
+    "AWS_IAM_IDENTITY_CENTER",
+    "CUSTOMER_MANAGED"
+   ],
+   "workspace_type": [
+    "PERSONAL",
+    "POOLS"
+   ]
+  },
+  "aws_workspaces_pool": {
+   "running_mode": [
+    "ALWAYS_ON",
+    "AUTO_STOP"
+   ],
+   "status": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "aws_workspaces_workspace": {
+   "running_mode": [
+    "ALWAYS_ON",
+    "AUTO_STOP"
+   ]
+  },
+  "aws_workspacesweb_identity_provider": {
+   "identity_provider_type": [
+    "Facebook",
+    "Google",
+    "LoginWithAmazon",
+    "OIDC",
+    "SAML",
+    "SignInWithApple"
+   ]
+  },
+  "aws_workspacesweb_portal": {
+   "authentication_type": [
+    "IAM_Identity_Center",
+    "Standard"
+   ],
+   "instance_type": [
+    "standard.large",
+    "standard.regular"
+   ]
+  },
+  "aws_workspacesweb_session_logger": {
+   "folder_structure": [
+    "DateBasedStructure",
+    "FlatStructure"
+   ],
+   "include": [
+    "SessionEnd",
+    "SessionStart"
+   ],
+   "log_file_format": [
+    "Json",
+    "Parquet"
+   ]
+  },
+  "aws_workspacesweb_user_settings": {
+   "copy_allowed": [
+    "Disabled",
+    "Enabled"
+   ],
+   "deep_link_allowed": [
+    "Disabled",
+    "Enabled"
+   ],
+   "download_allowed": [
+    "Disabled",
+    "Enabled"
+   ],
+   "paste_allowed": [
+    "Disabled",
+    "Enabled"
+   ],
+   "print_allowed": [
+    "Disabled",
+    "Enabled"
+   ],
+   "upload_allowed": [
+    "Disabled",
+    "Enabled"
+   ]
+  },
+  "aws_xray_trace_segment_destination": {
+   "destination": [
+    "CloudWatchLogs",
+    "XRay"
+   ]
+  },
+  "google_access_context_manager_access_level": {
+   "allowed_device_management_levels": [
+    "BASIC",
+    "COMPLETE",
+    "MANAGEMENT_UNSPECIFIED",
+    "NONE"
+   ],
+   "allowed_encryption_statuses": [
+    "ENCRYPTED",
+    "ENCRYPTION_UNSPECIFIED",
+    "ENCRYPTION_UNSUPPORTED",
+    "UNENCRYPTED"
+   ],
+   "combining_function": [
+    "AND",
+    "OR"
+   ],
+   "os_type": [
+    "ANDROID",
+    "DESKTOP_CHROME_OS",
+    "DESKTOP_LINUX",
+    "DESKTOP_MAC",
+    "DESKTOP_WINDOWS",
+    "IOS",
+    "OS_UNSPECIFIED"
+   ]
+  },
+  "google_access_context_manager_access_level_condition": {
+   "allowed_device_management_levels": [
+    "BASIC",
+    "COMPLETE",
+    "MANAGEMENT_UNSPECIFIED",
+    "NONE"
+   ],
+   "allowed_encryption_statuses": [
+    "ENCRYPTED",
+    "ENCRYPTION_UNSPECIFIED",
+    "ENCRYPTION_UNSUPPORTED",
+    "UNENCRYPTED"
+   ],
+   "os_type": [
+    "ANDROID",
+    "DESKTOP_CHROME_OS",
+    "DESKTOP_LINUX",
+    "DESKTOP_MAC",
+    "DESKTOP_WINDOWS",
+    "IOS",
+    "OS_UNSPECIFIED"
+   ]
+  },
+  "google_access_context_manager_access_levels": {
+   "allowed_device_management_levels": [
+    "BASIC",
+    "COMPLETE",
+    "MANAGEMENT_UNSPECIFIED",
+    "NONE"
+   ],
+   "allowed_encryption_statuses": [
+    "ENCRYPTED",
+    "ENCRYPTION_UNSPECIFIED",
+    "ENCRYPTION_UNSUPPORTED",
+    "UNENCRYPTED"
+   ],
+   "combining_function": [
+    "AND",
+    "OR"
+   ],
+   "os_type": [
+    "ANDROID",
+    "DESKTOP_CHROME_OS",
+    "DESKTOP_LINUX",
+    "DESKTOP_MAC",
+    "DESKTOP_WINDOWS",
+    "IOS",
+    "OS_UNSPECIFIED"
+   ]
+  },
+  "google_access_context_manager_authorized_orgs_desc": {
+   "asset_type": [
+    "ASSET_TYPE_CREDENTIAL_STRENGTH",
+    "ASSET_TYPE_DEVICE"
+   ],
+   "authorization_direction": [
+    "AUTHORIZATION_DIRECTION_FROM",
+    "AUTHORIZATION_DIRECTION_TO"
+   ]
+  },
+  "google_access_context_manager_gcp_user_access_binding": {
+   "session_reauth_method": [
+    "LOGIN",
+    "PASSWORD",
+    "SECURITY_KEY"
+   ]
+  },
+  "google_access_context_manager_service_perimeter": {
+   "identity_type": [
+    "ANY_IDENTITY",
+    "ANY_SERVICE_ACCOUNT",
+    "ANY_USER_ACCOUNT",
+    "IDENTITY_TYPE_UNSPECIFIED"
+   ],
+   "perimeter_type": [
+    "PERIMETER_TYPE_BRIDGE",
+    "PERIMETER_TYPE_REGULAR"
+   ],
+   "source_restriction": [
+    "SOURCE_RESTRICTION_DISABLED",
+    "SOURCE_RESTRICTION_ENABLED",
+    "SOURCE_RESTRICTION_UNSPECIFIED"
+   ]
+  },
+  "google_access_context_manager_service_perimeter_dry_run_egress_policy": {
+   "identity_type": [
+    "ANY_IDENTITY",
+    "ANY_SERVICE_ACCOUNT",
+    "ANY_USER_ACCOUNT"
+   ],
+   "source_restriction": [
+    "SOURCE_RESTRICTION_DISABLED",
+    "SOURCE_RESTRICTION_ENABLED"
+   ]
+  },
+  "google_access_context_manager_service_perimeter_dry_run_ingress_policy": {
+   "identity_type": [
+    "ANY_IDENTITY",
+    "ANY_SERVICE_ACCOUNT",
+    "ANY_USER_ACCOUNT"
+   ]
+  },
+  "google_access_context_manager_service_perimeter_egress_policy": {
+   "identity_type": [
+    "ANY_IDENTITY",
+    "ANY_SERVICE_ACCOUNT",
+    "ANY_USER_ACCOUNT"
+   ],
+   "source_restriction": [
+    "SOURCE_RESTRICTION_DISABLED",
+    "SOURCE_RESTRICTION_ENABLED",
+    "SOURCE_RESTRICTION_UNSPECIFIED"
+   ]
+  },
+  "google_access_context_manager_service_perimeter_ingress_policy": {
+   "identity_type": [
+    "ANY_IDENTITY",
+    "ANY_SERVICE_ACCOUNT",
+    "ANY_USER_ACCOUNT"
+   ]
+  },
+  "google_access_context_manager_service_perimeters": {
+   "identity_type": [
+    "ANY_IDENTITY",
+    "ANY_SERVICE_ACCOUNT",
+    "ANY_USER_ACCOUNT",
+    "IDENTITY_TYPE_UNSPECIFIED"
+   ],
+   "perimeter_type": [
+    "PERIMETER_TYPE_BRIDGE",
+    "PERIMETER_TYPE_REGULAR"
+   ],
+   "source_restriction": [
+    "SOURCE_RESTRICTION_DISABLED",
+    "SOURCE_RESTRICTION_ENABLED",
+    "SOURCE_RESTRICTION_UNSPECIFIED"
+   ]
+  },
+  "google_active_directory_domain_trust": {
+   "trust_direction": [
+    "BIDIRECTIONAL",
+    "INBOUND",
+    "OUTBOUND"
+   ],
+   "trust_type": [
+    "EXTERNAL",
+    "FOREST"
+   ]
+  },
+  "google_agent_registry_service": {
+   "protocol_binding": [
+    "GRPC",
+    "HTTP_JSON",
+    "JSONRPC"
+   ]
+  },
+  "google_alloydb_backup": {
+   "type": [
+    "AUTOMATED",
+    "CONTINUOUS",
+    "ON_DEMAND",
+    "TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_alloydb_cluster": {
+   "cluster_type": [
+    "PRIMARY",
+    "SECONDARY"
+   ],
+   "day": [
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ],
+   "days_of_week": [
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ],
+   "subscription_type": [
+    "STANDARD",
+    "TRIAL"
+   ]
+  },
+  "google_alloydb_instance": {
+   "activation_policy": [
+    "ACTIVATION_POLICY_UNSPECIFIED",
+    "ALWAYS",
+    "NEVER"
+   ],
+   "availability_type": [
+    "AVAILABILITY_TYPE_UNSPECIFIED",
+    "REGIONAL",
+    "ZONAL"
+   ],
+   "instance_type": [
+    "PRIMARY",
+    "READ_POOL",
+    "SECONDARY"
+   ],
+   "psc_auto_connection_policy_state": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "psc_auto_dns_state": [
+    "PSC_AUTO_DNS_STATE_DISABLED",
+    "PSC_AUTO_DNS_STATE_ENABLED"
+   ],
+   "ssl_mode": [
+    "ALLOW_UNENCRYPTED_AND_ENCRYPTED",
+    "ENCRYPTED_ONLY"
+   ]
+  },
+  "google_alloydb_user": {
+   "user_type": [
+    "ALLOYDB_BUILT_IN",
+    "ALLOYDB_IAM_GROUP",
+    "ALLOYDB_IAM_USER"
+   ]
+  },
+  "google_apigee_api_product": {
+   "approval_type": [
+    "auto",
+    "manual"
+   ],
+   "operation_config_type": [
+    "proxy",
+    "remoteservice"
+   ],
+   "quota_counter_scope": [
+    "OPERATION",
+    "PROXY",
+    "QUOTA_COUNTER_SCOPE_UNSPECIFIED"
+   ]
+  },
+  "google_apigee_app_group": {
+   "status": [
+    "active",
+    "inactive"
+   ]
+  },
+  "google_apigee_data_collector": {
+   "type": [
+    "BOOLEAN",
+    "DATETIME",
+    "FLOAT",
+    "INTEGER",
+    "STRING"
+   ]
+  },
+  "google_apigee_endpoint_attachment": {
+   "connection_state": [
+    "ACCEPTED",
+    "CLOSED",
+    "CONNECTION_STATE_UNSPECIFIED",
+    "PENDING",
+    "REJECTED"
+   ]
+  },
+  "google_apigee_environment": {
+   "api_proxy_type": [
+    "API_PROXY_TYPE_UNSPECIFIED",
+    "CONFIGURABLE",
+    "PROGRAMMABLE"
+   ],
+   "deployment_type": [
+    "ARCHIVE",
+    "DEPLOYMENT_TYPE_UNSPECIFIED",
+    "PROXY"
+   ],
+   "forward_proxy_uri": [
+    "http",
+    "https"
+   ],
+   "type": [
+    "BASE",
+    "COMPREHENSIVE",
+    "ENVIRONMENT_TYPE_UNSPECIFIED",
+    "INTERMEDIATE"
+   ]
+  },
+  "google_apigee_organization": {
+   "retention": [
+    "DELETION_RETENTION_UNSPECIFIED",
+    "MINIMUM",
+    "NO_RETENTION"
+   ],
+   "runtime_type": [
+    "CLOUD",
+    "HYBRID"
+   ]
+  },
+  "google_apigee_security_action": {
+   "state": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "google_apigee_security_feedback": {
+   "attribute": [
+    "ATTRIBUTE_ENVIRONMENTS",
+    "ATTRIBUTE_IP_ADDRESS_RANGES"
+   ],
+   "reason": [
+    "INTERNAL_SYSTEM",
+    "NAT",
+    "NON_RISK_CLIENT",
+    "OTHER",
+    "PENETRATION_TEST"
+   ]
+  },
+  "google_apigee_security_profile_v2": {
+   "weight": [
+    "MAJOR",
+    "MINOR",
+    "MODERATE"
+   ]
+  },
+  "google_apigee_target_server": {
+   "protocol": [
+    "EXTERNAL_CALLOUT",
+    "GRPC",
+    "GRPC_TARGET",
+    "HTTP",
+    "HTTP2"
+   ]
+  },
+  "google_apigee_trace_config_override": {
+   "sampler": [
+    "OFF",
+    "PROBABILITY"
+   ]
+  },
+  "google_apihub_attribute": {
+   "data_type": [
+    "ENUM",
+    "JSON",
+    "STRING",
+    "URI"
+   ],
+   "definition_type": [
+    "SYSTEM_DEFINED",
+    "USER_DEFINED"
+   ],
+   "scope": [
+    "API",
+    "API_OPERATION",
+    "DEFINITION",
+    "DEPENDENCY",
+    "DEPLOYMENT",
+    "EXTERNAL_API",
+    "PLUGIN",
+    "SPEC",
+    "VERSION"
+   ]
+  },
+  "google_apikeys_key": {
+   "check_existing_usage": [
+    "CHECK",
+    "SKIP"
+   ]
+  },
+  "google_app_engine_domain_mapping": {
+   "override_strategy": [
+    "OVERRIDE",
+    "STRICT"
+   ],
+   "ssl_management_type": [
+    "AUTOMATIC",
+    "MANUAL"
+   ],
+   "type": [
+    "A",
+    "AAAA",
+    "CNAME"
+   ]
+  },
+  "google_app_engine_firewall_rule": {
+   "action": [
+    "ALLOW",
+    "DENY",
+    "UNSPECIFIED_ACTION"
+   ]
+  },
+  "google_app_engine_flexible_app_version": {
+   "auth_fail_action": [
+    "AUTH_FAIL_ACTION_REDIRECT",
+    "AUTH_FAIL_ACTION_UNAUTHORIZED"
+   ],
+   "inbound_services": [
+    "INBOUND_SERVICE_CHANNEL_PRESENCE",
+    "INBOUND_SERVICE_MAIL",
+    "INBOUND_SERVICE_MAIL_BOUNCE",
+    "INBOUND_SERVICE_WARMUP",
+    "INBOUND_SERVICE_XMPP_ERROR",
+    "INBOUND_SERVICE_XMPP_MESSAGE",
+    "INBOUND_SERVICE_XMPP_PRESENCE",
+    "INBOUND_SERVICE_XMPP_SUBSCRIBE"
+   ],
+   "instance_ip_mode": [
+    "EXTERNAL",
+    "INTERNAL"
+   ],
+   "login": [
+    "LOGIN_ADMIN",
+    "LOGIN_OPTIONAL",
+    "LOGIN_REQUIRED"
+   ],
+   "redirect_http_response_code": [
+    "REDIRECT_HTTP_RESPONSE_CODE_301",
+    "REDIRECT_HTTP_RESPONSE_CODE_302",
+    "REDIRECT_HTTP_RESPONSE_CODE_303",
+    "REDIRECT_HTTP_RESPONSE_CODE_307"
+   ],
+   "rollout_strategy": [
+    "FIXED",
+    "MANAGED"
+   ],
+   "security_level": [
+    "SECURE_ALWAYS",
+    "SECURE_DEFAULT",
+    "SECURE_NEVER",
+    "SECURE_OPTIONAL"
+   ],
+   "serving_status": [
+    "SERVING",
+    "STOPPED"
+   ]
+  },
+  "google_app_engine_service_network_settings": {
+   "ingress_traffic_allowed": [
+    "INGRESS_TRAFFIC_ALLOWED_ALL",
+    "INGRESS_TRAFFIC_ALLOWED_INTERNAL_AND_LB",
+    "INGRESS_TRAFFIC_ALLOWED_INTERNAL_ONLY",
+    "INGRESS_TRAFFIC_ALLOWED_UNSPECIFIED"
+   ]
+  },
+  "google_app_engine_service_split_traffic": {
+   "shard_by": [
+    "COOKIE",
+    "IP",
+    "RANDOM",
+    "UNSPECIFIED"
+   ]
+  },
+  "google_app_engine_standard_app_version": {
+   "auth_fail_action": [
+    "AUTH_FAIL_ACTION_REDIRECT",
+    "AUTH_FAIL_ACTION_UNAUTHORIZED"
+   ],
+   "inbound_services": [
+    "INBOUND_SERVICE_CHANNEL_PRESENCE",
+    "INBOUND_SERVICE_MAIL",
+    "INBOUND_SERVICE_MAIL_BOUNCE",
+    "INBOUND_SERVICE_WARMUP",
+    "INBOUND_SERVICE_XMPP_ERROR",
+    "INBOUND_SERVICE_XMPP_MESSAGE",
+    "INBOUND_SERVICE_XMPP_PRESENCE",
+    "INBOUND_SERVICE_XMPP_SUBSCRIBE"
+   ],
+   "login": [
+    "LOGIN_ADMIN",
+    "LOGIN_OPTIONAL",
+    "LOGIN_REQUIRED"
+   ],
+   "redirect_http_response_code": [
+    "REDIRECT_HTTP_RESPONSE_CODE_301",
+    "REDIRECT_HTTP_RESPONSE_CODE_302",
+    "REDIRECT_HTTP_RESPONSE_CODE_303",
+    "REDIRECT_HTTP_RESPONSE_CODE_307"
+   ],
+   "security_level": [
+    "SECURE_ALWAYS",
+    "SECURE_DEFAULT",
+    "SECURE_NEVER",
+    "SECURE_OPTIONAL"
+   ],
+   "vpc_egress": [
+    "ALL_TRAFFIC",
+    "PRIVATE_IP_RANGES"
+   ]
+  },
+  "google_apphub_application": {
+   "type": [
+    "DEVELOPMENT",
+    "GLOBAL",
+    "HIGH",
+    "LOW",
+    "MEDIUM",
+    "MISSION_CRITICAL",
+    "PRODUCTION",
+    "REGIONAL",
+    "STAGING",
+    "TEST"
+   ]
+  },
+  "google_artifact_registry_project_config": {
+   "logging_state": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "severity_level": [
+    "ALERT",
+    "CRITICAL",
+    "DEBUG",
+    "EMERGENCY",
+    "ERROR",
+    "INFO",
+    "NOTICE",
+    "WARNING"
+   ]
+  },
+  "google_artifact_registry_repository": {
+   "action": [
+    "DELETE",
+    "KEEP"
+   ],
+   "enablement_config": [
+    "DISABLED",
+    "INHERITED"
+   ],
+   "logging_state": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "mode": [
+    "REMOTE_REPOSITORY",
+    "STANDARD_REPOSITORY",
+    "VIRTUAL_REPOSITORY"
+   ],
+   "repository_base": [
+    "CENTOS",
+    "CENTOS_DEBUG",
+    "CENTOS_STREAM",
+    "CENTOS_VAULT",
+    "DEBIAN",
+    "DEBIAN_SNAPSHOT",
+    "EPEL",
+    "ROCKY",
+    "UBUNTU"
+   ],
+   "severity_level": [
+    "ALERT",
+    "CRITICAL",
+    "DEBUG",
+    "EMERGENCY",
+    "ERROR",
+    "INFO",
+    "NOTICE",
+    "WARNING"
+   ],
+   "tag_state": [
+    "ANY",
+    "TAGGED",
+    "UNTAGGED"
+   ],
+   "version_policy": [
+    "RELEASE",
+    "SNAPSHOT",
+    "VERSION_POLICY_UNSPECIFIED"
+   ]
+  },
+  "google_artifact_registry_rule": {
+   "action": [
+    "ACTION_UNSPECIFIED",
+    "ALLOW",
+    "DENY"
+   ],
+   "operation": [
+    "DOWNLOAD",
+    "OPERATION_UNSPECIFIED"
+   ]
+  },
+  "google_artifact_registry_vpcsc_config": {
+   "vpcsc_policy": [
+    "ALLOW",
+    "DENY"
+   ]
+  },
+  "google_assured_workloads_v2_workload": {
+   "enforcement_mode": [
+    "DETECTIVE",
+    "PREVENTIVE"
+   ],
+   "kaj_enrollment_type": [
+    "KEY_ACCESS_TRANSPARENCY_DISABLED",
+    "KEY_ACCESS_TRANSPARENCY_ENABLED"
+   ]
+  },
+  "google_backup_dr_auto_protection_policy": {
+   "state": [
+    "ACTIVE",
+    "CREATING",
+    "DELETING",
+    "UPDATING"
+   ]
+  },
+  "google_backup_dr_auto_protection_policy_binding": {
+   "state": [
+    "ACTIVE",
+    "CREATING",
+    "DELETION_INITIATED"
+   ]
+  }
+ }
+}

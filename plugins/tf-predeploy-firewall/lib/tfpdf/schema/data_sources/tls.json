@@ -1,0 +1,147 @@
+{
+ "arguments": {
+  "tls_certificate": {
+   "": {
+    "excluded": {
+     "content": [
+      "verify_chain"
+     ]
+    },
+    "kinds": {
+     "bool": [
+      "verify_chain"
+     ],
+     "list(object)": [
+      "certificates"
+     ],
+     "string": [
+      "content",
+      "id",
+      "url"
+     ]
+    },
+    "one_of": [
+     [
+      "content",
+      "url"
+     ]
+    ]
+   },
+   "certificates": {
+    "kinds": {
+     "bool": [
+      "is_ca"
+     ],
+     "number": [
+      "max_path_length",
+      "version"
+     ],
+     "string": [
+      "cert_pem",
+      "issuer",
+      "not_after",
+      "not_before",
+      "public_key_algorithm",
+      "serial_number",
+      "sha1_fingerprint",
+      "signature_algorithm",
+      "subject"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "tls_public_key": {
+   "": {
+    "kinds": {
+     "string": [
+      "algorithm",
+      "id",
+      "private_key_openssh",
+      "private_key_pem",
+      "public_key_fingerprint_md5",
+      "public_key_fingerprint_sha256",
+      "public_key_openssh",
+      "public_key_pem"
+     ]
+    },
+    "one_of": [
+     [
+      "private_key_openssh",
+      "private_key_pem"
+     ]
+    ],
+    "sensitive": [
+     "private_key_openssh",
+     "private_key_pem"
+    ]
+   }
+  }
+ },
+ "provider": "tls",
+ "provider_arguments": {
+  "": {
+   "kinds": {
+    "block": [
+     "proxy"
+    ]
+   }
+  },
+  "proxy": {
+   "kinds": {
+    "bool": [
+     "from_env"
+    ],
+    "string": [
+     "password",
+     "url",
+     "username"
+    ]
+   },
+   "sensitive": [
+    "password"
+   ]
+  }
+ },
+ "provider_block": {
+  "": [
+   "proxy"
+  ],
+  "proxy": [
+   "from_env",
+   "password",
+   "url",
+   "username"
+  ]
+ },
+ "provider_version": "4.4.2",
+ "resource_types": [
+  "tls_cert_request",
+  "tls_locally_signed_cert",
+  "tls_private_key",
+  "tls_self_signed_cert"
+ ],
+ "resources": {
+  "tls_certificate": {
+   "": [
+    "certificates",
+    "content",
+    "id",
+    "url",
+    "verify_chain"
+   ]
+  },
+  "tls_public_key": {
+   "": [
+    "algorithm",
+    "id",
+    "private_key_openssh",
+    "private_key_pem",
+    "public_key_fingerprint_md5",
+    "public_key_fingerprint_sha256",
+    "public_key_openssh",
+    "public_key_pem"
+   ]
+  }
+ }
+}

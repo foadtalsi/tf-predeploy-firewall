@@ -1,0 +1,2606 @@
+{
+ "arguments": {
+  "aws_vpc_peering_connection": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "cidr_block_set",
+      "ipv6_cidr_block_set",
+      "peer_cidr_block_set",
+      "peer_ipv6_cidr_block_set"
+     ],
+     "map(bool)": [
+      "accepter",
+      "requester"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "cidr_block",
+      "id",
+      "owner_id",
+      "peer_cidr_block",
+      "peer_owner_id",
+      "peer_region",
+      "peer_vpc_id",
+      "region",
+      "requester_region",
+      "status",
+      "vpc_id"
+     ]
+    }
+   },
+   "cidr_block_set": {
+    "kinds": {
+     "string": [
+      "cidr_block"
+     ]
+    },
+    "object_type": true
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "ipv6_cidr_block_set": {
+    "kinds": {
+     "string": [
+      "ipv6_cidr_block"
+     ]
+    },
+    "object_type": true
+   },
+   "peer_cidr_block_set": {
+    "kinds": {
+     "string": [
+      "cidr_block"
+     ]
+    },
+    "object_type": true
+   },
+   "peer_ipv6_cidr_block_set": {
+    "kinds": {
+     "string": [
+      "ipv6_cidr_block"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_vpc_peering_connections": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "ids"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "id",
+      "region"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_vpc_security_group_rule": {
+   "": {
+    "kinds": {
+     "bool": [
+      "is_egress"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "from_port",
+      "to_port"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "arn",
+      "cidr_ipv4",
+      "cidr_ipv6",
+      "description",
+      "id",
+      "ip_protocol",
+      "prefix_list_id",
+      "referenced_security_group_id",
+      "region",
+      "security_group_id",
+      "security_group_rule_id"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   }
+  },
+  "aws_vpc_security_group_rules": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "ids"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "id",
+      "region"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   }
+  },
+  "aws_vpclattice_auth_policy": {
+   "": {
+    "formats": {
+     "resource_identifier": "arn"
+    },
+    "kinds": {
+     "string": [
+      "id",
+      "policy",
+      "region",
+      "resource_identifier",
+      "state"
+     ]
+    },
+    "required": [
+     "resource_identifier"
+    ]
+   }
+  },
+  "aws_vpclattice_listener": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "default_action"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "port"
+     ],
+     "string": [
+      "arn",
+      "created_at",
+      "id",
+      "last_updated_at",
+      "listener_id",
+      "listener_identifier",
+      "name",
+      "protocol",
+      "region",
+      "service_arn",
+      "service_id",
+      "service_identifier"
+     ]
+    },
+    "required": [
+     "listener_identifier",
+     "service_identifier"
+    ]
+   },
+   "default_action": {
+    "kinds": {
+     "list(object)": [
+      "fixed_response",
+      "forward"
+     ]
+    },
+    "object_type": true
+   },
+   "default_action.fixed_response": {
+    "kinds": {
+     "number": [
+      "status_code"
+     ]
+    },
+    "object_type": true
+   },
+   "default_action.forward": {
+    "kinds": {
+     "list(object)": [
+      "target_groups"
+     ]
+    },
+    "object_type": true
+   },
+   "default_action.forward.target_groups": {
+    "kinds": {
+     "number": [
+      "weight"
+     ],
+     "string": [
+      "target_group_identifier"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_vpclattice_resource_policy": {
+   "": {
+    "formats": {
+     "resource_arn": "arn"
+    },
+    "kinds": {
+     "string": [
+      "id",
+      "policy",
+      "region",
+      "resource_arn"
+     ]
+    },
+    "required": [
+     "resource_arn"
+    ]
+   }
+  },
+  "aws_vpclattice_service": {
+   "": {
+    "excluded": {
+     "name": [
+      "service_identifier"
+     ]
+    },
+    "kinds": {
+     "list(object)": [
+      "dns_entry"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "idle_timeout_seconds"
+     ],
+     "string": [
+      "arn",
+      "auth_type",
+      "certificate_arn",
+      "custom_domain_name",
+      "id",
+      "name",
+      "region",
+      "service_identifier",
+      "status"
+     ]
+    },
+    "one_of": [
+     [
+      "name",
+      "service_identifier"
+     ]
+    ]
+   },
+   "dns_entry": {
+    "kinds": {
+     "string": [
+      "domain_name",
+      "hosted_zone_id"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_vpclattice_service_network": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "number_of_associated_services",
+      "number_of_associated_vpcs"
+     ],
+     "string": [
+      "arn",
+      "auth_type",
+      "created_at",
+      "id",
+      "last_updated_at",
+      "name",
+      "region",
+      "service_network_identifier"
+     ]
+    },
+    "required": [
+     "service_network_identifier"
+    ]
+   }
+  },
+  "aws_vpclattice_service_network_service_associations": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "items"
+     ],
+     "string": [
+      "region",
+      "service_identifier",
+      "service_network_identifier"
+     ]
+    },
+    "one_of": [
+     [
+      "service_identifier",
+      "service_network_identifier"
+     ]
+    ]
+   },
+   "items": {
+    "kinds": {
+     "list(object)": [
+      "dns_entry"
+     ],
+     "string": [
+      "arn",
+      "created_at",
+      "created_by",
+      "custom_domain_name",
+      "id",
+      "service_arn",
+      "service_id",
+      "service_name",
+      "service_network_arn",
+      "service_network_id",
+      "service_network_name",
+      "status"
+     ]
+    },
+    "object_type": true
+   },
+   "items.dns_entry": {
+    "kinds": {
+     "string": [
+      "domain_name",
+      "hosted_zone_id"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_vpcs": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "ids"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "id",
+      "region"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_vpn_connection": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "routes",
+      "vgw_telemetries"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "category",
+      "core_network_arn",
+      "core_network_attachment_arn",
+      "customer_gateway_configuration",
+      "customer_gateway_id",
+      "gateway_association_state",
+      "pre_shared_key_arn",
+      "region",
+      "state",
+      "transit_gateway_id",
+      "type",
+      "vpn_concentrator_id",
+      "vpn_connection_id",
+      "vpn_gateway_id"
+     ]
+    },
+    "one_of": [
+     [
+      "filter",
+      "vpn_connection_id"
+     ]
+    ]
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "routes": {
+    "kinds": {
+     "string": [
+      "destination_cidr_block",
+      "source",
+      "state"
+     ]
+    },
+    "object_type": true
+   },
+   "vgw_telemetries": {
+    "kinds": {
+     "number": [
+      "accepted_route_count"
+     ],
+     "string": [
+      "last_status_change",
+      "outside_ip_address",
+      "status",
+      "status_message"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_vpn_gateway": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "amazon_side_asn",
+      "arn",
+      "attached_vpc_id",
+      "availability_zone",
+      "id",
+      "region",
+      "state"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_waf_ipset": {
+   "": {
+    "kinds": {
+     "string": [
+      "id",
+      "name"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "aws_waf_rate_based_rule": {
+   "": {
+    "kinds": {
+     "string": [
+      "id",
+      "name"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "aws_waf_rule": {
+   "": {
+    "kinds": {
+     "string": [
+      "id",
+      "name"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "aws_waf_subscribed_rule_group": {
+   "": {
+    "kinds": {
+     "string": [
+      "id",
+      "metric_name",
+      "name"
+     ]
+    },
+    "one_of": [
+     [
+      "metric_name",
+      "name"
+     ]
+    ]
+   }
+  },
+  "aws_waf_web_acl": {
+   "": {
+    "kinds": {
+     "string": [
+      "id",
+      "name"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "aws_wafregional_ipset": {
+   "": {
+    "kinds": {
+     "string": [
+      "id",
+      "name",
+      "region"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "aws_wafregional_rate_based_rule": {
+   "": {
+    "kinds": {
+     "string": [
+      "id",
+      "name",
+      "region"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "aws_wafregional_rule": {
+   "": {
+    "kinds": {
+     "string": [
+      "id",
+      "name",
+      "region"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "aws_wafregional_subscribed_rule_group": {
+   "": {
+    "kinds": {
+     "string": [
+      "id",
+      "metric_name",
+      "name",
+      "region"
+     ]
+    },
+    "one_of": [
+     [
+      "metric_name",
+      "name"
+     ]
+    ]
+   }
+  },
+  "aws_wafregional_web_acl": {
+   "": {
+    "kinds": {
+     "string": [
+      "id",
+      "name",
+      "region"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "aws_wafv2_ip_set": {
+   "": {
+    "kinds": {
+     "set(string)": [
+      "addresses"
+     ],
+     "string": [
+      "arn",
+      "description",
+      "id",
+      "ip_address_version",
+      "name",
+      "region",
+      "scope"
+     ]
+    },
+    "required": [
+     "name",
+     "scope"
+    ],
+    "values": {
+     "scope": [
+      "CLOUDFRONT",
+      "REGIONAL"
+     ]
+    }
+   }
+  },
+  "aws_wafv2_managed_rule_group": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "available_labels",
+      "consumed_labels",
+      "rules"
+     ],
+     "number": [
+      "capacity"
+     ],
+     "string": [
+      "label_namespace",
+      "name",
+      "region",
+      "scope",
+      "sns_topic_arn",
+      "vendor_name",
+      "version_name"
+     ]
+    },
+    "required": [
+     "name",
+     "scope",
+     "vendor_name"
+    ],
+    "values": {
+     "scope": [
+      "CLOUDFRONT",
+      "REGIONAL"
+     ]
+    }
+   },
+   "available_labels": {
+    "kinds": {
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "consumed_labels": {
+    "kinds": {
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "rules": {
+    "kinds": {
+     "list(object)": [
+      "action"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.action": {
+    "kinds": {
+     "list(object)": [
+      "allow",
+      "block",
+      "captcha",
+      "challenge",
+      "count"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.action.allow": {
+    "kinds": {
+     "list(object)": [
+      "custom_request_handling"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.action.allow.custom_request_handling": {
+    "kinds": {
+     "list(object)": [
+      "insert_header"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.action.allow.custom_request_handling.insert_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.action.block": {
+    "kinds": {
+     "list(object)": [
+      "custom_response"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.action.block.custom_response": {
+    "kinds": {
+     "list(object)": [
+      "response_header"
+     ],
+     "number": [
+      "response_code"
+     ],
+     "string": [
+      "custom_response_body_key"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.action.block.custom_response.response_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.action.captcha": {
+    "kinds": {
+     "list(object)": [
+      "custom_request_handling"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.action.captcha.custom_request_handling": {
+    "kinds": {
+     "list(object)": [
+      "insert_header"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.action.captcha.custom_request_handling.insert_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.action.challenge": {
+    "kinds": {
+     "list(object)": [
+      "custom_request_handling"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.action.challenge.custom_request_handling": {
+    "kinds": {
+     "list(object)": [
+      "insert_header"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.action.challenge.custom_request_handling.insert_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.action.count": {
+    "kinds": {
+     "list(object)": [
+      "custom_request_handling"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.action.count.custom_request_handling": {
+    "kinds": {
+     "list(object)": [
+      "insert_header"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.action.count.custom_request_handling.insert_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_wafv2_regex_pattern_set": {
+   "": {
+    "kinds": {
+     "set(object)": [
+      "regular_expression"
+     ],
+     "string": [
+      "arn",
+      "description",
+      "id",
+      "name",
+      "region",
+      "scope"
+     ]
+    },
+    "required": [
+     "name",
+     "scope"
+    ],
+    "values": {
+     "scope": [
+      "CLOUDFRONT",
+      "REGIONAL"
+     ]
+    }
+   },
+   "regular_expression": {
+    "kinds": {
+     "string": [
+      "regex_string"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_wafv2_rule_group": {
+   "": {
+    "kinds": {
+     "string": [
+      "arn",
+      "description",
+      "id",
+      "name",
+      "region",
+      "scope"
+     ]
+    },
+    "required": [
+     "name",
+     "scope"
+    ],
+    "values": {
+     "scope": [
+      "CLOUDFRONT",
+      "REGIONAL"
+     ]
+    }
+   }
+  },
+  "aws_wafv2_web_acl": {
+   "": {
+    "excluded": {
+     "name": [
+      "resource_arn"
+     ]
+    },
+    "formats": {
+     "resource_arn": "arn"
+    },
+    "kinds": {
+     "string": [
+      "arn",
+      "description",
+      "id",
+      "name",
+      "region",
+      "resource_arn",
+      "scope"
+     ]
+    },
+    "one_of": [
+     [
+      "name",
+      "resource_arn"
+     ]
+    ],
+    "required": [
+     "scope"
+    ],
+    "values": {
+     "scope": [
+      "CLOUDFRONT",
+      "REGIONAL"
+     ]
+    }
+   }
+  },
+  "aws_workspaces_bundle": {
+   "": {
+    "excluded": {
+     "bundle_id": [
+      "name",
+      "owner"
+     ]
+    },
+    "kinds": {
+     "list(object)": [
+      "compute_type",
+      "root_storage",
+      "user_storage"
+     ],
+     "string": [
+      "bundle_id",
+      "description",
+      "id",
+      "name",
+      "owner",
+      "region"
+     ]
+    }
+   },
+   "compute_type": {
+    "kinds": {
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "root_storage": {
+    "kinds": {
+     "string": [
+      "capacity"
+     ]
+    },
+    "object_type": true
+   },
+   "user_storage": {
+    "kinds": {
+     "string": [
+      "capacity"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_workspaces_directory": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "certificate_based_auth_properties",
+      "saml_properties",
+      "self_service_permissions",
+      "workspace_access_properties",
+      "workspace_creation_properties"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "set(object)": [
+      "active_directory_config"
+     ],
+     "set(string)": [
+      "dns_ip_addresses",
+      "ip_group_ids",
+      "subnet_ids"
+     ],
+     "string": [
+      "alias",
+      "customer_user_name",
+      "directory_id",
+      "directory_name",
+      "directory_type",
+      "iam_role_id",
+      "id",
+      "region",
+      "registration_code",
+      "tenancy",
+      "user_identity_type",
+      "workspace_directory_description",
+      "workspace_directory_name",
+      "workspace_security_group_id",
+      "workspace_type"
+     ]
+    },
+    "required": [
+     "directory_id"
+    ]
+   },
+   "active_directory_config": {
+    "kinds": {
+     "string": [
+      "domain_name",
+      "service_account_secret_arn"
+     ]
+    },
+    "object_type": true
+   },
+   "certificate_based_auth_properties": {
+    "kinds": {
+     "string": [
+      "certificate_authority_arn",
+      "status"
+     ]
+    },
+    "object_type": true
+   },
+   "saml_properties": {
+    "kinds": {
+     "string": [
+      "relay_state_parameter_name",
+      "status",
+      "user_access_url"
+     ]
+    },
+    "object_type": true
+   },
+   "self_service_permissions": {
+    "kinds": {
+     "bool": [
+      "change_compute_type",
+      "increase_volume_size",
+      "rebuild_workspace",
+      "restart_workspace",
+      "switch_running_mode"
+     ]
+    },
+    "object_type": true
+   },
+   "workspace_access_properties": {
+    "kinds": {
+     "list(object)": [
+      "access_endpoint_config"
+     ],
+     "string": [
+      "device_type_android",
+      "device_type_chromeos",
+      "device_type_ios",
+      "device_type_linux",
+      "device_type_osx",
+      "device_type_web",
+      "device_type_windows",
+      "device_type_zeroclient"
+     ]
+    },
+    "object_type": true
+   },
+   "workspace_access_properties.access_endpoint_config": {
+    "kinds": {
+     "list(string)": [
+      "internet_fallback_protocols"
+     ],
+     "set(object)": [
+      "access_endpoints"
+     ]
+    },
+    "object_type": true
+   },
+   "workspace_access_properties.access_endpoint_config.access_endpoints": {
+    "kinds": {
+     "string": [
+      "access_endpoint_type",
+      "vpc_endpoint_id"
+     ]
+    },
+    "object_type": true
+   },
+   "workspace_creation_properties": {
+    "kinds": {
+     "bool": [
+      "enable_internet_access",
+      "enable_maintenance_mode",
+      "user_enabled_as_local_administrator"
+     ],
+     "string": [
+      "custom_security_group_id",
+      "default_ou"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_workspaces_image": {
+   "": {
+    "kinds": {
+     "string": [
+      "description",
+      "id",
+      "image_id",
+      "name",
+      "operating_system_type",
+      "region",
+      "required_tenancy",
+      "state"
+     ]
+    },
+    "required": [
+     "image_id"
+    ]
+   }
+  },
+  "aws_workspaces_workspace": {
+   "": {
+    "excluded": {
+     "directory_id": [
+      "workspace_id"
+     ],
+     "user_name": [
+      "workspace_id"
+     ]
+    },
+    "kinds": {
+     "bool": [
+      "root_volume_encryption_enabled",
+      "user_volume_encryption_enabled"
+     ],
+     "list(object)": [
+      "workspace_properties"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "string": [
+      "bundle_id",
+      "computer_name",
+      "directory_id",
+      "id",
+      "ip_address",
+      "region",
+      "state",
+      "user_name",
+      "volume_encryption_key",
+      "workspace_id"
+     ]
+    },
+    "needs": {
+     "directory_id": [
+      "user_name"
+     ],
+     "user_name": [
+      "directory_id"
+     ]
+    }
+   },
+   "workspace_properties": {
+    "kinds": {
+     "number": [
+      "root_volume_size_gib",
+      "running_mode_auto_stop_timeout_in_minutes",
+      "user_volume_size_gib"
+     ],
+     "string": [
+      "compute_type_name",
+      "running_mode"
+     ]
+    },
+    "object_type": true
+   }
+  }
+ },
+ "provider": "aws",
+ "provider_arguments": {
+  "": {
+   "kinds": {
+    "block": [
+     "assume_role",
+     "assume_role_with_web_identity",
+     "default_tags",
+     "ignore_tags"
+    ],
+    "bool": [
+     "insecure",
+     "s3_use_path_style",
+     "skip_credentials_validation",
+     "skip_region_validation",
+     "skip_requesting_account_id",
+     "use_dualstack_endpoint",
+     "use_fips_endpoint"
+    ],
+    "list(string)": [
+     "shared_config_files",
+     "shared_credentials_files",
+     "user_agent"
+    ],
+    "number": [
+     "max_retries",
+     "token_bucket_rate_limiter_capacity"
+    ],
+    "set(string)": [
+     "allowed_account_ids",
+     "forbidden_account_ids"
+    ],
+    "set_block": [
+     "endpoints"
+    ],
+    "string": [
+     "access_key",
+     "custom_ca_bundle",
+     "ec2_metadata_service_endpoint",
+     "ec2_metadata_service_endpoint_mode",
+     "http_proxy",
+     "https_proxy",
+     "no_proxy",
+     "profile",
+     "region",
+     "retry_mode",
+     "s3_us_east_1_regional_endpoint",
+     "secret_key",
+     "skip_metadata_api_check",
+     "sts_region",
+     "tag_policy_compliance",
+     "token"
+    ]
+   }
+  },
+  "assume_role": {
+   "kinds": {
+    "map(string)": [
+     "tags"
+    ],
+    "set(string)": [
+     "policy_arns",
+     "transitive_tag_keys"
+    ],
+    "string": [
+     "duration",
+     "external_id",
+     "policy",
+     "role_arn",
+     "session_name",
+     "source_identity"
+    ]
+   }
+  },
+  "assume_role_with_web_identity": {
+   "kinds": {
+    "set(string)": [
+     "policy_arns"
+    ],
+    "string": [
+     "duration",
+     "policy",
+     "role_arn",
+     "session_name",
+     "web_identity_token",
+     "web_identity_token_file"
+    ]
+   }
+  },
+  "default_tags": {
+   "kinds": {
+    "map(string)": [
+     "tags"
+    ]
+   }
+  },
+  "endpoints": {
+   "kinds": {
+    "string": [
+     "accessanalyzer",
+     "account",
+     "accountaccess",
+     "acm",
+     "acmpca",
+     "agentregistry",
+     "amg",
+     "amp",
+     "amplify",
+     "apigateway",
+     "apigatewayv2",
+     "appautoscaling",
+     "appconfig",
+     "appfabric",
+     "appflow",
+     "appintegrations",
+     "appintegrationsservice",
+     "applicationautoscaling",
+     "applicationinsights",
+     "applicationsignals",
+     "appmesh",
+     "appregistry",
+     "apprunner",
+     "appstream",
+     "appsync",
+     "arcregionswitch",
+     "arczonalshift",
+     "athena",
+     "auditmanager",
+     "autoscaling",
+     "autoscalingplans",
+     "backup",
+     "batch",
+     "bcmdataexports",
+     "beanstalk",
+     "bedrock",
+     "bedrockagent",
+     "bedrockagentcore",
+     "bedrockdataautomation",
+     "bedrockruntime",
+     "billing",
+     "budgets",
+     "ce",
+     "chatbot",
+     "chime",
+     "chimesdkmediapipelines",
+     "chimesdkvoice",
+     "cleanrooms",
+     "cloud9",
+     "cloudcontrol",
+     "cloudcontrolapi",
+     "cloudformation",
+     "cloudfront",
+     "cloudfrontkeyvaluestore",
+     "cloudhsm",
+     "cloudhsmv2",
+     "cloudsearch",
+     "cloudtrail",
+     "cloudwatch",
+     "cloudwatchevents",
+     "cloudwatchevidently",
+     "cloudwatchlog",
+     "cloudwatchlogs",
+     "cloudwatchobservabilityaccessmanager",
+     "cloudwatchomni",
+     "cloudwatchrum",
+     "codeartifact",
+     "codebuild",
+     "codecatalyst",
+     "codecommit",
+     "codeconnections",
+     "codedeploy",
+     "codeguruprofiler",
+     "codegurureviewer",
+     "codepipeline",
+     "codestarconnections",
+     "codestarnotifications",
+     "cognitoidentity",
+     "cognitoidentityprovider",
+     "cognitoidp",
+     "comprehend",
+     "computeoptimizer",
+     "config",
+     "configservice",
+     "connect",
+     "connectcases",
+     "continuum",
+     "controltower",
+     "costandusagereportservice",
+     "costexplorer",
+     "costoptimizationhub",
+     "cur",
+     "customerprofiles",
+     "databasemigration",
+     "databasemigrationservice",
+     "databrew",
+     "dataexchange",
+     "datapipeline",
+     "datasync",
+     "datazone",
+     "dax",
+     "deploy",
+     "detective",
+     "devicefarm",
+     "devopsagent",
+     "devopsguru",
+     "directconnect",
+     "directoryservice",
+     "directoryservicedata",
+     "dlm",
+     "dms",
+     "docdb",
+     "docdbelastic",
+     "drs",
+     "ds",
+     "dsql",
+     "dynamodb",
+     "ec2",
+     "ecr",
+     "ecrpublic",
+     "ecs",
+     "efs",
+     "eks",
+     "elasticache",
+     "elasticbeanstalk",
+     "elasticloadbalancing",
+     "elasticloadbalancingv2",
+     "elasticsearch",
+     "elasticsearchservice",
+     "elastictranscoder",
+     "elb",
+     "elbv2",
+     "emr",
+     "emrcontainers",
+     "emrserverless",
+     "es",
+     "eventbridge",
+     "eventbridgev2",
+     "events",
+     "evidently",
+     "evs",
+     "finspace",
+     "firehose",
+     "fis",
+     "fms",
+     "fsx",
+     "gamelift",
+     "glacier",
+     "globalaccelerator",
+     "glue",
+     "gluedatabrew",
+     "grafana",
+     "greengrass",
+     "groundstation",
+     "guardduty",
+     "healthlake",
+     "iam",
+     "identitystore",
+     "imagebuilder",
+     "inspector",
+     "inspector2",
+     "inspectorv2",
+     "interconnect",
+     "internetmonitor",
+     "invoicing",
+     "iot",
+     "ivs",
+     "ivschat",
+     "kafka",
+     "kafkaconnect",
+     "kendra",
+     "keyspaces",
+     "kinesis",
+     "kinesisanalytics",
+     "kinesisanalyticsv2",
+     "kinesisvideo",
+     "kms",
+     "lakeformation",
+     "lambda",
+     "lambdacore",
+     "lambdamicrovms",
+     "lambdaweb",
+     "launchwizard",
+     "lex",
+     "lexmodelbuilding",
+     "lexmodelbuildingservice",
+     "lexmodels",
+     "lexmodelsv2",
+     "lexv2models",
+     "licensemanager",
+     "lightsail",
+     "location",
+     "locationservice",
+     "logs",
+     "m2",
+     "macie2",
+     "mailmanager",
+     "managedgrafana",
+     "mediaconnect",
+     "mediaconvert",
+     "medialive",
+     "mediapackage",
+     "mediapackagev2",
+     "mediapackagevod",
+     "mediastore",
+     "memorydb",
+     "mgn",
+     "mpa",
+     "mq",
+     "msk",
+     "mwaa",
+     "mwaaserverless",
+     "neptune",
+     "neptunegraph",
+     "networkfirewall",
+     "networkflowmonitor",
+     "networkmanager",
+     "networkmonitor",
+     "networksecuritymanager",
+     "notifications",
+     "notificationscontacts",
+     "oam",
+     "observabilityadmin",
+     "odb",
+     "opensearch",
+     "opensearchingestion",
+     "opensearchserverless",
+     "opensearchservice",
+     "organizations",
+     "osis",
+     "outposts",
+     "paymentcryptography",
+     "pcaconnectorad",
+     "pcs",
+     "pinpoint",
+     "pinpointsmsvoicev2",
+     "pipes",
+     "polly",
+     "pricing",
+     "pricingplanmanager",
+     "prometheus",
+     "prometheusservice",
+     "qbusiness",
+     "qldb",
+     "quicksight",
+     "ram",
+     "rbin",
+     "rds",
+     "rdsdata",
+     "rdsdataservice",
+     "recyclebin",
+     "redshift",
+     "redshiftdata",
+     "redshiftdataapiservice",
+     "redshiftserverless",
+     "rekognition",
+     "resiliencehub",
+     "resiliencehubv2",
+     "resourceexplorer2",
+     "resourcegroups",
+     "resourcegroupstagging",
+     "resourcegroupstaggingapi",
+     "rolesanywhere",
+     "route53",
+     "route53domains",
+     "route53profiles",
+     "route53recoverycontrolconfig",
+     "route53recoveryreadiness",
+     "route53resolver",
+     "rum",
+     "s3",
+     "s3api",
+     "s3control",
+     "s3files",
+     "s3outposts",
+     "s3tables",
+     "s3vectors",
+     "sagemaker",
+     "savingsplans",
+     "scheduler",
+     "schemas",
+     "secretsmanager",
+     "securityhub",
+     "securityir",
+     "securitylake",
+     "serverlessapplicationrepository",
+     "serverlessapprepo",
+     "serverlessrepo",
+     "servicecatalog",
+     "servicecatalogappregistry",
+     "servicediscovery",
+     "servicequotas",
+     "ses",
+     "sesv2",
+     "sfn",
+     "shield",
+     "signer",
+     "sns",
+     "sqs",
+     "ssm",
+     "ssmcontacts",
+     "ssmincidents",
+     "ssmquicksetup",
+     "ssmsap",
+     "sso",
+     "ssoadmin",
+     "stepfunctions",
+     "storagegateway",
+     "sts",
+     "swf",
+     "synthetics",
+     "taxsettings",
+     "timestreaminfluxdb",
+     "timestreamquery",
+     "timestreamwrite",
+     "transcribe",
+     "transcribeservice",
+     "transfer",
+     "uxc",
+     "verifiedpermissions",
+     "vpclattice",
+     "waf",
+     "wafregional",
+     "wafv2",
+     "wellarchitected",
+     "workmail",
+     "workspaces",
+     "workspacesweb",
+     "xray"
+    ]
+   }
+  },
+  "ignore_tags": {
+   "kinds": {
+    "set(string)": [
+     "key_prefixes",
+     "keys"
+    ]
+   }
+  }
+ },
+ "provider_block": {
+  "": [
+   "access_key",
+   "allowed_account_ids",
+   "assume_role",
+   "assume_role_with_web_identity",
+   "custom_ca_bundle",
+   "default_tags",
+   "ec2_metadata_service_endpoint",
+   "ec2_metadata_service_endpoint_mode",
+   "endpoints",
+   "forbidden_account_ids",
+   "http_proxy",
+   "https_proxy",
+   "ignore_tags",
+   "insecure",
+   "max_retries",
+   "no_proxy",
+   "profile",
+   "region",
+   "retry_mode",
+   "s3_us_east_1_regional_endpoint",
+   "s3_use_path_style",
+   "secret_key",
+   "shared_config_files",
+   "shared_credentials_files",
+   "skip_credentials_validation",
+   "skip_metadata_api_check",
+   "skip_region_validation",
+   "skip_requesting_account_id",
+   "sts_region",
+   "tag_policy_compliance",
+   "token",
+   "token_bucket_rate_limiter_capacity",
+   "use_dualstack_endpoint",
+   "use_fips_endpoint",
+   "user_agent"
+  ],
+  "assume_role": [
+   "duration",
+   "external_id",
+   "policy",
+   "policy_arns",
+   "role_arn",
+   "session_name",
+   "source_identity",
+   "tags",
+   "transitive_tag_keys"
+  ],
+  "assume_role_with_web_identity": [
+   "duration",
+   "policy",
+   "policy_arns",
+   "role_arn",
+   "session_name",
+   "web_identity_token",
+   "web_identity_token_file"
+  ],
+  "default_tags": [
+   "tags"
+  ],
+  "endpoints": [
+   "accessanalyzer",
+   "account",
+   "accountaccess",
+   "acm",
+   "acmpca",
+   "agentregistry",
+   "amg",
+   "amp",
+   "amplify",
+   "apigateway",
+   "apigatewayv2",
+   "appautoscaling",
+   "appconfig",
+   "appfabric",
+   "appflow",
+   "appintegrations",
+   "appintegrationsservice",
+   "applicationautoscaling",
+   "applicationinsights",
+   "applicationsignals",
+   "appmesh",
+   "appregistry",
+   "apprunner",
+   "appstream",
+   "appsync",
+   "arcregionswitch",
+   "arczonalshift",
+   "athena",
+   "auditmanager",
+   "autoscaling",
+   "autoscalingplans",
+   "backup",
+   "batch",
+   "bcmdataexports",
+   "beanstalk",
+   "bedrock",
+   "bedrockagent",
+   "bedrockagentcore",
+   "bedrockdataautomation",
+   "bedrockruntime",
+   "billing",
+   "budgets",
+   "ce",
+   "chatbot",
+   "chime",
+   "chimesdkmediapipelines",
+   "chimesdkvoice",
+   "cleanrooms",
+   "cloud9",
+   "cloudcontrol",
+   "cloudcontrolapi",
+   "cloudformation",
+   "cloudfront",
+   "cloudfrontkeyvaluestore",
+   "cloudhsm",
+   "cloudhsmv2",
+   "cloudsearch",
+   "cloudtrail",
+   "cloudwatch",
+   "cloudwatchevents",
+   "cloudwatchevidently",
+   "cloudwatchlog",
+   "cloudwatchlogs",
+   "cloudwatchobservabilityaccessmanager",
+   "cloudwatchomni",
+   "cloudwatchrum",
+   "codeartifact",
+   "codebuild",
+   "codecatalyst",
+   "codecommit",
+   "codeconnections",
+   "codedeploy",
+   "codeguruprofiler",
+   "codegurureviewer",
+   "codepipeline",
+   "codestarconnections",
+   "codestarnotifications",
+   "cognitoidentity",
+   "cognitoidentityprovider",
+   "cognitoidp",
+   "comprehend",
+   "computeoptimizer",
+   "config",
+   "configservice",
+   "connect",
+   "connectcases",
+   "continuum",
+   "controltower",
+   "costandusagereportservice",
+   "costexplorer",
+   "costoptimizationhub",
+   "cur",
+   "customerprofiles",
+   "databasemigration",
+   "databasemigrationservice",
+   "databrew",
+   "dataexchange",
+   "datapipeline",
+   "datasync",
+   "datazone",
+   "dax",
+   "deploy",
+   "detective",
+   "devicefarm",
+   "devopsagent",
+   "devopsguru",
+   "directconnect",
+   "directoryservice",
+   "directoryservicedata",
+   "dlm",
+   "dms",
+   "docdb",
+   "docdbelastic",
+   "drs",
+   "ds",
+   "dsql",
+   "dynamodb",
+   "ec2",
+   "ecr",
+   "ecrpublic",
+   "ecs",
+   "efs",
+   "eks",
+   "elasticache",
+   "elasticbeanstalk",
+   "elasticloadbalancing",
+   "elasticloadbalancingv2",
+   "elasticsearch",
+   "elasticsearchservice",
+   "elastictranscoder",
+   "elb",
+   "elbv2",
+   "emr",
+   "emrcontainers",
+   "emrserverless",
+   "es",
+   "eventbridge",
+   "eventbridgev2",
+   "events",
+   "evidently",
+   "evs",
+   "finspace",
+   "firehose",
+   "fis",
+   "fms",
+   "fsx",
+   "gamelift",
+   "glacier",
+   "globalaccelerator",
+   "glue",
+   "gluedatabrew",
+   "grafana",
+   "greengrass",
+   "groundstation",
+   "guardduty",
+   "healthlake",
+   "iam",
+   "identitystore",
+   "imagebuilder",
+   "inspector",
+   "inspector2",
+   "inspectorv2",
+   "interconnect",
+   "internetmonitor",
+   "invoicing",
+   "iot",
+   "ivs",
+   "ivschat",
+   "kafka",
+   "kafkaconnect",
+   "kendra",
+   "keyspaces",
+   "kinesis",
+   "kinesisanalytics",
+   "kinesisanalyticsv2",
+   "kinesisvideo",
+   "kms",
+   "lakeformation",
+   "lambda",
+   "lambdacore",
+   "lambdamicrovms",
+   "lambdaweb",
+   "launchwizard",
+   "lex",
+   "lexmodelbuilding",
+   "lexmodelbuildingservice",
+   "lexmodels",
+   "lexmodelsv2",
+   "lexv2models",
+   "licensemanager",
+   "lightsail",
+   "location",
+   "locationservice",
+   "logs",
+   "m2",
+   "macie2",
+   "mailmanager",
+   "managedgrafana",
+   "mediaconnect",
+   "mediaconvert",
+   "medialive",
+   "mediapackage",
+   "mediapackagev2",
+   "mediapackagevod",
+   "mediastore",
+   "memorydb",
+   "mgn",
+   "mpa",
+   "mq",
+   "msk",
+   "mwaa",
+   "mwaaserverless",
+   "neptune",
+   "neptunegraph",
+   "networkfirewall",
+   "networkflowmonitor",
+   "networkmanager",
+   "networkmonitor",
+   "networksecuritymanager",
+   "notifications",
+   "notificationscontacts",
+   "oam",
+   "observabilityadmin",
+   "odb",
+   "opensearch",
+   "opensearchingestion",
+   "opensearchserverless",
+   "opensearchservice",
+   "organizations",
+   "osis",
+   "outposts",
+   "paymentcryptography",
+   "pcaconnectorad",
+   "pcs",
+   "pinpoint",
+   "pinpointsmsvoicev2",
+   "pipes",
+   "polly",
+   "pricing",
+   "pricingplanmanager",
+   "prometheus",
+   "prometheusservice",
+   "qbusiness",
+   "qldb",
+   "quicksight",
+   "ram",
+   "rbin",
+   "rds",
+   "rdsdata",
+   "rdsdataservice",
+   "recyclebin",
+   "redshift",
+   "redshiftdata",
+   "redshiftdataapiservice",
+   "redshiftserverless",
+   "rekognition",
+   "resiliencehub",
+   "resiliencehubv2",
+   "resourceexplorer2",
+   "resourcegroups",
+   "resourcegroupstagging",
+   "resourcegroupstaggingapi",
+   "rolesanywhere",
+   "route53",
+   "route53domains",
+   "route53profiles",
+   "route53recoverycontrolconfig",
+   "route53recoveryreadiness",
+   "route53resolver",
+   "rum",
+   "s3",
+   "s3api",
+   "s3control",
+   "s3files",
+   "s3outposts",
+   "s3tables",
+   "s3vectors",
+   "sagemaker",
+   "savingsplans",
+   "scheduler",
+   "schemas",
+   "secretsmanager",
+   "securityhub",
+   "securityir",
+   "securitylake",
+   "serverlessapplicationrepository",
+   "serverlessapprepo",
+   "serverlessrepo",
+   "servicecatalog",
+   "servicecatalogappregistry",
+   "servicediscovery",
+   "servicequotas",
+   "ses",
+   "sesv2",
+   "sfn",
+   "shield",
+   "signer",
+   "sns",
+   "sqs",
+   "ssm",
+   "ssmcontacts",
+   "ssmincidents",
+   "ssmquicksetup",
+   "ssmsap",
+   "sso",
+   "ssoadmin",
+   "stepfunctions",
+   "storagegateway",
+   "sts",
+   "swf",
+   "synthetics",
+   "taxsettings",
+   "timestreaminfluxdb",
+   "timestreamquery",
+   "timestreamwrite",
+   "transcribe",
+   "transcribeservice",
+   "transfer",
+   "uxc",
+   "verifiedpermissions",
+   "vpclattice",
+   "waf",
+   "wafregional",
+   "wafv2",
+   "wellarchitected",
+   "workmail",
+   "workspaces",
+   "workspacesweb",
+   "xray"
+  ],
+  "ignore_tags": [
+   "key_prefixes",
+   "keys"
+  ]
+ },
+ "provider_version": "6.75.0",
+ "resources": {
+  "aws_vpc_peering_connection": {
+   "": [
+    "accepter",
+    "cidr_block",
+    "cidr_block_set",
+    "filter",
+    "id",
+    "ipv6_cidr_block_set",
+    "owner_id",
+    "peer_cidr_block",
+    "peer_cidr_block_set",
+    "peer_ipv6_cidr_block_set",
+    "peer_owner_id",
+    "peer_region",
+    "peer_vpc_id",
+    "region",
+    "requester",
+    "requester_region",
+    "status",
+    "tags",
+    "timeouts",
+    "vpc_id"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_vpc_peering_connections": {
+   "": [
+    "filter",
+    "id",
+    "ids",
+    "region",
+    "tags",
+    "timeouts"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_vpc_security_group_rule": {
+   "": [
+    "arn",
+    "cidr_ipv4",
+    "cidr_ipv6",
+    "description",
+    "filter",
+    "from_port",
+    "id",
+    "ip_protocol",
+    "is_egress",
+    "prefix_list_id",
+    "referenced_security_group_id",
+    "region",
+    "security_group_id",
+    "security_group_rule_id",
+    "tags",
+    "to_port"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ]
+  },
+  "aws_vpc_security_group_rules": {
+   "": [
+    "filter",
+    "id",
+    "ids",
+    "region",
+    "tags"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ]
+  },
+  "aws_vpclattice_auth_policy": {
+   "": [
+    "id",
+    "policy",
+    "region",
+    "resource_identifier",
+    "state"
+   ]
+  },
+  "aws_vpclattice_listener": {
+   "": [
+    "arn",
+    "created_at",
+    "default_action",
+    "id",
+    "last_updated_at",
+    "listener_id",
+    "listener_identifier",
+    "name",
+    "port",
+    "protocol",
+    "region",
+    "service_arn",
+    "service_id",
+    "service_identifier",
+    "tags"
+   ]
+  },
+  "aws_vpclattice_resource_policy": {
+   "": [
+    "id",
+    "policy",
+    "region",
+    "resource_arn"
+   ]
+  },
+  "aws_vpclattice_service": {
+   "": [
+    "arn",
+    "auth_type",
+    "certificate_arn",
+    "custom_domain_name",
+    "dns_entry",
+    "id",
+    "idle_timeout_seconds",
+    "name",
+    "region",
+    "service_identifier",
+    "status",
+    "tags"
+   ]
+  },
+  "aws_vpclattice_service_network": {
+   "": [
+    "arn",
+    "auth_type",
+    "created_at",
+    "id",
+    "last_updated_at",
+    "name",
+    "number_of_associated_services",
+    "number_of_associated_vpcs",
+    "region",
+    "service_network_identifier",
+    "tags"
+   ]
+  },
+  "aws_vpclattice_service_network_service_associations": {
+   "": [
+    "items",
+    "region",
+    "service_identifier",
+    "service_network_identifier"
+   ]
+  },
+  "aws_vpcs": {
+   "": [
+    "filter",
+    "id",
+    "ids",
+    "region",
+    "tags",
+    "timeouts"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_vpn_connection": {
+   "": [
+    "category",
+    "core_network_arn",
+    "core_network_attachment_arn",
+    "customer_gateway_configuration",
+    "customer_gateway_id",
+    "filter",
+    "gateway_association_state",
+    "pre_shared_key_arn",
+    "region",
+    "routes",
+    "state",
+    "tags",
+    "transit_gateway_id",
+    "type",
+    "vgw_telemetries",
+    "vpn_concentrator_id",
+    "vpn_connection_id",
+    "vpn_gateway_id"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ]
+  },
+  "aws_vpn_gateway": {
+   "": [
+    "amazon_side_asn",
+    "arn",
+    "attached_vpc_id",
+    "availability_zone",
+    "filter",
+    "id",
+    "region",
+    "state",
+    "tags",
+    "timeouts"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_waf_ipset": {
+   "": [
+    "id",
+    "name"
+   ]
+  },
+  "aws_waf_rate_based_rule": {
+   "": [
+    "id",
+    "name"
+   ]
+  },
+  "aws_waf_rule": {
+   "": [
+    "id",
+    "name"
+   ]
+  },
+  "aws_waf_subscribed_rule_group": {
+   "": [
+    "id",
+    "metric_name",
+    "name"
+   ]
+  },
+  "aws_waf_web_acl": {
+   "": [
+    "id",
+    "name"
+   ]
+  },
+  "aws_wafregional_ipset": {
+   "": [
+    "id",
+    "name",
+    "region"
+   ]
+  },
+  "aws_wafregional_rate_based_rule": {
+   "": [
+    "id",
+    "name",
+    "region"
+   ]
+  },
+  "aws_wafregional_rule": {
+   "": [
+    "id",
+    "name",
+    "region"
+   ]
+  },
+  "aws_wafregional_subscribed_rule_group": {
+   "": [
+    "id",
+    "metric_name",
+    "name",
+    "region"
+   ]
+  },
+  "aws_wafregional_web_acl": {
+   "": [
+    "id",
+    "name",
+    "region"
+   ]
+  },
+  "aws_wafv2_ip_set": {
+   "": [
+    "addresses",
+    "arn",
+    "description",
+    "id",
+    "ip_address_version",
+    "name",
+    "region",
+    "scope"
+   ]
+  },
+  "aws_wafv2_managed_rule_group": {
+   "": [
+    "available_labels",
+    "capacity",
+    "consumed_labels",
+    "label_namespace",
+    "name",
+    "region",
+    "rules",
+    "scope",
+    "sns_topic_arn",
+    "vendor_name",
+    "version_name"
+   ]
+  },
+  "aws_wafv2_regex_pattern_set": {
+   "": [
+    "arn",
+    "description",
+    "id",
+    "name",
+    "region",
+    "regular_expression",
+    "scope"
+   ]
+  },
+  "aws_wafv2_rule_group": {
+   "": [
+    "arn",
+    "description",
+    "id",
+    "name",
+    "region",
+    "scope"
+   ]
+  },
+  "aws_wafv2_web_acl": {
+   "": [
+    "arn",
+    "description",
+    "id",
+    "name",
+    "region",
+    "resource_arn",
+    "scope"
+   ]
+  },
+  "aws_workspaces_bundle": {
+   "": [
+    "bundle_id",
+    "compute_type",
+    "description",
+    "id",
+    "name",
+    "owner",
+    "region",
+    "root_storage",
+    "user_storage"
+   ]
+  },
+  "aws_workspaces_directory": {
+   "": [
+    "active_directory_config",
+    "alias",
+    "certificate_based_auth_properties",
+    "customer_user_name",
+    "directory_id",
+    "directory_name",
+    "directory_type",
+    "dns_ip_addresses",
+    "iam_role_id",
+    "id",
+    "ip_group_ids",
+    "region",
+    "registration_code",
+    "saml_properties",
+    "self_service_permissions",
+    "subnet_ids",
+    "tags",
+    "tenancy",
+    "user_identity_type",
+    "workspace_access_properties",
+    "workspace_creation_properties",
+    "workspace_directory_description",
+    "workspace_directory_name",
+    "workspace_security_group_id",
+    "workspace_type"
+   ]
+  },
+  "aws_workspaces_image": {
+   "": [
+    "description",
+    "id",
+    "image_id",
+    "name",
+    "operating_system_type",
+    "region",
+    "required_tenancy",
+    "state"
+   ]
+  },
+  "aws_workspaces_workspace": {
+   "": [
+    "bundle_id",
+    "computer_name",
+    "directory_id",
+    "id",
+    "ip_address",
+    "region",
+    "root_volume_encryption_enabled",
+    "state",
+    "tags",
+    "user_name",
+    "user_volume_encryption_enabled",
+    "volume_encryption_key",
+    "workspace_id",
+    "workspace_properties"
+   ]
+  }
+ }
+}

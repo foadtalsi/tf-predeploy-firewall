@@ -27,6 +27,7 @@ import sys
 import tomllib
 from importlib.metadata import distribution
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 PACKAGE = ROOT / "src" / "tfpdf"
@@ -44,27 +45,42 @@ LEFT_OUT = {
 }
 
 #: The directory holds files of 256 KiB and more for manual review; stay clearly below.
-MAX_PACK_BYTES = 200 * 1024
+MAX_PACK_BYTES = 180 * 1024
 
 
-def _pack_text(document: dict[str, object], resources: dict[str, object]) -> bytes:
-    content = {**document, "resources": resources}
-    return (json.dumps(content, indent=1, sort_keys=True) + "\n").encode()
+#: The parts of a document with an entry per resource type or data source.
+BY_TYPE = ("resources", "arguments")
 
 
-def split_pack(document: dict[str, object]) -> list[bytes]:
+def split_pack(document: dict[str, Any]) -> list[bytes]:
     """Render a pack as one or more JSON packs, each with whole resource types."""
-    resources = document["resources"]
-    assert isinstance(resources, dict)
+    by_type = {title: document[title] for title in BY_TYPE if title in document}
+    around = {title: held for title, held in document.items() if title not in BY_TYPE}
+    # Long, and read once: it goes in the first part alone.
+    resource_types = around.pop("resource_types", None)
+
+    def text(names: list[str]) -> bytes:
+        entries = {
+            title: {name: held[name] for name in names if name in held}
+            for title, held in by_type.items()
+        }
+        part = {**around, **entries}
+        content = json.dumps(part, indent=1, sort_keys=True)
+        if len(names) == 1 and len(content) > MAX_PACK_BYTES:
+            content = json.dumps(part, separators=(",", ":"), sort_keys=True)
+        return f"{content}\n".encode()
+
     parts: list[bytes] = []
-    current: dict[str, object] = {}
-    for name in sorted(resources):
-        candidate = {**current, name: resources[name]}
-        if current and len(_pack_text(document, candidate)) > MAX_PACK_BYTES:
-            parts.append(_pack_text(document, current))
-            candidate = {name: resources[name]}
-        current = candidate
-    parts.append(_pack_text(document, current))
+    current: list[str] = []
+    for name in sorted({name for held in by_type.values() for name in held}):
+        if current and len(text([*current, name])) > MAX_PACK_BYTES:
+            parts.append(text(current))
+            current = []
+        current.append(name)
+    parts.append(text(current))
+    if resource_types is not None:
+        around["resource_types"] = resource_types
+        parts[0] = text(list(json.loads(parts[0])["resources"]))
     return parts
 
 

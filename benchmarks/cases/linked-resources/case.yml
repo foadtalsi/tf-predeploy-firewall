@@ -1,0 +1,11 @@
+description: Resources that name each other and do not go together, and valid pairs that look alike.
+expect:
+  - {rule: linked_resources_refused, target: "aws_lambda_function.with_the_role_of_a_machine"}
+  - {rule: linked_resources_refused, target: "aws_lb_listener.of_another_type"}
+  - {rule: linked_resources_refused, target: "google_compute_instance.in_another_region"}
+  - {rule: linked_resources_refused, target: "aws_cloudtrail.without_policy"}
+must_not_report:
+  - {rule: linked_resources_refused, target: "aws_lambda_function.valid"}
+  - {rule: linked_resources_refused, target: "aws_lb_listener.valid"}
+  - {rule: linked_resources_refused, target: "google_compute_instance.valid"}
+  - {rule: linked_resources_refused, target: "aws_cloudtrail.valid"}

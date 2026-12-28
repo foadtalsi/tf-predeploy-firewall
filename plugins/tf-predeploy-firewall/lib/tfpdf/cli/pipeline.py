@@ -325,7 +325,7 @@ def collect_findings(arguments: argparse.Namespace, config: Config) -> Collected
         )
     coverage = knowledge_base.coverage()
     provider_summary = ", ".join(
-        f"{provider.name} {provider.version}" for provider in coverage.providers
+        f"{provider.name} {provider.version}".strip() for provider in coverage.providers
     )
     # `sprint`, not an f-string: Go prints the pack list with %v, which reads
     # "[aws-base azurerm-base]". Python's repr would write

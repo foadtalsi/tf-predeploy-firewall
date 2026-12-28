@@ -1,5 +1,253 @@
 {
+ "arguments": {
+  "helm_template": {
+   "": {
+    "kinds": {
+     "bool": [
+      "atomic",
+      "create_namespace",
+      "dependency_update",
+      "devel",
+      "disable_openapi_validation",
+      "disable_webhooks",
+      "include_crds",
+      "is_upgrade",
+      "pass_credentials",
+      "render_subchart_notes",
+      "replace",
+      "reset_values",
+      "reuse_values",
+      "skip_crds",
+      "skip_tests",
+      "validate",
+      "verify",
+      "wait"
+     ],
+     "list(nested)": [
+      "set_list",
+      "set_wo"
+     ],
+     "list(string)": [
+      "api_versions",
+      "crds",
+      "show_only",
+      "values"
+     ],
+     "map(string)": [
+      "manifests"
+     ],
+     "number": [
+      "timeout"
+     ],
+     "object": [
+      "postrender",
+      "timeouts"
+     ],
+     "set(nested)": [
+      "set",
+      "set_sensitive"
+     ],
+     "string": [
+      "chart",
+      "description",
+      "id",
+      "keyring",
+      "kube_version",
+      "manifest",
+      "name",
+      "namespace",
+      "notes",
+      "repository",
+      "repository_ca_file",
+      "repository_cert_file",
+      "repository_key_file",
+      "repository_password",
+      "repository_username",
+      "version"
+     ]
+    },
+    "required": [
+     "chart",
+     "name"
+    ],
+    "sensitive": [
+     "repository_password"
+    ],
+    "whole": [
+     "timeout"
+    ]
+   },
+   "postrender": {
+    "kinds": {
+     "list(string)": [
+      "args"
+     ],
+     "string": [
+      "binary_path"
+     ]
+    },
+    "required": [
+     "binary_path"
+    ]
+   },
+   "set": {
+    "kinds": {
+     "string": [
+      "name",
+      "type",
+      "value"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "set_list": {
+    "kinds": {
+     "list(string)": [
+      "value"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "value"
+    ]
+   },
+   "set_sensitive": {
+    "kinds": {
+     "string": [
+      "name",
+      "type",
+      "value"
+     ]
+    },
+    "required": [
+     "name",
+     "value"
+    ],
+    "sensitive": [
+     "value"
+    ]
+   },
+   "set_wo": {
+    "kinds": {
+     "string": [
+      "name",
+      "type",
+      "value"
+     ]
+    },
+    "required": [
+     "name",
+     "value"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  }
+ },
  "provider": "helm",
+ "provider_arguments": {
+  "": {
+   "kinds": {
+    "bool": [
+     "debug"
+    ],
+    "list(nested)": [
+     "registries"
+    ],
+    "number": [
+     "burst_limit",
+     "qps"
+    ],
+    "object": [
+     "experiments",
+     "kubernetes"
+    ],
+    "string": [
+     "helm_driver",
+     "plugins_path",
+     "registry_config_path",
+     "repository_cache",
+     "repository_config_path"
+    ]
+   }
+  },
+  "experiments": {
+   "kinds": {
+    "bool": [
+     "manifest"
+    ]
+   }
+  },
+  "kubernetes": {
+   "kinds": {
+    "bool": [
+     "insecure"
+    ],
+    "list(string)": [
+     "config_paths"
+    ],
+    "object": [
+     "exec"
+    ],
+    "string": [
+     "client_certificate",
+     "client_key",
+     "cluster_ca_certificate",
+     "config_context",
+     "config_context_auth_info",
+     "config_context_cluster",
+     "config_path",
+     "host",
+     "password",
+     "proxy_url",
+     "tls_server_name",
+     "token",
+     "username"
+    ]
+   }
+  },
+  "kubernetes.exec": {
+   "kinds": {
+    "list(string)": [
+     "args"
+    ],
+    "map(string)": [
+     "env"
+    ],
+    "string": [
+     "api_version",
+     "command"
+    ]
+   },
+   "required": [
+    "api_version",
+    "command"
+   ]
+  },
+  "registries": {
+   "kinds": {
+    "string": [
+     "password",
+     "url",
+     "username"
+    ]
+   },
+   "required": [
+    "password",
+    "url",
+    "username"
+   ]
+  }
+ },
  "provider_block": {
   "": [
    "burst_limit",
@@ -48,6 +296,9 @@
   ]
  },
  "provider_version": "3.3.0",
+ "resource_types": [
+  "helm_release"
+ ],
  "resources": {
   "helm_template": {
    "": [

@@ -30,13 +30,9 @@ from ..hcl.traversal import TraverseAttr
 from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
 from .base import FileInput
-from .expression_validity import (
-    address_of,
-    attributes_within,
-    expressions_within,
-    refused_finding,
-)
+from .expression_validity import address_of, refused_finding
 from .validity import parse_body
+from .walk import attributes_within, expressions_within
 
 _DOCUMENT = "aws_iam_policy_document"
 

@@ -271,3 +271,166 @@ def test_a_policy_document_with_a_transport_deny_stays_public(kb: KnowledgeBase)
     findings = _scan(kb, _document("Bool", "aws:SecureTransport"))
 
     assert len(_rule(findings, "iam_document_wildcard_principal")) == 1
+
+
+@pytest.mark.parametrize(
+    ("principals", "expected"),
+    [
+        ("", 1),
+        # The policy of a key: it reaches this key only, and names the account that owns it.
+        ('principals {\n type = "AWS"\n identifiers = ["arn:aws:iam::123456789012:root"]\n }\n', 0),
+    ],
+)
+def test_every_action_for_a_named_principal_is_the_policy_of_one_resource(
+    kb: KnowledgeBase, principals: str, expected: int
+) -> None:
+    findings = _scan(
+        kb,
+        'data "aws_iam_policy_document" "key" {\n  statement {\n    actions = ["*"]\n'
+        f'    resources = ["*"]\n    {principals}  }}\n}}\n',
+    )
+
+    assert len(_rule(findings, "iam_document_wildcard_action")) == expected
+
+
+@pytest.mark.parametrize(
+    ("first_count", "second_count", "expected"),
+    [
+        ("count = var.firewall ? 1 : 0", "count = var.firewall ? 0 : 1", 0),
+        ("count = var.firewall ? 1 : 0", "count = var.firewall ? 1 : 0", 1),
+        ("count = var.firewall ? 1 : 0", "", 1),
+        ("", "", 1),
+    ],
+)
+def test_default_routes_created_under_different_conditions_are_not_duplicates(
+    kb: KnowledgeBase, first_count: str, second_count: str, expected: int
+) -> None:
+    route = (
+        'resource "aws_route" "%s" {\n  %s\n  route_table_id = aws_route_table.public.id\n'
+        '  destination_cidr_block = "0.0.0.0/0"\n  gateway_id = aws_internet_gateway.main.id\n}\n'
+    )
+    findings = _scan(kb, route % ("a", first_count) + route % ("b", second_count))
+
+    assert len(_rule(findings, "route_table_duplicate_default_route")) == expected
+
+
+def test_default_routes_of_two_collections_of_tables_are_not_duplicates(kb: KnowledgeBase) -> None:
+    route = (
+        'resource "aws_route" "%s" {\n  for_each = aws_route_table.%s\n'
+        '  route_table_id = each.value.id\n  destination_cidr_block = "0.0.0.0/0"\n'
+        "  nat_gateway_id = aws_nat_gateway.nat[each.key].id\n}\n"
+    )
+    apart = _scan(kb, route % ("a", "app") + route % ("b", "db"))
+    same = _scan(kb, route % ("a", "app") + route % ("b", "app"))
+
+    assert _rule(apart, "route_table_duplicate_default_route") == []
+    assert len(_rule(same, "route_table_duplicate_default_route")) == 1
+
+
+@pytest.mark.parametrize(
+    ("shown", "expected"),
+    [("toset(keys(var.secrets))", 0), ("keys(var.secrets)", 0), ("values(var.secrets)", 1)],
+)
+def test_the_names_of_secrets_are_not_secret(kb: KnowledgeBase, shown: str, expected: int) -> None:
+    source = f'variable "secrets" {{}}\noutput "o" {{\n  value = nonsensitive({shown})\n}}\n'
+
+    assert len(_rule(_scan(kb, source), "nonsensitive_on_secret")) == expected
+
+
+def test_an_endpoint_answers_and_calls_nobody(kb: KnowledgeBase) -> None:
+    group = (
+        'resource "aws_security_group" "https" {\n  vpc_id = "vpc-1"\n  ingress {\n'
+        '    from_port = 443\n    to_port = 443\n    protocol = "tcp"\n'
+        '    cidr_blocks = ["10.0.0.0/16"]\n  }\n}\n'
+    )
+    endpoint = (
+        'resource "aws_vpc_endpoint" "logs" {\n  vpc_id = "vpc-1"\n'
+        '  service_name = "com.amazonaws.eu-west-3.logs"\n  vpc_endpoint_type = "Interface"\n'
+        "  security_group_ids = [aws_security_group.https.id]\n}\n"
+    )
+
+    assert _rule(_scan(kb, group + endpoint), "sg_egress_dropped") == []
+    assert len(_rule(_scan(kb, group), "sg_egress_dropped")) == 1
+
+
+@pytest.mark.parametrize(
+    ("launch_type", "expected"),
+    [('length(var.strategy) == 0 ? "FARGATE" : null', 0), ('"FARGATE"', 1)],
+)
+def test_an_argument_beside_a_block_that_may_not_be_generated(
+    kb: KnowledgeBase, launch_type: str, expected: int
+) -> None:
+    source = (
+        'variable "strategy" {\n  type = list(string)\n}\n'
+        'resource "aws_ecs_service" "a" {\n  name = "a"\n  task_definition = "a:1"\n'
+        f"  launch_type = {launch_type}\n"
+        '  dynamic "capacity_provider_strategy" {\n    for_each = var.strategy\n    content {\n'
+        "      capacity_provider = capacity_provider_strategy.value\n    }\n  }\n}\n"
+    )
+
+    assert len(_rule(_scan(kb, source), "conflicting_arguments")) == expected
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        # Terraform reads an attribute of an instance during the plan, where `try` replaces it.
+        ("try(aws_eip.many[each.key].nope, null)", 0),
+        ("aws_eip.many[each.key].nope", 1),
+        ("try(aws_eip.one.nope, null)", 1),
+    ],
+)
+def test_an_attribute_that_does_not_exist_inside_try(
+    kb: KnowledgeBase, value: str, expected: int
+) -> None:
+    source = (
+        'resource "aws_eip" "one" {\n}\n'
+        'resource "aws_eip" "many" {\n  for_each = toset(["a"])\n}\n'
+        f'resource "terraform_data" "a" {{\n  for_each = toset(["a"])\n  input = {value}\n}}\n'
+    )
+
+    assert len(_rule(_scan(kb, source), "undeclared_reference")) == expected
+
+
+def test_a_resource_of_a_small_provider_that_is_not_declared(kb: KnowledgeBase) -> None:
+    source = 'output "password" {\n  value = random_password.this.result\n}\n'
+
+    assert len(_rule(_scan(kb, source), "undeclared_reference")) == 1
+
+
+@pytest.mark.parametrize(
+    ("written", "expected"),
+    [
+        ('"string"', 1),
+        ('"list(string)"', 1),
+        ("list[string]", 1),
+        ("[string]", 1),
+        ("list(string)", 0),
+        ("map", 0),
+    ],
+)
+def test_a_type_that_is_not_written_as_one(kb: KnowledgeBase, written: str, expected: int) -> None:
+    source = f'variable "a" {{\n  type = {written}\n}}\n'
+
+    assert len(_rule(_scan(kb, source), "invalid_variable_type")) == expected
+
+
+@pytest.mark.parametrize(
+    ("count", "expected"),
+    [
+        # Terraform reads a data source during the plan.
+        ("data.aws_s3_bucket.a.arn == var.arn ? 0 : 1", 0),
+        ("aws_s3_bucket.a.arn == var.arn ? 0 : 1", 1),
+    ],
+)
+def test_a_count_read_from_a_data_source(kb: KnowledgeBase, count: str, expected: int) -> None:
+    source = f'resource "aws_sns_topic" "a" {{\n  count = {count}\n}}\n'
+
+    assert len(_rule(_scan(kb, source), "unknown_count_expression")) == expected
+
+
+def test_an_example_account_named_twice_in_a_policy_is_reported_once(kb: KnowledgeBase) -> None:
+    policy = 'jsonencode(["arn:aws:iam::111122223333:root", "arn:aws:iam::111122223333:role/a"])'
+    source = f'resource "aws_iam_role" "a" {{\n  assume_role_policy = {policy}\n}}\n'
+
+    assert len(_rule(_scan(kb, source), "iam_example_account_id")) == 1

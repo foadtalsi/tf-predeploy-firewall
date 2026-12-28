@@ -37,6 +37,7 @@ from ..hcl.ast import (
     UnaryOpExpr,
 )
 from ..hcl.traversal import Traversal, TraverseAttr, TraverseRoot
+from .walk import fields_with_expressions
 
 Conditions = frozenset[str]
 
@@ -288,13 +289,13 @@ def _name_of(block: Block) -> str:
 
 def children_of(expression: Expression | ObjectConsItem) -> Iterator[Expression]:
     """The expressions written directly inside another."""
-    for field in dataclasses.fields(expression):  # type: ignore[arg-type]
-        value = getattr(expression, field.name)
-        for element in value if isinstance(value, list) else [value]:
-            if isinstance(element, Expression):
-                yield element
-            elif isinstance(element, ObjectConsItem):
+    for name in fields_with_expressions(type(expression)):
+        value = getattr(expression, name)
+        for element in value if type(value) is list else [value]:
+            if type(element) is ObjectConsItem:
                 yield from children_of(element)
+            elif element is not None:
+                yield element
 
 
 def _address_of_first_instance(expression: Expression) -> str:

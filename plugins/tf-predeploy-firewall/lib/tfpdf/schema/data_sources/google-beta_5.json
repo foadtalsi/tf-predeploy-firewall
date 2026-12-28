@@ -1,0 +1,4029 @@
+{
+ "arguments": {
+  "google_storage_control_project_intelligence_config": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "effective_intelligence_config",
+      "filter",
+      "trial_config"
+     ],
+     "string": [
+      "edition_config",
+      "id",
+      "name",
+      "update_time"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "effective_intelligence_config": {
+    "kinds": {
+     "string": [
+      "effective_edition",
+      "intelligence_config"
+     ]
+    },
+    "object_type": true
+   },
+   "filter": {
+    "kinds": {
+     "list(object)": [
+      "excluded_cloud_storage_buckets",
+      "excluded_cloud_storage_locations",
+      "included_cloud_storage_buckets",
+      "included_cloud_storage_locations"
+     ]
+    },
+    "object_type": true
+   },
+   "filter.excluded_cloud_storage_buckets": {
+    "kinds": {
+     "list(string)": [
+      "bucket_id_regexes"
+     ]
+    },
+    "object_type": true
+   },
+   "filter.excluded_cloud_storage_locations": {
+    "kinds": {
+     "list(string)": [
+      "locations"
+     ]
+    },
+    "object_type": true
+   },
+   "filter.included_cloud_storage_buckets": {
+    "kinds": {
+     "list(string)": [
+      "bucket_id_regexes"
+     ]
+    },
+    "object_type": true
+   },
+   "filter.included_cloud_storage_locations": {
+    "kinds": {
+     "list(string)": [
+      "locations"
+     ]
+    },
+    "object_type": true
+   },
+   "trial_config": {
+    "kinds": {
+     "string": [
+      "expire_time"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_storage_control_project_intelligence_finding": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "coldline_and_archival_storage_operations_spike",
+      "cross_region_egress_spike",
+      "observation_period",
+      "storage_growth_above_trend",
+      "throttled_requests_spike"
+     ],
+     "list(string)": [
+      "associated_resources"
+     ],
+     "string": [
+      "category",
+      "create_time",
+      "description",
+      "finding_id",
+      "id",
+      "location",
+      "name",
+      "project",
+      "severity",
+      "target_resource",
+      "type",
+      "update_time"
+     ]
+    },
+    "required": [
+     "finding_id"
+    ]
+   },
+   "coldline_and_archival_storage_operations_spike": {
+    "kinds": {
+     "list(object)": [
+      "top_buckets"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "coldline_and_archival_storage_operations_spike.top_buckets": {
+    "kinds": {
+     "list(object)": [
+      "contribution",
+      "error"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "bucket",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count",
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "coldline_and_archival_storage_operations_spike.top_buckets.contribution": {
+    "kinds": {
+     "list(object)": [
+      "top_prefixes"
+     ]
+    },
+    "object_type": true
+   },
+   "coldline_and_archival_storage_operations_spike.top_buckets.contribution.top_prefixes": {
+    "kinds": {
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "prefix",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "coldline_and_archival_storage_operations_spike.top_buckets.error": {
+    "kinds": {
+     "number": [
+      "code"
+     ],
+     "string": [
+      "message"
+     ]
+    },
+    "object_type": true
+   },
+   "cross_region_egress_spike": {
+    "kinds": {
+     "list(object)": [
+      "top_buckets"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "total_egress_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "cross_region_egress_spike.top_buckets": {
+    "kinds": {
+     "list(object)": [
+      "contribution",
+      "error"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "bucket",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count",
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "cross_region_egress_spike.top_buckets.contribution": {
+    "kinds": {
+     "list(object)": [
+      "top_prefixes"
+     ]
+    },
+    "object_type": true
+   },
+   "cross_region_egress_spike.top_buckets.contribution.top_prefixes": {
+    "kinds": {
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "prefix",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "cross_region_egress_spike.top_buckets.error": {
+    "kinds": {
+     "number": [
+      "code"
+     ],
+     "string": [
+      "message"
+     ]
+    },
+    "object_type": true
+   },
+   "observation_period": {
+    "kinds": {
+     "string": [
+      "end_time",
+      "start_time"
+     ]
+    },
+    "object_type": true
+   },
+   "storage_growth_above_trend": {
+    "kinds": {
+     "list(object)": [
+      "top_buckets"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "storage_growth_above_trend.top_buckets": {
+    "kinds": {
+     "list(object)": [
+      "contribution",
+      "error"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "bucket",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count",
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "storage_growth_above_trend.top_buckets.contribution": {
+    "kinds": {
+     "list(object)": [
+      "top_prefixes"
+     ]
+    },
+    "object_type": true
+   },
+   "storage_growth_above_trend.top_buckets.contribution.top_prefixes": {
+    "kinds": {
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "prefix",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "storage_growth_above_trend.top_buckets.error": {
+    "kinds": {
+     "number": [
+      "code"
+     ],
+     "string": [
+      "message"
+     ]
+    },
+    "object_type": true
+   },
+   "throttled_requests_spike": {
+    "kinds": {
+     "list(object)": [
+      "top_buckets"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "throttled_requests"
+     ]
+    },
+    "object_type": true
+   },
+   "throttled_requests_spike.top_buckets": {
+    "kinds": {
+     "list(object)": [
+      "contribution",
+      "error"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "bucket",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count",
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "throttled_requests_spike.top_buckets.contribution": {
+    "kinds": {
+     "list(object)": [
+      "top_prefixes"
+     ]
+    },
+    "object_type": true
+   },
+   "throttled_requests_spike.top_buckets.contribution.top_prefixes": {
+    "kinds": {
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "prefix",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "throttled_requests_spike.top_buckets.error": {
+    "kinds": {
+     "number": [
+      "code"
+     ],
+     "string": [
+      "message"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_storage_control_project_intelligence_finding_revision": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "snapshot"
+     ],
+     "string": [
+      "create_time",
+      "finding_id",
+      "id",
+      "location",
+      "name",
+      "project",
+      "revision_id"
+     ]
+    },
+    "required": [
+     "finding_id",
+     "revision_id"
+    ]
+   },
+   "snapshot": {
+    "kinds": {
+     "list(object)": [
+      "coldline_and_archival_storage_operations_spike",
+      "cross_region_egress_spike",
+      "observation_period",
+      "storage_growth_above_trend",
+      "throttled_requests_spike"
+     ],
+     "list(string)": [
+      "associated_resources"
+     ],
+     "string": [
+      "category",
+      "create_time",
+      "description",
+      "name",
+      "severity",
+      "target_resource",
+      "type",
+      "update_time"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.coldline_and_archival_storage_operations_spike": {
+    "kinds": {
+     "list(object)": [
+      "top_buckets"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.coldline_and_archival_storage_operations_spike.top_buckets": {
+    "kinds": {
+     "list(object)": [
+      "contribution",
+      "error"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "bucket",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count",
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.coldline_and_archival_storage_operations_spike.top_buckets.contribution": {
+    "kinds": {
+     "list(object)": [
+      "top_prefixes"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.coldline_and_archival_storage_operations_spike.top_buckets.contribution.top_prefixes": {
+    "kinds": {
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "prefix",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.coldline_and_archival_storage_operations_spike.top_buckets.error": {
+    "kinds": {
+     "number": [
+      "code"
+     ],
+     "string": [
+      "message"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.cross_region_egress_spike": {
+    "kinds": {
+     "list(object)": [
+      "top_buckets"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "total_egress_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.cross_region_egress_spike.top_buckets": {
+    "kinds": {
+     "list(object)": [
+      "contribution",
+      "error"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "bucket",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count",
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.cross_region_egress_spike.top_buckets.contribution": {
+    "kinds": {
+     "list(object)": [
+      "top_prefixes"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.cross_region_egress_spike.top_buckets.contribution.top_prefixes": {
+    "kinds": {
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "prefix",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.cross_region_egress_spike.top_buckets.error": {
+    "kinds": {
+     "number": [
+      "code"
+     ],
+     "string": [
+      "message"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.observation_period": {
+    "kinds": {
+     "string": [
+      "end_time",
+      "start_time"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.storage_growth_above_trend": {
+    "kinds": {
+     "list(object)": [
+      "top_buckets"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.storage_growth_above_trend.top_buckets": {
+    "kinds": {
+     "list(object)": [
+      "contribution",
+      "error"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "bucket",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count",
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.storage_growth_above_trend.top_buckets.contribution": {
+    "kinds": {
+     "list(object)": [
+      "top_prefixes"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.storage_growth_above_trend.top_buckets.contribution.top_prefixes": {
+    "kinds": {
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "prefix",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.storage_growth_above_trend.top_buckets.error": {
+    "kinds": {
+     "number": [
+      "code"
+     ],
+     "string": [
+      "message"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.throttled_requests_spike": {
+    "kinds": {
+     "list(object)": [
+      "top_buckets"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "throttled_requests"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.throttled_requests_spike.top_buckets": {
+    "kinds": {
+     "list(object)": [
+      "contribution",
+      "error"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "bucket",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count",
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.throttled_requests_spike.top_buckets.contribution": {
+    "kinds": {
+     "list(object)": [
+      "top_prefixes"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.throttled_requests_spike.top_buckets.contribution.top_prefixes": {
+    "kinds": {
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "prefix",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot.throttled_requests_spike.top_buckets.error": {
+    "kinds": {
+     "number": [
+      "code"
+     ],
+     "string": [
+      "message"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_storage_control_project_intelligence_finding_revisions": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "revisions"
+     ],
+     "number": [
+      "page_size"
+     ],
+     "string": [
+      "finding_id",
+      "id",
+      "location",
+      "project"
+     ]
+    },
+    "required": [
+     "finding_id"
+    ],
+    "whole": [
+     "page_size"
+    ]
+   },
+   "revisions": {
+    "kinds": {
+     "list(object)": [
+      "snapshot"
+     ],
+     "string": [
+      "create_time",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot": {
+    "kinds": {
+     "list(object)": [
+      "coldline_and_archival_storage_operations_spike",
+      "cross_region_egress_spike",
+      "observation_period",
+      "storage_growth_above_trend",
+      "throttled_requests_spike"
+     ],
+     "list(string)": [
+      "associated_resources"
+     ],
+     "string": [
+      "category",
+      "create_time",
+      "description",
+      "name",
+      "severity",
+      "target_resource",
+      "type",
+      "update_time"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.coldline_and_archival_storage_operations_spike": {
+    "kinds": {
+     "list(object)": [
+      "top_buckets"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.coldline_and_archival_storage_operations_spike.top_buckets": {
+    "kinds": {
+     "list(object)": [
+      "contribution",
+      "error"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "bucket",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count",
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.coldline_and_archival_storage_operations_spike.top_buckets.contribution": {
+    "kinds": {
+     "list(object)": [
+      "top_prefixes"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.coldline_and_archival_storage_operations_spike.top_buckets.contribution.top_prefixes": {
+    "kinds": {
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "prefix",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.coldline_and_archival_storage_operations_spike.top_buckets.error": {
+    "kinds": {
+     "number": [
+      "code"
+     ],
+     "string": [
+      "message"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.cross_region_egress_spike": {
+    "kinds": {
+     "list(object)": [
+      "top_buckets"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "total_egress_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.cross_region_egress_spike.top_buckets": {
+    "kinds": {
+     "list(object)": [
+      "contribution",
+      "error"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "bucket",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count",
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.cross_region_egress_spike.top_buckets.contribution": {
+    "kinds": {
+     "list(object)": [
+      "top_prefixes"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.cross_region_egress_spike.top_buckets.contribution.top_prefixes": {
+    "kinds": {
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "prefix",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.cross_region_egress_spike.top_buckets.error": {
+    "kinds": {
+     "number": [
+      "code"
+     ],
+     "string": [
+      "message"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.observation_period": {
+    "kinds": {
+     "string": [
+      "end_time",
+      "start_time"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.storage_growth_above_trend": {
+    "kinds": {
+     "list(object)": [
+      "top_buckets"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.storage_growth_above_trend.top_buckets": {
+    "kinds": {
+     "list(object)": [
+      "contribution",
+      "error"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "bucket",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count",
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.storage_growth_above_trend.top_buckets.contribution": {
+    "kinds": {
+     "list(object)": [
+      "top_prefixes"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.storage_growth_above_trend.top_buckets.contribution.top_prefixes": {
+    "kinds": {
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "prefix",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.storage_growth_above_trend.top_buckets.error": {
+    "kinds": {
+     "number": [
+      "code"
+     ],
+     "string": [
+      "message"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.throttled_requests_spike": {
+    "kinds": {
+     "list(object)": [
+      "top_buckets"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "throttled_requests"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.throttled_requests_spike.top_buckets": {
+    "kinds": {
+     "list(object)": [
+      "contribution",
+      "error"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "bucket",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count",
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.throttled_requests_spike.top_buckets.contribution": {
+    "kinds": {
+     "list(object)": [
+      "top_prefixes"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.throttled_requests_spike.top_buckets.contribution.top_prefixes": {
+    "kinds": {
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "prefix",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "revisions.snapshot.throttled_requests_spike.top_buckets.error": {
+    "kinds": {
+     "number": [
+      "code"
+     ],
+     "string": [
+      "message"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_storage_control_project_intelligence_findings": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "findings"
+     ],
+     "number": [
+      "page_size"
+     ],
+     "string": [
+      "filter",
+      "id",
+      "location",
+      "project"
+     ]
+    },
+    "whole": [
+     "page_size"
+    ]
+   },
+   "findings": {
+    "kinds": {
+     "list(object)": [
+      "coldline_and_archival_storage_operations_spike",
+      "cross_region_egress_spike",
+      "observation_period",
+      "storage_growth_above_trend",
+      "throttled_requests_spike"
+     ],
+     "list(string)": [
+      "associated_resources"
+     ],
+     "string": [
+      "category",
+      "create_time",
+      "description",
+      "name",
+      "severity",
+      "target_resource",
+      "type",
+      "update_time"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.coldline_and_archival_storage_operations_spike": {
+    "kinds": {
+     "list(object)": [
+      "top_buckets"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.coldline_and_archival_storage_operations_spike.top_buckets": {
+    "kinds": {
+     "list(object)": [
+      "contribution",
+      "error"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "bucket",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count",
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.coldline_and_archival_storage_operations_spike.top_buckets.contribution": {
+    "kinds": {
+     "list(object)": [
+      "top_prefixes"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.coldline_and_archival_storage_operations_spike.top_buckets.contribution.top_prefixes": {
+    "kinds": {
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "prefix",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.coldline_and_archival_storage_operations_spike.top_buckets.error": {
+    "kinds": {
+     "number": [
+      "code"
+     ],
+     "string": [
+      "message"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.cross_region_egress_spike": {
+    "kinds": {
+     "list(object)": [
+      "top_buckets"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "total_egress_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.cross_region_egress_spike.top_buckets": {
+    "kinds": {
+     "list(object)": [
+      "contribution",
+      "error"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "bucket",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count",
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.cross_region_egress_spike.top_buckets.contribution": {
+    "kinds": {
+     "list(object)": [
+      "top_prefixes"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.cross_region_egress_spike.top_buckets.contribution.top_prefixes": {
+    "kinds": {
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "prefix",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.cross_region_egress_spike.top_buckets.error": {
+    "kinds": {
+     "number": [
+      "code"
+     ],
+     "string": [
+      "message"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.observation_period": {
+    "kinds": {
+     "string": [
+      "end_time",
+      "start_time"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.storage_growth_above_trend": {
+    "kinds": {
+     "list(object)": [
+      "top_buckets"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.storage_growth_above_trend.top_buckets": {
+    "kinds": {
+     "list(object)": [
+      "contribution",
+      "error"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "bucket",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count",
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.storage_growth_above_trend.top_buckets.contribution": {
+    "kinds": {
+     "list(object)": [
+      "top_prefixes"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.storage_growth_above_trend.top_buckets.contribution.top_prefixes": {
+    "kinds": {
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "prefix",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.storage_growth_above_trend.top_buckets.error": {
+    "kinds": {
+     "number": [
+      "code"
+     ],
+     "string": [
+      "message"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.throttled_requests_spike": {
+    "kinds": {
+     "list(object)": [
+      "top_buckets"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "throttled_requests"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.throttled_requests_spike.top_buckets": {
+    "kinds": {
+     "list(object)": [
+      "contribution",
+      "error"
+     ],
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "bucket",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count",
+      "total_storage_growth_bytes"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.throttled_requests_spike.top_buckets.contribution": {
+    "kinds": {
+     "list(object)": [
+      "top_prefixes"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.throttled_requests_spike.top_buckets.contribution.top_prefixes": {
+    "kinds": {
+     "number": [
+      "percentage_increase"
+     ],
+     "string": [
+      "prefix",
+      "throttled_requests",
+      "total_egress_bytes",
+      "total_operations_count"
+     ]
+    },
+    "object_type": true
+   },
+   "findings.throttled_requests_spike.top_buckets.error": {
+    "kinds": {
+     "number": [
+      "code"
+     ],
+     "string": [
+      "message"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_storage_control_project_intelligence_findings_summary": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "finding_summaries"
+     ],
+     "string": [
+      "filter",
+      "id",
+      "location",
+      "project",
+      "resource_scope"
+     ]
+    },
+    "values": {
+     "resource_scope": [
+      "PARENT",
+      "PROJECT"
+     ]
+    }
+   },
+   "finding_summaries": {
+    "kinds": {
+     "list(object)": [
+      "summary_details"
+     ],
+     "string": [
+      "category",
+      "create_time",
+      "severity",
+      "target_resource",
+      "type",
+      "update_time"
+     ]
+    },
+    "object_type": true
+   },
+   "finding_summaries.summary_details": {
+    "kinds": {
+     "number": [
+      "percentage"
+     ],
+     "string": [
+      "count",
+      "description",
+      "resource_type"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_storage_insights_dataset_config": {
+   "": {
+    "kinds": {
+     "bool": [
+      "include_newly_created_buckets",
+      "link_dataset",
+      "organization_scope"
+     ],
+     "list(object)": [
+      "exclude_cloud_storage_buckets",
+      "exclude_cloud_storage_locations",
+      "identity",
+      "include_cloud_storage_buckets",
+      "include_cloud_storage_locations",
+      "link",
+      "source_folders",
+      "source_projects"
+     ],
+     "number": [
+      "activity_data_retention_period_days",
+      "retention_period_days"
+     ],
+     "string": [
+      "create_time",
+      "dataset_config_id",
+      "dataset_config_state",
+      "deletion_policy",
+      "description",
+      "id",
+      "location",
+      "name",
+      "organization_number",
+      "project",
+      "uid",
+      "update_time"
+     ]
+    },
+    "required": [
+     "dataset_config_id",
+     "location"
+    ]
+   },
+   "exclude_cloud_storage_buckets": {
+    "kinds": {
+     "list(object)": [
+      "cloud_storage_buckets"
+     ]
+    },
+    "object_type": true
+   },
+   "exclude_cloud_storage_buckets.cloud_storage_buckets": {
+    "kinds": {
+     "string": [
+      "bucket_name",
+      "bucket_prefix_regex"
+     ]
+    },
+    "object_type": true
+   },
+   "exclude_cloud_storage_locations": {
+    "kinds": {
+     "list(string)": [
+      "locations"
+     ]
+    },
+    "object_type": true
+   },
+   "identity": {
+    "kinds": {
+     "string": [
+      "name",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "include_cloud_storage_buckets": {
+    "kinds": {
+     "list(object)": [
+      "cloud_storage_buckets"
+     ]
+    },
+    "object_type": true
+   },
+   "include_cloud_storage_buckets.cloud_storage_buckets": {
+    "kinds": {
+     "string": [
+      "bucket_name",
+      "bucket_prefix_regex"
+     ]
+    },
+    "object_type": true
+   },
+   "include_cloud_storage_locations": {
+    "kinds": {
+     "list(string)": [
+      "locations"
+     ]
+    },
+    "object_type": true
+   },
+   "link": {
+    "kinds": {
+     "bool": [
+      "linked"
+     ],
+     "string": [
+      "dataset"
+     ]
+    },
+    "object_type": true
+   },
+   "source_folders": {
+    "kinds": {
+     "list(string)": [
+      "folder_numbers"
+     ]
+    },
+    "object_type": true
+   },
+   "source_projects": {
+    "kinds": {
+     "list(string)": [
+      "project_numbers"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_storage_managed_folder_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "bucket",
+      "etag",
+      "id",
+      "managed_folder",
+      "policy_data"
+     ]
+    },
+    "patterns": {
+     "managed_folder": "/$"
+    },
+    "required": [
+     "bucket",
+     "managed_folder"
+    ]
+   }
+  },
+  "google_storage_object_signed_url": {
+   "": {
+    "any_case": [
+     "http_method"
+    ],
+    "kinds": {
+     "map(string)": [
+      "extension_headers"
+     ],
+     "string": [
+      "bucket",
+      "content_md5",
+      "content_type",
+      "credentials",
+      "duration",
+      "http_method",
+      "id",
+      "path",
+      "signed_url"
+     ]
+    },
+    "required": [
+     "bucket",
+     "path"
+    ],
+    "sensitive": [
+     "credentials"
+    ],
+    "values": {
+     "http_method": [
+      "GET",
+      "HEAD",
+      "PUT",
+      "DELETE"
+     ]
+    }
+   }
+  },
+  "google_storage_project_service_account": {
+   "": {
+    "kinds": {
+     "string": [
+      "email_address",
+      "id",
+      "member",
+      "project",
+      "user_project"
+     ]
+    }
+   }
+  },
+  "google_storage_transfer_project_service_account": {
+   "": {
+    "kinds": {
+     "string": [
+      "email",
+      "id",
+      "member",
+      "project",
+      "subject_id"
+     ]
+    }
+   }
+  },
+  "google_tags_tag_key": {
+   "": {
+    "kinds": {
+     "string": [
+      "allowed_values_regex",
+      "create_time",
+      "description",
+      "id",
+      "name",
+      "namespaced_name",
+      "parent",
+      "short_name",
+      "update_time"
+     ]
+    },
+    "required": [
+     "parent",
+     "short_name"
+    ]
+   }
+  },
+  "google_tags_tag_key_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "policy_data",
+      "tag_key"
+     ]
+    },
+    "required": [
+     "tag_key"
+    ]
+   }
+  },
+  "google_tags_tag_keys": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "keys"
+     ],
+     "string": [
+      "id",
+      "parent"
+     ]
+    },
+    "required": [
+     "parent"
+    ]
+   },
+   "keys": {
+    "kinds": {
+     "map(string)": [
+      "purpose_data"
+     ],
+     "string": [
+      "allowed_values_regex",
+      "create_time",
+      "deletion_policy",
+      "description",
+      "name",
+      "namespaced_name",
+      "parent",
+      "purpose",
+      "short_name",
+      "update_time"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_tags_tag_value": {
+   "": {
+    "kinds": {
+     "string": [
+      "create_time",
+      "description",
+      "id",
+      "name",
+      "namespaced_name",
+      "parent",
+      "short_name",
+      "update_time"
+     ]
+    },
+    "required": [
+     "parent",
+     "short_name"
+    ]
+   }
+  },
+  "google_tags_tag_value_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "policy_data",
+      "tag_value"
+     ]
+    },
+    "required": [
+     "tag_value"
+    ]
+   }
+  },
+  "google_tags_tag_values": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "values"
+     ],
+     "string": [
+      "id",
+      "parent"
+     ]
+    },
+    "required": [
+     "parent"
+    ]
+   },
+   "values": {
+    "kinds": {
+     "string": [
+      "create_time",
+      "deletion_policy",
+      "description",
+      "name",
+      "namespaced_name",
+      "parent",
+      "short_name",
+      "update_time"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_tpu_v2_accelerator_types": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "types"
+     ],
+     "string": [
+      "id",
+      "project",
+      "zone"
+     ]
+    }
+   }
+  },
+  "google_tpu_v2_runtime_versions": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "versions"
+     ],
+     "string": [
+      "id",
+      "project",
+      "zone"
+     ]
+    }
+   }
+  },
+  "google_vertex_ai_endpoint_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "endpoint",
+      "etag",
+      "id",
+      "location",
+      "policy_data",
+      "project"
+     ]
+    },
+    "required": [
+     "endpoint"
+    ]
+   }
+  },
+  "google_vertex_ai_feature_group_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "feature_group",
+      "id",
+      "policy_data",
+      "project",
+      "region"
+     ]
+    },
+    "required": [
+     "feature_group"
+    ]
+   }
+  },
+  "google_vertex_ai_feature_online_store_featureview_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "feature_online_store",
+      "feature_view",
+      "id",
+      "policy_data",
+      "project",
+      "region"
+     ]
+    },
+    "required": [
+     "feature_online_store",
+     "feature_view"
+    ]
+   }
+  },
+  "google_vertex_ai_feature_online_store_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "feature_online_store",
+      "id",
+      "policy_data",
+      "project",
+      "region"
+     ]
+    },
+    "required": [
+     "feature_online_store"
+    ]
+   }
+  },
+  "google_vertex_ai_featurestore_entitytype_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "entitytype",
+      "etag",
+      "featurestore",
+      "id",
+      "policy_data"
+     ]
+    },
+    "required": [
+     "entitytype",
+     "featurestore"
+    ]
+   }
+  },
+  "google_vertex_ai_featurestore_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "featurestore",
+      "id",
+      "policy_data",
+      "project",
+      "region"
+     ]
+    },
+    "required": [
+     "featurestore"
+    ]
+   }
+  },
+  "google_vertex_ai_index": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "deployed_indexes",
+      "encryption_spec",
+      "index_stats",
+      "metadata"
+     ],
+     "map(string)": [
+      "effective_labels",
+      "labels",
+      "terraform_labels"
+     ],
+     "string": [
+      "create_time",
+      "deletion_policy",
+      "description",
+      "display_name",
+      "etag",
+      "id",
+      "index_update_method",
+      "metadata_schema_uri",
+      "name",
+      "project",
+      "region",
+      "update_time"
+     ]
+    },
+    "required": [
+     "name",
+     "region"
+    ]
+   },
+   "deployed_indexes": {
+    "kinds": {
+     "string": [
+      "deployed_index_id",
+      "index_endpoint"
+     ]
+    },
+    "object_type": true
+   },
+   "encryption_spec": {
+    "kinds": {
+     "string": [
+      "kms_key_name"
+     ]
+    },
+    "object_type": true
+   },
+   "index_stats": {
+    "kinds": {
+     "number": [
+      "shards_count"
+     ],
+     "string": [
+      "vectors_count"
+     ]
+    },
+    "object_type": true
+   },
+   "metadata": {
+    "kinds": {
+     "bool": [
+      "is_complete_overwrite"
+     ],
+     "list(object)": [
+      "config"
+     ],
+     "string": [
+      "contents_delta_uri"
+     ]
+    },
+    "object_type": true
+   },
+   "metadata.config": {
+    "kinds": {
+     "list(object)": [
+      "algorithm_config"
+     ],
+     "number": [
+      "approximate_neighbors_count",
+      "dimensions"
+     ],
+     "string": [
+      "distance_measure_type",
+      "feature_norm_type",
+      "shard_size"
+     ]
+    },
+    "object_type": true
+   },
+   "metadata.config.algorithm_config": {
+    "kinds": {
+     "list(object)": [
+      "brute_force_config",
+      "tree_ah_config"
+     ]
+    },
+    "object_type": true
+   },
+   "metadata.config.algorithm_config.brute_force_config": {
+    "kinds": {},
+    "object_type": true
+   },
+   "metadata.config.algorithm_config.tree_ah_config": {
+    "kinds": {
+     "number": [
+      "fraction_leaf_nodes_to_search",
+      "leaf_node_embedding_count",
+      "leaf_nodes_to_search_percent"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_vertex_ai_reasoning_engine_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "policy_data",
+      "project",
+      "reasoning_engine",
+      "region"
+     ]
+    },
+    "required": [
+     "reasoning_engine"
+    ]
+   }
+  },
+  "google_vertex_ai_reasoning_engine_query": {
+   "": {
+    "formats": {
+     "input": "json"
+    },
+    "kinds": {
+     "string": [
+      "class_method",
+      "id",
+      "input",
+      "output",
+      "project",
+      "reasoning_engine_id",
+      "region"
+     ]
+    },
+    "required": [
+     "reasoning_engine_id",
+     "region"
+    ]
+   }
+  },
+  "google_vmwareengine_announcements": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "announcements"
+     ],
+     "string": [
+      "id",
+      "name",
+      "parent"
+     ]
+    },
+    "required": [
+     "parent"
+    ]
+   },
+   "announcements": {
+    "kinds": {
+     "map(string)": [
+      "metadata"
+     ],
+     "string": [
+      "code",
+      "name",
+      "target_resource_type"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_vmwareengine_cluster": {
+   "": {
+    "kinds": {
+     "bool": [
+      "management"
+     ],
+     "list(object)": [
+      "autoscaling_settings",
+      "datastore_mount_config"
+     ],
+     "set(object)": [
+      "node_type_configs"
+     ],
+     "string": [
+      "create_time",
+      "deletion_policy",
+      "id",
+      "name",
+      "parent",
+      "state",
+      "uid",
+      "update_time"
+     ]
+    },
+    "required": [
+     "name",
+     "parent"
+    ]
+   },
+   "autoscaling_settings": {
+    "kinds": {
+     "number": [
+      "max_cluster_node_count",
+      "min_cluster_node_count"
+     ],
+     "set(object)": [
+      "autoscaling_policies"
+     ],
+     "string": [
+      "cool_down_period"
+     ]
+    },
+    "object_type": true
+   },
+   "autoscaling_settings.autoscaling_policies": {
+    "kinds": {
+     "list(object)": [
+      "consumed_memory_thresholds",
+      "cpu_thresholds",
+      "storage_thresholds"
+     ],
+     "number": [
+      "scale_out_size"
+     ],
+     "string": [
+      "autoscale_policy_id",
+      "node_type_id"
+     ]
+    },
+    "object_type": true
+   },
+   "autoscaling_settings.autoscaling_policies.consumed_memory_thresholds": {
+    "kinds": {
+     "number": [
+      "scale_in",
+      "scale_out"
+     ]
+    },
+    "object_type": true
+   },
+   "autoscaling_settings.autoscaling_policies.cpu_thresholds": {
+    "kinds": {
+     "number": [
+      "scale_in",
+      "scale_out"
+     ]
+    },
+    "object_type": true
+   },
+   "autoscaling_settings.autoscaling_policies.storage_thresholds": {
+    "kinds": {
+     "number": [
+      "scale_in",
+      "scale_out"
+     ]
+    },
+    "object_type": true
+   },
+   "datastore_mount_config": {
+    "kinds": {
+     "bool": [
+      "ignore_colocation"
+     ],
+     "list(object)": [
+      "datastore_network"
+     ],
+     "list(string)": [
+      "servers"
+     ],
+     "string": [
+      "access_mode",
+      "datastore",
+      "file_share",
+      "nfs_version"
+     ]
+    },
+    "object_type": true
+   },
+   "datastore_mount_config.datastore_network": {
+    "kinds": {
+     "number": [
+      "connection_count",
+      "mtu"
+     ],
+     "string": [
+      "network_peering",
+      "subnet"
+     ]
+    },
+    "object_type": true
+   },
+   "node_type_configs": {
+    "kinds": {
+     "number": [
+      "custom_core_count",
+      "node_count"
+     ],
+     "string": [
+      "node_type_id"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_vmwareengine_datastore": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "nfs_datastore"
+     ],
+     "list(string)": [
+      "clusters"
+     ],
+     "string": [
+      "create_time",
+      "deletion_policy",
+      "description",
+      "id",
+      "location",
+      "name",
+      "project",
+      "state",
+      "uid",
+      "update_time"
+     ]
+    },
+    "required": [
+     "location",
+     "name"
+    ]
+   },
+   "nfs_datastore": {
+    "kinds": {
+     "list(object)": [
+      "google_file_service",
+      "third_party_file_service"
+     ]
+    },
+    "object_type": true
+   },
+   "nfs_datastore.google_file_service": {
+    "kinds": {
+     "string": [
+      "filestore_instance",
+      "netapp_volume"
+     ]
+    },
+    "object_type": true
+   },
+   "nfs_datastore.third_party_file_service": {
+    "kinds": {
+     "list(string)": [
+      "servers"
+     ],
+     "string": [
+      "file_share",
+      "network"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_vmwareengine_external_access_rule": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "destination_ip_ranges",
+      "source_ip_ranges"
+     ],
+     "list(string)": [
+      "destination_ports",
+      "source_ports"
+     ],
+     "number": [
+      "priority"
+     ],
+     "string": [
+      "action",
+      "create_time",
+      "deletion_policy",
+      "description",
+      "id",
+      "ip_protocol",
+      "name",
+      "parent",
+      "state",
+      "uid",
+      "update_time"
+     ]
+    },
+    "required": [
+     "name",
+     "parent"
+    ]
+   },
+   "destination_ip_ranges": {
+    "kinds": {
+     "string": [
+      "external_address",
+      "ip_address_range"
+     ]
+    },
+    "object_type": true
+   },
+   "source_ip_ranges": {
+    "kinds": {
+     "string": [
+      "ip_address",
+      "ip_address_range"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_vmwareengine_external_address": {
+   "": {
+    "kinds": {
+     "string": [
+      "create_time",
+      "deletion_policy",
+      "description",
+      "external_ip",
+      "id",
+      "internal_ip",
+      "name",
+      "parent",
+      "state",
+      "uid",
+      "update_time"
+     ]
+    },
+    "required": [
+     "name",
+     "parent"
+    ]
+   }
+  },
+  "google_vmwareengine_network": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "vpc_networks"
+     ],
+     "string": [
+      "create_time",
+      "deletion_policy",
+      "description",
+      "etag",
+      "id",
+      "location",
+      "name",
+      "project",
+      "state",
+      "type",
+      "uid",
+      "update_time"
+     ]
+    },
+    "required": [
+     "location",
+     "name"
+    ]
+   },
+   "vpc_networks": {
+    "kinds": {
+     "string": [
+      "network",
+      "type"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_vmwareengine_network_peering": {
+   "": {
+    "kinds": {
+     "bool": [
+      "export_custom_routes",
+      "export_custom_routes_with_public_ip",
+      "import_custom_routes",
+      "import_custom_routes_with_public_ip"
+     ],
+     "string": [
+      "create_time",
+      "deletion_policy",
+      "description",
+      "id",
+      "name",
+      "peer_network",
+      "peer_network_type",
+      "project",
+      "state",
+      "state_details",
+      "uid",
+      "update_time",
+      "vmware_engine_network",
+      "vmware_engine_network_canonical"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_vmwareengine_network_policy": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "external_ip",
+      "internet_access"
+     ],
+     "string": [
+      "create_time",
+      "deletion_policy",
+      "description",
+      "edge_services_cidr",
+      "id",
+      "location",
+      "name",
+      "project",
+      "uid",
+      "update_time",
+      "vmware_engine_network",
+      "vmware_engine_network_canonical"
+     ]
+    },
+    "required": [
+     "location",
+     "name"
+    ]
+   },
+   "external_ip": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "string": [
+      "state"
+     ]
+    },
+    "object_type": true
+   },
+   "internet_access": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "string": [
+      "state"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_vmwareengine_nsx_credentials": {
+   "": {
+    "kinds": {
+     "string": [
+      "id",
+      "parent",
+      "password",
+      "username"
+     ]
+    },
+    "required": [
+     "parent"
+    ]
+   }
+  },
+  "google_vmwareengine_private_cloud": {
+   "": {
+    "kinds": {
+     "bool": [
+      "send_deletion_delay_hours_if_zero"
+     ],
+     "list(object)": [
+      "hcx",
+      "management_cluster",
+      "network_config",
+      "nsx",
+      "vcenter"
+     ],
+     "number": [
+      "deletion_delay_hours"
+     ],
+     "string": [
+      "create_time",
+      "delete_time",
+      "deletion_policy",
+      "description",
+      "expire_time",
+      "id",
+      "location",
+      "name",
+      "project",
+      "state",
+      "type",
+      "uid",
+      "update_time"
+     ]
+    },
+    "required": [
+     "location",
+     "name"
+    ]
+   },
+   "hcx": {
+    "kinds": {
+     "string": [
+      "fqdn",
+      "internal_ip",
+      "state",
+      "version"
+     ]
+    },
+    "object_type": true
+   },
+   "management_cluster": {
+    "kinds": {
+     "list(object)": [
+      "autoscaling_settings",
+      "stretched_cluster_config"
+     ],
+     "set(object)": [
+      "node_type_configs"
+     ],
+     "string": [
+      "cluster_id"
+     ]
+    },
+    "object_type": true
+   },
+   "management_cluster.autoscaling_settings": {
+    "kinds": {
+     "number": [
+      "max_cluster_node_count",
+      "min_cluster_node_count"
+     ],
+     "set(object)": [
+      "autoscaling_policies"
+     ],
+     "string": [
+      "cool_down_period"
+     ]
+    },
+    "object_type": true
+   },
+   "management_cluster.autoscaling_settings.autoscaling_policies": {
+    "kinds": {
+     "list(object)": [
+      "consumed_memory_thresholds",
+      "cpu_thresholds",
+      "storage_thresholds"
+     ],
+     "number": [
+      "scale_out_size"
+     ],
+     "string": [
+      "autoscale_policy_id",
+      "node_type_id"
+     ]
+    },
+    "object_type": true
+   },
+   "management_cluster.autoscaling_settings.autoscaling_policies.consumed_memory_thresholds": {
+    "kinds": {
+     "number": [
+      "scale_in",
+      "scale_out"
+     ]
+    },
+    "object_type": true
+   },
+   "management_cluster.autoscaling_settings.autoscaling_policies.cpu_thresholds": {
+    "kinds": {
+     "number": [
+      "scale_in",
+      "scale_out"
+     ]
+    },
+    "object_type": true
+   },
+   "management_cluster.autoscaling_settings.autoscaling_policies.storage_thresholds": {
+    "kinds": {
+     "number": [
+      "scale_in",
+      "scale_out"
+     ]
+    },
+    "object_type": true
+   },
+   "management_cluster.node_type_configs": {
+    "kinds": {
+     "number": [
+      "custom_core_count",
+      "node_count"
+     ],
+     "string": [
+      "node_type_id"
+     ]
+    },
+    "object_type": true
+   },
+   "management_cluster.stretched_cluster_config": {
+    "kinds": {
+     "string": [
+      "preferred_location",
+      "secondary_location"
+     ]
+    },
+    "object_type": true
+   },
+   "network_config": {
+    "kinds": {
+     "number": [
+      "management_ip_address_layout_version"
+     ],
+     "string": [
+      "dns_server_ip",
+      "management_cidr",
+      "vmware_engine_network",
+      "vmware_engine_network_canonical"
+     ]
+    },
+    "object_type": true
+   },
+   "nsx": {
+    "kinds": {
+     "string": [
+      "fqdn",
+      "internal_ip",
+      "state",
+      "version"
+     ]
+    },
+    "object_type": true
+   },
+   "vcenter": {
+    "kinds": {
+     "string": [
+      "fqdn",
+      "internal_ip",
+      "state",
+      "version"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_vmwareengine_subnet": {
+   "": {
+    "kinds": {
+     "bool": [
+      "standard_config"
+     ],
+     "list(object)": [
+      "dhcp_address_ranges"
+     ],
+     "number": [
+      "vlan_id"
+     ],
+     "string": [
+      "create_time",
+      "gateway_id",
+      "gateway_ip",
+      "id",
+      "ip_cidr_range",
+      "name",
+      "parent",
+      "state",
+      "type",
+      "uid",
+      "update_time"
+     ]
+    },
+    "required": [
+     "name",
+     "parent"
+    ]
+   },
+   "dhcp_address_ranges": {
+    "kinds": {
+     "string": [
+      "first_address",
+      "last_address"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_vmwareengine_upgrades": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "upgrades"
+     ],
+     "string": [
+      "id",
+      "name",
+      "parent"
+     ]
+    },
+    "required": [
+     "parent"
+    ]
+   },
+   "upgrades": {
+    "kinds": {
+     "list(object)": [
+      "component_upgrades",
+      "schedule"
+     ],
+     "string": [
+      "description",
+      "end_time",
+      "estimated_duration",
+      "name",
+      "start_version",
+      "state",
+      "target_version",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "upgrades.component_upgrades": {
+    "kinds": {
+     "string": [
+      "component_type",
+      "state"
+     ]
+    },
+    "object_type": true
+   },
+   "upgrades.schedule": {
+    "kinds": {
+     "list(object)": [
+      "constraints",
+      "edit_window",
+      "weekly_windows"
+     ],
+     "string": [
+      "last_editor",
+      "start_time"
+     ]
+    },
+    "object_type": true
+   },
+   "upgrades.schedule.constraints": {
+    "kinds": {
+     "list(object)": [
+      "disallowed_intervals",
+      "reschedule_date_range"
+     ],
+     "number": [
+      "min_hours_day",
+      "min_hours_week"
+     ]
+    },
+    "object_type": true
+   },
+   "upgrades.schedule.constraints.disallowed_intervals": {
+    "kinds": {
+     "list(object)": [
+      "end_time",
+      "start_time"
+     ],
+     "string": [
+      "end_day",
+      "start_day"
+     ]
+    },
+    "object_type": true
+   },
+   "upgrades.schedule.constraints.disallowed_intervals.end_time": {
+    "kinds": {
+     "number": [
+      "hours",
+      "minutes"
+     ]
+    },
+    "object_type": true
+   },
+   "upgrades.schedule.constraints.disallowed_intervals.start_time": {
+    "kinds": {
+     "number": [
+      "hours",
+      "minutes"
+     ]
+    },
+    "object_type": true
+   },
+   "upgrades.schedule.constraints.reschedule_date_range": {
+    "kinds": {
+     "string": [
+      "end_time",
+      "start_time"
+     ]
+    },
+    "object_type": true
+   },
+   "upgrades.schedule.edit_window": {
+    "kinds": {
+     "string": [
+      "end_time",
+      "start_time"
+     ]
+    },
+    "object_type": true
+   },
+   "upgrades.schedule.weekly_windows": {
+    "kinds": {
+     "list(object)": [
+      "start_time"
+     ],
+     "string": [
+      "day_of_week",
+      "duration"
+     ]
+    },
+    "object_type": true
+   },
+   "upgrades.schedule.weekly_windows.start_time": {
+    "kinds": {
+     "number": [
+      "hours",
+      "minutes"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_vmwareengine_vcenter_credentials": {
+   "": {
+    "kinds": {
+     "string": [
+      "id",
+      "parent",
+      "password",
+      "username"
+     ]
+    },
+    "required": [
+     "parent"
+    ]
+   }
+  },
+  "google_vpc_access_connector": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "subnet"
+     ],
+     "list(string)": [
+      "connected_projects"
+     ],
+     "number": [
+      "max_instances",
+      "max_throughput",
+      "min_instances",
+      "min_throughput"
+     ],
+     "string": [
+      "deletion_policy",
+      "id",
+      "ip_cidr_range",
+      "machine_type",
+      "name",
+      "network",
+      "project",
+      "region",
+      "self_link",
+      "state"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "subnet": {
+    "kinds": {
+     "string": [
+      "name",
+      "project_id"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_workbench_instance_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "location",
+      "name",
+      "policy_data",
+      "project"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_workstations_workstation_config_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "location",
+      "policy_data",
+      "project",
+      "workstation_cluster_id",
+      "workstation_config_id"
+     ]
+    },
+    "required": [
+     "workstation_cluster_id",
+     "workstation_config_id"
+    ]
+   }
+  },
+  "google_workstations_workstation_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "location",
+      "policy_data",
+      "project",
+      "workstation_cluster_id",
+      "workstation_config_id",
+      "workstation_id"
+     ]
+    },
+    "required": [
+     "workstation_cluster_id",
+     "workstation_config_id",
+     "workstation_id"
+    ]
+   }
+  }
+ },
+ "provider": "google-beta",
+ "provider_arguments": {
+  "": {
+   "kinds": {
+    "block": [
+     "batching",
+     "external_credentials"
+    ],
+    "bool": [
+     "add_terraform_attribution_label",
+     "prefer_global_endpoints",
+     "prefer_regional_endpoints",
+     "user_project_override"
+    ],
+    "list(string)": [
+     "impersonate_service_account_delegates",
+     "scopes"
+    ],
+    "map(string)": [
+     "default_labels"
+    ],
+    "string": [
+     "access_approval_custom_endpoint",
+     "access_context_manager_custom_endpoint",
+     "access_token",
+     "active_directory_custom_endpoint",
+     "agent_identity_custom_endpoint",
+     "agent_registry_custom_endpoint",
+     "agentic_applications_custom_endpoint",
+     "alloydb_custom_endpoint",
+     "api_gateway_custom_endpoint",
+     "apigee_custom_endpoint",
+     "apihub_custom_endpoint",
+     "apikeys_custom_endpoint",
+     "app_engine_custom_endpoint",
+     "apphub_custom_endpoint",
+     "artifact_registry_custom_endpoint",
+     "assured_workloads_custom_endpoint",
+     "backup_dr_custom_endpoint",
+     "beyondcorp_custom_endpoint",
+     "big_query_custom_endpoint",
+     "biglake_custom_endpoint",
+     "biglake_hive_custom_endpoint",
+     "biglake_iceberg_custom_endpoint",
+     "bigquery_analytics_hub_custom_endpoint",
+     "bigquery_connection_custom_endpoint",
+     "bigquery_data_transfer_custom_endpoint",
+     "bigquery_datapolicy_custom_endpoint",
+     "bigquery_datapolicyv2_custom_endpoint",
+     "bigquery_reservation_custom_endpoint",
+     "bigtable_custom_endpoint",
+     "billing_budgets_custom_endpoint",
+     "billing_custom_endpoint",
+     "billing_project",
+     "binary_authorization_custom_endpoint",
+     "blockchain_node_engine_custom_endpoint",
+     "certificate_manager_custom_endpoint",
+     "ces_custom_endpoint",
+     "chronicle_custom_endpoint",
+     "cloud_asset_custom_endpoint",
+     "cloud_billing_custom_endpoint",
+     "cloud_build_custom_endpoint",
+     "cloud_functions_custom_endpoint",
+     "cloud_identity_custom_endpoint",
+     "cloud_ids_custom_endpoint",
+     "cloud_quotas_custom_endpoint",
+     "cloud_resource_manager_custom_endpoint",
+     "cloud_run_custom_endpoint",
+     "cloud_run_v2_custom_endpoint",
+     "cloud_scheduler_custom_endpoint",
+     "cloud_security_compliance_custom_endpoint",
+     "cloud_support_custom_endpoint",
+     "cloud_tasks_custom_endpoint",
+     "cloudbuildv2_custom_endpoint",
+     "clouddeploy_custom_endpoint",
+     "clouddomains_custom_endpoint",
+     "cloudfunctions2_custom_endpoint",
+     "colab_custom_endpoint",
+     "composer_custom_endpoint",
+     "compute_custom_endpoint",
+     "config_custom_endpoint",
+     "contact_center_insights_custom_endpoint",
+     "container_analysis_custom_endpoint",
+     "container_attached_custom_endpoint",
+     "container_aws_custom_endpoint",
+     "container_azure_custom_endpoint",
+     "container_custom_endpoint",
+     "core_billing_custom_endpoint",
+     "credentials",
+     "data_catalog_custom_endpoint",
+     "data_fusion_custom_endpoint",
+     "data_lineage_custom_endpoint",
+     "data_loss_prevention_custom_endpoint",
+     "data_pipeline_custom_endpoint",
+     "database_migration_service_custom_endpoint",
+     "dataflow_custom_endpoint",
+     "dataform_custom_endpoint",
+     "dataplex_custom_endpoint",
+     "dataproc_custom_endpoint",
+     "dataproc_gdc_custom_endpoint",
+     "dataproc_metastore_custom_endpoint",
+     "datastream_custom_endpoint",
+     "deletion_policy",
+     "deployment_manager_custom_endpoint",
+     "design_center_custom_endpoint",
+     "developer_connect_custom_endpoint",
+     "dialogflow_custom_endpoint",
+     "dialogflow_cx_custom_endpoint",
+     "discovery_engine_custom_endpoint",
+     "dns_custom_endpoint",
+     "document_ai_custom_endpoint",
+     "document_ai_warehouse_custom_endpoint",
+     "edgecontainer_custom_endpoint",
+     "edgenetwork_custom_endpoint",
+     "essential_contacts_custom_endpoint",
+     "eventarc_custom_endpoint",
+     "filestore_custom_endpoint",
+     "firebase_ai_logic_custom_endpoint",
+     "firebase_app_check_custom_endpoint",
+     "firebase_app_hosting_custom_endpoint",
+     "firebase_custom_endpoint",
+     "firebase_data_connect_custom_endpoint",
+     "firebase_database_custom_endpoint",
+     "firebase_extensions_custom_endpoint",
+     "firebase_hosting_custom_endpoint",
+     "firebase_remote_config_custom_endpoint",
+     "firebase_storage_custom_endpoint",
+     "firebaserules_custom_endpoint",
+     "firestore_custom_endpoint",
+     "gemini_custom_endpoint",
+     "gemini_data_analytics_custom_endpoint",
+     "gke_backup_custom_endpoint",
+     "gke_hub2_custom_endpoint",
+     "gke_hub_custom_endpoint",
+     "gkeonprem_custom_endpoint",
+     "healthcare_custom_endpoint",
+     "hypercomputecluster_custom_endpoint",
+     "iam2_custom_endpoint",
+     "iam3_custom_endpoint",
+     "iam_beta_custom_endpoint",
+     "iam_credentials_custom_endpoint",
+     "iam_custom_endpoint",
+     "iam_workforce_pool_custom_endpoint",
+     "iap_custom_endpoint",
+     "identity_platform_custom_endpoint",
+     "impersonate_service_account",
+     "integration_connectors_custom_endpoint",
+     "integrations_custom_endpoint",
+     "kms_custom_endpoint",
+     "license_manager_custom_endpoint",
+     "logging_custom_endpoint",
+     "looker_custom_endpoint",
+     "lustre_custom_endpoint",
+     "managed_kafka_custom_endpoint",
+     "memcache_custom_endpoint",
+     "memorystore_custom_endpoint",
+     "migration_center_custom_endpoint",
+     "model_armor_custom_endpoint",
+     "model_armor_global_custom_endpoint",
+     "monitoring_custom_endpoint",
+     "netapp_custom_endpoint",
+     "network_connectivity_custom_endpoint",
+     "network_connectivityv1_custom_endpoint",
+     "network_management_custom_endpoint",
+     "network_managementv1_custom_endpoint",
+     "network_security_custom_endpoint",
+     "network_services2_custom_endpoint",
+     "network_services_custom_endpoint",
+     "observability_custom_endpoint",
+     "oracle_database_custom_endpoint",
+     "org_policy_custom_endpoint",
+     "os_config_custom_endpoint",
+     "os_config_v2_custom_endpoint",
+     "os_login_custom_endpoint",
+     "parallelstore_custom_endpoint",
+     "parameter_manager_custom_endpoint",
+     "parameter_manager_regional_custom_endpoint",
+     "poll_interval",
+     "privateca_custom_endpoint",
+     "privileged_access_manager_custom_endpoint",
+     "project",
+     "public_ca_custom_endpoint",
+     "pubsub_custom_endpoint",
+     "pubsub_lite_custom_endpoint",
+     "recaptcha_enterprise_custom_endpoint",
+     "redis_custom_endpoint",
+     "region",
+     "request_reason",
+     "request_timeout",
+     "resource_manager3_custom_endpoint",
+     "resource_manager_custom_endpoint",
+     "resource_manager_v3_custom_endpoint",
+     "runtime_config_custom_endpoint",
+     "runtimeconfig_custom_endpoint",
+     "saas_runtime_custom_endpoint",
+     "secret_manager_custom_endpoint",
+     "secret_manager_regional_custom_endpoint",
+     "secure_source_manager_custom_endpoint",
+     "security_center_custom_endpoint",
+     "security_center_management_custom_endpoint",
+     "security_center_v2_custom_endpoint",
+     "security_scanner_custom_endpoint",
+     "securityposture_custom_endpoint",
+     "service_directory_custom_endpoint",
+     "service_management_custom_endpoint",
+     "service_networking_custom_endpoint",
+     "service_usage_custom_endpoint",
+     "service_usage_v2_custom_endpoint",
+     "site_verification_custom_endpoint",
+     "source_repo_custom_endpoint",
+     "spanner_custom_endpoint",
+     "sql_custom_endpoint",
+     "storage_batch_operations_custom_endpoint",
+     "storage_control_custom_endpoint",
+     "storage_custom_endpoint",
+     "storage_ftp_custom_endpoint",
+     "storage_insights_custom_endpoint",
+     "storage_transfer_custom_endpoint",
+     "tags_custom_endpoint",
+     "tags_location_custom_endpoint",
+     "terraform_attribution_label_addition_strategy",
+     "tpu_v2_custom_endpoint",
+     "transcoder_custom_endpoint",
+     "universe_domain",
+     "vector_search_custom_endpoint",
+     "vertex_ai_aad_custom_endpoint",
+     "vertex_ai_custom_endpoint",
+     "vmwareengine_custom_endpoint",
+     "vpc_access_custom_endpoint",
+     "workbench_custom_endpoint",
+     "workflows_custom_endpoint",
+     "workload_identity_custom_endpoint",
+     "workstations_custom_endpoint",
+     "zone"
+    ]
+   }
+  },
+  "batching": {
+   "kinds": {
+    "bool": [
+     "enable_batching"
+    ],
+    "string": [
+     "send_after"
+    ]
+   }
+  },
+  "external_credentials": {
+   "kinds": {
+    "string": [
+     "audience",
+     "identity_token",
+     "service_account_email"
+    ]
+   },
+   "required": [
+    "audience",
+    "identity_token",
+    "service_account_email"
+   ]
+  }
+ },
+ "provider_block": {
+  "": [
+   "access_approval_custom_endpoint",
+   "access_context_manager_custom_endpoint",
+   "access_token",
+   "active_directory_custom_endpoint",
+   "add_terraform_attribution_label",
+   "agent_identity_custom_endpoint",
+   "agent_registry_custom_endpoint",
+   "agentic_applications_custom_endpoint",
+   "alloydb_custom_endpoint",
+   "api_gateway_custom_endpoint",
+   "apigee_custom_endpoint",
+   "apihub_custom_endpoint",
+   "apikeys_custom_endpoint",
+   "app_engine_custom_endpoint",
+   "apphub_custom_endpoint",
+   "artifact_registry_custom_endpoint",
+   "assured_workloads_custom_endpoint",
+   "backup_dr_custom_endpoint",
+   "batching",
+   "beyondcorp_custom_endpoint",
+   "big_query_custom_endpoint",
+   "biglake_custom_endpoint",
+   "biglake_hive_custom_endpoint",
+   "biglake_iceberg_custom_endpoint",
+   "bigquery_analytics_hub_custom_endpoint",
+   "bigquery_connection_custom_endpoint",
+   "bigquery_data_transfer_custom_endpoint",
+   "bigquery_datapolicy_custom_endpoint",
+   "bigquery_datapolicyv2_custom_endpoint",
+   "bigquery_reservation_custom_endpoint",
+   "bigtable_custom_endpoint",
+   "billing_budgets_custom_endpoint",
+   "billing_custom_endpoint",
+   "billing_project",
+   "binary_authorization_custom_endpoint",
+   "blockchain_node_engine_custom_endpoint",
+   "certificate_manager_custom_endpoint",
+   "ces_custom_endpoint",
+   "chronicle_custom_endpoint",
+   "cloud_asset_custom_endpoint",
+   "cloud_billing_custom_endpoint",
+   "cloud_build_custom_endpoint",
+   "cloud_functions_custom_endpoint",
+   "cloud_identity_custom_endpoint",
+   "cloud_ids_custom_endpoint",
+   "cloud_quotas_custom_endpoint",
+   "cloud_resource_manager_custom_endpoint",
+   "cloud_run_custom_endpoint",
+   "cloud_run_v2_custom_endpoint",
+   "cloud_scheduler_custom_endpoint",
+   "cloud_security_compliance_custom_endpoint",
+   "cloud_support_custom_endpoint",
+   "cloud_tasks_custom_endpoint",
+   "cloudbuildv2_custom_endpoint",
+   "clouddeploy_custom_endpoint",
+   "clouddomains_custom_endpoint",
+   "cloudfunctions2_custom_endpoint",
+   "colab_custom_endpoint",
+   "composer_custom_endpoint",
+   "compute_custom_endpoint",
+   "config_custom_endpoint",
+   "contact_center_insights_custom_endpoint",
+   "container_analysis_custom_endpoint",
+   "container_attached_custom_endpoint",
+   "container_aws_custom_endpoint",
+   "container_azure_custom_endpoint",
+   "container_custom_endpoint",
+   "core_billing_custom_endpoint",
+   "credentials",
+   "data_catalog_custom_endpoint",
+   "data_fusion_custom_endpoint",
+   "data_lineage_custom_endpoint",
+   "data_loss_prevention_custom_endpoint",
+   "data_pipeline_custom_endpoint",
+   "database_migration_service_custom_endpoint",
+   "dataflow_custom_endpoint",
+   "dataform_custom_endpoint",
+   "dataplex_custom_endpoint",
+   "dataproc_custom_endpoint",
+   "dataproc_gdc_custom_endpoint",
+   "dataproc_metastore_custom_endpoint",
+   "datastream_custom_endpoint",
+   "default_labels",
+   "deletion_policy",
+   "deployment_manager_custom_endpoint",
+   "design_center_custom_endpoint",
+   "developer_connect_custom_endpoint",
+   "dialogflow_custom_endpoint",
+   "dialogflow_cx_custom_endpoint",
+   "discovery_engine_custom_endpoint",
+   "dns_custom_endpoint",
+   "document_ai_custom_endpoint",
+   "document_ai_warehouse_custom_endpoint",
+   "edgecontainer_custom_endpoint",
+   "edgenetwork_custom_endpoint",
+   "essential_contacts_custom_endpoint",
+   "eventarc_custom_endpoint",
+   "external_credentials",
+   "filestore_custom_endpoint",
+   "firebase_ai_logic_custom_endpoint",
+   "firebase_app_check_custom_endpoint",
+   "firebase_app_hosting_custom_endpoint",
+   "firebase_custom_endpoint",
+   "firebase_data_connect_custom_endpoint",
+   "firebase_database_custom_endpoint",
+   "firebase_extensions_custom_endpoint",
+   "firebase_hosting_custom_endpoint",
+   "firebase_remote_config_custom_endpoint",
+   "firebase_storage_custom_endpoint",
+   "firebaserules_custom_endpoint",
+   "firestore_custom_endpoint",
+   "gemini_custom_endpoint",
+   "gemini_data_analytics_custom_endpoint",
+   "gke_backup_custom_endpoint",
+   "gke_hub2_custom_endpoint",
+   "gke_hub_custom_endpoint",
+   "gkeonprem_custom_endpoint",
+   "healthcare_custom_endpoint",
+   "hypercomputecluster_custom_endpoint",
+   "iam2_custom_endpoint",
+   "iam3_custom_endpoint",
+   "iam_beta_custom_endpoint",
+   "iam_credentials_custom_endpoint",
+   "iam_custom_endpoint",
+   "iam_workforce_pool_custom_endpoint",
+   "iap_custom_endpoint",
+   "identity_platform_custom_endpoint",
+   "impersonate_service_account",
+   "impersonate_service_account_delegates",
+   "integration_connectors_custom_endpoint",
+   "integrations_custom_endpoint",
+   "kms_custom_endpoint",
+   "license_manager_custom_endpoint",
+   "logging_custom_endpoint",
+   "looker_custom_endpoint",
+   "lustre_custom_endpoint",
+   "managed_kafka_custom_endpoint",
+   "memcache_custom_endpoint",
+   "memorystore_custom_endpoint",
+   "migration_center_custom_endpoint",
+   "model_armor_custom_endpoint",
+   "model_armor_global_custom_endpoint",
+   "monitoring_custom_endpoint",
+   "netapp_custom_endpoint",
+   "network_connectivity_custom_endpoint",
+   "network_connectivityv1_custom_endpoint",
+   "network_management_custom_endpoint",
+   "network_managementv1_custom_endpoint",
+   "network_security_custom_endpoint",
+   "network_services2_custom_endpoint",
+   "network_services_custom_endpoint",
+   "observability_custom_endpoint",
+   "oracle_database_custom_endpoint",
+   "org_policy_custom_endpoint",
+   "os_config_custom_endpoint",
+   "os_config_v2_custom_endpoint",
+   "os_login_custom_endpoint",
+   "parallelstore_custom_endpoint",
+   "parameter_manager_custom_endpoint",
+   "parameter_manager_regional_custom_endpoint",
+   "poll_interval",
+   "prefer_global_endpoints",
+   "prefer_regional_endpoints",
+   "privateca_custom_endpoint",
+   "privileged_access_manager_custom_endpoint",
+   "project",
+   "public_ca_custom_endpoint",
+   "pubsub_custom_endpoint",
+   "pubsub_lite_custom_endpoint",
+   "recaptcha_enterprise_custom_endpoint",
+   "redis_custom_endpoint",
+   "region",
+   "request_reason",
+   "request_timeout",
+   "resource_manager3_custom_endpoint",
+   "resource_manager_custom_endpoint",
+   "resource_manager_v3_custom_endpoint",
+   "runtime_config_custom_endpoint",
+   "runtimeconfig_custom_endpoint",
+   "saas_runtime_custom_endpoint",
+   "scopes",
+   "secret_manager_custom_endpoint",
+   "secret_manager_regional_custom_endpoint",
+   "secure_source_manager_custom_endpoint",
+   "security_center_custom_endpoint",
+   "security_center_management_custom_endpoint",
+   "security_center_v2_custom_endpoint",
+   "security_scanner_custom_endpoint",
+   "securityposture_custom_endpoint",
+   "service_directory_custom_endpoint",
+   "service_management_custom_endpoint",
+   "service_networking_custom_endpoint",
+   "service_usage_custom_endpoint",
+   "service_usage_v2_custom_endpoint",
+   "site_verification_custom_endpoint",
+   "source_repo_custom_endpoint",
+   "spanner_custom_endpoint",
+   "sql_custom_endpoint",
+   "storage_batch_operations_custom_endpoint",
+   "storage_control_custom_endpoint",
+   "storage_custom_endpoint",
+   "storage_ftp_custom_endpoint",
+   "storage_insights_custom_endpoint",
+   "storage_transfer_custom_endpoint",
+   "tags_custom_endpoint",
+   "tags_location_custom_endpoint",
+   "terraform_attribution_label_addition_strategy",
+   "tpu_v2_custom_endpoint",
+   "transcoder_custom_endpoint",
+   "universe_domain",
+   "user_project_override",
+   "vector_search_custom_endpoint",
+   "vertex_ai_aad_custom_endpoint",
+   "vertex_ai_custom_endpoint",
+   "vmwareengine_custom_endpoint",
+   "vpc_access_custom_endpoint",
+   "workbench_custom_endpoint",
+   "workflows_custom_endpoint",
+   "workload_identity_custom_endpoint",
+   "workstations_custom_endpoint",
+   "zone"
+  ],
+  "batching": [
+   "enable_batching",
+   "send_after"
+  ],
+  "external_credentials": [
+   "audience",
+   "identity_token",
+   "service_account_email"
+  ]
+ },
+ "provider_version": "8.12.0",
+ "resources": {
+  "google_storage_control_project_intelligence_config": {
+   "": [
+    "edition_config",
+    "effective_intelligence_config",
+    "filter",
+    "id",
+    "name",
+    "trial_config",
+    "update_time"
+   ]
+  },
+  "google_storage_control_project_intelligence_finding": {
+   "": [
+    "associated_resources",
+    "category",
+    "coldline_and_archival_storage_operations_spike",
+    "create_time",
+    "cross_region_egress_spike",
+    "description",
+    "finding_id",
+    "id",
+    "location",
+    "name",
+    "observation_period",
+    "project",
+    "severity",
+    "storage_growth_above_trend",
+    "target_resource",
+    "throttled_requests_spike",
+    "type",
+    "update_time"
+   ]
+  },
+  "google_storage_control_project_intelligence_finding_revision": {
+   "": [
+    "create_time",
+    "finding_id",
+    "id",
+    "location",
+    "name",
+    "project",
+    "revision_id",
+    "snapshot"
+   ]
+  },
+  "google_storage_control_project_intelligence_finding_revisions": {
+   "": [
+    "finding_id",
+    "id",
+    "location",
+    "page_size",
+    "project",
+    "revisions"
+   ]
+  },
+  "google_storage_control_project_intelligence_findings": {
+   "": [
+    "filter",
+    "findings",
+    "id",
+    "location",
+    "page_size",
+    "project"
+   ]
+  },
+  "google_storage_control_project_intelligence_findings_summary": {
+   "": [
+    "filter",
+    "finding_summaries",
+    "id",
+    "location",
+    "project",
+    "resource_scope"
+   ]
+  },
+  "google_storage_insights_dataset_config": {
+   "": [
+    "activity_data_retention_period_days",
+    "create_time",
+    "dataset_config_id",
+    "dataset_config_state",
+    "deletion_policy",
+    "description",
+    "exclude_cloud_storage_buckets",
+    "exclude_cloud_storage_locations",
+    "id",
+    "identity",
+    "include_cloud_storage_buckets",
+    "include_cloud_storage_locations",
+    "include_newly_created_buckets",
+    "link",
+    "link_dataset",
+    "location",
+    "name",
+    "organization_number",
+    "organization_scope",
+    "project",
+    "retention_period_days",
+    "source_folders",
+    "source_projects",
+    "uid",
+    "update_time"
+   ]
+  },
+  "google_storage_managed_folder_iam_policy": {
+   "": [
+    "bucket",
+    "etag",
+    "id",
+    "managed_folder",
+    "policy_data"
+   ]
+  },
+  "google_storage_object_signed_url": {
+   "": [
+    "bucket",
+    "content_md5",
+    "content_type",
+    "credentials",
+    "duration",
+    "extension_headers",
+    "http_method",
+    "id",
+    "path",
+    "signed_url"
+   ]
+  },
+  "google_storage_project_service_account": {
+   "": [
+    "email_address",
+    "id",
+    "member",
+    "project",
+    "user_project"
+   ]
+  },
+  "google_storage_transfer_project_service_account": {
+   "": [
+    "email",
+    "id",
+    "member",
+    "project",
+    "subject_id"
+   ]
+  },
+  "google_tags_tag_key": {
+   "": [
+    "allowed_values_regex",
+    "create_time",
+    "description",
+    "id",
+    "name",
+    "namespaced_name",
+    "parent",
+    "short_name",
+    "update_time"
+   ]
+  },
+  "google_tags_tag_key_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "policy_data",
+    "tag_key"
+   ]
+  },
+  "google_tags_tag_keys": {
+   "": [
+    "id",
+    "keys",
+    "parent"
+   ]
+  },
+  "google_tags_tag_value": {
+   "": [
+    "create_time",
+    "description",
+    "id",
+    "name",
+    "namespaced_name",
+    "parent",
+    "short_name",
+    "update_time"
+   ]
+  },
+  "google_tags_tag_value_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "policy_data",
+    "tag_value"
+   ]
+  },
+  "google_tags_tag_values": {
+   "": [
+    "id",
+    "parent",
+    "values"
+   ]
+  },
+  "google_tpu_v2_accelerator_types": {
+   "": [
+    "id",
+    "project",
+    "types",
+    "zone"
+   ]
+  },
+  "google_tpu_v2_runtime_versions": {
+   "": [
+    "id",
+    "project",
+    "versions",
+    "zone"
+   ]
+  },
+  "google_vertex_ai_endpoint_iam_policy": {
+   "": [
+    "endpoint",
+    "etag",
+    "id",
+    "location",
+    "policy_data",
+    "project"
+   ]
+  },
+  "google_vertex_ai_feature_group_iam_policy": {
+   "": [
+    "etag",
+    "feature_group",
+    "id",
+    "policy_data",
+    "project",
+    "region"
+   ]
+  },
+  "google_vertex_ai_feature_online_store_featureview_iam_policy": {
+   "": [
+    "etag",
+    "feature_online_store",
+    "feature_view",
+    "id",
+    "policy_data",
+    "project",
+    "region"
+   ]
+  },
+  "google_vertex_ai_feature_online_store_iam_policy": {
+   "": [
+    "etag",
+    "feature_online_store",
+    "id",
+    "policy_data",
+    "project",
+    "region"
+   ]
+  },
+  "google_vertex_ai_featurestore_entitytype_iam_policy": {
+   "": [
+    "entitytype",
+    "etag",
+    "featurestore",
+    "id",
+    "policy_data"
+   ]
+  },
+  "google_vertex_ai_featurestore_iam_policy": {
+   "": [
+    "etag",
+    "featurestore",
+    "id",
+    "policy_data",
+    "project",
+    "region"
+   ]
+  },
+  "google_vertex_ai_index": {
+   "": [
+    "create_time",
+    "deletion_policy",
+    "deployed_indexes",
+    "description",
+    "display_name",
+    "effective_labels",
+    "encryption_spec",
+    "etag",
+    "id",
+    "index_stats",
+    "index_update_method",
+    "labels",
+    "metadata",
+    "metadata_schema_uri",
+    "name",
+    "project",
+    "region",
+    "terraform_labels",
+    "update_time"
+   ]
+  },
+  "google_vertex_ai_reasoning_engine_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "policy_data",
+    "project",
+    "reasoning_engine",
+    "region"
+   ]
+  },
+  "google_vertex_ai_reasoning_engine_query": {
+   "": [
+    "class_method",
+    "id",
+    "input",
+    "output",
+    "project",
+    "reasoning_engine_id",
+    "region"
+   ]
+  },
+  "google_vmwareengine_announcements": {
+   "": [
+    "announcements",
+    "id",
+    "name",
+    "parent"
+   ]
+  },
+  "google_vmwareengine_cluster": {
+   "": [
+    "autoscaling_settings",
+    "create_time",
+    "datastore_mount_config",
+    "deletion_policy",
+    "id",
+    "management",
+    "name",
+    "node_type_configs",
+    "parent",
+    "state",
+    "uid",
+    "update_time"
+   ]
+  },
+  "google_vmwareengine_datastore": {
+   "": [
+    "clusters",
+    "create_time",
+    "deletion_policy",
+    "description",
+    "id",
+    "location",
+    "name",
+    "nfs_datastore",
+    "project",
+    "state",
+    "uid",
+    "update_time"
+   ]
+  },
+  "google_vmwareengine_external_access_rule": {
+   "": [
+    "action",
+    "create_time",
+    "deletion_policy",
+    "description",
+    "destination_ip_ranges",
+    "destination_ports",
+    "id",
+    "ip_protocol",
+    "name",
+    "parent",
+    "priority",
+    "source_ip_ranges",
+    "source_ports",
+    "state",
+    "uid",
+    "update_time"
+   ]
+  },
+  "google_vmwareengine_external_address": {
+   "": [
+    "create_time",
+    "deletion_policy",
+    "description",
+    "external_ip",
+    "id",
+    "internal_ip",
+    "name",
+    "parent",
+    "state",
+    "uid",
+    "update_time"
+   ]
+  },
+  "google_vmwareengine_network": {
+   "": [
+    "create_time",
+    "deletion_policy",
+    "description",
+    "etag",
+    "id",
+    "location",
+    "name",
+    "project",
+    "state",
+    "type",
+    "uid",
+    "update_time",
+    "vpc_networks"
+   ]
+  },
+  "google_vmwareengine_network_peering": {
+   "": [
+    "create_time",
+    "deletion_policy",
+    "description",
+    "export_custom_routes",
+    "export_custom_routes_with_public_ip",
+    "id",
+    "import_custom_routes",
+    "import_custom_routes_with_public_ip",
+    "name",
+    "peer_network",
+    "peer_network_type",
+    "project",
+    "state",
+    "state_details",
+    "uid",
+    "update_time",
+    "vmware_engine_network",
+    "vmware_engine_network_canonical"
+   ]
+  },
+  "google_vmwareengine_network_policy": {
+   "": [
+    "create_time",
+    "deletion_policy",
+    "description",
+    "edge_services_cidr",
+    "external_ip",
+    "id",
+    "internet_access",
+    "location",
+    "name",
+    "project",
+    "uid",
+    "update_time",
+    "vmware_engine_network",
+    "vmware_engine_network_canonical"
+   ]
+  },
+  "google_vmwareengine_nsx_credentials": {
+   "": [
+    "id",
+    "parent",
+    "password",
+    "username"
+   ]
+  },
+  "google_vmwareengine_private_cloud": {
+   "": [
+    "create_time",
+    "delete_time",
+    "deletion_delay_hours",
+    "deletion_policy",
+    "description",
+    "expire_time",
+    "hcx",
+    "id",
+    "location",
+    "management_cluster",
+    "name",
+    "network_config",
+    "nsx",
+    "project",
+    "send_deletion_delay_hours_if_zero",
+    "state",
+    "type",
+    "uid",
+    "update_time",
+    "vcenter"
+   ]
+  },
+  "google_vmwareengine_subnet": {
+   "": [
+    "create_time",
+    "dhcp_address_ranges",
+    "gateway_id",
+    "gateway_ip",
+    "id",
+    "ip_cidr_range",
+    "name",
+    "parent",
+    "standard_config",
+    "state",
+    "type",
+    "uid",
+    "update_time",
+    "vlan_id"
+   ]
+  },
+  "google_vmwareengine_upgrades": {
+   "": [
+    "id",
+    "name",
+    "parent",
+    "upgrades"
+   ]
+  },
+  "google_vmwareengine_vcenter_credentials": {
+   "": [
+    "id",
+    "parent",
+    "password",
+    "username"
+   ]
+  },
+  "google_vpc_access_connector": {
+   "": [
+    "connected_projects",
+    "deletion_policy",
+    "id",
+    "ip_cidr_range",
+    "machine_type",
+    "max_instances",
+    "max_throughput",
+    "min_instances",
+    "min_throughput",
+    "name",
+    "network",
+    "project",
+    "region",
+    "self_link",
+    "state",
+    "subnet"
+   ]
+  },
+  "google_workbench_instance_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "location",
+    "name",
+    "policy_data",
+    "project"
+   ]
+  },
+  "google_workstations_workstation_config_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "location",
+    "policy_data",
+    "project",
+    "workstation_cluster_id",
+    "workstation_config_id"
+   ]
+  },
+  "google_workstations_workstation_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "location",
+    "policy_data",
+    "project",
+    "workstation_cluster_id",
+    "workstation_config_id",
+    "workstation_id"
+   ]
+  }
+ }
+}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 
 from .. import cloudname, providerversion
 from ..parser import Attribute, Kind, NestedBlock, Resource
@@ -292,6 +293,21 @@ def _children(blocks: list[NestedBlock], attributes: dict[str, Attribute]) -> li
     return [*blocks, *(obj for attribute in attributes.values() for obj in attribute.objects)]
 
 
+def _generated(blocks: list[NestedBlock]) -> list[NestedBlock]:
+    """The blocks, each `dynamic "rule" { content { ... } }` read as the `rule` it generates."""
+    generated = []
+    for block in blocks:
+        if block.type != "dynamic":
+            generated.append(block)
+        elif block.labels:
+            generated += [
+                replace(content, type=block.labels[0])
+                for content in block.blocks
+                if content.type == "content"
+            ]
+    return generated
+
+
 def _unknown_nested_arguments(
     file: str,
     resource: Resource,
@@ -302,10 +318,7 @@ def _unknown_nested_arguments(
     """Report arguments inside nested blocks and objects that the schema does not list
     at their path, and descend into the ones it does."""
     findings: list[Finding] = []
-    for child in children:
-        if child.type == "dynamic":
-            # `dynamic "rule" { content { … } }`: the arguments sit in a generated block.
-            continue
+    for child in _generated(children):
         path = child.type if not parent_path else parent_path + "." + child.type
         allowed_attrs = nested_blocks.get(path)
         if allowed_attrs is None:
@@ -314,11 +327,7 @@ def _unknown_nested_arguments(
         unknown = [
             (name, attribute.range.start.line) for name, attribute in child.attributes.items()
         ]
-        unknown += [
-            (block.type, block.range.start.line)
-            for block in child.blocks
-            if block.type != "dynamic"
-        ]
+        unknown += [(block.type, block.range.start.line) for block in _generated(child.blocks)]
         for name, line in sorted(unknown):
             if name in allowed:
                 continue

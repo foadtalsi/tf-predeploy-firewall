@@ -1,0 +1,134 @@
+{
+ "arguments": {
+  "http": {
+   "": {
+    "excluded": {
+     "ca_cert_pem": [
+      "insecure"
+     ]
+    },
+    "kinds": {
+     "bool": [
+      "insecure"
+     ],
+     "map(string)": [
+      "request_headers",
+      "response_headers"
+     ],
+     "number": [
+      "request_timeout_ms",
+      "status_code"
+     ],
+     "object_block": [
+      "retry"
+     ],
+     "string": [
+      "body",
+      "ca_cert_pem",
+      "client_cert_pem",
+      "client_key_pem",
+      "id",
+      "method",
+      "request_body",
+      "response_body",
+      "response_body_base64",
+      "url"
+     ]
+    },
+    "needs": {
+     "client_cert_pem": [
+      "client_key_pem"
+     ],
+     "client_key_pem": [
+      "client_cert_pem"
+     ]
+    },
+    "ranges": {
+     "request_timeout_ms": [
+      1,
+      null
+     ]
+    },
+    "required": [
+     "url"
+    ],
+    "values": {
+     "method": [
+      "GET",
+      "POST",
+      "HEAD"
+     ]
+    },
+    "whole": [
+     "request_timeout_ms"
+    ]
+   },
+   "retry": {
+    "kinds": {
+     "number": [
+      "attempts",
+      "max_delay_ms",
+      "min_delay_ms"
+     ]
+    },
+    "ranges": {
+     "attempts": [
+      0,
+      null
+     ],
+     "max_delay_ms": [
+      0,
+      null
+     ],
+     "min_delay_ms": [
+      0,
+      null
+     ]
+    },
+    "whole": [
+     "attempts",
+     "max_delay_ms",
+     "min_delay_ms"
+    ]
+   }
+  }
+ },
+ "provider": "http",
+ "provider_arguments": {
+  "": {
+   "kinds": {}
+  }
+ },
+ "provider_block": {
+  "": []
+ },
+ "provider_version": "3.6.3",
+ "resource_types": [],
+ "resources": {
+  "http": {
+   "": [
+    "body",
+    "ca_cert_pem",
+    "client_cert_pem",
+    "client_key_pem",
+    "id",
+    "insecure",
+    "method",
+    "request_body",
+    "request_headers",
+    "request_timeout_ms",
+    "response_body",
+    "response_body_base64",
+    "response_headers",
+    "retry",
+    "status_code",
+    "url"
+   ],
+   "retry": [
+    "attempts",
+    "max_delay_ms",
+    "min_delay_ms"
+   ]
+  }
+ }
+}

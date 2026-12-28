@@ -1,0 +1,8840 @@
+{
+ "arguments": {
+  "azurerm_role_management_policy": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "activation_rules",
+      "active_assignment_rules",
+      "eligible_assignment_rules",
+      "notification_rules"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "description",
+      "id",
+      "name",
+      "role_definition_id",
+      "scope"
+     ]
+    },
+    "required": [
+     "role_definition_id",
+     "scope"
+    ]
+   },
+   "activation_rules": {
+    "kinds": {
+     "bool": [
+      "require_approval",
+      "require_justification",
+      "require_multifactor_authentication",
+      "require_ticket_info"
+     ],
+     "list(object)": [
+      "approval_stage"
+     ],
+     "string": [
+      "maximum_duration",
+      "required_conditional_access_authentication_context"
+     ]
+    },
+    "object_type": true
+   },
+   "activation_rules.approval_stage": {
+    "kinds": {
+     "set(object)": [
+      "primary_approver"
+     ]
+    },
+    "object_type": true
+   },
+   "activation_rules.approval_stage.primary_approver": {
+    "kinds": {
+     "string": [
+      "object_id",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "active_assignment_rules": {
+    "kinds": {
+     "bool": [
+      "expiration_required",
+      "require_justification",
+      "require_multifactor_authentication",
+      "require_ticket_info"
+     ],
+     "string": [
+      "expire_after"
+     ]
+    },
+    "object_type": true
+   },
+   "eligible_assignment_rules": {
+    "kinds": {
+     "bool": [
+      "expiration_required"
+     ],
+     "string": [
+      "expire_after"
+     ]
+    },
+    "object_type": true
+   },
+   "notification_rules": {
+    "kinds": {
+     "list(object)": [
+      "active_assignments",
+      "eligible_activations",
+      "eligible_assignments"
+     ]
+    },
+    "object_type": true
+   },
+   "notification_rules.active_assignments": {
+    "kinds": {
+     "list(object)": [
+      "admin_notifications",
+      "approver_notifications",
+      "assignee_notifications"
+     ]
+    },
+    "object_type": true
+   },
+   "notification_rules.active_assignments.admin_notifications": {
+    "kinds": {
+     "bool": [
+      "default_recipients"
+     ],
+     "set(string)": [
+      "additional_recipients"
+     ],
+     "string": [
+      "notification_level"
+     ]
+    },
+    "object_type": true
+   },
+   "notification_rules.active_assignments.approver_notifications": {
+    "kinds": {
+     "bool": [
+      "default_recipients"
+     ],
+     "set(string)": [
+      "additional_recipients"
+     ],
+     "string": [
+      "notification_level"
+     ]
+    },
+    "object_type": true
+   },
+   "notification_rules.active_assignments.assignee_notifications": {
+    "kinds": {
+     "bool": [
+      "default_recipients"
+     ],
+     "set(string)": [
+      "additional_recipients"
+     ],
+     "string": [
+      "notification_level"
+     ]
+    },
+    "object_type": true
+   },
+   "notification_rules.eligible_activations": {
+    "kinds": {
+     "list(object)": [
+      "admin_notifications",
+      "approver_notifications",
+      "assignee_notifications"
+     ]
+    },
+    "object_type": true
+   },
+   "notification_rules.eligible_activations.admin_notifications": {
+    "kinds": {
+     "bool": [
+      "default_recipients"
+     ],
+     "set(string)": [
+      "additional_recipients"
+     ],
+     "string": [
+      "notification_level"
+     ]
+    },
+    "object_type": true
+   },
+   "notification_rules.eligible_activations.approver_notifications": {
+    "kinds": {
+     "bool": [
+      "default_recipients"
+     ],
+     "set(string)": [
+      "additional_recipients"
+     ],
+     "string": [
+      "notification_level"
+     ]
+    },
+    "object_type": true
+   },
+   "notification_rules.eligible_activations.assignee_notifications": {
+    "kinds": {
+     "bool": [
+      "default_recipients"
+     ],
+     "set(string)": [
+      "additional_recipients"
+     ],
+     "string": [
+      "notification_level"
+     ]
+    },
+    "object_type": true
+   },
+   "notification_rules.eligible_assignments": {
+    "kinds": {
+     "list(object)": [
+      "admin_notifications",
+      "approver_notifications",
+      "assignee_notifications"
+     ]
+    },
+    "object_type": true
+   },
+   "notification_rules.eligible_assignments.admin_notifications": {
+    "kinds": {
+     "bool": [
+      "default_recipients"
+     ],
+     "set(string)": [
+      "additional_recipients"
+     ],
+     "string": [
+      "notification_level"
+     ]
+    },
+    "object_type": true
+   },
+   "notification_rules.eligible_assignments.approver_notifications": {
+    "kinds": {
+     "bool": [
+      "default_recipients"
+     ],
+     "set(string)": [
+      "additional_recipients"
+     ],
+     "string": [
+      "notification_level"
+     ]
+    },
+    "object_type": true
+   },
+   "notification_rules.eligible_assignments.assignee_notifications": {
+    "kinds": {
+     "bool": [
+      "default_recipients"
+     ],
+     "set(string)": [
+      "additional_recipients"
+     ],
+     "string": [
+      "notification_level"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_route_filter": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "rule"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "location",
+      "name",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "rule": {
+    "kinds": {
+     "list(string)": [
+      "communities"
+     ],
+     "string": [
+      "access",
+      "name",
+      "rule_type"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_route_table": {
+   "": {
+    "kinds": {
+     "bool": [
+      "bgp_route_propagation_enabled"
+     ],
+     "list(object)": [
+      "route"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set(string)": [
+      "subnets"
+     ],
+     "string": [
+      "id",
+      "location",
+      "name",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "route": {
+    "kinds": {
+     "string": [
+      "address_prefix",
+      "name",
+      "next_hop_in_ip_address",
+      "next_hop_type"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_search_service": {
+   "": {
+    "kinds": {
+     "bool": [
+      "public_network_access_enabled"
+     ],
+     "list(object)": [
+      "identity",
+      "query_keys"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "partition_count",
+      "replica_count"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "customer_managed_key_encryption_compliance_status",
+      "endpoint",
+      "id",
+      "name",
+      "primary_key",
+      "resource_group_name",
+      "secondary_key"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ],
+    "sensitive": [
+     "primary_key",
+     "secondary_key"
+    ]
+   },
+   "identity": {
+    "kinds": {
+     "list(string)": [
+      "identity_ids"
+     ],
+     "string": [
+      "principal_id",
+      "tenant_id",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "query_keys": {
+    "kinds": {
+     "string": [
+      "key",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_sentinel_alert_rule": {
+   "": {
+    "formats": {
+     "log_analytics_workspace_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.OperationalInsights/workspaces/workspaceName"
+    },
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "log_analytics_workspace_id",
+      "name"
+     ]
+    },
+    "required": [
+     "log_analytics_workspace_id",
+     "name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_sentinel_alert_rule_anomaly": {
+   "": {
+    "excluded": {
+     "display_name": [
+      "name"
+     ]
+    },
+    "formats": {
+     "log_analytics_workspace_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.OperationalInsights/workspaces/workspaceName"
+    },
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "list(object)": [
+      "multi_select_observation",
+      "prioritized_exclude_observation",
+      "required_data_connector",
+      "single_select_observation",
+      "threshold_observation"
+     ],
+     "list(string)": [
+      "tactics",
+      "techniques"
+     ],
+     "number": [
+      "anomaly_settings_version"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "anomaly_version",
+      "description",
+      "display_name",
+      "frequency",
+      "id",
+      "log_analytics_workspace_id",
+      "mode",
+      "name",
+      "settings_definition_id"
+     ]
+    },
+    "one_of": [
+     [
+      "display_name",
+      "name"
+     ]
+    ],
+    "required": [
+     "log_analytics_workspace_id"
+    ]
+   },
+   "multi_select_observation": {
+    "kinds": {
+     "list(string)": [
+      "supported_values",
+      "values"
+     ],
+     "string": [
+      "description",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "prioritized_exclude_observation": {
+    "kinds": {
+     "string": [
+      "description",
+      "exclude",
+      "name",
+      "prioritize"
+     ]
+    },
+    "object_type": true
+   },
+   "required_data_connector": {
+    "kinds": {
+     "list(string)": [
+      "data_types"
+     ],
+     "string": [
+      "connector_id"
+     ]
+    },
+    "object_type": true
+   },
+   "single_select_observation": {
+    "kinds": {
+     "list(string)": [
+      "supported_values"
+     ],
+     "string": [
+      "description",
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "threshold_observation": {
+    "kinds": {
+     "string": [
+      "description",
+      "max",
+      "min",
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_sentinel_alert_rule_template": {
+   "": {
+    "excluded": {
+     "display_name": [
+      "name"
+     ]
+    },
+    "formats": {
+     "log_analytics_workspace_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.OperationalInsights/workspaces/workspaceName"
+    },
+    "kinds": {
+     "list(object)": [
+      "nrt_template",
+      "scheduled_template",
+      "security_incident_template"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "display_name",
+      "id",
+      "log_analytics_workspace_id",
+      "name"
+     ]
+    },
+    "one_of": [
+     [
+      "display_name",
+      "name"
+     ]
+    ],
+    "required": [
+     "log_analytics_workspace_id"
+    ]
+   },
+   "nrt_template": {
+    "kinds": {
+     "list(string)": [
+      "tactics"
+     ],
+     "string": [
+      "description",
+      "query",
+      "severity"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduled_template": {
+    "kinds": {
+     "list(string)": [
+      "tactics"
+     ],
+     "number": [
+      "trigger_threshold"
+     ],
+     "string": [
+      "description",
+      "query",
+      "query_frequency",
+      "query_period",
+      "severity",
+      "trigger_operator"
+     ]
+    },
+    "object_type": true
+   },
+   "security_incident_template": {
+    "kinds": {
+     "string": [
+      "description",
+      "product_filter"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_service_plan": {
+   "": {
+    "kinds": {
+     "bool": [
+      "per_site_scaling_enabled",
+      "premium_plan_auto_scale_enabled",
+      "reserved",
+      "zone_balancing_enabled"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "maximum_elastic_worker_count",
+      "worker_count"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "app_service_environment_id",
+      "id",
+      "kind",
+      "location",
+      "name",
+      "os_type",
+      "resource_group_name",
+      "sku_name"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      60
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "name": ". /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_servicebus_namespace": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "capacity",
+      "premium_messaging_partitions"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "default_primary_connection_string",
+      "default_primary_key",
+      "default_secondary_connection_string",
+      "default_secondary_key",
+      "endpoint",
+      "id",
+      "location",
+      "name",
+      "resource_group_name",
+      "sku"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ],
+    "sensitive": [
+     "default_primary_connection_string",
+     "default_primary_key",
+     "default_secondary_connection_string",
+     "default_secondary_key"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_servicebus_namespace_authorization_rule": {
+   "": {
+    "formats": {
+     "namespace_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ServiceBus/namespaces/namespaceName"
+    },
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "name",
+      "namespace_id",
+      "primary_connection_string",
+      "primary_connection_string_alias",
+      "primary_key",
+      "secondary_connection_string",
+      "secondary_connection_string_alias",
+      "secondary_key"
+     ]
+    },
+    "required": [
+     "name",
+     "namespace_id"
+    ],
+    "sensitive": [
+     "primary_connection_string",
+     "primary_connection_string_alias",
+     "primary_key",
+     "secondary_connection_string",
+     "secondary_connection_string_alias",
+     "secondary_key"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_servicebus_namespace_disaster_recovery_config": {
+   "": {
+    "formats": {
+     "namespace_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ServiceBus/namespaces/namespaceName"
+    },
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "alias_authorization_rule_id",
+      "default_primary_key",
+      "default_secondary_key",
+      "id",
+      "name",
+      "namespace_id",
+      "partner_namespace_id",
+      "primary_connection_string_alias",
+      "secondary_connection_string_alias"
+     ]
+    },
+    "required": [
+     "name",
+     "namespace_id"
+    ],
+    "sensitive": [
+     "default_primary_key",
+     "default_secondary_key",
+     "primary_connection_string_alias",
+     "secondary_connection_string_alias"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_servicebus_queue": {
+   "": {
+    "formats": {
+     "namespace_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ServiceBus/namespaces/namespaceName"
+    },
+    "kinds": {
+     "bool": [
+      "batched_operations_enabled",
+      "dead_lettering_on_message_expiration",
+      "express_enabled",
+      "partitioning_enabled",
+      "requires_duplicate_detection",
+      "requires_session"
+     ],
+     "number": [
+      "max_delivery_count",
+      "max_size_in_megabytes",
+      "maximum_message_size_in_kb"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "auto_delete_on_idle",
+      "default_message_ttl",
+      "duplicate_detection_history_time_window",
+      "forward_dead_lettered_messages_to",
+      "forward_to",
+      "id",
+      "lock_duration",
+      "name",
+      "namespace_id",
+      "status"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      260
+     ]
+    },
+    "refused_characters": {
+     "name": " :@#,+()=*!"
+    },
+    "required": [
+     "name",
+     "namespace_id"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_servicebus_queue_authorization_rule": {
+   "": {
+    "formats": {
+     "queue_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ServiceBus/namespaces/namespaceName/queues/queueName"
+    },
+    "kinds": {
+     "bool": [
+      "listen",
+      "manage",
+      "send"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "name",
+      "namespace_name",
+      "primary_connection_string",
+      "primary_connection_string_alias",
+      "primary_key",
+      "queue_id",
+      "queue_name",
+      "resource_group_name",
+      "secondary_connection_string",
+      "secondary_connection_string_alias",
+      "secondary_key"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      50
+     ],
+     "namespace_name": [
+      null,
+      50
+     ],
+     "queue_name": [
+      null,
+      260
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "one_of": [
+     [
+      "namespace_name",
+      "queue_id",
+      "queue_name",
+      "resource_group_name"
+     ]
+    ],
+    "refused_characters": {
+     "name": " /:@#,+()=*!",
+     "namespace_name": "_. /:@#,+()=*!",
+     "queue_name": " :@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name"
+    ],
+    "sensitive": [
+     "primary_connection_string",
+     "primary_connection_string_alias",
+     "primary_key",
+     "secondary_connection_string",
+     "secondary_connection_string_alias",
+     "secondary_key"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_servicebus_subscription": {
+   "": {
+    "formats": {
+     "topic_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ServiceBus/namespaces/namespaceName/topics/topicName"
+    },
+    "kinds": {
+     "bool": [
+      "batched_operations_enabled",
+      "dead_lettering_on_filter_evaluation_error",
+      "dead_lettering_on_message_expiration",
+      "requires_session"
+     ],
+     "number": [
+      "max_delivery_count"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "auto_delete_on_idle",
+      "default_message_ttl",
+      "forward_dead_lettered_messages_to",
+      "forward_to",
+      "id",
+      "lock_duration",
+      "name",
+      "topic_id"
+     ]
+    },
+    "required": [
+     "name",
+     "topic_id"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_servicebus_topic": {
+   "": {
+    "formats": {
+     "namespace_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ServiceBus/namespaces/namespaceName"
+    },
+    "kinds": {
+     "bool": [
+      "batched_operations_enabled",
+      "express_enabled",
+      "partitioning_enabled",
+      "requires_duplicate_detection",
+      "support_ordering"
+     ],
+     "number": [
+      "max_size_in_megabytes",
+      "maximum_message_size_in_kb"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "auto_delete_on_idle",
+      "default_message_ttl",
+      "duplicate_detection_history_time_window",
+      "id",
+      "name",
+      "namespace_id",
+      "status"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      260
+     ]
+    },
+    "refused_characters": {
+     "name": " :@#,+()=*!"
+    },
+    "required": [
+     "name",
+     "namespace_id"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_servicebus_topic_authorization_rule": {
+   "": {
+    "formats": {
+     "topic_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ServiceBus/namespaces/namespaceName/topics/topicName"
+    },
+    "kinds": {
+     "bool": [
+      "listen",
+      "manage",
+      "send"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "name",
+      "namespace_name",
+      "primary_connection_string",
+      "primary_connection_string_alias",
+      "primary_key",
+      "queue_name",
+      "resource_group_name",
+      "secondary_connection_string",
+      "secondary_connection_string_alias",
+      "secondary_key",
+      "topic_id",
+      "topic_name"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      50
+     ],
+     "namespace_name": [
+      null,
+      50
+     ],
+     "queue_name": [
+      null,
+      260
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ],
+     "topic_name": [
+      null,
+      260
+     ]
+    },
+    "one_of": [
+     [
+      "namespace_name",
+      "queue_name",
+      "resource_group_name",
+      "topic_id"
+     ],
+     [
+      "namespace_name",
+      "resource_group_name",
+      "topic_id",
+      "topic_name"
+     ]
+    ],
+    "refused_characters": {
+     "name": " /:@#,+()=*!",
+     "namespace_name": "_. /:@#,+()=*!",
+     "queue_name": " :@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!",
+     "topic_name": " :@#,+()=*!"
+    },
+    "required": [
+     "name"
+    ],
+    "sensitive": [
+     "primary_connection_string",
+     "primary_connection_string_alias",
+     "primary_key",
+     "secondary_connection_string",
+     "secondary_connection_string_alias",
+     "secondary_key"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_shared_image": {
+   "": {
+    "kinds": {
+     "bool": [
+      "accelerated_network_support_enabled",
+      "confidential_vm_enabled",
+      "confidential_vm_supported",
+      "hibernation_enabled",
+      "specialized",
+      "trusted_launch_enabled",
+      "trusted_launch_supported"
+     ],
+     "list(object)": [
+      "identifier",
+      "purchase_plan"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "architecture",
+      "description",
+      "eula",
+      "gallery_name",
+      "hyper_v_generation",
+      "id",
+      "location",
+      "name",
+      "os_type",
+      "privacy_statement_uri",
+      "release_note_uri",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "gallery_name": [
+      1,
+      80
+     ],
+     "name": [
+      1,
+      80
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "gallery_name": "- /:@#,+()=*!",
+     "name": " /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "gallery_name",
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "identifier": {
+    "kinds": {
+     "string": [
+      "offer",
+      "publisher",
+      "sku"
+     ]
+    },
+    "object_type": true
+   },
+   "purchase_plan": {
+    "kinds": {
+     "string": [
+      "name",
+      "product",
+      "publisher"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_shared_image_gallery": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "image_names"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "description",
+      "id",
+      "location",
+      "name",
+      "resource_group_name",
+      "unique_name"
+     ]
+    },
+    "lengths": {
+     "name": [
+      1,
+      80
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "name": "- /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_shared_image_version": {
+   "": {
+    "kinds": {
+     "bool": [
+      "exclude_from_latest",
+      "sort_versions_by_semver"
+     ],
+     "list(object)": [
+      "target_region"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "os_disk_image_size_gb"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "gallery_name",
+      "id",
+      "image_name",
+      "location",
+      "managed_image_id",
+      "name",
+      "os_disk_snapshot_id",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "gallery_name": [
+      1,
+      80
+     ],
+     "image_name": [
+      1,
+      80
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "gallery_name": "- /:@#,+()=*!",
+     "image_name": " /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "gallery_name",
+     "image_name",
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "target_region": {
+    "kinds": {
+     "number": [
+      "regional_replica_count"
+     ],
+     "string": [
+      "name",
+      "storage_account_type"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_shared_image_versions": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "images"
+     ],
+     "map(string)": [
+      "tags_filter"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "gallery_name",
+      "id",
+      "image_name",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "gallery_name": [
+      1,
+      80
+     ],
+     "image_name": [
+      1,
+      80
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "gallery_name": "- /:@#,+()=*!",
+     "image_name": " /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "gallery_name",
+     "image_name",
+     "resource_group_name"
+    ]
+   },
+   "images": {
+    "kinds": {
+     "bool": [
+      "exclude_from_latest"
+     ],
+     "list(object)": [
+      "target_region"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "string": [
+      "id",
+      "location",
+      "managed_image_id",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "images.target_region": {
+    "kinds": {
+     "number": [
+      "regional_replica_count"
+     ],
+     "string": [
+      "name",
+      "storage_account_type"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_signalr_service": {
+   "": {
+    "kinds": {
+     "bool": [
+      "aad_auth_enabled",
+      "connectivity_logs_enabled",
+      "http_request_logs_enabled",
+      "local_auth_enabled",
+      "messaging_logs_enabled",
+      "public_network_access_enabled",
+      "tls_client_cert_enabled"
+     ],
+     "list(object)": [
+      "cors",
+      "identity",
+      "live_trace",
+      "sku"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "public_port",
+      "server_port",
+      "serverless_connection_timeout_in_seconds"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set(object)": [
+      "upstream_endpoint"
+     ],
+     "string": [
+      "hostname",
+      "id",
+      "ip_address",
+      "location",
+      "name",
+      "primary_access_key",
+      "primary_connection_string",
+      "resource_group_name",
+      "secondary_access_key",
+      "secondary_connection_string",
+      "service_mode"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ],
+    "sensitive": [
+     "primary_access_key",
+     "primary_connection_string",
+     "secondary_access_key",
+     "secondary_connection_string"
+    ]
+   },
+   "cors": {
+    "kinds": {
+     "set(string)": [
+      "allowed_origins"
+     ]
+    },
+    "object_type": true
+   },
+   "identity": {
+    "kinds": {
+     "list(string)": [
+      "identity_ids"
+     ],
+     "string": [
+      "principal_id",
+      "tenant_id",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "live_trace": {
+    "kinds": {
+     "bool": [
+      "connectivity_logs_enabled",
+      "enabled",
+      "http_request_logs_enabled",
+      "messaging_logs_enabled"
+     ]
+    },
+    "object_type": true
+   },
+   "sku": {
+    "kinds": {
+     "number": [
+      "capacity"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   },
+   "upstream_endpoint": {
+    "kinds": {
+     "list(string)": [
+      "category_pattern",
+      "event_pattern",
+      "hub_pattern"
+     ],
+     "string": [
+      "url_template",
+      "user_assigned_identity_id"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "azurerm_site_recovery_fabric": {
+   "": {
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "location",
+      "name",
+      "recovery_vault_name",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "recovery_vault_name": [
+      null,
+      50
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "recovery_vault_name": "_. /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "recovery_vault_name",
+     "resource_group_name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_site_recovery_protection_container": {
+   "": {
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "name",
+      "recovery_fabric_name",
+      "recovery_vault_name",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "recovery_vault_name": [
+      null,
+      50
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "recovery_vault_name": "_. /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "recovery_fabric_name",
+     "recovery_vault_name",
+     "resource_group_name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_site_recovery_replication_policy": {
+   "": {
+    "kinds": {
+     "number": [
+      "application_consistent_snapshot_frequency_in_minutes",
+      "recovery_point_retention_in_minutes"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "name",
+      "recovery_vault_name",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "recovery_vault_name",
+     "resource_group_name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_site_recovery_replication_recovery_plan": {
+   "": {
+    "formats": {
+     "recovery_vault_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.RecoveryServices/vaults/vaultName"
+    },
+    "kinds": {
+     "list(object)": [
+      "azure_to_azure_settings"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set(object)": [
+      "recovery_group"
+     ],
+     "string": [
+      "failover_deployment_model",
+      "id",
+      "name",
+      "recovery_vault_id",
+      "source_recovery_fabric_id",
+      "target_recovery_fabric_id"
+     ]
+    },
+    "required": [
+     "name",
+     "recovery_vault_id"
+    ]
+   },
+   "azure_to_azure_settings": {
+    "kinds": {
+     "string": [
+      "primary_edge_zone",
+      "primary_zone",
+      "recovery_edge_zone",
+      "recovery_zone"
+     ]
+    },
+    "object_type": true
+   },
+   "recovery_group": {
+    "kinds": {
+     "list(string)": [
+      "replicated_protected_items"
+     ],
+     "set(list)": [
+      "post_action",
+      "pre_action"
+     ],
+     "string": [
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_snapshot": {
+   "": {
+    "kinds": {
+     "bool": [
+      "trusted_launch_enabled"
+     ],
+     "list(object)": [
+      "encryption_settings"
+     ],
+     "number": [
+      "disk_size_gb"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "creation_option",
+      "id",
+      "name",
+      "os_type",
+      "resource_group_name",
+      "source_resource_id",
+      "source_uri",
+      "storage_account_id",
+      "time_created"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "encryption_settings": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "list(object)": [
+      "disk_encryption_key",
+      "key_encryption_key"
+     ]
+    },
+    "object_type": true
+   },
+   "encryption_settings.disk_encryption_key": {
+    "kinds": {
+     "string": [
+      "secret_url",
+      "source_vault_id"
+     ]
+    },
+    "object_type": true
+   },
+   "encryption_settings.key_encryption_key": {
+    "kinds": {
+     "string": [
+      "key_url",
+      "source_vault_id"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_source_control_token": {
+   "": {
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "token",
+      "token_secret",
+      "type"
+     ]
+    },
+    "required": [
+     "type"
+    ],
+    "sensitive": [
+     "token",
+     "token_secret"
+    ],
+    "values": {
+     "type": [
+      "Bitbucket",
+      "Dropbox",
+      "GitHub",
+      "OneDrive"
+     ]
+    }
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_spring_cloud_app": {
+   "": {
+    "kinds": {
+     "bool": [
+      "https_only",
+      "is_public",
+      "tls_enabled"
+     ],
+     "list(object)": [
+      "identity",
+      "persistent_disk"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "fqdn",
+      "id",
+      "name",
+      "resource_group_name",
+      "service_name",
+      "url"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      32
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ],
+     "service_name": [
+      null,
+      32
+     ]
+    },
+    "refused_characters": {
+     "name": "A_. /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!",
+     "service_name": "A_. /:@#,+()=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name",
+     "service_name"
+    ]
+   },
+   "identity": {
+    "kinds": {
+     "list(string)": [
+      "identity_ids"
+     ],
+     "string": [
+      "principal_id",
+      "tenant_id",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "persistent_disk": {
+    "kinds": {
+     "number": [
+      "size_in_gb"
+     ],
+     "string": [
+      "mount_path"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_spring_cloud_service": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "config_server_git_setting",
+      "required_network_traffic_rules"
+     ],
+     "list(string)": [
+      "outbound_public_ip_addresses"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "location",
+      "name",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      32
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "name": "A_. /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "config_server_git_setting": {
+    "kinds": {
+     "list(object)": [
+      "http_basic_auth",
+      "repository",
+      "ssh_auth"
+     ],
+     "list(string)": [
+      "search_paths"
+     ],
+     "string": [
+      "label",
+      "uri"
+     ]
+    },
+    "object_type": true
+   },
+   "config_server_git_setting.http_basic_auth": {
+    "kinds": {
+     "string": [
+      "password",
+      "username"
+     ]
+    },
+    "object_type": true
+   },
+   "config_server_git_setting.repository": {
+    "kinds": {
+     "list(object)": [
+      "http_basic_auth",
+      "ssh_auth"
+     ],
+     "list(string)": [
+      "pattern",
+      "search_paths"
+     ],
+     "string": [
+      "label",
+      "name",
+      "uri"
+     ]
+    },
+    "object_type": true
+   },
+   "config_server_git_setting.repository.http_basic_auth": {
+    "kinds": {
+     "string": [
+      "password",
+      "username"
+     ]
+    },
+    "object_type": true
+   },
+   "config_server_git_setting.repository.ssh_auth": {
+    "kinds": {
+     "bool": [
+      "strict_host_key_checking_enabled"
+     ],
+     "string": [
+      "host_key",
+      "host_key_algorithm",
+      "private_key"
+     ]
+    },
+    "object_type": true
+   },
+   "config_server_git_setting.ssh_auth": {
+    "kinds": {
+     "bool": [
+      "strict_host_key_checking_enabled"
+     ],
+     "string": [
+      "host_key",
+      "host_key_algorithm",
+      "private_key"
+     ]
+    },
+    "object_type": true
+   },
+   "required_network_traffic_rules": {
+    "kinds": {
+     "list(string)": [
+      "fqdns",
+      "ip_addresses"
+     ],
+     "number": [
+      "port"
+     ],
+     "string": [
+      "direction",
+      "protocol"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_ssh_public_key": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "name",
+      "public_key",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      128
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "name": " /:@#,+=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_stack_hci_cluster": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "identity"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "automanage_configuration_id",
+      "client_id",
+      "cloud_id",
+      "id",
+      "location",
+      "name",
+      "resource_group_name",
+      "resource_provider_object_id",
+      "service_endpoint",
+      "tenant_id"
+     ]
+    },
+    "lengths": {
+     "name": [
+      1,
+      260
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "identity": {
+    "kinds": {
+     "string": [
+      "principal_id",
+      "tenant_id",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_stack_hci_storage_path": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "custom_location_id",
+      "id",
+      "location",
+      "name",
+      "path",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      80
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "name": " /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_static_web_app": {
+   "": {
+    "kinds": {
+     "bool": [
+      "configuration_file_changes_enabled",
+      "preview_environments_enabled",
+      "public_network_access_enabled"
+     ],
+     "list(object)": [
+      "basic_auth",
+      "identity"
+     ],
+     "map(string)": [
+      "app_settings",
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "api_key",
+      "default_host_name",
+      "id",
+      "location",
+      "name",
+      "repository_branch",
+      "repository_url",
+      "resource_group_name",
+      "sku_size",
+      "sku_tier"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      60
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "name": "_. /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ],
+    "sensitive": [
+     "api_key",
+     "basic_auth"
+    ]
+   },
+   "basic_auth": {
+    "kinds": {
+     "string": [
+      "environments"
+     ]
+    },
+    "object_type": true
+   },
+   "identity": {
+    "kinds": {
+     "list(string)": [
+      "identity_ids"
+     ],
+     "string": [
+      "principal_id",
+      "tenant_id",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_storage_account": {
+   "": {
+    "kinds": {
+     "bool": [
+      "allow_nested_items_to_be_public",
+      "https_traffic_only_enabled",
+      "infrastructure_encryption_enabled",
+      "is_hns_enabled",
+      "nfsv3_enabled",
+      "smb_oauth_enabled"
+     ],
+     "list(object)": [
+      "azure_files_authentication",
+      "custom_domain",
+      "identity"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "access_tier",
+      "account_kind",
+      "account_replication_type",
+      "account_tier",
+      "dns_endpoint_type",
+      "id",
+      "location",
+      "min_tls_version",
+      "name",
+      "primary_access_key",
+      "primary_blob_connection_string",
+      "primary_blob_endpoint",
+      "primary_blob_host",
+      "primary_blob_internet_endpoint",
+      "primary_blob_internet_host",
+      "primary_blob_microsoft_endpoint",
+      "primary_blob_microsoft_host",
+      "primary_connection_string",
+      "primary_dfs_endpoint",
+      "primary_dfs_host",
+      "primary_dfs_internet_endpoint",
+      "primary_dfs_internet_host",
+      "primary_dfs_microsoft_endpoint",
+      "primary_dfs_microsoft_host",
+      "primary_file_endpoint",
+      "primary_file_host",
+      "primary_file_internet_endpoint",
+      "primary_file_internet_host",
+      "primary_file_microsoft_endpoint",
+      "primary_file_microsoft_host",
+      "primary_location",
+      "primary_queue_endpoint",
+      "primary_queue_host",
+      "primary_queue_microsoft_endpoint",
+      "primary_queue_microsoft_host",
+      "primary_table_endpoint",
+      "primary_table_host",
+      "primary_table_microsoft_endpoint",
+      "primary_table_microsoft_host",
+      "primary_web_endpoint",
+      "primary_web_host",
+      "primary_web_internet_endpoint",
+      "primary_web_internet_host",
+      "primary_web_microsoft_endpoint",
+      "primary_web_microsoft_host",
+      "public_network_access",
+      "queue_encryption_key_type",
+      "resource_group_name",
+      "secondary_access_key",
+      "secondary_blob_connection_string",
+      "secondary_blob_endpoint",
+      "secondary_blob_host",
+      "secondary_blob_internet_endpoint",
+      "secondary_blob_internet_host",
+      "secondary_blob_microsoft_endpoint",
+      "secondary_blob_microsoft_host",
+      "secondary_connection_string",
+      "secondary_dfs_endpoint",
+      "secondary_dfs_host",
+      "secondary_dfs_internet_endpoint",
+      "secondary_dfs_internet_host",
+      "secondary_dfs_microsoft_endpoint",
+      "secondary_dfs_microsoft_host",
+      "secondary_file_endpoint",
+      "secondary_file_host",
+      "secondary_file_internet_endpoint",
+      "secondary_file_internet_host",
+      "secondary_file_microsoft_endpoint",
+      "secondary_file_microsoft_host",
+      "secondary_location",
+      "secondary_queue_endpoint",
+      "secondary_queue_host",
+      "secondary_queue_microsoft_endpoint",
+      "secondary_queue_microsoft_host",
+      "secondary_table_endpoint",
+      "secondary_table_host",
+      "secondary_table_microsoft_endpoint",
+      "secondary_table_microsoft_host",
+      "secondary_web_endpoint",
+      "secondary_web_host",
+      "secondary_web_internet_endpoint",
+      "secondary_web_internet_host",
+      "secondary_web_microsoft_endpoint",
+      "secondary_web_microsoft_host",
+      "table_encryption_key_type"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      24
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "name": "A_-. /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ],
+    "sensitive": [
+     "primary_access_key",
+     "primary_blob_connection_string",
+     "primary_connection_string",
+     "secondary_access_key",
+     "secondary_blob_connection_string",
+     "secondary_connection_string"
+    ]
+   },
+   "azure_files_authentication": {
+    "kinds": {
+     "list(object)": [
+      "active_directory"
+     ],
+     "string": [
+      "default_share_level_permission",
+      "directory_type"
+     ]
+    },
+    "object_type": true
+   },
+   "azure_files_authentication.active_directory": {
+    "kinds": {
+     "string": [
+      "domain_guid",
+      "domain_name",
+      "domain_sid",
+      "forest_name",
+      "netbios_domain_name",
+      "storage_sid"
+     ]
+    },
+    "object_type": true
+   },
+   "custom_domain": {
+    "kinds": {
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "identity": {
+    "kinds": {
+     "list(string)": [
+      "identity_ids"
+     ],
+     "string": [
+      "principal_id",
+      "tenant_id",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_storage_account_blob_container_sas": {
+   "": {
+    "kinds": {
+     "bool": [
+      "https_only"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "single_block": [
+      "permissions"
+     ],
+     "string": [
+      "cache_control",
+      "connection_string",
+      "container_name",
+      "content_disposition",
+      "content_encoding",
+      "content_language",
+      "content_type",
+      "expiry",
+      "id",
+      "ip_address",
+      "sas",
+      "start"
+     ]
+    },
+    "required": [
+     "connection_string",
+     "container_name",
+     "expiry",
+     "start"
+    ],
+    "sensitive": [
+     "connection_string",
+     "sas"
+    ]
+   },
+   "permissions": {
+    "kinds": {
+     "bool": [
+      "add",
+      "create",
+      "delete",
+      "delete_version",
+      "execute",
+      "find",
+      "list",
+      "move",
+      "ownership",
+      "permissions",
+      "read",
+      "set_immutability_policy",
+      "tags",
+      "write"
+     ]
+    }
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_storage_account_sas": {
+   "": {
+    "kinds": {
+     "bool": [
+      "https_only"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "single_block": [
+      "permissions",
+      "resource_types",
+      "services"
+     ],
+     "string": [
+      "connection_string",
+      "expiry",
+      "id",
+      "ip_addresses",
+      "sas",
+      "signed_version",
+      "start"
+     ]
+    },
+    "required": [
+     "connection_string",
+     "expiry",
+     "resource_types",
+     "services",
+     "start"
+    ],
+    "sensitive": [
+     "connection_string",
+     "sas"
+    ]
+   },
+   "permissions": {
+    "kinds": {
+     "bool": [
+      "add",
+      "create",
+      "delete",
+      "filter",
+      "list",
+      "process",
+      "read",
+      "tag",
+      "update",
+      "write"
+     ]
+    }
+   },
+   "resource_types": {
+    "kinds": {
+     "bool": [
+      "container",
+      "object",
+      "service"
+     ]
+    },
+    "required": [
+     "container",
+     "object",
+     "service"
+    ]
+   },
+   "services": {
+    "kinds": {
+     "bool": [
+      "blob",
+      "file",
+      "queue",
+      "table"
+     ]
+    },
+    "required": [
+     "blob",
+     "file",
+     "queue",
+     "table"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_storage_account_static_website": {
+   "": {
+    "formats": {
+     "storage_account_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Storage/storageAccounts/storageAccountValue"
+    },
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "error_404_document",
+      "id",
+      "index_document",
+      "storage_account_id"
+     ]
+    },
+    "required": [
+     "storage_account_id"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_storage_blob": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "metadata"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "access_tier",
+      "cache_control",
+      "content_md5",
+      "content_type",
+      "encryption_scope",
+      "id",
+      "name",
+      "source_uri",
+      "storage_container_id",
+      "type",
+      "url"
+     ]
+    },
+    "required": [
+     "name",
+     "storage_container_id"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_storage_container": {
+   "": {
+    "formats": {
+     "storage_account_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Storage/storageAccounts/storageAccountValue"
+    },
+    "kinds": {
+     "bool": [
+      "encryption_scope_override_enabled",
+      "has_immutability_policy",
+      "has_legal_hold"
+     ],
+     "map(string)": [
+      "metadata"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "container_access_type",
+      "default_encryption_scope",
+      "id",
+      "name",
+      "storage_account_id",
+      "url"
+     ]
+    },
+    "required": [
+     "name",
+     "storage_account_id"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_storage_containers": {
+   "": {
+    "formats": {
+     "storage_account_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Storage/storageAccounts/storageAccountValue"
+    },
+    "kinds": {
+     "list(object)": [
+      "containers"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "name_prefix",
+      "storage_account_id"
+     ]
+    },
+    "required": [
+     "storage_account_id"
+    ]
+   },
+   "containers": {
+    "kinds": {
+     "string": [
+      "data_plane_id",
+      "name",
+      "resource_manager_id"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_storage_encryption_scope": {
+   "": {
+    "formats": {
+     "storage_account_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Storage/storageAccounts/storageAccountValue"
+    },
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "key_vault_key_id",
+      "name",
+      "source",
+      "storage_account_id"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      63
+     ]
+    },
+    "refused_characters": {
+     "name": "_-. /:@#,+()=*!"
+    },
+    "required": [
+     "name",
+     "storage_account_id"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_storage_management_policy": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "rule"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "storage_account_id"
+     ]
+    },
+    "required": [
+     "storage_account_id"
+    ]
+   },
+   "rule": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "list(object)": [
+      "actions",
+      "filters"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.actions": {
+    "kinds": {
+     "list(object)": [
+      "base_blob",
+      "snapshot",
+      "version"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.actions.base_blob": {
+    "kinds": {
+     "bool": [
+      "auto_tier_to_hot_from_cool_enabled"
+     ],
+     "number": [
+      "delete_after_days_since_creation_greater_than",
+      "delete_after_days_since_last_access_time_greater_than",
+      "delete_after_days_since_modification_greater_than",
+      "tier_to_archive_after_days_since_creation_greater_than",
+      "tier_to_archive_after_days_since_last_access_time_greater_than",
+      "tier_to_archive_after_days_since_last_tier_change_greater_than",
+      "tier_to_archive_after_days_since_modification_greater_than",
+      "tier_to_cold_after_days_since_creation_greater_than",
+      "tier_to_cold_after_days_since_last_access_time_greater_than",
+      "tier_to_cold_after_days_since_modification_greater_than",
+      "tier_to_cool_after_days_since_creation_greater_than",
+      "tier_to_cool_after_days_since_last_access_time_greater_than",
+      "tier_to_cool_after_days_since_modification_greater_than"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.actions.snapshot": {
+    "kinds": {
+     "number": [
+      "change_tier_to_archive_after_days_since_creation",
+      "change_tier_to_cool_after_days_since_creation",
+      "delete_after_days_since_creation_greater_than",
+      "tier_to_archive_after_days_since_last_tier_change_greater_than",
+      "tier_to_cold_after_days_since_creation_greater_than"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.actions.version": {
+    "kinds": {
+     "number": [
+      "change_tier_to_archive_after_days_since_creation",
+      "change_tier_to_cool_after_days_since_creation",
+      "delete_after_days_since_creation",
+      "tier_to_archive_after_days_since_last_tier_change_greater_than",
+      "tier_to_cold_after_days_since_creation_greater_than"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.filters": {
+    "kinds": {
+     "list(object)": [
+      "match_blob_index_tag"
+     ],
+     "set(string)": [
+      "blob_types",
+      "prefix_match"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.filters.match_blob_index_tag": {
+    "kinds": {
+     "string": [
+      "name",
+      "operation",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_storage_queue": {
+   "": {
+    "formats": {
+     "storage_account_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Storage/storageAccounts/storageAccountValue"
+    },
+    "kinds": {
+     "map(string)": [
+      "metadata"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "name",
+      "storage_account_id",
+      "url"
+     ]
+    },
+    "required": [
+     "name",
+     "storage_account_id"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_storage_share": {
+   "": {
+    "formats": {
+     "storage_account_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Storage/storageAccounts/storageAccountValue"
+    },
+    "kinds": {
+     "block": [
+      "acl"
+     ],
+     "map(string)": [
+      "metadata"
+     ],
+     "number": [
+      "quota"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "name",
+      "rbac_scope_id",
+      "storage_account_id"
+     ]
+    },
+    "required": [
+     "name",
+     "storage_account_id"
+    ]
+   },
+   "acl": {
+    "kinds": {
+     "list(object)": [
+      "access_policy"
+     ],
+     "string": [
+      "id"
+     ]
+    }
+   },
+   "acl.access_policy": {
+    "kinds": {
+     "string": [
+      "expiry",
+      "permissions",
+      "start"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_storage_sync": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "incoming_traffic_policy",
+      "location",
+      "name",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "name": "/:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_storage_sync_group": {
+   "": {
+    "formats": {
+     "storage_sync_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.StorageSync/storageSyncServices/storageSyncServiceName"
+    },
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "name",
+      "storage_sync_id"
+     ]
+    },
+    "refused_characters": {
+     "name": "/:@#,+()=*!"
+    },
+    "required": [
+     "name",
+     "storage_sync_id"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_storage_table": {
+   "": {
+    "formats": {
+     "storage_account_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Storage/storageAccounts/storageAccountValue"
+    },
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "set(object)": [
+      "acl"
+     ],
+     "string": [
+      "id",
+      "name",
+      "resource_manager_id",
+      "storage_account_id"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      63
+     ]
+    },
+    "refused_characters": {
+     "name": "_-. /:@#,+()=*!"
+    },
+    "required": [
+     "name",
+     "storage_account_id"
+    ]
+   },
+   "acl": {
+    "kinds": {
+     "list(object)": [
+      "access_policy"
+     ],
+     "string": [
+      "id"
+     ]
+    },
+    "object_type": true
+   },
+   "acl.access_policy": {
+    "kinds": {
+     "string": [
+      "expiry",
+      "permissions",
+      "start"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_storage_table_entities": {
+   "": {
+    "formats": {
+     "storage_table_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Storage/storageAccounts/storageAccountName/tableServices/default/tables/tableName"
+    },
+    "kinds": {
+     "list(object)": [
+      "items"
+     ],
+     "list(string)": [
+      "select"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "filter",
+      "id",
+      "storage_table_id"
+     ]
+    },
+    "required": [
+     "filter",
+     "storage_table_id"
+    ]
+   },
+   "items": {
+    "kinds": {
+     "map(string)": [
+      "properties"
+     ],
+     "string": [
+      "partition_key",
+      "row_key"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_storage_table_entity": {
+   "": {
+    "formats": {
+     "storage_table_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Storage/storageAccounts/storageAccountName/tableServices/default/tables/tableName"
+    },
+    "kinds": {
+     "map(string)": [
+      "entity"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "partition_key",
+      "row_key",
+      "storage_table_id"
+     ]
+    },
+    "required": [
+     "partition_key",
+     "row_key",
+     "storage_table_id"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_stream_analytics_job": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "identity"
+     ],
+     "number": [
+      "events_late_arrival_max_delay_in_seconds",
+      "events_out_of_order_max_delay_in_seconds",
+      "streaming_units"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "compatibility_level",
+      "data_locale",
+      "events_out_of_order_policy",
+      "id",
+      "job_id",
+      "last_output_time",
+      "location",
+      "name",
+      "output_error_policy",
+      "resource_group_name",
+      "sku_name",
+      "start_mode",
+      "start_time",
+      "transformation_query"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "identity": {
+    "kinds": {
+     "list(string)": [
+      "identity_ids"
+     ],
+     "string": [
+      "principal_id",
+      "tenant_id",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_subnet": {
+   "": {
+    "kinds": {
+     "bool": [
+      "default_outbound_access_enabled",
+      "private_link_service_network_policies_enabled"
+     ],
+     "list(object)": [
+      "service_endpoint"
+     ],
+     "list(string)": [
+      "address_prefixes"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "address_prefix",
+      "id",
+      "name",
+      "network_security_group_id",
+      "private_endpoint_network_policies",
+      "resource_group_name",
+      "route_table_id",
+      "virtual_network_name"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name",
+     "virtual_network_name"
+    ]
+   },
+   "service_endpoint": {
+    "kinds": {
+     "string": [
+      "network_identifier",
+      "service"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_subscription": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "display_name",
+      "id",
+      "location_placement_id",
+      "quota_id",
+      "spending_limit",
+      "state",
+      "subscription_id",
+      "tenant_id"
+     ]
+    }
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_subscription_template_deployment": {
+   "": {
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "name",
+      "output_content"
+     ]
+    },
+    "refused_characters": {
+     "name": " /:@#,+=*!"
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_subscriptions": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "subscriptions"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "display_name_contains",
+      "display_name_prefix",
+      "id"
+     ]
+    }
+   },
+   "subscriptions": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "string": [
+      "display_name",
+      "id",
+      "location_placement_id",
+      "quota_id",
+      "spending_limit",
+      "state",
+      "subscription_id",
+      "tenant_id"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_synapse_workspace": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "identity"
+     ],
+     "map(string)": [
+      "connectivity_endpoints",
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "location",
+      "name",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      50
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "name": "A_. /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "identity": {
+    "kinds": {
+     "list(string)": [
+      "identity_ids"
+     ],
+     "string": [
+      "principal_id",
+      "tenant_id",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_system_center_virtual_machine_manager_inventory_items": {
+   "": {
+    "formats": {
+     "system_center_virtual_machine_manager_server_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ScVmm/vmmServers/vmmServerName"
+    },
+    "kinds": {
+     "list(object)": [
+      "inventory_items"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "inventory_type",
+      "system_center_virtual_machine_manager_server_id"
+     ]
+    },
+    "required": [
+     "inventory_type",
+     "system_center_virtual_machine_manager_server_id"
+    ],
+    "values": {
+     "inventory_type": [
+      "Cloud",
+      "VirtualMachine",
+      "VirtualMachineTemplate",
+      "VirtualNetwork"
+     ]
+    }
+   },
+   "inventory_items": {
+    "kinds": {
+     "string": [
+      "id",
+      "name",
+      "uuid"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_template_spec_version": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "name",
+      "resource_group_name",
+      "template_body",
+      "version"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      64
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "name": " /:@#,+=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name",
+     "version"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_tenant_template_deployment": {
+   "": {
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "name",
+      "output_content"
+     ]
+    },
+    "refused_characters": {
+     "name": " /:@#,+=*!"
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_traffic_manager_geographical_location": {
+   "": {
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "name"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_traffic_manager_profile": {
+   "": {
+    "kinds": {
+     "bool": [
+      "traffic_view_enabled"
+     ],
+     "list(object)": [
+      "dns_config",
+      "monitor_config"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "maximum_return"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "fqdn",
+      "id",
+      "name",
+      "profile_status",
+      "resource_group_name",
+      "traffic_routing_method"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "dns_config": {
+    "kinds": {
+     "number": [
+      "ttl"
+     ],
+     "string": [
+      "relative_name"
+     ]
+    },
+    "object_type": true
+   },
+   "monitor_config": {
+    "kinds": {
+     "list(object)": [
+      "custom_header"
+     ],
+     "list(string)": [
+      "expected_status_code_ranges"
+     ],
+     "number": [
+      "interval_in_seconds",
+      "port",
+      "timeout_in_seconds",
+      "tolerated_number_of_failures"
+     ],
+     "string": [
+      "path",
+      "protocol"
+     ]
+    },
+    "object_type": true
+   },
+   "monitor_config.custom_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_trusted_signing_account": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "account_uri",
+      "id",
+      "location",
+      "name",
+      "resource_group_name",
+      "sku_name"
+     ]
+    },
+    "lengths": {
+     "name": [
+      3,
+      24
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "name": "_. /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_user_assigned_identity": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "client_id",
+      "id",
+      "isolation_scope",
+      "location",
+      "name",
+      "principal_id",
+      "resource_group_name",
+      "tenant_id"
+     ]
+    },
+    "lengths": {
+     "name": [
+      3,
+      128
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_virtual_desktop_application_group": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "description",
+      "friendly_name",
+      "host_pool_id",
+      "id",
+      "location",
+      "name",
+      "resource_group_name",
+      "type",
+      "workspace_id"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      64
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "name": " /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_virtual_desktop_host_pool": {
+   "": {
+    "kinds": {
+     "bool": [
+      "start_vm_on_connect",
+      "validate_environment"
+     ],
+     "list(object)": [
+      "scheduled_agent_updates"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "maximum_sessions_allowed"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "custom_rdp_properties",
+      "description",
+      "friendly_name",
+      "id",
+      "load_balancer_type",
+      "location",
+      "name",
+      "personal_desktop_assignment_type",
+      "preferred_app_group_type",
+      "resource_group_name",
+      "type"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "scheduled_agent_updates": {
+    "kinds": {
+     "bool": [
+      "enabled",
+      "use_session_host_timezone"
+     ],
+     "list(object)": [
+      "schedule"
+     ],
+     "string": [
+      "timezone"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduled_agent_updates.schedule": {
+    "kinds": {
+     "number": [
+      "hour_of_day"
+     ],
+     "string": [
+      "day_of_week"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_virtual_desktop_workspace": {
+   "": {
+    "kinds": {
+     "bool": [
+      "public_network_access_enabled"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "description",
+      "friendly_name",
+      "id",
+      "location",
+      "name",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      64
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "name": " /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_virtual_hub": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "virtual_router_ips"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "virtual_router_asn"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "address_prefix",
+      "default_route_table_id",
+      "id",
+      "location",
+      "name",
+      "resource_group_name",
+      "virtual_wan_id"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      256
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_virtual_hub_connection": {
+   "": {
+    "kinds": {
+     "bool": [
+      "internet_security_enabled"
+     ],
+     "list(object)": [
+      "routing"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "name",
+      "remote_virtual_network_id",
+      "resource_group_name",
+      "virtual_hub_id",
+      "virtual_hub_name"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      80
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ],
+     "virtual_hub_name": [
+      null,
+      256
+     ]
+    },
+    "refused_characters": {
+     "name": " /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name",
+     "virtual_hub_name"
+    ]
+   },
+   "routing": {
+    "kinds": {
+     "bool": [
+      "static_vnet_propagate_static_routes_enabled"
+     ],
+     "list(object)": [
+      "propagated_route_table",
+      "static_vnet_route"
+     ],
+     "string": [
+      "associated_route_table_id",
+      "inbound_route_map_id",
+      "outbound_route_map_id",
+      "static_vnet_local_route_override_criteria"
+     ]
+    },
+    "object_type": true
+   },
+   "routing.propagated_route_table": {
+    "kinds": {
+     "list(string)": [
+      "labels",
+      "route_table_ids"
+     ]
+    },
+    "object_type": true
+   },
+   "routing.static_vnet_route": {
+    "kinds": {
+     "list(string)": [
+      "address_prefixes"
+     ],
+     "string": [
+      "name",
+      "next_hop_ip_address"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_virtual_hub_route_table": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "route"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set(string)": [
+      "labels"
+     ],
+     "string": [
+      "id",
+      "name",
+      "resource_group_name",
+      "virtual_hub_id",
+      "virtual_hub_name"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ],
+     "virtual_hub_name": [
+      null,
+      256
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name",
+     "virtual_hub_name"
+    ]
+   },
+   "route": {
+    "kinds": {
+     "list(string)": [
+      "destinations"
+     ],
+     "string": [
+      "destinations_type",
+      "name",
+      "next_hop",
+      "next_hop_type"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_virtual_machine": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "identity"
+     ],
+     "list(string)": [
+      "private_ip_addresses",
+      "public_ip_addresses"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "location",
+      "name",
+      "power_state",
+      "private_ip_address",
+      "public_ip_address",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "identity": {
+    "kinds": {
+     "list(string)": [
+      "identity_ids"
+     ],
+     "string": [
+      "principal_id",
+      "tenant_id",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_virtual_machine_scale_set": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "identity",
+      "instances",
+      "network_interface"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "location",
+      "name",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "identity": {
+    "kinds": {
+     "list(string)": [
+      "identity_ids"
+     ],
+     "string": [
+      "principal_id",
+      "tenant_id",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "instances": {
+    "kinds": {
+     "bool": [
+      "latest_model_applied"
+     ],
+     "list(string)": [
+      "private_ip_addresses",
+      "public_ip_addresses"
+     ],
+     "string": [
+      "computer_name",
+      "instance_id",
+      "name",
+      "power_state",
+      "private_ip_address",
+      "public_ip_address",
+      "virtual_machine_id",
+      "zone"
+     ]
+    },
+    "object_type": true
+   },
+   "network_interface": {
+    "kinds": {
+     "bool": [
+      "accelerated_networking_enabled",
+      "ip_forwarding_enabled",
+      "primary"
+     ],
+     "list(object)": [
+      "ip_configuration"
+     ],
+     "list(string)": [
+      "dns_servers"
+     ],
+     "string": [
+      "auxiliary_mode",
+      "auxiliary_sku",
+      "name",
+      "network_security_group_id"
+     ]
+    },
+    "object_type": true
+   },
+   "network_interface.ip_configuration": {
+    "kinds": {
+     "bool": [
+      "primary"
+     ],
+     "list(object)": [
+      "public_ip_address"
+     ],
+     "list(string)": [
+      "application_gateway_backend_address_pool_ids",
+      "application_security_group_ids",
+      "load_balancer_backend_address_pool_ids",
+      "load_balancer_inbound_nat_rules_ids"
+     ],
+     "string": [
+      "name",
+      "subnet_id",
+      "version"
+     ]
+    },
+    "object_type": true
+   },
+   "network_interface.ip_configuration.public_ip_address": {
+    "kinds": {
+     "list(object)": [
+      "ip_tag"
+     ],
+     "number": [
+      "idle_timeout_in_minutes"
+     ],
+     "string": [
+      "domain_name_label",
+      "name",
+      "public_ip_prefix_id",
+      "version"
+     ]
+    },
+    "object_type": true
+   },
+   "network_interface.ip_configuration.public_ip_address.ip_tag": {
+    "kinds": {
+     "string": [
+      "tag",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_virtual_network": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "address_space",
+      "advertised_gateway_prefixes",
+      "dns_servers",
+      "subnets",
+      "vnet_peerings_addresses"
+     ],
+     "map(string)": [
+      "tags",
+      "vnet_peerings"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "guid",
+      "id",
+      "location",
+      "name",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_virtual_network_gateway": {
+   "": {
+    "kinds": {
+     "bool": [
+      "active_active",
+      "bgp_enabled",
+      "private_ip_address_enabled"
+     ],
+     "list(object)": [
+      "bgp_settings",
+      "custom_route",
+      "ip_configuration",
+      "vpn_client_configuration"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "default_local_network_gateway_id",
+      "generation",
+      "id",
+      "location",
+      "name",
+      "resource_group_name",
+      "sku",
+      "type",
+      "vpn_type"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "bgp_settings": {
+    "kinds": {
+     "number": [
+      "asn",
+      "peer_weight"
+     ],
+     "string": [
+      "peering_address"
+     ]
+    },
+    "object_type": true
+   },
+   "custom_route": {
+    "kinds": {
+     "set(string)": [
+      "address_prefixes"
+     ]
+    },
+    "object_type": true
+   },
+   "ip_configuration": {
+    "kinds": {
+     "string": [
+      "id",
+      "name",
+      "private_ip_address",
+      "private_ip_address_allocation",
+      "public_ip_address_id",
+      "subnet_id"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   },
+   "vpn_client_configuration": {
+    "kinds": {
+     "list(object)": [
+      "revoked_certificate",
+      "root_certificate"
+     ],
+     "list(string)": [
+      "address_space"
+     ],
+     "set(string)": [
+      "vpn_client_protocols"
+     ],
+     "string": [
+      "aad_audience",
+      "aad_issuer",
+      "aad_tenant",
+      "radius_server_address",
+      "radius_server_secret"
+     ]
+    },
+    "object_type": true
+   },
+   "vpn_client_configuration.revoked_certificate": {
+    "kinds": {
+     "string": [
+      "name",
+      "thumbprint"
+     ]
+    },
+    "object_type": true
+   },
+   "vpn_client_configuration.root_certificate": {
+    "kinds": {
+     "string": [
+      "name",
+      "public_cert_data"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "azurerm_virtual_network_gateway_connection": {
+   "": {
+    "kinds": {
+     "bool": [
+      "bgp_enabled",
+      "express_route_gateway_bypass",
+      "local_azure_ip_address_enabled",
+      "private_link_fast_path_enabled",
+      "use_policy_based_traffic_selectors"
+     ],
+     "list(object)": [
+      "ipsec_policy",
+      "traffic_selector_policy"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "dpd_timeout_seconds",
+      "egress_bytes_transferred",
+      "ingress_bytes_transferred",
+      "routing_weight"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "authorization_key",
+      "connection_protocol",
+      "express_route_circuit_id",
+      "id",
+      "local_network_gateway_id",
+      "location",
+      "name",
+      "peer_virtual_network_gateway_id",
+      "resource_group_name",
+      "resource_guid",
+      "shared_key",
+      "type",
+      "virtual_network_gateway_id"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "ipsec_policy": {
+    "kinds": {
+     "number": [
+      "sa_datasize",
+      "sa_lifetime"
+     ],
+     "string": [
+      "dh_group",
+      "ike_encryption",
+      "ike_integrity",
+      "ipsec_encryption",
+      "ipsec_integrity",
+      "pfs_group"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   },
+   "traffic_selector_policy": {
+    "kinds": {
+     "list(string)": [
+      "local_address_cidrs",
+      "remote_address_cidrs"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "azurerm_virtual_network_peering": {
+   "": {
+    "formats": {
+     "virtual_network_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualNetworks/virtualNetworksValue"
+    },
+    "kinds": {
+     "bool": [
+      "allow_forwarded_traffic",
+      "allow_gateway_transit",
+      "allow_virtual_network_access",
+      "only_ipv6_peering_enabled",
+      "peer_complete_virtual_networks_enabled",
+      "use_remote_gateways"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "name",
+      "remote_virtual_network_id",
+      "virtual_network_id"
+     ]
+    },
+    "required": [
+     "name",
+     "virtual_network_id"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_virtual_wan": {
+   "": {
+    "kinds": {
+     "bool": [
+      "allow_branch_to_branch_traffic",
+      "disable_vpn_encryption"
+     ],
+     "list(string)": [
+      "virtual_hub_ids",
+      "vpn_site_ids"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "location",
+      "name",
+      "office365_local_breakout_category",
+      "resource_group_name",
+      "sku"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_vmware_private_cloud": {
+   "": {
+    "kinds": {
+     "bool": [
+      "internet_connection_enabled"
+     ],
+     "list(object)": [
+      "circuit",
+      "management_cluster"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "hcx_cloud_manager_endpoint",
+      "id",
+      "location",
+      "management_subnet_cidr",
+      "name",
+      "network_subnet_cidr",
+      "nsxt_certificate_thumbprint",
+      "nsxt_manager_endpoint",
+      "provisioning_subnet_cidr",
+      "resource_group_name",
+      "sku_name",
+      "vcenter_certificate_thumbprint",
+      "vcsa_endpoint",
+      "vmotion_subnet_cidr"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "circuit": {
+    "kinds": {
+     "string": [
+      "express_route_id",
+      "express_route_private_peering_id",
+      "primary_subnet_cidr",
+      "secondary_subnet_cidr"
+     ]
+    },
+    "object_type": true
+   },
+   "management_cluster": {
+    "kinds": {
+     "list(string)": [
+      "hosts"
+     ],
+     "number": [
+      "id",
+      "size"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_vpn_gateway": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "bgp_settings",
+      "ip_configuration"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "scale_unit"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "location",
+      "name",
+      "resource_group_name",
+      "virtual_hub_id"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "bgp_settings": {
+    "kinds": {
+     "list(object)": [
+      "instance_0_bgp_peering_address",
+      "instance_1_bgp_peering_address"
+     ],
+     "number": [
+      "asn",
+      "peer_weight"
+     ],
+     "string": [
+      "bgp_peering_address"
+     ]
+    },
+    "object_type": true
+   },
+   "bgp_settings.instance_0_bgp_peering_address": {
+    "kinds": {
+     "list(string)": [
+      "custom_ips",
+      "default_ips",
+      "tunnel_ips"
+     ],
+     "string": [
+      "ip_configuration_id"
+     ]
+    },
+    "object_type": true
+   },
+   "bgp_settings.instance_1_bgp_peering_address": {
+    "kinds": {
+     "list(string)": [
+      "custom_ips",
+      "default_ips",
+      "tunnel_ips"
+     ],
+     "string": [
+      "ip_configuration_id"
+     ]
+    },
+    "object_type": true
+   },
+   "ip_configuration": {
+    "kinds": {
+     "string": [
+      "id",
+      "private_ip_address",
+      "public_ip_address"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_vpn_server_configuration": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "azure_active_directory_authentication",
+      "ipsec_policy",
+      "radius"
+     ],
+     "list(string)": [
+      "vpn_authentication_types"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set(object)": [
+      "client_revoked_certificate",
+      "client_root_certificate"
+     ],
+     "set(string)": [
+      "vpn_protocols"
+     ],
+     "string": [
+      "id",
+      "location",
+      "name",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "azure_active_directory_authentication": {
+    "kinds": {
+     "string": [
+      "audience",
+      "issuer",
+      "tenant"
+     ]
+    },
+    "object_type": true
+   },
+   "client_revoked_certificate": {
+    "kinds": {
+     "string": [
+      "name",
+      "thumbprint"
+     ]
+    },
+    "object_type": true
+   },
+   "client_root_certificate": {
+    "kinds": {
+     "string": [
+      "name",
+      "public_cert_data"
+     ]
+    },
+    "object_type": true
+   },
+   "ipsec_policy": {
+    "kinds": {
+     "number": [
+      "sa_data_size_kilobytes",
+      "sa_lifetime_seconds"
+     ],
+     "string": [
+      "dh_group",
+      "ike_encryption",
+      "ike_integrity",
+      "ipsec_encryption",
+      "ipsec_integrity",
+      "pfs_group"
+     ]
+    },
+    "object_type": true
+   },
+   "radius": {
+    "kinds": {
+     "list(object)": [
+      "server"
+     ],
+     "set(object)": [
+      "client_root_certificate",
+      "server_root_certificate"
+     ]
+    },
+    "object_type": true
+   },
+   "radius.client_root_certificate": {
+    "kinds": {
+     "string": [
+      "name",
+      "thumbprint"
+     ]
+    },
+    "object_type": true
+   },
+   "radius.server": {
+    "kinds": {
+     "number": [
+      "score"
+     ],
+     "string": [
+      "address",
+      "secret"
+     ]
+    },
+    "object_type": true
+   },
+   "radius.server_root_certificate": {
+    "kinds": {
+     "string": [
+      "name",
+      "public_cert_data"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_web_application_firewall_policy": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "location",
+      "name",
+      "resource_group_name"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_web_pubsub": {
+   "": {
+    "kinds": {
+     "bool": [
+      "aad_auth_enabled",
+      "local_auth_enabled",
+      "public_network_access_enabled",
+      "tls_client_cert_enabled"
+     ],
+     "list(object)": [
+      "identity",
+      "live_trace"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "capacity",
+      "public_port",
+      "server_port"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "external_ip",
+      "hostname",
+      "id",
+      "location",
+      "name",
+      "primary_access_key",
+      "primary_connection_string",
+      "resource_group_name",
+      "secondary_access_key",
+      "secondary_connection_string",
+      "sku",
+      "version"
+     ]
+    },
+    "lengths": {
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ],
+    "sensitive": [
+     "primary_access_key",
+     "primary_connection_string",
+     "secondary_access_key",
+     "secondary_connection_string"
+    ]
+   },
+   "identity": {
+    "kinds": {
+     "list(string)": [
+      "identity_ids"
+     ],
+     "string": [
+      "principal_id",
+      "tenant_id",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "live_trace": {
+    "kinds": {
+     "bool": [
+      "connectivity_logs_enabled",
+      "enabled",
+      "http_request_logs_enabled",
+      "messaging_logs_enabled"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_web_pubsub_private_link_resource": {
+   "": {
+    "formats": {
+     "web_pubsub_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.SignalRService/webPubSub/webPubSubName"
+    },
+    "kinds": {
+     "list(object)": [
+      "shared_private_link_resource_types"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "web_pubsub_id"
+     ]
+    },
+    "required": [
+     "web_pubsub_id"
+    ]
+   },
+   "shared_private_link_resource_types": {
+    "kinds": {
+     "string": [
+      "description",
+      "subresource_name"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_windows_function_app": {
+   "": {
+    "kinds": {
+     "bool": [
+      "builtin_logging_enabled",
+      "client_certificate_enabled",
+      "content_share_force_disabled",
+      "enabled",
+      "ftp_publish_basic_authentication_enabled",
+      "https_only",
+      "public_network_access_enabled",
+      "storage_uses_managed_identity",
+      "virtual_network_backup_restore_enabled",
+      "webdeploy_publish_basic_authentication_enabled"
+     ],
+     "list(object)": [
+      "auth_settings",
+      "auth_settings_v2",
+      "backup",
+      "identity",
+      "site_config",
+      "site_credential",
+      "sticky_settings"
+     ],
+     "list(string)": [
+      "outbound_ip_address_list",
+      "possible_outbound_ip_address_list"
+     ],
+     "map(string)": [
+      "app_settings",
+      "tags"
+     ],
+     "number": [
+      "daily_memory_time_quota"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set(object)": [
+      "connection_string"
+     ],
+     "string": [
+      "client_certificate_exclusion_paths",
+      "client_certificate_mode",
+      "custom_domain_verification_id",
+      "default_hostname",
+      "functions_extension_version",
+      "hosting_environment_id",
+      "id",
+      "kind",
+      "location",
+      "name",
+      "outbound_ip_addresses",
+      "possible_outbound_ip_addresses",
+      "resource_group_name",
+      "service_plan_id",
+      "storage_account_access_key",
+      "storage_account_name",
+      "storage_key_vault_secret_id",
+      "virtual_network_subnet_id"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      60
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "name": "_. /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ],
+    "sensitive": [
+     "custom_domain_verification_id",
+     "site_credential"
+    ]
+   },
+   "auth_settings": {
+    "kinds": {
+     "bool": [
+      "enabled",
+      "token_store_enabled"
+     ],
+     "list(object)": [
+      "active_directory",
+      "facebook",
+      "github",
+      "google",
+      "microsoft",
+      "twitter"
+     ],
+     "list(string)": [
+      "allowed_external_redirect_urls"
+     ],
+     "map(string)": [
+      "additional_login_parameters"
+     ],
+     "number": [
+      "token_refresh_extension_hours"
+     ],
+     "string": [
+      "default_provider",
+      "issuer",
+      "runtime_version",
+      "unauthenticated_client_action"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings.active_directory": {
+    "kinds": {
+     "list(string)": [
+      "allowed_audiences"
+     ],
+     "string": [
+      "client_id",
+      "client_secret",
+      "client_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings.facebook": {
+    "kinds": {
+     "list(string)": [
+      "oauth_scopes"
+     ],
+     "string": [
+      "app_id",
+      "app_secret",
+      "app_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings.github": {
+    "kinds": {
+     "list(string)": [
+      "oauth_scopes"
+     ],
+     "string": [
+      "client_id",
+      "client_secret",
+      "client_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings.google": {
+    "kinds": {
+     "list(string)": [
+      "oauth_scopes"
+     ],
+     "string": [
+      "client_id",
+      "client_secret",
+      "client_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings.microsoft": {
+    "kinds": {
+     "list(string)": [
+      "oauth_scopes"
+     ],
+     "string": [
+      "client_id",
+      "client_secret",
+      "client_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings.twitter": {
+    "kinds": {
+     "string": [
+      "consumer_key",
+      "consumer_secret",
+      "consumer_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2": {
+    "kinds": {
+     "bool": [
+      "auth_enabled",
+      "require_authentication",
+      "require_https"
+     ],
+     "list(object)": [
+      "active_directory_v2",
+      "apple_v2",
+      "azure_static_web_app_v2",
+      "custom_oidc_v2",
+      "facebook_v2",
+      "github_v2",
+      "google_v2",
+      "login",
+      "microsoft_v2",
+      "twitter_v2"
+     ],
+     "list(string)": [
+      "excluded_paths"
+     ],
+     "string": [
+      "config_file_path",
+      "default_provider",
+      "forward_proxy_convention",
+      "forward_proxy_custom_host_header_name",
+      "forward_proxy_custom_scheme_header_name",
+      "http_route_api_prefix",
+      "runtime_version",
+      "unauthenticated_action"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.active_directory_v2": {
+    "kinds": {
+     "bool": [
+      "www_authentication_disabled"
+     ],
+     "list(string)": [
+      "allowed_applications",
+      "allowed_audiences",
+      "allowed_groups",
+      "allowed_identities",
+      "jwt_allowed_client_applications",
+      "jwt_allowed_groups"
+     ],
+     "map(string)": [
+      "login_parameters"
+     ],
+     "string": [
+      "client_id",
+      "client_secret_certificate_thumbprint",
+      "client_secret_setting_name",
+      "tenant_auth_endpoint"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.apple_v2": {
+    "kinds": {
+     "list(string)": [
+      "login_scopes"
+     ],
+     "string": [
+      "client_id",
+      "client_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.azure_static_web_app_v2": {
+    "kinds": {
+     "string": [
+      "client_id"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.custom_oidc_v2": {
+    "kinds": {
+     "list(string)": [
+      "scopes"
+     ],
+     "string": [
+      "authorisation_endpoint",
+      "certification_uri",
+      "client_credential_method",
+      "client_id",
+      "client_secret_setting_name",
+      "issuer_endpoint",
+      "name",
+      "name_claim_type",
+      "openid_configuration_endpoint",
+      "token_endpoint"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.facebook_v2": {
+    "kinds": {
+     "list(string)": [
+      "login_scopes"
+     ],
+     "string": [
+      "app_id",
+      "app_secret_setting_name",
+      "graph_api_version"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.github_v2": {
+    "kinds": {
+     "list(string)": [
+      "login_scopes"
+     ],
+     "string": [
+      "client_id",
+      "client_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.google_v2": {
+    "kinds": {
+     "list(string)": [
+      "allowed_audiences",
+      "login_scopes"
+     ],
+     "string": [
+      "client_id",
+      "client_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.login": {
+    "kinds": {
+     "bool": [
+      "preserve_url_fragments_for_logins",
+      "token_store_enabled",
+      "validate_nonce"
+     ],
+     "list(string)": [
+      "allowed_external_redirect_urls"
+     ],
+     "number": [
+      "token_refresh_extension_time"
+     ],
+     "string": [
+      "cookie_expiration_convention",
+      "cookie_expiration_time",
+      "logout_endpoint",
+      "nonce_expiration_time",
+      "token_store_path",
+      "token_store_sas_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.microsoft_v2": {
+    "kinds": {
+     "list(string)": [
+      "allowed_audiences",
+      "login_scopes"
+     ],
+     "string": [
+      "client_id",
+      "client_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.twitter_v2": {
+    "kinds": {
+     "string": [
+      "consumer_key",
+      "consumer_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "backup": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "list(object)": [
+      "schedule"
+     ],
+     "string": [
+      "name",
+      "storage_account_url"
+     ]
+    },
+    "object_type": true
+   },
+   "backup.schedule": {
+    "kinds": {
+     "bool": [
+      "keep_at_least_one_backup"
+     ],
+     "number": [
+      "frequency_interval",
+      "retention_period_days"
+     ],
+     "string": [
+      "frequency_unit",
+      "last_execution_time",
+      "start_time"
+     ]
+    },
+    "object_type": true
+   },
+   "connection_string": {
+    "kinds": {
+     "string": [
+      "name",
+      "type",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "identity": {
+    "kinds": {
+     "list(string)": [
+      "identity_ids"
+     ],
+     "string": [
+      "principal_id",
+      "tenant_id",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config": {
+    "kinds": {
+     "bool": [
+      "always_on",
+      "detailed_error_logging_enabled",
+      "http2_enabled",
+      "remote_debugging_enabled",
+      "runtime_scale_monitoring_enabled",
+      "scm_use_main_ip_restriction",
+      "use_32_bit_worker",
+      "vnet_route_all_enabled",
+      "websockets_enabled"
+     ],
+     "list(object)": [
+      "app_service_logs",
+      "application_stack",
+      "cors",
+      "ip_restriction",
+      "scm_ip_restriction"
+     ],
+     "list(string)": [
+      "default_documents"
+     ],
+     "number": [
+      "app_scale_limit",
+      "elastic_instance_minimum",
+      "health_check_eviction_time_in_min",
+      "pre_warmed_instance_count",
+      "worker_count"
+     ],
+     "string": [
+      "api_definition_url",
+      "api_management_api_id",
+      "app_command_line",
+      "application_insights_connection_string",
+      "application_insights_key",
+      "ftps_state",
+      "health_check_path",
+      "ip_restriction_default_action",
+      "load_balancing_mode",
+      "managed_pipeline_mode",
+      "minimum_tls_cipher_suite",
+      "minimum_tls_version",
+      "remote_debugging_version",
+      "scm_ip_restriction_default_action",
+      "scm_minimum_tls_version",
+      "scm_type",
+      "windows_fx_version"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.app_service_logs": {
+    "kinds": {
+     "number": [
+      "disk_quota_mb",
+      "retention_period_days"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.application_stack": {
+    "kinds": {
+     "bool": [
+      "use_custom_runtime",
+      "use_dotnet_isolated_runtime"
+     ],
+     "string": [
+      "dotnet_version",
+      "java_version",
+      "node_version",
+      "powershell_core_version"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.cors": {
+    "kinds": {
+     "bool": [
+      "support_credentials"
+     ],
+     "list(string)": [
+      "allowed_origins"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.ip_restriction": {
+    "kinds": {
+     "list(object)": [
+      "headers"
+     ],
+     "number": [
+      "priority"
+     ],
+     "string": [
+      "action",
+      "description",
+      "ip_address",
+      "name",
+      "service_tag",
+      "virtual_network_subnet_id"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.ip_restriction.headers": {
+    "kinds": {
+     "list(string)": [
+      "x_azure_fdid",
+      "x_fd_health_probe",
+      "x_forwarded_for",
+      "x_forwarded_host"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.scm_ip_restriction": {
+    "kinds": {
+     "list(object)": [
+      "headers"
+     ],
+     "number": [
+      "priority"
+     ],
+     "string": [
+      "action",
+      "description",
+      "ip_address",
+      "name",
+      "service_tag",
+      "virtual_network_subnet_id"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.scm_ip_restriction.headers": {
+    "kinds": {
+     "list(string)": [
+      "x_azure_fdid",
+      "x_fd_health_probe",
+      "x_forwarded_for",
+      "x_forwarded_host"
+     ]
+    },
+    "object_type": true
+   },
+   "site_credential": {
+    "kinds": {
+     "string": [
+      "name",
+      "password"
+     ]
+    },
+    "object_type": true
+   },
+   "sticky_settings": {
+    "kinds": {
+     "list(string)": [
+      "app_setting_names",
+      "connection_string_names"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azurerm_windows_web_app": {
+   "": {
+    "kinds": {
+     "bool": [
+      "client_affinity_enabled",
+      "client_certificate_enabled",
+      "enabled",
+      "ftp_publish_basic_authentication_enabled",
+      "https_only",
+      "public_network_access_enabled",
+      "virtual_network_backup_restore_enabled",
+      "webdeploy_publish_basic_authentication_enabled"
+     ],
+     "list(object)": [
+      "auth_settings",
+      "auth_settings_v2",
+      "backup",
+      "identity",
+      "logs",
+      "site_config",
+      "site_credential",
+      "sticky_settings",
+      "storage_account"
+     ],
+     "list(string)": [
+      "outbound_ip_address_list",
+      "possible_outbound_ip_address_list"
+     ],
+     "map(string)": [
+      "app_settings",
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set(object)": [
+      "connection_string"
+     ],
+     "string": [
+      "client_certificate_exclusion_paths",
+      "client_certificate_mode",
+      "custom_domain_verification_id",
+      "default_hostname",
+      "hosting_environment_id",
+      "id",
+      "kind",
+      "location",
+      "name",
+      "outbound_ip_addresses",
+      "possible_outbound_ip_addresses",
+      "resource_group_name",
+      "service_plan_id",
+      "virtual_network_subnet_id"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      60
+     ],
+     "resource_group_name": [
+      null,
+      90
+     ]
+    },
+    "refused_characters": {
+     "name": "_. /:@#,+()=*!",
+     "resource_group_name": " /:@#,+=*!"
+    },
+    "required": [
+     "name",
+     "resource_group_name"
+    ],
+    "sensitive": [
+     "custom_domain_verification_id",
+     "site_credential"
+    ]
+   },
+   "auth_settings": {
+    "kinds": {
+     "bool": [
+      "enabled",
+      "token_store_enabled"
+     ],
+     "list(object)": [
+      "active_directory",
+      "facebook",
+      "github",
+      "google",
+      "microsoft",
+      "twitter"
+     ],
+     "list(string)": [
+      "allowed_external_redirect_urls"
+     ],
+     "map(string)": [
+      "additional_login_parameters"
+     ],
+     "number": [
+      "token_refresh_extension_hours"
+     ],
+     "string": [
+      "default_provider",
+      "issuer",
+      "runtime_version",
+      "unauthenticated_client_action"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings.active_directory": {
+    "kinds": {
+     "list(string)": [
+      "allowed_audiences"
+     ],
+     "string": [
+      "client_id",
+      "client_secret",
+      "client_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings.facebook": {
+    "kinds": {
+     "list(string)": [
+      "oauth_scopes"
+     ],
+     "string": [
+      "app_id",
+      "app_secret",
+      "app_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings.github": {
+    "kinds": {
+     "list(string)": [
+      "oauth_scopes"
+     ],
+     "string": [
+      "client_id",
+      "client_secret",
+      "client_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings.google": {
+    "kinds": {
+     "list(string)": [
+      "oauth_scopes"
+     ],
+     "string": [
+      "client_id",
+      "client_secret",
+      "client_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings.microsoft": {
+    "kinds": {
+     "list(string)": [
+      "oauth_scopes"
+     ],
+     "string": [
+      "client_id",
+      "client_secret",
+      "client_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings.twitter": {
+    "kinds": {
+     "string": [
+      "consumer_key",
+      "consumer_secret",
+      "consumer_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2": {
+    "kinds": {
+     "bool": [
+      "auth_enabled",
+      "require_authentication",
+      "require_https"
+     ],
+     "list(object)": [
+      "active_directory_v2",
+      "apple_v2",
+      "azure_static_web_app_v2",
+      "custom_oidc_v2",
+      "facebook_v2",
+      "github_v2",
+      "google_v2",
+      "login",
+      "microsoft_v2",
+      "twitter_v2"
+     ],
+     "list(string)": [
+      "excluded_paths"
+     ],
+     "string": [
+      "config_file_path",
+      "default_provider",
+      "forward_proxy_convention",
+      "forward_proxy_custom_host_header_name",
+      "forward_proxy_custom_scheme_header_name",
+      "http_route_api_prefix",
+      "runtime_version",
+      "unauthenticated_action"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.active_directory_v2": {
+    "kinds": {
+     "bool": [
+      "www_authentication_disabled"
+     ],
+     "list(string)": [
+      "allowed_applications",
+      "allowed_audiences",
+      "allowed_groups",
+      "allowed_identities",
+      "jwt_allowed_client_applications",
+      "jwt_allowed_groups"
+     ],
+     "map(string)": [
+      "login_parameters"
+     ],
+     "string": [
+      "client_id",
+      "client_secret_certificate_thumbprint",
+      "client_secret_setting_name",
+      "tenant_auth_endpoint"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.apple_v2": {
+    "kinds": {
+     "list(string)": [
+      "login_scopes"
+     ],
+     "string": [
+      "client_id",
+      "client_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.azure_static_web_app_v2": {
+    "kinds": {
+     "string": [
+      "client_id"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.custom_oidc_v2": {
+    "kinds": {
+     "list(string)": [
+      "scopes"
+     ],
+     "string": [
+      "authorisation_endpoint",
+      "certification_uri",
+      "client_credential_method",
+      "client_id",
+      "client_secret_setting_name",
+      "issuer_endpoint",
+      "name",
+      "name_claim_type",
+      "openid_configuration_endpoint",
+      "token_endpoint"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.facebook_v2": {
+    "kinds": {
+     "list(string)": [
+      "login_scopes"
+     ],
+     "string": [
+      "app_id",
+      "app_secret_setting_name",
+      "graph_api_version"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.github_v2": {
+    "kinds": {
+     "list(string)": [
+      "login_scopes"
+     ],
+     "string": [
+      "client_id",
+      "client_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.google_v2": {
+    "kinds": {
+     "list(string)": [
+      "allowed_audiences",
+      "login_scopes"
+     ],
+     "string": [
+      "client_id",
+      "client_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.login": {
+    "kinds": {
+     "bool": [
+      "preserve_url_fragments_for_logins",
+      "token_store_enabled",
+      "validate_nonce"
+     ],
+     "list(string)": [
+      "allowed_external_redirect_urls"
+     ],
+     "number": [
+      "token_refresh_extension_time"
+     ],
+     "string": [
+      "cookie_expiration_convention",
+      "cookie_expiration_time",
+      "logout_endpoint",
+      "nonce_expiration_time",
+      "token_store_path",
+      "token_store_sas_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.microsoft_v2": {
+    "kinds": {
+     "list(string)": [
+      "allowed_audiences",
+      "login_scopes"
+     ],
+     "string": [
+      "client_id",
+      "client_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "auth_settings_v2.twitter_v2": {
+    "kinds": {
+     "string": [
+      "consumer_key",
+      "consumer_secret_setting_name"
+     ]
+    },
+    "object_type": true
+   },
+   "backup": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "list(object)": [
+      "schedule"
+     ],
+     "string": [
+      "name",
+      "storage_account_url"
+     ]
+    },
+    "object_type": true
+   },
+   "backup.schedule": {
+    "kinds": {
+     "bool": [
+      "keep_at_least_one_backup"
+     ],
+     "number": [
+      "frequency_interval",
+      "retention_period_days"
+     ],
+     "string": [
+      "frequency_unit",
+      "last_execution_time",
+      "start_time"
+     ]
+    },
+    "object_type": true
+   },
+   "connection_string": {
+    "kinds": {
+     "string": [
+      "name",
+      "type",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "identity": {
+    "kinds": {
+     "list(string)": [
+      "identity_ids"
+     ],
+     "string": [
+      "principal_id",
+      "tenant_id",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "logs": {
+    "kinds": {
+     "bool": [
+      "detailed_error_messages",
+      "failed_request_tracing"
+     ],
+     "list(object)": [
+      "application_logs",
+      "http_logs"
+     ]
+    },
+    "object_type": true
+   },
+   "logs.application_logs": {
+    "kinds": {
+     "list(object)": [
+      "azure_blob_storage"
+     ],
+     "string": [
+      "file_system_level"
+     ]
+    },
+    "object_type": true
+   },
+   "logs.application_logs.azure_blob_storage": {
+    "kinds": {
+     "number": [
+      "retention_in_days"
+     ],
+     "string": [
+      "level",
+      "sas_url"
+     ]
+    },
+    "object_type": true
+   },
+   "logs.http_logs": {
+    "kinds": {
+     "list(object)": [
+      "azure_blob_storage",
+      "file_system"
+     ]
+    },
+    "object_type": true
+   },
+   "logs.http_logs.azure_blob_storage": {
+    "kinds": {
+     "number": [
+      "retention_in_days"
+     ],
+     "string": [
+      "sas_url"
+     ]
+    },
+    "object_type": true
+   },
+   "logs.http_logs.file_system": {
+    "kinds": {
+     "number": [
+      "retention_in_days",
+      "retention_in_mb"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config": {
+    "kinds": {
+     "bool": [
+      "always_on",
+      "container_registry_use_managed_identity",
+      "detailed_error_logging_enabled",
+      "http2_enabled",
+      "local_mysql_enabled",
+      "remote_debugging_enabled",
+      "scm_use_main_ip_restriction",
+      "use_32_bit_worker",
+      "vnet_route_all_enabled",
+      "websockets_enabled"
+     ],
+     "list(object)": [
+      "application_stack",
+      "auto_heal_setting",
+      "cors",
+      "ip_restriction",
+      "scm_ip_restriction",
+      "virtual_application"
+     ],
+     "list(string)": [
+      "default_documents"
+     ],
+     "number": [
+      "health_check_eviction_time_in_min",
+      "worker_count"
+     ],
+     "set(object)": [
+      "handler_mapping"
+     ],
+     "string": [
+      "api_definition_url",
+      "api_management_api_id",
+      "app_command_line",
+      "container_registry_managed_identity_client_id",
+      "ftps_state",
+      "health_check_path",
+      "ip_restriction_default_action",
+      "load_balancing_mode",
+      "managed_pipeline_mode",
+      "minimum_tls_cipher_suite",
+      "minimum_tls_version",
+      "remote_debugging_version",
+      "scm_ip_restriction_default_action",
+      "scm_minimum_tls_version",
+      "scm_type",
+      "windows_fx_version"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.application_stack": {
+    "kinds": {
+     "bool": [
+      "java_embedded_server_enabled",
+      "python"
+     ],
+     "string": [
+      "current_stack",
+      "docker_image_name",
+      "docker_registry_password",
+      "docker_registry_url",
+      "docker_registry_username",
+      "dotnet_core_version",
+      "dotnet_version",
+      "java_container",
+      "java_container_version",
+      "java_version",
+      "node_version",
+      "php_version",
+      "python_version",
+      "tomcat_version"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.auto_heal_setting": {
+    "kinds": {
+     "list(object)": [
+      "action",
+      "trigger"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.auto_heal_setting.action": {
+    "kinds": {
+     "list(object)": [
+      "custom_action"
+     ],
+     "string": [
+      "action_type",
+      "minimum_process_execution_time"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.auto_heal_setting.action.custom_action": {
+    "kinds": {
+     "string": [
+      "executable",
+      "parameters"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.auto_heal_setting.trigger": {
+    "kinds": {
+     "list(object)": [
+      "requests",
+      "slow_request",
+      "slow_request_with_path"
+     ],
+     "number": [
+      "private_memory_kb"
+     ],
+     "set(object)": [
+      "status_code"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.auto_heal_setting.trigger.requests": {
+    "kinds": {
+     "number": [
+      "count"
+     ],
+     "string": [
+      "interval"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.auto_heal_setting.trigger.slow_request": {
+    "kinds": {
+     "number": [
+      "count"
+     ],
+     "string": [
+      "interval",
+      "time_taken"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.auto_heal_setting.trigger.slow_request_with_path": {
+    "kinds": {
+     "number": [
+      "count"
+     ],
+     "string": [
+      "interval",
+      "path",
+      "time_taken"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.auto_heal_setting.trigger.status_code": {
+    "kinds": {
+     "number": [
+      "count",
+      "sub_status",
+      "win32_status_code"
+     ],
+     "string": [
+      "interval",
+      "path",
+      "status_code_range"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.cors": {
+    "kinds": {
+     "bool": [
+      "support_credentials"
+     ],
+     "list(string)": [
+      "allowed_origins"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.handler_mapping": {
+    "kinds": {
+     "string": [
+      "arguments",
+      "extension",
+      "script_processor_path"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.ip_restriction": {
+    "kinds": {
+     "list(object)": [
+      "headers"
+     ],
+     "number": [
+      "priority"
+     ],
+     "string": [
+      "action",
+      "description",
+      "ip_address",
+      "name",
+      "service_tag",
+      "virtual_network_subnet_id"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.ip_restriction.headers": {
+    "kinds": {
+     "list(string)": [
+      "x_azure_fdid",
+      "x_fd_health_probe",
+      "x_forwarded_for",
+      "x_forwarded_host"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.scm_ip_restriction": {
+    "kinds": {
+     "list(object)": [
+      "headers"
+     ],
+     "number": [
+      "priority"
+     ],
+     "string": [
+      "action",
+      "description",
+      "ip_address",
+      "name",
+      "service_tag",
+      "virtual_network_subnet_id"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.scm_ip_restriction.headers": {
+    "kinds": {
+     "list(string)": [
+      "x_azure_fdid",
+      "x_fd_health_probe",
+      "x_forwarded_for",
+      "x_forwarded_host"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.virtual_application": {
+    "kinds": {
+     "bool": [
+      "preload"
+     ],
+     "list(object)": [
+      "virtual_directory"
+     ],
+     "string": [
+      "physical_path",
+      "virtual_path"
+     ]
+    },
+    "object_type": true
+   },
+   "site_config.virtual_application.virtual_directory": {
+    "kinds": {
+     "string": [
+      "physical_path",
+      "virtual_path"
+     ]
+    },
+    "object_type": true
+   },
+   "site_credential": {
+    "kinds": {
+     "string": [
+      "name",
+      "password"
+     ]
+    },
+    "object_type": true
+   },
+   "sticky_settings": {
+    "kinds": {
+     "list(string)": [
+      "app_setting_names",
+      "connection_string_names"
+     ]
+    },
+    "object_type": true
+   },
+   "storage_account": {
+    "kinds": {
+     "string": [
+      "access_key",
+      "account_name",
+      "mount_path",
+      "name",
+      "share_name",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  }
+ },
+ "provider": "azurerm",
+ "provider_arguments": {
+  "": {
+   "kinds": {
+    "block": [
+     "features"
+    ],
+    "bool": [
+     "disable_correlation_request_id",
+     "disable_terraform_partner_id",
+     "storage_use_azuread",
+     "use_aks_workload_identity",
+     "use_cli",
+     "use_msi",
+     "use_oidc"
+    ],
+    "list(string)": [
+     "auxiliary_tenant_ids",
+     "resource_providers_to_register"
+    ],
+    "string": [
+     "ado_pipeline_service_connection_id",
+     "client_certificate",
+     "client_certificate_password",
+     "client_certificate_path",
+     "client_id",
+     "client_id_file_path",
+     "client_secret",
+     "client_secret_file_path",
+     "environment",
+     "metadata_host",
+     "msi_api_version",
+     "msi_endpoint",
+     "oidc_request_token",
+     "oidc_request_url",
+     "oidc_token",
+     "oidc_token_file_path",
+     "partner_id",
+     "resource_provider_registrations",
+     "subscription_id",
+     "tenant_id"
+    ]
+   }
+  },
+  "features": {
+   "kinds": {
+    "block": [
+     "api_management",
+     "app_configuration",
+     "application_insights",
+     "cognitive_account",
+     "databricks_workspace",
+     "enhanced_validation",
+     "key_vault",
+     "log_analytics_workspace",
+     "machine_learning",
+     "managed_disk",
+     "netapp",
+     "postgresql_flexible_server",
+     "recovery_service",
+     "recovery_services_vaults",
+     "resource_group",
+     "servicebus",
+     "storage",
+     "subscription",
+     "template_deployment",
+     "virtual_machine",
+     "virtual_machine_scale_set"
+    ],
+    "bool": [
+     "persist_id_on_create_before_polling_for_completion",
+     "skip_import_check_on_create_and_allow_overwriting_existing_resources"
+    ]
+   }
+  },
+  "features.api_management": {
+   "kinds": {
+    "bool": [
+     "purge_soft_delete_on_destroy",
+     "recover_soft_deleted"
+    ]
+   }
+  },
+  "features.app_configuration": {
+   "kinds": {
+    "bool": [
+     "purge_soft_delete_on_destroy",
+     "recover_soft_deleted"
+    ]
+   }
+  },
+  "features.application_insights": {
+   "kinds": {
+    "bool": [
+     "disable_generated_rule"
+    ]
+   }
+  },
+  "features.cognitive_account": {
+   "kinds": {
+    "bool": [
+     "purge_soft_delete_on_destroy"
+    ]
+   }
+  },
+  "features.databricks_workspace": {
+   "kinds": {
+    "bool": [
+     "force_delete"
+    ]
+   }
+  },
+  "features.enhanced_validation": {
+   "kinds": {
+    "bool": [
+     "locations",
+     "preflight_enabled",
+     "resource_providers"
+    ],
+    "string": [
+     "preflight_location_fallback"
+    ]
+   }
+  },
+  "features.key_vault": {
+   "kinds": {
+    "bool": [
+     "purge_soft_delete_on_destroy",
+     "purge_soft_deleted_certificates_on_destroy",
+     "purge_soft_deleted_hardware_security_module_keys_on_destroy",
+     "purge_soft_deleted_hardware_security_modules_on_destroy",
+     "purge_soft_deleted_keys_on_destroy",
+     "purge_soft_deleted_secrets_on_destroy",
+     "recover_soft_deleted_certificates",
+     "recover_soft_deleted_hardware_security_module_keys",
+     "recover_soft_deleted_key_vaults",
+     "recover_soft_deleted_keys",
+     "recover_soft_deleted_secrets"
+    ]
+   }
+  },
+  "features.log_analytics_workspace": {
+   "kinds": {
+    "bool": [
+     "permanently_delete_on_destroy"
+    ]
+   }
+  },
+  "features.machine_learning": {
+   "kinds": {
+    "bool": [
+     "purge_soft_deleted_workspace_on_destroy"
+    ]
+   }
+  },
+  "features.managed_disk": {
+   "kinds": {
+    "bool": [
+     "expand_without_downtime"
+    ]
+   }
+  },
+  "features.netapp": {
+   "kinds": {
+    "bool": [
+     "delete_backups_on_backup_vault_destroy",
+     "prevent_volume_destruction"
+    ]
+   }
+  },
+  "features.postgresql_flexible_server": {
+   "kinds": {
+    "bool": [
+     "restart_server_on_configuration_value_change"
+    ]
+   }
+  },
+  "features.recovery_service": {
+   "kinds": {
+    "bool": [
+     "purge_protected_items_from_vault_on_destroy",
+     "vm_backup_stop_protection_and_retain_data_on_destroy",
+     "vm_backup_suspend_protection_and_retain_data_on_destroy"
+    ]
+   }
+  },
+  "features.recovery_services_vaults": {
+   "kinds": {
+    "bool": [
+     "recover_soft_deleted_backup_protected_vm"
+    ]
+   }
+  },
+  "features.resource_group": {
+   "kinds": {
+    "bool": [
+     "prevent_deletion_if_contains_resources"
+    ]
+   }
+  },
+  "features.servicebus": {
+   "kinds": {
+    "bool": [
+     "auto_delete_subscription_default_rule"
+    ]
+   }
+  },
+  "features.storage": {
+   "kinds": {
+    "bool": [
+     "data_plane_available"
+    ]
+   }
+  },
+  "features.subscription": {
+   "kinds": {
+    "bool": [
+     "prevent_cancellation_on_destroy"
+    ]
+   }
+  },
+  "features.template_deployment": {
+   "kinds": {
+    "bool": [
+     "delete_nested_items_during_deletion"
+    ]
+   },
+   "required": [
+    "delete_nested_items_during_deletion"
+   ]
+  },
+  "features.virtual_machine": {
+   "kinds": {
+    "bool": [
+     "delete_os_disk_on_deletion",
+     "detach_implicit_data_disk_on_deletion",
+     "skip_shutdown_and_force_delete"
+    ]
+   }
+  },
+  "features.virtual_machine_scale_set": {
+   "kinds": {
+    "bool": [
+     "force_delete",
+     "reimage_on_manual_upgrade",
+     "roll_instances_when_required",
+     "scale_to_zero_before_deletion"
+    ]
+   }
+  }
+ },
+ "provider_block": {
+  "": [
+   "ado_pipeline_service_connection_id",
+   "auxiliary_tenant_ids",
+   "client_certificate",
+   "client_certificate_password",
+   "client_certificate_path",
+   "client_id",
+   "client_id_file_path",
+   "client_secret",
+   "client_secret_file_path",
+   "disable_correlation_request_id",
+   "disable_terraform_partner_id",
+   "environment",
+   "features",
+   "metadata_host",
+   "msi_api_version",
+   "msi_endpoint",
+   "oidc_request_token",
+   "oidc_request_url",
+   "oidc_token",
+   "oidc_token_file_path",
+   "partner_id",
+   "resource_provider_registrations",
+   "resource_providers_to_register",
+   "storage_use_azuread",
+   "subscription_id",
+   "tenant_id",
+   "use_aks_workload_identity",
+   "use_cli",
+   "use_msi",
+   "use_oidc"
+  ],
+  "features": [
+   "api_management",
+   "app_configuration",
+   "application_insights",
+   "cognitive_account",
+   "databricks_workspace",
+   "enhanced_validation",
+   "key_vault",
+   "log_analytics_workspace",
+   "machine_learning",
+   "managed_disk",
+   "netapp",
+   "persist_id_on_create_before_polling_for_completion",
+   "postgresql_flexible_server",
+   "recovery_service",
+   "recovery_services_vaults",
+   "resource_group",
+   "servicebus",
+   "skip_import_check_on_create_and_allow_overwriting_existing_resources",
+   "storage",
+   "subscription",
+   "template_deployment",
+   "virtual_machine",
+   "virtual_machine_scale_set"
+  ],
+  "features.api_management": [
+   "purge_soft_delete_on_destroy",
+   "recover_soft_deleted"
+  ],
+  "features.app_configuration": [
+   "purge_soft_delete_on_destroy",
+   "recover_soft_deleted"
+  ],
+  "features.application_insights": [
+   "disable_generated_rule"
+  ],
+  "features.cognitive_account": [
+   "purge_soft_delete_on_destroy"
+  ],
+  "features.databricks_workspace": [
+   "force_delete"
+  ],
+  "features.enhanced_validation": [
+   "locations",
+   "preflight_enabled",
+   "preflight_location_fallback",
+   "resource_providers"
+  ],
+  "features.key_vault": [
+   "purge_soft_delete_on_destroy",
+   "purge_soft_deleted_certificates_on_destroy",
+   "purge_soft_deleted_hardware_security_module_keys_on_destroy",
+   "purge_soft_deleted_hardware_security_modules_on_destroy",
+   "purge_soft_deleted_keys_on_destroy",
+   "purge_soft_deleted_secrets_on_destroy",
+   "recover_soft_deleted_certificates",
+   "recover_soft_deleted_hardware_security_module_keys",
+   "recover_soft_deleted_key_vaults",
+   "recover_soft_deleted_keys",
+   "recover_soft_deleted_secrets"
+  ],
+  "features.log_analytics_workspace": [
+   "permanently_delete_on_destroy"
+  ],
+  "features.machine_learning": [
+   "purge_soft_deleted_workspace_on_destroy"
+  ],
+  "features.managed_disk": [
+   "expand_without_downtime"
+  ],
+  "features.netapp": [
+   "delete_backups_on_backup_vault_destroy",
+   "prevent_volume_destruction"
+  ],
+  "features.postgresql_flexible_server": [
+   "restart_server_on_configuration_value_change"
+  ],
+  "features.recovery_service": [
+   "purge_protected_items_from_vault_on_destroy",
+   "vm_backup_stop_protection_and_retain_data_on_destroy",
+   "vm_backup_suspend_protection_and_retain_data_on_destroy"
+  ],
+  "features.recovery_services_vaults": [
+   "recover_soft_deleted_backup_protected_vm"
+  ],
+  "features.resource_group": [
+   "prevent_deletion_if_contains_resources"
+  ],
+  "features.servicebus": [
+   "auto_delete_subscription_default_rule"
+  ],
+  "features.storage": [
+   "data_plane_available"
+  ],
+  "features.subscription": [
+   "prevent_cancellation_on_destroy"
+  ],
+  "features.template_deployment": [
+   "delete_nested_items_during_deletion"
+  ],
+  "features.virtual_machine": [
+   "delete_os_disk_on_deletion",
+   "detach_implicit_data_disk_on_deletion",
+   "skip_shutdown_and_force_delete"
+  ],
+  "features.virtual_machine_scale_set": [
+   "force_delete",
+   "reimage_on_manual_upgrade",
+   "roll_instances_when_required",
+   "scale_to_zero_before_deletion"
+  ]
+ },
+ "provider_version": "5.16.0",
+ "resources": {
+  "azurerm_role_management_policy": {
+   "": [
+    "activation_rules",
+    "active_assignment_rules",
+    "description",
+    "eligible_assignment_rules",
+    "id",
+    "name",
+    "notification_rules",
+    "role_definition_id",
+    "scope",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_route_filter": {
+   "": [
+    "id",
+    "location",
+    "name",
+    "resource_group_name",
+    "rule",
+    "tags",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_route_table": {
+   "": [
+    "bgp_route_propagation_enabled",
+    "id",
+    "location",
+    "name",
+    "resource_group_name",
+    "route",
+    "subnets",
+    "tags",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_search_service": {
+   "": [
+    "customer_managed_key_encryption_compliance_status",
+    "endpoint",
+    "id",
+    "identity",
+    "name",
+    "partition_count",
+    "primary_key",
+    "public_network_access_enabled",
+    "query_keys",
+    "replica_count",
+    "resource_group_name",
+    "secondary_key",
+    "tags",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_sentinel_alert_rule": {
+   "": [
+    "id",
+    "log_analytics_workspace_id",
+    "name",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_sentinel_alert_rule_anomaly": {
+   "": [
+    "anomaly_settings_version",
+    "anomaly_version",
+    "description",
+    "display_name",
+    "enabled",
+    "frequency",
+    "id",
+    "log_analytics_workspace_id",
+    "mode",
+    "multi_select_observation",
+    "name",
+    "prioritized_exclude_observation",
+    "required_data_connector",
+    "settings_definition_id",
+    "single_select_observation",
+    "tactics",
+    "techniques",
+    "threshold_observation",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_sentinel_alert_rule_template": {
+   "": [
+    "display_name",
+    "id",
+    "log_analytics_workspace_id",
+    "name",
+    "nrt_template",
+    "scheduled_template",
+    "security_incident_template",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_service_plan": {
+   "": [
+    "app_service_environment_id",
+    "id",
+    "kind",
+    "location",
+    "maximum_elastic_worker_count",
+    "name",
+    "os_type",
+    "per_site_scaling_enabled",
+    "premium_plan_auto_scale_enabled",
+    "reserved",
+    "resource_group_name",
+    "sku_name",
+    "tags",
+    "timeouts",
+    "worker_count",
+    "zone_balancing_enabled"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_servicebus_namespace": {
+   "": [
+    "capacity",
+    "default_primary_connection_string",
+    "default_primary_key",
+    "default_secondary_connection_string",
+    "default_secondary_key",
+    "endpoint",
+    "id",
+    "location",
+    "name",
+    "premium_messaging_partitions",
+    "resource_group_name",
+    "sku",
+    "tags",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_servicebus_namespace_authorization_rule": {
+   "": [
+    "id",
+    "name",
+    "namespace_id",
+    "primary_connection_string",
+    "primary_connection_string_alias",
+    "primary_key",
+    "secondary_connection_string",
+    "secondary_connection_string_alias",
+    "secondary_key",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_servicebus_namespace_disaster_recovery_config": {
+   "": [
+    "alias_authorization_rule_id",
+    "default_primary_key",
+    "default_secondary_key",
+    "id",
+    "name",
+    "namespace_id",
+    "partner_namespace_id",
+    "primary_connection_string_alias",
+    "secondary_connection_string_alias",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_servicebus_queue": {
+   "": [
+    "auto_delete_on_idle",
+    "batched_operations_enabled",
+    "dead_lettering_on_message_expiration",
+    "default_message_ttl",
+    "duplicate_detection_history_time_window",
+    "express_enabled",
+    "forward_dead_lettered_messages_to",
+    "forward_to",
+    "id",
+    "lock_duration",
+    "max_delivery_count",
+    "max_size_in_megabytes",
+    "maximum_message_size_in_kb",
+    "name",
+    "namespace_id",
+    "partitioning_enabled",
+    "requires_duplicate_detection",
+    "requires_session",
+    "status",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_servicebus_queue_authorization_rule": {
+   "": [
+    "id",
+    "listen",
+    "manage",
+    "name",
+    "namespace_name",
+    "primary_connection_string",
+    "primary_connection_string_alias",
+    "primary_key",
+    "queue_id",
+    "queue_name",
+    "resource_group_name",
+    "secondary_connection_string",
+    "secondary_connection_string_alias",
+    "secondary_key",
+    "send",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_servicebus_subscription": {
+   "": [
+    "auto_delete_on_idle",
+    "batched_operations_enabled",
+    "dead_lettering_on_filter_evaluation_error",
+    "dead_lettering_on_message_expiration",
+    "default_message_ttl",
+    "forward_dead_lettered_messages_to",
+    "forward_to",
+    "id",
+    "lock_duration",
+    "max_delivery_count",
+    "name",
+    "requires_session",
+    "timeouts",
+    "topic_id"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_servicebus_topic": {
+   "": [
+    "auto_delete_on_idle",
+    "batched_operations_enabled",
+    "default_message_ttl",
+    "duplicate_detection_history_time_window",
+    "express_enabled",
+    "id",
+    "max_size_in_megabytes",
+    "maximum_message_size_in_kb",
+    "name",
+    "namespace_id",
+    "partitioning_enabled",
+    "requires_duplicate_detection",
+    "status",
+    "support_ordering",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_servicebus_topic_authorization_rule": {
+   "": [
+    "id",
+    "listen",
+    "manage",
+    "name",
+    "namespace_name",
+    "primary_connection_string",
+    "primary_connection_string_alias",
+    "primary_key",
+    "queue_name",
+    "resource_group_name",
+    "secondary_connection_string",
+    "secondary_connection_string_alias",
+    "secondary_key",
+    "send",
+    "timeouts",
+    "topic_id",
+    "topic_name"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_shared_image": {
+   "": [
+    "accelerated_network_support_enabled",
+    "architecture",
+    "confidential_vm_enabled",
+    "confidential_vm_supported",
+    "description",
+    "eula",
+    "gallery_name",
+    "hibernation_enabled",
+    "hyper_v_generation",
+    "id",
+    "identifier",
+    "location",
+    "name",
+    "os_type",
+    "privacy_statement_uri",
+    "purchase_plan",
+    "release_note_uri",
+    "resource_group_name",
+    "specialized",
+    "tags",
+    "timeouts",
+    "trusted_launch_enabled",
+    "trusted_launch_supported"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_shared_image_gallery": {
+   "": [
+    "description",
+    "id",
+    "image_names",
+    "location",
+    "name",
+    "resource_group_name",
+    "tags",
+    "timeouts",
+    "unique_name"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_shared_image_version": {
+   "": [
+    "exclude_from_latest",
+    "gallery_name",
+    "id",
+    "image_name",
+    "location",
+    "managed_image_id",
+    "name",
+    "os_disk_image_size_gb",
+    "os_disk_snapshot_id",
+    "resource_group_name",
+    "sort_versions_by_semver",
+    "tags",
+    "target_region",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_shared_image_versions": {
+   "": [
+    "gallery_name",
+    "id",
+    "image_name",
+    "images",
+    "resource_group_name",
+    "tags_filter",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_signalr_service": {
+   "": [
+    "aad_auth_enabled",
+    "connectivity_logs_enabled",
+    "cors",
+    "hostname",
+    "http_request_logs_enabled",
+    "id",
+    "identity",
+    "ip_address",
+    "live_trace",
+    "local_auth_enabled",
+    "location",
+    "messaging_logs_enabled",
+    "name",
+    "primary_access_key",
+    "primary_connection_string",
+    "public_network_access_enabled",
+    "public_port",
+    "resource_group_name",
+    "secondary_access_key",
+    "secondary_connection_string",
+    "server_port",
+    "serverless_connection_timeout_in_seconds",
+    "service_mode",
+    "sku",
+    "tags",
+    "timeouts",
+    "tls_client_cert_enabled",
+    "upstream_endpoint"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_site_recovery_fabric": {
+   "": [
+    "id",
+    "location",
+    "name",
+    "recovery_vault_name",
+    "resource_group_name",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_site_recovery_protection_container": {
+   "": [
+    "id",
+    "name",
+    "recovery_fabric_name",
+    "recovery_vault_name",
+    "resource_group_name",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_site_recovery_replication_policy": {
+   "": [
+    "application_consistent_snapshot_frequency_in_minutes",
+    "id",
+    "name",
+    "recovery_point_retention_in_minutes",
+    "recovery_vault_name",
+    "resource_group_name",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_site_recovery_replication_recovery_plan": {
+   "": [
+    "azure_to_azure_settings",
+    "failover_deployment_model",
+    "id",
+    "name",
+    "recovery_group",
+    "recovery_vault_id",
+    "source_recovery_fabric_id",
+    "target_recovery_fabric_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_snapshot": {
+   "": [
+    "creation_option",
+    "disk_size_gb",
+    "encryption_settings",
+    "id",
+    "name",
+    "os_type",
+    "resource_group_name",
+    "source_resource_id",
+    "source_uri",
+    "storage_account_id",
+    "time_created",
+    "timeouts",
+    "trusted_launch_enabled"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_source_control_token": {
+   "": [
+    "id",
+    "timeouts",
+    "token",
+    "token_secret",
+    "type"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_spring_cloud_app": {
+   "": [
+    "fqdn",
+    "https_only",
+    "id",
+    "identity",
+    "is_public",
+    "name",
+    "persistent_disk",
+    "resource_group_name",
+    "service_name",
+    "timeouts",
+    "tls_enabled",
+    "url"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_spring_cloud_service": {
+   "": [
+    "config_server_git_setting",
+    "id",
+    "location",
+    "name",
+    "outbound_public_ip_addresses",
+    "required_network_traffic_rules",
+    "resource_group_name",
+    "tags",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_ssh_public_key": {
+   "": [
+    "id",
+    "name",
+    "public_key",
+    "resource_group_name",
+    "tags",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_stack_hci_cluster": {
+   "": [
+    "automanage_configuration_id",
+    "client_id",
+    "cloud_id",
+    "id",
+    "identity",
+    "location",
+    "name",
+    "resource_group_name",
+    "resource_provider_object_id",
+    "service_endpoint",
+    "tags",
+    "tenant_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_stack_hci_storage_path": {
+   "": [
+    "custom_location_id",
+    "id",
+    "location",
+    "name",
+    "path",
+    "resource_group_name",
+    "tags",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_static_web_app": {
+   "": [
+    "api_key",
+    "app_settings",
+    "basic_auth",
+    "configuration_file_changes_enabled",
+    "default_host_name",
+    "id",
+    "identity",
+    "location",
+    "name",
+    "preview_environments_enabled",
+    "public_network_access_enabled",
+    "repository_branch",
+    "repository_url",
+    "resource_group_name",
+    "sku_size",
+    "sku_tier",
+    "tags",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_storage_account": {
+   "": [
+    "access_tier",
+    "account_kind",
+    "account_replication_type",
+    "account_tier",
+    "allow_nested_items_to_be_public",
+    "azure_files_authentication",
+    "custom_domain",
+    "dns_endpoint_type",
+    "https_traffic_only_enabled",
+    "id",
+    "identity",
+    "infrastructure_encryption_enabled",
+    "is_hns_enabled",
+    "location",
+    "min_tls_version",
+    "name",
+    "nfsv3_enabled",
+    "primary_access_key",
+    "primary_blob_connection_string",
+    "primary_blob_endpoint",
+    "primary_blob_host",
+    "primary_blob_internet_endpoint",
+    "primary_blob_internet_host",
+    "primary_blob_microsoft_endpoint",
+    "primary_blob_microsoft_host",
+    "primary_connection_string",
+    "primary_dfs_endpoint",
+    "primary_dfs_host",
+    "primary_dfs_internet_endpoint",
+    "primary_dfs_internet_host",
+    "primary_dfs_microsoft_endpoint",
+    "primary_dfs_microsoft_host",
+    "primary_file_endpoint",
+    "primary_file_host",
+    "primary_file_internet_endpoint",
+    "primary_file_internet_host",
+    "primary_file_microsoft_endpoint",
+    "primary_file_microsoft_host",
+    "primary_location",
+    "primary_queue_endpoint",
+    "primary_queue_host",
+    "primary_queue_microsoft_endpoint",
+    "primary_queue_microsoft_host",
+    "primary_table_endpoint",
+    "primary_table_host",
+    "primary_table_microsoft_endpoint",
+    "primary_table_microsoft_host",
+    "primary_web_endpoint",
+    "primary_web_host",
+    "primary_web_internet_endpoint",
+    "primary_web_internet_host",
+    "primary_web_microsoft_endpoint",
+    "primary_web_microsoft_host",
+    "public_network_access",
+    "queue_encryption_key_type",
+    "resource_group_name",
+    "secondary_access_key",
+    "secondary_blob_connection_string",
+    "secondary_blob_endpoint",
+    "secondary_blob_host",
+    "secondary_blob_internet_endpoint",
+    "secondary_blob_internet_host",
+    "secondary_blob_microsoft_endpoint",
+    "secondary_blob_microsoft_host",
+    "secondary_connection_string",
+    "secondary_dfs_endpoint",
+    "secondary_dfs_host",
+    "secondary_dfs_internet_endpoint",
+    "secondary_dfs_internet_host",
+    "secondary_dfs_microsoft_endpoint",
+    "secondary_dfs_microsoft_host",
+    "secondary_file_endpoint",
+    "secondary_file_host",
+    "secondary_file_internet_endpoint",
+    "secondary_file_internet_host",
+    "secondary_file_microsoft_endpoint",
+    "secondary_file_microsoft_host",
+    "secondary_location",
+    "secondary_queue_endpoint",
+    "secondary_queue_host",
+    "secondary_queue_microsoft_endpoint",
+    "secondary_queue_microsoft_host",
+    "secondary_table_endpoint",
+    "secondary_table_host",
+    "secondary_table_microsoft_endpoint",
+    "secondary_table_microsoft_host",
+    "secondary_web_endpoint",
+    "secondary_web_host",
+    "secondary_web_internet_endpoint",
+    "secondary_web_internet_host",
+    "secondary_web_microsoft_endpoint",
+    "secondary_web_microsoft_host",
+    "smb_oauth_enabled",
+    "table_encryption_key_type",
+    "tags",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_storage_account_blob_container_sas": {
+   "": [
+    "cache_control",
+    "connection_string",
+    "container_name",
+    "content_disposition",
+    "content_encoding",
+    "content_language",
+    "content_type",
+    "expiry",
+    "https_only",
+    "id",
+    "ip_address",
+    "permissions",
+    "sas",
+    "start",
+    "timeouts"
+   ],
+   "permissions": [
+    "add",
+    "create",
+    "delete",
+    "delete_version",
+    "execute",
+    "find",
+    "list",
+    "move",
+    "ownership",
+    "permissions",
+    "read",
+    "set_immutability_policy",
+    "tags",
+    "write"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_storage_account_sas": {
+   "": [
+    "connection_string",
+    "expiry",
+    "https_only",
+    "id",
+    "ip_addresses",
+    "permissions",
+    "resource_types",
+    "sas",
+    "services",
+    "signed_version",
+    "start",
+    "timeouts"
+   ],
+   "permissions": [
+    "add",
+    "create",
+    "delete",
+    "filter",
+    "list",
+    "process",
+    "read",
+    "tag",
+    "update",
+    "write"
+   ],
+   "resource_types": [
+    "container",
+    "object",
+    "service"
+   ],
+   "services": [
+    "blob",
+    "file",
+    "queue",
+    "table"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_storage_account_static_website": {
+   "": [
+    "error_404_document",
+    "id",
+    "index_document",
+    "storage_account_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_storage_blob": {
+   "": [
+    "access_tier",
+    "cache_control",
+    "content_md5",
+    "content_type",
+    "encryption_scope",
+    "id",
+    "metadata",
+    "name",
+    "source_uri",
+    "storage_container_id",
+    "timeouts",
+    "type",
+    "url"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_storage_container": {
+   "": [
+    "container_access_type",
+    "default_encryption_scope",
+    "encryption_scope_override_enabled",
+    "has_immutability_policy",
+    "has_legal_hold",
+    "id",
+    "metadata",
+    "name",
+    "storage_account_id",
+    "timeouts",
+    "url"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_storage_containers": {
+   "": [
+    "containers",
+    "id",
+    "name_prefix",
+    "storage_account_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_storage_encryption_scope": {
+   "": [
+    "id",
+    "key_vault_key_id",
+    "name",
+    "source",
+    "storage_account_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_storage_management_policy": {
+   "": [
+    "id",
+    "rule",
+    "storage_account_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_storage_queue": {
+   "": [
+    "id",
+    "metadata",
+    "name",
+    "storage_account_id",
+    "timeouts",
+    "url"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_storage_share": {
+   "": [
+    "acl",
+    "id",
+    "metadata",
+    "name",
+    "quota",
+    "rbac_scope_id",
+    "storage_account_id",
+    "timeouts"
+   ],
+   "acl": [
+    "access_policy",
+    "id"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_storage_sync": {
+   "": [
+    "id",
+    "incoming_traffic_policy",
+    "location",
+    "name",
+    "resource_group_name",
+    "tags",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_storage_sync_group": {
+   "": [
+    "id",
+    "name",
+    "storage_sync_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_storage_table": {
+   "": [
+    "acl",
+    "id",
+    "name",
+    "resource_manager_id",
+    "storage_account_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_storage_table_entities": {
+   "": [
+    "filter",
+    "id",
+    "items",
+    "select",
+    "storage_table_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_storage_table_entity": {
+   "": [
+    "entity",
+    "id",
+    "partition_key",
+    "row_key",
+    "storage_table_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_stream_analytics_job": {
+   "": [
+    "compatibility_level",
+    "data_locale",
+    "events_late_arrival_max_delay_in_seconds",
+    "events_out_of_order_max_delay_in_seconds",
+    "events_out_of_order_policy",
+    "id",
+    "identity",
+    "job_id",
+    "last_output_time",
+    "location",
+    "name",
+    "output_error_policy",
+    "resource_group_name",
+    "sku_name",
+    "start_mode",
+    "start_time",
+    "streaming_units",
+    "timeouts",
+    "transformation_query"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_subnet": {
+   "": [
+    "address_prefix",
+    "address_prefixes",
+    "default_outbound_access_enabled",
+    "id",
+    "name",
+    "network_security_group_id",
+    "private_endpoint_network_policies",
+    "private_link_service_network_policies_enabled",
+    "resource_group_name",
+    "route_table_id",
+    "service_endpoint",
+    "timeouts",
+    "virtual_network_name"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_subscription": {
+   "": [
+    "display_name",
+    "id",
+    "location_placement_id",
+    "quota_id",
+    "spending_limit",
+    "state",
+    "subscription_id",
+    "tags",
+    "tenant_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_subscription_template_deployment": {
+   "": [
+    "id",
+    "name",
+    "output_content",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_subscriptions": {
+   "": [
+    "display_name_contains",
+    "display_name_prefix",
+    "id",
+    "subscriptions",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_synapse_workspace": {
+   "": [
+    "connectivity_endpoints",
+    "id",
+    "identity",
+    "location",
+    "name",
+    "resource_group_name",
+    "tags",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_system_center_virtual_machine_manager_inventory_items": {
+   "": [
+    "id",
+    "inventory_items",
+    "inventory_type",
+    "system_center_virtual_machine_manager_server_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_template_spec_version": {
+   "": [
+    "id",
+    "name",
+    "resource_group_name",
+    "tags",
+    "template_body",
+    "timeouts",
+    "version"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_tenant_template_deployment": {
+   "": [
+    "id",
+    "name",
+    "output_content",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_traffic_manager_geographical_location": {
+   "": [
+    "id",
+    "name",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_traffic_manager_profile": {
+   "": [
+    "dns_config",
+    "fqdn",
+    "id",
+    "maximum_return",
+    "monitor_config",
+    "name",
+    "profile_status",
+    "resource_group_name",
+    "tags",
+    "timeouts",
+    "traffic_routing_method",
+    "traffic_view_enabled"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_trusted_signing_account": {
+   "": [
+    "account_uri",
+    "id",
+    "location",
+    "name",
+    "resource_group_name",
+    "sku_name",
+    "tags",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_user_assigned_identity": {
+   "": [
+    "client_id",
+    "id",
+    "isolation_scope",
+    "location",
+    "name",
+    "principal_id",
+    "resource_group_name",
+    "tags",
+    "tenant_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_virtual_desktop_application_group": {
+   "": [
+    "description",
+    "friendly_name",
+    "host_pool_id",
+    "id",
+    "location",
+    "name",
+    "resource_group_name",
+    "tags",
+    "timeouts",
+    "type",
+    "workspace_id"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_virtual_desktop_host_pool": {
+   "": [
+    "custom_rdp_properties",
+    "description",
+    "friendly_name",
+    "id",
+    "load_balancer_type",
+    "location",
+    "maximum_sessions_allowed",
+    "name",
+    "personal_desktop_assignment_type",
+    "preferred_app_group_type",
+    "resource_group_name",
+    "scheduled_agent_updates",
+    "start_vm_on_connect",
+    "tags",
+    "timeouts",
+    "type",
+    "validate_environment"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_virtual_desktop_workspace": {
+   "": [
+    "description",
+    "friendly_name",
+    "id",
+    "location",
+    "name",
+    "public_network_access_enabled",
+    "resource_group_name",
+    "tags",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_virtual_hub": {
+   "": [
+    "address_prefix",
+    "default_route_table_id",
+    "id",
+    "location",
+    "name",
+    "resource_group_name",
+    "tags",
+    "timeouts",
+    "virtual_router_asn",
+    "virtual_router_ips",
+    "virtual_wan_id"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_virtual_hub_connection": {
+   "": [
+    "id",
+    "internet_security_enabled",
+    "name",
+    "remote_virtual_network_id",
+    "resource_group_name",
+    "routing",
+    "timeouts",
+    "virtual_hub_id",
+    "virtual_hub_name"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_virtual_hub_route_table": {
+   "": [
+    "id",
+    "labels",
+    "name",
+    "resource_group_name",
+    "route",
+    "timeouts",
+    "virtual_hub_id",
+    "virtual_hub_name"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_virtual_machine": {
+   "": [
+    "id",
+    "identity",
+    "location",
+    "name",
+    "power_state",
+    "private_ip_address",
+    "private_ip_addresses",
+    "public_ip_address",
+    "public_ip_addresses",
+    "resource_group_name",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_virtual_machine_scale_set": {
+   "": [
+    "id",
+    "identity",
+    "instances",
+    "location",
+    "name",
+    "network_interface",
+    "resource_group_name",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_virtual_network": {
+   "": [
+    "address_space",
+    "advertised_gateway_prefixes",
+    "dns_servers",
+    "guid",
+    "id",
+    "location",
+    "name",
+    "resource_group_name",
+    "subnets",
+    "tags",
+    "timeouts",
+    "vnet_peerings",
+    "vnet_peerings_addresses"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_virtual_network_gateway": {
+   "": [
+    "active_active",
+    "bgp_enabled",
+    "bgp_settings",
+    "custom_route",
+    "default_local_network_gateway_id",
+    "generation",
+    "id",
+    "ip_configuration",
+    "location",
+    "name",
+    "private_ip_address_enabled",
+    "resource_group_name",
+    "sku",
+    "tags",
+    "timeouts",
+    "type",
+    "vpn_client_configuration",
+    "vpn_type"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_virtual_network_gateway_connection": {
+   "": [
+    "authorization_key",
+    "bgp_enabled",
+    "connection_protocol",
+    "dpd_timeout_seconds",
+    "egress_bytes_transferred",
+    "express_route_circuit_id",
+    "express_route_gateway_bypass",
+    "id",
+    "ingress_bytes_transferred",
+    "ipsec_policy",
+    "local_azure_ip_address_enabled",
+    "local_network_gateway_id",
+    "location",
+    "name",
+    "peer_virtual_network_gateway_id",
+    "private_link_fast_path_enabled",
+    "resource_group_name",
+    "resource_guid",
+    "routing_weight",
+    "shared_key",
+    "tags",
+    "timeouts",
+    "traffic_selector_policy",
+    "type",
+    "use_policy_based_traffic_selectors",
+    "virtual_network_gateway_id"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_virtual_network_peering": {
+   "": [
+    "allow_forwarded_traffic",
+    "allow_gateway_transit",
+    "allow_virtual_network_access",
+    "id",
+    "name",
+    "only_ipv6_peering_enabled",
+    "peer_complete_virtual_networks_enabled",
+    "remote_virtual_network_id",
+    "timeouts",
+    "use_remote_gateways",
+    "virtual_network_id"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_virtual_wan": {
+   "": [
+    "allow_branch_to_branch_traffic",
+    "disable_vpn_encryption",
+    "id",
+    "location",
+    "name",
+    "office365_local_breakout_category",
+    "resource_group_name",
+    "sku",
+    "tags",
+    "timeouts",
+    "virtual_hub_ids",
+    "vpn_site_ids"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_vmware_private_cloud": {
+   "": [
+    "circuit",
+    "hcx_cloud_manager_endpoint",
+    "id",
+    "internet_connection_enabled",
+    "location",
+    "management_cluster",
+    "management_subnet_cidr",
+    "name",
+    "network_subnet_cidr",
+    "nsxt_certificate_thumbprint",
+    "nsxt_manager_endpoint",
+    "provisioning_subnet_cidr",
+    "resource_group_name",
+    "sku_name",
+    "tags",
+    "timeouts",
+    "vcenter_certificate_thumbprint",
+    "vcsa_endpoint",
+    "vmotion_subnet_cidr"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_vpn_gateway": {
+   "": [
+    "bgp_settings",
+    "id",
+    "ip_configuration",
+    "location",
+    "name",
+    "resource_group_name",
+    "scale_unit",
+    "tags",
+    "timeouts",
+    "virtual_hub_id"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_vpn_server_configuration": {
+   "": [
+    "azure_active_directory_authentication",
+    "client_revoked_certificate",
+    "client_root_certificate",
+    "id",
+    "ipsec_policy",
+    "location",
+    "name",
+    "radius",
+    "resource_group_name",
+    "tags",
+    "timeouts",
+    "vpn_authentication_types",
+    "vpn_protocols"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_web_application_firewall_policy": {
+   "": [
+    "id",
+    "location",
+    "name",
+    "resource_group_name",
+    "tags",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_web_pubsub": {
+   "": [
+    "aad_auth_enabled",
+    "capacity",
+    "external_ip",
+    "hostname",
+    "id",
+    "identity",
+    "live_trace",
+    "local_auth_enabled",
+    "location",
+    "name",
+    "primary_access_key",
+    "primary_connection_string",
+    "public_network_access_enabled",
+    "public_port",
+    "resource_group_name",
+    "secondary_access_key",
+    "secondary_connection_string",
+    "server_port",
+    "sku",
+    "tags",
+    "timeouts",
+    "tls_client_cert_enabled",
+    "version"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_web_pubsub_private_link_resource": {
+   "": [
+    "id",
+    "shared_private_link_resource_types",
+    "timeouts",
+    "web_pubsub_id"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_windows_function_app": {
+   "": [
+    "app_settings",
+    "auth_settings",
+    "auth_settings_v2",
+    "backup",
+    "builtin_logging_enabled",
+    "client_certificate_enabled",
+    "client_certificate_exclusion_paths",
+    "client_certificate_mode",
+    "connection_string",
+    "content_share_force_disabled",
+    "custom_domain_verification_id",
+    "daily_memory_time_quota",
+    "default_hostname",
+    "enabled",
+    "ftp_publish_basic_authentication_enabled",
+    "functions_extension_version",
+    "hosting_environment_id",
+    "https_only",
+    "id",
+    "identity",
+    "kind",
+    "location",
+    "name",
+    "outbound_ip_address_list",
+    "outbound_ip_addresses",
+    "possible_outbound_ip_address_list",
+    "possible_outbound_ip_addresses",
+    "public_network_access_enabled",
+    "resource_group_name",
+    "service_plan_id",
+    "site_config",
+    "site_credential",
+    "sticky_settings",
+    "storage_account_access_key",
+    "storage_account_name",
+    "storage_key_vault_secret_id",
+    "storage_uses_managed_identity",
+    "tags",
+    "timeouts",
+    "virtual_network_backup_restore_enabled",
+    "virtual_network_subnet_id",
+    "webdeploy_publish_basic_authentication_enabled"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azurerm_windows_web_app": {
+   "": [
+    "app_settings",
+    "auth_settings",
+    "auth_settings_v2",
+    "backup",
+    "client_affinity_enabled",
+    "client_certificate_enabled",
+    "client_certificate_exclusion_paths",
+    "client_certificate_mode",
+    "connection_string",
+    "custom_domain_verification_id",
+    "default_hostname",
+    "enabled",
+    "ftp_publish_basic_authentication_enabled",
+    "hosting_environment_id",
+    "https_only",
+    "id",
+    "identity",
+    "kind",
+    "location",
+    "logs",
+    "name",
+    "outbound_ip_address_list",
+    "outbound_ip_addresses",
+    "possible_outbound_ip_address_list",
+    "possible_outbound_ip_addresses",
+    "public_network_access_enabled",
+    "resource_group_name",
+    "service_plan_id",
+    "site_config",
+    "site_credential",
+    "sticky_settings",
+    "storage_account",
+    "tags",
+    "timeouts",
+    "virtual_network_backup_restore_enabled",
+    "virtual_network_subnet_id",
+    "webdeploy_publish_basic_authentication_enabled"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  }
+ }
+}

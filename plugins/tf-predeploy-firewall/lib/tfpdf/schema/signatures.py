@@ -11,9 +11,10 @@ import json
 from dataclasses import dataclass
 from functools import cache
 from importlib import resources
-from typing import Any
+from typing import Any, NamedTuple
 
 from ..providerversion import allows, parse_constraint
+from .arguments import Arguments, read
 
 #: Argument names by the dotted path of the block holding them; "" is the block itself.
 NamesByPath = dict[str, list[str]]
@@ -31,8 +32,10 @@ def _entries(directory: str, stem: str) -> dict[str, Any]:
             continue
         content = file.read_bytes()
         document = json.loads(gzip.decompress(content) if file.name.endswith(".gz") else content)
-        document["resources"] = {**merged.get("resources", {}), **document["resources"]}
-        merged = document
+        for title in ("resources", "arguments"):
+            if title in document:
+                document[title] = {**merged.get(title, {}), **document[title]}
+        merged |= document
     return merged
 
 
@@ -51,9 +54,97 @@ def provider_version(provider: str) -> str:
     return str(_provider(provider).get("provider_version", ""))
 
 
+@cache
+def azure_identifiers() -> dict[str, str]:
+    """What the `id` of each Azure resource type names: "microsoft.network/virtualnetworks"."""
+    found: dict[str, str] = _entries("identifiers", "azurerm")
+    return found
+
+
+def azure_identifier(identifier: str) -> str:
+    """`/subscriptions/x/resourceGroups/y/providers/Microsoft.Network/virtualNetworks/z` without the
+    names: "microsoft.network/virtualnetworks"."""
+    segments = identifier.lower().strip("/").split("/")
+    # A name follows each word, and the namespace of the provider is itself what follows a word.
+    words = [
+        segments[at + 1] if word == "providers" and at + 1 < len(segments) else word
+        for at, word in enumerate(segments)
+        if at % 2 == 0
+    ]
+    kept = [word for word in words if word not in ("subscriptions", "resourcegroups")]
+    return "/".join(kept) or words[-1]
+
+
+class DocumentedNeed(NamedTuple):
+    #: "needed", "only", "refused" or "apart": see `tools/update_documented_needs.py`.
+    kind: str
+    #: The blocks the argument is in.
+    blocks: list[str]
+    argument: str
+    others: list[str]
+    #: The values of the other argument, or none when setting it is enough.
+    values: list[str]
+    #: What the other argument is worth when it is not set, when the documentation says it.
+    default: str = ""
+
+
+@cache
+def _documented_values() -> dict[str, dict[str, list[str]]]:
+    found: dict[str, dict[str, list[str]]] = _entries("documented_values", "documented_values")[
+        "resources"
+    ]
+    return found
+
+
+def documented_values(type_: str) -> dict[str, list[str]]:
+    """The values the documentation of a resource type lists, by the name of the argument."""
+    return _documented_values().get(type_, {})
+
+
+def documented_ranges(type_: str) -> dict[str, list[int]]:
+    """The lowest and highest number the documentation gives, by path: `rule.priority`."""
+    found: dict[str, dict[str, list[int]]] = _entries("documented_needs", "documented_needs")[
+        "ranges"
+    ]
+    return found.get(type_, {})
+
+
+@cache
+def _documented_needs() -> dict[str, list[DocumentedNeed]]:
+    listed = _entries("documented_needs", "documented_needs")["resources"]
+    return {type_: [DocumentedNeed(*need) for need in needs] for type_, needs in listed.items()}
+
+
+def documented_needs(type_: str) -> list[DocumentedNeed]:
+    """What the documentation of a resource type says an argument needs, or is only for."""
+    return _documented_needs().get(type_, [])
+
+
 def provider_block(provider: str) -> NamesByPath:
     found: NamesByPath = _provider(provider).get("provider_block", {})
     return found
+
+
+def resource_types(provider: str) -> frozenset[str]:
+    """The name of every resource type of a provider, or nothing for one that is not listed."""
+    return _resource_types(provider)
+
+
+@cache
+def _resource_types(provider: str) -> frozenset[str]:
+    return frozenset(_provider(provider).get("resource_types", []))
+
+
+@cache
+def data_source_arguments(provider: str, data_type: str) -> Arguments | None:
+    raw = _provider(provider).get("arguments", {}).get(data_type)
+    return read(raw) if raw else None
+
+
+@cache
+def provider_arguments(provider: str) -> Arguments | None:
+    raw = _provider(provider).get("provider_arguments")
+    return read(raw) if raw else None
 
 
 @dataclass(frozen=True, slots=True)

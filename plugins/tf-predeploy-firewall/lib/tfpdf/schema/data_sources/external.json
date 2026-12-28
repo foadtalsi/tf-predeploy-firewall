@@ -1,0 +1,46 @@
+{
+ "arguments": {
+  "external": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "program"
+     ],
+     "map(string)": [
+      "query",
+      "result"
+     ],
+     "string": [
+      "id",
+      "working_dir"
+     ]
+    },
+    "required": [
+     "program"
+    ]
+   }
+  }
+ },
+ "provider": "external",
+ "provider_arguments": {
+  "": {
+   "kinds": {}
+  }
+ },
+ "provider_block": {
+  "": []
+ },
+ "provider_version": "2.4.2",
+ "resource_types": [],
+ "resources": {
+  "external": {
+   "": [
+    "id",
+    "program",
+    "query",
+    "result",
+    "working_dir"
+   ]
+  }
+ }
+}

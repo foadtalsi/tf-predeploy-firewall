@@ -1,0 +1,1925 @@
+{
+ "arguments": {
+  "azuread_access_package": {
+   "": {
+    "excluded": {
+     "catalog_id": [
+      "object_id"
+     ],
+     "display_name": [
+      "object_id"
+     ]
+    },
+    "formats": {
+     "catalog_id": "uuid",
+     "object_id": "uuid"
+    },
+    "kinds": {
+     "bool": [
+      "hidden"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "catalog_id",
+      "description",
+      "display_name",
+      "id",
+      "object_id"
+     ]
+    },
+    "needs": {
+     "catalog_id": [
+      "display_name"
+     ],
+     "display_name": [
+      "catalog_id"
+     ]
+    },
+    "one_of": [
+     [
+      "catalog_id",
+      "display_name",
+      "object_id"
+     ]
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_access_package_catalog": {
+   "": {
+    "excluded": {
+     "display_name": [
+      "object_id"
+     ]
+    },
+    "formats": {
+     "object_id": "uuid"
+    },
+    "kinds": {
+     "bool": [
+      "externally_visible",
+      "published"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "description",
+      "display_name",
+      "id",
+      "object_id"
+     ]
+    },
+    "one_of": [
+     [
+      "display_name",
+      "object_id"
+     ]
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_access_package_catalog_role": {
+   "": {
+    "excluded": {
+     "display_name": [
+      "object_id"
+     ]
+    },
+    "formats": {
+     "object_id": "uuid"
+    },
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "description",
+      "display_name",
+      "id",
+      "object_id",
+      "template_id"
+     ]
+    },
+    "one_of": [
+     [
+      "display_name",
+      "object_id"
+     ]
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_administrative_unit": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "members"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "description",
+      "display_name",
+      "id",
+      "object_id",
+      "visibility"
+     ]
+    }
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "create",
+      "delete",
+      "read",
+      "update"
+     ]
+    }
+   }
+  },
+  "azuread_application": {
+   "": {
+    "excluded": {
+     "client_id": [
+      "display_name",
+      "identifier_uri",
+      "object_id"
+     ],
+     "display_name": [
+      "identifier_uri",
+      "object_id"
+     ],
+     "identifier_uri": [
+      "object_id"
+     ]
+    },
+    "formats": {
+     "client_id": "uuid",
+     "object_id": "uuid"
+    },
+    "kinds": {
+     "bool": [
+      "device_only_auth_enabled",
+      "fallback_public_client_enabled",
+      "oauth2_post_response_required"
+     ],
+     "list(object)": [
+      "api",
+      "app_roles",
+      "feature_tags",
+      "optional_claims",
+      "public_client",
+      "required_resource_access",
+      "single_page_application",
+      "web"
+     ],
+     "list(string)": [
+      "group_membership_claims",
+      "identifier_uris",
+      "owners"
+     ],
+     "map(string)": [
+      "app_role_ids",
+      "oauth2_permission_scope_ids"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set(string)": [
+      "tags"
+     ],
+     "string": [
+      "client_id",
+      "description",
+      "disabled_by_microsoft",
+      "display_name",
+      "id",
+      "identifier_uri",
+      "logo_url",
+      "marketing_url",
+      "notes",
+      "object_id",
+      "privacy_statement_url",
+      "publisher_domain",
+      "service_management_reference",
+      "sign_in_audience",
+      "support_url",
+      "terms_of_service_url"
+     ]
+    },
+    "one_of": [
+     [
+      "client_id",
+      "display_name",
+      "identifier_uri",
+      "object_id"
+     ]
+    ]
+   },
+   "api": {
+    "kinds": {
+     "bool": [
+      "mapped_claims_enabled"
+     ],
+     "list(object)": [
+      "oauth2_permission_scopes"
+     ],
+     "list(string)": [
+      "known_client_applications"
+     ],
+     "number": [
+      "requested_access_token_version"
+     ]
+    },
+    "object_type": true
+   },
+   "api.oauth2_permission_scopes": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "string": [
+      "admin_consent_description",
+      "admin_consent_display_name",
+      "id",
+      "type",
+      "user_consent_description",
+      "user_consent_display_name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "app_roles": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "list(string)": [
+      "allowed_member_types"
+     ],
+     "string": [
+      "description",
+      "display_name",
+      "id",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "feature_tags": {
+    "kinds": {
+     "bool": [
+      "custom_single_sign_on",
+      "enterprise",
+      "gallery",
+      "hide"
+     ]
+    },
+    "object_type": true
+   },
+   "optional_claims": {
+    "kinds": {
+     "list(object)": [
+      "access_token",
+      "id_token",
+      "saml2_token"
+     ]
+    },
+    "object_type": true
+   },
+   "optional_claims.access_token": {
+    "kinds": {
+     "bool": [
+      "essential"
+     ],
+     "list(string)": [
+      "additional_properties"
+     ],
+     "string": [
+      "name",
+      "source"
+     ]
+    },
+    "object_type": true
+   },
+   "optional_claims.id_token": {
+    "kinds": {
+     "bool": [
+      "essential"
+     ],
+     "list(string)": [
+      "additional_properties"
+     ],
+     "string": [
+      "name",
+      "source"
+     ]
+    },
+    "object_type": true
+   },
+   "optional_claims.saml2_token": {
+    "kinds": {
+     "bool": [
+      "essential"
+     ],
+     "list(string)": [
+      "additional_properties"
+     ],
+     "string": [
+      "name",
+      "source"
+     ]
+    },
+    "object_type": true
+   },
+   "public_client": {
+    "kinds": {
+     "list(string)": [
+      "redirect_uris"
+     ]
+    },
+    "object_type": true
+   },
+   "required_resource_access": {
+    "kinds": {
+     "list(object)": [
+      "resource_access"
+     ],
+     "string": [
+      "resource_app_id"
+     ]
+    },
+    "object_type": true
+   },
+   "required_resource_access.resource_access": {
+    "kinds": {
+     "string": [
+      "id",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "single_page_application": {
+    "kinds": {
+     "list(string)": [
+      "redirect_uris"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   },
+   "web": {
+    "kinds": {
+     "list(object)": [
+      "implicit_grant"
+     ],
+     "list(string)": [
+      "redirect_uris"
+     ],
+     "string": [
+      "homepage_url",
+      "logout_url"
+     ]
+    },
+    "object_type": true
+   },
+   "web.implicit_grant": {
+    "kinds": {
+     "bool": [
+      "access_token_issuance_enabled",
+      "id_token_issuance_enabled"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "azuread_application_published_app_ids": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "result"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id"
+     ]
+    }
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_application_template": {
+   "": {
+    "excluded": {
+     "display_name": [
+      "template_id"
+     ]
+    },
+    "formats": {
+     "template_id": "uuid"
+    },
+    "kinds": {
+     "list(string)": [
+      "categories",
+      "supported_provisioning_types",
+      "supported_single_sign_on_modes"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "display_name",
+      "homepage_url",
+      "id",
+      "logo_url",
+      "publisher",
+      "template_id"
+     ]
+    },
+    "one_of": [
+     [
+      "display_name",
+      "template_id"
+     ]
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_authentication_strength_policy": {
+   "": {
+    "excluded": {
+     "display_name": [
+      "object_id"
+     ]
+    },
+    "formats": {
+     "object_id": "uuid"
+    },
+    "kinds": {
+     "list(object)": [
+      "combination_configurations"
+     ],
+     "list(string)": [
+      "allowed_combinations"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "description",
+      "display_name",
+      "id",
+      "object_id"
+     ]
+    },
+    "one_of": [
+     [
+      "display_name",
+      "object_id"
+     ]
+    ]
+   },
+   "combination_configurations": {
+    "kinds": {
+     "list(string)": [
+      "allowed_aaguids",
+      "allowed_issuer_skis",
+      "allowed_policy_oids",
+      "applies_to_combinations"
+     ],
+     "string": [
+      "object_id",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_client_config": {
+   "": {
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "client_id",
+      "id",
+      "object_id",
+      "tenant_id"
+     ]
+    }
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_directory_object": {
+   "": {
+    "formats": {
+     "object_id": "uuid"
+    },
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id",
+      "object_id",
+      "type"
+     ]
+    },
+    "required": [
+     "object_id"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_directory_role_templates": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "role_templates"
+     ],
+     "list(string)": [
+      "object_ids"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id"
+     ]
+    }
+   },
+   "role_templates": {
+    "kinds": {
+     "string": [
+      "description",
+      "display_name",
+      "object_id"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_directory_roles": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "roles"
+     ],
+     "list(string)": [
+      "object_ids",
+      "template_ids"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id"
+     ]
+    }
+   },
+   "roles": {
+    "kinds": {
+     "string": [
+      "description",
+      "display_name",
+      "object_id",
+      "template_id"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_domains": {
+   "": {
+    "excluded": {
+     "include_unverified": [
+      "only_default"
+     ],
+     "only_default": [
+      "only_initial",
+      "only_root"
+     ]
+    },
+    "kinds": {
+     "bool": [
+      "admin_managed",
+      "include_unverified",
+      "only_default",
+      "only_initial",
+      "only_root"
+     ],
+     "list(object)": [
+      "domains"
+     ],
+     "list(string)": [
+      "supports_services"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id"
+     ]
+    }
+   },
+   "domains": {
+    "kinds": {
+     "bool": [
+      "admin_managed",
+      "default",
+      "initial",
+      "root",
+      "verified"
+     ],
+     "list(string)": [
+      "supported_services"
+     ],
+     "string": [
+      "authentication_type",
+      "domain_name"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_group": {
+   "": {
+    "excluded": {
+     "display_name": [
+      "mail_nickname",
+      "object_id"
+     ],
+     "mail_nickname": [
+      "object_id"
+     ]
+    },
+    "formats": {
+     "object_id": "uuid"
+    },
+    "kinds": {
+     "bool": [
+      "assignable_to_role",
+      "auto_subscribe_new_members",
+      "external_senders_allowed",
+      "hide_from_address_lists",
+      "hide_from_outlook_clients",
+      "include_transitive_members",
+      "mail_enabled",
+      "onpremises_sync_enabled",
+      "security_enabled",
+      "writeback_enabled"
+     ],
+     "list(object)": [
+      "dynamic_membership"
+     ],
+     "list(string)": [
+      "behaviors",
+      "members",
+      "owners",
+      "provisioning_options",
+      "proxy_addresses",
+      "types"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "description",
+      "display_name",
+      "id",
+      "mail",
+      "mail_nickname",
+      "object_id",
+      "onpremises_domain_name",
+      "onpremises_group_type",
+      "onpremises_netbios_name",
+      "onpremises_sam_account_name",
+      "onpremises_security_identifier",
+      "preferred_language",
+      "theme",
+      "visibility"
+     ]
+    },
+    "one_of": [
+     [
+      "display_name",
+      "mail_nickname",
+      "object_id"
+     ]
+    ]
+   },
+   "dynamic_membership": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "string": [
+      "rule"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_group_role_management_policy": {
+   "": {
+    "formats": {
+     "group_id": "uuid"
+    },
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "description",
+      "display_name",
+      "group_id",
+      "id",
+      "role_id"
+     ]
+    },
+    "required": [
+     "group_id",
+     "role_id"
+    ],
+    "values": {
+     "role_id": [
+      "member",
+      "owner"
+     ]
+    }
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_groups": {
+   "": {
+    "excluded": {
+     "display_name_prefix": [
+      "display_names",
+      "object_ids",
+      "return_all"
+     ],
+     "display_names": [
+      "object_ids",
+      "return_all"
+     ],
+     "ignore_missing": [
+      "return_all"
+     ],
+     "mail_enabled": [
+      "object_ids"
+     ],
+     "object_ids": [
+      "return_all",
+      "security_enabled"
+     ]
+    },
+    "formats": {
+     "object_ids": "uuid"
+    },
+    "kinds": {
+     "bool": [
+      "ignore_missing",
+      "mail_enabled",
+      "return_all",
+      "security_enabled"
+     ],
+     "list(object)": [
+      "groups"
+     ],
+     "list(string)": [
+      "display_names",
+      "object_ids"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "display_name_prefix",
+      "id"
+     ]
+    },
+    "one_of": [
+     [
+      "display_name_prefix",
+      "display_names",
+      "object_ids",
+      "return_all"
+     ]
+    ]
+   },
+   "groups": {
+    "kinds": {
+     "bool": [
+      "mail_enabled",
+      "security_enabled"
+     ],
+     "string": [
+      "display_name",
+      "object_id"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_named_location": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "country",
+      "ip"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "display_name",
+      "id",
+      "object_id"
+     ]
+    },
+    "required": [
+     "display_name"
+    ]
+   },
+   "country": {
+    "kinds": {
+     "bool": [
+      "include_unknown_countries_and_regions"
+     ],
+     "list(string)": [
+      "countries_and_regions"
+     ],
+     "string": [
+      "country_lookup_method"
+     ]
+    },
+    "object_type": true
+   },
+   "ip": {
+    "kinds": {
+     "bool": [
+      "trusted"
+     ],
+     "list(string)": [
+      "ip_ranges"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_service_principal": {
+   "": {
+    "excluded": {
+     "client_id": [
+      "display_name",
+      "object_id"
+     ],
+     "display_name": [
+      "object_id"
+     ]
+    },
+    "formats": {
+     "client_id": "uuid",
+     "object_id": "uuid"
+    },
+    "kinds": {
+     "bool": [
+      "account_enabled",
+      "app_role_assignment_required"
+     ],
+     "list(object)": [
+      "app_roles",
+      "feature_tags",
+      "features",
+      "oauth2_permission_scopes",
+      "saml_single_sign_on"
+     ],
+     "list(string)": [
+      "alternative_names",
+      "notification_email_addresses",
+      "redirect_uris",
+      "service_principal_names",
+      "tags"
+     ],
+     "map(string)": [
+      "app_role_ids",
+      "oauth2_permission_scope_ids"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "application_tenant_id",
+      "client_id",
+      "description",
+      "display_name",
+      "homepage_url",
+      "id",
+      "login_url",
+      "logout_url",
+      "notes",
+      "object_id",
+      "preferred_single_sign_on_mode",
+      "saml_metadata_url",
+      "sign_in_audience",
+      "type"
+     ]
+    },
+    "one_of": [
+     [
+      "client_id",
+      "display_name",
+      "object_id"
+     ]
+    ]
+   },
+   "app_roles": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "list(string)": [
+      "allowed_member_types"
+     ],
+     "string": [
+      "description",
+      "display_name",
+      "id",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "feature_tags": {
+    "kinds": {
+     "bool": [
+      "custom_single_sign_on",
+      "enterprise",
+      "gallery",
+      "hide"
+     ]
+    },
+    "object_type": true
+   },
+   "features": {
+    "kinds": {
+     "bool": [
+      "custom_single_sign_on_app",
+      "enterprise_application",
+      "gallery_application",
+      "visible_to_users"
+     ]
+    },
+    "object_type": true
+   },
+   "oauth2_permission_scopes": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "string": [
+      "admin_consent_description",
+      "admin_consent_display_name",
+      "id",
+      "type",
+      "user_consent_description",
+      "user_consent_display_name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "saml_single_sign_on": {
+    "kinds": {
+     "string": [
+      "relay_state"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_service_principals": {
+   "": {
+    "excluded": {
+     "client_ids": [
+      "display_names",
+      "object_ids",
+      "return_all"
+     ],
+     "display_names": [
+      "object_ids",
+      "return_all"
+     ],
+     "ignore_missing": [
+      "return_all"
+     ],
+     "object_ids": [
+      "return_all"
+     ]
+    },
+    "formats": {
+     "client_ids": "uuid",
+     "object_ids": "uuid"
+    },
+    "kinds": {
+     "bool": [
+      "ignore_missing",
+      "return_all"
+     ],
+     "list(object)": [
+      "service_principals"
+     ],
+     "list(string)": [
+      "client_ids",
+      "display_names",
+      "object_ids"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id"
+     ]
+    },
+    "one_of": [
+     [
+      "client_ids",
+      "display_names",
+      "object_ids",
+      "return_all"
+     ]
+    ]
+   },
+   "service_principals": {
+    "kinds": {
+     "bool": [
+      "account_enabled",
+      "app_role_assignment_required"
+     ],
+     "list(string)": [
+      "service_principal_names",
+      "tags"
+     ],
+     "string": [
+      "application_tenant_id",
+      "client_id",
+      "display_name",
+      "object_id",
+      "preferred_single_sign_on_mode",
+      "saml_metadata_url",
+      "sign_in_audience",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_user": {
+   "": {
+    "excluded": {
+     "employee_id": [
+      "mail",
+      "mail_nickname",
+      "object_id",
+      "user_principal_name"
+     ],
+     "mail": [
+      "mail_nickname",
+      "object_id",
+      "user_principal_name"
+     ],
+     "mail_nickname": [
+      "object_id",
+      "user_principal_name"
+     ],
+     "object_id": [
+      "user_principal_name"
+     ]
+    },
+    "formats": {
+     "object_id": "uuid"
+    },
+    "kinds": {
+     "bool": [
+      "account_enabled",
+      "onpremises_sync_enabled",
+      "show_in_address_list"
+     ],
+     "list(string)": [
+      "business_phones",
+      "im_addresses",
+      "other_mails",
+      "proxy_addresses"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "age_group",
+      "city",
+      "company_name",
+      "consent_provided_for_minor",
+      "cost_center",
+      "country",
+      "creation_type",
+      "department",
+      "display_name",
+      "division",
+      "employee_hire_date",
+      "employee_id",
+      "employee_type",
+      "external_user_state",
+      "fax_number",
+      "given_name",
+      "id",
+      "job_title",
+      "mail",
+      "mail_nickname",
+      "manager_id",
+      "mobile_phone",
+      "object_id",
+      "office_location",
+      "onpremises_distinguished_name",
+      "onpremises_domain_name",
+      "onpremises_immutable_id",
+      "onpremises_sam_account_name",
+      "onpremises_security_identifier",
+      "onpremises_user_principal_name",
+      "postal_code",
+      "preferred_language",
+      "state",
+      "street_address",
+      "surname",
+      "usage_location",
+      "user_principal_name",
+      "user_type"
+     ]
+    },
+    "one_of": [
+     [
+      "employee_id",
+      "mail",
+      "mail_nickname",
+      "object_id",
+      "user_principal_name"
+     ]
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "azuread_users": {
+   "": {
+    "excluded": {
+     "employee_ids": [
+      "mail_nicknames",
+      "mails",
+      "object_ids",
+      "return_all",
+      "user_principal_names"
+     ],
+     "ignore_missing": [
+      "return_all"
+     ],
+     "mail_nicknames": [
+      "mails",
+      "object_ids",
+      "return_all",
+      "user_principal_names"
+     ],
+     "mails": [
+      "object_ids",
+      "return_all",
+      "user_principal_names"
+     ],
+     "object_ids": [
+      "return_all",
+      "user_principal_names"
+     ],
+     "return_all": [
+      "user_principal_names"
+     ]
+    },
+    "formats": {
+     "object_ids": "uuid"
+    },
+    "kinds": {
+     "bool": [
+      "ignore_missing",
+      "return_all"
+     ],
+     "list(object)": [
+      "users"
+     ],
+     "list(string)": [
+      "employee_ids",
+      "mail_nicknames",
+      "mails",
+      "object_ids",
+      "user_principal_names"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "id"
+     ]
+    },
+    "one_of": [
+     [
+      "employee_ids",
+      "mail_nicknames",
+      "mails",
+      "object_ids",
+      "return_all",
+      "user_principal_names"
+     ]
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   },
+   "users": {
+    "kinds": {
+     "bool": [
+      "account_enabled"
+     ],
+     "string": [
+      "display_name",
+      "employee_id",
+      "mail",
+      "mail_nickname",
+      "object_id",
+      "onpremises_immutable_id",
+      "onpremises_sam_account_name",
+      "onpremises_user_principal_name",
+      "usage_location",
+      "user_principal_name"
+     ]
+    },
+    "object_type": true
+   }
+  }
+ },
+ "provider": "azuread",
+ "provider_arguments": {
+  "": {
+   "kinds": {
+    "bool": [
+     "disable_terraform_partner_id",
+     "use_aks_workload_identity",
+     "use_cli",
+     "use_msi",
+     "use_oidc"
+    ],
+    "string": [
+     "ado_pipeline_service_connection_id",
+     "client_certificate",
+     "client_certificate_password",
+     "client_certificate_path",
+     "client_id",
+     "client_id_file_path",
+     "client_secret",
+     "client_secret_file_path",
+     "environment",
+     "metadata_host",
+     "msi_endpoint",
+     "oidc_request_token",
+     "oidc_request_url",
+     "oidc_token",
+     "oidc_token_file_path",
+     "partner_id",
+     "tenant_id"
+    ]
+   }
+  }
+ },
+ "provider_block": {
+  "": [
+   "ado_pipeline_service_connection_id",
+   "client_certificate",
+   "client_certificate_password",
+   "client_certificate_path",
+   "client_id",
+   "client_id_file_path",
+   "client_secret",
+   "client_secret_file_path",
+   "disable_terraform_partner_id",
+   "environment",
+   "metadata_host",
+   "msi_endpoint",
+   "oidc_request_token",
+   "oidc_request_url",
+   "oidc_token",
+   "oidc_token_file_path",
+   "partner_id",
+   "tenant_id",
+   "use_aks_workload_identity",
+   "use_cli",
+   "use_msi",
+   "use_oidc"
+  ]
+ },
+ "provider_version": "3.10.0",
+ "resource_types": [
+  "azuread_access_package",
+  "azuread_access_package_assignment_policy",
+  "azuread_access_package_catalog",
+  "azuread_access_package_catalog_role_assignment",
+  "azuread_access_package_resource_catalog_association",
+  "azuread_access_package_resource_package_association",
+  "azuread_administrative_unit",
+  "azuread_administrative_unit_member",
+  "azuread_administrative_unit_role_member",
+  "azuread_app_role_assignment",
+  "azuread_application",
+  "azuread_application_api_access",
+  "azuread_application_app_role",
+  "azuread_application_certificate",
+  "azuread_application_fallback_public_client",
+  "azuread_application_federated_identity_credential",
+  "azuread_application_flexible_federated_identity_credential",
+  "azuread_application_from_template",
+  "azuread_application_identifier_uri",
+  "azuread_application_known_clients",
+  "azuread_application_optional_claims",
+  "azuread_application_owner",
+  "azuread_application_password",
+  "azuread_application_permission_scope",
+  "azuread_application_pre_authorized",
+  "azuread_application_redirect_uris",
+  "azuread_application_registration",
+  "azuread_authentication_strength_policy",
+  "azuread_authentication_strength_policy_fido2_combination_configuration",
+  "azuread_authentication_strength_policy_x509_combination_configuration",
+  "azuread_claims_mapping_policy",
+  "azuread_conditional_access_policy",
+  "azuread_custom_directory_role",
+  "azuread_directory_role",
+  "azuread_directory_role_assignment",
+  "azuread_directory_role_eligibility_schedule_request",
+  "azuread_directory_role_member",
+  "azuread_group",
+  "azuread_group_license",
+  "azuread_group_member",
+  "azuread_group_role_management_policy",
+  "azuread_group_without_members",
+  "azuread_invitation",
+  "azuread_named_location",
+  "azuread_privileged_access_group_assignment_schedule",
+  "azuread_privileged_access_group_eligibility_schedule",
+  "azuread_service_principal",
+  "azuread_service_principal_certificate",
+  "azuread_service_principal_claims_mapping_policy_assignment",
+  "azuread_service_principal_delegated_permission_grant",
+  "azuread_service_principal_password",
+  "azuread_service_principal_token_signing_certificate",
+  "azuread_synchronization_job",
+  "azuread_synchronization_job_provision_on_demand",
+  "azuread_synchronization_secret",
+  "azuread_user",
+  "azuread_user_flow_attribute",
+  "azuread_user_license"
+ ],
+ "resources": {
+  "azuread_access_package": {
+   "": [
+    "catalog_id",
+    "description",
+    "display_name",
+    "hidden",
+    "id",
+    "object_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_access_package_catalog": {
+   "": [
+    "description",
+    "display_name",
+    "externally_visible",
+    "id",
+    "object_id",
+    "published",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_access_package_catalog_role": {
+   "": [
+    "description",
+    "display_name",
+    "id",
+    "object_id",
+    "template_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_administrative_unit": {
+   "": [
+    "description",
+    "display_name",
+    "id",
+    "members",
+    "object_id",
+    "timeouts",
+    "visibility"
+   ],
+   "timeouts": [
+    "create",
+    "delete",
+    "read",
+    "update"
+   ]
+  },
+  "azuread_application": {
+   "": [
+    "api",
+    "app_role_ids",
+    "app_roles",
+    "client_id",
+    "description",
+    "device_only_auth_enabled",
+    "disabled_by_microsoft",
+    "display_name",
+    "fallback_public_client_enabled",
+    "feature_tags",
+    "group_membership_claims",
+    "id",
+    "identifier_uri",
+    "identifier_uris",
+    "logo_url",
+    "marketing_url",
+    "notes",
+    "oauth2_permission_scope_ids",
+    "oauth2_post_response_required",
+    "object_id",
+    "optional_claims",
+    "owners",
+    "privacy_statement_url",
+    "public_client",
+    "publisher_domain",
+    "required_resource_access",
+    "service_management_reference",
+    "sign_in_audience",
+    "single_page_application",
+    "support_url",
+    "tags",
+    "terms_of_service_url",
+    "timeouts",
+    "web"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_application_published_app_ids": {
+   "": [
+    "id",
+    "result",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_application_template": {
+   "": [
+    "categories",
+    "display_name",
+    "homepage_url",
+    "id",
+    "logo_url",
+    "publisher",
+    "supported_provisioning_types",
+    "supported_single_sign_on_modes",
+    "template_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_authentication_strength_policy": {
+   "": [
+    "allowed_combinations",
+    "combination_configurations",
+    "description",
+    "display_name",
+    "id",
+    "object_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_client_config": {
+   "": [
+    "client_id",
+    "id",
+    "object_id",
+    "tenant_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_directory_object": {
+   "": [
+    "id",
+    "object_id",
+    "timeouts",
+    "type"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_directory_role_templates": {
+   "": [
+    "id",
+    "object_ids",
+    "role_templates",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_directory_roles": {
+   "": [
+    "id",
+    "object_ids",
+    "roles",
+    "template_ids",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_domains": {
+   "": [
+    "admin_managed",
+    "domains",
+    "id",
+    "include_unverified",
+    "only_default",
+    "only_initial",
+    "only_root",
+    "supports_services",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_group": {
+   "": [
+    "assignable_to_role",
+    "auto_subscribe_new_members",
+    "behaviors",
+    "description",
+    "display_name",
+    "dynamic_membership",
+    "external_senders_allowed",
+    "hide_from_address_lists",
+    "hide_from_outlook_clients",
+    "id",
+    "include_transitive_members",
+    "mail",
+    "mail_enabled",
+    "mail_nickname",
+    "members",
+    "object_id",
+    "onpremises_domain_name",
+    "onpremises_group_type",
+    "onpremises_netbios_name",
+    "onpremises_sam_account_name",
+    "onpremises_security_identifier",
+    "onpremises_sync_enabled",
+    "owners",
+    "preferred_language",
+    "provisioning_options",
+    "proxy_addresses",
+    "security_enabled",
+    "theme",
+    "timeouts",
+    "types",
+    "visibility",
+    "writeback_enabled"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_group_role_management_policy": {
+   "": [
+    "description",
+    "display_name",
+    "group_id",
+    "id",
+    "role_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_groups": {
+   "": [
+    "display_name_prefix",
+    "display_names",
+    "groups",
+    "id",
+    "ignore_missing",
+    "mail_enabled",
+    "object_ids",
+    "return_all",
+    "security_enabled",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_named_location": {
+   "": [
+    "country",
+    "display_name",
+    "id",
+    "ip",
+    "object_id",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_service_principal": {
+   "": [
+    "account_enabled",
+    "alternative_names",
+    "app_role_assignment_required",
+    "app_role_ids",
+    "app_roles",
+    "application_tenant_id",
+    "client_id",
+    "description",
+    "display_name",
+    "feature_tags",
+    "features",
+    "homepage_url",
+    "id",
+    "login_url",
+    "logout_url",
+    "notes",
+    "notification_email_addresses",
+    "oauth2_permission_scope_ids",
+    "oauth2_permission_scopes",
+    "object_id",
+    "preferred_single_sign_on_mode",
+    "redirect_uris",
+    "saml_metadata_url",
+    "saml_single_sign_on",
+    "service_principal_names",
+    "sign_in_audience",
+    "tags",
+    "timeouts",
+    "type"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_service_principals": {
+   "": [
+    "client_ids",
+    "display_names",
+    "id",
+    "ignore_missing",
+    "object_ids",
+    "return_all",
+    "service_principals",
+    "timeouts"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_user": {
+   "": [
+    "account_enabled",
+    "age_group",
+    "business_phones",
+    "city",
+    "company_name",
+    "consent_provided_for_minor",
+    "cost_center",
+    "country",
+    "creation_type",
+    "department",
+    "display_name",
+    "division",
+    "employee_hire_date",
+    "employee_id",
+    "employee_type",
+    "external_user_state",
+    "fax_number",
+    "given_name",
+    "id",
+    "im_addresses",
+    "job_title",
+    "mail",
+    "mail_nickname",
+    "manager_id",
+    "mobile_phone",
+    "object_id",
+    "office_location",
+    "onpremises_distinguished_name",
+    "onpremises_domain_name",
+    "onpremises_immutable_id",
+    "onpremises_sam_account_name",
+    "onpremises_security_identifier",
+    "onpremises_sync_enabled",
+    "onpremises_user_principal_name",
+    "other_mails",
+    "postal_code",
+    "preferred_language",
+    "proxy_addresses",
+    "show_in_address_list",
+    "state",
+    "street_address",
+    "surname",
+    "timeouts",
+    "usage_location",
+    "user_principal_name",
+    "user_type"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "azuread_users": {
+   "": [
+    "employee_ids",
+    "id",
+    "ignore_missing",
+    "mail_nicknames",
+    "mails",
+    "object_ids",
+    "return_all",
+    "timeouts",
+    "user_principal_names",
+    "users"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  }
+ }
+}

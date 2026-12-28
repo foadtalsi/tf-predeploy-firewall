@@ -9,7 +9,7 @@ checked by running it.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterator
+from collections.abc import Collection, Iterator
 
 from .. import hcl
 from ..hcl import Expression
@@ -30,21 +30,16 @@ from ..hcl.ast import (
     TupleConsExpr,
 )
 from ..hcl.exprutil import expr_as_keyword
-from ..hcl.traversal import TraverseAttr
+from ..hcl.traversal import Traversal, TraverseAttr
 from ..report.finding import Category, Finding, Severity
 from ..schema import KnowledgeBase
 from .base import FileInput
-from .expression_validity import (
-    address_of,
-    attributes_within,
-    expressions_within,
-    locals_of,
-    refused_finding,
-)
+from .expression_validity import address_of, locals_of, refused_finding
 from .generated_files import generated_texts
 from .guards import children_of, references_with_a_fallback
 from .known_aws import closest_known
 from .validity import Declarations, called_module, parse_body, references, whole_module
+from .walk import attributes_within, expressions_within
 
 # --- instances ------------------------------------------------------------
 
@@ -58,6 +53,8 @@ _ARGUMENTS_THAT_ONLY_NAME = frozenset(
 
 class InstanceKeyMismatchRule:
     """`aws_eip.nat.id` when `aws_eip.nat` has a `count`, or `aws_eip.nat[0]` when it has none."""
+
+    reads_only_the_text = True
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         body = parse_body(file_input.path, file_input.head_source)
@@ -195,7 +192,8 @@ def _problem_with_key(
 
 
 class LifecycleNotLiteralRule:
-    """`prevent_destroy = var.protected`: Terraform reads it before any variable has a value."""
+    """`prevent_destroy = var.protected`: Terraform reads it before any variable has a value. And
+    `prevent_destroy = "yes"`, which is neither true nor false."""
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         body = parse_body(file_input.path, file_input.head_source)
@@ -207,7 +205,17 @@ class LifecycleNotLiteralRule:
             for lifecycle in block.body.blocks_of_type("lifecycle"):
                 for name in ("prevent_destroy", "create_before_destroy"):
                     attribute = lifecycle.body.attributes.get(name)
-                    if attribute is None or not attribute.expr.variables():
+                    if attribute is None:
+                        continue
+                    problem = (
+                        f"{name} on {address_of(block)} is taken from a variable or a local — "
+                        "Terraform reads it before they have a value, and refuses the "
+                        "configuration; write true or false"
+                        if attribute.expr.variables()
+                        else f"{name} on {address_of(block)} is neither true nor false — "
+                        "terraform validate refuses it"
+                    )
+                    if not attribute.expr.variables() and _is_true_or_false(attribute.expr):
                         continue
                     findings.append(
                         refused_finding(
@@ -215,12 +223,19 @@ class LifecycleNotLiteralRule:
                             attribute.src_range.start.line,
                             "lifecycle_not_literal",
                             address_of(block),
-                            f"{name} on {address_of(block)} is taken from a variable or a local — "
-                            "Terraform reads it before they have a value, and refuses the "
-                            "configuration; write true or false",
+                            problem,
                         )
                     )
         return findings
+
+
+def _is_true_or_false(expression: Expression) -> bool:
+    value, diagnostics = expression.value(None)
+    if diagnostics.has_errors() or value.is_unknown():
+        return True  # A function: Terraform calls it, and this parser does not.
+    if value.is_null() or value.type is hcl.NUMBER:
+        return False
+    return value.type is hcl.BOOL or hcl.to_string(value)[0] in ("true", "false", "1", "0")
 
 
 #: What each block cannot do without.
@@ -351,6 +366,8 @@ _REFERENCE_TEXT_RE = re.compile(
 class ReferenceInQuotesRule:
     """`role = "aws_iam_role.app.arn"`: the quotes turn a reference into plain text."""
 
+    reads_only_the_text = True
+
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         body = parse_body(file_input.path, file_input.head_source)
         declarations = whole_module(file_input)
@@ -444,34 +461,101 @@ _WORDS_OF_TERRAFORM = frozenset(
 class TextWithoutQuotesRule:
     """`metric_name = login-errors`: without quotes, Terraform looks for something of that name."""
 
+    reads_only_the_text = True
+
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         body = parse_body(file_input.path, file_input.head_source)
         if body is None:
             return []
-        # The name a "%{ for name in … }" gives is read inside a text, where nothing is judged.
+        # The name a "%{ for name in … }" gives looks like any other. The parser reads a directive
+        # as an unknown value, and nothing is judged in a text that has one.
         in_a_text = {
             traversal.range.start.byte
             for block in body.blocks
             for _, attribute in attributes_within(block)
             for node in expressions_within(attribute.expr)
-            if isinstance(node, TemplateExpr)
+            if isinstance(node, TemplateExpr) and _has_a_directive(node)
             for traversal in node.variables()
         }
+        declared = whole_module(file_input)
+        names = declared.names if declared is not None else frozenset()
+
+        def advice(name: str) -> str:
+            for address in (f"var.{name}", f"local.{name}"):
+                if address in names:
+                    return f"is not declared: write {address} — Terraform refuses it"
+            return (
+                "is written without quotes, so Terraform reads it as a reference and refuses it — "
+                f'write "{name}"'
+            )
+
         return [
             refused_finding(
                 file_input,
                 traversal.range.start.line,
                 "text_without_quotes",
                 owner,
-                f"{traversal.root_name} is written without quotes, so Terraform reads it as a "
-                f'reference and refuses it — write "{traversal.root_name}"',
+                f"{traversal.root_name} {advice(traversal.root_name)}",
             )
             for owner, traversal in references(body)
-            if len(traversal) == 1
-            and traversal.range.start.byte not in in_a_text
-            and not owner.startswith("var.")
-            and traversal.root_name not in _WORDS_OF_TERRAFORM
+            if traversal.range.start.byte not in in_a_text
+            and (
+                _misses_its_prefix(traversal, names)
+                if len(traversal) > 1
+                else traversal.root_name not in _WORDS_OF_TERRAFORM
+            )
         ]
+
+
+#: What the first name of a reference may be, besides a type of resource.
+_ROOTS = frozenset(
+    {
+        *("count", "data", "each", "ephemeral", "local", "module", "path", "provider"),
+        *("resource", "self", "terraform", "var"),
+    }
+)
+
+
+def _misses_its_prefix(traversal: Traversal, names: Collection[str]) -> bool:
+    """`network.id` where the module declares var.network, and no resource of type `network`."""
+    root = traversal.root_name
+    return (
+        root not in _ROOTS
+        and (f"var.{root}" in names or f"local.{root}" in names)
+        and not any(name.startswith(f"{root}.") for name in names)
+    )
+
+
+def _has_a_directive(template: TemplateExpr) -> bool:
+    """Whether a text holds a "%{ if … }" or a "%{ for … }"."""
+    return any(
+        isinstance(part, LiteralValueExpr) and part.value_.is_unknown() for part in template.parts
+    )
+
+
+class ProviderChosenByValueRule:
+    """`provider = each.value`: Terraform must know the provider before it evaluates anything."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        body = parse_body(file_input.path, file_input.head_source)
+        findings = []
+        for block in body.blocks if body is not None else []:
+            written = block.body.attributes.get("provider")
+            if block.type not in ("resource", "data") or written is None:
+                continue
+            roots = {traversal.root_name for traversal in written.expr.variables()}
+            if roots & {"each", "var", "local", "count", "module"}:
+                findings.append(
+                    refused_finding(
+                        file_input,
+                        written.src_range.start.line,
+                        "provider_chosen_by_value",
+                        address_of(block),
+                        "provider takes the name of a provider configuration, such as aws.west, "
+                        "and cannot be computed — terraform validate refuses it",
+                    )
+                )
+        return findings
 
 
 def _whole_beside_attributes(
@@ -501,6 +585,8 @@ _PROVIDERS_OF_PLAIN_VALUES = ("aws_", "azurerm_", "google_")
 
 class WholeResourceAsValueRule:
     """`role = aws_iam_role.app`: the argument takes the name of the role, not the role."""
+
+    reads_only_the_text = True
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         body = parse_body(file_input.path, file_input.head_source)
@@ -578,6 +664,8 @@ class UnknownObjectKeyRule:
     """`local.settings.regoin` or `each.value.size` when the object written in the module does not
     have that key."""
 
+    reads_only_the_text = True
+
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         body = parse_body(file_input.path, file_input.head_source)
         if body is None or whole_module(file_input) is None:
@@ -594,12 +682,8 @@ class UnknownObjectKeyRule:
                 if name in _ARGUMENTS_THAT_ONLY_NAME:
                     continue
                 for node in _always_evaluated(attribute.expr):
-                    names = [node.traversal.root_name]
-                    for step in node.traversal[1:]:
-                        if not isinstance(step, TraverseAttr):
-                            break
-                        names.append(step.name)
-                    if names[0] == "local" and len(names) > 2 and names[1] in locals_by_name:
+                    names = _names_read(node)
+                    if names[:1] == ["local"] and len(names) > 2 and names[1] in locals_by_name:
                         problem = _missing_key(
                             locals_by_name[names[1]], names[2:], f"local.{names[1]}", locals_by_name
                         )
@@ -625,11 +709,32 @@ class UnknownObjectKeyRule:
         return findings
 
 
-def _always_evaluated(expression: Expression) -> Iterator[ScopeTraversalExpr]:
+def _names_read(node: Expression) -> list[str]:
+    """["local", "sizes", "prod"] for `local.sizes.prod` and for `local.sizes["prod"]`, up to
+    the first step that is not a name."""
+    if isinstance(node, IndexExpr):
+        key = _literal_text(node.key)
+        return [*_names_read(node.collection), *([key] if key else [])]
+    if not isinstance(node, ScopeTraversalExpr):
+        return []
+    names = [node.traversal.root_name]
+    for step in node.traversal[1:]:
+        if not isinstance(step, TraverseAttr):
+            break
+        names.append(step.name)
+    return names
+
+
+def _always_evaluated(expression: Expression) -> Iterator[Expression]:
     """The references that are read whatever the values are: not those in one branch of a
     condition, in a loop that may be empty, or in a call that catches the error."""
     if isinstance(expression, ScopeTraversalExpr):
         yield expression
+    elif isinstance(expression, IndexExpr) and isinstance(
+        expression.collection, ScopeTraversalExpr
+    ):
+        yield expression
+        yield from _always_evaluated(expression.key)
     elif isinstance(expression, ConditionalExpr):
         yield from _always_evaluated(expression.condition)
     elif isinstance(expression, ForExpr):
@@ -647,7 +752,7 @@ def _object_items(
     expression: Expression, locals_by_name: dict[str, Expression]
 ) -> dict[str, Expression] | None:
     """What an object holds by key, or None when some of it is not written there."""
-    written = _followed(expression, locals_by_name)
+    written = followed(expression, locals_by_name)
     if not isinstance(written, ObjectConsExpr):
         return None
     items: dict[str, Expression] = {}
@@ -660,7 +765,7 @@ def _object_items(
     return items
 
 
-def _followed(expression: Expression, locals_by_name: dict[str, Expression]) -> Expression | None:
+def followed(expression: Expression, locals_by_name: dict[str, Expression]) -> Expression | None:
     """An expression, or what is written where it leads: `local.a.b` is the value of `b`."""
     for _ in range(10):
         if isinstance(expression, ParenthesesExpr):
@@ -814,6 +919,8 @@ _MISTYPED_TEXTS = (
 
 class MistypedValueRule:
     """`resources = ["pods/logs"]`: accepted by Terraform, and grants nothing."""
+
+    reads_only_the_text = True
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         body = parse_body(file_input.path, file_input.head_source)

@@ -1,5 +1,5 @@
 """Expressions Terraform refuses: calls to functions that do not exist, cycles, loops over the wrong
-kind of value, defaults of the wrong type, and secrets in outputs that do not say so.
+kind of value, and defaults of the wrong type.
 
 Like the checks of validity.py, each one speaks only when every file it depends on can be read and
 the answer is certain, and starts `experimental`.
@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import dataclasses
 import re
-from collections.abc import Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping
 
 from .. import hcl
 from ..hcl import Expression
@@ -19,12 +19,9 @@ from ..hcl.ast import (
     ConditionalExpr,
     ForExpr,
     FunctionCallExpr,
-    IndexExpr,
     LiteralValueExpr,
     ObjectConsExpr,
-    ObjectConsItem,
     ParenthesesExpr,
-    RelativeTraversalExpr,
     ScopeTraversalExpr,
     SplatExpr,
     TemplateExpr,
@@ -40,6 +37,7 @@ from .base import FileInput
 from .known_aws import closest_known
 from .terraform_functions import ARGUMENT_COUNTS, RETURNED_KINDS
 from .validity import Declarations, parse_body, references_in, whole_module
+from .walk import attributes_within, expressions_within, with_its_index
 
 #: How far a value is followed from one local to the next.
 _MAX_DEPTH = 10
@@ -68,32 +66,13 @@ def address_of(block: Block) -> str:
     return ".".join((prefix, *block.labels))
 
 
-def expressions_within(expression: Expression) -> Iterator[Expression]:
-    """An expression and every expression inside it."""
-    pending: list[object] = [expression]
-    while pending:
-        node = pending.pop()
-        if isinstance(node, list):
-            pending.extend(node)
-        elif isinstance(node, (Expression, ObjectConsItem)):
-            if isinstance(node, Expression):
-                yield node
-            names = [item.name for item in dataclasses.fields(node)]  # type: ignore[arg-type]
-            pending.extend(getattr(node, name) for name in names)
-
-
-def attributes_within(block: Block) -> Iterator[tuple[str, hcl.Attribute]]:
-    """The arguments of a block and of the blocks inside it."""
-    yield from block.body.attributes.items()
-    for nested in block.body.blocks:
-        yield from attributes_within(nested)
-
-
 # --- functions ------------------------------------------------------------
 
 
 class UnknownFunctionCallRule:
     """A call to a function that does not exist, or with the wrong number of arguments."""
+
+    reads_only_the_text = True
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         body = parse_body(file_input.path, file_input.head_source)
@@ -196,6 +175,8 @@ def _format_mismatch(call: FunctionCallExpr) -> str:
 
 class DependencyCycleRule:
     """Locals and resources that each need the other to be known first."""
+
+    reads_only_the_text = True
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         declarations = whole_module(file_input)
@@ -317,6 +298,8 @@ def _cycles(needs: dict[str, list[str]]) -> list[list[str]]:
 class InvalidForEachTypeRule:
     """A `for_each` over a list, a number or a text: it takes a map or a set."""
 
+    reads_only_the_text = True
+
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         body = parse_body(file_input.path, file_input.head_source)
         declarations = whole_module(file_input)
@@ -329,7 +312,8 @@ class InvalidForEachTypeRule:
             written = block.body.attributes.get("for_each")
             if written is None or block.type not in _LOOPING_BLOCKS:
                 continue
-            kind = _kind(written.expr, declarations, locals_by_name, 0)
+            kind = kind_of_value(written.expr, declarations, locals_by_name, 0)
+            kind = kind or _kind_of_the_default(written.expr, declarations)
             if kind in ("", "map"):
                 continue
             fix = "wrap it in toset(), or build a map" if kind == "list" else "give it a map or set"
@@ -346,6 +330,20 @@ class InvalidForEachTypeRule:
         return findings
 
 
+def _kind_of_the_default(expression: Expression, declarations: Declarations) -> str:
+    """The kind a variable without a `type` has until someone gives it a value."""
+    if not isinstance(expression, ScopeTraversalExpr) or len(expression.traversal) != 2:
+        return ""
+    step = expression.traversal[1]
+    if expression.traversal.root_name != "var" or not isinstance(step, TraverseAttr):
+        return ""
+    variable = declarations.variables.get(step.name)
+    if variable is None or "type" in variable.body.attributes:
+        return ""
+    default = variable.body.attributes.get("default")
+    return kind_of_value(default.expr, declarations, {}, 0) if default is not None else ""
+
+
 def locals_of(file_input: FileInput) -> dict[str, Expression]:
     """What each local of the module is given."""
     found: dict[str, Expression] = {}
@@ -357,19 +355,21 @@ def locals_of(file_input: FileInput) -> dict[str, Expression]:
     return found
 
 
-def _kind(
+def kind_of_value(
     expression: Expression,
     declarations: Declarations,
     locals_by_name: dict[str, Expression],
     depth: int,
+    kind_of_reference: Callable[[Traversal], str] | None = None,
 ) -> str:
     """The kind of value an expression is certain to give: "list", "map", "string", "number" or
-    "bool", or "" when that is not certain."""
+    "bool", or "" when that is not certain. `kind_of_reference` tells what reading a resource or a
+    data source gives."""
     if depth > _MAX_DEPTH:
         return ""
 
     def kind_of(inner: Expression) -> str:
-        return _kind(inner, declarations, locals_by_name, depth + 1)
+        return kind_of_value(inner, declarations, locals_by_name, depth + 1, kind_of_reference)
 
     if isinstance(expression, (ParenthesesExpr, TemplateWrapExpr)):
         return kind_of(expression.wrapped)
@@ -401,7 +401,8 @@ def _kind(
         if expression.traversal.root_name == "var" and step.name in declarations.variables:
             declared = declarations.variables[step.name].body.attributes.get("type")
             return _declared_kind(declared.expr) if declared is not None else ""
-    return ""
+    traversal = with_its_index(expression)
+    return kind_of_reference(traversal) if traversal is not None and kind_of_reference else ""
 
 
 def _declared_kind(constraint: Expression) -> str:
@@ -418,6 +419,73 @@ def _declared_kind(constraint: Expression) -> str:
         "number": "number",
         "bool": "bool",
     }.get(name, "")
+
+
+class InvalidVariableTypeRule:
+    """`type = lst(string)`, `type = str`, or `list(string, number)`."""
+
+    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
+        body = parse_body(file_input.path, file_input.head_source)
+        findings = []
+        for block in body.blocks_of_type("variable") if body is not None else []:
+            written = block.body.attributes.get("type")
+            # In JSON, everything is written in quotes.
+            if written is None or file_input.path.endswith(".json"):
+                continue
+            problem = _problem_with_type(written.expr, True)
+            if problem:
+                findings.append(
+                    refused_finding(
+                        file_input,
+                        written.src_range.start.line,
+                        "invalid_variable_type",
+                        address_of(block),
+                        f"{problem} — terraform validate refuses it",
+                    )
+                )
+        return findings
+
+
+_TYPE_NAMES = frozenset({"any", "bool", "number", "string"})
+_COLLECTIONS = frozenset({"list", "map", "set"})
+_TYPE_CONSTRUCTORS = _COLLECTIONS | {"object", "optional", "tuple"}
+
+
+def _problem_with_type(constraint: Expression, is_whole: bool = False) -> str:
+    """Why Terraform does not read this as a type, or "" when it does."""
+    while isinstance(constraint, ParenthesesExpr):
+        constraint = constraint.wrapped
+    name = expr_as_keyword(constraint)
+    if name:
+        # `type = list` and `type = map` are the old way to write list(any) and map(any).
+        if name in _TYPE_NAMES or (is_whole and name in ("list", "map")):
+            return ""
+        if name in _TYPE_CONSTRUCTORS:
+            return f"the type {name} needs what it holds, such as {name}(...)"
+        closest = closest_known(name, _TYPE_NAMES, 3)
+        return f"{name} is not a type" + (f", did you mean {closest}?" if closest else "")
+    if isinstance(constraint, TemplateExpr) and constraint.is_string_literal():
+        text = constraint.value(None)[0].as_string()
+        return f"the type is written in quotes: write type = {text}"
+    if not isinstance(constraint, FunctionCallExpr):
+        return "a type is a name such as string, or a call such as list(string)"
+    name = constraint.name
+    if name not in _TYPE_CONSTRUCTORS:
+        closest = closest_known(name, _TYPE_CONSTRUCTORS, 2)
+        return f"{name}() is not a type" + (f", did you mean {closest}()?" if closest else "")
+    if len(constraint.args) != 1 and (name != "optional" or len(constraint.args) != 2):
+        return f"the type {name}() takes one argument and is given {len(constraint.args)}"
+    held = constraint.args[0]
+    if name == "object" and isinstance(held, ObjectConsExpr):
+        inner = [item.value_expr for item in held.items]
+    elif name == "tuple" and isinstance(held, TupleConsExpr):
+        inner = list(held.exprs)
+    elif name in ("object", "tuple"):
+        shown = "object({ name = string })" if name == "object" else "tuple([string, number])"
+        return f"the type {name}() is written like {shown}"
+    else:
+        inner = [held]
+    return next((problem for problem in map(_problem_with_type, inner) if problem), "")
 
 
 class LoopValueOutsideLoopRule:
@@ -453,7 +521,7 @@ class LoopValueOutsideLoopRule:
                         "loop_value_outside_loop",
                         address_of(block),
                         f"{traversal.render()} only exists in a block with {argument}, and {where} "
-                        "— terraform validate refuses it",
+                        "— Terraform refuses it",
                     )
                 )
         return findings
@@ -465,6 +533,8 @@ class LoopValueOutsideLoopRule:
 class InvalidVariableDefaultRule:
     """A variable whose default is not of the type it declares."""
 
+    reads_only_the_text = True
+
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         body = parse_body(file_input.path, file_input.head_source)
         if body is None:
@@ -473,24 +543,60 @@ class InvalidVariableDefaultRule:
         for block in body.blocks_of_type("variable"):
             constraint = block.body.attributes.get("type")
             default = block.body.attributes.get("default")
-            if constraint is None or default is None:
+            if constraint is None:
                 continue
-            problem = _mismatch(default.expr, constraint.expr, "the default")
-            if problem:
-                findings.append(
-                    refused_finding(
-                        file_input,
-                        default.src_range.start.line,
-                        "invalid_variable_default",
-                        address_of(block),
-                        f"{address_of(block)}: {problem} — terraform validate refuses it",
-                    )
+            problems = _problems_with_optional_defaults(constraint.expr)
+            if default is not None:
+                problem = mismatch(default.expr, constraint.expr, "the default")
+                problems.append((default.src_range.start.line, problem))
+            findings += [
+                refused_finding(
+                    file_input,
+                    line,
+                    "invalid_variable_default",
+                    address_of(block),
+                    f"{address_of(block)}: {problem} — terraform validate refuses it",
                 )
+                for line, problem in problems
+                if problem
+            ]
         return findings
 
 
-def _mismatch(written: Expression, constraint: Expression, what: str) -> str:
-    """Why a written value does not convert to a type, or "" when it does or may."""
+def _problems_with_optional_defaults(constraint: Expression) -> list[tuple[int, str]]:
+    """`object({ ports = optional(list(number), "none") })`."""
+    problems = []
+    for node in expressions_within(constraint):
+        for item in node.items if isinstance(node, ObjectConsExpr) else []:
+            given = item.value_expr
+            if (
+                isinstance(given, FunctionCallExpr)
+                and given.name == "optional"
+                and len(given.args) == 2
+            ):
+                type_, default = given.args
+                what = f"the default of {expr_as_keyword(item.key)}"
+                is_computed = default.variables() or any(
+                    isinstance(part, FunctionCallExpr) for part in expressions_within(default)
+                )
+                problem = (
+                    f"{what} must be written in full, without a reference or a function"
+                    if is_computed
+                    else mismatch(default, type_, what)
+                )
+                problems.append((given.range.start.line, problem))
+    return problems
+
+
+def mismatch(
+    written: Expression,
+    constraint: Expression,
+    what: str,
+    kind_of: Callable[[Expression], str] = lambda _: "",
+) -> str:
+    """Why a written value does not convert to a type, or "" when it does or may. `kind_of` tells
+    what a reference gives."""
+    text = None
     while isinstance(written, (ParenthesesExpr, TemplateWrapExpr)):
         written = written.wrapped
     if isinstance(written, TupleConsExpr):
@@ -499,11 +605,14 @@ def _mismatch(written: Expression, constraint: Expression, what: str) -> str:
         kind = "map"
     else:
         value, diagnostics = written.value(None)
-        if diagnostics.has_errors() or not value.is_wholly_known() or value.is_null():
+        if diagnostics.has_errors() or not value.is_wholly_known():
+            kind = kind_of(written)
+        elif value.is_null():
             return ""
-        kinds = {hcl.STRING: "string", hcl.NUMBER: "number", hcl.BOOL: "bool"}
-        kind = next((name for type_, name in kinds.items() if value.type is type_), "")
-        text, _ = hcl.to_string(value)
+        else:
+            kinds = {hcl.STRING: "string", hcl.NUMBER: "number", hcl.BOOL: "bool"}
+            kind = next((name for type_, name in kinds.items() if value.type is type_), "")
+            text, _ = hcl.to_string(value)
 
     wanted = (
         constraint.name if isinstance(constraint, FunctionCallExpr) else expr_as_keyword(constraint)
@@ -513,7 +622,7 @@ def _mismatch(written: Expression, constraint: Expression, what: str) -> str:
     if wanted in ("string", "number", "bool"):
         if kind in ("list", "map"):
             return f"{what} is a {kind}, not a {wanted}"
-        if wanted == "string" or kind == wanted:
+        if wanted == "string" or kind == wanted or text is None:
             return ""
         converts = kind == "string" and (
             _reads_as_number(text) if wanted == "number" else text in ("true", "false", "1", "0")
@@ -527,13 +636,19 @@ def _mismatch(written: Expression, constraint: Expression, what: str) -> str:
         return ""
     inner = constraint.args[0]
     if isinstance(written, TupleConsExpr):
-        return _tuple_mismatch(written, inner, wanted, what)
+        return _tuple_mismatch(written, inner, wanted, what, kind_of)
     if isinstance(written, ObjectConsExpr):
-        return _object_mismatch(written, inner, wanted, what)
+        return _object_mismatch(written, inner, wanted, what, kind_of)
     return ""
 
 
-def _tuple_mismatch(written: TupleConsExpr, inner: Expression, wanted: str, what: str) -> str:
+def _tuple_mismatch(
+    written: TupleConsExpr,
+    inner: Expression,
+    wanted: str,
+    what: str,
+    kind_of: Callable[[Expression], str],
+) -> str:
     if wanted != "tuple":
         types = [inner] * len(written.exprs)
     elif isinstance(inner, TupleConsExpr):
@@ -543,13 +658,19 @@ def _tuple_mismatch(written: TupleConsExpr, inner: Expression, wanted: str, what
     else:
         return ""
     for position, (element, type_) in enumerate(zip(written.exprs, types, strict=True)):
-        problem = _mismatch(element, type_, f"element {position} of {what}")
+        problem = mismatch(element, type_, f"element {position} of {what}", kind_of)
         if problem:
             return problem
     return ""
 
 
-def _object_mismatch(written: ObjectConsExpr, inner: Expression, wanted: str, what: str) -> str:
+def _object_mismatch(
+    written: ObjectConsExpr,
+    inner: Expression,
+    wanted: str,
+    what: str,
+    kind_of: Callable[[Expression], str],
+) -> str:
     values: dict[str, Expression] = {}
     for item in written.items:
         key, diagnostics = item.key.value(None)
@@ -570,10 +691,86 @@ def _object_mismatch(written: ObjectConsExpr, inner: Expression, wanted: str, wh
         elif name and name not in values:
             return f'{what} has no "{name}", which its type requires'
         if name in values:
-            problem = _mismatch(values[name], type_, f'"{name}" in {what}')
+            problem = mismatch(values[name], type_, f'"{name}" in {what}', kind_of)
             if problem:
                 return problem
     return ""
+
+
+_LISTS = ("list", "set", "tuple")
+_MAPS = ("map", "object")
+
+
+def conversion_problem(given: Expression, wanted: Expression, what: str) -> str:
+    """Why a value declared with one type does not convert to another, or "" when it does or may:
+    `list(object({ name = string }))` given where `list(object({ name = string, id = string }))` is
+    declared."""
+    given, wanted = _without_optional(given), _without_optional(wanted)
+    from_, to = _type_name(given), _type_name(wanted)
+    if from_ in ("", "any") or to in ("", "any"):
+        return ""
+    families = (_LISTS, _MAPS, ("string",), ("number",), ("bool",))
+    from_family = next((family for family in families if from_ in family), ())
+    if to not in from_family:
+        is_a_text = from_ in ("number", "bool") and to == "string"
+        is_read = from_ == "string" and to in ("number", "bool")
+        return (
+            ""
+            if is_a_text or is_read
+            else f"{what} is {_with_article(from_)}, not {_with_article(to)}"
+        )
+    if not isinstance(given, FunctionCallExpr) or not isinstance(wanted, FunctionCallExpr):
+        return ""
+    if from_ in ("list", "set", "map") and to in ("list", "set", "map"):
+        held = "each element" if from_ != "map" else "each value"
+        return conversion_problem(given.args[0], wanted.args[0], f"{held} of {what}")
+    inside, accepted = given.args[0], wanted.args[0]
+    if to == "map" and isinstance(inside, ObjectConsExpr):
+        fields = {expr_as_keyword(item.key): item.value_expr for item in inside.items}
+        accepted_fields = dict.fromkeys(fields, accepted)
+    elif from_ == "map" and isinstance(accepted, ObjectConsExpr):
+        # The map may not have the attributes that are optional.
+        accepted_fields = {
+            expr_as_keyword(item.key): item.value_expr
+            for item in accepted.items
+            if not _is_optional(item.value_expr)
+        }
+        fields = dict.fromkeys(accepted_fields, inside)
+    elif isinstance(inside, ObjectConsExpr) and isinstance(accepted, ObjectConsExpr):
+        fields = {expr_as_keyword(item.key): item.value_expr for item in inside.items}
+        accepted_fields = {expr_as_keyword(item.key): item.value_expr for item in accepted.items}
+    else:
+        return ""
+    for name, type_ in accepted_fields.items():
+        if name in fields:
+            problem = conversion_problem(fields[name], type_, f'"{name}" in {what}')
+            if problem:
+                return problem
+        elif name and not _is_optional(type_):
+            return f'{what} has no "{name}", which its type requires'
+    return ""
+
+
+def _with_article(type_name: str) -> str:
+    return f"an {type_name}" if type_name == "object" else f"a {type_name}"
+
+
+def _is_optional(constraint: Expression) -> bool:
+    return isinstance(constraint, FunctionCallExpr) and constraint.name == "optional"
+
+
+def _without_optional(constraint: Expression) -> Expression:
+    if isinstance(constraint, FunctionCallExpr) and constraint.name == "optional":
+        return constraint.args[0] if constraint.args else constraint
+    return constraint
+
+
+def _type_name(constraint: Expression) -> str:
+    """The name of a type written as Terraform reads it, or "" for any other expression."""
+    if isinstance(constraint, FunctionCallExpr):
+        is_complete = constraint.name in _TYPE_CONSTRUCTORS and len(constraint.args) == 1
+        return constraint.name if is_complete else ""
+    return expr_as_keyword(constraint)
 
 
 def _reads_as_number(text: str) -> bool:
@@ -584,121 +781,10 @@ def _reads_as_number(text: str) -> bool:
     return text.strip().lower().lstrip("+-") not in ("nan", "inf", "infinity")
 
 
-# --- outputs --------------------------------------------------------------
-
-#: Attributes their provider marks as sensitive. A short list of the ones people do output.
-_SENSITIVE_ATTRIBUTES: dict[str, frozenset[str]] = {
-    "random_password": frozenset({"result", "bcrypt_hash"}),
-    "tls_private_key": frozenset(
-        {"private_key_pem", "private_key_openssh", "private_key_pem_pkcs8"}
-    ),
-    "aws_db_instance": frozenset({"password"}),
-    "aws_rds_cluster": frozenset({"master_password"}),
-    "aws_iam_access_key": frozenset({"secret", "ses_smtp_password_v4"}),
-    "aws_secretsmanager_secret_version": frozenset({"secret_string", "secret_binary"}),
-    "aws_ssm_parameter": frozenset({"value"}),
-    "azurerm_storage_account": frozenset(
-        {"primary_access_key", "secondary_access_key", "primary_connection_string"}
-    ),
-    "azurerm_kubernetes_cluster": frozenset({"kube_config_raw", "kube_admin_config_raw"}),
-    "google_service_account_key": frozenset({"private_key"}),
-}
-
-
-class SensitiveOutputNotMarkedRule:
-    """An output of a root module that shows a sensitive value without `sensitive = true`."""
-
-    def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
-        # In a called module the mark follows the value to the caller, and nothing is refused.
-        if file_input.is_called_module or "modules" in file_input.path.split("/")[:-1]:
-            return []
-        body = parse_body(file_input.path, file_input.head_source)
-        declarations = whole_module(file_input)
-        if body is None or declarations is None:
-            return []
-        locals_by_name = locals_of(file_input)
-        findings: list[Finding] = []
-        for block in body.blocks_of_type("output"):
-            value = block.body.attributes.get("value")
-            if value is None or {"sensitive", "ephemeral"} & block.body.attributes.keys():
-                continue
-            source = _sensitive_source(value.expr, declarations, locals_by_name, 0)
-            if source:
-                findings.append(
-                    refused_finding(
-                        file_input,
-                        value.src_range.start.line,
-                        "sensitive_output_not_marked",
-                        address_of(block),
-                        f"{address_of(block)} shows {source}, which is sensitive, without "
-                        "sensitive = true — the plan fails",
-                    )
-                )
-        return findings
-
-
-def _sensitive_source(
-    expression: Expression,
-    declarations: Declarations,
-    locals_by_name: dict[str, Expression],
-    depth: int,
-) -> str:
-    """The sensitive value an expression is certain to carry, or ""."""
-    nodes = list(expressions_within(expression))
-    if depth > _MAX_DEPTH or any(
-        isinstance(node, (ForExpr, SplatExpr))
-        or (isinstance(node, FunctionCallExpr) and node.name in ("nonsensitive", "issensitive"))
-        for node in nodes
-    ):
-        return ""
-    for node in nodes:
-        traversal = _attribute_read(node)
-        if traversal is None:
-            continue
-        names = [step.name for step in traversal[1:] if isinstance(step, TraverseAttr)]
-        root = traversal.root_name
-        if root == "var" and names and names[0] in declarations.variables:
-            marked = declarations.variables[names[0]].body.attributes.get("sensitive")
-            if marked is not None and _is_true(marked.expr):
-                return f"var.{names[0]}"
-        elif root == "local" and len(traversal) == 2 and names and names[0] in locals_by_name:
-            source = _sensitive_source(
-                locals_by_name[names[0]], declarations, locals_by_name, depth + 1
-            )
-            if source:
-                return source
-        else:
-            path = [root, *names]
-            if root == "data":
-                path = path[1:]
-            if len(path) >= 3 and path[2] in _SENSITIVE_ATTRIBUTES.get(path[0], ()):
-                return ".".join([*(["data"] if root == "data" else []), *path[:3]])
-    return ""
-
-
-def _attribute_read(node: Expression) -> Traversal | None:
-    """The reference a node makes. `random_password.db[0].result` is read as if it had no index."""
-    if isinstance(node, ScopeTraversalExpr):
-        return node.traversal
-    if (
-        isinstance(node, RelativeTraversalExpr)
-        and isinstance(node.source, IndexExpr)
-        and isinstance(node.source.collection, ScopeTraversalExpr)
-    ):
-        return Traversal([*node.source.collection.traversal, *node.traversal])
-    return None
-
-
-def _is_true(expression: Expression) -> bool:
-    value, diagnostics = expression.value(None)
-    return not diagnostics.has_errors() and hcl.to_string(value)[0] == "true"
-
-
 __all__ = [
     "DependencyCycleRule",
     "InvalidForEachTypeRule",
     "InvalidVariableDefaultRule",
     "LoopValueOutsideLoopRule",
-    "SensitiveOutputNotMarkedRule",
     "UnknownFunctionCallRule",
 ]

@@ -478,6 +478,9 @@ class SplatExpr(Expression):
 
     source: Expression
     range: Range = field(default_factory=Range)
+    #: The older form, `web.*.id`. What follows it differs: `web.*.id[0]` is the first id, and
+    #: `web[*].id[0]` the first element of each id.
+    is_older_form: bool = False
 
     def value(self, context: EvalContext | None = None) -> tuple[Value, Diagnostics]:
         return cty.DYNAMIC_VAL, error(
@@ -607,7 +610,15 @@ class ForExpr(Expression):
         return value, Diagnostics()
 
     def variables(self) -> list[Traversal]:
-        return self.collection.variables()
+        """The names the loop gives, `key_var` and `value_var`, only exist inside it."""
+        inside = [
+            traversal
+            for part in (self.key_expr, self.value_expr, self.condition)
+            if part is not None
+            for traversal in part.variables()
+            if traversal.root_name not in (self.key_var, self.value_var)
+        ]
+        return [*self.collection.variables(), *inside]
 
 
 # --- body ----------------------------------------------------------------

@@ -89,8 +89,8 @@ The corpus measures the rules on the inputs it contains. Some limits hold for ev
 - The checks that mirror `terraform validate` cover the resource types in the loaded packs, the
   data sources and `provider` blocks of the same providers, and the most used public registry
   modules. The contents of any other registry or Git module are not known.
-- Only the built-in provider packs (AWS, Azure, Google Cloud, Kubernetes, Helm and Cloudflare)
-  give schema-based checks
+- Only the built-in provider packs (AWS, Azure, Google Cloud, Kubernetes, Helm, Cloudflare and the
+  small providers listed in the README) give schema-based checks
   (`unknown_attribute`, `force_new_change`, `missing_lifecycle`). Other providers get value
   checks only, and the scan says so. A Google Cloud resource with `provider = google-beta`
   gets `missing_lifecycle` but not the other two unless the google-beta pack is loaded,

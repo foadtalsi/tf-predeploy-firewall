@@ -25,6 +25,17 @@ from .ai_patterns import (
     UnknownCountExpressionRule,
     UnsafeZeroIndexOnConditionalRule,
 )
+from .argument_checks import (
+    BlockWrittenTwiceRule,
+    CombinationNotAcceptedRule,
+    FunctionArgumentTypeRule,
+    InvalidArgumentTypeRule,
+    MissingRequiredArgumentRule,
+    ModuleArgumentTypeRule,
+    UnknownBlockRule,
+    ValueNotAcceptedRule,
+)
+from .attribute_reads import AttributeMisreadRule, SensitiveOutputNotMarkedRule
 from .aws_access import (
     Apigatewayv2RouteWithoutAuthorizerRule,
     CloudfrontOriginHttpOnlyRule,
@@ -73,6 +84,7 @@ from .aws_wiring import (
     QueueOrTopicPolicyMissingPublisherRule,
     SecurityGroupInlineAndStandaloneRulesRule,
 )
+from .backends import BackendRefusedRule
 from .base import Options, Rule, RuleSet
 from .cross_resource import (
     EcsExecutionRoleMissingSecretsRule,
@@ -96,20 +108,24 @@ from .detectors import (
     UnpinnedVersionRule,
 )
 from .encoded_user_data import CredentialInEncodedUserDataRule
+from .expression_operands import ExpressionRefusedRule
 from .expression_validity import (
     DependencyCycleRule,
     InvalidForEachTypeRule,
     InvalidVariableDefaultRule,
+    InvalidVariableTypeRule,
     LoopValueOutsideLoopRule,
-    SensitiveOutputNotMarkedRule,
     UnknownFunctionCallRule,
 )
+from .function_values import DefaultRefusedByValidationRule, FunctionValueRefusedRule
 from .iam_reach import (
     IamIdentityCanEscalateRule,
     IamPrivilegeEscalationPathRule,
     IamReadsAllDataRule,
     PublicPolicyConditionRule,
 )
+from .known_after_apply import KnownAfterApplyRule
+from .linked_resources import LinkedResourcesRefusedRule
 from .loaded_files import CredentialInLoadedFileRule
 from .logic_checks import (
     AuroraUnsupportedInstanceClassRule,
@@ -123,6 +139,7 @@ from .logic_checks import (
     VpcPeeringOverlappingCidrRule,
 )
 from .machine_images import AmiArchitectureMismatchRule, AmiWithoutOwnerRule
+from .missing_files import MissingFileRule
 from .missing_protection import (
     AdministratorAccessGrantedRule,
     AzureOpenIngressRule,
@@ -133,6 +150,7 @@ from .missing_protection import (
     KmsKeyRotationNotEnabledRule,
     LoadBalancerForwardsHttpRule,
 )
+from .module_providers import ModuleProviderRefusedRule
 from .nonsensitive import NonsensitiveSecretRule
 from .open_access import (
     AzureDatabaseOpenToInternetRule,
@@ -157,12 +175,14 @@ from .public_endpoints import (
 )
 from .recommended_settings import RECOMMENDED_SETTINGS
 from .recommended_wiring import RECOMMENDED_WIRING, RecommendedWiringRule
+from .refused_at_apply import RefusedAtApplyRule
 from .refused_references import (
     IncompleteBlockRule,
     InstanceKeyMismatchRule,
     LifecycleNotLiteralRule,
     MistypedValueRule,
     MovedToNothingRule,
+    ProviderChosenByValueRule,
     ReferenceInQuotesRule,
     TextWithoutQuotesRule,
     UndeclaredProviderRule,
@@ -187,6 +207,7 @@ from .refused_wiring import (
 )
 from .registry_settings import settings_of_registry_modules
 from .remote_module import RemoteModuleDataLossRule, RemoteModuleMadePublicRule
+from .resource_types import UnknownResourceTypeRule
 from .schema_constraints import (
     ConflictingArgumentsRule,
     DeprecatedAttributeRule,
@@ -216,6 +237,7 @@ from .structure_and_security import (
     InvalidCrossModuleReferenceRule,
     MissingLocalModulePathRule,
 )
+from .terraform_blocks import InvalidVersionConstraintRule, TerraformBlockRefusedRule
 from .unknown_iam_actions import IamUnknownActionRule
 from .unresolved import UnresolvedGuardRule, guard_rules
 from .unsafe_settings import (
@@ -225,14 +247,12 @@ from .unsafe_settings import (
 )
 from .validity import (
     DuplicateDeclarationRule,
-    InvalidArgumentTypeRule,
-    MissingRequiredArgumentRule,
     ModuleCallMismatchRule,
     ReadOnlyAttributeRule,
     UndeclaredReferenceRule,
-    UnknownBlockRule,
 )
 from .weakened import ProtectionRemovedRule, ProviderLocationChangedRule
+from .wrong_identifiers import WrongIdentifierRule
 
 #: The rules this build reaches for by name. The .tfvars and terragrunt
 #: scanners judge a value by exactly the same standard as a resource attribute,
@@ -708,6 +728,48 @@ def _compiled_engine(spec: RuleSpec) -> Rule | None:
         return UnknownBlockRule()
     if engine == "invalid_argument_type":
         return InvalidArgumentTypeRule()
+    if engine == "unknown_resource_type":
+        return UnknownResourceTypeRule()
+    if engine == "invalid_variable_type":
+        return InvalidVariableTypeRule()
+    if engine == "provider_chosen_by_value":
+        return ProviderChosenByValueRule()
+    if engine == "attribute_misread":
+        return AttributeMisreadRule()
+    if engine == "module_argument_type":
+        return ModuleArgumentTypeRule()
+    if engine == "combination_not_accepted":
+        return CombinationNotAcceptedRule()
+    if engine == "function_argument_type":
+        return FunctionArgumentTypeRule()
+    if engine == "expression_refused":
+        return ExpressionRefusedRule()
+    if engine == "invalid_version_constraint":
+        return InvalidVersionConstraintRule()
+    if engine == "terraform_block_refused":
+        return TerraformBlockRefusedRule()
+    if engine == "known_after_apply":
+        return KnownAfterApplyRule()
+    if engine == "default_refused_by_validation":
+        return DefaultRefusedByValidationRule()
+    if engine == "function_value_refused":
+        return FunctionValueRefusedRule()
+    if engine == "refused_at_apply":
+        return RefusedAtApplyRule()
+    if engine == "linked_resources_refused":
+        return LinkedResourcesRefusedRule()
+    if engine == "wrong_identifier":
+        return WrongIdentifierRule()
+    if engine == "module_provider_refused":
+        return ModuleProviderRefusedRule()
+    if engine == "missing_file":
+        return MissingFileRule()
+    if engine == "backend_refused":
+        return BackendRefusedRule()
+    if engine == "block_written_twice":
+        return BlockWrittenTwiceRule()
+    if engine == "value_not_accepted":
+        return ValueNotAcceptedRule()
     if engine == "duplicate_declaration":
         return DuplicateDeclarationRule()
     if engine == "undeclared_reference":

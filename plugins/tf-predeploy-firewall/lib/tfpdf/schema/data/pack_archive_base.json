@@ -1,0 +1,143 @@
+{
+ "format_version": 1,
+ "id": "archive-base",
+ "provider": "archive",
+ "provider_version": "2.8.1",
+ "resources": {
+  "archive_file": {
+   "arguments": {
+    "": {
+     "excluded": {
+      "excludes": [
+       "source_content",
+       "source_content_filename",
+       "source_file"
+      ],
+      "source": [
+       "source_content",
+       "source_content_filename",
+       "source_dir",
+       "source_file"
+      ],
+      "source_content": [
+       "source_dir",
+       "source_file"
+      ],
+      "source_content_filename": [
+       "source_dir",
+       "source_file"
+      ],
+      "source_dir": [
+       "source_file"
+      ]
+     },
+     "kinds": {
+      "bool": [
+       "exclude_symlink_directories"
+      ],
+      "number": [
+       "output_size"
+      ],
+      "set(string)": [
+       "excludes"
+      ],
+      "set_block": [
+       "source"
+      ],
+      "string": [
+       "id",
+       "output_base64sha256",
+       "output_base64sha512",
+       "output_file_mode",
+       "output_md5",
+       "output_path",
+       "output_sha",
+       "output_sha256",
+       "output_sha512",
+       "source_content",
+       "source_content_filename",
+       "source_dir",
+       "source_file",
+       "type"
+      ]
+     },
+     "one_of": [
+      [
+       "source",
+       "source_content_filename",
+       "source_dir",
+       "source_file"
+      ]
+     ],
+     "required": [
+      "output_path",
+      "type"
+     ]
+    },
+    "source": {
+     "kinds": {
+      "string": [
+       "content",
+       "filename"
+      ]
+     },
+     "required": [
+      "content",
+      "filename"
+     ]
+    }
+   },
+   "booleans": [
+    "exclude_symlink_directories"
+   ],
+   "nested_blocks": {
+    "source": [
+     "content",
+     "filename"
+    ]
+   },
+   "read_only": [
+    "id",
+    "output_base64sha256",
+    "output_base64sha512",
+    "output_md5",
+    "output_sha",
+    "output_sha256",
+    "output_sha512",
+    "output_size"
+   ],
+   "required": [
+    "output_path",
+    "type"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "exclude_symlink_directories",
+    "excludes",
+    "for_each",
+    "id",
+    "lifecycle",
+    "output_base64sha256",
+    "output_base64sha512",
+    "output_file_mode",
+    "output_md5",
+    "output_path",
+    "output_sha",
+    "output_sha256",
+    "output_sha512",
+    "output_size",
+    "provider",
+    "provisioner",
+    "source",
+    "source_content",
+    "source_content_filename",
+    "source_dir",
+    "source_file",
+    "type"
+   ]
+  }
+ }
+}

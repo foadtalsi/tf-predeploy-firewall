@@ -74,23 +74,16 @@ def _resembling_known_type(unknown: str) -> str | None:
     # An affixed variant of a known type: `aws_s3_bucket_secure`,
     # `aws_db_instance_v2`. Real new types rarely extend a known name by a few
     # characters, while invented ones do it constantly.
-    for known in KNOWN_AWS_RESOURCE_TYPES:
-        if (
-            len(known) < len(unknown)
-            and unknown.startswith(known + "_")
-            and len(unknown) - len(known) <= 9
-        ):
-            return known
-        if (
-            len(unknown) < len(known)
-            and known.startswith(unknown + "_")
-            and len(known) - len(unknown) <= 10
-        ):
-            return known
-    return None
+    affixed = [
+        known
+        for known in KNOWN_AWS_RESOURCE_TYPES
+        if (unknown.startswith(known + "_") and len(unknown) - len(known) <= 9)
+        or (known.startswith(unknown + "_") and len(known) - len(unknown) <= 10)
+    ]
+    return min(affixed, key=lambda known: (abs(len(known) - len(unknown)), known), default=None)
 
 
-def _guidance_for_unknown_type(res_type: str) -> str | None:
+def guidance_for_unknown_type(res_type: str) -> str | None:
     """Explain an undocumented `aws_*` type, or None when it looks genuine.
 
     Types the provider documents are never questioned. A type documented only
@@ -126,7 +119,7 @@ class HallucinatedResourceTypeRule:
                 continue
             guidance = _HALLUCINATED_RESOURCE_TYPES.get(res.type)
             if guidance is None and res.type.startswith("aws_"):
-                guidance = _guidance_for_unknown_type(res.type)
+                guidance = guidance_for_unknown_type(res.type)
             if guidance is None:
                 continue
             addr = res.address()
@@ -206,8 +199,10 @@ class DuplicateBlockDeclarationRule:
         backend_locs: list[tuple[str, int]] = []
         var_locs: dict[str, list[tuple[str, int]]] = {}
         for path, raw in sorted(sources.items()):
-            cleaned = "\n".join(_strip_comments(raw.decode("utf-8", errors="replace")))
             backend_locs.extend((path, line) for line in _backend_lines(path, raw))
+            if b"variable" not in raw:
+                continue
+            cleaned = "\n".join(_strip_comments(raw.decode("utf-8", errors="replace")))
             for m in _VARIABLE_BLOCK_RE.finditer(cleaned):
                 var_locs.setdefault(m.group(1), []).append(
                     (path, _line_of_offset(cleaned, m.start()))
@@ -533,9 +528,14 @@ class IamExampleAccountIdRule:
             _strip_comments(file_input.head_source.decode("utf-8", errors="replace"))
         )
         findings: list[Finding] = []
+        reported: set[tuple[str, str]] = set()
         for match in _EXAMPLE_ACCOUNT_ID_RE.finditer(cleaned):
             acct = match.group(1)
             line = _line_of_offset(cleaned, match.start(1))
+            resource = _resource_at_line(file_input.head_resources, line) or file_input.path
+            if (resource, acct) in reported:
+                continue  # A policy names the same account in several places.
+            reported.add((resource, acct))
             findings.append(
                 Finding(
                     file=file_input.path,
@@ -543,7 +543,7 @@ class IamExampleAccountIdRule:
                     category=Category.PERMISSIVE_IAM,
                     rule_name="iam_example_account_id",
                     severity=Severity.HIGH,
-                    resource=_resource_at_line(file_input.head_resources, line) or file_input.path,
+                    resource=resource,
                     message=(
                         f'AWS documentation placeholder account ID "{acct}" is hardcoded — '
                         "trusting or targeting a dummy account ID is a copy-paste / AI bug"

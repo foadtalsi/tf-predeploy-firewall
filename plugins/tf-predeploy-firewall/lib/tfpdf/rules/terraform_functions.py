@@ -131,6 +131,233 @@ ARGUMENT_COUNTS: dict[str, tuple[int, int | None]] = {
     "zipmap": (2, 2),
 }
 
+#: What each argument of a function is: "list" (a set included), "map" (an object included),
+#: "scalar" for a text, a number or a bool, "number", "sized" for what length() measures, or "any".
+#: The last one stands for the arguments that follow. Each was asked to Terraform 1.14.3.
+ARGUMENT_KINDS: dict[str, tuple[str, ...]] = {
+    "abs": ("number",),
+    "abspath": ("scalar",),
+    "alltrue": ("list",),
+    "anytrue": ("list",),
+    "base64decode": ("scalar",),
+    "base64encode": ("scalar",),
+    "base64gzip": ("scalar",),
+    "base64sha256": ("scalar",),
+    "base64sha512": ("scalar",),
+    "basename": ("scalar",),
+    "ceil": ("number",),
+    "chomp": ("scalar",),
+    "chunklist": (
+        "list",
+        "number",
+    ),
+    "cidrhost": (
+        "scalar",
+        "number",
+    ),
+    "cidrnetmask": ("scalar",),
+    "cidrsubnet": (
+        "scalar",
+        "number",
+        "number",
+    ),
+    "cidrsubnets": (
+        "scalar",
+        "number",
+    ),
+    "coalescelist": ("list",),
+    "compact": ("list",),
+    "concat": ("list",),
+    "contains": (
+        "list",
+        "any",
+    ),
+    "csvdecode": ("scalar",),
+    "dirname": ("scalar",),
+    "distinct": ("list",),
+    "element": (
+        "list",
+        "number",
+    ),
+    "endswith": (
+        "scalar",
+        "scalar",
+    ),
+    "file": ("scalar",),
+    "filebase64": ("scalar",),
+    "filebase64sha256": ("scalar",),
+    "filebase64sha512": ("scalar",),
+    "fileexists": ("scalar",),
+    "filemd5": ("scalar",),
+    "fileset": (
+        "scalar",
+        "scalar",
+    ),
+    "filesha1": ("scalar",),
+    "filesha256": ("scalar",),
+    "filesha512": ("scalar",),
+    "flatten": ("list",),
+    "floor": ("number",),
+    "format": (
+        "scalar",
+        "any",
+    ),
+    "formatdate": (
+        "scalar",
+        "scalar",
+    ),
+    "formatlist": (
+        "scalar",
+        "any",
+    ),
+    "indent": (
+        "number",
+        "scalar",
+    ),
+    "index": (
+        "list",
+        "any",
+    ),
+    "join": (
+        "scalar",
+        "list",
+    ),
+    "jsondecode": ("scalar",),
+    "keys": ("map",),
+    "length": ("sized",),
+    "log": (
+        "number",
+        "number",
+    ),
+    "lookup": (
+        "map",
+        "scalar",
+        "any",
+    ),
+    "lower": ("scalar",),
+    "matchkeys": (
+        "list",
+        "list",
+        "list",
+    ),
+    "max": ("number",),
+    "md5": ("scalar",),
+    "merge": ("map",),
+    "min": ("number",),
+    "one": ("list",),
+    "parseint": (
+        "scalar",
+        "number",
+    ),
+    "pathexpand": ("scalar",),
+    "pow": (
+        "number",
+        "number",
+    ),
+    "range": ("number",),
+    "regex": (
+        "scalar",
+        "scalar",
+    ),
+    "regexall": (
+        "scalar",
+        "scalar",
+    ),
+    "replace": (
+        "scalar",
+        "scalar",
+        "scalar",
+    ),
+    "reverse": ("list",),
+    "setintersection": ("list",),
+    "setproduct": ("list",),
+    "setsubtract": (
+        "list",
+        "list",
+    ),
+    "setunion": ("list",),
+    "sha1": ("scalar",),
+    "sha256": ("scalar",),
+    "sha512": ("scalar",),
+    "signum": ("number",),
+    "slice": (
+        "list",
+        "number",
+        "number",
+    ),
+    "sort": ("list",),
+    "split": (
+        "scalar",
+        "scalar",
+    ),
+    "startswith": (
+        "scalar",
+        "scalar",
+    ),
+    "strcontains": (
+        "scalar",
+        "scalar",
+    ),
+    "strrev": ("scalar",),
+    "substr": (
+        "scalar",
+        "number",
+        "number",
+    ),
+    "sum": ("list",),
+    "templatefile": (
+        "scalar",
+        "map",
+    ),
+    "textdecodebase64": (
+        "scalar",
+        "scalar",
+    ),
+    "textencodebase64": (
+        "scalar",
+        "scalar",
+    ),
+    "timeadd": (
+        "scalar",
+        "scalar",
+    ),
+    "timecmp": (
+        "scalar",
+        "scalar",
+    ),
+    "title": ("scalar",),
+    "tobool": ("scalar",),
+    "tolist": ("list",),
+    "tomap": ("map",),
+    "toset": ("list",),
+    "transpose": ("map",),
+    "trim": (
+        "scalar",
+        "scalar",
+    ),
+    "trimprefix": (
+        "scalar",
+        "scalar",
+    ),
+    "trimspace": ("scalar",),
+    "trimsuffix": (
+        "scalar",
+        "scalar",
+    ),
+    "upper": ("scalar",),
+    "urlencode": ("scalar",),
+    "uuidv5": (
+        "scalar",
+        "scalar",
+    ),
+    "values": ("map",),
+    "yamldecode": ("scalar",),
+    "zipmap": (
+        "list",
+        "list",
+    ),
+}
+
 #: The kind of value a function always returns, for those that return only one kind.
 RETURNED_KINDS: dict[str, str] = {
     "abs": "number",

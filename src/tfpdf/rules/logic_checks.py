@@ -35,9 +35,9 @@ class RouteTableDuplicateDefaultRouteRule:
         reported_lines: set[int] = set()
 
         # Every default route in the module: (route_table_key, destination) ->
-        # [(file, address, line, inline)]. Inline and standalone entries share
+        # [(file, address, line, inline, count)]. Inline and standalone entries share
         # one key per table thanks to normalization.
-        routes_by_rt: dict[tuple[str, str], list[tuple[str, str, int, bool]]] = {}
+        routes_by_rt: dict[tuple[str, str], list[tuple[str, str, int, bool, str]]] = {}
         for res in resources:
             if res.kind != Kind.RESOURCE:
                 continue
@@ -50,7 +50,7 @@ class RouteTableDuplicateDefaultRouteRule:
                     if dest is None:
                         continue
                     routes_by_rt.setdefault((table_key, dest), []).append(
-                        (res.file, res.address(), block.range.start.line, True)
+                        (res.file, res.address(), block.range.start.line, True, "")
                     )
             elif res.type == "aws_route":
                 rt_attr = res.attributes.get("route_table_id")
@@ -63,8 +63,13 @@ class RouteTableDuplicateDefaultRouteRule:
                 if dest not in ("0.0.0.0/0", "::/0"):
                     continue
                 rt_text = _normalize_table_key(_attr_text(sources, res, rt_attr).strip())
+                if "each." in rt_text and (tables := res.attributes.get("for_each")) is not None:
+                    # `each.value.id` names a table of the collection this resource goes through.
+                    rt_text = f"{rt_text} of {_attr_text(sources, res, tables)}"
+                count = res.attributes.get("count")
+                count_text = _attr_text(sources, res, count) if count is not None else ""
                 routes_by_rt.setdefault((rt_text, dest), []).append(
-                    (res.file, res.address(), res.def_range.start.line, False)
+                    (res.file, res.address(), res.def_range.start.line, False, count_text)
                 )
 
         for res in file_input.head_resources:
@@ -118,13 +123,19 @@ class RouteTableDuplicateDefaultRouteRule:
         # targeting the same table and destination. Each entry past the first
         # is reported where it is written.
         for (table_key, dest), siblings in routes_by_rt.items():
-            if len(siblings) < 2:
-                continue
-            first_file, first_addr, first_line, first_inline = siblings[0]
-            first_origin = "inline route block" if first_inline else "standalone route"
-            for file, addr, line, inline in siblings[1:]:
+            for position, (file, addr, line, inline, count_text) in enumerate(siblings):
                 if file != file_input.path or line in reported_lines:
                     continue
+                # Two routes created under different conditions may never exist together.
+                together = [
+                    earlier
+                    for earlier in siblings[:position]
+                    if not count_text or not earlier[4] or earlier[4] == count_text
+                ]
+                if not together:
+                    continue
+                first_file, first_addr, first_line, first_inline, _ = together[0]
+                first_origin = "inline route block" if first_inline else "standalone route"
                 reported_lines.add(line)
                 if inline == first_inline:
                     detail = f"(already defined by {first_addr} at {first_file}:{first_line})"

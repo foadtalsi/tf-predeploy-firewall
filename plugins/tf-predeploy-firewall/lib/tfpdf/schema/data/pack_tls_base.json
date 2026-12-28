@@ -1,0 +1,578 @@
+{
+ "format_version": 1,
+ "id": "tls-base",
+ "provider": "tls",
+ "provider_version": "4.4.2",
+ "resources": {
+  "tls_cert_request": {
+   "arguments": {
+    "": {
+     "excluded": {
+      "private_key_pem": [
+       "private_key_pem_wo"
+      ]
+     },
+     "kinds": {
+      "list(string)": [
+       "dns_names",
+       "ip_addresses",
+       "uris"
+      ],
+      "number": [
+       "private_key_pem_wo_version"
+      ],
+      "single_block": [
+       "subject"
+      ],
+      "string": [
+       "cert_request_pem",
+       "id",
+       "key_algorithm",
+       "private_key_pem",
+       "private_key_pem_wo"
+      ]
+     },
+     "needs": {
+      "private_key_pem_wo": [
+       "private_key_pem_wo_version"
+      ],
+      "private_key_pem_wo_version": [
+       "private_key_pem_wo"
+      ]
+     },
+     "one_of": [
+      [
+       "private_key_pem",
+       "private_key_pem_wo"
+      ]
+     ],
+     "sensitive": [
+      "private_key_pem",
+      "private_key_pem_wo"
+     ],
+     "whole": [
+      "private_key_pem_wo_version"
+     ]
+    },
+    "subject": {
+     "kinds": {
+      "list(string)": [
+       "street_address"
+      ],
+      "string": [
+       "common_name",
+       "country",
+       "email_address",
+       "locality",
+       "organization",
+       "organizational_unit",
+       "postal_code",
+       "province",
+       "serial_number"
+      ]
+     }
+    }
+   },
+   "nested_blocks": {
+    "subject": [
+     "common_name",
+     "country",
+     "email_address",
+     "locality",
+     "organization",
+     "organizational_unit",
+     "postal_code",
+     "province",
+     "serial_number",
+     "street_address"
+    ]
+   },
+   "numbers": [
+    "private_key_pem_wo_version"
+   ],
+   "read_only": [
+    "cert_request_pem",
+    "id",
+    "key_algorithm"
+   ],
+   "top_level": [
+    "cert_request_pem",
+    "connection",
+    "count",
+    "depends_on",
+    "dns_names",
+    "dynamic",
+    "for_each",
+    "id",
+    "ip_addresses",
+    "key_algorithm",
+    "lifecycle",
+    "private_key_pem",
+    "private_key_pem_wo",
+    "private_key_pem_wo_version",
+    "provider",
+    "provisioner",
+    "subject",
+    "uris"
+   ]
+  },
+  "tls_locally_signed_cert": {
+   "arguments": {
+    "": {
+     "excluded": {
+      "ca_private_key_pem": [
+       "ca_private_key_pem_wo"
+      ]
+     },
+     "kinds": {
+      "bool": [
+       "is_ca_certificate",
+       "ready_for_renewal",
+       "set_subject_key_id"
+      ],
+      "list(string)": [
+       "allowed_uses"
+      ],
+      "number": [
+       "ca_private_key_pem_wo_version",
+       "early_renewal_hours",
+       "max_path_length",
+       "validity_period_hours"
+      ],
+      "string": [
+       "ca_cert_pem",
+       "ca_key_algorithm",
+       "ca_private_key_pem",
+       "ca_private_key_pem_wo",
+       "cert_pem",
+       "cert_request_pem",
+       "id",
+       "validity_end_time",
+       "validity_start_time"
+      ]
+     },
+     "needs": {
+      "ca_private_key_pem_wo": [
+       "ca_private_key_pem_wo_version"
+      ],
+      "ca_private_key_pem_wo_version": [
+       "ca_private_key_pem_wo"
+      ]
+     },
+     "one_of": [
+      [
+       "ca_private_key_pem",
+       "ca_private_key_pem_wo"
+      ]
+     ],
+     "ranges": {
+      "early_renewal_hours": [
+       0,
+       null
+      ],
+      "max_path_length": [
+       -1,
+       null
+      ],
+      "validity_period_hours": [
+       0,
+       null
+      ]
+     },
+     "required": [
+      "allowed_uses",
+      "ca_cert_pem",
+      "cert_request_pem",
+      "validity_period_hours"
+     ],
+     "sensitive": [
+      "ca_private_key_pem",
+      "ca_private_key_pem_wo"
+     ],
+     "values": {
+      "allowed_uses": [
+       "any_extended",
+       "cert_signing",
+       "client_auth",
+       "code_signing",
+       "content_commitment",
+       "crl_signing",
+       "data_encipherment",
+       "decipher_only",
+       "digital_signature",
+       "email_protection",
+       "encipher_only",
+       "ipsec_end_system",
+       "ipsec_tunnel",
+       "ipsec_user",
+       "key_agreement",
+       "key_encipherment",
+       "microsoft_commercial_code_signing",
+       "microsoft_kernel_code_signing",
+       "microsoft_server_gated_crypto",
+       "netscape_server_gated_crypto",
+       "ocsp_signing",
+       "server_auth",
+       "timestamping"
+      ]
+     },
+     "whole": [
+      "ca_private_key_pem_wo_version",
+      "early_renewal_hours",
+      "max_path_length",
+      "validity_period_hours"
+     ]
+    }
+   },
+   "booleans": [
+    "is_ca_certificate",
+    "set_subject_key_id"
+   ],
+   "computed_when_absent": [
+    "early_renewal_hours",
+    "is_ca_certificate",
+    "max_path_length",
+    "set_subject_key_id"
+   ],
+   "numbers": [
+    "ca_private_key_pem_wo_version",
+    "early_renewal_hours",
+    "max_path_length",
+    "validity_period_hours"
+   ],
+   "read_only": [
+    "ca_key_algorithm",
+    "cert_pem",
+    "id",
+    "ready_for_renewal",
+    "validity_end_time",
+    "validity_start_time"
+   ],
+   "required": [
+    "allowed_uses",
+    "ca_cert_pem",
+    "cert_request_pem",
+    "validity_period_hours"
+   ],
+   "top_level": [
+    "allowed_uses",
+    "ca_cert_pem",
+    "ca_key_algorithm",
+    "ca_private_key_pem",
+    "ca_private_key_pem_wo",
+    "ca_private_key_pem_wo_version",
+    "cert_pem",
+    "cert_request_pem",
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "early_renewal_hours",
+    "for_each",
+    "id",
+    "is_ca_certificate",
+    "lifecycle",
+    "max_path_length",
+    "provider",
+    "provisioner",
+    "ready_for_renewal",
+    "set_subject_key_id",
+    "validity_end_time",
+    "validity_period_hours",
+    "validity_start_time"
+   ]
+  },
+  "tls_private_key": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "number": [
+       "rsa_bits"
+      ],
+      "string": [
+       "algorithm",
+       "ecdsa_curve",
+       "id",
+       "private_key_openssh",
+       "private_key_pem",
+       "private_key_pem_pkcs8",
+       "public_key_fingerprint_md5",
+       "public_key_fingerprint_sha256",
+       "public_key_openssh",
+       "public_key_pem"
+      ]
+     },
+     "required": [
+      "algorithm"
+     ],
+     "sensitive": [
+      "private_key_openssh",
+      "private_key_pem",
+      "private_key_pem_pkcs8"
+     ],
+     "values": {
+      "algorithm": [
+       "RSA",
+       "ECDSA",
+       "ED25519"
+      ],
+      "ecdsa_curve": [
+       "P224",
+       "P256",
+       "P384",
+       "P521"
+      ]
+     },
+     "whole": [
+      "rsa_bits"
+     ]
+    }
+   },
+   "computed_when_absent": [
+    "ecdsa_curve",
+    "rsa_bits"
+   ],
+   "numbers": [
+    "rsa_bits"
+   ],
+   "read_only": [
+    "id",
+    "private_key_openssh",
+    "private_key_pem",
+    "private_key_pem_pkcs8",
+    "public_key_fingerprint_md5",
+    "public_key_fingerprint_sha256",
+    "public_key_openssh",
+    "public_key_pem"
+   ],
+   "required": [
+    "algorithm"
+   ],
+   "top_level": [
+    "algorithm",
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "ecdsa_curve",
+    "for_each",
+    "id",
+    "lifecycle",
+    "private_key_openssh",
+    "private_key_pem",
+    "private_key_pem_pkcs8",
+    "provider",
+    "provisioner",
+    "public_key_fingerprint_md5",
+    "public_key_fingerprint_sha256",
+    "public_key_openssh",
+    "public_key_pem",
+    "rsa_bits"
+   ]
+  },
+  "tls_self_signed_cert": {
+   "arguments": {
+    "": {
+     "excluded": {
+      "private_key_pem": [
+       "private_key_pem_wo"
+      ]
+     },
+     "kinds": {
+      "bool": [
+       "is_ca_certificate",
+       "ready_for_renewal",
+       "set_authority_key_id",
+       "set_subject_key_id"
+      ],
+      "list(string)": [
+       "allowed_uses",
+       "dns_names",
+       "ip_addresses",
+       "uris"
+      ],
+      "number": [
+       "early_renewal_hours",
+       "max_path_length",
+       "private_key_pem_wo_version",
+       "validity_period_hours"
+      ],
+      "single_block": [
+       "subject"
+      ],
+      "string": [
+       "cert_pem",
+       "id",
+       "key_algorithm",
+       "private_key_pem",
+       "private_key_pem_wo",
+       "validity_end_time",
+       "validity_start_time"
+      ]
+     },
+     "needs": {
+      "private_key_pem_wo": [
+       "private_key_pem_wo_version"
+      ],
+      "private_key_pem_wo_version": [
+       "private_key_pem_wo"
+      ]
+     },
+     "one_of": [
+      [
+       "private_key_pem",
+       "private_key_pem_wo"
+      ]
+     ],
+     "ranges": {
+      "early_renewal_hours": [
+       0,
+       null
+      ],
+      "max_path_length": [
+       -1,
+       null
+      ],
+      "validity_period_hours": [
+       0,
+       null
+      ]
+     },
+     "required": [
+      "allowed_uses",
+      "validity_period_hours"
+     ],
+     "sensitive": [
+      "private_key_pem",
+      "private_key_pem_wo"
+     ],
+     "values": {
+      "allowed_uses": [
+       "any_extended",
+       "cert_signing",
+       "client_auth",
+       "code_signing",
+       "content_commitment",
+       "crl_signing",
+       "data_encipherment",
+       "decipher_only",
+       "digital_signature",
+       "email_protection",
+       "encipher_only",
+       "ipsec_end_system",
+       "ipsec_tunnel",
+       "ipsec_user",
+       "key_agreement",
+       "key_encipherment",
+       "microsoft_commercial_code_signing",
+       "microsoft_kernel_code_signing",
+       "microsoft_server_gated_crypto",
+       "netscape_server_gated_crypto",
+       "ocsp_signing",
+       "server_auth",
+       "timestamping"
+      ]
+     },
+     "whole": [
+      "early_renewal_hours",
+      "max_path_length",
+      "private_key_pem_wo_version",
+      "validity_period_hours"
+     ]
+    },
+    "subject": {
+     "kinds": {
+      "list(string)": [
+       "street_address"
+      ],
+      "string": [
+       "common_name",
+       "country",
+       "email_address",
+       "locality",
+       "organization",
+       "organizational_unit",
+       "postal_code",
+       "province",
+       "serial_number"
+      ]
+     }
+    }
+   },
+   "booleans": [
+    "is_ca_certificate",
+    "set_authority_key_id",
+    "set_subject_key_id"
+   ],
+   "computed_when_absent": [
+    "early_renewal_hours",
+    "is_ca_certificate",
+    "max_path_length",
+    "set_authority_key_id",
+    "set_subject_key_id"
+   ],
+   "nested_blocks": {
+    "subject": [
+     "common_name",
+     "country",
+     "email_address",
+     "locality",
+     "organization",
+     "organizational_unit",
+     "postal_code",
+     "province",
+     "serial_number",
+     "street_address"
+    ]
+   },
+   "numbers": [
+    "early_renewal_hours",
+    "max_path_length",
+    "private_key_pem_wo_version",
+    "validity_period_hours"
+   ],
+   "read_only": [
+    "cert_pem",
+    "id",
+    "key_algorithm",
+    "ready_for_renewal",
+    "validity_end_time",
+    "validity_start_time"
+   ],
+   "required": [
+    "allowed_uses",
+    "validity_period_hours"
+   ],
+   "top_level": [
+    "allowed_uses",
+    "cert_pem",
+    "connection",
+    "count",
+    "depends_on",
+    "dns_names",
+    "dynamic",
+    "early_renewal_hours",
+    "for_each",
+    "id",
+    "ip_addresses",
+    "is_ca_certificate",
+    "key_algorithm",
+    "lifecycle",
+    "max_path_length",
+    "private_key_pem",
+    "private_key_pem_wo",
+    "private_key_pem_wo_version",
+    "provider",
+    "provisioner",
+    "ready_for_renewal",
+    "set_authority_key_id",
+    "set_subject_key_id",
+    "subject",
+    "uris",
+    "validity_end_time",
+    "validity_period_hours",
+    "validity_start_time"
+   ]
+  }
+ }
+}

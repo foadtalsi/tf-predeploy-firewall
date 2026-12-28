@@ -1,0 +1,71 @@
+{
+ "arguments": {
+  "cloudinit_config": {
+   "": {
+    "kinds": {
+     "block": [
+      "part"
+     ],
+     "bool": [
+      "base64_encode",
+      "gzip"
+     ],
+     "string": [
+      "boundary",
+      "id",
+      "rendered"
+     ]
+    },
+    "one_of": [
+     [
+      "part"
+     ]
+    ]
+   },
+   "part": {
+    "kinds": {
+     "string": [
+      "content",
+      "content_type",
+      "filename",
+      "merge_type"
+     ]
+    },
+    "required": [
+     "content"
+    ]
+   }
+  }
+ },
+ "provider": "cloudinit",
+ "provider_arguments": {
+  "": {
+   "kinds": {}
+  }
+ },
+ "provider_block": {
+  "": []
+ },
+ "provider_version": "2.4.1",
+ "resource_types": [
+  "cloudinit_config"
+ ],
+ "resources": {
+  "cloudinit_config": {
+   "": [
+    "base64_encode",
+    "boundary",
+    "gzip",
+    "id",
+    "part",
+    "rendered"
+   ],
+   "part": [
+    "content",
+    "content_type",
+    "filename",
+    "merge_type"
+   ]
+  }
+ }
+}

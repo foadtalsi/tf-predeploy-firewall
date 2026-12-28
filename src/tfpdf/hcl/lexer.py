@@ -220,13 +220,17 @@ class Lexer:
     # --- normal mode ------------------------------------------------------
 
     def _next_normal_token(self) -> Token:
-        self._advance_while(" \t\r")
+        character = self._peek()
+        if character in (" ", "\t", "\r"):
+            self._advance_while(" \t\r")
+            character = self._peek()
 
         start = self._pos()
-        if self._at_end():
+        if not character:
             return self._tok(T.EOF, "", start)
 
-        character = self._peek()
+        if character in _ID_START:  # Most tokens are names.
+            return self._scan_ident(start)
 
         if character == "\n":
             self._advance()
@@ -252,8 +256,6 @@ class Lexer:
 
         if character in _DIGITS:
             return self._scan_number(start)
-        if character in _ID_START:
-            return self._scan_ident(start)
 
         return self._scan_operator(start, character)
 

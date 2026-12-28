@@ -1,0 +1,9 @@
+description: Arguments given the identifier of another thing, and right ones that look alike.
+expect:
+  - {rule: wrong_identifier, target: "aws_route_table_association.vpc_for_a_subnet"}
+  - {rule: wrong_identifier, target: "aws_lambda_event_source_mapping.table_for_its_stream"}
+  - {rule: wrong_identifier, target: "google_project_iam_member.email_alone"}
+must_not_report:
+  - {rule: wrong_identifier, target: "aws_route_table_association.valid"}
+  - {rule: wrong_identifier, target: "aws_lambda_event_source_mapping.valid"}
+  - {rule: wrong_identifier, target: "google_project_iam_member.valid"}

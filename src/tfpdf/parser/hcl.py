@@ -276,6 +276,7 @@ def _nested_blocks(
         nested.type = block.labels[0]
         nested.range = block.def_range()
         nested.partial = len(iterations) > limit
+        nested.may_be_absent = not is_known
         generated.append(nested)
     return generated
 

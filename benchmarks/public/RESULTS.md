@@ -2,45 +2,45 @@
 
 # Results on the public KICS cases
 
-1274 wrong examples and 1066 correct ones, from 632 KICS queries. This scanner 1.21.0, Checkov 3.4.11, Trivy 0.76.2. Cases a tool crashed on: This scanner 0, Checkov 0, Trivy 2. See [README.md](README.md) for the method and limits.
+1274 wrong examples and 1066 correct ones, from 632 KICS queries. This scanner 1.22.0, Checkov 3.4.11, Trivy 0.76.2. Cases a tool crashed on: This scanner 0, Checkov 0, Trivy 2. See [README.md](README.md) for the method and limits.
 
 | Problems caught | Problems | This scanner | Checkov | Trivy |
 |---|---:|---:|---:|---:|
-| All problems | 1274 | 795 (62%) | 529 (42%) | 243 (19%) |
-| Critical and high severity | 266 | 185 (70%) | 128 (48%) | 68 (26%) |
+| All problems | 1274 | 805 (63%) | 529 (42%) | 243 (19%) |
+| Critical and high severity | 266 | 190 (71%) | 128 (48%) | 68 (26%) |
 
 | By provider | Problems | This scanner | Checkov | Trivy |
 |---|---:|---:|---:|---:|
-| aws | 755 | 466 (62%) | 322 (43%) | 125 (17%) |
+| aws | 755 | 476 (63%) | 322 (43%) | 125 (17%) |
 | azure | 297 | 194 (65%) | 122 (41%) | 78 (26%) |
 | gcp | 144 | 85 (59%) | 47 (33%) | 40 (28%) |
 | kubernetes | 78 | 50 (64%) | 38 (49%) | 0 (0%) |
 
 | By KICS severity | Problems | This scanner | Checkov | Trivy |
 |---|---:|---:|---:|---:|
-| CRITICAL | 56 | 39 (70%) | 26 (46%) | 10 (18%) |
-| HIGH | 210 | 146 (70%) | 102 (49%) | 58 (28%) |
-| MEDIUM | 715 | 457 (64%) | 300 (42%) | 129 (18%) |
-| LOW | 264 | 134 (51%) | 93 (35%) | 40 (15%) |
+| CRITICAL | 56 | 38 (68%) | 26 (46%) | 10 (18%) |
+| HIGH | 210 | 152 (72%) | 102 (49%) | 58 (28%) |
+| MEDIUM | 715 | 461 (64%) | 300 (42%) | 129 (18%) |
+| LOW | 264 | 135 (51%) | 93 (35%) | 40 (15%) |
 | INFO | 29 | 19 (66%) | 8 (28%) | 6 (21%) |
 
 | By KICS category | Problems | This scanner | Checkov | Trivy |
 |---|---:|---:|---:|---:|
-| Access Control | 274 | 192 (70%) | 127 (46%) | 17 (6%) |
+| Access Control | 274 | 191 (70%) | 127 (46%) | 17 (6%) |
 | Availability | 26 | 8 (31%) | 5 (19%) | 0 (0%) |
 | Backup | 34 | 29 (85%) | 17 (50%) | 11 (32%) |
 | Best Practices | 71 | 38 (54%) | 31 (44%) | 23 (32%) |
 | Build Process | 5 | 1 (20%) | 0 (0%) | 0 (0%) |
-| Encryption | 153 | 115 (75%) | 87 (57%) | 60 (39%) |
-| Insecure Configurations | 189 | 121 (64%) | 88 (47%) | 46 (24%) |
+| Encryption | 153 | 118 (77%) | 87 (57%) | 60 (39%) |
+| Insecure Configurations | 189 | 124 (66%) | 88 (47%) | 46 (24%) |
 | Insecure Defaults | 23 | 11 (48%) | 9 (39%) | 7 (30%) |
-| Networking and Firewall | 159 | 83 (52%) | 61 (38%) | 36 (23%) |
-| Observability | 283 | 161 (57%) | 78 (28%) | 37 (13%) |
+| Networking and Firewall | 159 | 87 (55%) | 61 (38%) | 36 (23%) |
+| Observability | 283 | 162 (57%) | 78 (28%) | 37 (13%) |
 | Resource Management | 46 | 30 (65%) | 17 (37%) | 2 (4%) |
 | Secret Management | 10 | 6 (60%) | 8 (80%) | 4 (40%) |
 | Supply-Chain | 1 | 0 (0%) | 1 (100%) | 0 (0%) |
 
 | By half | Problems | This scanner | Checkov | Trivy |
 |---|---:|---:|---:|---:|
-| tuning | 666 | 463 (70%) | 264 (40%) | 127 (19%) |
-| control | 608 | 332 (55%) | 265 (44%) | 116 (19%) |
+| tuning | 666 | 465 (70%) | 264 (40%) | 127 (19%) |
+| control | 608 | 340 (56%) | 265 (44%) | 116 (19%) |

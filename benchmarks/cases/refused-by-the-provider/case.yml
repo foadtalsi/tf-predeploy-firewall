@@ -1,0 +1,9 @@
+description: Values and combinations a provider refuses, and valid ones that look alike.
+expect:
+  - {rule: value_not_accepted, target: "random_password.wrong_value"}
+  - {rule: combination_not_accepted, target: "kubernetes_namespace_v1.two_names"}
+  - {rule: block_written_twice, target: "aws_instance.twice"}
+must_not_report:
+  - {rule: value_not_accepted, target: "random_password.valid"}
+  - {rule: combination_not_accepted, target: "kubernetes_namespace_v1.valid"}
+  - {rule: block_written_twice, target: "aws_instance.valid"}

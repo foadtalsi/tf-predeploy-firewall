@@ -1,0 +1,40 @@
+{
+ "arguments": {
+  "terraform_remote_state": {
+   "": {
+    "kinds": {
+     "any": [
+      "config",
+      "defaults",
+      "outputs"
+     ],
+     "string": [
+      "backend",
+      "workspace"
+     ]
+    },
+    "required": [
+     "backend"
+    ]
+   }
+  }
+ },
+ "provider": "terraform",
+ "provider_arguments": {},
+ "provider_block": {},
+ "provider_version": "",
+ "resource_types": [
+  "terraform_data"
+ ],
+ "resources": {
+  "terraform_remote_state": {
+   "": [
+    "backend",
+    "config",
+    "defaults",
+    "outputs",
+    "workspace"
+   ]
+  }
+ }
+}

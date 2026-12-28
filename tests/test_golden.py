@@ -23,12 +23,14 @@ GOLDEN = DATA / "golden"
 
 #: The golden files are frozen, so the rules written after them are left out. These rules have
 #: their own cases in benchmarks/cases: unsafe-settings, recommended-settings,
-#: refused-values and refused-settings.
+#: refused-values, refused-settings, refused-at-apply and linked-resources.
 NEWER_RULES = {
     *UNSAFE_SETTINGS,
     *RECOMMENDED_SETTINGS,
     *RECOMMENDED_WIRING,
     "lambda_runtime_retired",
+    "linked_resources_refused",
+    "refused_at_apply",
     "settings_refused_together",
     "value_refused_by_cloud",
 }

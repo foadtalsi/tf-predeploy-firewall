@@ -74,12 +74,14 @@ def test_the_bundle_is_up_to_date() -> None:
 
 
 def test_split_packs_lose_no_resource_type() -> None:
-    for path in (build_plugin.PACKAGE / "schema" / "data").glob("*.json.gz"):
+    for path in (build_plugin.PACKAGE / "schema").rglob("*.json.gz"):
         document = json.loads(build_plugin.gzip.decompress(path.read_bytes()))
-        merged: dict[str, object] = {}
-        for part in build_plugin.split_pack(document):
-            merged.update(json.loads(part)["resources"])
-        assert merged == document["resources"]
+        parts = [json.loads(part) for part in build_plugin.split_pack(document)]
+        for title in build_plugin.BY_TYPE:
+            merged: dict[str, object] = {}
+            for part in parts:
+                merged.update(part.get(title, {}))
+            assert merged == document.get(title, {})
 
 
 def test_the_plugin_folder_meets_the_directory_limits() -> None:

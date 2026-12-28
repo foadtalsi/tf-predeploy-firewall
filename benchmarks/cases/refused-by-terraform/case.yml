@@ -1,0 +1,32 @@
+description: What Terraform refuses in its own language, and valid configurations that look alike.
+expect:
+  - {rule: invalid_version_constraint, target: "terraform.required_providers.random"}
+  - {rule: backend_refused, target: "terraform"}
+  - {rule: invalid_variable_type, target: "var.wrong_type"}
+  - {rule: default_refused_by_validation, target: "var.short_name"}
+  - {rule: function_argument_type, target: "locals"}
+  - {rule: function_value_refused, target: "locals"}
+  - {rule: expression_refused, target: "locals"}
+  - {rule: unknown_resource_type, target: "random_passwords.plural"}
+  - {rule: known_after_apply, target: "aws_subnet.each"}
+  - {rule: provider_chosen_by_value, target: "aws_sqs_queue.by_value"}
+  - {rule: terraform_block_refused, target: "aws_sqs_queue.bad_lifecycle"}
+  - {rule: missing_file, target: "output.missing_file"}
+  - {rule: attribute_misread, target: "output.misread"}
+  - {rule: module_argument_type, target: "module.queue"}
+  - {rule: module_provider_refused, target: "module.buckets"}
+must_not_report:
+  - {rule: invalid_version_constraint, target: "terraform.required_providers.aws"}
+  - {rule: invalid_variable_type, target: "var.valid"}
+  - {rule: default_refused_by_validation, target: "var.valid"}
+  - {rule: function_argument_type, target: "aws_sqs_queue.valid"}
+  - {rule: function_value_refused, target: "aws_sqs_queue.valid"}
+  - {rule: expression_refused, target: "aws_sqs_queue.valid"}
+  - {rule: unknown_resource_type, target: "random_password.valid"}
+  - {rule: known_after_apply, target: "aws_subnet.valid"}
+  - {rule: provider_chosen_by_value, target: "aws_sqs_queue.valid"}
+  - {rule: terraform_block_refused, target: "aws_sqs_queue.valid"}
+  - {rule: missing_file, target: "output.existing_file"}
+  - {rule: attribute_misread, target: "output.valid"}
+  - {rule: module_argument_type, target: "module.valid"}
+  - {rule: module_provider_refused, target: "module.one_bucket"}

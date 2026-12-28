@@ -1,0 +1,7268 @@
+{
+ "format_version": 1,
+ "id": "kubernetes-base",
+ "provider": "kubernetes",
+ "provider_version": "3.6.0",
+ "resources": {
+  "kubernetes_network_policy": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "single_block": [
+       "metadata",
+       "spec"
+      ],
+      "string": [
+       "id"
+      ]
+     },
+     "required": [
+      "metadata",
+      "spec"
+     ]
+    },
+    "metadata": {
+     "kinds": {
+      "map(string)": [
+       "annotations",
+       "labels"
+      ],
+      "number": [
+       "generation"
+      ],
+      "string": [
+       "generate_name",
+       "name",
+       "namespace",
+       "resource_version",
+       "uid"
+      ]
+     },
+     "lengths": {
+      "generate_name": [
+       null,
+       63
+      ],
+      "name": [
+       null,
+       253
+      ]
+     },
+     "refused_characters": {
+      "generate_name": "A_. /:@#,+()=*!",
+      "name": "A_ /:@#,+()=*!"
+     }
+    },
+    "spec": {
+     "kinds": {
+      "block": [
+       "egress",
+       "ingress"
+      ],
+      "list(string)": [
+       "policy_types"
+      ],
+      "single_block": [
+       "pod_selector"
+      ]
+     },
+     "required": [
+      "pod_selector",
+      "policy_types"
+     ]
+    },
+    "spec.egress": {
+     "kinds": {
+      "block": [
+       "ports",
+       "to"
+      ]
+     }
+    },
+    "spec.egress.ports": {
+     "kinds": {
+      "number": [
+       "end_port"
+      ],
+      "string": [
+       "port",
+       "protocol"
+      ]
+     },
+     "whole": [
+      "end_port"
+     ]
+    },
+    "spec.egress.to": {
+     "kinds": {
+      "single_block": [
+       "ip_block",
+       "namespace_selector",
+       "pod_selector"
+      ]
+     }
+    },
+    "spec.egress.to.ip_block": {
+     "kinds": {
+      "list(string)": [
+       "except"
+      ],
+      "string": [
+       "cidr"
+      ]
+     }
+    },
+    "spec.egress.to.namespace_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.egress.to.namespace_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.egress.to.pod_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.egress.to.pod_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.ingress": {
+     "kinds": {
+      "block": [
+       "from",
+       "ports"
+      ]
+     }
+    },
+    "spec.ingress.from": {
+     "kinds": {
+      "single_block": [
+       "ip_block",
+       "namespace_selector",
+       "pod_selector"
+      ]
+     }
+    },
+    "spec.ingress.from.ip_block": {
+     "kinds": {
+      "list(string)": [
+       "except"
+      ],
+      "string": [
+       "cidr"
+      ]
+     }
+    },
+    "spec.ingress.from.namespace_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.ingress.from.namespace_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.ingress.from.pod_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.ingress.from.pod_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.ingress.ports": {
+     "kinds": {
+      "number": [
+       "end_port"
+      ],
+      "string": [
+       "port",
+       "protocol"
+      ]
+     },
+     "whole": [
+      "end_port"
+     ]
+    },
+    "spec.pod_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.pod_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    }
+   },
+   "computed_when_absent": [
+    "id"
+   ],
+   "force_new_nested": {
+    "metadata": [
+     "generate_name",
+     "name",
+     "namespace"
+    ]
+   },
+   "nested_blocks": {
+    "metadata": [
+     "annotations",
+     "generate_name",
+     "generation",
+     "labels",
+     "name",
+     "namespace",
+     "resource_version",
+     "uid"
+    ],
+    "spec": [
+     "egress",
+     "ingress",
+     "pod_selector",
+     "policy_types"
+    ],
+    "spec.egress": [
+     "ports",
+     "to"
+    ],
+    "spec.egress.ports": [
+     "end_port",
+     "port",
+     "protocol"
+    ],
+    "spec.egress.to": [
+     "ip_block",
+     "namespace_selector",
+     "pod_selector"
+    ],
+    "spec.egress.to.ip_block": [
+     "cidr",
+     "except"
+    ],
+    "spec.egress.to.namespace_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.egress.to.namespace_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.egress.to.pod_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.egress.to.pod_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.ingress": [
+     "from",
+     "ports"
+    ],
+    "spec.ingress.from": [
+     "ip_block",
+     "namespace_selector",
+     "pod_selector"
+    ],
+    "spec.ingress.from.ip_block": [
+     "cidr",
+     "except"
+    ],
+    "spec.ingress.from.namespace_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.ingress.from.namespace_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.ingress.from.pod_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.ingress.from.pod_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.ingress.ports": [
+     "end_port",
+     "port",
+     "protocol"
+    ],
+    "spec.pod_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.pod_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ]
+   },
+   "required": [
+    "metadata",
+    "spec"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "metadata",
+    "provider",
+    "provisioner",
+    "spec"
+   ]
+  },
+  "kubernetes_network_policy_v1": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "single_block": [
+       "metadata",
+       "spec"
+      ],
+      "string": [
+       "id"
+      ]
+     },
+     "required": [
+      "metadata",
+      "spec"
+     ]
+    },
+    "metadata": {
+     "kinds": {
+      "map(string)": [
+       "annotations",
+       "labels"
+      ],
+      "number": [
+       "generation"
+      ],
+      "string": [
+       "generate_name",
+       "name",
+       "namespace",
+       "resource_version",
+       "uid"
+      ]
+     },
+     "lengths": {
+      "generate_name": [
+       null,
+       63
+      ],
+      "name": [
+       null,
+       253
+      ]
+     },
+     "refused_characters": {
+      "generate_name": "A_. /:@#,+()=*!",
+      "name": "A_ /:@#,+()=*!"
+     }
+    },
+    "spec": {
+     "kinds": {
+      "block": [
+       "egress",
+       "ingress"
+      ],
+      "list(string)": [
+       "policy_types"
+      ],
+      "single_block": [
+       "pod_selector"
+      ]
+     },
+     "required": [
+      "pod_selector",
+      "policy_types"
+     ]
+    },
+    "spec.egress": {
+     "kinds": {
+      "block": [
+       "ports",
+       "to"
+      ]
+     }
+    },
+    "spec.egress.ports": {
+     "kinds": {
+      "number": [
+       "end_port"
+      ],
+      "string": [
+       "port",
+       "protocol"
+      ]
+     },
+     "whole": [
+      "end_port"
+     ]
+    },
+    "spec.egress.to": {
+     "kinds": {
+      "single_block": [
+       "ip_block",
+       "namespace_selector",
+       "pod_selector"
+      ]
+     }
+    },
+    "spec.egress.to.ip_block": {
+     "kinds": {
+      "list(string)": [
+       "except"
+      ],
+      "string": [
+       "cidr"
+      ]
+     }
+    },
+    "spec.egress.to.namespace_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.egress.to.namespace_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.egress.to.pod_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.egress.to.pod_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.ingress": {
+     "kinds": {
+      "block": [
+       "from",
+       "ports"
+      ]
+     }
+    },
+    "spec.ingress.from": {
+     "kinds": {
+      "single_block": [
+       "ip_block",
+       "namespace_selector",
+       "pod_selector"
+      ]
+     }
+    },
+    "spec.ingress.from.ip_block": {
+     "kinds": {
+      "list(string)": [
+       "except"
+      ],
+      "string": [
+       "cidr"
+      ]
+     }
+    },
+    "spec.ingress.from.namespace_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.ingress.from.namespace_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.ingress.from.pod_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.ingress.from.pod_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.ingress.ports": {
+     "kinds": {
+      "number": [
+       "end_port"
+      ],
+      "string": [
+       "port",
+       "protocol"
+      ]
+     },
+     "whole": [
+      "end_port"
+     ]
+    },
+    "spec.pod_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.pod_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    }
+   },
+   "computed_when_absent": [
+    "id"
+   ],
+   "force_new_nested": {
+    "metadata": [
+     "generate_name",
+     "name",
+     "namespace"
+    ]
+   },
+   "nested_blocks": {
+    "metadata": [
+     "annotations",
+     "generate_name",
+     "generation",
+     "labels",
+     "name",
+     "namespace",
+     "resource_version",
+     "uid"
+    ],
+    "spec": [
+     "egress",
+     "ingress",
+     "pod_selector",
+     "policy_types"
+    ],
+    "spec.egress": [
+     "ports",
+     "to"
+    ],
+    "spec.egress.ports": [
+     "end_port",
+     "port",
+     "protocol"
+    ],
+    "spec.egress.to": [
+     "ip_block",
+     "namespace_selector",
+     "pod_selector"
+    ],
+    "spec.egress.to.ip_block": [
+     "cidr",
+     "except"
+    ],
+    "spec.egress.to.namespace_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.egress.to.namespace_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.egress.to.pod_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.egress.to.pod_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.ingress": [
+     "from",
+     "ports"
+    ],
+    "spec.ingress.from": [
+     "ip_block",
+     "namespace_selector",
+     "pod_selector"
+    ],
+    "spec.ingress.from.ip_block": [
+     "cidr",
+     "except"
+    ],
+    "spec.ingress.from.namespace_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.ingress.from.namespace_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.ingress.from.pod_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.ingress.from.pod_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.ingress.ports": [
+     "end_port",
+     "port",
+     "protocol"
+    ],
+    "spec.pod_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.pod_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ]
+   },
+   "required": [
+    "metadata",
+    "spec"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "metadata",
+    "provider",
+    "provisioner",
+    "spec"
+   ]
+  },
+  "kubernetes_persistent_volume": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "block": [
+       "spec"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "single_block": [
+       "metadata"
+      ],
+      "string": [
+       "id"
+      ]
+     },
+     "required": [
+      "metadata",
+      "spec"
+     ]
+    },
+    "metadata": {
+     "kinds": {
+      "map(string)": [
+       "annotations",
+       "labels"
+      ],
+      "number": [
+       "generation"
+      ],
+      "string": [
+       "name",
+       "resource_version",
+       "uid"
+      ]
+     },
+     "lengths": {
+      "name": [
+       null,
+       253
+      ]
+     },
+     "refused_characters": {
+      "name": "A_ /:@#,+()=*!"
+     }
+    },
+    "spec": {
+     "kinds": {
+      "map(string)": [
+       "capacity"
+      ],
+      "set(string)": [
+       "access_modes",
+       "mount_options"
+      ],
+      "single_block": [
+       "claim_ref",
+       "node_affinity",
+       "persistent_volume_source"
+      ],
+      "string": [
+       "persistent_volume_reclaim_policy",
+       "storage_class_name",
+       "volume_mode"
+      ]
+     },
+     "required": [
+      "access_modes",
+      "capacity",
+      "persistent_volume_source"
+     ],
+     "values": {
+      "access_modes": [
+       "ReadWriteOnce",
+       "ReadOnlyMany",
+       "ReadWriteMany",
+       "ReadWriteOncePod"
+      ],
+      "persistent_volume_reclaim_policy": [
+       "Recycle",
+       "Delete",
+       "Retain"
+      ],
+      "volume_mode": [
+       "Block",
+       "Filesystem"
+      ]
+     }
+    },
+    "spec.claim_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "spec.node_affinity": {
+     "kinds": {
+      "single_block": [
+       "required"
+      ]
+     }
+    },
+    "spec.node_affinity.required": {
+     "kinds": {
+      "block": [
+       "node_selector_term"
+      ]
+     },
+     "required": [
+      "node_selector_term"
+     ]
+    },
+    "spec.node_affinity.required.node_selector_term": {
+     "kinds": {
+      "block": [
+       "match_expressions",
+       "match_fields"
+      ]
+     }
+    },
+    "spec.node_affinity.required.node_selector_term.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     },
+     "required": [
+      "key",
+      "operator"
+     ]
+    },
+    "spec.node_affinity.required.node_selector_term.match_fields": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     },
+     "required": [
+      "key",
+      "operator"
+     ]
+    },
+    "spec.persistent_volume_source": {
+     "kinds": {
+      "single_block": [
+       "aws_elastic_block_store",
+       "azure_disk",
+       "azure_file",
+       "ceph_fs",
+       "cinder",
+       "csi",
+       "fc",
+       "flex_volume",
+       "flocker",
+       "gce_persistent_disk",
+       "glusterfs",
+       "host_path",
+       "iscsi",
+       "local",
+       "nfs",
+       "photon_persistent_disk",
+       "quobyte",
+       "rbd",
+       "vsphere_volume"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.aws_elastic_block_store": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "number": [
+       "partition"
+      ],
+      "string": [
+       "fs_type",
+       "volume_id"
+      ]
+     },
+     "required": [
+      "volume_id"
+     ],
+     "whole": [
+      "partition"
+     ]
+    },
+    "spec.persistent_volume_source.azure_disk": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "caching_mode",
+       "data_disk_uri",
+       "disk_name",
+       "fs_type",
+       "kind"
+      ]
+     },
+     "required": [
+      "caching_mode",
+      "data_disk_uri",
+      "disk_name"
+     ]
+    },
+    "spec.persistent_volume_source.azure_file": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "secret_name",
+       "secret_namespace",
+       "share_name"
+      ]
+     },
+     "required": [
+      "secret_name",
+      "share_name"
+     ]
+    },
+    "spec.persistent_volume_source.ceph_fs": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "set(string)": [
+       "monitors"
+      ],
+      "single_block": [
+       "secret_ref"
+      ],
+      "string": [
+       "path",
+       "secret_file",
+       "user"
+      ]
+     },
+     "required": [
+      "monitors"
+     ]
+    },
+    "spec.persistent_volume_source.ceph_fs.secret_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.cinder": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "fs_type",
+       "volume_id"
+      ]
+     },
+     "required": [
+      "volume_id"
+     ]
+    },
+    "spec.persistent_volume_source.csi": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "map(string)": [
+       "volume_attributes"
+      ],
+      "single_block": [
+       "controller_expand_secret_ref",
+       "controller_publish_secret_ref",
+       "node_publish_secret_ref",
+       "node_stage_secret_ref"
+      ],
+      "string": [
+       "driver",
+       "fs_type",
+       "volume_handle"
+      ]
+     },
+     "required": [
+      "driver",
+      "volume_handle"
+     ]
+    },
+    "spec.persistent_volume_source.csi.controller_expand_secret_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.csi.controller_publish_secret_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.csi.node_publish_secret_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.csi.node_stage_secret_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.fc": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "number": [
+       "lun"
+      ],
+      "set(string)": [
+       "target_ww_ns"
+      ],
+      "string": [
+       "fs_type"
+      ]
+     },
+     "required": [
+      "lun",
+      "target_ww_ns"
+     ],
+     "whole": [
+      "lun"
+     ]
+    },
+    "spec.persistent_volume_source.flex_volume": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "map(string)": [
+       "options"
+      ],
+      "single_block": [
+       "secret_ref"
+      ],
+      "string": [
+       "driver",
+       "fs_type"
+      ]
+     },
+     "required": [
+      "driver"
+     ]
+    },
+    "spec.persistent_volume_source.flex_volume.secret_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.flocker": {
+     "kinds": {
+      "string": [
+       "dataset_name",
+       "dataset_uuid"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.gce_persistent_disk": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "number": [
+       "partition"
+      ],
+      "string": [
+       "fs_type",
+       "pd_name"
+      ]
+     },
+     "required": [
+      "pd_name"
+     ],
+     "whole": [
+      "partition"
+     ]
+    },
+    "spec.persistent_volume_source.glusterfs": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "endpoints_name",
+       "path"
+      ]
+     },
+     "required": [
+      "endpoints_name",
+      "path"
+     ]
+    },
+    "spec.persistent_volume_source.host_path": {
+     "kinds": {
+      "string": [
+       "path",
+       "type"
+      ]
+     },
+     "values": {
+      "type": [
+       "",
+       "DirectoryOrCreate",
+       "Directory",
+       "FileOrCreate",
+       "File",
+       "Socket",
+       "CharDevice",
+       "BlockDevice"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.iscsi": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "number": [
+       "lun"
+      ],
+      "string": [
+       "fs_type",
+       "iqn",
+       "iscsi_interface",
+       "target_portal"
+      ]
+     },
+     "required": [
+      "iqn",
+      "target_portal"
+     ],
+     "whole": [
+      "lun"
+     ]
+    },
+    "spec.persistent_volume_source.local": {
+     "kinds": {
+      "string": [
+       "path"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.nfs": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "path",
+       "server"
+      ]
+     },
+     "required": [
+      "path",
+      "server"
+     ]
+    },
+    "spec.persistent_volume_source.photon_persistent_disk": {
+     "kinds": {
+      "string": [
+       "fs_type",
+       "pd_id"
+      ]
+     },
+     "required": [
+      "pd_id"
+     ]
+    },
+    "spec.persistent_volume_source.quobyte": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "group",
+       "registry",
+       "user",
+       "volume"
+      ]
+     },
+     "required": [
+      "registry",
+      "volume"
+     ]
+    },
+    "spec.persistent_volume_source.rbd": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "set(string)": [
+       "ceph_monitors"
+      ],
+      "single_block": [
+       "secret_ref"
+      ],
+      "string": [
+       "fs_type",
+       "keyring",
+       "rados_user",
+       "rbd_image",
+       "rbd_pool"
+      ]
+     },
+     "required": [
+      "ceph_monitors",
+      "rbd_image"
+     ]
+    },
+    "spec.persistent_volume_source.rbd.secret_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.vsphere_volume": {
+     "kinds": {
+      "string": [
+       "fs_type",
+       "volume_path"
+      ]
+     },
+     "required": [
+      "volume_path"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create"
+      ]
+     }
+    }
+   },
+   "computed_when_absent": [
+    "id"
+   ],
+   "critical": true,
+   "force_new_nested": {
+    "metadata": [
+     "name"
+    ],
+    "spec": [
+     "volume_mode"
+    ],
+    "spec.node_affinity.required.node_selector_term": [
+     "match_expressions",
+     "match_fields"
+    ],
+    "spec.node_affinity.required.node_selector_term.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.node_affinity.required.node_selector_term.match_fields": [
+     "key",
+     "operator",
+     "values"
+    ]
+   },
+   "nested_blocks": {
+    "metadata": [
+     "annotations",
+     "generation",
+     "labels",
+     "name",
+     "resource_version",
+     "uid"
+    ],
+    "spec": [
+     "access_modes",
+     "capacity",
+     "claim_ref",
+     "mount_options",
+     "node_affinity",
+     "persistent_volume_reclaim_policy",
+     "persistent_volume_source",
+     "storage_class_name",
+     "volume_mode"
+    ],
+    "spec.claim_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.node_affinity": [
+     "required"
+    ],
+    "spec.node_affinity.required": [
+     "node_selector_term"
+    ],
+    "spec.node_affinity.required.node_selector_term": [
+     "match_expressions",
+     "match_fields"
+    ],
+    "spec.node_affinity.required.node_selector_term.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.node_affinity.required.node_selector_term.match_fields": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.persistent_volume_source": [
+     "aws_elastic_block_store",
+     "azure_disk",
+     "azure_file",
+     "ceph_fs",
+     "cinder",
+     "csi",
+     "fc",
+     "flex_volume",
+     "flocker",
+     "gce_persistent_disk",
+     "glusterfs",
+     "host_path",
+     "iscsi",
+     "local",
+     "nfs",
+     "photon_persistent_disk",
+     "quobyte",
+     "rbd",
+     "vsphere_volume"
+    ],
+    "spec.persistent_volume_source.aws_elastic_block_store": [
+     "fs_type",
+     "partition",
+     "read_only",
+     "volume_id"
+    ],
+    "spec.persistent_volume_source.azure_disk": [
+     "caching_mode",
+     "data_disk_uri",
+     "disk_name",
+     "fs_type",
+     "kind",
+     "read_only"
+    ],
+    "spec.persistent_volume_source.azure_file": [
+     "read_only",
+     "secret_name",
+     "secret_namespace",
+     "share_name"
+    ],
+    "spec.persistent_volume_source.ceph_fs": [
+     "monitors",
+     "path",
+     "read_only",
+     "secret_file",
+     "secret_ref",
+     "user"
+    ],
+    "spec.persistent_volume_source.ceph_fs.secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.persistent_volume_source.cinder": [
+     "fs_type",
+     "read_only",
+     "volume_id"
+    ],
+    "spec.persistent_volume_source.csi": [
+     "controller_expand_secret_ref",
+     "controller_publish_secret_ref",
+     "driver",
+     "fs_type",
+     "node_publish_secret_ref",
+     "node_stage_secret_ref",
+     "read_only",
+     "volume_attributes",
+     "volume_handle"
+    ],
+    "spec.persistent_volume_source.csi.controller_expand_secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.persistent_volume_source.csi.controller_publish_secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.persistent_volume_source.csi.node_publish_secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.persistent_volume_source.csi.node_stage_secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.persistent_volume_source.fc": [
+     "fs_type",
+     "lun",
+     "read_only",
+     "target_ww_ns"
+    ],
+    "spec.persistent_volume_source.flex_volume": [
+     "driver",
+     "fs_type",
+     "options",
+     "read_only",
+     "secret_ref"
+    ],
+    "spec.persistent_volume_source.flex_volume.secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.persistent_volume_source.flocker": [
+     "dataset_name",
+     "dataset_uuid"
+    ],
+    "spec.persistent_volume_source.gce_persistent_disk": [
+     "fs_type",
+     "partition",
+     "pd_name",
+     "read_only"
+    ],
+    "spec.persistent_volume_source.glusterfs": [
+     "endpoints_name",
+     "path",
+     "read_only"
+    ],
+    "spec.persistent_volume_source.host_path": [
+     "path",
+     "type"
+    ],
+    "spec.persistent_volume_source.iscsi": [
+     "fs_type",
+     "iqn",
+     "iscsi_interface",
+     "lun",
+     "read_only",
+     "target_portal"
+    ],
+    "spec.persistent_volume_source.local": [
+     "path"
+    ],
+    "spec.persistent_volume_source.nfs": [
+     "path",
+     "read_only",
+     "server"
+    ],
+    "spec.persistent_volume_source.photon_persistent_disk": [
+     "fs_type",
+     "pd_id"
+    ],
+    "spec.persistent_volume_source.quobyte": [
+     "group",
+     "read_only",
+     "registry",
+     "user",
+     "volume"
+    ],
+    "spec.persistent_volume_source.rbd": [
+     "ceph_monitors",
+     "fs_type",
+     "keyring",
+     "rados_user",
+     "rbd_image",
+     "rbd_pool",
+     "read_only",
+     "secret_ref"
+    ],
+    "spec.persistent_volume_source.rbd.secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.persistent_volume_source.vsphere_volume": [
+     "fs_type",
+     "volume_path"
+    ],
+    "timeouts": [
+     "create"
+    ]
+   },
+   "required": [
+    "metadata",
+    "spec"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "metadata",
+    "provider",
+    "provisioner",
+    "spec",
+    "timeouts"
+   ]
+  },
+  "kubernetes_persistent_volume_claim": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "bool": [
+       "wait_until_bound"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "single_block": [
+       "metadata",
+       "spec"
+      ],
+      "string": [
+       "id"
+      ]
+     },
+     "required": [
+      "metadata",
+      "spec"
+     ]
+    },
+    "metadata": {
+     "kinds": {
+      "map(string)": [
+       "annotations",
+       "labels"
+      ],
+      "number": [
+       "generation"
+      ],
+      "string": [
+       "generate_name",
+       "name",
+       "namespace",
+       "resource_version",
+       "uid"
+      ]
+     },
+     "lengths": {
+      "generate_name": [
+       null,
+       63
+      ],
+      "name": [
+       null,
+       253
+      ]
+     },
+     "refused_characters": {
+      "generate_name": "A_. /:@#,+()=*!",
+      "name": "A_ /:@#,+()=*!"
+     }
+    },
+    "spec": {
+     "kinds": {
+      "set(string)": [
+       "access_modes"
+      ],
+      "single_block": [
+       "resources",
+       "selector"
+      ],
+      "string": [
+       "storage_class_name",
+       "volume_mode",
+       "volume_name"
+      ]
+     },
+     "required": [
+      "access_modes",
+      "resources"
+     ],
+     "values": {
+      "access_modes": [
+       "ReadWriteOnce",
+       "ReadOnlyMany",
+       "ReadWriteMany",
+       "ReadWriteOncePod"
+      ],
+      "volume_mode": [
+       "Block",
+       "Filesystem"
+      ]
+     }
+    },
+    "spec.resources": {
+     "kinds": {
+      "map(string)": [
+       "limits",
+       "requests"
+      ]
+     }
+    },
+    "spec.selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create"
+      ]
+     }
+    }
+   },
+   "booleans": [
+    "wait_until_bound"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
+   "critical": true,
+   "force_new_nested": {
+    "metadata": [
+     "generate_name",
+     "name",
+     "namespace"
+    ],
+    "spec": [
+     "access_modes",
+     "selector",
+     "storage_class_name",
+     "volume_mode",
+     "volume_name"
+    ],
+    "spec.resources": [
+     "limits"
+    ]
+   },
+   "nested_blocks": {
+    "metadata": [
+     "annotations",
+     "generate_name",
+     "generation",
+     "labels",
+     "name",
+     "namespace",
+     "resource_version",
+     "uid"
+    ],
+    "spec": [
+     "access_modes",
+     "resources",
+     "selector",
+     "storage_class_name",
+     "volume_mode",
+     "volume_name"
+    ],
+    "spec.resources": [
+     "limits",
+     "requests"
+    ],
+    "spec.selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "timeouts": [
+     "create"
+    ]
+   },
+   "required": [
+    "metadata",
+    "spec"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "metadata",
+    "provider",
+    "provisioner",
+    "spec",
+    "timeouts",
+    "wait_until_bound"
+   ]
+  },
+  "kubernetes_persistent_volume_claim_v1": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "bool": [
+       "wait_until_bound"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "single_block": [
+       "metadata",
+       "spec"
+      ],
+      "string": [
+       "id"
+      ]
+     },
+     "required": [
+      "metadata",
+      "spec"
+     ]
+    },
+    "metadata": {
+     "kinds": {
+      "map(string)": [
+       "annotations",
+       "labels"
+      ],
+      "number": [
+       "generation"
+      ],
+      "string": [
+       "generate_name",
+       "name",
+       "namespace",
+       "resource_version",
+       "uid"
+      ]
+     },
+     "lengths": {
+      "generate_name": [
+       null,
+       63
+      ],
+      "name": [
+       null,
+       253
+      ]
+     },
+     "refused_characters": {
+      "generate_name": "A_. /:@#,+()=*!",
+      "name": "A_ /:@#,+()=*!"
+     }
+    },
+    "spec": {
+     "kinds": {
+      "set(string)": [
+       "access_modes"
+      ],
+      "single_block": [
+       "resources",
+       "selector"
+      ],
+      "string": [
+       "storage_class_name",
+       "volume_mode",
+       "volume_name"
+      ]
+     },
+     "required": [
+      "access_modes",
+      "resources"
+     ],
+     "values": {
+      "access_modes": [
+       "ReadWriteOnce",
+       "ReadOnlyMany",
+       "ReadWriteMany",
+       "ReadWriteOncePod"
+      ],
+      "volume_mode": [
+       "Block",
+       "Filesystem"
+      ]
+     }
+    },
+    "spec.resources": {
+     "kinds": {
+      "map(string)": [
+       "limits",
+       "requests"
+      ]
+     }
+    },
+    "spec.selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create"
+      ]
+     }
+    }
+   },
+   "booleans": [
+    "wait_until_bound"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
+   "critical": true,
+   "force_new_nested": {
+    "metadata": [
+     "generate_name",
+     "name",
+     "namespace"
+    ],
+    "spec": [
+     "access_modes",
+     "selector",
+     "storage_class_name",
+     "volume_mode",
+     "volume_name"
+    ],
+    "spec.resources": [
+     "limits"
+    ]
+   },
+   "nested_blocks": {
+    "metadata": [
+     "annotations",
+     "generate_name",
+     "generation",
+     "labels",
+     "name",
+     "namespace",
+     "resource_version",
+     "uid"
+    ],
+    "spec": [
+     "access_modes",
+     "resources",
+     "selector",
+     "storage_class_name",
+     "volume_mode",
+     "volume_name"
+    ],
+    "spec.resources": [
+     "limits",
+     "requests"
+    ],
+    "spec.selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "timeouts": [
+     "create"
+    ]
+   },
+   "required": [
+    "metadata",
+    "spec"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "metadata",
+    "provider",
+    "provisioner",
+    "spec",
+    "timeouts",
+    "wait_until_bound"
+   ]
+  },
+  "kubernetes_persistent_volume_v1": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "block": [
+       "spec"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "single_block": [
+       "metadata"
+      ],
+      "string": [
+       "id"
+      ]
+     },
+     "required": [
+      "metadata",
+      "spec"
+     ]
+    },
+    "metadata": {
+     "kinds": {
+      "map(string)": [
+       "annotations",
+       "labels"
+      ],
+      "number": [
+       "generation"
+      ],
+      "string": [
+       "name",
+       "resource_version",
+       "uid"
+      ]
+     },
+     "lengths": {
+      "name": [
+       null,
+       253
+      ]
+     },
+     "refused_characters": {
+      "name": "A_ /:@#,+()=*!"
+     }
+    },
+    "spec": {
+     "kinds": {
+      "map(string)": [
+       "capacity"
+      ],
+      "set(string)": [
+       "access_modes",
+       "mount_options"
+      ],
+      "single_block": [
+       "claim_ref",
+       "node_affinity",
+       "persistent_volume_source"
+      ],
+      "string": [
+       "persistent_volume_reclaim_policy",
+       "storage_class_name",
+       "volume_mode"
+      ]
+     },
+     "required": [
+      "access_modes",
+      "capacity",
+      "persistent_volume_source"
+     ],
+     "values": {
+      "access_modes": [
+       "ReadWriteOnce",
+       "ReadOnlyMany",
+       "ReadWriteMany",
+       "ReadWriteOncePod"
+      ],
+      "persistent_volume_reclaim_policy": [
+       "Recycle",
+       "Delete",
+       "Retain"
+      ],
+      "volume_mode": [
+       "Block",
+       "Filesystem"
+      ]
+     }
+    },
+    "spec.claim_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "spec.node_affinity": {
+     "kinds": {
+      "single_block": [
+       "required"
+      ]
+     }
+    },
+    "spec.node_affinity.required": {
+     "kinds": {
+      "block": [
+       "node_selector_term"
+      ]
+     },
+     "required": [
+      "node_selector_term"
+     ]
+    },
+    "spec.node_affinity.required.node_selector_term": {
+     "kinds": {
+      "block": [
+       "match_expressions",
+       "match_fields"
+      ]
+     }
+    },
+    "spec.node_affinity.required.node_selector_term.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     },
+     "required": [
+      "key",
+      "operator"
+     ]
+    },
+    "spec.node_affinity.required.node_selector_term.match_fields": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     },
+     "required": [
+      "key",
+      "operator"
+     ]
+    },
+    "spec.persistent_volume_source": {
+     "kinds": {
+      "single_block": [
+       "aws_elastic_block_store",
+       "azure_disk",
+       "azure_file",
+       "ceph_fs",
+       "cinder",
+       "csi",
+       "fc",
+       "flex_volume",
+       "flocker",
+       "gce_persistent_disk",
+       "glusterfs",
+       "host_path",
+       "iscsi",
+       "local",
+       "nfs",
+       "photon_persistent_disk",
+       "quobyte",
+       "rbd",
+       "vsphere_volume"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.aws_elastic_block_store": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "number": [
+       "partition"
+      ],
+      "string": [
+       "fs_type",
+       "volume_id"
+      ]
+     },
+     "required": [
+      "volume_id"
+     ],
+     "whole": [
+      "partition"
+     ]
+    },
+    "spec.persistent_volume_source.azure_disk": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "caching_mode",
+       "data_disk_uri",
+       "disk_name",
+       "fs_type",
+       "kind"
+      ]
+     },
+     "required": [
+      "caching_mode",
+      "data_disk_uri",
+      "disk_name"
+     ]
+    },
+    "spec.persistent_volume_source.azure_file": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "secret_name",
+       "secret_namespace",
+       "share_name"
+      ]
+     },
+     "required": [
+      "secret_name",
+      "share_name"
+     ]
+    },
+    "spec.persistent_volume_source.ceph_fs": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "set(string)": [
+       "monitors"
+      ],
+      "single_block": [
+       "secret_ref"
+      ],
+      "string": [
+       "path",
+       "secret_file",
+       "user"
+      ]
+     },
+     "required": [
+      "monitors"
+     ]
+    },
+    "spec.persistent_volume_source.ceph_fs.secret_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.cinder": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "fs_type",
+       "volume_id"
+      ]
+     },
+     "required": [
+      "volume_id"
+     ]
+    },
+    "spec.persistent_volume_source.csi": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "map(string)": [
+       "volume_attributes"
+      ],
+      "single_block": [
+       "controller_expand_secret_ref",
+       "controller_publish_secret_ref",
+       "node_publish_secret_ref",
+       "node_stage_secret_ref"
+      ],
+      "string": [
+       "driver",
+       "fs_type",
+       "volume_handle"
+      ]
+     },
+     "required": [
+      "driver",
+      "volume_handle"
+     ]
+    },
+    "spec.persistent_volume_source.csi.controller_expand_secret_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.csi.controller_publish_secret_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.csi.node_publish_secret_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.csi.node_stage_secret_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.fc": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "number": [
+       "lun"
+      ],
+      "set(string)": [
+       "target_ww_ns"
+      ],
+      "string": [
+       "fs_type"
+      ]
+     },
+     "required": [
+      "lun",
+      "target_ww_ns"
+     ],
+     "whole": [
+      "lun"
+     ]
+    },
+    "spec.persistent_volume_source.flex_volume": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "map(string)": [
+       "options"
+      ],
+      "single_block": [
+       "secret_ref"
+      ],
+      "string": [
+       "driver",
+       "fs_type"
+      ]
+     },
+     "required": [
+      "driver"
+     ]
+    },
+    "spec.persistent_volume_source.flex_volume.secret_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.flocker": {
+     "kinds": {
+      "string": [
+       "dataset_name",
+       "dataset_uuid"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.gce_persistent_disk": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "number": [
+       "partition"
+      ],
+      "string": [
+       "fs_type",
+       "pd_name"
+      ]
+     },
+     "required": [
+      "pd_name"
+     ],
+     "whole": [
+      "partition"
+     ]
+    },
+    "spec.persistent_volume_source.glusterfs": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "endpoints_name",
+       "path"
+      ]
+     },
+     "required": [
+      "endpoints_name",
+      "path"
+     ]
+    },
+    "spec.persistent_volume_source.host_path": {
+     "kinds": {
+      "string": [
+       "path",
+       "type"
+      ]
+     },
+     "values": {
+      "type": [
+       "",
+       "DirectoryOrCreate",
+       "Directory",
+       "FileOrCreate",
+       "File",
+       "Socket",
+       "CharDevice",
+       "BlockDevice"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.iscsi": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "number": [
+       "lun"
+      ],
+      "string": [
+       "fs_type",
+       "iqn",
+       "iscsi_interface",
+       "target_portal"
+      ]
+     },
+     "required": [
+      "iqn",
+      "target_portal"
+     ],
+     "whole": [
+      "lun"
+     ]
+    },
+    "spec.persistent_volume_source.local": {
+     "kinds": {
+      "string": [
+       "path"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.nfs": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "path",
+       "server"
+      ]
+     },
+     "required": [
+      "path",
+      "server"
+     ]
+    },
+    "spec.persistent_volume_source.photon_persistent_disk": {
+     "kinds": {
+      "string": [
+       "fs_type",
+       "pd_id"
+      ]
+     },
+     "required": [
+      "pd_id"
+     ]
+    },
+    "spec.persistent_volume_source.quobyte": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "group",
+       "registry",
+       "user",
+       "volume"
+      ]
+     },
+     "required": [
+      "registry",
+      "volume"
+     ]
+    },
+    "spec.persistent_volume_source.rbd": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "set(string)": [
+       "ceph_monitors"
+      ],
+      "single_block": [
+       "secret_ref"
+      ],
+      "string": [
+       "fs_type",
+       "keyring",
+       "rados_user",
+       "rbd_image",
+       "rbd_pool"
+      ]
+     },
+     "required": [
+      "ceph_monitors",
+      "rbd_image"
+     ]
+    },
+    "spec.persistent_volume_source.rbd.secret_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     }
+    },
+    "spec.persistent_volume_source.vsphere_volume": {
+     "kinds": {
+      "string": [
+       "fs_type",
+       "volume_path"
+      ]
+     },
+     "required": [
+      "volume_path"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create"
+      ]
+     }
+    }
+   },
+   "computed_when_absent": [
+    "id"
+   ],
+   "critical": true,
+   "force_new_nested": {
+    "metadata": [
+     "name"
+    ],
+    "spec": [
+     "volume_mode"
+    ],
+    "spec.node_affinity.required.node_selector_term": [
+     "match_expressions",
+     "match_fields"
+    ],
+    "spec.node_affinity.required.node_selector_term.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.node_affinity.required.node_selector_term.match_fields": [
+     "key",
+     "operator",
+     "values"
+    ]
+   },
+   "nested_blocks": {
+    "metadata": [
+     "annotations",
+     "generation",
+     "labels",
+     "name",
+     "resource_version",
+     "uid"
+    ],
+    "spec": [
+     "access_modes",
+     "capacity",
+     "claim_ref",
+     "mount_options",
+     "node_affinity",
+     "persistent_volume_reclaim_policy",
+     "persistent_volume_source",
+     "storage_class_name",
+     "volume_mode"
+    ],
+    "spec.claim_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.node_affinity": [
+     "required"
+    ],
+    "spec.node_affinity.required": [
+     "node_selector_term"
+    ],
+    "spec.node_affinity.required.node_selector_term": [
+     "match_expressions",
+     "match_fields"
+    ],
+    "spec.node_affinity.required.node_selector_term.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.node_affinity.required.node_selector_term.match_fields": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.persistent_volume_source": [
+     "aws_elastic_block_store",
+     "azure_disk",
+     "azure_file",
+     "ceph_fs",
+     "cinder",
+     "csi",
+     "fc",
+     "flex_volume",
+     "flocker",
+     "gce_persistent_disk",
+     "glusterfs",
+     "host_path",
+     "iscsi",
+     "local",
+     "nfs",
+     "photon_persistent_disk",
+     "quobyte",
+     "rbd",
+     "vsphere_volume"
+    ],
+    "spec.persistent_volume_source.aws_elastic_block_store": [
+     "fs_type",
+     "partition",
+     "read_only",
+     "volume_id"
+    ],
+    "spec.persistent_volume_source.azure_disk": [
+     "caching_mode",
+     "data_disk_uri",
+     "disk_name",
+     "fs_type",
+     "kind",
+     "read_only"
+    ],
+    "spec.persistent_volume_source.azure_file": [
+     "read_only",
+     "secret_name",
+     "secret_namespace",
+     "share_name"
+    ],
+    "spec.persistent_volume_source.ceph_fs": [
+     "monitors",
+     "path",
+     "read_only",
+     "secret_file",
+     "secret_ref",
+     "user"
+    ],
+    "spec.persistent_volume_source.ceph_fs.secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.persistent_volume_source.cinder": [
+     "fs_type",
+     "read_only",
+     "volume_id"
+    ],
+    "spec.persistent_volume_source.csi": [
+     "controller_expand_secret_ref",
+     "controller_publish_secret_ref",
+     "driver",
+     "fs_type",
+     "node_publish_secret_ref",
+     "node_stage_secret_ref",
+     "read_only",
+     "volume_attributes",
+     "volume_handle"
+    ],
+    "spec.persistent_volume_source.csi.controller_expand_secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.persistent_volume_source.csi.controller_publish_secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.persistent_volume_source.csi.node_publish_secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.persistent_volume_source.csi.node_stage_secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.persistent_volume_source.fc": [
+     "fs_type",
+     "lun",
+     "read_only",
+     "target_ww_ns"
+    ],
+    "spec.persistent_volume_source.flex_volume": [
+     "driver",
+     "fs_type",
+     "options",
+     "read_only",
+     "secret_ref"
+    ],
+    "spec.persistent_volume_source.flex_volume.secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.persistent_volume_source.flocker": [
+     "dataset_name",
+     "dataset_uuid"
+    ],
+    "spec.persistent_volume_source.gce_persistent_disk": [
+     "fs_type",
+     "partition",
+     "pd_name",
+     "read_only"
+    ],
+    "spec.persistent_volume_source.glusterfs": [
+     "endpoints_name",
+     "path",
+     "read_only"
+    ],
+    "spec.persistent_volume_source.host_path": [
+     "path",
+     "type"
+    ],
+    "spec.persistent_volume_source.iscsi": [
+     "fs_type",
+     "iqn",
+     "iscsi_interface",
+     "lun",
+     "read_only",
+     "target_portal"
+    ],
+    "spec.persistent_volume_source.local": [
+     "path"
+    ],
+    "spec.persistent_volume_source.nfs": [
+     "path",
+     "read_only",
+     "server"
+    ],
+    "spec.persistent_volume_source.photon_persistent_disk": [
+     "fs_type",
+     "pd_id"
+    ],
+    "spec.persistent_volume_source.quobyte": [
+     "group",
+     "read_only",
+     "registry",
+     "user",
+     "volume"
+    ],
+    "spec.persistent_volume_source.rbd": [
+     "ceph_monitors",
+     "fs_type",
+     "keyring",
+     "rados_user",
+     "rbd_image",
+     "rbd_pool",
+     "read_only",
+     "secret_ref"
+    ],
+    "spec.persistent_volume_source.rbd.secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.persistent_volume_source.vsphere_volume": [
+     "fs_type",
+     "volume_path"
+    ],
+    "timeouts": [
+     "create"
+    ]
+   },
+   "required": [
+    "metadata",
+    "spec"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "metadata",
+    "provider",
+    "provisioner",
+    "spec",
+    "timeouts"
+   ]
+  },
+  "kubernetes_pod": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "list(string)": [
+       "target_state"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "single_block": [
+       "metadata",
+       "spec"
+      ],
+      "string": [
+       "id"
+      ]
+     },
+     "required": [
+      "metadata",
+      "spec"
+     ],
+     "values": {
+      "target_state": [
+       "Pending",
+       "Running",
+       "Succeeded",
+       "Failed",
+       "Unknown"
+      ]
+     }
+    },
+    "metadata": {
+     "kinds": {
+      "map(string)": [
+       "annotations",
+       "labels"
+      ],
+      "number": [
+       "generation"
+      ],
+      "string": [
+       "generate_name",
+       "name",
+       "namespace",
+       "resource_version",
+       "uid"
+      ]
+     },
+     "lengths": {
+      "generate_name": [
+       null,
+       63
+      ],
+      "name": [
+       null,
+       253
+      ]
+     },
+     "refused_characters": {
+      "generate_name": "A_. /:@#,+()=*!",
+      "name": "A_ /:@#,+()=*!"
+     }
+    },
+    "spec": {
+     "kinds": {
+      "block": [
+       "container",
+       "host_aliases",
+       "image_pull_secrets",
+       "init_container",
+       "readiness_gate",
+       "toleration",
+       "topology_spread_constraint",
+       "volume"
+      ],
+      "bool": [
+       "automount_service_account_token",
+       "enable_service_links",
+       "host_ipc",
+       "host_network",
+       "host_pid",
+       "share_process_namespace"
+      ],
+      "map(string)": [
+       "node_selector"
+      ],
+      "number": [
+       "active_deadline_seconds",
+       "termination_grace_period_seconds"
+      ],
+      "single_block": [
+       "affinity",
+       "dns_config",
+       "os",
+       "security_context"
+      ],
+      "string": [
+       "dns_policy",
+       "hostname",
+       "node_name",
+       "priority_class_name",
+       "restart_policy",
+       "runtime_class_name",
+       "scheduler_name",
+       "service_account_name",
+       "subdomain"
+      ]
+     },
+     "values": {
+      "dns_policy": [
+       "ClusterFirst",
+       "ClusterFirstWithHostNet",
+       "Default",
+       "None"
+      ],
+      "restart_policy": [
+       "Always",
+       "OnFailure",
+       "Never"
+      ]
+     },
+     "whole": [
+      "active_deadline_seconds",
+      "termination_grace_period_seconds"
+     ]
+    },
+    "spec.affinity": {
+     "kinds": {
+      "single_block": [
+       "node_affinity",
+       "pod_affinity",
+       "pod_anti_affinity"
+      ]
+     }
+    },
+    "spec.affinity.node_affinity": {
+     "kinds": {
+      "block": [
+       "preferred_during_scheduling_ignored_during_execution"
+      ],
+      "single_block": [
+       "required_during_scheduling_ignored_during_execution"
+      ]
+     }
+    },
+    "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution": {
+     "kinds": {
+      "number": [
+       "weight"
+      ],
+      "single_block": [
+       "preference"
+      ]
+     },
+     "required": [
+      "preference",
+      "weight"
+     ],
+     "whole": [
+      "weight"
+     ]
+    },
+    "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference": {
+     "kinds": {
+      "block": [
+       "match_expressions",
+       "match_fields"
+      ]
+     }
+    },
+    "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference.match_fields": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     },
+     "required": [
+      "key",
+      "operator"
+     ]
+    },
+    "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution": {
+     "kinds": {
+      "block": [
+       "node_selector_term"
+      ]
+     }
+    },
+    "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term": {
+     "kinds": {
+      "block": [
+       "match_expressions",
+       "match_fields"
+      ]
+     }
+    },
+    "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term.match_fields": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     },
+     "required": [
+      "key",
+      "operator"
+     ]
+    },
+    "spec.affinity.pod_affinity": {
+     "kinds": {
+      "block": [
+       "preferred_during_scheduling_ignored_during_execution",
+       "required_during_scheduling_ignored_during_execution"
+      ]
+     }
+    },
+    "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution": {
+     "kinds": {
+      "number": [
+       "weight"
+      ],
+      "single_block": [
+       "pod_affinity_term"
+      ]
+     },
+     "required": [
+      "pod_affinity_term",
+      "weight"
+     ],
+     "whole": [
+      "weight"
+     ]
+    },
+    "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term": {
+     "kinds": {
+      "block": [
+       "label_selector",
+       "namespace_selector"
+      ],
+      "set(string)": [
+       "namespaces"
+      ],
+      "string": [
+       "topology_key"
+      ]
+     },
+     "required": [
+      "topology_key"
+     ]
+    },
+    "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution": {
+     "kinds": {
+      "block": [
+       "label_selector",
+       "namespace_selector"
+      ],
+      "set(string)": [
+       "namespaces"
+      ],
+      "string": [
+       "topology_key"
+      ]
+     },
+     "required": [
+      "topology_key"
+     ]
+    },
+    "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.label_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.label_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.namespace_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.namespace_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.affinity.pod_anti_affinity": {
+     "kinds": {
+      "block": [
+       "preferred_during_scheduling_ignored_during_execution",
+       "required_during_scheduling_ignored_during_execution"
+      ]
+     }
+    },
+    "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution": {
+     "kinds": {
+      "number": [
+       "weight"
+      ],
+      "single_block": [
+       "pod_affinity_term"
+      ]
+     },
+     "required": [
+      "pod_affinity_term",
+      "weight"
+     ],
+     "whole": [
+      "weight"
+     ]
+    },
+    "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term": {
+     "kinds": {
+      "block": [
+       "label_selector",
+       "namespace_selector"
+      ],
+      "set(string)": [
+       "namespaces"
+      ],
+      "string": [
+       "topology_key"
+      ]
+     },
+     "required": [
+      "topology_key"
+     ]
+    },
+    "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution": {
+     "kinds": {
+      "block": [
+       "label_selector",
+       "namespace_selector"
+      ],
+      "set(string)": [
+       "namespaces"
+      ],
+      "string": [
+       "topology_key"
+      ]
+     },
+     "required": [
+      "topology_key"
+     ]
+    },
+    "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.label_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.label_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.namespace_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.namespace_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.container": {
+     "kinds": {
+      "block": [
+       "env",
+       "env_from",
+       "port",
+       "volume_device",
+       "volume_mount"
+      ],
+      "bool": [
+       "stdin",
+       "stdin_once",
+       "tty"
+      ],
+      "list(string)": [
+       "args",
+       "command"
+      ],
+      "single_block": [
+       "lifecycle",
+       "liveness_probe",
+       "readiness_probe",
+       "resources",
+       "security_context",
+       "startup_probe"
+      ],
+      "string": [
+       "image",
+       "image_pull_policy",
+       "name",
+       "restart_policy",
+       "termination_message_path",
+       "termination_message_policy",
+       "working_dir"
+      ]
+     },
+     "required": [
+      "name"
+     ],
+     "values": {
+      "restart_policy": [
+       "Always"
+      ],
+      "termination_message_policy": [
+       "File",
+       "FallbackToLogsOnError"
+      ]
+     }
+    },
+    "spec.container.env": {
+     "kinds": {
+      "single_block": [
+       "value_from"
+      ],
+      "string": [
+       "name",
+       "value"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "spec.container.env.value_from": {
+     "kinds": {
+      "single_block": [
+       "config_map_key_ref",
+       "field_ref",
+       "resource_field_ref",
+       "secret_key_ref"
+      ]
+     }
+    },
+    "spec.container.env.value_from.config_map_key_ref": {
+     "kinds": {
+      "bool": [
+       "optional"
+      ],
+      "string": [
+       "key",
+       "name"
+      ]
+     }
+    },
+    "spec.container.env.value_from.field_ref": {
+     "kinds": {
+      "string": [
+       "api_version",
+       "field_path"
+      ]
+     }
+    },
+    "spec.container.env.value_from.resource_field_ref": {
+     "kinds": {
+      "string": [
+       "container_name",
+       "divisor",
+       "resource"
+      ]
+     },
+     "refused_characters": {
+      "divisor": "A_- /:@#,+()=*!"
+     },
+     "required": [
+      "resource"
+     ]
+    },
+    "spec.container.env.value_from.secret_key_ref": {
+     "kinds": {
+      "bool": [
+       "optional"
+      ],
+      "string": [
+       "key",
+       "name"
+      ]
+     }
+    },
+    "spec.container.env_from": {
+     "kinds": {
+      "single_block": [
+       "config_map_ref",
+       "secret_ref"
+      ],
+      "string": [
+       "prefix"
+      ]
+     }
+    },
+    "spec.container.env_from.config_map_ref": {
+     "kinds": {
+      "bool": [
+       "optional"
+      ],
+      "string": [
+       "name"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "spec.container.env_from.secret_ref": {
+     "kinds": {
+      "bool": [
+       "optional"
+      ],
+      "string": [
+       "name"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "spec.container.lifecycle": {
+     "kinds": {
+      "block": [
+       "post_start",
+       "pre_stop"
+      ]
+     }
+    },
+    "spec.container.lifecycle.post_start": {
+     "kinds": {
+      "block": [
+       "tcp_socket"
+      ],
+      "single_block": [
+       "exec",
+       "http_get"
+      ]
+     }
+    },
+    "spec.container.lifecycle.post_start.exec": {
+     "kinds": {
+      "list(string)": [
+       "command"
+      ]
+     }
+    },
+    "spec.container.lifecycle.post_start.http_get": {
+     "kinds": {
+      "block": [
+       "http_header"
+      ],
+      "string": [
+       "host",
+       "path",
+       "port",
+       "scheme"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "values": {
+      "scheme": [
+       "HTTP",
+       "HTTPS"
+      ]
+     }
+    },
+    "spec.container.lifecycle.post_start.http_get.http_header": {
+     "kinds": {
+      "string": [
+       "name",
+       "value"
+      ]
+     }
+    },
+    "spec.container.lifecycle.post_start.tcp_socket": {
+     "kinds": {
+      "string": [
+       "port"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "required": [
+      "port"
+     ]
+    },
+    "spec.container.lifecycle.pre_stop": {
+     "kinds": {
+      "block": [
+       "tcp_socket"
+      ],
+      "single_block": [
+       "exec",
+       "http_get"
+      ]
+     }
+    },
+    "spec.container.lifecycle.pre_stop.exec": {
+     "kinds": {
+      "list(string)": [
+       "command"
+      ]
+     }
+    },
+    "spec.container.lifecycle.pre_stop.http_get": {
+     "kinds": {
+      "block": [
+       "http_header"
+      ],
+      "string": [
+       "host",
+       "path",
+       "port",
+       "scheme"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "values": {
+      "scheme": [
+       "HTTP",
+       "HTTPS"
+      ]
+     }
+    },
+    "spec.container.lifecycle.pre_stop.http_get.http_header": {
+     "kinds": {
+      "string": [
+       "name",
+       "value"
+      ]
+     }
+    },
+    "spec.container.lifecycle.pre_stop.tcp_socket": {
+     "kinds": {
+      "string": [
+       "port"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "required": [
+      "port"
+     ]
+    },
+    "spec.container.liveness_probe": {
+     "kinds": {
+      "block": [
+       "grpc",
+       "tcp_socket"
+      ],
+      "number": [
+       "failure_threshold",
+       "initial_delay_seconds",
+       "period_seconds",
+       "success_threshold",
+       "timeout_seconds"
+      ],
+      "single_block": [
+       "exec",
+       "http_get"
+      ]
+     },
+     "whole": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "spec.container.liveness_probe.exec": {
+     "kinds": {
+      "list(string)": [
+       "command"
+      ]
+     }
+    },
+    "spec.container.liveness_probe.grpc": {
+     "kinds": {
+      "number": [
+       "port"
+      ],
+      "string": [
+       "service"
+      ]
+     },
+     "required": [
+      "port"
+     ],
+     "whole": [
+      "port"
+     ]
+    },
+    "spec.container.liveness_probe.http_get": {
+     "kinds": {
+      "block": [
+       "http_header"
+      ],
+      "string": [
+       "host",
+       "path",
+       "port",
+       "scheme"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "values": {
+      "scheme": [
+       "HTTP",
+       "HTTPS"
+      ]
+     }
+    },
+    "spec.container.liveness_probe.http_get.http_header": {
+     "kinds": {
+      "string": [
+       "name",
+       "value"
+      ]
+     }
+    },
+    "spec.container.liveness_probe.tcp_socket": {
+     "kinds": {
+      "string": [
+       "port"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "required": [
+      "port"
+     ]
+    },
+    "spec.container.port": {
+     "kinds": {
+      "number": [
+       "container_port",
+       "host_port"
+      ],
+      "string": [
+       "host_ip",
+       "name",
+       "protocol"
+      ]
+     },
+     "lengths": {
+      "name": [
+       null,
+       15
+      ]
+     },
+     "ranges": {
+      "host_port": [
+       1,
+       65535
+      ]
+     },
+     "refused_characters": {
+      "name": "A_. /:@#,+()=*!"
+     },
+     "required": [
+      "container_port"
+     ],
+     "values": {
+      "protocol": [
+       "TCP",
+       "UDP"
+      ]
+     },
+     "whole": [
+      "container_port",
+      "host_port"
+     ]
+    },
+    "spec.container.readiness_probe": {
+     "kinds": {
+      "block": [
+       "grpc",
+       "tcp_socket"
+      ],
+      "number": [
+       "failure_threshold",
+       "initial_delay_seconds",
+       "period_seconds",
+       "success_threshold",
+       "timeout_seconds"
+      ],
+      "single_block": [
+       "exec",
+       "http_get"
+      ]
+     },
+     "whole": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "spec.container.readiness_probe.exec": {
+     "kinds": {
+      "list(string)": [
+       "command"
+      ]
+     }
+    },
+    "spec.container.readiness_probe.grpc": {
+     "kinds": {
+      "number": [
+       "port"
+      ],
+      "string": [
+       "service"
+      ]
+     },
+     "required": [
+      "port"
+     ],
+     "whole": [
+      "port"
+     ]
+    },
+    "spec.container.readiness_probe.http_get": {
+     "kinds": {
+      "block": [
+       "http_header"
+      ],
+      "string": [
+       "host",
+       "path",
+       "port",
+       "scheme"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "values": {
+      "scheme": [
+       "HTTP",
+       "HTTPS"
+      ]
+     }
+    },
+    "spec.container.readiness_probe.http_get.http_header": {
+     "kinds": {
+      "string": [
+       "name",
+       "value"
+      ]
+     }
+    },
+    "spec.container.readiness_probe.tcp_socket": {
+     "kinds": {
+      "string": [
+       "port"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "required": [
+      "port"
+     ]
+    },
+    "spec.container.resources": {
+     "kinds": {
+      "map(string)": [
+       "limits",
+       "requests"
+      ]
+     }
+    },
+    "spec.container.security_context": {
+     "kinds": {
+      "bool": [
+       "allow_privilege_escalation",
+       "privileged",
+       "read_only_root_filesystem",
+       "run_as_non_root"
+      ],
+      "single_block": [
+       "capabilities",
+       "se_linux_options",
+       "seccomp_profile"
+      ],
+      "string": [
+       "run_as_group",
+       "run_as_user"
+      ]
+     },
+     "lengths": {
+      "run_as_group": [
+       null,
+       19
+      ],
+      "run_as_user": [
+       null,
+       19
+      ]
+     },
+     "refused_characters": {
+      "run_as_group": "A_-. /:@#,+()=*!",
+      "run_as_user": "A_-. /:@#,+()=*!"
+     }
+    },
+    "spec.container.security_context.capabilities": {
+     "kinds": {
+      "list(string)": [
+       "add",
+       "drop"
+      ]
+     }
+    },
+    "spec.container.security_context.se_linux_options": {
+     "kinds": {
+      "string": [
+       "level",
+       "role",
+       "type",
+       "user"
+      ]
+     }
+    },
+    "spec.container.security_context.seccomp_profile": {
+     "kinds": {
+      "string": [
+       "localhost_profile",
+       "type"
+      ]
+     },
+     "values": {
+      "type": [
+       "Localhost",
+       "RuntimeDefault",
+       "Unconfined"
+      ]
+     }
+    },
+    "spec.container.startup_probe": {
+     "kinds": {
+      "block": [
+       "grpc",
+       "tcp_socket"
+      ],
+      "number": [
+       "failure_threshold",
+       "initial_delay_seconds",
+       "period_seconds",
+       "success_threshold",
+       "timeout_seconds"
+      ],
+      "single_block": [
+       "exec",
+       "http_get"
+      ]
+     },
+     "whole": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "spec.container.startup_probe.exec": {
+     "kinds": {
+      "list(string)": [
+       "command"
+      ]
+     }
+    },
+    "spec.container.startup_probe.grpc": {
+     "kinds": {
+      "number": [
+       "port"
+      ],
+      "string": [
+       "service"
+      ]
+     },
+     "required": [
+      "port"
+     ],
+     "whole": [
+      "port"
+     ]
+    },
+    "spec.container.startup_probe.http_get": {
+     "kinds": {
+      "block": [
+       "http_header"
+      ],
+      "string": [
+       "host",
+       "path",
+       "port",
+       "scheme"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "values": {
+      "scheme": [
+       "HTTP",
+       "HTTPS"
+      ]
+     }
+    },
+    "spec.container.startup_probe.http_get.http_header": {
+     "kinds": {
+      "string": [
+       "name",
+       "value"
+      ]
+     }
+    },
+    "spec.container.startup_probe.tcp_socket": {
+     "kinds": {
+      "string": [
+       "port"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "required": [
+      "port"
+     ]
+    },
+    "spec.container.volume_device": {
+     "kinds": {
+      "string": [
+       "device_path",
+       "name"
+      ]
+     },
+     "required": [
+      "device_path",
+      "name"
+     ]
+    },
+    "spec.container.volume_mount": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "mount_path",
+       "mount_propagation",
+       "name",
+       "sub_path",
+       "sub_path_expr"
+      ]
+     },
+     "required": [
+      "mount_path",
+      "name"
+     ],
+     "values": {
+      "mount_propagation": [
+       "None",
+       "HostToContainer",
+       "Bidirectional"
+      ]
+     }
+    },
+    "spec.dns_config": {
+     "formats": {
+      "nameservers": "ip"
+     },
+     "kinds": {
+      "block": [
+       "option"
+      ],
+      "list(string)": [
+       "nameservers",
+       "searches"
+      ]
+     },
+     "lengths": {
+      "searches": [
+       null,
+       253
+      ]
+     },
+     "refused_characters": {
+      "searches": "A_ /:@#,+()=*!"
+     }
+    },
+    "spec.dns_config.option": {
+     "kinds": {
+      "string": [
+       "name",
+       "value"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "spec.host_aliases": {
+     "formats": {
+      "ip": "ip"
+     },
+     "kinds": {
+      "list(string)": [
+       "hostnames"
+      ],
+      "string": [
+       "ip"
+      ]
+     },
+     "required": [
+      "hostnames",
+      "ip"
+     ]
+    },
+    "spec.image_pull_secrets": {
+     "kinds": {
+      "string": [
+       "name"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "spec.init_container": {
+     "kinds": {
+      "block": [
+       "env",
+       "env_from",
+       "port",
+       "volume_device",
+       "volume_mount"
+      ],
+      "bool": [
+       "stdin",
+       "stdin_once",
+       "tty"
+      ],
+      "list(string)": [
+       "args",
+       "command"
+      ],
+      "single_block": [
+       "lifecycle",
+       "liveness_probe",
+       "readiness_probe",
+       "resources",
+       "security_context",
+       "startup_probe"
+      ],
+      "string": [
+       "image",
+       "image_pull_policy",
+       "name",
+       "restart_policy",
+       "termination_message_path",
+       "termination_message_policy",
+       "working_dir"
+      ]
+     },
+     "required": [
+      "name"
+     ],
+     "values": {
+      "restart_policy": [
+       "Always"
+      ],
+      "termination_message_policy": [
+       "File",
+       "FallbackToLogsOnError"
+      ]
+     }
+    },
+    "spec.init_container.env": {
+     "kinds": {
+      "single_block": [
+       "value_from"
+      ],
+      "string": [
+       "name",
+       "value"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "spec.init_container.env.value_from": {
+     "kinds": {
+      "single_block": [
+       "config_map_key_ref",
+       "field_ref",
+       "resource_field_ref",
+       "secret_key_ref"
+      ]
+     }
+    },
+    "spec.init_container.env.value_from.config_map_key_ref": {
+     "kinds": {
+      "bool": [
+       "optional"
+      ],
+      "string": [
+       "key",
+       "name"
+      ]
+     }
+    },
+    "spec.init_container.env.value_from.field_ref": {
+     "kinds": {
+      "string": [
+       "api_version",
+       "field_path"
+      ]
+     }
+    },
+    "spec.init_container.env.value_from.resource_field_ref": {
+     "kinds": {
+      "string": [
+       "container_name",
+       "divisor",
+       "resource"
+      ]
+     },
+     "refused_characters": {
+      "divisor": "A_- /:@#,+()=*!"
+     },
+     "required": [
+      "resource"
+     ]
+    },
+    "spec.init_container.env.value_from.secret_key_ref": {
+     "kinds": {
+      "bool": [
+       "optional"
+      ],
+      "string": [
+       "key",
+       "name"
+      ]
+     }
+    },
+    "spec.init_container.env_from": {
+     "kinds": {
+      "single_block": [
+       "config_map_ref",
+       "secret_ref"
+      ],
+      "string": [
+       "prefix"
+      ]
+     }
+    },
+    "spec.init_container.env_from.config_map_ref": {
+     "kinds": {
+      "bool": [
+       "optional"
+      ],
+      "string": [
+       "name"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "spec.init_container.env_from.secret_ref": {
+     "kinds": {
+      "bool": [
+       "optional"
+      ],
+      "string": [
+       "name"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "spec.init_container.lifecycle": {
+     "kinds": {
+      "block": [
+       "post_start",
+       "pre_stop"
+      ]
+     }
+    },
+    "spec.init_container.lifecycle.post_start": {
+     "kinds": {
+      "block": [
+       "tcp_socket"
+      ],
+      "single_block": [
+       "exec",
+       "http_get"
+      ]
+     }
+    },
+    "spec.init_container.lifecycle.post_start.exec": {
+     "kinds": {
+      "list(string)": [
+       "command"
+      ]
+     }
+    },
+    "spec.init_container.lifecycle.post_start.http_get": {
+     "kinds": {
+      "block": [
+       "http_header"
+      ],
+      "string": [
+       "host",
+       "path",
+       "port",
+       "scheme"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "values": {
+      "scheme": [
+       "HTTP",
+       "HTTPS"
+      ]
+     }
+    },
+    "spec.init_container.lifecycle.post_start.http_get.http_header": {
+     "kinds": {
+      "string": [
+       "name",
+       "value"
+      ]
+     }
+    },
+    "spec.init_container.lifecycle.post_start.tcp_socket": {
+     "kinds": {
+      "string": [
+       "port"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "required": [
+      "port"
+     ]
+    },
+    "spec.init_container.lifecycle.pre_stop": {
+     "kinds": {
+      "block": [
+       "tcp_socket"
+      ],
+      "single_block": [
+       "exec",
+       "http_get"
+      ]
+     }
+    },
+    "spec.init_container.lifecycle.pre_stop.exec": {
+     "kinds": {
+      "list(string)": [
+       "command"
+      ]
+     }
+    },
+    "spec.init_container.lifecycle.pre_stop.http_get": {
+     "kinds": {
+      "block": [
+       "http_header"
+      ],
+      "string": [
+       "host",
+       "path",
+       "port",
+       "scheme"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "values": {
+      "scheme": [
+       "HTTP",
+       "HTTPS"
+      ]
+     }
+    },
+    "spec.init_container.lifecycle.pre_stop.http_get.http_header": {
+     "kinds": {
+      "string": [
+       "name",
+       "value"
+      ]
+     }
+    },
+    "spec.init_container.lifecycle.pre_stop.tcp_socket": {
+     "kinds": {
+      "string": [
+       "port"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "required": [
+      "port"
+     ]
+    },
+    "spec.init_container.liveness_probe": {
+     "kinds": {
+      "block": [
+       "grpc",
+       "tcp_socket"
+      ],
+      "number": [
+       "failure_threshold",
+       "initial_delay_seconds",
+       "period_seconds",
+       "success_threshold",
+       "timeout_seconds"
+      ],
+      "single_block": [
+       "exec",
+       "http_get"
+      ]
+     },
+     "whole": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "spec.init_container.liveness_probe.exec": {
+     "kinds": {
+      "list(string)": [
+       "command"
+      ]
+     }
+    },
+    "spec.init_container.liveness_probe.grpc": {
+     "kinds": {
+      "number": [
+       "port"
+      ],
+      "string": [
+       "service"
+      ]
+     },
+     "required": [
+      "port"
+     ],
+     "whole": [
+      "port"
+     ]
+    },
+    "spec.init_container.liveness_probe.http_get": {
+     "kinds": {
+      "block": [
+       "http_header"
+      ],
+      "string": [
+       "host",
+       "path",
+       "port",
+       "scheme"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "values": {
+      "scheme": [
+       "HTTP",
+       "HTTPS"
+      ]
+     }
+    },
+    "spec.init_container.liveness_probe.http_get.http_header": {
+     "kinds": {
+      "string": [
+       "name",
+       "value"
+      ]
+     }
+    },
+    "spec.init_container.liveness_probe.tcp_socket": {
+     "kinds": {
+      "string": [
+       "port"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "required": [
+      "port"
+     ]
+    },
+    "spec.init_container.port": {
+     "kinds": {
+      "number": [
+       "container_port",
+       "host_port"
+      ],
+      "string": [
+       "host_ip",
+       "name",
+       "protocol"
+      ]
+     },
+     "lengths": {
+      "name": [
+       null,
+       15
+      ]
+     },
+     "ranges": {
+      "host_port": [
+       1,
+       65535
+      ]
+     },
+     "refused_characters": {
+      "name": "A_. /:@#,+()=*!"
+     },
+     "required": [
+      "container_port"
+     ],
+     "values": {
+      "protocol": [
+       "TCP",
+       "UDP"
+      ]
+     },
+     "whole": [
+      "container_port",
+      "host_port"
+     ]
+    },
+    "spec.init_container.readiness_probe": {
+     "kinds": {
+      "block": [
+       "grpc",
+       "tcp_socket"
+      ],
+      "number": [
+       "failure_threshold",
+       "initial_delay_seconds",
+       "period_seconds",
+       "success_threshold",
+       "timeout_seconds"
+      ],
+      "single_block": [
+       "exec",
+       "http_get"
+      ]
+     },
+     "whole": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "spec.init_container.readiness_probe.exec": {
+     "kinds": {
+      "list(string)": [
+       "command"
+      ]
+     }
+    },
+    "spec.init_container.readiness_probe.grpc": {
+     "kinds": {
+      "number": [
+       "port"
+      ],
+      "string": [
+       "service"
+      ]
+     },
+     "required": [
+      "port"
+     ],
+     "whole": [
+      "port"
+     ]
+    },
+    "spec.init_container.readiness_probe.http_get": {
+     "kinds": {
+      "block": [
+       "http_header"
+      ],
+      "string": [
+       "host",
+       "path",
+       "port",
+       "scheme"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "values": {
+      "scheme": [
+       "HTTP",
+       "HTTPS"
+      ]
+     }
+    },
+    "spec.init_container.readiness_probe.http_get.http_header": {
+     "kinds": {
+      "string": [
+       "name",
+       "value"
+      ]
+     }
+    },
+    "spec.init_container.readiness_probe.tcp_socket": {
+     "kinds": {
+      "string": [
+       "port"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "required": [
+      "port"
+     ]
+    },
+    "spec.init_container.resources": {
+     "kinds": {
+      "map(string)": [
+       "limits",
+       "requests"
+      ]
+     }
+    },
+    "spec.init_container.security_context": {
+     "kinds": {
+      "bool": [
+       "allow_privilege_escalation",
+       "privileged",
+       "read_only_root_filesystem",
+       "run_as_non_root"
+      ],
+      "single_block": [
+       "capabilities",
+       "se_linux_options",
+       "seccomp_profile"
+      ],
+      "string": [
+       "run_as_group",
+       "run_as_user"
+      ]
+     },
+     "lengths": {
+      "run_as_group": [
+       null,
+       19
+      ],
+      "run_as_user": [
+       null,
+       19
+      ]
+     },
+     "refused_characters": {
+      "run_as_group": "A_-. /:@#,+()=*!",
+      "run_as_user": "A_-. /:@#,+()=*!"
+     }
+    },
+    "spec.init_container.security_context.capabilities": {
+     "kinds": {
+      "list(string)": [
+       "add",
+       "drop"
+      ]
+     }
+    },
+    "spec.init_container.security_context.se_linux_options": {
+     "kinds": {
+      "string": [
+       "level",
+       "role",
+       "type",
+       "user"
+      ]
+     }
+    },
+    "spec.init_container.security_context.seccomp_profile": {
+     "kinds": {
+      "string": [
+       "localhost_profile",
+       "type"
+      ]
+     },
+     "values": {
+      "type": [
+       "Localhost",
+       "RuntimeDefault",
+       "Unconfined"
+      ]
+     }
+    },
+    "spec.init_container.startup_probe": {
+     "kinds": {
+      "block": [
+       "grpc",
+       "tcp_socket"
+      ],
+      "number": [
+       "failure_threshold",
+       "initial_delay_seconds",
+       "period_seconds",
+       "success_threshold",
+       "timeout_seconds"
+      ],
+      "single_block": [
+       "exec",
+       "http_get"
+      ]
+     },
+     "whole": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "spec.init_container.startup_probe.exec": {
+     "kinds": {
+      "list(string)": [
+       "command"
+      ]
+     }
+    },
+    "spec.init_container.startup_probe.grpc": {
+     "kinds": {
+      "number": [
+       "port"
+      ],
+      "string": [
+       "service"
+      ]
+     },
+     "required": [
+      "port"
+     ],
+     "whole": [
+      "port"
+     ]
+    },
+    "spec.init_container.startup_probe.http_get": {
+     "kinds": {
+      "block": [
+       "http_header"
+      ],
+      "string": [
+       "host",
+       "path",
+       "port",
+       "scheme"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "values": {
+      "scheme": [
+       "HTTP",
+       "HTTPS"
+      ]
+     }
+    },
+    "spec.init_container.startup_probe.http_get.http_header": {
+     "kinds": {
+      "string": [
+       "name",
+       "value"
+      ]
+     }
+    },
+    "spec.init_container.startup_probe.tcp_socket": {
+     "kinds": {
+      "string": [
+       "port"
+      ]
+     },
+     "lengths": {
+      "port": [
+       null,
+       15
+      ]
+     },
+     "refused_characters": {
+      "port": "A_. /:@#,+()=*!"
+     },
+     "required": [
+      "port"
+     ]
+    },
+    "spec.init_container.volume_device": {
+     "kinds": {
+      "string": [
+       "device_path",
+       "name"
+      ]
+     },
+     "required": [
+      "device_path",
+      "name"
+     ]
+    },
+    "spec.init_container.volume_mount": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "mount_path",
+       "mount_propagation",
+       "name",
+       "sub_path",
+       "sub_path_expr"
+      ]
+     },
+     "required": [
+      "mount_path",
+      "name"
+     ],
+     "values": {
+      "mount_propagation": [
+       "None",
+       "HostToContainer",
+       "Bidirectional"
+      ]
+     }
+    },
+    "spec.os": {
+     "kinds": {
+      "string": [
+       "name"
+      ]
+     },
+     "required": [
+      "name"
+     ],
+     "values": {
+      "name": [
+       "linux",
+       "windows"
+      ]
+     }
+    },
+    "spec.readiness_gate": {
+     "kinds": {
+      "string": [
+       "condition_type"
+      ]
+     },
+     "required": [
+      "condition_type"
+     ]
+    },
+    "spec.security_context": {
+     "kinds": {
+      "block": [
+       "sysctl"
+      ],
+      "bool": [
+       "run_as_non_root"
+      ],
+      "set(number)": [
+       "supplemental_groups"
+      ],
+      "single_block": [
+       "se_linux_options",
+       "seccomp_profile",
+       "windows_options"
+      ],
+      "string": [
+       "fs_group",
+       "fs_group_change_policy",
+       "run_as_group",
+       "run_as_user"
+      ]
+     },
+     "lengths": {
+      "fs_group": [
+       null,
+       19
+      ],
+      "run_as_group": [
+       null,
+       19
+      ],
+      "run_as_user": [
+       null,
+       19
+      ]
+     },
+     "refused_characters": {
+      "fs_group": "A_-. /:@#,+()=*!",
+      "run_as_group": "A_-. /:@#,+()=*!",
+      "run_as_user": "A_-. /:@#,+()=*!"
+     },
+     "values": {
+      "fs_group_change_policy": [
+       "Always",
+       "OnRootMismatch"
+      ]
+     },
+     "whole": [
+      "supplemental_groups"
+     ]
+    },
+    "spec.security_context.se_linux_options": {
+     "kinds": {
+      "string": [
+       "level",
+       "role",
+       "type",
+       "user"
+      ]
+     }
+    },
+    "spec.security_context.seccomp_profile": {
+     "kinds": {
+      "string": [
+       "localhost_profile",
+       "type"
+      ]
+     },
+     "values": {
+      "type": [
+       "Localhost",
+       "RuntimeDefault",
+       "Unconfined"
+      ]
+     }
+    },
+    "spec.security_context.sysctl": {
+     "kinds": {
+      "string": [
+       "name",
+       "value"
+      ]
+     },
+     "required": [
+      "name",
+      "value"
+     ]
+    },
+    "spec.security_context.windows_options": {
+     "kinds": {
+      "bool": [
+       "host_process"
+      ],
+      "string": [
+       "gmsa_credential_spec",
+       "gmsa_credential_spec_name",
+       "run_as_username"
+      ]
+     }
+    },
+    "spec.toleration": {
+     "kinds": {
+      "string": [
+       "effect",
+       "key",
+       "operator",
+       "toleration_seconds",
+       "value"
+      ]
+     },
+     "lengths": {
+      "toleration_seconds": [
+       null,
+       19
+      ]
+     },
+     "refused_characters": {
+      "toleration_seconds": "A_-. /:@#,+()=*!"
+     },
+     "values": {
+      "effect": [
+       "NoSchedule",
+       "PreferNoSchedule",
+       "NoExecute"
+      ],
+      "operator": [
+       "Exists",
+       "Equal"
+      ]
+     }
+    },
+    "spec.topology_spread_constraint": {
+     "kinds": {
+      "block": [
+       "label_selector"
+      ],
+      "number": [
+       "max_skew",
+       "min_domains"
+      ],
+      "set(string)": [
+       "match_label_keys"
+      ],
+      "string": [
+       "node_affinity_policy",
+       "node_taints_policy",
+       "topology_key",
+       "when_unsatisfiable"
+      ]
+     },
+     "ranges": {
+      "max_skew": [
+       1,
+       null
+      ],
+      "min_domains": [
+       1,
+       null
+      ]
+     },
+     "values": {
+      "node_affinity_policy": [
+       "Honor",
+       "Ignore"
+      ],
+      "node_taints_policy": [
+       "Honor",
+       "Ignore"
+      ],
+      "when_unsatisfiable": [
+       "DoNotSchedule",
+       "ScheduleAnyway"
+      ]
+     },
+     "whole": [
+      "max_skew",
+      "min_domains"
+     ]
+    },
+    "spec.topology_spread_constraint.label_selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.topology_spread_constraint.label_selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.volume": {
+     "kinds": {
+      "block": [
+       "projected"
+      ],
+      "single_block": [
+       "aws_elastic_block_store",
+       "azure_disk",
+       "azure_file",
+       "ceph_fs",
+       "cinder",
+       "config_map",
+       "csi",
+       "downward_api",
+       "empty_dir",
+       "ephemeral",
+       "fc",
+       "flex_volume",
+       "flocker",
+       "gce_persistent_disk",
+       "git_repo",
+       "glusterfs",
+       "host_path",
+       "iscsi",
+       "local",
+       "nfs",
+       "persistent_volume_claim",
+       "photon_persistent_disk",
+       "quobyte",
+       "rbd",
+       "secret",
+       "vsphere_volume"
+      ],
+      "string": [
+       "name"
+      ]
+     }
+    },
+    "spec.volume.aws_elastic_block_store": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "number": [
+       "partition"
+      ],
+      "string": [
+       "fs_type",
+       "volume_id"
+      ]
+     },
+     "required": [
+      "volume_id"
+     ],
+     "whole": [
+      "partition"
+     ]
+    },
+    "spec.volume.azure_disk": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "caching_mode",
+       "data_disk_uri",
+       "disk_name",
+       "fs_type",
+       "kind"
+      ]
+     },
+     "required": [
+      "caching_mode",
+      "data_disk_uri",
+      "disk_name"
+     ]
+    },
+    "spec.volume.azure_file": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "secret_name",
+       "secret_namespace",
+       "share_name"
+      ]
+     },
+     "required": [
+      "secret_name",
+      "share_name"
+     ]
+    },
+    "spec.volume.ceph_fs": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "set(string)": [
+       "monitors"
+      ],
+      "single_block": [
+       "secret_ref"
+      ],
+      "string": [
+       "path",
+       "secret_file",
+       "user"
+      ]
+     },
+     "required": [
+      "monitors"
+     ]
+    },
+    "spec.volume.ceph_fs.secret_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     }
+    },
+    "spec.volume.cinder": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "fs_type",
+       "volume_id"
+      ]
+     },
+     "required": [
+      "volume_id"
+     ]
+    },
+    "spec.volume.config_map": {
+     "kinds": {
+      "block": [
+       "items"
+      ],
+      "bool": [
+       "optional"
+      ],
+      "string": [
+       "default_mode",
+       "name"
+      ]
+     }
+    },
+    "spec.volume.config_map.items": {
+     "kinds": {
+      "string": [
+       "key",
+       "mode",
+       "path"
+      ]
+     }
+    },
+    "spec.volume.csi": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "map(string)": [
+       "volume_attributes"
+      ],
+      "single_block": [
+       "node_publish_secret_ref"
+      ],
+      "string": [
+       "driver",
+       "fs_type"
+      ]
+     },
+     "required": [
+      "driver"
+     ]
+    },
+    "spec.volume.csi.node_publish_secret_ref": {
+     "kinds": {
+      "string": [
+       "name"
+      ]
+     }
+    },
+    "spec.volume.downward_api": {
+     "kinds": {
+      "block": [
+       "items"
+      ],
+      "string": [
+       "default_mode"
+      ]
+     }
+    },
+    "spec.volume.downward_api.items": {
+     "kinds": {
+      "single_block": [
+       "field_ref",
+       "resource_field_ref"
+      ],
+      "string": [
+       "mode",
+       "path"
+      ]
+     },
+     "required": [
+      "field_ref",
+      "path"
+     ]
+    },
+    "spec.volume.downward_api.items.field_ref": {
+     "kinds": {
+      "string": [
+       "api_version",
+       "field_path"
+      ]
+     }
+    },
+    "spec.volume.downward_api.items.resource_field_ref": {
+     "kinds": {
+      "string": [
+       "container_name",
+       "divisor",
+       "resource"
+      ]
+     },
+     "refused_characters": {
+      "divisor": "A_- /:@#,+()=*!"
+     },
+     "required": [
+      "container_name",
+      "resource"
+     ]
+    },
+    "spec.volume.empty_dir": {
+     "kinds": {
+      "string": [
+       "medium",
+       "size_limit"
+      ]
+     },
+     "refused_characters": {
+      "size_limit": "A_- /:@#,+()=*!"
+     },
+     "values": {
+      "medium": [
+       "",
+       "Memory",
+       "HugePages",
+       "HugePages-2Mi",
+       "HugePages-1Gi"
+      ]
+     }
+    },
+    "spec.volume.ephemeral": {
+     "kinds": {
+      "single_block": [
+       "volume_claim_template"
+      ]
+     },
+     "required": [
+      "volume_claim_template"
+     ]
+    },
+    "spec.volume.ephemeral.volume_claim_template": {
+     "kinds": {
+      "single_block": [
+       "metadata",
+       "spec"
+      ]
+     },
+     "required": [
+      "spec"
+     ]
+    },
+    "spec.volume.ephemeral.volume_claim_template.metadata": {
+     "kinds": {
+      "map(string)": [
+       "annotations",
+       "labels"
+      ]
+     }
+    },
+    "spec.volume.ephemeral.volume_claim_template.spec": {
+     "kinds": {
+      "set(string)": [
+       "access_modes"
+      ],
+      "single_block": [
+       "resources",
+       "selector"
+      ],
+      "string": [
+       "storage_class_name",
+       "volume_mode",
+       "volume_name"
+      ]
+     },
+     "required": [
+      "access_modes",
+      "resources"
+     ],
+     "values": {
+      "access_modes": [
+       "ReadWriteOnce",
+       "ReadOnlyMany",
+       "ReadWriteMany",
+       "ReadWriteOncePod"
+      ],
+      "volume_mode": [
+       "Block",
+       "Filesystem"
+      ]
+     }
+    },
+    "spec.volume.ephemeral.volume_claim_template.spec.resources": {
+     "kinds": {
+      "map(string)": [
+       "limits",
+       "requests"
+      ]
+     }
+    },
+    "spec.volume.ephemeral.volume_claim_template.spec.selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.volume.ephemeral.volume_claim_template.spec.selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    },
+    "spec.volume.fc": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "number": [
+       "lun"
+      ],
+      "set(string)": [
+       "target_ww_ns"
+      ],
+      "string": [
+       "fs_type"
+      ]
+     },
+     "required": [
+      "lun",
+      "target_ww_ns"
+     ],
+     "whole": [
+      "lun"
+     ]
+    },
+    "spec.volume.flex_volume": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "map(string)": [
+       "options"
+      ],
+      "single_block": [
+       "secret_ref"
+      ],
+      "string": [
+       "driver",
+       "fs_type"
+      ]
+     },
+     "required": [
+      "driver"
+     ]
+    },
+    "spec.volume.flex_volume.secret_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     }
+    },
+    "spec.volume.flocker": {
+     "kinds": {
+      "string": [
+       "dataset_name",
+       "dataset_uuid"
+      ]
+     }
+    },
+    "spec.volume.gce_persistent_disk": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "number": [
+       "partition"
+      ],
+      "string": [
+       "fs_type",
+       "pd_name"
+      ]
+     },
+     "required": [
+      "pd_name"
+     ],
+     "whole": [
+      "partition"
+     ]
+    },
+    "spec.volume.git_repo": {
+     "kinds": {
+      "string": [
+       "directory",
+       "repository",
+       "revision"
+      ]
+     }
+    },
+    "spec.volume.glusterfs": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "endpoints_name",
+       "path"
+      ]
+     },
+     "required": [
+      "endpoints_name",
+      "path"
+     ]
+    },
+    "spec.volume.host_path": {
+     "kinds": {
+      "string": [
+       "path",
+       "type"
+      ]
+     },
+     "values": {
+      "type": [
+       "",
+       "DirectoryOrCreate",
+       "Directory",
+       "FileOrCreate",
+       "File",
+       "Socket",
+       "CharDevice",
+       "BlockDevice"
+      ]
+     }
+    },
+    "spec.volume.iscsi": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "number": [
+       "lun"
+      ],
+      "string": [
+       "fs_type",
+       "iqn",
+       "iscsi_interface",
+       "target_portal"
+      ]
+     },
+     "required": [
+      "iqn",
+      "target_portal"
+     ],
+     "whole": [
+      "lun"
+     ]
+    },
+    "spec.volume.local": {
+     "kinds": {
+      "string": [
+       "path"
+      ]
+     }
+    },
+    "spec.volume.nfs": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "path",
+       "server"
+      ]
+     },
+     "required": [
+      "path",
+      "server"
+     ]
+    },
+    "spec.volume.persistent_volume_claim": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "claim_name"
+      ]
+     }
+    },
+    "spec.volume.photon_persistent_disk": {
+     "kinds": {
+      "string": [
+       "fs_type",
+       "pd_id"
+      ]
+     },
+     "required": [
+      "pd_id"
+     ]
+    },
+    "spec.volume.projected": {
+     "kinds": {
+      "block": [
+       "sources"
+      ],
+      "string": [
+       "default_mode"
+      ]
+     },
+     "required": [
+      "sources"
+     ]
+    },
+    "spec.volume.projected.sources": {
+     "kinds": {
+      "block": [
+       "config_map",
+       "secret"
+      ],
+      "single_block": [
+       "downward_api",
+       "service_account_token"
+      ]
+     }
+    },
+    "spec.volume.projected.sources.config_map": {
+     "kinds": {
+      "block": [
+       "items"
+      ],
+      "bool": [
+       "optional"
+      ],
+      "string": [
+       "name"
+      ]
+     }
+    },
+    "spec.volume.projected.sources.config_map.items": {
+     "kinds": {
+      "string": [
+       "key",
+       "mode",
+       "path"
+      ]
+     }
+    },
+    "spec.volume.projected.sources.downward_api": {
+     "kinds": {
+      "block": [
+       "items"
+      ]
+     }
+    },
+    "spec.volume.projected.sources.downward_api.items": {
+     "kinds": {
+      "single_block": [
+       "field_ref",
+       "resource_field_ref"
+      ],
+      "string": [
+       "mode",
+       "path"
+      ]
+     },
+     "required": [
+      "path"
+     ]
+    },
+    "spec.volume.projected.sources.downward_api.items.field_ref": {
+     "kinds": {
+      "string": [
+       "api_version",
+       "field_path"
+      ]
+     }
+    },
+    "spec.volume.projected.sources.downward_api.items.resource_field_ref": {
+     "kinds": {
+      "string": [
+       "container_name",
+       "divisor",
+       "resource"
+      ]
+     },
+     "required": [
+      "container_name",
+      "resource"
+     ]
+    },
+    "spec.volume.projected.sources.secret": {
+     "kinds": {
+      "block": [
+       "items"
+      ],
+      "bool": [
+       "optional"
+      ],
+      "string": [
+       "name"
+      ]
+     }
+    },
+    "spec.volume.projected.sources.secret.items": {
+     "kinds": {
+      "string": [
+       "key",
+       "mode",
+       "path"
+      ]
+     }
+    },
+    "spec.volume.projected.sources.service_account_token": {
+     "kinds": {
+      "number": [
+       "expiration_seconds"
+      ],
+      "string": [
+       "audience",
+       "path"
+      ]
+     },
+     "required": [
+      "path"
+     ],
+     "whole": [
+      "expiration_seconds"
+     ]
+    },
+    "spec.volume.quobyte": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "string": [
+       "group",
+       "registry",
+       "user",
+       "volume"
+      ]
+     },
+     "required": [
+      "registry",
+      "volume"
+     ]
+    },
+    "spec.volume.rbd": {
+     "kinds": {
+      "bool": [
+       "read_only"
+      ],
+      "set(string)": [
+       "ceph_monitors"
+      ],
+      "single_block": [
+       "secret_ref"
+      ],
+      "string": [
+       "fs_type",
+       "keyring",
+       "rados_user",
+       "rbd_image",
+       "rbd_pool"
+      ]
+     },
+     "required": [
+      "ceph_monitors",
+      "rbd_image"
+     ]
+    },
+    "spec.volume.rbd.secret_ref": {
+     "kinds": {
+      "string": [
+       "name",
+       "namespace"
+      ]
+     }
+    },
+    "spec.volume.secret": {
+     "kinds": {
+      "block": [
+       "items"
+      ],
+      "bool": [
+       "optional"
+      ],
+      "string": [
+       "default_mode",
+       "secret_name"
+      ]
+     }
+    },
+    "spec.volume.secret.items": {
+     "kinds": {
+      "string": [
+       "key",
+       "mode",
+       "path"
+      ]
+     }
+    },
+    "spec.volume.vsphere_volume": {
+     "kinds": {
+      "string": [
+       "fs_type",
+       "volume_path"
+      ]
+     },
+     "required": [
+      "volume_path"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete"
+      ]
+     }
+    }
+   },
+   "computed_when_absent": [
+    "id"
+   ],
+   "force_new_nested": {
+    "metadata": [
+     "generate_name",
+     "name",
+     "namespace"
+    ],
+    "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference": [
+     "match_fields"
+    ],
+    "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference.match_fields": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term": [
+     "match_fields"
+    ],
+    "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term.match_fields": [
+     "key",
+     "operator",
+     "values"
+    ]
+   },
+   "nested_blocks": {
+    "metadata": [
+     "annotations",
+     "generate_name",
+     "generation",
+     "labels",
+     "name",
+     "namespace",
+     "resource_version",
+     "uid"
+    ],
+    "spec": [
+     "active_deadline_seconds",
+     "affinity",
+     "automount_service_account_token",
+     "container",
+     "dns_config",
+     "dns_policy",
+     "enable_service_links",
+     "host_aliases",
+     "host_ipc",
+     "host_network",
+     "host_pid",
+     "hostname",
+     "image_pull_secrets",
+     "init_container",
+     "node_name",
+     "node_selector",
+     "os",
+     "priority_class_name",
+     "readiness_gate",
+     "restart_policy",
+     "runtime_class_name",
+     "scheduler_name",
+     "security_context",
+     "service_account_name",
+     "share_process_namespace",
+     "subdomain",
+     "termination_grace_period_seconds",
+     "toleration",
+     "topology_spread_constraint",
+     "volume"
+    ],
+    "spec.affinity": [
+     "node_affinity",
+     "pod_affinity",
+     "pod_anti_affinity"
+    ],
+    "spec.affinity.node_affinity": [
+     "preferred_during_scheduling_ignored_during_execution",
+     "required_during_scheduling_ignored_during_execution"
+    ],
+    "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution": [
+     "preference",
+     "weight"
+    ],
+    "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference": [
+     "match_expressions",
+     "match_fields"
+    ],
+    "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference.match_fields": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution": [
+     "node_selector_term"
+    ],
+    "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term": [
+     "match_expressions",
+     "match_fields"
+    ],
+    "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term.match_fields": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.affinity.pod_affinity": [
+     "preferred_during_scheduling_ignored_during_execution",
+     "required_during_scheduling_ignored_during_execution"
+    ],
+    "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution": [
+     "pod_affinity_term",
+     "weight"
+    ],
+    "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term": [
+     "label_selector",
+     "namespace_selector",
+     "namespaces",
+     "topology_key"
+    ],
+    "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution": [
+     "label_selector",
+     "namespace_selector",
+     "namespaces",
+     "topology_key"
+    ],
+    "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.label_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.label_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.namespace_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.namespace_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.affinity.pod_anti_affinity": [
+     "preferred_during_scheduling_ignored_during_execution",
+     "required_during_scheduling_ignored_during_execution"
+    ],
+    "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution": [
+     "pod_affinity_term",
+     "weight"
+    ],
+    "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term": [
+     "label_selector",
+     "namespace_selector",
+     "namespaces",
+     "topology_key"
+    ],
+    "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution": [
+     "label_selector",
+     "namespace_selector",
+     "namespaces",
+     "topology_key"
+    ],
+    "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.label_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.label_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.namespace_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.namespace_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.container": [
+     "args",
+     "command",
+     "env",
+     "env_from",
+     "image",
+     "image_pull_policy",
+     "lifecycle",
+     "liveness_probe",
+     "name",
+     "port",
+     "readiness_probe",
+     "resources",
+     "restart_policy",
+     "security_context",
+     "startup_probe",
+     "stdin",
+     "stdin_once",
+     "termination_message_path",
+     "termination_message_policy",
+     "tty",
+     "volume_device",
+     "volume_mount",
+     "working_dir"
+    ],
+    "spec.container.env": [
+     "name",
+     "value",
+     "value_from"
+    ],
+    "spec.container.env.value_from": [
+     "config_map_key_ref",
+     "field_ref",
+     "resource_field_ref",
+     "secret_key_ref"
+    ],
+    "spec.container.env.value_from.config_map_key_ref": [
+     "key",
+     "name",
+     "optional"
+    ],
+    "spec.container.env.value_from.field_ref": [
+     "api_version",
+     "field_path"
+    ],
+    "spec.container.env.value_from.resource_field_ref": [
+     "container_name",
+     "divisor",
+     "resource"
+    ],
+    "spec.container.env.value_from.secret_key_ref": [
+     "key",
+     "name",
+     "optional"
+    ],
+    "spec.container.env_from": [
+     "config_map_ref",
+     "prefix",
+     "secret_ref"
+    ],
+    "spec.container.env_from.config_map_ref": [
+     "name",
+     "optional"
+    ],
+    "spec.container.env_from.secret_ref": [
+     "name",
+     "optional"
+    ],
+    "spec.container.lifecycle": [
+     "post_start",
+     "pre_stop"
+    ],
+    "spec.container.lifecycle.post_start": [
+     "exec",
+     "http_get",
+     "tcp_socket"
+    ],
+    "spec.container.lifecycle.post_start.exec": [
+     "command"
+    ],
+    "spec.container.lifecycle.post_start.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.container.lifecycle.post_start.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.container.lifecycle.post_start.tcp_socket": [
+     "port"
+    ],
+    "spec.container.lifecycle.pre_stop": [
+     "exec",
+     "http_get",
+     "tcp_socket"
+    ],
+    "spec.container.lifecycle.pre_stop.exec": [
+     "command"
+    ],
+    "spec.container.lifecycle.pre_stop.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.container.lifecycle.pre_stop.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.container.lifecycle.pre_stop.tcp_socket": [
+     "port"
+    ],
+    "spec.container.liveness_probe": [
+     "exec",
+     "failure_threshold",
+     "grpc",
+     "http_get",
+     "initial_delay_seconds",
+     "period_seconds",
+     "success_threshold",
+     "tcp_socket",
+     "timeout_seconds"
+    ],
+    "spec.container.liveness_probe.exec": [
+     "command"
+    ],
+    "spec.container.liveness_probe.grpc": [
+     "port",
+     "service"
+    ],
+    "spec.container.liveness_probe.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.container.liveness_probe.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.container.liveness_probe.tcp_socket": [
+     "port"
+    ],
+    "spec.container.port": [
+     "container_port",
+     "host_ip",
+     "host_port",
+     "name",
+     "protocol"
+    ],
+    "spec.container.readiness_probe": [
+     "exec",
+     "failure_threshold",
+     "grpc",
+     "http_get",
+     "initial_delay_seconds",
+     "period_seconds",
+     "success_threshold",
+     "tcp_socket",
+     "timeout_seconds"
+    ],
+    "spec.container.readiness_probe.exec": [
+     "command"
+    ],
+    "spec.container.readiness_probe.grpc": [
+     "port",
+     "service"
+    ],
+    "spec.container.readiness_probe.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.container.readiness_probe.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.container.readiness_probe.tcp_socket": [
+     "port"
+    ],
+    "spec.container.resources": [
+     "limits",
+     "requests"
+    ],
+    "spec.container.security_context": [
+     "allow_privilege_escalation",
+     "capabilities",
+     "privileged",
+     "read_only_root_filesystem",
+     "run_as_group",
+     "run_as_non_root",
+     "run_as_user",
+     "se_linux_options",
+     "seccomp_profile"
+    ],
+    "spec.container.security_context.capabilities": [
+     "add",
+     "drop"
+    ],
+    "spec.container.security_context.se_linux_options": [
+     "level",
+     "role",
+     "type",
+     "user"
+    ],
+    "spec.container.security_context.seccomp_profile": [
+     "localhost_profile",
+     "type"
+    ],
+    "spec.container.startup_probe": [
+     "exec",
+     "failure_threshold",
+     "grpc",
+     "http_get",
+     "initial_delay_seconds",
+     "period_seconds",
+     "success_threshold",
+     "tcp_socket",
+     "timeout_seconds"
+    ],
+    "spec.container.startup_probe.exec": [
+     "command"
+    ],
+    "spec.container.startup_probe.grpc": [
+     "port",
+     "service"
+    ],
+    "spec.container.startup_probe.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.container.startup_probe.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.container.startup_probe.tcp_socket": [
+     "port"
+    ],
+    "spec.container.volume_device": [
+     "device_path",
+     "name"
+    ],
+    "spec.container.volume_mount": [
+     "mount_path",
+     "mount_propagation",
+     "name",
+     "read_only",
+     "sub_path",
+     "sub_path_expr"
+    ],
+    "spec.dns_config": [
+     "nameservers",
+     "option",
+     "searches"
+    ],
+    "spec.dns_config.option": [
+     "name",
+     "value"
+    ],
+    "spec.host_aliases": [
+     "hostnames",
+     "ip"
+    ],
+    "spec.image_pull_secrets": [
+     "name"
+    ],
+    "spec.init_container": [
+     "args",
+     "command",
+     "env",
+     "env_from",
+     "image",
+     "image_pull_policy",
+     "lifecycle",
+     "liveness_probe",
+     "name",
+     "port",
+     "readiness_probe",
+     "resources",
+     "restart_policy",
+     "security_context",
+     "startup_probe",
+     "stdin",
+     "stdin_once",
+     "termination_message_path",
+     "termination_message_policy",
+     "tty",
+     "volume_device",
+     "volume_mount",
+     "working_dir"
+    ],
+    "spec.init_container.env": [
+     "name",
+     "value",
+     "value_from"
+    ],
+    "spec.init_container.env.value_from": [
+     "config_map_key_ref",
+     "field_ref",
+     "resource_field_ref",
+     "secret_key_ref"
+    ],
+    "spec.init_container.env.value_from.config_map_key_ref": [
+     "key",
+     "name",
+     "optional"
+    ],
+    "spec.init_container.env.value_from.field_ref": [
+     "api_version",
+     "field_path"
+    ],
+    "spec.init_container.env.value_from.resource_field_ref": [
+     "container_name",
+     "divisor",
+     "resource"
+    ],
+    "spec.init_container.env.value_from.secret_key_ref": [
+     "key",
+     "name",
+     "optional"
+    ],
+    "spec.init_container.env_from": [
+     "config_map_ref",
+     "prefix",
+     "secret_ref"
+    ],
+    "spec.init_container.env_from.config_map_ref": [
+     "name",
+     "optional"
+    ],
+    "spec.init_container.env_from.secret_ref": [
+     "name",
+     "optional"
+    ],
+    "spec.init_container.lifecycle": [
+     "post_start",
+     "pre_stop"
+    ],
+    "spec.init_container.lifecycle.post_start": [
+     "exec",
+     "http_get",
+     "tcp_socket"
+    ],
+    "spec.init_container.lifecycle.post_start.exec": [
+     "command"
+    ],
+    "spec.init_container.lifecycle.post_start.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.init_container.lifecycle.post_start.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.init_container.lifecycle.post_start.tcp_socket": [
+     "port"
+    ],
+    "spec.init_container.lifecycle.pre_stop": [
+     "exec",
+     "http_get",
+     "tcp_socket"
+    ],
+    "spec.init_container.lifecycle.pre_stop.exec": [
+     "command"
+    ],
+    "spec.init_container.lifecycle.pre_stop.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.init_container.lifecycle.pre_stop.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.init_container.lifecycle.pre_stop.tcp_socket": [
+     "port"
+    ],
+    "spec.init_container.liveness_probe": [
+     "exec",
+     "failure_threshold",
+     "grpc",
+     "http_get",
+     "initial_delay_seconds",
+     "period_seconds",
+     "success_threshold",
+     "tcp_socket",
+     "timeout_seconds"
+    ],
+    "spec.init_container.liveness_probe.exec": [
+     "command"
+    ],
+    "spec.init_container.liveness_probe.grpc": [
+     "port",
+     "service"
+    ],
+    "spec.init_container.liveness_probe.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.init_container.liveness_probe.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.init_container.liveness_probe.tcp_socket": [
+     "port"
+    ],
+    "spec.init_container.port": [
+     "container_port",
+     "host_ip",
+     "host_port",
+     "name",
+     "protocol"
+    ],
+    "spec.init_container.readiness_probe": [
+     "exec",
+     "failure_threshold",
+     "grpc",
+     "http_get",
+     "initial_delay_seconds",
+     "period_seconds",
+     "success_threshold",
+     "tcp_socket",
+     "timeout_seconds"
+    ],
+    "spec.init_container.readiness_probe.exec": [
+     "command"
+    ],
+    "spec.init_container.readiness_probe.grpc": [
+     "port",
+     "service"
+    ],
+    "spec.init_container.readiness_probe.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.init_container.readiness_probe.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.init_container.readiness_probe.tcp_socket": [
+     "port"
+    ],
+    "spec.init_container.resources": [
+     "limits",
+     "requests"
+    ],
+    "spec.init_container.security_context": [
+     "allow_privilege_escalation",
+     "capabilities",
+     "privileged",
+     "read_only_root_filesystem",
+     "run_as_group",
+     "run_as_non_root",
+     "run_as_user",
+     "se_linux_options",
+     "seccomp_profile"
+    ],
+    "spec.init_container.security_context.capabilities": [
+     "add",
+     "drop"
+    ],
+    "spec.init_container.security_context.se_linux_options": [
+     "level",
+     "role",
+     "type",
+     "user"
+    ],
+    "spec.init_container.security_context.seccomp_profile": [
+     "localhost_profile",
+     "type"
+    ],
+    "spec.init_container.startup_probe": [
+     "exec",
+     "failure_threshold",
+     "grpc",
+     "http_get",
+     "initial_delay_seconds",
+     "period_seconds",
+     "success_threshold",
+     "tcp_socket",
+     "timeout_seconds"
+    ],
+    "spec.init_container.startup_probe.exec": [
+     "command"
+    ],
+    "spec.init_container.startup_probe.grpc": [
+     "port",
+     "service"
+    ],
+    "spec.init_container.startup_probe.http_get": [
+     "host",
+     "http_header",
+     "path",
+     "port",
+     "scheme"
+    ],
+    "spec.init_container.startup_probe.http_get.http_header": [
+     "name",
+     "value"
+    ],
+    "spec.init_container.startup_probe.tcp_socket": [
+     "port"
+    ],
+    "spec.init_container.volume_device": [
+     "device_path",
+     "name"
+    ],
+    "spec.init_container.volume_mount": [
+     "mount_path",
+     "mount_propagation",
+     "name",
+     "read_only",
+     "sub_path",
+     "sub_path_expr"
+    ],
+    "spec.os": [
+     "name"
+    ],
+    "spec.readiness_gate": [
+     "condition_type"
+    ],
+    "spec.security_context": [
+     "fs_group",
+     "fs_group_change_policy",
+     "run_as_group",
+     "run_as_non_root",
+     "run_as_user",
+     "se_linux_options",
+     "seccomp_profile",
+     "supplemental_groups",
+     "sysctl",
+     "windows_options"
+    ],
+    "spec.security_context.se_linux_options": [
+     "level",
+     "role",
+     "type",
+     "user"
+    ],
+    "spec.security_context.seccomp_profile": [
+     "localhost_profile",
+     "type"
+    ],
+    "spec.security_context.sysctl": [
+     "name",
+     "value"
+    ],
+    "spec.security_context.windows_options": [
+     "gmsa_credential_spec",
+     "gmsa_credential_spec_name",
+     "host_process",
+     "run_as_username"
+    ],
+    "spec.toleration": [
+     "effect",
+     "key",
+     "operator",
+     "toleration_seconds",
+     "value"
+    ],
+    "spec.topology_spread_constraint": [
+     "label_selector",
+     "match_label_keys",
+     "max_skew",
+     "min_domains",
+     "node_affinity_policy",
+     "node_taints_policy",
+     "topology_key",
+     "when_unsatisfiable"
+    ],
+    "spec.topology_spread_constraint.label_selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.topology_spread_constraint.label_selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.volume": [
+     "aws_elastic_block_store",
+     "azure_disk",
+     "azure_file",
+     "ceph_fs",
+     "cinder",
+     "config_map",
+     "csi",
+     "downward_api",
+     "empty_dir",
+     "ephemeral",
+     "fc",
+     "flex_volume",
+     "flocker",
+     "gce_persistent_disk",
+     "git_repo",
+     "glusterfs",
+     "host_path",
+     "iscsi",
+     "local",
+     "name",
+     "nfs",
+     "persistent_volume_claim",
+     "photon_persistent_disk",
+     "projected",
+     "quobyte",
+     "rbd",
+     "secret",
+     "vsphere_volume"
+    ],
+    "spec.volume.aws_elastic_block_store": [
+     "fs_type",
+     "partition",
+     "read_only",
+     "volume_id"
+    ],
+    "spec.volume.azure_disk": [
+     "caching_mode",
+     "data_disk_uri",
+     "disk_name",
+     "fs_type",
+     "kind",
+     "read_only"
+    ],
+    "spec.volume.azure_file": [
+     "read_only",
+     "secret_name",
+     "secret_namespace",
+     "share_name"
+    ],
+    "spec.volume.ceph_fs": [
+     "monitors",
+     "path",
+     "read_only",
+     "secret_file",
+     "secret_ref",
+     "user"
+    ],
+    "spec.volume.ceph_fs.secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.volume.cinder": [
+     "fs_type",
+     "read_only",
+     "volume_id"
+    ],
+    "spec.volume.config_map": [
+     "default_mode",
+     "items",
+     "name",
+     "optional"
+    ],
+    "spec.volume.config_map.items": [
+     "key",
+     "mode",
+     "path"
+    ],
+    "spec.volume.csi": [
+     "driver",
+     "fs_type",
+     "node_publish_secret_ref",
+     "read_only",
+     "volume_attributes"
+    ],
+    "spec.volume.csi.node_publish_secret_ref": [
+     "name"
+    ],
+    "spec.volume.downward_api": [
+     "default_mode",
+     "items"
+    ],
+    "spec.volume.downward_api.items": [
+     "field_ref",
+     "mode",
+     "path",
+     "resource_field_ref"
+    ],
+    "spec.volume.downward_api.items.field_ref": [
+     "api_version",
+     "field_path"
+    ],
+    "spec.volume.downward_api.items.resource_field_ref": [
+     "container_name",
+     "divisor",
+     "resource"
+    ],
+    "spec.volume.empty_dir": [
+     "medium",
+     "size_limit"
+    ],
+    "spec.volume.ephemeral": [
+     "volume_claim_template"
+    ],
+    "spec.volume.ephemeral.volume_claim_template": [
+     "metadata",
+     "spec"
+    ],
+    "spec.volume.ephemeral.volume_claim_template.metadata": [
+     "annotations",
+     "labels"
+    ],
+    "spec.volume.ephemeral.volume_claim_template.spec": [
+     "access_modes",
+     "resources",
+     "selector",
+     "storage_class_name",
+     "volume_mode",
+     "volume_name"
+    ],
+    "spec.volume.ephemeral.volume_claim_template.spec.resources": [
+     "limits",
+     "requests"
+    ],
+    "spec.volume.ephemeral.volume_claim_template.spec.selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.volume.ephemeral.volume_claim_template.spec.selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "spec.volume.fc": [
+     "fs_type",
+     "lun",
+     "read_only",
+     "target_ww_ns"
+    ],
+    "spec.volume.flex_volume": [
+     "driver",
+     "fs_type",
+     "options",
+     "read_only",
+     "secret_ref"
+    ],
+    "spec.volume.flex_volume.secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.volume.flocker": [
+     "dataset_name",
+     "dataset_uuid"
+    ],
+    "spec.volume.gce_persistent_disk": [
+     "fs_type",
+     "partition",
+     "pd_name",
+     "read_only"
+    ],
+    "spec.volume.git_repo": [
+     "directory",
+     "repository",
+     "revision"
+    ],
+    "spec.volume.glusterfs": [
+     "endpoints_name",
+     "path",
+     "read_only"
+    ],
+    "spec.volume.host_path": [
+     "path",
+     "type"
+    ],
+    "spec.volume.iscsi": [
+     "fs_type",
+     "iqn",
+     "iscsi_interface",
+     "lun",
+     "read_only",
+     "target_portal"
+    ],
+    "spec.volume.local": [
+     "path"
+    ],
+    "spec.volume.nfs": [
+     "path",
+     "read_only",
+     "server"
+    ],
+    "spec.volume.persistent_volume_claim": [
+     "claim_name",
+     "read_only"
+    ],
+    "spec.volume.photon_persistent_disk": [
+     "fs_type",
+     "pd_id"
+    ],
+    "spec.volume.projected": [
+     "default_mode",
+     "sources"
+    ],
+    "spec.volume.projected.sources": [
+     "config_map",
+     "downward_api",
+     "secret",
+     "service_account_token"
+    ],
+    "spec.volume.projected.sources.config_map": [
+     "items",
+     "name",
+     "optional"
+    ],
+    "spec.volume.projected.sources.config_map.items": [
+     "key",
+     "mode",
+     "path"
+    ],
+    "spec.volume.projected.sources.downward_api": [
+     "items"
+    ],
+    "spec.volume.projected.sources.downward_api.items": [
+     "field_ref",
+     "mode",
+     "path",
+     "resource_field_ref"
+    ],
+    "spec.volume.projected.sources.downward_api.items.field_ref": [
+     "api_version",
+     "field_path"
+    ],
+    "spec.volume.projected.sources.downward_api.items.resource_field_ref": [
+     "container_name",
+     "divisor",
+     "resource"
+    ],
+    "spec.volume.projected.sources.secret": [
+     "items",
+     "name",
+     "optional"
+    ],
+    "spec.volume.projected.sources.secret.items": [
+     "key",
+     "mode",
+     "path"
+    ],
+    "spec.volume.projected.sources.service_account_token": [
+     "audience",
+     "expiration_seconds",
+     "path"
+    ],
+    "spec.volume.quobyte": [
+     "group",
+     "read_only",
+     "registry",
+     "user",
+     "volume"
+    ],
+    "spec.volume.rbd": [
+     "ceph_monitors",
+     "fs_type",
+     "keyring",
+     "rados_user",
+     "rbd_image",
+     "rbd_pool",
+     "read_only",
+     "secret_ref"
+    ],
+    "spec.volume.rbd.secret_ref": [
+     "name",
+     "namespace"
+    ],
+    "spec.volume.secret": [
+     "default_mode",
+     "items",
+     "optional",
+     "secret_name"
+    ],
+    "spec.volume.secret.items": [
+     "key",
+     "mode",
+     "path"
+    ],
+    "spec.volume.vsphere_volume": [
+     "fs_type",
+     "volume_path"
+    ],
+    "timeouts": [
+     "create",
+     "delete"
+    ]
+   },
+   "required": [
+    "metadata",
+    "spec"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "metadata",
+    "provider",
+    "provisioner",
+    "spec",
+    "target_state",
+    "timeouts"
+   ]
+  },
+  "kubernetes_pod_disruption_budget_v1": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "single_block": [
+       "metadata",
+       "spec"
+      ],
+      "string": [
+       "id"
+      ]
+     },
+     "required": [
+      "metadata",
+      "spec"
+     ]
+    },
+    "metadata": {
+     "kinds": {
+      "map(string)": [
+       "annotations",
+       "labels"
+      ],
+      "number": [
+       "generation"
+      ],
+      "string": [
+       "generate_name",
+       "name",
+       "namespace",
+       "resource_version",
+       "uid"
+      ]
+     },
+     "lengths": {
+      "generate_name": [
+       null,
+       63
+      ],
+      "name": [
+       null,
+       253
+      ]
+     },
+     "refused_characters": {
+      "generate_name": "A_. /:@#,+()=*!",
+      "name": "A_ /:@#,+()=*!"
+     }
+    },
+    "spec": {
+     "kinds": {
+      "single_block": [
+       "selector"
+      ],
+      "string": [
+       "max_unavailable",
+       "min_available"
+      ]
+     },
+     "lengths": {
+      "max_unavailable": [
+       null,
+       10
+      ],
+      "min_available": [
+       null,
+       10
+      ]
+     },
+     "refused_characters": {
+      "max_unavailable": "A_-. /:@#,+()=*!",
+      "min_available": "A_-. /:@#,+()=*!"
+     },
+     "required": [
+      "selector"
+     ]
+    },
+    "spec.selector": {
+     "kinds": {
+      "block": [
+       "match_expressions"
+      ],
+      "map(string)": [
+       "match_labels"
+      ]
+     }
+    },
+    "spec.selector.match_expressions": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     }
+    }
+   },
+   "computed_when_absent": [
+    "id"
+   ],
+   "force_new_nested": {
+    "metadata": [
+     "generate_name",
+     "name",
+     "namespace"
+    ],
+    "spec": [
+     "max_unavailable",
+     "min_available",
+     "selector"
+    ]
+   },
+   "force_new_top_level": [
+    "spec"
+   ],
+   "nested_blocks": {
+    "metadata": [
+     "annotations",
+     "generate_name",
+     "generation",
+     "labels",
+     "name",
+     "namespace",
+     "resource_version",
+     "uid"
+    ],
+    "spec": [
+     "max_unavailable",
+     "min_available",
+     "selector"
+    ],
+    "spec.selector": [
+     "match_expressions",
+     "match_labels"
+    ],
+    "spec.selector.match_expressions": [
+     "key",
+     "operator",
+     "values"
+    ]
+   },
+   "required": [
+    "metadata",
+    "spec"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "metadata",
+    "provider",
+    "provisioner",
+    "spec"
+   ]
+  }
+ }
+}

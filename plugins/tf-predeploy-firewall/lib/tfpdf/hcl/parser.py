@@ -388,7 +388,7 @@ class Parser:
         self._next()  # .
         if self._check(T.STAR):
             star = self._next()
-            return SplatExpr(source=expr, range=expr.range.merge(star.range))
+            return SplatExpr(source=expr, range=expr.range.merge(star.range), is_older_form=True)
         token = self._next()
         if token.type not in (T.IDENT, T.NUMBER):
             self._error("Invalid attribute name", "An attribute name is required after '.'.", token)

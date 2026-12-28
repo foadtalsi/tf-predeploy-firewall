@@ -18,6 +18,7 @@ from .validity import (
     MODULE_ARGUMENTS,
     module_output,
     parse_body,
+    provider_reference_of,
     references,
     references_of_depends_on,
     whole_module,
@@ -70,7 +71,7 @@ class UnknownDataOrProviderArgumentRule:
                     for line, message in _unknown_names(block.body, names, subject, _DATA_META):
                         report(address, line, message)
                     continue
-                advice = _advice_for_unknown_type(data_type, known, knowledge_base)
+                advice = advice_for_unknown_data_source(data_type, known, knowledge_base)
                 if advice:
                     report(
                         address,
@@ -82,12 +83,10 @@ class UnknownDataOrProviderArgumentRule:
 
 
 def _provider_of_data(block: Block) -> str:
-    written = block.body.attributes.get("provider")
-    roots = [t.root_name for t in written.expr.variables()] if written is not None else []
-    return providerversion.schema_provider_of(block.labels[0], roots[0] if roots else "")
+    return providerversion.schema_provider_of(block.labels[0], provider_reference_of(block))
 
 
-def _advice_for_unknown_type(
+def advice_for_unknown_data_source(
     data_type: str,
     known: dict[str, signatures.NamesByPath],
     knowledge_base: KnowledgeBase | None,
@@ -146,6 +145,8 @@ def _unknown_names(
 
 class RegistryModuleMismatchRule:
     """A call to a module of the public registry that does not match its inputs and outputs."""
+
+    reads_only_the_text = True
 
     def check(self, file_input: FileInput, knowledge_base: KnowledgeBase | None) -> list[Finding]:
         body = parse_body(file_input.path, file_input.head_source)

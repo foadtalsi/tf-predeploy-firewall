@@ -251,10 +251,19 @@ REWRITTEN_HELP = frozenset(
 
 #: Base packs this scanner embeds and the Go oracle never had, by provider.
 ADDED_BASE_PACKS = {
+    "archive": "archive-base",
+    "azuread": "azuread-base",
     "cloudflare": "cloudflare-base",
+    "cloudinit": "cloudinit-base",
     "google": "google-base",
     "helm": "helm-base",
     "kubernetes": "kubernetes-base",
+    "local": "local-base",
+    "null": "null-base",
+    "random": "random-base",
+    "terraform": "terraform-base",
+    "time": "time-base",
+    "tls": "tls-base",
 }
 
 #: Resource types added to the AWS and Azure base packs after the port, 14 and 2.

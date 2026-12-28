@@ -1,5 +1,7417 @@
 {
+ "arguments": {
+  "kubernetes_all_namespaces": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "namespaces"
+     ],
+     "string": [
+      "id"
+     ]
+    }
+   }
+  },
+  "kubernetes_config_map": {
+   "": {
+    "kinds": {
+     "bool": [
+      "immutable"
+     ],
+     "map(string)": [
+      "binary_data",
+      "data"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "name",
+      "namespace",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "name": "A_ /:@#,+()=*!"
+    }
+   }
+  },
+  "kubernetes_config_map_v1": {
+   "": {
+    "kinds": {
+     "bool": [
+      "immutable"
+     ],
+     "map(string)": [
+      "binary_data",
+      "data"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "name",
+      "namespace",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "name": "A_ /:@#,+()=*!"
+    }
+   }
+  },
+  "kubernetes_endpoint_slice_v1": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "endpoint",
+      "port"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "address_type",
+      "id"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "endpoint": {
+    "kinds": {
+     "list(object)": [
+      "condition",
+      "target_ref"
+     ],
+     "list(string)": [
+      "addresses"
+     ],
+     "string": [
+      "hostname",
+      "node_name",
+      "zone"
+     ]
+    },
+    "object_type": true
+   },
+   "endpoint.condition": {
+    "kinds": {
+     "bool": [
+      "ready",
+      "serving",
+      "terminating"
+     ]
+    },
+    "object_type": true
+   },
+   "endpoint.target_ref": {
+    "kinds": {
+     "string": [
+      "field_path",
+      "name",
+      "namespace",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "object_type": true
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "generate_name",
+      "name",
+      "namespace",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "generate_name": [
+      null,
+      63
+     ],
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "generate_name": "A_. /:@#,+()=*!",
+     "name": "A_ /:@#,+()=*!"
+    }
+   },
+   "port": {
+    "kinds": {
+     "string": [
+      "app_protocol",
+      "name",
+      "port",
+      "protocol"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "kubernetes_endpoints_v1": {
+   "": {
+    "kinds": {
+     "set_block": [
+      "subset"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "generate_name",
+      "name",
+      "namespace",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "generate_name": [
+      null,
+      63
+     ],
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "generate_name": "A_. /:@#,+()=*!",
+     "name": "A_ /:@#,+()=*!"
+    }
+   },
+   "subset": {
+    "kinds": {
+     "set_block": [
+      "address",
+      "not_ready_address",
+      "port"
+     ]
+    }
+   },
+   "subset.address": {
+    "kinds": {
+     "string": [
+      "hostname",
+      "ip",
+      "node_name"
+     ]
+    },
+    "required": [
+     "ip"
+    ]
+   },
+   "subset.not_ready_address": {
+    "kinds": {
+     "string": [
+      "hostname",
+      "ip",
+      "node_name"
+     ]
+    },
+    "required": [
+     "ip"
+    ]
+   },
+   "subset.port": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "name",
+      "protocol"
+     ]
+    },
+    "required": [
+     "port"
+    ],
+    "whole": [
+     "port"
+    ]
+   }
+  },
+  "kubernetes_ingress": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "spec",
+      "status"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "name",
+      "namespace",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "name": "A_ /:@#,+()=*!"
+    }
+   },
+   "spec": {
+    "kinds": {
+     "list(object)": [
+      "backend",
+      "rule",
+      "tls"
+     ],
+     "string": [
+      "ingress_class_name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.backend": {
+    "kinds": {
+     "string": [
+      "service_name",
+      "service_port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.rule": {
+    "kinds": {
+     "list(object)": [
+      "http"
+     ],
+     "string": [
+      "host"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.rule.http": {
+    "kinds": {
+     "list(object)": [
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.rule.http.path": {
+    "kinds": {
+     "list(object)": [
+      "backend"
+     ],
+     "string": [
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.rule.http.path.backend": {
+    "kinds": {
+     "string": [
+      "service_name",
+      "service_port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.tls": {
+    "kinds": {
+     "list(string)": [
+      "hosts"
+     ],
+     "string": [
+      "secret_name"
+     ]
+    },
+    "object_type": true
+   },
+   "status": {
+    "kinds": {
+     "list(object)": [
+      "load_balancer"
+     ]
+    },
+    "object_type": true
+   },
+   "status.load_balancer": {
+    "kinds": {
+     "list(object)": [
+      "ingress"
+     ]
+    },
+    "object_type": true
+   },
+   "status.load_balancer.ingress": {
+    "kinds": {
+     "string": [
+      "hostname",
+      "ip"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "kubernetes_ingress_v1": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "spec",
+      "status"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "name",
+      "namespace",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "name": "A_ /:@#,+()=*!"
+    }
+   },
+   "spec": {
+    "kinds": {
+     "list(object)": [
+      "default_backend",
+      "rule",
+      "tls"
+     ],
+     "string": [
+      "ingress_class_name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.default_backend": {
+    "kinds": {
+     "list(object)": [
+      "resource",
+      "service"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.default_backend.resource": {
+    "kinds": {
+     "string": [
+      "api_group",
+      "kind",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.default_backend.service": {
+    "kinds": {
+     "list(object)": [
+      "port"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.default_backend.service.port": {
+    "kinds": {
+     "number": [
+      "number"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.rule": {
+    "kinds": {
+     "list(object)": [
+      "http"
+     ],
+     "string": [
+      "host"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.rule.http": {
+    "kinds": {
+     "list(object)": [
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.rule.http.path": {
+    "kinds": {
+     "list(object)": [
+      "backend"
+     ],
+     "string": [
+      "path",
+      "path_type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.rule.http.path.backend": {
+    "kinds": {
+     "list(object)": [
+      "resource",
+      "service"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.rule.http.path.backend.resource": {
+    "kinds": {
+     "string": [
+      "api_group",
+      "kind",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.rule.http.path.backend.service": {
+    "kinds": {
+     "list(object)": [
+      "port"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.rule.http.path.backend.service.port": {
+    "kinds": {
+     "number": [
+      "number"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.tls": {
+    "kinds": {
+     "list(string)": [
+      "hosts"
+     ],
+     "string": [
+      "secret_name"
+     ]
+    },
+    "object_type": true
+   },
+   "status": {
+    "kinds": {
+     "list(object)": [
+      "load_balancer"
+     ]
+    },
+    "object_type": true
+   },
+   "status.load_balancer": {
+    "kinds": {
+     "list(object)": [
+      "ingress"
+     ]
+    },
+    "object_type": true
+   },
+   "status.load_balancer.ingress": {
+    "kinds": {
+     "string": [
+      "hostname",
+      "ip"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "kubernetes_mutating_webhook_configuration_v1": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "webhook"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "name",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "name": "A_ /:@#,+()=*!"
+    }
+   },
+   "webhook": {
+    "kinds": {
+     "list(object)": [
+      "client_config",
+      "namespace_selector",
+      "object_selector",
+      "rule"
+     ],
+     "list(string)": [
+      "admission_review_versions"
+     ],
+     "number": [
+      "timeout_seconds"
+     ],
+     "string": [
+      "failure_policy",
+      "match_policy",
+      "name",
+      "reinvocation_policy",
+      "side_effects"
+     ]
+    },
+    "object_type": true
+   },
+   "webhook.client_config": {
+    "kinds": {
+     "list(object)": [
+      "service"
+     ],
+     "string": [
+      "ca_bundle",
+      "url"
+     ]
+    },
+    "object_type": true
+   },
+   "webhook.client_config.service": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "name",
+      "namespace",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "webhook.namespace_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "webhook.namespace_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "webhook.object_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "webhook.object_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "webhook.rule": {
+    "kinds": {
+     "list(string)": [
+      "api_groups",
+      "api_versions",
+      "operations",
+      "resources"
+     ],
+     "string": [
+      "scope"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "kubernetes_namespace": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "spec"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "name",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "name": "A_ /:@#,+()=*!"
+    }
+   },
+   "spec": {
+    "kinds": {
+     "list(string)": [
+      "finalizers"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "kubernetes_namespace_v1": {
+   "": {
+    "kinds": {
+     "list(nested)": [
+      "spec"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id"
+     ]
+    },
+    "one_of": [
+     [
+      "metadata"
+     ]
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "name",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "name": "A_ /:@#,+()=*!"
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "spec": {
+    "kinds": {
+     "list(string)": [
+      "finalizers"
+     ]
+    }
+   }
+  },
+  "kubernetes_nodes": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "nodes"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id"
+     ]
+    }
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "labels"
+     ]
+    },
+    "required": [
+     "labels"
+    ]
+   },
+   "nodes": {
+    "kinds": {
+     "list(object)": [
+      "metadata",
+      "spec",
+      "status"
+     ]
+    },
+    "object_type": true
+   },
+   "nodes.metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "name",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "object_type": true
+   },
+   "nodes.spec": {
+    "kinds": {
+     "bool": [
+      "unschedulable"
+     ],
+     "list(object)": [
+      "taints"
+     ],
+     "list(string)": [
+      "pod_cidrs"
+     ],
+     "string": [
+      "pod_cidr",
+      "provider_id"
+     ]
+    },
+    "object_type": true
+   },
+   "nodes.spec.taints": {
+    "kinds": {
+     "string": [
+      "effect",
+      "key",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "nodes.status": {
+    "kinds": {
+     "list(object)": [
+      "addresses",
+      "conditions",
+      "node_info"
+     ],
+     "map(string)": [
+      "allocatable",
+      "capacity"
+     ]
+    },
+    "object_type": true
+   },
+   "nodes.status.addresses": {
+    "kinds": {
+     "string": [
+      "address",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "nodes.status.conditions": {
+    "kinds": {
+     "string": [
+      "last_heartbeat_time",
+      "last_transition_time",
+      "message",
+      "reason",
+      "status",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "nodes.status.node_info": {
+    "kinds": {
+     "string": [
+      "architecture",
+      "boot_id",
+      "container_runtime_version",
+      "kernel_version",
+      "kube_proxy_version",
+      "kubelet_version",
+      "machine_id",
+      "operating_system",
+      "os_image",
+      "system_uuid"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "kubernetes_persistent_volume_claim": {
+   "": {
+    "kinds": {
+     "block": [
+      "spec"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "generate_name",
+      "name",
+      "namespace",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "generate_name": [
+      null,
+      63
+     ],
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "generate_name": "A_. /:@#,+()=*!",
+     "name": "A_ /:@#,+()=*!"
+    }
+   },
+   "spec": {
+    "kinds": {
+     "block": [
+      "selector"
+     ],
+     "list(object)": [
+      "resources"
+     ],
+     "set(string)": [
+      "access_modes"
+     ],
+     "string": [
+      "storage_class_name",
+      "volume_mode",
+      "volume_name"
+     ]
+    }
+   },
+   "spec.resources": {
+    "kinds": {
+     "map(string)": [
+      "limits",
+      "requests"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.selector": {
+    "kinds": {
+     "block": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    }
+   },
+   "spec.selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    }
+   }
+  },
+  "kubernetes_persistent_volume_claim_v1": {
+   "": {
+    "kinds": {
+     "block": [
+      "spec"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "generate_name",
+      "name",
+      "namespace",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "generate_name": [
+      null,
+      63
+     ],
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "generate_name": "A_. /:@#,+()=*!",
+     "name": "A_ /:@#,+()=*!"
+    }
+   },
+   "spec": {
+    "kinds": {
+     "block": [
+      "selector"
+     ],
+     "list(object)": [
+      "resources"
+     ],
+     "set(string)": [
+      "access_modes"
+     ],
+     "string": [
+      "storage_class_name",
+      "volume_mode",
+      "volume_name"
+     ]
+    }
+   },
+   "spec.resources": {
+    "kinds": {
+     "map(string)": [
+      "limits",
+      "requests"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.selector": {
+    "kinds": {
+     "block": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    }
+   },
+   "spec.selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    }
+   }
+  },
+  "kubernetes_persistent_volume_v1": {
+   "": {
+    "kinds": {
+     "block": [
+      "spec"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "name",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "name": "A_ /:@#,+()=*!"
+    }
+   },
+   "spec": {
+    "kinds": {
+     "map(string)": [
+      "capacity"
+     ],
+     "set(string)": [
+      "access_modes",
+      "mount_options"
+     ],
+     "single_block": [
+      "claim_ref",
+      "node_affinity",
+      "persistent_volume_source"
+     ],
+     "string": [
+      "persistent_volume_reclaim_policy",
+      "storage_class_name",
+      "volume_mode"
+     ]
+    },
+    "required": [
+     "access_modes",
+     "capacity",
+     "persistent_volume_source"
+    ],
+    "values": {
+     "access_modes": [
+      "ReadWriteOnce",
+      "ReadOnlyMany",
+      "ReadWriteMany",
+      "ReadWriteOncePod"
+     ],
+     "persistent_volume_reclaim_policy": [
+      "Recycle",
+      "Delete",
+      "Retain"
+     ],
+     "volume_mode": [
+      "Block",
+      "Filesystem"
+     ]
+    }
+   },
+   "spec.claim_ref": {
+    "kinds": {
+     "string": [
+      "name",
+      "namespace"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "spec.node_affinity": {
+    "kinds": {
+     "single_block": [
+      "required"
+     ]
+    }
+   },
+   "spec.node_affinity.required": {
+    "kinds": {
+     "block": [
+      "node_selector_term"
+     ]
+    },
+    "required": [
+     "node_selector_term"
+    ]
+   },
+   "spec.node_affinity.required.node_selector_term": {
+    "kinds": {
+     "block": [
+      "match_expressions",
+      "match_fields"
+     ]
+    }
+   },
+   "spec.node_affinity.required.node_selector_term.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "required": [
+     "key",
+     "operator"
+    ]
+   },
+   "spec.node_affinity.required.node_selector_term.match_fields": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "required": [
+     "key",
+     "operator"
+    ]
+   },
+   "spec.persistent_volume_source": {
+    "kinds": {
+     "single_block": [
+      "aws_elastic_block_store",
+      "azure_disk",
+      "azure_file",
+      "ceph_fs",
+      "cinder",
+      "csi",
+      "fc",
+      "flex_volume",
+      "flocker",
+      "gce_persistent_disk",
+      "glusterfs",
+      "host_path",
+      "iscsi",
+      "local",
+      "nfs",
+      "photon_persistent_disk",
+      "quobyte",
+      "rbd",
+      "vsphere_volume"
+     ]
+    }
+   },
+   "spec.persistent_volume_source.aws_elastic_block_store": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "number": [
+      "partition"
+     ],
+     "string": [
+      "fs_type",
+      "volume_id"
+     ]
+    },
+    "required": [
+     "volume_id"
+    ],
+    "whole": [
+     "partition"
+    ]
+   },
+   "spec.persistent_volume_source.azure_disk": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "caching_mode",
+      "data_disk_uri",
+      "disk_name",
+      "fs_type",
+      "kind"
+     ]
+    },
+    "required": [
+     "caching_mode",
+     "data_disk_uri",
+     "disk_name"
+    ]
+   },
+   "spec.persistent_volume_source.azure_file": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "secret_name",
+      "secret_namespace",
+      "share_name"
+     ]
+    },
+    "required": [
+     "secret_name",
+     "share_name"
+    ]
+   },
+   "spec.persistent_volume_source.ceph_fs": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "set(string)": [
+      "monitors"
+     ],
+     "single_block": [
+      "secret_ref"
+     ],
+     "string": [
+      "path",
+      "secret_file",
+      "user"
+     ]
+    },
+    "required": [
+     "monitors"
+    ]
+   },
+   "spec.persistent_volume_source.ceph_fs.secret_ref": {
+    "kinds": {
+     "string": [
+      "name",
+      "namespace"
+     ]
+    }
+   },
+   "spec.persistent_volume_source.cinder": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "fs_type",
+      "volume_id"
+     ]
+    },
+    "required": [
+     "volume_id"
+    ]
+   },
+   "spec.persistent_volume_source.csi": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "map(string)": [
+      "volume_attributes"
+     ],
+     "single_block": [
+      "controller_expand_secret_ref",
+      "controller_publish_secret_ref",
+      "node_publish_secret_ref",
+      "node_stage_secret_ref"
+     ],
+     "string": [
+      "driver",
+      "fs_type",
+      "volume_handle"
+     ]
+    },
+    "required": [
+     "driver",
+     "volume_handle"
+    ]
+   },
+   "spec.persistent_volume_source.csi.controller_expand_secret_ref": {
+    "kinds": {
+     "string": [
+      "name",
+      "namespace"
+     ]
+    }
+   },
+   "spec.persistent_volume_source.csi.controller_publish_secret_ref": {
+    "kinds": {
+     "string": [
+      "name",
+      "namespace"
+     ]
+    }
+   },
+   "spec.persistent_volume_source.csi.node_publish_secret_ref": {
+    "kinds": {
+     "string": [
+      "name",
+      "namespace"
+     ]
+    }
+   },
+   "spec.persistent_volume_source.csi.node_stage_secret_ref": {
+    "kinds": {
+     "string": [
+      "name",
+      "namespace"
+     ]
+    }
+   },
+   "spec.persistent_volume_source.fc": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "number": [
+      "lun"
+     ],
+     "set(string)": [
+      "target_ww_ns"
+     ],
+     "string": [
+      "fs_type"
+     ]
+    },
+    "required": [
+     "lun",
+     "target_ww_ns"
+    ],
+    "whole": [
+     "lun"
+    ]
+   },
+   "spec.persistent_volume_source.flex_volume": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "map(string)": [
+      "options"
+     ],
+     "single_block": [
+      "secret_ref"
+     ],
+     "string": [
+      "driver",
+      "fs_type"
+     ]
+    },
+    "required": [
+     "driver"
+    ]
+   },
+   "spec.persistent_volume_source.flex_volume.secret_ref": {
+    "kinds": {
+     "string": [
+      "name",
+      "namespace"
+     ]
+    }
+   },
+   "spec.persistent_volume_source.flocker": {
+    "kinds": {
+     "string": [
+      "dataset_name",
+      "dataset_uuid"
+     ]
+    }
+   },
+   "spec.persistent_volume_source.gce_persistent_disk": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "number": [
+      "partition"
+     ],
+     "string": [
+      "fs_type",
+      "pd_name"
+     ]
+    },
+    "required": [
+     "pd_name"
+    ],
+    "whole": [
+     "partition"
+    ]
+   },
+   "spec.persistent_volume_source.glusterfs": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "endpoints_name",
+      "path"
+     ]
+    },
+    "required": [
+     "endpoints_name",
+     "path"
+    ]
+   },
+   "spec.persistent_volume_source.host_path": {
+    "kinds": {
+     "string": [
+      "path",
+      "type"
+     ]
+    },
+    "values": {
+     "type": [
+      "",
+      "DirectoryOrCreate",
+      "Directory",
+      "FileOrCreate",
+      "File",
+      "Socket",
+      "CharDevice",
+      "BlockDevice"
+     ]
+    }
+   },
+   "spec.persistent_volume_source.iscsi": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "number": [
+      "lun"
+     ],
+     "string": [
+      "fs_type",
+      "iqn",
+      "iscsi_interface",
+      "target_portal"
+     ]
+    },
+    "required": [
+     "iqn",
+     "target_portal"
+    ],
+    "whole": [
+     "lun"
+    ]
+   },
+   "spec.persistent_volume_source.local": {
+    "kinds": {
+     "string": [
+      "path"
+     ]
+    }
+   },
+   "spec.persistent_volume_source.nfs": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "path",
+      "server"
+     ]
+    },
+    "required": [
+     "path",
+     "server"
+    ]
+   },
+   "spec.persistent_volume_source.photon_persistent_disk": {
+    "kinds": {
+     "string": [
+      "fs_type",
+      "pd_id"
+     ]
+    },
+    "required": [
+     "pd_id"
+    ]
+   },
+   "spec.persistent_volume_source.quobyte": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "group",
+      "registry",
+      "user",
+      "volume"
+     ]
+    },
+    "required": [
+     "registry",
+     "volume"
+    ]
+   },
+   "spec.persistent_volume_source.rbd": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "set(string)": [
+      "ceph_monitors"
+     ],
+     "single_block": [
+      "secret_ref"
+     ],
+     "string": [
+      "fs_type",
+      "keyring",
+      "rados_user",
+      "rbd_image",
+      "rbd_pool"
+     ]
+    },
+    "required": [
+     "ceph_monitors",
+     "rbd_image"
+    ]
+   },
+   "spec.persistent_volume_source.rbd.secret_ref": {
+    "kinds": {
+     "string": [
+      "name",
+      "namespace"
+     ]
+    }
+   },
+   "spec.persistent_volume_source.vsphere_volume": {
+    "kinds": {
+     "string": [
+      "fs_type",
+      "volume_path"
+     ]
+    },
+    "required": [
+     "volume_path"
+    ]
+   }
+  },
+  "kubernetes_pod": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "spec"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id",
+      "status"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "generate_name",
+      "name",
+      "namespace",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "generate_name": [
+      null,
+      63
+     ],
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "generate_name": "A_. /:@#,+()=*!",
+     "name": "A_ /:@#,+()=*!"
+    }
+   },
+   "spec": {
+    "kinds": {
+     "bool": [
+      "automount_service_account_token",
+      "enable_service_links",
+      "host_ipc",
+      "host_network",
+      "host_pid",
+      "share_process_namespace"
+     ],
+     "list(object)": [
+      "affinity",
+      "container",
+      "dns_config",
+      "host_aliases",
+      "image_pull_secrets",
+      "init_container",
+      "os",
+      "readiness_gate",
+      "security_context",
+      "toleration",
+      "topology_spread_constraint",
+      "volume"
+     ],
+     "map(string)": [
+      "node_selector"
+     ],
+     "number": [
+      "active_deadline_seconds",
+      "termination_grace_period_seconds"
+     ],
+     "string": [
+      "dns_policy",
+      "hostname",
+      "node_name",
+      "priority_class_name",
+      "restart_policy",
+      "runtime_class_name",
+      "scheduler_name",
+      "service_account_name",
+      "subdomain"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity": {
+    "kinds": {
+     "list(object)": [
+      "node_affinity",
+      "pod_affinity",
+      "pod_anti_affinity"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity": {
+    "kinds": {
+     "list(object)": [
+      "preferred_during_scheduling_ignored_during_execution",
+      "required_during_scheduling_ignored_during_execution"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution": {
+    "kinds": {
+     "list(object)": [
+      "preference"
+     ],
+     "number": [
+      "weight"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions",
+      "match_fields"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference.match_fields": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution": {
+    "kinds": {
+     "list(object)": [
+      "node_selector_term"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions",
+      "match_fields"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term.match_fields": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity": {
+    "kinds": {
+     "list(object)": [
+      "preferred_during_scheduling_ignored_during_execution",
+      "required_during_scheduling_ignored_during_execution"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution": {
+    "kinds": {
+     "list(object)": [
+      "pod_affinity_term"
+     ],
+     "number": [
+      "weight"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term": {
+    "kinds": {
+     "list(object)": [
+      "label_selector",
+      "namespace_selector"
+     ],
+     "set(string)": [
+      "namespaces"
+     ],
+     "string": [
+      "topology_key"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution": {
+    "kinds": {
+     "list(object)": [
+      "label_selector",
+      "namespace_selector"
+     ],
+     "set(string)": [
+      "namespaces"
+     ],
+     "string": [
+      "topology_key"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.label_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.label_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.namespace_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.namespace_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity": {
+    "kinds": {
+     "list(object)": [
+      "preferred_during_scheduling_ignored_during_execution",
+      "required_during_scheduling_ignored_during_execution"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution": {
+    "kinds": {
+     "list(object)": [
+      "pod_affinity_term"
+     ],
+     "number": [
+      "weight"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term": {
+    "kinds": {
+     "list(object)": [
+      "label_selector",
+      "namespace_selector"
+     ],
+     "set(string)": [
+      "namespaces"
+     ],
+     "string": [
+      "topology_key"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution": {
+    "kinds": {
+     "list(object)": [
+      "label_selector",
+      "namespace_selector"
+     ],
+     "set(string)": [
+      "namespaces"
+     ],
+     "string": [
+      "topology_key"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.label_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.label_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.namespace_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.namespace_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container": {
+    "kinds": {
+     "bool": [
+      "stdin",
+      "stdin_once",
+      "tty"
+     ],
+     "list(object)": [
+      "env",
+      "env_from",
+      "lifecycle",
+      "liveness_probe",
+      "port",
+      "readiness_probe",
+      "resources",
+      "security_context",
+      "startup_probe",
+      "volume_device",
+      "volume_mount"
+     ],
+     "list(string)": [
+      "args",
+      "command"
+     ],
+     "string": [
+      "image",
+      "image_pull_policy",
+      "name",
+      "restart_policy",
+      "termination_message_path",
+      "termination_message_policy",
+      "working_dir"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env": {
+    "kinds": {
+     "list(object)": [
+      "value_from"
+     ],
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env.value_from": {
+    "kinds": {
+     "list(object)": [
+      "config_map_key_ref",
+      "field_ref",
+      "resource_field_ref",
+      "secret_key_ref"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env.value_from.config_map_key_ref": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "string": [
+      "key",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env.value_from.field_ref": {
+    "kinds": {
+     "string": [
+      "api_version",
+      "field_path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env.value_from.resource_field_ref": {
+    "kinds": {
+     "string": [
+      "container_name",
+      "divisor",
+      "resource"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env.value_from.secret_key_ref": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "string": [
+      "key",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env_from": {
+    "kinds": {
+     "list(object)": [
+      "config_map_ref",
+      "secret_ref"
+     ],
+     "string": [
+      "prefix"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env_from.config_map_ref": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env_from.secret_ref": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle": {
+    "kinds": {
+     "list(object)": [
+      "post_start",
+      "pre_stop"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.post_start": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "http_get",
+      "tcp_socket"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.post_start.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.post_start.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.post_start.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.post_start.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.pre_stop": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "http_get",
+      "tcp_socket"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.pre_stop.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.pre_stop.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.pre_stop.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.pre_stop.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.liveness_probe": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "grpc",
+      "http_get",
+      "tcp_socket"
+     ],
+     "number": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.liveness_probe.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.liveness_probe.grpc": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "service"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.liveness_probe.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.liveness_probe.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.liveness_probe.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.port": {
+    "kinds": {
+     "number": [
+      "container_port",
+      "host_port"
+     ],
+     "string": [
+      "host_ip",
+      "name",
+      "protocol"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.readiness_probe": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "grpc",
+      "http_get",
+      "tcp_socket"
+     ],
+     "number": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.readiness_probe.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.readiness_probe.grpc": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "service"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.readiness_probe.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.readiness_probe.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.readiness_probe.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.resources": {
+    "kinds": {
+     "map(string)": [
+      "limits",
+      "requests"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.security_context": {
+    "kinds": {
+     "bool": [
+      "allow_privilege_escalation",
+      "privileged",
+      "read_only_root_filesystem",
+      "run_as_non_root"
+     ],
+     "list(object)": [
+      "capabilities",
+      "se_linux_options",
+      "seccomp_profile"
+     ],
+     "string": [
+      "run_as_group",
+      "run_as_user"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.security_context.capabilities": {
+    "kinds": {
+     "list(string)": [
+      "add",
+      "drop"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.security_context.se_linux_options": {
+    "kinds": {
+     "string": [
+      "level",
+      "role",
+      "type",
+      "user"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.security_context.seccomp_profile": {
+    "kinds": {
+     "string": [
+      "localhost_profile",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.startup_probe": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "grpc",
+      "http_get",
+      "tcp_socket"
+     ],
+     "number": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.startup_probe.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.startup_probe.grpc": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "service"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.startup_probe.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.startup_probe.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.startup_probe.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.volume_device": {
+    "kinds": {
+     "string": [
+      "device_path",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.volume_mount": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "mount_path",
+      "mount_propagation",
+      "name",
+      "sub_path",
+      "sub_path_expr"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.dns_config": {
+    "kinds": {
+     "list(object)": [
+      "option"
+     ],
+     "list(string)": [
+      "nameservers",
+      "searches"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.dns_config.option": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.host_aliases": {
+    "kinds": {
+     "list(string)": [
+      "hostnames"
+     ],
+     "string": [
+      "ip"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.image_pull_secrets": {
+    "kinds": {
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container": {
+    "kinds": {
+     "bool": [
+      "stdin",
+      "stdin_once",
+      "tty"
+     ],
+     "list(object)": [
+      "env",
+      "env_from",
+      "lifecycle",
+      "liveness_probe",
+      "port",
+      "readiness_probe",
+      "resources",
+      "security_context",
+      "startup_probe",
+      "volume_device",
+      "volume_mount"
+     ],
+     "list(string)": [
+      "args",
+      "command"
+     ],
+     "string": [
+      "image",
+      "image_pull_policy",
+      "name",
+      "restart_policy",
+      "termination_message_path",
+      "termination_message_policy",
+      "working_dir"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env": {
+    "kinds": {
+     "list(object)": [
+      "value_from"
+     ],
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env.value_from": {
+    "kinds": {
+     "list(object)": [
+      "config_map_key_ref",
+      "field_ref",
+      "resource_field_ref",
+      "secret_key_ref"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env.value_from.config_map_key_ref": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "string": [
+      "key",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env.value_from.field_ref": {
+    "kinds": {
+     "string": [
+      "api_version",
+      "field_path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env.value_from.resource_field_ref": {
+    "kinds": {
+     "string": [
+      "container_name",
+      "divisor",
+      "resource"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env.value_from.secret_key_ref": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "string": [
+      "key",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env_from": {
+    "kinds": {
+     "list(object)": [
+      "config_map_ref",
+      "secret_ref"
+     ],
+     "string": [
+      "prefix"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env_from.config_map_ref": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env_from.secret_ref": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle": {
+    "kinds": {
+     "list(object)": [
+      "post_start",
+      "pre_stop"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.post_start": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "http_get",
+      "tcp_socket"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.post_start.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.post_start.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.post_start.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.post_start.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.pre_stop": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "http_get",
+      "tcp_socket"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.pre_stop.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.pre_stop.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.pre_stop.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.pre_stop.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.liveness_probe": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "grpc",
+      "http_get",
+      "tcp_socket"
+     ],
+     "number": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.liveness_probe.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.liveness_probe.grpc": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "service"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.liveness_probe.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.liveness_probe.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.liveness_probe.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.port": {
+    "kinds": {
+     "number": [
+      "container_port",
+      "host_port"
+     ],
+     "string": [
+      "host_ip",
+      "name",
+      "protocol"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.readiness_probe": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "grpc",
+      "http_get",
+      "tcp_socket"
+     ],
+     "number": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.readiness_probe.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.readiness_probe.grpc": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "service"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.readiness_probe.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.readiness_probe.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.readiness_probe.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.resources": {
+    "kinds": {
+     "map(string)": [
+      "limits",
+      "requests"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.security_context": {
+    "kinds": {
+     "bool": [
+      "allow_privilege_escalation",
+      "privileged",
+      "read_only_root_filesystem",
+      "run_as_non_root"
+     ],
+     "list(object)": [
+      "capabilities",
+      "se_linux_options",
+      "seccomp_profile"
+     ],
+     "string": [
+      "run_as_group",
+      "run_as_user"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.security_context.capabilities": {
+    "kinds": {
+     "list(string)": [
+      "add",
+      "drop"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.security_context.se_linux_options": {
+    "kinds": {
+     "string": [
+      "level",
+      "role",
+      "type",
+      "user"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.security_context.seccomp_profile": {
+    "kinds": {
+     "string": [
+      "localhost_profile",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.startup_probe": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "grpc",
+      "http_get",
+      "tcp_socket"
+     ],
+     "number": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.startup_probe.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.startup_probe.grpc": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "service"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.startup_probe.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.startup_probe.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.startup_probe.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.volume_device": {
+    "kinds": {
+     "string": [
+      "device_path",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.volume_mount": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "mount_path",
+      "mount_propagation",
+      "name",
+      "sub_path",
+      "sub_path_expr"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.os": {
+    "kinds": {
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.readiness_gate": {
+    "kinds": {
+     "string": [
+      "condition_type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.security_context": {
+    "kinds": {
+     "bool": [
+      "run_as_non_root"
+     ],
+     "list(object)": [
+      "se_linux_options",
+      "seccomp_profile",
+      "sysctl",
+      "windows_options"
+     ],
+     "set(number)": [
+      "supplemental_groups"
+     ],
+     "string": [
+      "fs_group",
+      "fs_group_change_policy",
+      "run_as_group",
+      "run_as_user"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.security_context.se_linux_options": {
+    "kinds": {
+     "string": [
+      "level",
+      "role",
+      "type",
+      "user"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.security_context.seccomp_profile": {
+    "kinds": {
+     "string": [
+      "localhost_profile",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.security_context.sysctl": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.security_context.windows_options": {
+    "kinds": {
+     "bool": [
+      "host_process"
+     ],
+     "string": [
+      "gmsa_credential_spec",
+      "gmsa_credential_spec_name",
+      "run_as_username"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.toleration": {
+    "kinds": {
+     "string": [
+      "effect",
+      "key",
+      "operator",
+      "toleration_seconds",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.topology_spread_constraint": {
+    "kinds": {
+     "list(object)": [
+      "label_selector"
+     ],
+     "number": [
+      "max_skew",
+      "min_domains"
+     ],
+     "set(string)": [
+      "match_label_keys"
+     ],
+     "string": [
+      "node_affinity_policy",
+      "node_taints_policy",
+      "topology_key",
+      "when_unsatisfiable"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.topology_spread_constraint.label_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.topology_spread_constraint.label_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume": {
+    "kinds": {
+     "list(object)": [
+      "aws_elastic_block_store",
+      "azure_disk",
+      "azure_file",
+      "ceph_fs",
+      "cinder",
+      "config_map",
+      "csi",
+      "downward_api",
+      "empty_dir",
+      "ephemeral",
+      "fc",
+      "flex_volume",
+      "flocker",
+      "gce_persistent_disk",
+      "git_repo",
+      "glusterfs",
+      "host_path",
+      "iscsi",
+      "local",
+      "nfs",
+      "persistent_volume_claim",
+      "photon_persistent_disk",
+      "projected",
+      "quobyte",
+      "rbd",
+      "secret",
+      "vsphere_volume"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.aws_elastic_block_store": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "number": [
+      "partition"
+     ],
+     "string": [
+      "fs_type",
+      "volume_id"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.azure_disk": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "caching_mode",
+      "data_disk_uri",
+      "disk_name",
+      "fs_type",
+      "kind"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.azure_file": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "secret_name",
+      "secret_namespace",
+      "share_name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ceph_fs": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "list(object)": [
+      "secret_ref"
+     ],
+     "set(string)": [
+      "monitors"
+     ],
+     "string": [
+      "path",
+      "secret_file",
+      "user"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ceph_fs.secret_ref": {
+    "kinds": {
+     "string": [
+      "name",
+      "namespace"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.cinder": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "fs_type",
+      "volume_id"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.config_map": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "list(object)": [
+      "items"
+     ],
+     "string": [
+      "default_mode",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.config_map.items": {
+    "kinds": {
+     "string": [
+      "key",
+      "mode",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.csi": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "list(object)": [
+      "node_publish_secret_ref"
+     ],
+     "map(string)": [
+      "volume_attributes"
+     ],
+     "string": [
+      "driver",
+      "fs_type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.csi.node_publish_secret_ref": {
+    "kinds": {
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.downward_api": {
+    "kinds": {
+     "list(object)": [
+      "items"
+     ],
+     "string": [
+      "default_mode"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.downward_api.items": {
+    "kinds": {
+     "list(object)": [
+      "field_ref",
+      "resource_field_ref"
+     ],
+     "string": [
+      "mode",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.downward_api.items.field_ref": {
+    "kinds": {
+     "string": [
+      "api_version",
+      "field_path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.downward_api.items.resource_field_ref": {
+    "kinds": {
+     "string": [
+      "container_name",
+      "divisor",
+      "resource"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.empty_dir": {
+    "kinds": {
+     "string": [
+      "medium",
+      "size_limit"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ephemeral": {
+    "kinds": {
+     "list(object)": [
+      "volume_claim_template"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ephemeral.volume_claim_template": {
+    "kinds": {
+     "list(object)": [
+      "metadata",
+      "spec"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ephemeral.volume_claim_template.metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ephemeral.volume_claim_template.spec": {
+    "kinds": {
+     "list(object)": [
+      "resources",
+      "selector"
+     ],
+     "set(string)": [
+      "access_modes"
+     ],
+     "string": [
+      "storage_class_name",
+      "volume_mode",
+      "volume_name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ephemeral.volume_claim_template.spec.resources": {
+    "kinds": {
+     "map(string)": [
+      "limits",
+      "requests"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ephemeral.volume_claim_template.spec.selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ephemeral.volume_claim_template.spec.selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.fc": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "number": [
+      "lun"
+     ],
+     "set(string)": [
+      "target_ww_ns"
+     ],
+     "string": [
+      "fs_type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.flex_volume": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "list(object)": [
+      "secret_ref"
+     ],
+     "map(string)": [
+      "options"
+     ],
+     "string": [
+      "driver",
+      "fs_type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.flex_volume.secret_ref": {
+    "kinds": {
+     "string": [
+      "name",
+      "namespace"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.flocker": {
+    "kinds": {
+     "string": [
+      "dataset_name",
+      "dataset_uuid"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.gce_persistent_disk": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "number": [
+      "partition"
+     ],
+     "string": [
+      "fs_type",
+      "pd_name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.git_repo": {
+    "kinds": {
+     "string": [
+      "directory",
+      "repository",
+      "revision"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.glusterfs": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "endpoints_name",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.host_path": {
+    "kinds": {
+     "string": [
+      "path",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.iscsi": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "number": [
+      "lun"
+     ],
+     "string": [
+      "fs_type",
+      "iqn",
+      "iscsi_interface",
+      "target_portal"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.local": {
+    "kinds": {
+     "string": [
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.nfs": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "path",
+      "server"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.persistent_volume_claim": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "claim_name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.photon_persistent_disk": {
+    "kinds": {
+     "string": [
+      "fs_type",
+      "pd_id"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected": {
+    "kinds": {
+     "list(object)": [
+      "sources"
+     ],
+     "string": [
+      "default_mode"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources": {
+    "kinds": {
+     "list(object)": [
+      "config_map",
+      "downward_api",
+      "secret",
+      "service_account_token"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.config_map": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "list(object)": [
+      "items"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.config_map.items": {
+    "kinds": {
+     "string": [
+      "key",
+      "mode",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.downward_api": {
+    "kinds": {
+     "list(object)": [
+      "items"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.downward_api.items": {
+    "kinds": {
+     "list(object)": [
+      "field_ref",
+      "resource_field_ref"
+     ],
+     "string": [
+      "mode",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.downward_api.items.field_ref": {
+    "kinds": {
+     "string": [
+      "api_version",
+      "field_path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.downward_api.items.resource_field_ref": {
+    "kinds": {
+     "string": [
+      "container_name",
+      "divisor",
+      "resource"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.secret": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "list(object)": [
+      "items"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.secret.items": {
+    "kinds": {
+     "string": [
+      "key",
+      "mode",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.service_account_token": {
+    "kinds": {
+     "number": [
+      "expiration_seconds"
+     ],
+     "string": [
+      "audience",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.quobyte": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "group",
+      "registry",
+      "user",
+      "volume"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.rbd": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "list(object)": [
+      "secret_ref"
+     ],
+     "set(string)": [
+      "ceph_monitors"
+     ],
+     "string": [
+      "fs_type",
+      "keyring",
+      "rados_user",
+      "rbd_image",
+      "rbd_pool"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.rbd.secret_ref": {
+    "kinds": {
+     "string": [
+      "name",
+      "namespace"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.secret": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "list(object)": [
+      "items"
+     ],
+     "string": [
+      "default_mode",
+      "secret_name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.secret.items": {
+    "kinds": {
+     "string": [
+      "key",
+      "mode",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.vsphere_volume": {
+    "kinds": {
+     "string": [
+      "fs_type",
+      "volume_path"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "kubernetes_pod_v1": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "spec"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id",
+      "status"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "generate_name",
+      "name",
+      "namespace",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "generate_name": [
+      null,
+      63
+     ],
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "generate_name": "A_. /:@#,+()=*!",
+     "name": "A_ /:@#,+()=*!"
+    }
+   },
+   "spec": {
+    "kinds": {
+     "bool": [
+      "automount_service_account_token",
+      "enable_service_links",
+      "host_ipc",
+      "host_network",
+      "host_pid",
+      "share_process_namespace"
+     ],
+     "list(object)": [
+      "affinity",
+      "container",
+      "dns_config",
+      "host_aliases",
+      "image_pull_secrets",
+      "init_container",
+      "os",
+      "readiness_gate",
+      "security_context",
+      "toleration",
+      "topology_spread_constraint",
+      "volume"
+     ],
+     "map(string)": [
+      "node_selector"
+     ],
+     "number": [
+      "active_deadline_seconds",
+      "termination_grace_period_seconds"
+     ],
+     "string": [
+      "dns_policy",
+      "hostname",
+      "node_name",
+      "priority_class_name",
+      "restart_policy",
+      "runtime_class_name",
+      "scheduler_name",
+      "service_account_name",
+      "subdomain"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity": {
+    "kinds": {
+     "list(object)": [
+      "node_affinity",
+      "pod_affinity",
+      "pod_anti_affinity"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity": {
+    "kinds": {
+     "list(object)": [
+      "preferred_during_scheduling_ignored_during_execution",
+      "required_during_scheduling_ignored_during_execution"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution": {
+    "kinds": {
+     "list(object)": [
+      "preference"
+     ],
+     "number": [
+      "weight"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions",
+      "match_fields"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity.preferred_during_scheduling_ignored_during_execution.preference.match_fields": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution": {
+    "kinds": {
+     "list(object)": [
+      "node_selector_term"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions",
+      "match_fields"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.node_affinity.required_during_scheduling_ignored_during_execution.node_selector_term.match_fields": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity": {
+    "kinds": {
+     "list(object)": [
+      "preferred_during_scheduling_ignored_during_execution",
+      "required_during_scheduling_ignored_during_execution"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution": {
+    "kinds": {
+     "list(object)": [
+      "pod_affinity_term"
+     ],
+     "number": [
+      "weight"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term": {
+    "kinds": {
+     "list(object)": [
+      "label_selector",
+      "namespace_selector"
+     ],
+     "set(string)": [
+      "namespaces"
+     ],
+     "string": [
+      "topology_key"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution": {
+    "kinds": {
+     "list(object)": [
+      "label_selector",
+      "namespace_selector"
+     ],
+     "set(string)": [
+      "namespaces"
+     ],
+     "string": [
+      "topology_key"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.label_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.label_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.namespace_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_affinity.required_during_scheduling_ignored_during_execution.namespace_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity": {
+    "kinds": {
+     "list(object)": [
+      "preferred_during_scheduling_ignored_during_execution",
+      "required_during_scheduling_ignored_during_execution"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution": {
+    "kinds": {
+     "list(object)": [
+      "pod_affinity_term"
+     ],
+     "number": [
+      "weight"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term": {
+    "kinds": {
+     "list(object)": [
+      "label_selector",
+      "namespace_selector"
+     ],
+     "set(string)": [
+      "namespaces"
+     ],
+     "string": [
+      "topology_key"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.label_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.preferred_during_scheduling_ignored_during_execution.pod_affinity_term.namespace_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution": {
+    "kinds": {
+     "list(object)": [
+      "label_selector",
+      "namespace_selector"
+     ],
+     "set(string)": [
+      "namespaces"
+     ],
+     "string": [
+      "topology_key"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.label_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.label_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.namespace_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.affinity.pod_anti_affinity.required_during_scheduling_ignored_during_execution.namespace_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container": {
+    "kinds": {
+     "bool": [
+      "stdin",
+      "stdin_once",
+      "tty"
+     ],
+     "list(object)": [
+      "env",
+      "env_from",
+      "lifecycle",
+      "liveness_probe",
+      "port",
+      "readiness_probe",
+      "resources",
+      "security_context",
+      "startup_probe",
+      "volume_device",
+      "volume_mount"
+     ],
+     "list(string)": [
+      "args",
+      "command"
+     ],
+     "string": [
+      "image",
+      "image_pull_policy",
+      "name",
+      "restart_policy",
+      "termination_message_path",
+      "termination_message_policy",
+      "working_dir"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env": {
+    "kinds": {
+     "list(object)": [
+      "value_from"
+     ],
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env.value_from": {
+    "kinds": {
+     "list(object)": [
+      "config_map_key_ref",
+      "field_ref",
+      "resource_field_ref",
+      "secret_key_ref"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env.value_from.config_map_key_ref": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "string": [
+      "key",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env.value_from.field_ref": {
+    "kinds": {
+     "string": [
+      "api_version",
+      "field_path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env.value_from.resource_field_ref": {
+    "kinds": {
+     "string": [
+      "container_name",
+      "divisor",
+      "resource"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env.value_from.secret_key_ref": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "string": [
+      "key",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env_from": {
+    "kinds": {
+     "list(object)": [
+      "config_map_ref",
+      "secret_ref"
+     ],
+     "string": [
+      "prefix"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env_from.config_map_ref": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.env_from.secret_ref": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle": {
+    "kinds": {
+     "list(object)": [
+      "post_start",
+      "pre_stop"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.post_start": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "http_get",
+      "tcp_socket"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.post_start.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.post_start.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.post_start.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.post_start.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.pre_stop": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "http_get",
+      "tcp_socket"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.pre_stop.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.pre_stop.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.pre_stop.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.lifecycle.pre_stop.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.liveness_probe": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "grpc",
+      "http_get",
+      "tcp_socket"
+     ],
+     "number": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.liveness_probe.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.liveness_probe.grpc": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "service"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.liveness_probe.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.liveness_probe.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.liveness_probe.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.port": {
+    "kinds": {
+     "number": [
+      "container_port",
+      "host_port"
+     ],
+     "string": [
+      "host_ip",
+      "name",
+      "protocol"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.readiness_probe": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "grpc",
+      "http_get",
+      "tcp_socket"
+     ],
+     "number": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.readiness_probe.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.readiness_probe.grpc": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "service"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.readiness_probe.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.readiness_probe.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.readiness_probe.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.resources": {
+    "kinds": {
+     "map(string)": [
+      "limits",
+      "requests"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.security_context": {
+    "kinds": {
+     "bool": [
+      "allow_privilege_escalation",
+      "privileged",
+      "read_only_root_filesystem",
+      "run_as_non_root"
+     ],
+     "list(object)": [
+      "capabilities",
+      "se_linux_options",
+      "seccomp_profile"
+     ],
+     "string": [
+      "run_as_group",
+      "run_as_user"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.security_context.capabilities": {
+    "kinds": {
+     "list(string)": [
+      "add",
+      "drop"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.security_context.se_linux_options": {
+    "kinds": {
+     "string": [
+      "level",
+      "role",
+      "type",
+      "user"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.security_context.seccomp_profile": {
+    "kinds": {
+     "string": [
+      "localhost_profile",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.startup_probe": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "grpc",
+      "http_get",
+      "tcp_socket"
+     ],
+     "number": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.startup_probe.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.startup_probe.grpc": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "service"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.startup_probe.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.startup_probe.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.startup_probe.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.volume_device": {
+    "kinds": {
+     "string": [
+      "device_path",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.container.volume_mount": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "mount_path",
+      "mount_propagation",
+      "name",
+      "sub_path",
+      "sub_path_expr"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.dns_config": {
+    "kinds": {
+     "list(object)": [
+      "option"
+     ],
+     "list(string)": [
+      "nameservers",
+      "searches"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.dns_config.option": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.host_aliases": {
+    "kinds": {
+     "list(string)": [
+      "hostnames"
+     ],
+     "string": [
+      "ip"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.image_pull_secrets": {
+    "kinds": {
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container": {
+    "kinds": {
+     "bool": [
+      "stdin",
+      "stdin_once",
+      "tty"
+     ],
+     "list(object)": [
+      "env",
+      "env_from",
+      "lifecycle",
+      "liveness_probe",
+      "port",
+      "readiness_probe",
+      "resources",
+      "security_context",
+      "startup_probe",
+      "volume_device",
+      "volume_mount"
+     ],
+     "list(string)": [
+      "args",
+      "command"
+     ],
+     "string": [
+      "image",
+      "image_pull_policy",
+      "name",
+      "restart_policy",
+      "termination_message_path",
+      "termination_message_policy",
+      "working_dir"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env": {
+    "kinds": {
+     "list(object)": [
+      "value_from"
+     ],
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env.value_from": {
+    "kinds": {
+     "list(object)": [
+      "config_map_key_ref",
+      "field_ref",
+      "resource_field_ref",
+      "secret_key_ref"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env.value_from.config_map_key_ref": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "string": [
+      "key",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env.value_from.field_ref": {
+    "kinds": {
+     "string": [
+      "api_version",
+      "field_path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env.value_from.resource_field_ref": {
+    "kinds": {
+     "string": [
+      "container_name",
+      "divisor",
+      "resource"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env.value_from.secret_key_ref": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "string": [
+      "key",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env_from": {
+    "kinds": {
+     "list(object)": [
+      "config_map_ref",
+      "secret_ref"
+     ],
+     "string": [
+      "prefix"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env_from.config_map_ref": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.env_from.secret_ref": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle": {
+    "kinds": {
+     "list(object)": [
+      "post_start",
+      "pre_stop"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.post_start": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "http_get",
+      "tcp_socket"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.post_start.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.post_start.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.post_start.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.post_start.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.pre_stop": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "http_get",
+      "tcp_socket"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.pre_stop.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.pre_stop.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.pre_stop.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.lifecycle.pre_stop.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.liveness_probe": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "grpc",
+      "http_get",
+      "tcp_socket"
+     ],
+     "number": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.liveness_probe.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.liveness_probe.grpc": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "service"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.liveness_probe.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.liveness_probe.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.liveness_probe.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.port": {
+    "kinds": {
+     "number": [
+      "container_port",
+      "host_port"
+     ],
+     "string": [
+      "host_ip",
+      "name",
+      "protocol"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.readiness_probe": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "grpc",
+      "http_get",
+      "tcp_socket"
+     ],
+     "number": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.readiness_probe.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.readiness_probe.grpc": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "service"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.readiness_probe.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.readiness_probe.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.readiness_probe.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.resources": {
+    "kinds": {
+     "map(string)": [
+      "limits",
+      "requests"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.security_context": {
+    "kinds": {
+     "bool": [
+      "allow_privilege_escalation",
+      "privileged",
+      "read_only_root_filesystem",
+      "run_as_non_root"
+     ],
+     "list(object)": [
+      "capabilities",
+      "se_linux_options",
+      "seccomp_profile"
+     ],
+     "string": [
+      "run_as_group",
+      "run_as_user"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.security_context.capabilities": {
+    "kinds": {
+     "list(string)": [
+      "add",
+      "drop"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.security_context.se_linux_options": {
+    "kinds": {
+     "string": [
+      "level",
+      "role",
+      "type",
+      "user"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.security_context.seccomp_profile": {
+    "kinds": {
+     "string": [
+      "localhost_profile",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.startup_probe": {
+    "kinds": {
+     "list(object)": [
+      "exec",
+      "grpc",
+      "http_get",
+      "tcp_socket"
+     ],
+     "number": [
+      "failure_threshold",
+      "initial_delay_seconds",
+      "period_seconds",
+      "success_threshold",
+      "timeout_seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.startup_probe.exec": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.startup_probe.grpc": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "service"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.startup_probe.http_get": {
+    "kinds": {
+     "list(object)": [
+      "http_header"
+     ],
+     "string": [
+      "host",
+      "path",
+      "port",
+      "scheme"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.startup_probe.http_get.http_header": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.startup_probe.tcp_socket": {
+    "kinds": {
+     "string": [
+      "port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.volume_device": {
+    "kinds": {
+     "string": [
+      "device_path",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.init_container.volume_mount": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "mount_path",
+      "mount_propagation",
+      "name",
+      "sub_path",
+      "sub_path_expr"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.os": {
+    "kinds": {
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.readiness_gate": {
+    "kinds": {
+     "string": [
+      "condition_type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.security_context": {
+    "kinds": {
+     "bool": [
+      "run_as_non_root"
+     ],
+     "list(object)": [
+      "se_linux_options",
+      "seccomp_profile",
+      "sysctl",
+      "windows_options"
+     ],
+     "set(number)": [
+      "supplemental_groups"
+     ],
+     "string": [
+      "fs_group",
+      "fs_group_change_policy",
+      "run_as_group",
+      "run_as_user"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.security_context.se_linux_options": {
+    "kinds": {
+     "string": [
+      "level",
+      "role",
+      "type",
+      "user"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.security_context.seccomp_profile": {
+    "kinds": {
+     "string": [
+      "localhost_profile",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.security_context.sysctl": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.security_context.windows_options": {
+    "kinds": {
+     "bool": [
+      "host_process"
+     ],
+     "string": [
+      "gmsa_credential_spec",
+      "gmsa_credential_spec_name",
+      "run_as_username"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.toleration": {
+    "kinds": {
+     "string": [
+      "effect",
+      "key",
+      "operator",
+      "toleration_seconds",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.topology_spread_constraint": {
+    "kinds": {
+     "list(object)": [
+      "label_selector"
+     ],
+     "number": [
+      "max_skew",
+      "min_domains"
+     ],
+     "set(string)": [
+      "match_label_keys"
+     ],
+     "string": [
+      "node_affinity_policy",
+      "node_taints_policy",
+      "topology_key",
+      "when_unsatisfiable"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.topology_spread_constraint.label_selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.topology_spread_constraint.label_selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume": {
+    "kinds": {
+     "list(object)": [
+      "aws_elastic_block_store",
+      "azure_disk",
+      "azure_file",
+      "ceph_fs",
+      "cinder",
+      "config_map",
+      "csi",
+      "downward_api",
+      "empty_dir",
+      "ephemeral",
+      "fc",
+      "flex_volume",
+      "flocker",
+      "gce_persistent_disk",
+      "git_repo",
+      "glusterfs",
+      "host_path",
+      "iscsi",
+      "local",
+      "nfs",
+      "persistent_volume_claim",
+      "photon_persistent_disk",
+      "projected",
+      "quobyte",
+      "rbd",
+      "secret",
+      "vsphere_volume"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.aws_elastic_block_store": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "number": [
+      "partition"
+     ],
+     "string": [
+      "fs_type",
+      "volume_id"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.azure_disk": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "caching_mode",
+      "data_disk_uri",
+      "disk_name",
+      "fs_type",
+      "kind"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.azure_file": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "secret_name",
+      "secret_namespace",
+      "share_name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ceph_fs": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "list(object)": [
+      "secret_ref"
+     ],
+     "set(string)": [
+      "monitors"
+     ],
+     "string": [
+      "path",
+      "secret_file",
+      "user"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ceph_fs.secret_ref": {
+    "kinds": {
+     "string": [
+      "name",
+      "namespace"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.cinder": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "fs_type",
+      "volume_id"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.config_map": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "list(object)": [
+      "items"
+     ],
+     "string": [
+      "default_mode",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.config_map.items": {
+    "kinds": {
+     "string": [
+      "key",
+      "mode",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.csi": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "list(object)": [
+      "node_publish_secret_ref"
+     ],
+     "map(string)": [
+      "volume_attributes"
+     ],
+     "string": [
+      "driver",
+      "fs_type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.csi.node_publish_secret_ref": {
+    "kinds": {
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.downward_api": {
+    "kinds": {
+     "list(object)": [
+      "items"
+     ],
+     "string": [
+      "default_mode"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.downward_api.items": {
+    "kinds": {
+     "list(object)": [
+      "field_ref",
+      "resource_field_ref"
+     ],
+     "string": [
+      "mode",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.downward_api.items.field_ref": {
+    "kinds": {
+     "string": [
+      "api_version",
+      "field_path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.downward_api.items.resource_field_ref": {
+    "kinds": {
+     "string": [
+      "container_name",
+      "divisor",
+      "resource"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.empty_dir": {
+    "kinds": {
+     "string": [
+      "medium",
+      "size_limit"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ephemeral": {
+    "kinds": {
+     "list(object)": [
+      "volume_claim_template"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ephemeral.volume_claim_template": {
+    "kinds": {
+     "list(object)": [
+      "metadata",
+      "spec"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ephemeral.volume_claim_template.metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ephemeral.volume_claim_template.spec": {
+    "kinds": {
+     "list(object)": [
+      "resources",
+      "selector"
+     ],
+     "set(string)": [
+      "access_modes"
+     ],
+     "string": [
+      "storage_class_name",
+      "volume_mode",
+      "volume_name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ephemeral.volume_claim_template.spec.resources": {
+    "kinds": {
+     "map(string)": [
+      "limits",
+      "requests"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ephemeral.volume_claim_template.spec.selector": {
+    "kinds": {
+     "list(object)": [
+      "match_expressions"
+     ],
+     "map(string)": [
+      "match_labels"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.ephemeral.volume_claim_template.spec.selector.match_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.fc": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "number": [
+      "lun"
+     ],
+     "set(string)": [
+      "target_ww_ns"
+     ],
+     "string": [
+      "fs_type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.flex_volume": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "list(object)": [
+      "secret_ref"
+     ],
+     "map(string)": [
+      "options"
+     ],
+     "string": [
+      "driver",
+      "fs_type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.flex_volume.secret_ref": {
+    "kinds": {
+     "string": [
+      "name",
+      "namespace"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.flocker": {
+    "kinds": {
+     "string": [
+      "dataset_name",
+      "dataset_uuid"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.gce_persistent_disk": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "number": [
+      "partition"
+     ],
+     "string": [
+      "fs_type",
+      "pd_name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.git_repo": {
+    "kinds": {
+     "string": [
+      "directory",
+      "repository",
+      "revision"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.glusterfs": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "endpoints_name",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.host_path": {
+    "kinds": {
+     "string": [
+      "path",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.iscsi": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "number": [
+      "lun"
+     ],
+     "string": [
+      "fs_type",
+      "iqn",
+      "iscsi_interface",
+      "target_portal"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.local": {
+    "kinds": {
+     "string": [
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.nfs": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "path",
+      "server"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.persistent_volume_claim": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "claim_name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.photon_persistent_disk": {
+    "kinds": {
+     "string": [
+      "fs_type",
+      "pd_id"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected": {
+    "kinds": {
+     "list(object)": [
+      "sources"
+     ],
+     "string": [
+      "default_mode"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources": {
+    "kinds": {
+     "list(object)": [
+      "config_map",
+      "downward_api",
+      "secret",
+      "service_account_token"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.config_map": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "list(object)": [
+      "items"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.config_map.items": {
+    "kinds": {
+     "string": [
+      "key",
+      "mode",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.downward_api": {
+    "kinds": {
+     "list(object)": [
+      "items"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.downward_api.items": {
+    "kinds": {
+     "list(object)": [
+      "field_ref",
+      "resource_field_ref"
+     ],
+     "string": [
+      "mode",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.downward_api.items.field_ref": {
+    "kinds": {
+     "string": [
+      "api_version",
+      "field_path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.downward_api.items.resource_field_ref": {
+    "kinds": {
+     "string": [
+      "container_name",
+      "divisor",
+      "resource"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.secret": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "list(object)": [
+      "items"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.secret.items": {
+    "kinds": {
+     "string": [
+      "key",
+      "mode",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.projected.sources.service_account_token": {
+    "kinds": {
+     "number": [
+      "expiration_seconds"
+     ],
+     "string": [
+      "audience",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.quobyte": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "string": [
+      "group",
+      "registry",
+      "user",
+      "volume"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.rbd": {
+    "kinds": {
+     "bool": [
+      "read_only"
+     ],
+     "list(object)": [
+      "secret_ref"
+     ],
+     "set(string)": [
+      "ceph_monitors"
+     ],
+     "string": [
+      "fs_type",
+      "keyring",
+      "rados_user",
+      "rbd_image",
+      "rbd_pool"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.rbd.secret_ref": {
+    "kinds": {
+     "string": [
+      "name",
+      "namespace"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.secret": {
+    "kinds": {
+     "bool": [
+      "optional"
+     ],
+     "list(object)": [
+      "items"
+     ],
+     "string": [
+      "default_mode",
+      "secret_name"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.secret.items": {
+    "kinds": {
+     "string": [
+      "key",
+      "mode",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.volume.vsphere_volume": {
+    "kinds": {
+     "string": [
+      "fs_type",
+      "volume_path"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "kubernetes_resource": {
+   "": {
+    "kinds": {
+     "any": [
+      "object"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "api_version",
+      "kind"
+     ]
+    },
+    "required": [
+     "api_version",
+     "kind",
+     "metadata"
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "string": [
+      "name",
+      "namespace"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "kubernetes_resources": {
+   "": {
+    "kinds": {
+     "any": [
+      "objects"
+     ],
+     "number": [
+      "limit"
+     ],
+     "string": [
+      "api_version",
+      "field_selector",
+      "kind",
+      "label_selector",
+      "namespace"
+     ]
+    },
+    "required": [
+     "api_version",
+     "kind"
+    ]
+   }
+  },
+  "kubernetes_secret": {
+   "": {
+    "kinds": {
+     "bool": [
+      "immutable"
+     ],
+     "map(string)": [
+      "binary_data",
+      "data"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id",
+      "type"
+     ]
+    },
+    "required": [
+     "metadata"
+    ],
+    "sensitive": [
+     "binary_data",
+     "data"
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "generate_name",
+      "name",
+      "namespace",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "generate_name": [
+      null,
+      63
+     ],
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "generate_name": "A_. /:@#,+()=*!",
+     "name": "A_ /:@#,+()=*!"
+    }
+   }
+  },
+  "kubernetes_secret_v1": {
+   "": {
+    "kinds": {
+     "bool": [
+      "immutable"
+     ],
+     "map(string)": [
+      "binary_data",
+      "data"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id",
+      "type"
+     ]
+    },
+    "required": [
+     "metadata"
+    ],
+    "sensitive": [
+     "binary_data",
+     "data"
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "generate_name",
+      "name",
+      "namespace",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "generate_name": [
+      null,
+      63
+     ],
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "generate_name": "A_. /:@#,+()=*!",
+     "name": "A_ /:@#,+()=*!"
+    }
+   }
+  },
+  "kubernetes_server_version": {
+   "": {
+    "kinds": {
+     "string": [
+      "build_date",
+      "compiler",
+      "git_commit",
+      "git_tree_state",
+      "git_version",
+      "go_version",
+      "id",
+      "major",
+      "minor",
+      "platform",
+      "version"
+     ]
+    }
+   }
+  },
+  "kubernetes_service": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "spec",
+      "status"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "name",
+      "namespace",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "name": "A_ /:@#,+()=*!"
+    }
+   },
+   "spec": {
+    "kinds": {
+     "bool": [
+      "allocate_load_balancer_node_ports",
+      "publish_not_ready_addresses"
+     ],
+     "list(object)": [
+      "port",
+      "session_affinity_config"
+     ],
+     "list(string)": [
+      "cluster_ips",
+      "ip_families"
+     ],
+     "map(string)": [
+      "selector"
+     ],
+     "number": [
+      "health_check_node_port"
+     ],
+     "set(string)": [
+      "external_ips",
+      "load_balancer_source_ranges"
+     ],
+     "string": [
+      "cluster_ip",
+      "external_name",
+      "external_traffic_policy",
+      "internal_traffic_policy",
+      "ip_family_policy",
+      "load_balancer_class",
+      "load_balancer_ip",
+      "session_affinity",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.port": {
+    "kinds": {
+     "number": [
+      "node_port",
+      "port"
+     ],
+     "string": [
+      "app_protocol",
+      "name",
+      "protocol",
+      "target_port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.session_affinity_config": {
+    "kinds": {
+     "list(object)": [
+      "client_ip"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.session_affinity_config.client_ip": {
+    "kinds": {
+     "number": [
+      "timeout_seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "status": {
+    "kinds": {
+     "list(object)": [
+      "load_balancer"
+     ]
+    },
+    "object_type": true
+   },
+   "status.load_balancer": {
+    "kinds": {
+     "list(object)": [
+      "ingress"
+     ]
+    },
+    "object_type": true
+   },
+   "status.load_balancer.ingress": {
+    "kinds": {
+     "string": [
+      "hostname",
+      "ip",
+      "ip_mode"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "kubernetes_service_account": {
+   "": {
+    "kinds": {
+     "bool": [
+      "automount_service_account_token"
+     ],
+     "list(object)": [
+      "image_pull_secret",
+      "secret"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "default_secret_name",
+      "id"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "image_pull_secret": {
+    "kinds": {
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "name",
+      "namespace",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "name": "A_ /:@#,+()=*!"
+    }
+   },
+   "secret": {
+    "kinds": {
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "kubernetes_service_account_v1": {
+   "": {
+    "kinds": {
+     "bool": [
+      "automount_service_account_token"
+     ],
+     "list(object)": [
+      "image_pull_secret",
+      "secret"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "default_secret_name",
+      "id"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "image_pull_secret": {
+    "kinds": {
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "name",
+      "namespace",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "name": "A_ /:@#,+()=*!"
+    }
+   },
+   "secret": {
+    "kinds": {
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "kubernetes_service_v1": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "spec",
+      "status"
+     ],
+     "single_block": [
+      "metadata"
+     ],
+     "string": [
+      "id"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "name",
+      "namespace",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "name": "A_ /:@#,+()=*!"
+    }
+   },
+   "spec": {
+    "kinds": {
+     "bool": [
+      "allocate_load_balancer_node_ports",
+      "publish_not_ready_addresses"
+     ],
+     "list(object)": [
+      "port",
+      "session_affinity_config"
+     ],
+     "list(string)": [
+      "cluster_ips",
+      "ip_families"
+     ],
+     "map(string)": [
+      "selector"
+     ],
+     "number": [
+      "health_check_node_port"
+     ],
+     "set(string)": [
+      "external_ips",
+      "load_balancer_source_ranges"
+     ],
+     "string": [
+      "cluster_ip",
+      "external_name",
+      "external_traffic_policy",
+      "internal_traffic_policy",
+      "ip_family_policy",
+      "load_balancer_class",
+      "load_balancer_ip",
+      "session_affinity",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.port": {
+    "kinds": {
+     "number": [
+      "node_port",
+      "port"
+     ],
+     "string": [
+      "app_protocol",
+      "name",
+      "protocol",
+      "target_port"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.session_affinity_config": {
+    "kinds": {
+     "list(object)": [
+      "client_ip"
+     ]
+    },
+    "object_type": true
+   },
+   "spec.session_affinity_config.client_ip": {
+    "kinds": {
+     "number": [
+      "timeout_seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "status": {
+    "kinds": {
+     "list(object)": [
+      "load_balancer"
+     ]
+    },
+    "object_type": true
+   },
+   "status.load_balancer": {
+    "kinds": {
+     "list(object)": [
+      "ingress"
+     ]
+    },
+    "object_type": true
+   },
+   "status.load_balancer.ingress": {
+    "kinds": {
+     "string": [
+      "hostname",
+      "ip",
+      "ip_mode"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "kubernetes_storage_class": {
+   "": {
+    "kinds": {
+     "bool": [
+      "allow_volume_expansion"
+     ],
+     "map(string)": [
+      "parameters"
+     ],
+     "set(string)": [
+      "mount_options"
+     ],
+     "single_block": [
+      "allowed_topologies",
+      "metadata"
+     ],
+     "string": [
+      "id",
+      "reclaim_policy",
+      "storage_provisioner",
+      "volume_binding_mode"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "allowed_topologies": {
+    "kinds": {
+     "block": [
+      "match_label_expressions"
+     ]
+    }
+   },
+   "allowed_topologies.match_label_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key"
+     ]
+    }
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "name",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "name": "A_ /:@#,+()=*!"
+    }
+   }
+  },
+  "kubernetes_storage_class_v1": {
+   "": {
+    "kinds": {
+     "bool": [
+      "allow_volume_expansion"
+     ],
+     "map(string)": [
+      "parameters"
+     ],
+     "set(string)": [
+      "mount_options"
+     ],
+     "single_block": [
+      "allowed_topologies",
+      "metadata"
+     ],
+     "string": [
+      "id",
+      "reclaim_policy",
+      "storage_provisioner",
+      "volume_binding_mode"
+     ]
+    },
+    "required": [
+     "metadata"
+    ]
+   },
+   "allowed_topologies": {
+    "kinds": {
+     "block": [
+      "match_label_expressions"
+     ]
+    }
+   },
+   "allowed_topologies.match_label_expressions": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key"
+     ]
+    }
+   },
+   "metadata": {
+    "kinds": {
+     "map(string)": [
+      "annotations",
+      "labels"
+     ],
+     "number": [
+      "generation"
+     ],
+     "string": [
+      "name",
+      "resource_version",
+      "uid"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      253
+     ]
+    },
+    "refused_characters": {
+     "name": "A_ /:@#,+()=*!"
+    }
+   }
+  }
+ },
  "provider": "kubernetes",
+ "provider_arguments": {
+  "": {
+   "kinds": {
+    "block": [
+     "exec",
+     "experiments"
+    ],
+    "bool": [
+     "insecure"
+    ],
+    "list(string)": [
+     "config_paths",
+     "ignore_annotations",
+     "ignore_labels"
+    ],
+    "string": [
+     "client_certificate",
+     "client_key",
+     "cluster_ca_certificate",
+     "config_context",
+     "config_context_auth_info",
+     "config_context_cluster",
+     "config_path",
+     "host",
+     "password",
+     "proxy_url",
+     "tls_server_name",
+     "token",
+     "username"
+    ]
+   }
+  },
+  "exec": {
+   "kinds": {
+    "list(string)": [
+     "args"
+    ],
+    "map(string)": [
+     "env"
+    ],
+    "string": [
+     "api_version",
+     "command"
+    ]
+   },
+   "required": [
+    "api_version",
+    "command"
+   ]
+  },
+  "experiments": {
+   "kinds": {
+    "bool": [
+     "manifest_resource"
+    ]
+   }
+  }
+ },
  "provider_block": {
   "": [
    "client_certificate",
@@ -33,6 +7445,89 @@
   ]
  },
  "provider_version": "3.6.0",
+ "resource_types": [
+  "kubernetes_annotations",
+  "kubernetes_api_service",
+  "kubernetes_api_service_v1",
+  "kubernetes_certificate_signing_request",
+  "kubernetes_certificate_signing_request_v1",
+  "kubernetes_cluster_role",
+  "kubernetes_cluster_role_binding",
+  "kubernetes_cluster_role_binding_v1",
+  "kubernetes_cluster_role_v1",
+  "kubernetes_config_map",
+  "kubernetes_config_map_v1",
+  "kubernetes_config_map_v1_data",
+  "kubernetes_cron_job",
+  "kubernetes_cron_job_v1",
+  "kubernetes_csi_driver",
+  "kubernetes_csi_driver_v1",
+  "kubernetes_daemon_set_v1",
+  "kubernetes_daemonset",
+  "kubernetes_default_service_account",
+  "kubernetes_default_service_account_v1",
+  "kubernetes_deployment",
+  "kubernetes_deployment_v1",
+  "kubernetes_endpoint_slice_v1",
+  "kubernetes_endpoints",
+  "kubernetes_endpoints_v1",
+  "kubernetes_env",
+  "kubernetes_horizontal_pod_autoscaler",
+  "kubernetes_horizontal_pod_autoscaler_v1",
+  "kubernetes_horizontal_pod_autoscaler_v2",
+  "kubernetes_horizontal_pod_autoscaler_v2beta2",
+  "kubernetes_ingress",
+  "kubernetes_ingress_class",
+  "kubernetes_ingress_class_v1",
+  "kubernetes_ingress_v1",
+  "kubernetes_job",
+  "kubernetes_job_v1",
+  "kubernetes_labels",
+  "kubernetes_limit_range",
+  "kubernetes_limit_range_v1",
+  "kubernetes_manifest",
+  "kubernetes_mutating_webhook_configuration",
+  "kubernetes_mutating_webhook_configuration_v1",
+  "kubernetes_namespace",
+  "kubernetes_namespace_v1",
+  "kubernetes_network_policy",
+  "kubernetes_network_policy_v1",
+  "kubernetes_node_taint",
+  "kubernetes_persistent_volume",
+  "kubernetes_persistent_volume_claim",
+  "kubernetes_persistent_volume_claim_v1",
+  "kubernetes_persistent_volume_v1",
+  "kubernetes_pod",
+  "kubernetes_pod_disruption_budget",
+  "kubernetes_pod_disruption_budget_v1",
+  "kubernetes_pod_v1",
+  "kubernetes_priority_class",
+  "kubernetes_priority_class_v1",
+  "kubernetes_replication_controller",
+  "kubernetes_replication_controller_v1",
+  "kubernetes_resource_quota",
+  "kubernetes_resource_quota_v1",
+  "kubernetes_role",
+  "kubernetes_role_binding",
+  "kubernetes_role_binding_v1",
+  "kubernetes_role_v1",
+  "kubernetes_runtime_class_v1",
+  "kubernetes_secret",
+  "kubernetes_secret_v1",
+  "kubernetes_secret_v1_data",
+  "kubernetes_service",
+  "kubernetes_service_account",
+  "kubernetes_service_account_v1",
+  "kubernetes_service_v1",
+  "kubernetes_stateful_set",
+  "kubernetes_stateful_set_v1",
+  "kubernetes_storage_class",
+  "kubernetes_storage_class_v1",
+  "kubernetes_token_request_v1",
+  "kubernetes_validating_admission_policy_v1",
+  "kubernetes_validating_webhook_configuration",
+  "kubernetes_validating_webhook_configuration_v1"
+ ],
  "resources": {
   "kubernetes_all_namespaces": {
    "": [

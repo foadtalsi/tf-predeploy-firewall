@@ -49,6 +49,9 @@ _LIST_OF_NAMES_RE = re.compile(
     re.DOTALL,
 )
 
+#: `nonsensitive(toset(keys(var.secrets)))`: the names of the secrets, which `for_each` needs.
+_KEYS_RE = re.compile(r"\s*(?:(?:toset|tolist|sort)\(\s*)*keys\([^()]*\)[\s)]*")
+
 #: `nonsensitive(sha256(...))`: a digest does not show what it was computed from.
 _DIGEST_RE = re.compile(r"\s*(?:base64)?sha(?:1|256|512)\([^()]*(?:\([^()]*\)[^()]*)*\)\s*")
 
@@ -85,7 +88,7 @@ def _reveals_no_secret(source: str, start: int, file_input: FileInput) -> bool:
     argument = source[opening + 1 : closing]
     if _ONLY_A_COMPARISON_RE.fullmatch(argument) or _LIST_OF_NAMES_RE.fullmatch(argument):
         return True
-    if _DIGEST_RE.fullmatch(argument):
+    if _DIGEST_RE.fullmatch(argument) or _KEYS_RE.fullmatch(argument):
         return True
     if not _NONSENSITIVE_SECRET_RE.search(
         f"nonsensitive({_without_plain_values(argument, file_input)})"

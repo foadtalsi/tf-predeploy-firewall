@@ -1,0 +1,8859 @@
+{
+ "format_version": 1,
+ "id": "google-base",
+ "provider": "google",
+ "provider_version": "8.12.0",
+ "resources": {
+  "google_container_cluster": {
+   "arguments": {
+    "": {
+     "excluded": {
+      "cluster_ipv4_cidr": [
+       "ip_allocation_policy"
+      ],
+      "default_max_pods_per_node": [
+       "enable_autopilot"
+      ],
+      "enable_autopilot": [
+       "enable_intranode_visibility",
+       "enable_shielded_nodes",
+       "node_pool",
+       "remove_default_node_pool"
+      ]
+     },
+     "formats": {
+      "cluster_ipv4_cidr": "cidr"
+     },
+     "kinds": {
+      "block": [
+       "node_pool"
+      ],
+      "bool": [
+       "allow_net_admin",
+       "deletion_protection",
+       "disable_l4_lb_firewall_reconciliation",
+       "enable_autopilot",
+       "enable_cilium_clusterwide_network_policy",
+       "enable_fqdn_network_policy",
+       "enable_intranode_visibility",
+       "enable_kubernetes_alpha",
+       "enable_l4_ilb_subsetting",
+       "enable_legacy_abac",
+       "enable_multi_networking",
+       "enable_shielded_nodes",
+       "enable_tpu",
+       "ignore_node_count_changes",
+       "remove_default_node_pool",
+       "skip_node_pool_refresh"
+      ],
+      "list(string)": [
+       "autopilot_privileged_admission"
+      ],
+      "map(string)": [
+       "effective_labels",
+       "resource_labels",
+       "terraform_labels"
+      ],
+      "number": [
+       "default_max_pods_per_node",
+       "initial_node_count"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "set(string)": [
+       "node_locations"
+      ],
+      "single_block": [
+       "addons_config",
+       "anonymous_authentication_config",
+       "authenticator_groups_config",
+       "autopilot_cluster_policy_config",
+       "binary_authorization",
+       "cluster_autoscaling",
+       "confidential_nodes",
+       "control_plane_endpoints_config",
+       "cost_management_config",
+       "database_encryption",
+       "default_snat_status",
+       "dns_config",
+       "enable_k8s_beta_apis",
+       "enterprise_config",
+       "fleet",
+       "gateway_api_config",
+       "gke_auto_upgrade_config",
+       "identity_service_config",
+       "ip_allocation_policy",
+       "logging_config",
+       "maintenance_policy",
+       "managed_opentelemetry_config",
+       "master_auth",
+       "master_authorized_networks_config",
+       "mesh_certificates",
+       "monitoring_config",
+       "network_performance_config",
+       "network_policy",
+       "node_config",
+       "node_creation_config",
+       "node_pool_auto_config",
+       "node_pool_defaults",
+       "notification_config",
+       "pod_autoscaling",
+       "private_cluster_config",
+       "rbac_binding_config",
+       "release_channel",
+       "resource_usage_export_config",
+       "rollback_safe_upgrade",
+       "schedule_upgrade_config",
+       "secret_manager_config",
+       "secret_sync_config",
+       "security_posture_config",
+       "service_external_ips_config",
+       "user_managed_keys_config",
+       "vertical_pod_autoscaling",
+       "workload_identity_config"
+      ],
+      "string": [
+       "cluster_ipv4_cidr",
+       "datapath_provider",
+       "dataplane_optimization_mode",
+       "deletion_policy",
+       "description",
+       "desired_emulated_version",
+       "emulated_version",
+       "endpoint",
+       "id",
+       "in_transit_encryption_config",
+       "label_fingerprint",
+       "location",
+       "logging_service",
+       "master_version",
+       "min_master_version",
+       "monitoring_service",
+       "name",
+       "network",
+       "networking_mode",
+       "node_version",
+       "operation",
+       "private_ipv6_google_access",
+       "project",
+       "self_link",
+       "services_ipv4_cidr",
+       "subnetwork",
+       "tpu_ipv4_cidr_block"
+      ]
+     },
+     "lengths": {
+      "name": [
+       null,
+       40
+      ]
+     },
+     "refused_characters": {
+      "name": "A_. /:@#,+()=*!"
+     },
+     "required": [
+      "name"
+     ],
+     "values": {
+      "datapath_provider": [
+       "DATAPATH_PROVIDER_UNSPECIFIED",
+       "LEGACY_DATAPATH",
+       "ADVANCED_DATAPATH"
+      ],
+      "in_transit_encryption_config": [
+       "IN_TRANSIT_ENCRYPTION_CONFIG_UNSPECIFIED",
+       "IN_TRANSIT_ENCRYPTION_DISABLED",
+       "IN_TRANSIT_ENCRYPTION_INTER_NODE_TRANSPARENT"
+      ],
+      "logging_service": [
+       "logging.googleapis.com",
+       "logging.googleapis.com/kubernetes",
+       "none"
+      ],
+      "monitoring_service": [
+       "monitoring.googleapis.com",
+       "monitoring.googleapis.com/kubernetes",
+       "none"
+      ],
+      "networking_mode": [
+       "VPC_NATIVE",
+       "ROUTES"
+      ]
+     },
+     "whole": [
+      "default_max_pods_per_node",
+      "initial_node_count"
+     ]
+    },
+    "addons_config": {
+     "kinds": {
+      "block": [
+       "ray_operator_config"
+      ],
+      "single_block": [
+       "agent_sandbox_config",
+       "cloudrun_config",
+       "config_connector_config",
+       "dns_cache_config",
+       "gce_persistent_disk_csi_driver_config",
+       "gcp_filestore_csi_driver_config",
+       "gcs_fuse_csi_driver_config",
+       "gke_backup_agent_config",
+       "high_scale_checkpointing_config",
+       "horizontal_pod_autoscaling",
+       "http_load_balancing",
+       "lustre_csi_driver_config",
+       "network_policy_config",
+       "node_readiness_config",
+       "parallelstore_csi_driver_config",
+       "pod_snapshot_config",
+       "slice_controller_config",
+       "slurm_operator_config",
+       "stateful_ha_config"
+      ]
+     },
+     "one_of": [
+      [
+       "agent_sandbox_config",
+       "cloudrun_config",
+       "config_connector_config",
+       "dns_cache_config",
+       "gce_persistent_disk_csi_driver_config",
+       "gcp_filestore_csi_driver_config",
+       "gcs_fuse_csi_driver_config",
+       "gke_backup_agent_config",
+       "high_scale_checkpointing_config",
+       "horizontal_pod_autoscaling",
+       "http_load_balancing",
+       "lustre_csi_driver_config",
+       "network_policy_config",
+       "node_readiness_config",
+       "parallelstore_csi_driver_config",
+       "pod_snapshot_config",
+       "ray_operator_config",
+       "slice_controller_config",
+       "slurm_operator_config",
+       "stateful_ha_config"
+      ]
+     ]
+    },
+    "addons_config.agent_sandbox_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "addons_config.cloudrun_config": {
+     "kinds": {
+      "bool": [
+       "disabled"
+      ],
+      "string": [
+       "load_balancer_type"
+      ]
+     },
+     "required": [
+      "disabled"
+     ],
+     "values": {
+      "load_balancer_type": [
+       "LOAD_BALANCER_TYPE_INTERNAL"
+      ]
+     }
+    },
+    "addons_config.config_connector_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "addons_config.dns_cache_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "addons_config.gce_persistent_disk_csi_driver_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "addons_config.gcp_filestore_csi_driver_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "addons_config.gcs_fuse_csi_driver_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "addons_config.gke_backup_agent_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "addons_config.high_scale_checkpointing_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "addons_config.horizontal_pod_autoscaling": {
+     "kinds": {
+      "bool": [
+       "disabled"
+      ]
+     },
+     "required": [
+      "disabled"
+     ]
+    },
+    "addons_config.http_load_balancing": {
+     "kinds": {
+      "bool": [
+       "disabled"
+      ]
+     },
+     "required": [
+      "disabled"
+     ]
+    },
+    "addons_config.lustre_csi_driver_config": {
+     "kinds": {
+      "bool": [
+       "disable_multi_nic",
+       "enable_legacy_lustre_port",
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "addons_config.network_policy_config": {
+     "kinds": {
+      "bool": [
+       "disabled"
+      ]
+     },
+     "required": [
+      "disabled"
+     ]
+    },
+    "addons_config.node_readiness_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "addons_config.parallelstore_csi_driver_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "addons_config.pod_snapshot_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "addons_config.ray_operator_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "single_block": [
+       "ray_cluster_logging_config",
+       "ray_cluster_monitoring_config"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "addons_config.ray_operator_config.ray_cluster_logging_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "addons_config.ray_operator_config.ray_cluster_monitoring_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "addons_config.slice_controller_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "addons_config.slurm_operator_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "addons_config.stateful_ha_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "anonymous_authentication_config": {
+     "kinds": {
+      "string": [
+       "mode"
+      ]
+     },
+     "required": [
+      "mode"
+     ],
+     "values": {
+      "mode": [
+       "ENABLED",
+       "LIMITED"
+      ]
+     }
+    },
+    "authenticator_groups_config": {
+     "kinds": {
+      "string": [
+       "security_group"
+      ]
+     },
+     "required": [
+      "security_group"
+     ]
+    },
+    "autopilot_cluster_policy_config": {
+     "kinds": {
+      "bool": [
+       "no_standard_node_pools",
+       "no_system_impersonation",
+       "no_system_mutation",
+       "no_unsafe_webhooks"
+      ]
+     }
+    },
+    "binary_authorization": {
+     "excluded": {
+      "enabled": [
+       "evaluation_mode"
+      ]
+     },
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "string": [
+       "evaluation_mode"
+      ]
+     },
+     "values": {
+      "evaluation_mode": [
+       "DISABLED",
+       "PROJECT_SINGLETON_POLICY_ENFORCE"
+      ]
+     }
+    },
+    "cluster_autoscaling": {
+     "kinds": {
+      "block": [
+       "resource_limits"
+      ],
+      "bool": [
+       "default_compute_class_enabled",
+       "enabled"
+      ],
+      "list(string)": [
+       "auto_provisioning_locations"
+      ],
+      "single_block": [
+       "auto_provisioning_defaults"
+      ],
+      "string": [
+       "autoscaling_profile"
+      ]
+     },
+     "values": {
+      "autoscaling_profile": [
+       "BALANCED",
+       "OPTIMIZE_UTILIZATION"
+      ]
+     }
+    },
+    "cluster_autoscaling.auto_provisioning_defaults": {
+     "kinds": {
+      "list(string)": [
+       "oauth_scopes"
+      ],
+      "number": [
+       "disk_size"
+      ],
+      "single_block": [
+       "management",
+       "shielded_instance_config",
+       "upgrade_settings"
+      ],
+      "string": [
+       "boot_disk_kms_key",
+       "disk_type",
+       "image_type",
+       "min_cpu_platform",
+       "service_account"
+      ]
+     },
+     "ranges": {
+      "disk_size": [
+       10,
+       null
+      ]
+     },
+     "values": {
+      "disk_type": [
+       "pd-standard",
+       "pd-ssd",
+       "pd-balanced",
+       "hyperdisk-balanced"
+      ],
+      "image_type": [
+       "COS_CONTAINERD",
+       "COS",
+       "UBUNTU_CONTAINERD",
+       "UBUNTU"
+      ]
+     },
+     "whole": [
+      "disk_size"
+     ]
+    },
+    "cluster_autoscaling.auto_provisioning_defaults.management": {
+     "kinds": {
+      "bool": [
+       "auto_repair",
+       "auto_upgrade"
+      ],
+      "list(object)": [
+       "upgrade_options"
+      ]
+     }
+    },
+    "cluster_autoscaling.auto_provisioning_defaults.management.upgrade_options": {
+     "kinds": {
+      "string": [
+       "auto_upgrade_start_time",
+       "description"
+      ]
+     },
+     "object_type": true
+    },
+    "cluster_autoscaling.auto_provisioning_defaults.shielded_instance_config": {
+     "kinds": {
+      "bool": [
+       "enable_integrity_monitoring",
+       "enable_secure_boot"
+      ]
+     },
+     "one_of": [
+      [
+       "enable_integrity_monitoring",
+       "enable_secure_boot"
+      ]
+     ]
+    },
+    "cluster_autoscaling.auto_provisioning_defaults.upgrade_settings": {
+     "kinds": {
+      "number": [
+       "max_surge",
+       "max_unavailable"
+      ],
+      "single_block": [
+       "blue_green_settings"
+      ],
+      "string": [
+       "strategy"
+      ]
+     },
+     "values": {
+      "strategy": [
+       "NODE_POOL_UPDATE_STRATEGY_UNSPECIFIED",
+       "BLUE_GREEN",
+       "SURGE",
+       "SHORT_LIVED"
+      ]
+     },
+     "whole": [
+      "max_surge",
+      "max_unavailable"
+     ]
+    },
+    "cluster_autoscaling.auto_provisioning_defaults.upgrade_settings.blue_green_settings": {
+     "kinds": {
+      "single_block": [
+       "standard_rollout_policy"
+      ],
+      "string": [
+       "node_pool_soak_duration"
+      ]
+     }
+    },
+    "cluster_autoscaling.auto_provisioning_defaults.upgrade_settings.blue_green_settings.standard_rollout_policy": {
+     "kinds": {
+      "number": [
+       "batch_node_count",
+       "batch_percentage"
+      ],
+      "string": [
+       "batch_soak_duration"
+      ]
+     },
+     "ranges": {
+      "batch_percentage": [
+       0,
+       1
+      ]
+     },
+     "whole": [
+      "batch_node_count"
+     ]
+    },
+    "cluster_autoscaling.resource_limits": {
+     "kinds": {
+      "number": [
+       "maximum",
+       "minimum"
+      ],
+      "string": [
+       "resource_type"
+      ]
+     },
+     "ranges": {
+      "maximum": [
+       1,
+       null
+      ]
+     },
+     "required": [
+      "maximum",
+      "resource_type"
+     ],
+     "whole": [
+      "maximum",
+      "minimum"
+     ]
+    },
+    "confidential_nodes": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "string": [
+       "confidential_instance_type"
+      ]
+     },
+     "required": [
+      "enabled"
+     ],
+     "values": {
+      "confidential_instance_type": [
+       "SEV",
+       "SEV_SNP",
+       "TDX"
+      ]
+     }
+    },
+    "control_plane_endpoints_config": {
+     "kinds": {
+      "single_block": [
+       "dns_endpoint_config",
+       "ip_endpoints_config"
+      ]
+     }
+    },
+    "control_plane_endpoints_config.dns_endpoint_config": {
+     "kinds": {
+      "bool": [
+       "allow_external_traffic",
+       "enable_k8s_certs_via_dns",
+       "enable_k8s_tokens_via_dns"
+      ],
+      "string": [
+       "endpoint"
+      ]
+     }
+    },
+    "control_plane_endpoints_config.ip_endpoints_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     }
+    },
+    "cost_management_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "database_encryption": {
+     "kinds": {
+      "string": [
+       "key_name",
+       "state"
+      ]
+     },
+     "required": [
+      "state"
+     ],
+     "values": {
+      "state": [
+       "ENCRYPTED",
+       "ALL_OBJECTS_ENCRYPTION_ENABLED",
+       "DECRYPTED"
+      ]
+     }
+    },
+    "default_snat_status": {
+     "kinds": {
+      "bool": [
+       "disabled"
+      ]
+     },
+     "required": [
+      "disabled"
+     ]
+    },
+    "dns_config": {
+     "kinds": {
+      "string": [
+       "additive_vpc_scope_dns_domain",
+       "cluster_dns",
+       "cluster_dns_domain",
+       "cluster_dns_scope"
+      ]
+     },
+     "values": {
+      "cluster_dns": [
+       "PROVIDER_UNSPECIFIED",
+       "PLATFORM_DEFAULT",
+       "CLOUD_DNS",
+       "KUBE_DNS"
+      ],
+      "cluster_dns_scope": [
+       "DNS_SCOPE_UNSPECIFIED",
+       "CLUSTER_SCOPE",
+       "VPC_SCOPE"
+      ]
+     }
+    },
+    "enable_k8s_beta_apis": {
+     "kinds": {
+      "set(string)": [
+       "enabled_apis"
+      ]
+     },
+     "required": [
+      "enabled_apis"
+     ]
+    },
+    "enterprise_config": {
+     "kinds": {
+      "string": [
+       "cluster_tier",
+       "desired_tier"
+      ]
+     },
+     "values": {
+      "desired_tier": [
+       "STANDARD",
+       "ENTERPRISE"
+      ]
+     }
+    },
+    "fleet": {
+     "kinds": {
+      "bool": [
+       "pre_registered"
+      ],
+      "string": [
+       "membership",
+       "membership_id",
+       "membership_location",
+       "membership_type",
+       "project"
+      ]
+     },
+     "values": {
+      "membership_type": [
+       "LIGHTWEIGHT"
+      ]
+     }
+    },
+    "gateway_api_config": {
+     "kinds": {
+      "string": [
+       "channel"
+      ]
+     },
+     "required": [
+      "channel"
+     ],
+     "values": {
+      "channel": [
+       "CHANNEL_DISABLED",
+       "CHANNEL_EXPERIMENTAL",
+       "CHANNEL_STANDARD"
+      ]
+     }
+    },
+    "gke_auto_upgrade_config": {
+     "kinds": {
+      "string": [
+       "patch_mode"
+      ]
+     },
+     "required": [
+      "patch_mode"
+     ]
+    },
+    "identity_service_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     }
+    },
+    "ip_allocation_policy": {
+     "excluded": {
+      "cluster_ipv4_cidr_block": [
+       "cluster_secondary_range_name",
+       "services_secondary_range_name"
+      ],
+      "cluster_secondary_range_name": [
+       "services_ipv4_cidr_block"
+      ]
+     },
+     "kinds": {
+      "block": [
+       "additional_ip_ranges_config"
+      ],
+      "single_block": [
+       "additional_pod_ranges_config",
+       "auto_ipam_config",
+       "network_tier_config",
+       "pod_cidr_overprovision_config"
+      ],
+      "string": [
+       "cluster_ipv4_cidr_block",
+       "cluster_secondary_range_name",
+       "services_ipv4_cidr_block",
+       "services_secondary_range_name",
+       "stack_type"
+      ]
+     },
+     "values": {
+      "stack_type": [
+       "IPV4",
+       "IPV4_IPV6"
+      ]
+     }
+    },
+    "ip_allocation_policy.additional_ip_ranges_config": {
+     "kinds": {
+      "list(string)": [
+       "pod_ipv4_range_names"
+      ],
+      "string": [
+       "status",
+       "subnetwork"
+      ]
+     },
+     "required": [
+      "subnetwork"
+     ]
+    },
+    "ip_allocation_policy.additional_pod_ranges_config": {
+     "kinds": {
+      "set(string)": [
+       "pod_range_names"
+      ]
+     },
+     "required": [
+      "pod_range_names"
+     ]
+    },
+    "ip_allocation_policy.auto_ipam_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "ip_allocation_policy.network_tier_config": {
+     "kinds": {
+      "string": [
+       "network_tier"
+      ]
+     },
+     "required": [
+      "network_tier"
+     ]
+    },
+    "ip_allocation_policy.pod_cidr_overprovision_config": {
+     "kinds": {
+      "bool": [
+       "disabled"
+      ]
+     },
+     "required": [
+      "disabled"
+     ]
+    },
+    "logging_config": {
+     "kinds": {
+      "set(string)": [
+       "enable_components"
+      ]
+     },
+     "required": [
+      "enable_components"
+     ],
+     "values": {
+      "enable_components": [
+       "SYSTEM_COMPONENTS",
+       "APISERVER",
+       "CONTROLLER_MANAGER",
+       "KCP_CONNECTION",
+       "KCP_SSHD",
+       "KCP_HPA",
+       "KCP_VPA",
+       "SCHEDULER",
+       "WORKLOADS"
+      ]
+     }
+    },
+    "maintenance_policy": {
+     "excluded": {
+      "daily_maintenance_window": [
+       "recurring_maintenance_window",
+       "recurring_window"
+      ],
+      "recurring_maintenance_window": [
+       "recurring_window"
+      ]
+     },
+     "kinds": {
+      "set_block": [
+       "maintenance_exclusion"
+      ],
+      "single_block": [
+       "daily_maintenance_window",
+       "disruption_budget",
+       "recurring_maintenance_window",
+       "recurring_window"
+      ]
+     },
+     "one_of": [
+      [
+       "daily_maintenance_window",
+       "recurring_maintenance_window",
+       "recurring_window"
+      ]
+     ]
+    },
+    "maintenance_policy.daily_maintenance_window": {
+     "kinds": {
+      "string": [
+       "duration",
+       "start_time"
+      ]
+     },
+     "lengths": {
+      "start_time": [
+       null,
+       298
+      ]
+     },
+     "required": [
+      "start_time"
+     ]
+    },
+    "maintenance_policy.disruption_budget": {
+     "kinds": {
+      "string": [
+       "last_disruption_time",
+       "last_minor_version_disruption_time",
+       "minor_version_disruption_interval",
+       "patch_version_disruption_interval"
+      ]
+     }
+    },
+    "maintenance_policy.maintenance_exclusion": {
+     "kinds": {
+      "single_block": [
+       "exclusion_options"
+      ],
+      "string": [
+       "end_time",
+       "exclusion_name",
+       "start_time"
+      ]
+     },
+     "required": [
+      "exclusion_name",
+      "start_time"
+     ]
+    },
+    "maintenance_policy.maintenance_exclusion.exclusion_options": {
+     "kinds": {
+      "string": [
+       "end_time_behavior",
+       "scope"
+      ]
+     },
+     "required": [
+      "scope"
+     ],
+     "values": {
+      "end_time_behavior": [
+       "UNTIL_END_OF_SUPPORT"
+      ],
+      "scope": [
+       "NO_UPGRADES",
+       "NO_MINOR_UPGRADES",
+       "NO_MINOR_OR_NODE_UPGRADES"
+      ]
+     }
+    },
+    "maintenance_policy.recurring_maintenance_window": {
+     "kinds": {
+      "single_block": [
+       "delay_until",
+       "window_start_time"
+      ],
+      "string": [
+       "recurrence",
+       "window_duration"
+      ]
+     },
+     "required": [
+      "recurrence",
+      "window_duration",
+      "window_start_time"
+     ]
+    },
+    "maintenance_policy.recurring_maintenance_window.delay_until": {
+     "kinds": {
+      "number": [
+       "day",
+       "month",
+       "year"
+      ]
+     },
+     "required": [
+      "day",
+      "month",
+      "year"
+     ],
+     "whole": [
+      "day",
+      "month",
+      "year"
+     ]
+    },
+    "maintenance_policy.recurring_maintenance_window.window_start_time": {
+     "kinds": {
+      "number": [
+       "hours",
+       "minutes",
+       "seconds"
+      ]
+     },
+     "required": [
+      "hours",
+      "minutes",
+      "seconds"
+     ],
+     "whole": [
+      "hours",
+      "minutes",
+      "seconds"
+     ]
+    },
+    "maintenance_policy.recurring_window": {
+     "kinds": {
+      "string": [
+       "end_time",
+       "recurrence",
+       "start_time"
+      ]
+     },
+     "required": [
+      "end_time",
+      "recurrence",
+      "start_time"
+     ]
+    },
+    "managed_opentelemetry_config": {
+     "kinds": {
+      "string": [
+       "scope"
+      ]
+     }
+    },
+    "master_auth": {
+     "kinds": {
+      "single_block": [
+       "client_certificate_config"
+      ],
+      "string": [
+       "client_certificate",
+       "client_key",
+       "cluster_ca_certificate"
+      ]
+     },
+     "required": [
+      "client_certificate_config"
+     ],
+     "sensitive": [
+      "client_key"
+     ]
+    },
+    "master_auth.client_certificate_config": {
+     "kinds": {
+      "bool": [
+       "issue_client_certificate"
+      ]
+     },
+     "required": [
+      "issue_client_certificate"
+     ]
+    },
+    "master_authorized_networks_config": {
+     "kinds": {
+      "bool": [
+       "gcp_public_cidrs_access_enabled",
+       "private_endpoint_enforcement_enabled"
+      ],
+      "set_block": [
+       "cidr_blocks"
+      ]
+     }
+    },
+    "master_authorized_networks_config.cidr_blocks": {
+     "formats": {
+      "cidr_block": "cidr"
+     },
+     "kinds": {
+      "string": [
+       "cidr_block",
+       "display_name"
+      ]
+     },
+     "required": [
+      "cidr_block"
+     ]
+    },
+    "mesh_certificates": {
+     "kinds": {
+      "bool": [
+       "enable_certificates"
+      ]
+     },
+     "required": [
+      "enable_certificates"
+     ]
+    },
+    "monitoring_config": {
+     "kinds": {
+      "set(string)": [
+       "enable_components"
+      ],
+      "single_block": [
+       "advanced_datapath_observability_config",
+       "managed_prometheus"
+      ]
+     }
+    },
+    "monitoring_config.advanced_datapath_observability_config": {
+     "kinds": {
+      "bool": [
+       "enable_metrics",
+       "enable_relay"
+      ]
+     },
+     "required": [
+      "enable_metrics",
+      "enable_relay"
+     ]
+    },
+    "monitoring_config.managed_prometheus": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "single_block": [
+       "auto_monitoring_config"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "monitoring_config.managed_prometheus.auto_monitoring_config": {
+     "kinds": {
+      "string": [
+       "scope"
+      ]
+     },
+     "required": [
+      "scope"
+     ],
+     "values": {
+      "scope": [
+       "ALL",
+       "NONE"
+      ]
+     }
+    },
+    "network_performance_config": {
+     "kinds": {
+      "string": [
+       "total_egress_bandwidth_tier"
+      ]
+     },
+     "required": [
+      "total_egress_bandwidth_tier"
+     ]
+    },
+    "network_policy": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "string": [
+       "provider"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_config": {
+     "kinds": {
+      "block": [
+       "guest_accelerator",
+       "node_image_config",
+       "secondary_boot_disks",
+       "taint"
+      ],
+      "bool": [
+       "enable_confidential_storage",
+       "flex_start",
+       "preemptible",
+       "spot"
+      ],
+      "list(object)": [
+       "effective_taints"
+      ],
+      "list(string)": [
+       "storage_pools",
+       "tags"
+      ],
+      "map(string)": [
+       "labels",
+       "metadata",
+       "resource_labels",
+       "resource_manager_tags"
+      ],
+      "number": [
+       "disk_size_gb",
+       "local_ssd_count"
+      ],
+      "set(string)": [
+       "oauth_scopes"
+      ],
+      "single_block": [
+       "advanced_machine_features",
+       "boot_disk",
+       "confidential_nodes",
+       "containerd_config",
+       "ephemeral_storage_local_ssd_config",
+       "fast_socket",
+       "gcfs_config",
+       "gvnic",
+       "kubelet_config",
+       "linux_node_config",
+       "local_nvme_ssd_block_config",
+       "reservation_affinity",
+       "sandbox_config",
+       "shielded_instance_config",
+       "sole_tenant_config",
+       "taint_config",
+       "windows_node_config",
+       "workload_metadata_config"
+      ],
+      "string": [
+       "boot_disk_kms_key",
+       "disk_type",
+       "gpudirect_strategy",
+       "image_type",
+       "local_ssd_encryption_mode",
+       "logging_variant",
+       "machine_type",
+       "max_run_duration",
+       "min_cpu_platform",
+       "node_group",
+       "service_account"
+      ]
+     },
+     "ranges": {
+      "disk_size_gb": [
+       10,
+       null
+      ],
+      "local_ssd_count": [
+       0,
+       null
+      ]
+     },
+     "values": {
+      "local_ssd_encryption_mode": [
+       "STANDARD_ENCRYPTION",
+       "EPHEMERAL_KEY_ENCRYPTION"
+      ],
+      "logging_variant": [
+       "DEFAULT",
+       "MAX_THROUGHPUT"
+      ]
+     },
+     "whole": [
+      "disk_size_gb",
+      "local_ssd_count"
+     ]
+    },
+    "node_config.advanced_machine_features": {
+     "kinds": {
+      "bool": [
+       "enable_nested_virtualization"
+      ],
+      "number": [
+       "threads_per_core"
+      ],
+      "string": [
+       "performance_monitoring_unit"
+      ]
+     },
+     "required": [
+      "threads_per_core"
+     ],
+     "values": {
+      "performance_monitoring_unit": [
+       "ARCHITECTURAL",
+       "STANDARD",
+       "ENHANCED"
+      ]
+     },
+     "whole": [
+      "threads_per_core"
+     ]
+    },
+    "node_config.boot_disk": {
+     "kinds": {
+      "number": [
+       "provisioned_iops",
+       "provisioned_throughput",
+       "size_gb"
+      ],
+      "string": [
+       "disk_type"
+      ]
+     },
+     "ranges": {
+      "size_gb": [
+       10,
+       null
+      ]
+     },
+     "whole": [
+      "provisioned_iops",
+      "provisioned_throughput",
+      "size_gb"
+     ]
+    },
+    "node_config.confidential_nodes": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "string": [
+       "confidential_instance_type"
+      ]
+     },
+     "required": [
+      "enabled"
+     ],
+     "values": {
+      "confidential_instance_type": [
+       "SEV",
+       "SEV_SNP",
+       "TDX"
+      ]
+     }
+    },
+    "node_config.containerd_config": {
+     "kinds": {
+      "block": [
+       "registry_hosts"
+      ],
+      "single_block": [
+       "private_registry_access_config",
+       "writable_cgroups"
+      ]
+     }
+    },
+    "node_config.containerd_config.private_registry_access_config": {
+     "kinds": {
+      "block": [
+       "certificate_authority_domain_config"
+      ],
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config": {
+     "kinds": {
+      "list(string)": [
+       "fqdns"
+      ],
+      "single_block": [
+       "gcp_secret_manager_certificate_config"
+      ]
+     },
+     "required": [
+      "fqdns",
+      "gcp_secret_manager_certificate_config"
+     ]
+    },
+    "node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config.gcp_secret_manager_certificate_config": {
+     "kinds": {
+      "string": [
+       "secret_uri"
+      ]
+     },
+     "required": [
+      "secret_uri"
+     ]
+    },
+    "node_config.containerd_config.registry_hosts": {
+     "kinds": {
+      "block": [
+       "hosts"
+      ],
+      "string": [
+       "server"
+      ]
+     },
+     "required": [
+      "server"
+     ]
+    },
+    "node_config.containerd_config.registry_hosts.hosts": {
+     "kinds": {
+      "block": [
+       "ca",
+       "client",
+       "header"
+      ],
+      "bool": [
+       "override_path"
+      ],
+      "list(string)": [
+       "capabilities"
+      ],
+      "string": [
+       "dial_timeout",
+       "host"
+      ]
+     },
+     "required": [
+      "host"
+     ]
+    },
+    "node_config.containerd_config.registry_hosts.hosts.ca": {
+     "kinds": {
+      "string": [
+       "gcp_secret_manager_secret_uri"
+      ]
+     }
+    },
+    "node_config.containerd_config.registry_hosts.hosts.client": {
+     "kinds": {
+      "single_block": [
+       "cert",
+       "key"
+      ]
+     },
+     "required": [
+      "cert"
+     ]
+    },
+    "node_config.containerd_config.registry_hosts.hosts.client.cert": {
+     "kinds": {
+      "string": [
+       "gcp_secret_manager_secret_uri"
+      ]
+     }
+    },
+    "node_config.containerd_config.registry_hosts.hosts.client.key": {
+     "kinds": {
+      "string": [
+       "gcp_secret_manager_secret_uri"
+      ]
+     }
+    },
+    "node_config.containerd_config.registry_hosts.hosts.header": {
+     "kinds": {
+      "list(string)": [
+       "value"
+      ],
+      "string": [
+       "key"
+      ]
+     },
+     "required": [
+      "key",
+      "value"
+     ]
+    },
+    "node_config.containerd_config.writable_cgroups": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_config.effective_taints": {
+     "kinds": {
+      "string": [
+       "effect",
+       "key",
+       "value"
+      ]
+     },
+     "object_type": true
+    },
+    "node_config.ephemeral_storage_local_ssd_config": {
+     "kinds": {
+      "number": [
+       "data_cache_count",
+       "local_ssd_count"
+      ]
+     },
+     "ranges": {
+      "data_cache_count": [
+       0,
+       null
+      ],
+      "local_ssd_count": [
+       0,
+       null
+      ]
+     },
+     "required": [
+      "local_ssd_count"
+     ],
+     "whole": [
+      "data_cache_count",
+      "local_ssd_count"
+     ]
+    },
+    "node_config.fast_socket": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_config.gcfs_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_config.guest_accelerator": {
+     "kinds": {
+      "number": [
+       "count"
+      ],
+      "single_block": [
+       "gpu_driver_installation_config",
+       "gpu_sharing_config"
+      ],
+      "string": [
+       "gpu_partition_size",
+       "type"
+      ]
+     },
+     "required": [
+      "count",
+      "type"
+     ]
+    },
+    "node_config.guest_accelerator.gpu_driver_installation_config": {
+     "kinds": {
+      "string": [
+       "gpu_driver_version"
+      ]
+     },
+     "required": [
+      "gpu_driver_version"
+     ],
+     "values": {
+      "gpu_driver_version": [
+       "GPU_DRIVER_VERSION_UNSPECIFIED",
+       "INSTALLATION_DISABLED",
+       "DEFAULT",
+       "LATEST"
+      ]
+     }
+    },
+    "node_config.guest_accelerator.gpu_sharing_config": {
+     "kinds": {
+      "number": [
+       "max_shared_clients_per_gpu"
+      ],
+      "string": [
+       "gpu_sharing_strategy"
+      ]
+     },
+     "required": [
+      "gpu_sharing_strategy",
+      "max_shared_clients_per_gpu"
+     ],
+     "whole": [
+      "max_shared_clients_per_gpu"
+     ]
+    },
+    "node_config.gvnic": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_config.kubelet_config": {
+     "kinds": {
+      "bool": [
+       "cpu_cfs_quota",
+       "single_process_oom_kill"
+      ],
+      "list(string)": [
+       "allowed_unsafe_sysctls"
+      ],
+      "number": [
+       "container_log_max_files",
+       "eviction_max_pod_grace_period_seconds",
+       "image_gc_high_threshold_percent",
+       "image_gc_low_threshold_percent",
+       "max_parallel_image_pulls",
+       "pod_pids_limit",
+       "shutdown_grace_period_critical_pods_seconds",
+       "shutdown_grace_period_seconds"
+      ],
+      "single_block": [
+       "crash_loop_back_off",
+       "eviction_minimum_reclaim",
+       "eviction_soft",
+       "eviction_soft_grace_period",
+       "memory_manager",
+       "topology_manager"
+      ],
+      "string": [
+       "container_log_max_size",
+       "cpu_cfs_quota_period",
+       "cpu_manager_policy",
+       "image_maximum_gc_age",
+       "image_minimum_gc_age",
+       "insecure_kubelet_readonly_port_enabled"
+      ]
+     },
+     "values": {
+      "cpu_manager_policy": [
+       "static",
+       "none",
+       ""
+      ],
+      "insecure_kubelet_readonly_port_enabled": [
+       "FALSE",
+       "TRUE"
+      ]
+     },
+     "whole": [
+      "container_log_max_files",
+      "eviction_max_pod_grace_period_seconds",
+      "image_gc_high_threshold_percent",
+      "image_gc_low_threshold_percent",
+      "max_parallel_image_pulls",
+      "pod_pids_limit",
+      "shutdown_grace_period_critical_pods_seconds",
+      "shutdown_grace_period_seconds"
+     ]
+    },
+    "node_config.kubelet_config.crash_loop_back_off": {
+     "kinds": {
+      "string": [
+       "max_container_restart_period"
+      ]
+     }
+    },
+    "node_config.kubelet_config.eviction_minimum_reclaim": {
+     "kinds": {
+      "string": [
+       "imagefs_available",
+       "imagefs_inodes_free",
+       "memory_available",
+       "nodefs_available",
+       "nodefs_inodes_free",
+       "pid_available"
+      ]
+     }
+    },
+    "node_config.kubelet_config.eviction_soft": {
+     "kinds": {
+      "string": [
+       "imagefs_available",
+       "imagefs_inodes_free",
+       "memory_available",
+       "nodefs_available",
+       "nodefs_inodes_free",
+       "pid_available"
+      ]
+     }
+    },
+    "node_config.kubelet_config.eviction_soft_grace_period": {
+     "kinds": {
+      "string": [
+       "imagefs_available",
+       "imagefs_inodes_free",
+       "memory_available",
+       "nodefs_available",
+       "nodefs_inodes_free",
+       "pid_available"
+      ]
+     }
+    },
+    "node_config.kubelet_config.memory_manager": {
+     "kinds": {
+      "string": [
+       "policy"
+      ]
+     },
+     "values": {
+      "policy": [
+       "None",
+       "Static",
+       ""
+      ]
+     }
+    },
+    "node_config.kubelet_config.topology_manager": {
+     "kinds": {
+      "string": [
+       "policy",
+       "scope"
+      ]
+     },
+     "values": {
+      "policy": [
+       "none",
+       "restricted",
+       "single-numa-node",
+       "best-effort",
+       ""
+      ],
+      "scope": [
+       "container",
+       "pod",
+       ""
+      ]
+     }
+    },
+    "node_config.linux_node_config": {
+     "kinds": {
+      "map(string)": [
+       "sysctls"
+      ],
+      "single_block": [
+       "accurate_time_config",
+       "custom_node_init",
+       "hugepages_config",
+       "node_kernel_module_loading",
+       "swap_config"
+      ],
+      "string": [
+       "cgroup_mode",
+       "transparent_hugepage_defrag",
+       "transparent_hugepage_enabled"
+      ]
+     },
+     "values": {
+      "cgroup_mode": [
+       "CGROUP_MODE_UNSPECIFIED",
+       "CGROUP_MODE_V1",
+       "CGROUP_MODE_V2"
+      ],
+      "transparent_hugepage_defrag": [
+       "TRANSPARENT_HUGEPAGE_DEFRAG_ALWAYS",
+       "TRANSPARENT_HUGEPAGE_DEFRAG_DEFER",
+       "TRANSPARENT_HUGEPAGE_DEFRAG_DEFER_WITH_MADVISE",
+       "TRANSPARENT_HUGEPAGE_DEFRAG_MADVISE",
+       "TRANSPARENT_HUGEPAGE_DEFRAG_NEVER",
+       "TRANSPARENT_HUGEPAGE_DEFRAG_UNSPECIFIED"
+      ],
+      "transparent_hugepage_enabled": [
+       "TRANSPARENT_HUGEPAGE_ENABLED_ALWAYS",
+       "TRANSPARENT_HUGEPAGE_ENABLED_MADVISE",
+       "TRANSPARENT_HUGEPAGE_ENABLED_NEVER",
+       "TRANSPARENT_HUGEPAGE_ENABLED_UNSPECIFIED"
+      ]
+     }
+    },
+    "node_config.linux_node_config.accurate_time_config": {
+     "kinds": {
+      "bool": [
+       "enable_ptp_kvm_time_sync"
+      ]
+     }
+    },
+    "node_config.linux_node_config.custom_node_init": {
+     "kinds": {
+      "single_block": [
+       "init_script"
+      ]
+     }
+    },
+    "node_config.linux_node_config.custom_node_init.init_script": {
+     "kinds": {
+      "number": [
+       "gcs_generation"
+      ],
+      "string": [
+       "gcp_secret_manager_secret_uri",
+       "gcs_uri"
+      ]
+     },
+     "whole": [
+      "gcs_generation"
+     ]
+    },
+    "node_config.linux_node_config.hugepages_config": {
+     "kinds": {
+      "number": [
+       "hugepage_size_1g",
+       "hugepage_size_2m"
+      ]
+     },
+     "whole": [
+      "hugepage_size_1g",
+      "hugepage_size_2m"
+     ]
+    },
+    "node_config.linux_node_config.node_kernel_module_loading": {
+     "kinds": {
+      "string": [
+       "policy"
+      ]
+     },
+     "values": {
+      "policy": [
+       "POLICY_UNSPECIFIED",
+       "ENFORCE_SIGNED_MODULES",
+       "DO_NOT_ENFORCE_SIGNED_MODULES"
+      ]
+     }
+    },
+    "node_config.linux_node_config.swap_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "single_block": [
+       "boot_disk_profile",
+       "dedicated_local_ssd_profile",
+       "encryption_config",
+       "ephemeral_local_ssd_profile"
+      ]
+     }
+    },
+    "node_config.linux_node_config.swap_config.boot_disk_profile": {
+     "kinds": {
+      "number": [
+       "swap_size_gib",
+       "swap_size_percent"
+      ]
+     },
+     "whole": [
+      "swap_size_gib",
+      "swap_size_percent"
+     ]
+    },
+    "node_config.linux_node_config.swap_config.dedicated_local_ssd_profile": {
+     "kinds": {
+      "number": [
+       "disk_count"
+      ]
+     },
+     "whole": [
+      "disk_count"
+     ]
+    },
+    "node_config.linux_node_config.swap_config.encryption_config": {
+     "kinds": {
+      "bool": [
+       "disabled"
+      ]
+     }
+    },
+    "node_config.linux_node_config.swap_config.ephemeral_local_ssd_profile": {
+     "kinds": {
+      "number": [
+       "swap_size_gib",
+       "swap_size_percent"
+      ]
+     },
+     "whole": [
+      "swap_size_gib",
+      "swap_size_percent"
+     ]
+    },
+    "node_config.local_nvme_ssd_block_config": {
+     "kinds": {
+      "number": [
+       "local_ssd_count"
+      ]
+     },
+     "ranges": {
+      "local_ssd_count": [
+       0,
+       null
+      ]
+     },
+     "required": [
+      "local_ssd_count"
+     ],
+     "whole": [
+      "local_ssd_count"
+     ]
+    },
+    "node_config.node_image_config": {
+     "kinds": {
+      "string": [
+       "image",
+       "image_project"
+      ]
+     }
+    },
+    "node_config.reservation_affinity": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "consume_reservation_type",
+       "key"
+      ]
+     },
+     "required": [
+      "consume_reservation_type"
+     ],
+     "values": {
+      "consume_reservation_type": [
+       "UNSPECIFIED",
+       "NO_RESERVATION",
+       "ANY_RESERVATION",
+       "SPECIFIC_RESERVATION",
+       "ANY_RESERVATION_THEN_FAIL"
+      ]
+     }
+    },
+    "node_config.sandbox_config": {
+     "kinds": {
+      "string": [
+       "type"
+      ]
+     },
+     "required": [
+      "type"
+     ],
+     "values": {
+      "type": [
+       "GVISOR",
+       "MICROVM"
+      ]
+     }
+    },
+    "node_config.secondary_boot_disks": {
+     "kinds": {
+      "string": [
+       "disk_image",
+       "mode"
+      ]
+     },
+     "required": [
+      "disk_image"
+     ]
+    },
+    "node_config.shielded_instance_config": {
+     "kinds": {
+      "bool": [
+       "enable_integrity_monitoring",
+       "enable_secure_boot"
+      ]
+     }
+    },
+    "node_config.sole_tenant_config": {
+     "kinds": {
+      "number": [
+       "min_node_cpus"
+      ],
+      "set_block": [
+       "node_affinity"
+      ]
+     },
+     "required": [
+      "node_affinity"
+     ],
+     "whole": [
+      "min_node_cpus"
+     ]
+    },
+    "node_config.sole_tenant_config.node_affinity": {
+     "kinds": {
+      "list(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     },
+     "required": [
+      "key",
+      "operator",
+      "values"
+     ],
+     "values": {
+      "operator": [
+       "IN",
+       "NOT_IN"
+      ]
+     }
+    },
+    "node_config.taint": {
+     "kinds": {
+      "string": [
+       "effect",
+       "key",
+       "value"
+      ]
+     },
+     "required": [
+      "effect",
+      "key",
+      "value"
+     ],
+     "values": {
+      "effect": [
+       "NO_SCHEDULE",
+       "PREFER_NO_SCHEDULE",
+       "NO_EXECUTE"
+      ]
+     }
+    },
+    "node_config.taint_config": {
+     "kinds": {
+      "string": [
+       "architecture_taint_behavior"
+      ]
+     },
+     "required": [
+      "architecture_taint_behavior"
+     ],
+     "values": {
+      "architecture_taint_behavior": [
+       "ARCHITECTURE_TAINT_BEHAVIOR_UNSPECIFIED",
+       "NONE",
+       "ARM"
+      ]
+     }
+    },
+    "node_config.windows_node_config": {
+     "kinds": {
+      "string": [
+       "osversion"
+      ]
+     },
+     "values": {
+      "osversion": [
+       "OS_VERSION_UNSPECIFIED",
+       "OS_VERSION_LTSC2019",
+       "OS_VERSION_LTSC2022"
+      ]
+     }
+    },
+    "node_config.workload_metadata_config": {
+     "kinds": {
+      "string": [
+       "mode"
+      ]
+     },
+     "required": [
+      "mode"
+     ],
+     "values": {
+      "mode": [
+       "MODE_UNSPECIFIED",
+       "GCE_METADATA",
+       "GKE_METADATA"
+      ]
+     }
+    },
+    "node_creation_config": {
+     "kinds": {
+      "string": [
+       "node_creation_mode"
+      ]
+     },
+     "required": [
+      "node_creation_mode"
+     ],
+     "values": {
+      "node_creation_mode": [
+       "VIA_KUBELET",
+       "VIA_CONTROL_PLANE"
+      ]
+     }
+    },
+    "node_pool": {
+     "kinds": {
+      "block": [
+       "maintenance_policy",
+       "node_drain_config"
+      ],
+      "bool": [
+       "ignore_node_count_changes"
+      ],
+      "list(string)": [
+       "instance_group_urls",
+       "managed_instance_group_urls"
+      ],
+      "number": [
+       "initial_node_count",
+       "max_pods_per_node",
+       "node_count"
+      ],
+      "set(string)": [
+       "node_locations"
+      ],
+      "single_block": [
+       "autoscaling",
+       "best_effort_provisioning",
+       "management",
+       "network_config",
+       "node_config",
+       "placement_policy",
+       "queued_provisioning",
+       "upgrade_settings"
+      ],
+      "string": [
+       "name",
+       "name_prefix",
+       "version"
+      ]
+     },
+     "lengths": {
+      "name_prefix": [
+       null,
+       31
+      ]
+     },
+     "ranges": {
+      "node_count": [
+       0,
+       null
+      ]
+     },
+     "whole": [
+      "initial_node_count",
+      "max_pods_per_node",
+      "node_count"
+     ]
+    },
+    "node_pool.autoscaling": {
+     "kinds": {
+      "number": [
+       "max_node_count",
+       "min_node_count",
+       "total_max_node_count",
+       "total_min_node_count"
+      ],
+      "string": [
+       "location_policy"
+      ]
+     },
+     "ranges": {
+      "max_node_count": [
+       0,
+       null
+      ],
+      "min_node_count": [
+       0,
+       null
+      ],
+      "total_max_node_count": [
+       0,
+       null
+      ],
+      "total_min_node_count": [
+       0,
+       null
+      ]
+     },
+     "values": {
+      "location_policy": [
+       "BALANCED",
+       "ANY"
+      ]
+     },
+     "whole": [
+      "max_node_count",
+      "min_node_count",
+      "total_max_node_count",
+      "total_min_node_count"
+     ]
+    },
+    "node_pool.best_effort_provisioning": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "number": [
+       "min_provision_nodes"
+      ]
+     },
+     "ranges": {
+      "min_provision_nodes": [
+       0,
+       null
+      ]
+     },
+     "required": [
+      "enabled"
+     ],
+     "whole": [
+      "min_provision_nodes"
+     ]
+    },
+    "node_pool.maintenance_policy": {
+     "kinds": {
+      "block": [
+       "exclusion_until_end_of_support"
+      ]
+     }
+    },
+    "node_pool.maintenance_policy.exclusion_until_end_of_support": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "string": [
+       "end_time",
+       "start_time"
+      ]
+     }
+    },
+    "node_pool.management": {
+     "kinds": {
+      "bool": [
+       "auto_repair",
+       "auto_upgrade"
+      ]
+     }
+    },
+    "node_pool.network_config": {
+     "kinds": {
+      "block": [
+       "additional_node_network_configs",
+       "additional_pod_network_configs"
+      ],
+      "bool": [
+       "create_pod_range",
+       "enable_private_nodes"
+      ],
+      "single_block": [
+       "network_performance_config",
+       "pod_cidr_overprovision_config"
+      ],
+      "string": [
+       "accelerator_network_profile",
+       "pod_ipv4_cidr_block",
+       "pod_range",
+       "subnetwork"
+      ]
+     }
+    },
+    "node_pool.network_config.additional_node_network_configs": {
+     "kinds": {
+      "string": [
+       "network",
+       "subnetwork"
+      ]
+     }
+    },
+    "node_pool.network_config.additional_pod_network_configs": {
+     "kinds": {
+      "number": [
+       "max_pods_per_node"
+      ],
+      "string": [
+       "secondary_pod_range",
+       "subnetwork"
+      ]
+     },
+     "whole": [
+      "max_pods_per_node"
+     ]
+    },
+    "node_pool.network_config.network_performance_config": {
+     "kinds": {
+      "string": [
+       "total_egress_bandwidth_tier"
+      ]
+     },
+     "required": [
+      "total_egress_bandwidth_tier"
+     ]
+    },
+    "node_pool.network_config.pod_cidr_overprovision_config": {
+     "kinds": {
+      "bool": [
+       "disabled"
+      ]
+     },
+     "required": [
+      "disabled"
+     ]
+    },
+    "node_pool.node_config": {
+     "kinds": {
+      "block": [
+       "guest_accelerator",
+       "node_image_config",
+       "secondary_boot_disks",
+       "taint"
+      ],
+      "bool": [
+       "enable_confidential_storage",
+       "flex_start",
+       "preemptible",
+       "spot"
+      ],
+      "list(object)": [
+       "effective_taints"
+      ],
+      "list(string)": [
+       "storage_pools",
+       "tags"
+      ],
+      "map(string)": [
+       "labels",
+       "metadata",
+       "resource_labels",
+       "resource_manager_tags"
+      ],
+      "number": [
+       "disk_size_gb",
+       "local_ssd_count"
+      ],
+      "set(string)": [
+       "oauth_scopes"
+      ],
+      "single_block": [
+       "advanced_machine_features",
+       "boot_disk",
+       "confidential_nodes",
+       "containerd_config",
+       "ephemeral_storage_local_ssd_config",
+       "fast_socket",
+       "gcfs_config",
+       "gvnic",
+       "kubelet_config",
+       "linux_node_config",
+       "local_nvme_ssd_block_config",
+       "reservation_affinity",
+       "sandbox_config",
+       "shielded_instance_config",
+       "sole_tenant_config",
+       "taint_config",
+       "windows_node_config",
+       "workload_metadata_config"
+      ],
+      "string": [
+       "boot_disk_kms_key",
+       "disk_type",
+       "gpudirect_strategy",
+       "image_type",
+       "local_ssd_encryption_mode",
+       "logging_variant",
+       "machine_type",
+       "max_run_duration",
+       "min_cpu_platform",
+       "node_group",
+       "service_account"
+      ]
+     },
+     "ranges": {
+      "disk_size_gb": [
+       10,
+       null
+      ],
+      "local_ssd_count": [
+       0,
+       null
+      ]
+     },
+     "values": {
+      "local_ssd_encryption_mode": [
+       "STANDARD_ENCRYPTION",
+       "EPHEMERAL_KEY_ENCRYPTION"
+      ],
+      "logging_variant": [
+       "DEFAULT",
+       "MAX_THROUGHPUT"
+      ]
+     },
+     "whole": [
+      "disk_size_gb",
+      "local_ssd_count"
+     ]
+    },
+    "node_pool.node_config.advanced_machine_features": {
+     "kinds": {
+      "bool": [
+       "enable_nested_virtualization"
+      ],
+      "number": [
+       "threads_per_core"
+      ],
+      "string": [
+       "performance_monitoring_unit"
+      ]
+     },
+     "required": [
+      "threads_per_core"
+     ],
+     "values": {
+      "performance_monitoring_unit": [
+       "ARCHITECTURAL",
+       "STANDARD",
+       "ENHANCED"
+      ]
+     },
+     "whole": [
+      "threads_per_core"
+     ]
+    },
+    "node_pool.node_config.boot_disk": {
+     "kinds": {
+      "number": [
+       "provisioned_iops",
+       "provisioned_throughput",
+       "size_gb"
+      ],
+      "string": [
+       "disk_type"
+      ]
+     },
+     "ranges": {
+      "size_gb": [
+       10,
+       null
+      ]
+     },
+     "whole": [
+      "provisioned_iops",
+      "provisioned_throughput",
+      "size_gb"
+     ]
+    },
+    "node_pool.node_config.confidential_nodes": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "string": [
+       "confidential_instance_type"
+      ]
+     },
+     "required": [
+      "enabled"
+     ],
+     "values": {
+      "confidential_instance_type": [
+       "SEV",
+       "SEV_SNP",
+       "TDX"
+      ]
+     }
+    },
+    "node_pool.node_config.containerd_config": {
+     "kinds": {
+      "block": [
+       "registry_hosts"
+      ],
+      "single_block": [
+       "private_registry_access_config",
+       "writable_cgroups"
+      ]
+     }
+    },
+    "node_pool.node_config.containerd_config.private_registry_access_config": {
+     "kinds": {
+      "block": [
+       "certificate_authority_domain_config"
+      ],
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_pool.node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config": {
+     "kinds": {
+      "list(string)": [
+       "fqdns"
+      ],
+      "single_block": [
+       "gcp_secret_manager_certificate_config"
+      ]
+     },
+     "required": [
+      "fqdns",
+      "gcp_secret_manager_certificate_config"
+     ]
+    },
+    "node_pool.node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config.gcp_secret_manager_certificate_config": {
+     "kinds": {
+      "string": [
+       "secret_uri"
+      ]
+     },
+     "required": [
+      "secret_uri"
+     ]
+    },
+    "node_pool.node_config.containerd_config.registry_hosts": {
+     "kinds": {
+      "block": [
+       "hosts"
+      ],
+      "string": [
+       "server"
+      ]
+     },
+     "required": [
+      "server"
+     ]
+    },
+    "node_pool.node_config.containerd_config.registry_hosts.hosts": {
+     "kinds": {
+      "block": [
+       "ca",
+       "client",
+       "header"
+      ],
+      "bool": [
+       "override_path"
+      ],
+      "list(string)": [
+       "capabilities"
+      ],
+      "string": [
+       "dial_timeout",
+       "host"
+      ]
+     },
+     "required": [
+      "host"
+     ]
+    },
+    "node_pool.node_config.containerd_config.registry_hosts.hosts.ca": {
+     "kinds": {
+      "string": [
+       "gcp_secret_manager_secret_uri"
+      ]
+     }
+    },
+    "node_pool.node_config.containerd_config.registry_hosts.hosts.client": {
+     "kinds": {
+      "single_block": [
+       "cert",
+       "key"
+      ]
+     },
+     "required": [
+      "cert"
+     ]
+    },
+    "node_pool.node_config.containerd_config.registry_hosts.hosts.client.cert": {
+     "kinds": {
+      "string": [
+       "gcp_secret_manager_secret_uri"
+      ]
+     }
+    },
+    "node_pool.node_config.containerd_config.registry_hosts.hosts.client.key": {
+     "kinds": {
+      "string": [
+       "gcp_secret_manager_secret_uri"
+      ]
+     }
+    },
+    "node_pool.node_config.containerd_config.registry_hosts.hosts.header": {
+     "kinds": {
+      "list(string)": [
+       "value"
+      ],
+      "string": [
+       "key"
+      ]
+     },
+     "required": [
+      "key",
+      "value"
+     ]
+    },
+    "node_pool.node_config.containerd_config.writable_cgroups": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_pool.node_config.effective_taints": {
+     "kinds": {
+      "string": [
+       "effect",
+       "key",
+       "value"
+      ]
+     },
+     "object_type": true
+    },
+    "node_pool.node_config.ephemeral_storage_local_ssd_config": {
+     "kinds": {
+      "number": [
+       "data_cache_count",
+       "local_ssd_count"
+      ]
+     },
+     "ranges": {
+      "data_cache_count": [
+       0,
+       null
+      ],
+      "local_ssd_count": [
+       0,
+       null
+      ]
+     },
+     "required": [
+      "local_ssd_count"
+     ],
+     "whole": [
+      "data_cache_count",
+      "local_ssd_count"
+     ]
+    },
+    "node_pool.node_config.fast_socket": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_pool.node_config.gcfs_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_pool.node_config.guest_accelerator": {
+     "kinds": {
+      "number": [
+       "count"
+      ],
+      "single_block": [
+       "gpu_driver_installation_config",
+       "gpu_sharing_config"
+      ],
+      "string": [
+       "gpu_partition_size",
+       "type"
+      ]
+     },
+     "required": [
+      "count",
+      "type"
+     ]
+    },
+    "node_pool.node_config.guest_accelerator.gpu_driver_installation_config": {
+     "kinds": {
+      "string": [
+       "gpu_driver_version"
+      ]
+     },
+     "required": [
+      "gpu_driver_version"
+     ],
+     "values": {
+      "gpu_driver_version": [
+       "GPU_DRIVER_VERSION_UNSPECIFIED",
+       "INSTALLATION_DISABLED",
+       "DEFAULT",
+       "LATEST"
+      ]
+     }
+    },
+    "node_pool.node_config.guest_accelerator.gpu_sharing_config": {
+     "kinds": {
+      "number": [
+       "max_shared_clients_per_gpu"
+      ],
+      "string": [
+       "gpu_sharing_strategy"
+      ]
+     },
+     "required": [
+      "gpu_sharing_strategy",
+      "max_shared_clients_per_gpu"
+     ],
+     "whole": [
+      "max_shared_clients_per_gpu"
+     ]
+    },
+    "node_pool.node_config.gvnic": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_pool.node_config.kubelet_config": {
+     "kinds": {
+      "bool": [
+       "cpu_cfs_quota",
+       "single_process_oom_kill"
+      ],
+      "list(string)": [
+       "allowed_unsafe_sysctls"
+      ],
+      "number": [
+       "container_log_max_files",
+       "eviction_max_pod_grace_period_seconds",
+       "image_gc_high_threshold_percent",
+       "image_gc_low_threshold_percent",
+       "max_parallel_image_pulls",
+       "pod_pids_limit",
+       "shutdown_grace_period_critical_pods_seconds",
+       "shutdown_grace_period_seconds"
+      ],
+      "single_block": [
+       "crash_loop_back_off",
+       "eviction_minimum_reclaim",
+       "eviction_soft",
+       "eviction_soft_grace_period",
+       "memory_manager",
+       "topology_manager"
+      ],
+      "string": [
+       "container_log_max_size",
+       "cpu_cfs_quota_period",
+       "cpu_manager_policy",
+       "image_maximum_gc_age",
+       "image_minimum_gc_age",
+       "insecure_kubelet_readonly_port_enabled"
+      ]
+     },
+     "values": {
+      "cpu_manager_policy": [
+       "static",
+       "none",
+       ""
+      ],
+      "insecure_kubelet_readonly_port_enabled": [
+       "FALSE",
+       "TRUE"
+      ]
+     },
+     "whole": [
+      "container_log_max_files",
+      "eviction_max_pod_grace_period_seconds",
+      "image_gc_high_threshold_percent",
+      "image_gc_low_threshold_percent",
+      "max_parallel_image_pulls",
+      "pod_pids_limit",
+      "shutdown_grace_period_critical_pods_seconds",
+      "shutdown_grace_period_seconds"
+     ]
+    },
+    "node_pool.node_config.kubelet_config.crash_loop_back_off": {
+     "kinds": {
+      "string": [
+       "max_container_restart_period"
+      ]
+     }
+    },
+    "node_pool.node_config.kubelet_config.eviction_minimum_reclaim": {
+     "kinds": {
+      "string": [
+       "imagefs_available",
+       "imagefs_inodes_free",
+       "memory_available",
+       "nodefs_available",
+       "nodefs_inodes_free",
+       "pid_available"
+      ]
+     }
+    },
+    "node_pool.node_config.kubelet_config.eviction_soft": {
+     "kinds": {
+      "string": [
+       "imagefs_available",
+       "imagefs_inodes_free",
+       "memory_available",
+       "nodefs_available",
+       "nodefs_inodes_free",
+       "pid_available"
+      ]
+     }
+    },
+    "node_pool.node_config.kubelet_config.eviction_soft_grace_period": {
+     "kinds": {
+      "string": [
+       "imagefs_available",
+       "imagefs_inodes_free",
+       "memory_available",
+       "nodefs_available",
+       "nodefs_inodes_free",
+       "pid_available"
+      ]
+     }
+    },
+    "node_pool.node_config.kubelet_config.memory_manager": {
+     "kinds": {
+      "string": [
+       "policy"
+      ]
+     },
+     "values": {
+      "policy": [
+       "None",
+       "Static",
+       ""
+      ]
+     }
+    },
+    "node_pool.node_config.kubelet_config.topology_manager": {
+     "kinds": {
+      "string": [
+       "policy",
+       "scope"
+      ]
+     },
+     "values": {
+      "policy": [
+       "none",
+       "restricted",
+       "single-numa-node",
+       "best-effort",
+       ""
+      ],
+      "scope": [
+       "container",
+       "pod",
+       ""
+      ]
+     }
+    },
+    "node_pool.node_config.linux_node_config": {
+     "kinds": {
+      "map(string)": [
+       "sysctls"
+      ],
+      "single_block": [
+       "accurate_time_config",
+       "custom_node_init",
+       "hugepages_config",
+       "node_kernel_module_loading",
+       "swap_config"
+      ],
+      "string": [
+       "cgroup_mode",
+       "transparent_hugepage_defrag",
+       "transparent_hugepage_enabled"
+      ]
+     },
+     "values": {
+      "cgroup_mode": [
+       "CGROUP_MODE_UNSPECIFIED",
+       "CGROUP_MODE_V1",
+       "CGROUP_MODE_V2"
+      ],
+      "transparent_hugepage_defrag": [
+       "TRANSPARENT_HUGEPAGE_DEFRAG_ALWAYS",
+       "TRANSPARENT_HUGEPAGE_DEFRAG_DEFER",
+       "TRANSPARENT_HUGEPAGE_DEFRAG_DEFER_WITH_MADVISE",
+       "TRANSPARENT_HUGEPAGE_DEFRAG_MADVISE",
+       "TRANSPARENT_HUGEPAGE_DEFRAG_NEVER",
+       "TRANSPARENT_HUGEPAGE_DEFRAG_UNSPECIFIED"
+      ],
+      "transparent_hugepage_enabled": [
+       "TRANSPARENT_HUGEPAGE_ENABLED_ALWAYS",
+       "TRANSPARENT_HUGEPAGE_ENABLED_MADVISE",
+       "TRANSPARENT_HUGEPAGE_ENABLED_NEVER",
+       "TRANSPARENT_HUGEPAGE_ENABLED_UNSPECIFIED"
+      ]
+     }
+    },
+    "node_pool.node_config.linux_node_config.accurate_time_config": {
+     "kinds": {
+      "bool": [
+       "enable_ptp_kvm_time_sync"
+      ]
+     }
+    },
+    "node_pool.node_config.linux_node_config.custom_node_init": {
+     "kinds": {
+      "single_block": [
+       "init_script"
+      ]
+     }
+    },
+    "node_pool.node_config.linux_node_config.custom_node_init.init_script": {
+     "kinds": {
+      "number": [
+       "gcs_generation"
+      ],
+      "string": [
+       "gcp_secret_manager_secret_uri",
+       "gcs_uri"
+      ]
+     },
+     "whole": [
+      "gcs_generation"
+     ]
+    },
+    "node_pool.node_config.linux_node_config.hugepages_config": {
+     "kinds": {
+      "number": [
+       "hugepage_size_1g",
+       "hugepage_size_2m"
+      ]
+     },
+     "whole": [
+      "hugepage_size_1g",
+      "hugepage_size_2m"
+     ]
+    },
+    "node_pool.node_config.linux_node_config.node_kernel_module_loading": {
+     "kinds": {
+      "string": [
+       "policy"
+      ]
+     },
+     "values": {
+      "policy": [
+       "POLICY_UNSPECIFIED",
+       "ENFORCE_SIGNED_MODULES",
+       "DO_NOT_ENFORCE_SIGNED_MODULES"
+      ]
+     }
+    },
+    "node_pool.node_config.linux_node_config.swap_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "single_block": [
+       "boot_disk_profile",
+       "dedicated_local_ssd_profile",
+       "encryption_config",
+       "ephemeral_local_ssd_profile"
+      ]
+     }
+    },
+    "node_pool.node_config.linux_node_config.swap_config.boot_disk_profile": {
+     "kinds": {
+      "number": [
+       "swap_size_gib",
+       "swap_size_percent"
+      ]
+     },
+     "whole": [
+      "swap_size_gib",
+      "swap_size_percent"
+     ]
+    },
+    "node_pool.node_config.linux_node_config.swap_config.dedicated_local_ssd_profile": {
+     "kinds": {
+      "number": [
+       "disk_count"
+      ]
+     },
+     "whole": [
+      "disk_count"
+     ]
+    },
+    "node_pool.node_config.linux_node_config.swap_config.encryption_config": {
+     "kinds": {
+      "bool": [
+       "disabled"
+      ]
+     }
+    },
+    "node_pool.node_config.linux_node_config.swap_config.ephemeral_local_ssd_profile": {
+     "kinds": {
+      "number": [
+       "swap_size_gib",
+       "swap_size_percent"
+      ]
+     },
+     "whole": [
+      "swap_size_gib",
+      "swap_size_percent"
+     ]
+    },
+    "node_pool.node_config.local_nvme_ssd_block_config": {
+     "kinds": {
+      "number": [
+       "local_ssd_count"
+      ]
+     },
+     "ranges": {
+      "local_ssd_count": [
+       0,
+       null
+      ]
+     },
+     "required": [
+      "local_ssd_count"
+     ],
+     "whole": [
+      "local_ssd_count"
+     ]
+    },
+    "node_pool.node_config.node_image_config": {
+     "kinds": {
+      "string": [
+       "image",
+       "image_project"
+      ]
+     }
+    },
+    "node_pool.node_config.reservation_affinity": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "consume_reservation_type",
+       "key"
+      ]
+     },
+     "required": [
+      "consume_reservation_type"
+     ],
+     "values": {
+      "consume_reservation_type": [
+       "UNSPECIFIED",
+       "NO_RESERVATION",
+       "ANY_RESERVATION",
+       "SPECIFIC_RESERVATION",
+       "ANY_RESERVATION_THEN_FAIL"
+      ]
+     }
+    },
+    "node_pool.node_config.sandbox_config": {
+     "kinds": {
+      "string": [
+       "type"
+      ]
+     },
+     "required": [
+      "type"
+     ],
+     "values": {
+      "type": [
+       "GVISOR",
+       "MICROVM"
+      ]
+     }
+    },
+    "node_pool.node_config.secondary_boot_disks": {
+     "kinds": {
+      "string": [
+       "disk_image",
+       "mode"
+      ]
+     },
+     "required": [
+      "disk_image"
+     ]
+    },
+    "node_pool.node_config.shielded_instance_config": {
+     "kinds": {
+      "bool": [
+       "enable_integrity_monitoring",
+       "enable_secure_boot"
+      ]
+     }
+    },
+    "node_pool.node_config.sole_tenant_config": {
+     "kinds": {
+      "number": [
+       "min_node_cpus"
+      ],
+      "set_block": [
+       "node_affinity"
+      ]
+     },
+     "required": [
+      "node_affinity"
+     ],
+     "whole": [
+      "min_node_cpus"
+     ]
+    },
+    "node_pool.node_config.sole_tenant_config.node_affinity": {
+     "kinds": {
+      "list(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     },
+     "required": [
+      "key",
+      "operator",
+      "values"
+     ],
+     "values": {
+      "operator": [
+       "IN",
+       "NOT_IN"
+      ]
+     }
+    },
+    "node_pool.node_config.taint": {
+     "kinds": {
+      "string": [
+       "effect",
+       "key",
+       "value"
+      ]
+     },
+     "required": [
+      "effect",
+      "key",
+      "value"
+     ],
+     "values": {
+      "effect": [
+       "NO_SCHEDULE",
+       "PREFER_NO_SCHEDULE",
+       "NO_EXECUTE"
+      ]
+     }
+    },
+    "node_pool.node_config.taint_config": {
+     "kinds": {
+      "string": [
+       "architecture_taint_behavior"
+      ]
+     },
+     "required": [
+      "architecture_taint_behavior"
+     ],
+     "values": {
+      "architecture_taint_behavior": [
+       "ARCHITECTURE_TAINT_BEHAVIOR_UNSPECIFIED",
+       "NONE",
+       "ARM"
+      ]
+     }
+    },
+    "node_pool.node_config.windows_node_config": {
+     "kinds": {
+      "string": [
+       "osversion"
+      ]
+     },
+     "values": {
+      "osversion": [
+       "OS_VERSION_UNSPECIFIED",
+       "OS_VERSION_LTSC2019",
+       "OS_VERSION_LTSC2022"
+      ]
+     }
+    },
+    "node_pool.node_config.workload_metadata_config": {
+     "kinds": {
+      "string": [
+       "mode"
+      ]
+     },
+     "required": [
+      "mode"
+     ],
+     "values": {
+      "mode": [
+       "MODE_UNSPECIFIED",
+       "GCE_METADATA",
+       "GKE_METADATA"
+      ]
+     }
+    },
+    "node_pool.node_drain_config": {
+     "kinds": {
+      "bool": [
+       "respect_pdb_during_node_pool_deletion"
+      ],
+      "string": [
+       "grace_termination_duration",
+       "pdb_timeout_duration"
+      ]
+     }
+    },
+    "node_pool.placement_policy": {
+     "kinds": {
+      "string": [
+       "policy_name",
+       "tpu_topology",
+       "type"
+      ]
+     },
+     "required": [
+      "type"
+     ]
+    },
+    "node_pool.queued_provisioning": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_pool.upgrade_settings": {
+     "kinds": {
+      "number": [
+       "max_surge",
+       "max_unavailable"
+      ],
+      "single_block": [
+       "blue_green_settings"
+      ],
+      "string": [
+       "strategy"
+      ]
+     },
+     "ranges": {
+      "max_surge": [
+       0,
+       null
+      ],
+      "max_unavailable": [
+       0,
+       null
+      ]
+     },
+     "values": {
+      "strategy": [
+       "SURGE",
+       "BLUE_GREEN",
+       "SHORT_LIVED"
+      ]
+     },
+     "whole": [
+      "max_surge",
+      "max_unavailable"
+     ]
+    },
+    "node_pool.upgrade_settings.blue_green_settings": {
+     "kinds": {
+      "single_block": [
+       "standard_rollout_policy"
+      ],
+      "string": [
+       "node_pool_soak_duration"
+      ]
+     },
+     "required": [
+      "standard_rollout_policy"
+     ]
+    },
+    "node_pool.upgrade_settings.blue_green_settings.standard_rollout_policy": {
+     "kinds": {
+      "number": [
+       "batch_node_count",
+       "batch_percentage"
+      ],
+      "string": [
+       "batch_soak_duration"
+      ]
+     },
+     "ranges": {
+      "batch_percentage": [
+       0,
+       1
+      ]
+     },
+     "whole": [
+      "batch_node_count"
+     ]
+    },
+    "node_pool_auto_config": {
+     "kinds": {
+      "map(string)": [
+       "resource_manager_tags"
+      ],
+      "single_block": [
+       "linux_node_config",
+       "network_tags",
+       "node_kubelet_config"
+      ]
+     }
+    },
+    "node_pool_auto_config.linux_node_config": {
+     "kinds": {
+      "single_block": [
+       "node_kernel_module_loading"
+      ],
+      "string": [
+       "cgroup_mode"
+      ]
+     },
+     "values": {
+      "cgroup_mode": [
+       "CGROUP_MODE_UNSPECIFIED",
+       "CGROUP_MODE_V1",
+       "CGROUP_MODE_V2"
+      ]
+     }
+    },
+    "node_pool_auto_config.linux_node_config.node_kernel_module_loading": {
+     "kinds": {
+      "string": [
+       "policy"
+      ]
+     },
+     "values": {
+      "policy": [
+       "POLICY_UNSPECIFIED",
+       "ENFORCE_SIGNED_MODULES",
+       "DO_NOT_ENFORCE_SIGNED_MODULES"
+      ]
+     }
+    },
+    "node_pool_auto_config.network_tags": {
+     "kinds": {
+      "list(string)": [
+       "tags"
+      ]
+     }
+    },
+    "node_pool_auto_config.node_kubelet_config": {
+     "kinds": {
+      "string": [
+       "insecure_kubelet_readonly_port_enabled"
+      ]
+     },
+     "values": {
+      "insecure_kubelet_readonly_port_enabled": [
+       "FALSE",
+       "TRUE"
+      ]
+     }
+    },
+    "node_pool_defaults": {
+     "kinds": {
+      "single_block": [
+       "node_config_defaults"
+      ]
+     }
+    },
+    "node_pool_defaults.node_config_defaults": {
+     "kinds": {
+      "single_block": [
+       "containerd_config",
+       "gcfs_config"
+      ],
+      "string": [
+       "insecure_kubelet_readonly_port_enabled",
+       "logging_variant"
+      ]
+     },
+     "values": {
+      "insecure_kubelet_readonly_port_enabled": [
+       "FALSE",
+       "TRUE"
+      ],
+      "logging_variant": [
+       "DEFAULT",
+       "MAX_THROUGHPUT"
+      ]
+     }
+    },
+    "node_pool_defaults.node_config_defaults.containerd_config": {
+     "kinds": {
+      "block": [
+       "registry_hosts"
+      ],
+      "single_block": [
+       "private_registry_access_config",
+       "writable_cgroups"
+      ]
+     }
+    },
+    "node_pool_defaults.node_config_defaults.containerd_config.private_registry_access_config": {
+     "kinds": {
+      "block": [
+       "certificate_authority_domain_config"
+      ],
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_pool_defaults.node_config_defaults.containerd_config.private_registry_access_config.certificate_authority_domain_config": {
+     "kinds": {
+      "list(string)": [
+       "fqdns"
+      ],
+      "single_block": [
+       "gcp_secret_manager_certificate_config"
+      ]
+     },
+     "required": [
+      "fqdns",
+      "gcp_secret_manager_certificate_config"
+     ]
+    },
+    "node_pool_defaults.node_config_defaults.containerd_config.private_registry_access_config.certificate_authority_domain_config.gcp_secret_manager_certificate_config": {
+     "kinds": {
+      "string": [
+       "secret_uri"
+      ]
+     },
+     "required": [
+      "secret_uri"
+     ]
+    },
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts": {
+     "kinds": {
+      "block": [
+       "hosts"
+      ],
+      "string": [
+       "server"
+      ]
+     },
+     "required": [
+      "server"
+     ]
+    },
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts": {
+     "kinds": {
+      "block": [
+       "ca",
+       "client",
+       "header"
+      ],
+      "bool": [
+       "override_path"
+      ],
+      "list(string)": [
+       "capabilities"
+      ],
+      "string": [
+       "dial_timeout",
+       "host"
+      ]
+     },
+     "required": [
+      "host"
+     ]
+    },
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts.ca": {
+     "kinds": {
+      "string": [
+       "gcp_secret_manager_secret_uri"
+      ]
+     }
+    },
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts.client": {
+     "kinds": {
+      "single_block": [
+       "cert",
+       "key"
+      ]
+     },
+     "required": [
+      "cert"
+     ]
+    },
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts.client.cert": {
+     "kinds": {
+      "string": [
+       "gcp_secret_manager_secret_uri"
+      ]
+     }
+    },
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts.client.key": {
+     "kinds": {
+      "string": [
+       "gcp_secret_manager_secret_uri"
+      ]
+     }
+    },
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts.header": {
+     "kinds": {
+      "list(string)": [
+       "value"
+      ],
+      "string": [
+       "key"
+      ]
+     },
+     "required": [
+      "key",
+      "value"
+     ]
+    },
+    "node_pool_defaults.node_config_defaults.containerd_config.writable_cgroups": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_pool_defaults.node_config_defaults.gcfs_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "notification_config": {
+     "kinds": {
+      "single_block": [
+       "pubsub"
+      ]
+     },
+     "required": [
+      "pubsub"
+     ]
+    },
+    "notification_config.pubsub": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "single_block": [
+       "filter"
+      ],
+      "string": [
+       "topic"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "notification_config.pubsub.filter": {
+     "kinds": {
+      "list(string)": [
+       "event_type"
+      ]
+     },
+     "required": [
+      "event_type"
+     ],
+     "values": {
+      "event_type": [
+       "UPGRADE_AVAILABLE_EVENT",
+       "UPGRADE_EVENT",
+       "SECURITY_BULLETIN_EVENT",
+       "UPGRADE_INFO_EVENT"
+      ]
+     }
+    },
+    "pod_autoscaling": {
+     "kinds": {
+      "string": [
+       "hpa_profile"
+      ]
+     },
+     "required": [
+      "hpa_profile"
+     ],
+     "values": {
+      "hpa_profile": [
+       "NONE",
+       "PERFORMANCE"
+      ]
+     }
+    },
+    "private_cluster_config": {
+     "formats": {
+      "master_ipv4_cidr_block": "cidr"
+     },
+     "kinds": {
+      "bool": [
+       "enable_private_endpoint",
+       "enable_private_nodes"
+      ],
+      "single_block": [
+       "master_global_access_config"
+      ],
+      "string": [
+       "master_ipv4_cidr_block",
+       "peering_name",
+       "private_endpoint",
+       "private_endpoint_subnetwork",
+       "public_endpoint"
+      ]
+     },
+     "one_of": [
+      [
+       "enable_private_endpoint",
+       "enable_private_nodes",
+       "master_global_access_config",
+       "master_ipv4_cidr_block",
+       "private_endpoint_subnetwork"
+      ]
+     ]
+    },
+    "private_cluster_config.master_global_access_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "rbac_binding_config": {
+     "kinds": {
+      "bool": [
+       "enable_insecure_binding_system_authenticated",
+       "enable_insecure_binding_system_unauthenticated"
+      ]
+     }
+    },
+    "release_channel": {
+     "kinds": {
+      "string": [
+       "channel"
+      ]
+     },
+     "required": [
+      "channel"
+     ],
+     "values": {
+      "channel": [
+       "UNSPECIFIED",
+       "RAPID",
+       "REGULAR",
+       "STABLE",
+       "EXTENDED"
+      ]
+     }
+    },
+    "resource_usage_export_config": {
+     "kinds": {
+      "bool": [
+       "enable_network_egress_metering",
+       "enable_resource_consumption_metering"
+      ],
+      "single_block": [
+       "bigquery_destination"
+      ]
+     },
+     "required": [
+      "bigquery_destination"
+     ]
+    },
+    "resource_usage_export_config.bigquery_destination": {
+     "kinds": {
+      "string": [
+       "dataset_id"
+      ]
+     },
+     "required": [
+      "dataset_id"
+     ]
+    },
+    "rollback_safe_upgrade": {
+     "kinds": {
+      "string": [
+       "control_plane_soak_duration"
+      ]
+     }
+    },
+    "schedule_upgrade_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "secret_manager_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "single_block": [
+       "rotation_config"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "secret_manager_config.rotation_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "string": [
+       "rotation_interval"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "secret_sync_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "single_block": [
+       "rotation_config"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "secret_sync_config.rotation_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "string": [
+       "rotation_interval"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "security_posture_config": {
+     "kinds": {
+      "string": [
+       "mode",
+       "vulnerability_mode"
+      ]
+     },
+     "values": {
+      "mode": [
+       "DISABLED",
+       "BASIC",
+       "ENTERPRISE",
+       "MODE_UNSPECIFIED"
+      ],
+      "vulnerability_mode": [
+       "VULNERABILITY_DISABLED",
+       "VULNERABILITY_BASIC",
+       "VULNERABILITY_ENTERPRISE",
+       "VULNERABILITY_MODE_UNSPECIFIED"
+      ]
+     }
+    },
+    "service_external_ips_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "read",
+       "update"
+      ]
+     }
+    },
+    "user_managed_keys_config": {
+     "kinds": {
+      "set(string)": [
+       "control_plane_disk_encryption_key_versions",
+       "service_account_signing_keys",
+       "service_account_verification_keys"
+      ],
+      "string": [
+       "aggregation_ca",
+       "cluster_ca",
+       "control_plane_disk_encryption_key",
+       "etcd_api_ca",
+       "etcd_peer_ca",
+       "gkeops_etcd_backup_encryption_key"
+      ]
+     }
+    },
+    "vertical_pod_autoscaling": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "workload_identity_config": {
+     "kinds": {
+      "string": [
+       "workload_pool"
+      ]
+     }
+    }
+   },
+   "booleans": [
+    "allow_net_admin",
+    "deletion_protection",
+    "disable_l4_lb_firewall_reconciliation",
+    "enable_autopilot",
+    "enable_cilium_clusterwide_network_policy",
+    "enable_fqdn_network_policy",
+    "enable_intranode_visibility",
+    "enable_kubernetes_alpha",
+    "enable_l4_ilb_subsetting",
+    "enable_legacy_abac",
+    "enable_multi_networking",
+    "enable_shielded_nodes",
+    "enable_tpu",
+    "ignore_node_count_changes",
+    "remove_default_node_pool",
+    "skip_node_pool_refresh"
+   ],
+   "computed_when_absent": [
+    "autopilot_privileged_admission",
+    "cluster_ipv4_cidr",
+    "datapath_provider",
+    "default_max_pods_per_node",
+    "deletion_policy",
+    "enable_intranode_visibility",
+    "enable_l4_ilb_subsetting",
+    "id",
+    "location",
+    "logging_service",
+    "monitoring_service",
+    "networking_mode",
+    "node_locations",
+    "node_version",
+    "private_ipv6_google_access",
+    "project",
+    "subnetwork"
+   ],
+   "force_new_nested": {
+    "cluster_autoscaling.auto_provisioning_defaults": [
+     "boot_disk_kms_key"
+    ],
+    "confidential_nodes": [
+     "confidential_instance_type",
+     "enabled"
+    ],
+    "ip_allocation_policy": [
+     "cluster_ipv4_cidr_block",
+     "cluster_secondary_range_name",
+     "pod_cidr_overprovision_config",
+     "services_ipv4_cidr_block",
+     "services_secondary_range_name"
+    ],
+    "master_auth": [
+     "client_certificate_config"
+    ],
+    "master_auth.client_certificate_config": [
+     "issue_client_certificate"
+    ],
+    "node_config": [
+     "advanced_machine_features",
+     "boot_disk_kms_key",
+     "enable_confidential_storage",
+     "ephemeral_storage_local_ssd_config",
+     "flex_start",
+     "local_nvme_ssd_block_config",
+     "local_ssd_count",
+     "local_ssd_encryption_mode",
+     "max_run_duration",
+     "metadata",
+     "min_cpu_platform",
+     "node_group",
+     "oauth_scopes",
+     "preemptible",
+     "reservation_affinity",
+     "sandbox_config",
+     "secondary_boot_disks",
+     "service_account",
+     "shielded_instance_config",
+     "sole_tenant_config",
+     "spot"
+    ],
+    "node_config.advanced_machine_features": [
+     "enable_nested_virtualization",
+     "threads_per_core"
+    ],
+    "node_config.confidential_nodes": [
+     "confidential_instance_type"
+    ],
+    "node_config.ephemeral_storage_local_ssd_config": [
+     "data_cache_count",
+     "local_ssd_count"
+    ],
+    "node_config.guest_accelerator": [
+     "count",
+     "gpu_partition_size",
+     "type"
+    ],
+    "node_config.local_nvme_ssd_block_config": [
+     "local_ssd_count"
+    ],
+    "node_config.reservation_affinity": [
+     "consume_reservation_type",
+     "key",
+     "values"
+    ],
+    "node_config.secondary_boot_disks": [
+     "disk_image",
+     "mode"
+    ],
+    "node_config.shielded_instance_config": [
+     "enable_integrity_monitoring",
+     "enable_secure_boot"
+    ],
+    "node_config.sole_tenant_config": [
+     "node_affinity"
+    ],
+    "node_config.sole_tenant_config.node_affinity": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "private_cluster_config": [
+     "master_ipv4_cidr_block",
+     "private_endpoint_subnetwork"
+    ],
+    "schedule_upgrade_config": [
+     "enabled"
+    ],
+    "user_managed_keys_config": [
+     "aggregation_ca",
+     "cluster_ca",
+     "etcd_api_ca",
+     "etcd_peer_ca"
+    ]
+   },
+   "force_new_top_level": [
+    "cluster_ipv4_cidr",
+    "confidential_nodes",
+    "datapath_provider",
+    "dataplane_optimization_mode",
+    "default_max_pods_per_node",
+    "description",
+    "enable_autopilot",
+    "enable_kubernetes_alpha",
+    "enable_tpu",
+    "initial_node_count",
+    "ip_allocation_policy",
+    "location",
+    "name",
+    "network",
+    "networking_mode",
+    "node_config",
+    "node_pool",
+    "project",
+    "schedule_upgrade_config",
+    "subnetwork"
+   ],
+   "nested_blocks": {
+    "addons_config": [
+     "agent_sandbox_config",
+     "cloudrun_config",
+     "config_connector_config",
+     "dns_cache_config",
+     "gce_persistent_disk_csi_driver_config",
+     "gcp_filestore_csi_driver_config",
+     "gcs_fuse_csi_driver_config",
+     "gke_backup_agent_config",
+     "high_scale_checkpointing_config",
+     "horizontal_pod_autoscaling",
+     "http_load_balancing",
+     "lustre_csi_driver_config",
+     "network_policy_config",
+     "node_readiness_config",
+     "parallelstore_csi_driver_config",
+     "pod_snapshot_config",
+     "ray_operator_config",
+     "slice_controller_config",
+     "slurm_operator_config",
+     "stateful_ha_config"
+    ],
+    "addons_config.agent_sandbox_config": [
+     "enabled"
+    ],
+    "addons_config.cloudrun_config": [
+     "disabled",
+     "load_balancer_type"
+    ],
+    "addons_config.config_connector_config": [
+     "enabled"
+    ],
+    "addons_config.dns_cache_config": [
+     "enabled"
+    ],
+    "addons_config.gce_persistent_disk_csi_driver_config": [
+     "enabled"
+    ],
+    "addons_config.gcp_filestore_csi_driver_config": [
+     "enabled"
+    ],
+    "addons_config.gcs_fuse_csi_driver_config": [
+     "enabled"
+    ],
+    "addons_config.gke_backup_agent_config": [
+     "enabled"
+    ],
+    "addons_config.high_scale_checkpointing_config": [
+     "enabled"
+    ],
+    "addons_config.horizontal_pod_autoscaling": [
+     "disabled"
+    ],
+    "addons_config.http_load_balancing": [
+     "disabled"
+    ],
+    "addons_config.lustre_csi_driver_config": [
+     "disable_multi_nic",
+     "enable_legacy_lustre_port",
+     "enabled"
+    ],
+    "addons_config.network_policy_config": [
+     "disabled"
+    ],
+    "addons_config.node_readiness_config": [
+     "enabled"
+    ],
+    "addons_config.parallelstore_csi_driver_config": [
+     "enabled"
+    ],
+    "addons_config.pod_snapshot_config": [
+     "enabled"
+    ],
+    "addons_config.ray_operator_config": [
+     "enabled",
+     "ray_cluster_logging_config",
+     "ray_cluster_monitoring_config"
+    ],
+    "addons_config.ray_operator_config.ray_cluster_logging_config": [
+     "enabled"
+    ],
+    "addons_config.ray_operator_config.ray_cluster_monitoring_config": [
+     "enabled"
+    ],
+    "addons_config.slice_controller_config": [
+     "enabled"
+    ],
+    "addons_config.slurm_operator_config": [
+     "enabled"
+    ],
+    "addons_config.stateful_ha_config": [
+     "enabled"
+    ],
+    "anonymous_authentication_config": [
+     "mode"
+    ],
+    "authenticator_groups_config": [
+     "security_group"
+    ],
+    "autopilot_cluster_policy_config": [
+     "no_standard_node_pools",
+     "no_system_impersonation",
+     "no_system_mutation",
+     "no_unsafe_webhooks"
+    ],
+    "binary_authorization": [
+     "enabled",
+     "evaluation_mode"
+    ],
+    "cluster_autoscaling": [
+     "auto_provisioning_defaults",
+     "auto_provisioning_locations",
+     "autoscaling_profile",
+     "default_compute_class_enabled",
+     "enabled",
+     "resource_limits"
+    ],
+    "cluster_autoscaling.auto_provisioning_defaults": [
+     "boot_disk_kms_key",
+     "disk_size",
+     "disk_type",
+     "image_type",
+     "management",
+     "min_cpu_platform",
+     "oauth_scopes",
+     "service_account",
+     "shielded_instance_config",
+     "upgrade_settings"
+    ],
+    "cluster_autoscaling.auto_provisioning_defaults.management": [
+     "auto_repair",
+     "auto_upgrade",
+     "upgrade_options"
+    ],
+    "cluster_autoscaling.auto_provisioning_defaults.management.upgrade_options": [
+     "auto_upgrade_start_time",
+     "description"
+    ],
+    "cluster_autoscaling.auto_provisioning_defaults.shielded_instance_config": [
+     "enable_integrity_monitoring",
+     "enable_secure_boot"
+    ],
+    "cluster_autoscaling.auto_provisioning_defaults.upgrade_settings": [
+     "blue_green_settings",
+     "max_surge",
+     "max_unavailable",
+     "strategy"
+    ],
+    "cluster_autoscaling.auto_provisioning_defaults.upgrade_settings.blue_green_settings": [
+     "node_pool_soak_duration",
+     "standard_rollout_policy"
+    ],
+    "cluster_autoscaling.auto_provisioning_defaults.upgrade_settings.blue_green_settings.standard_rollout_policy": [
+     "batch_node_count",
+     "batch_percentage",
+     "batch_soak_duration"
+    ],
+    "cluster_autoscaling.resource_limits": [
+     "maximum",
+     "minimum",
+     "resource_type"
+    ],
+    "confidential_nodes": [
+     "confidential_instance_type",
+     "enabled"
+    ],
+    "control_plane_endpoints_config": [
+     "dns_endpoint_config",
+     "ip_endpoints_config"
+    ],
+    "control_plane_endpoints_config.dns_endpoint_config": [
+     "allow_external_traffic",
+     "enable_k8s_certs_via_dns",
+     "enable_k8s_tokens_via_dns",
+     "endpoint"
+    ],
+    "control_plane_endpoints_config.ip_endpoints_config": [
+     "enabled"
+    ],
+    "cost_management_config": [
+     "enabled"
+    ],
+    "database_encryption": [
+     "key_name",
+     "state"
+    ],
+    "default_snat_status": [
+     "disabled"
+    ],
+    "dns_config": [
+     "additive_vpc_scope_dns_domain",
+     "cluster_dns",
+     "cluster_dns_domain",
+     "cluster_dns_scope"
+    ],
+    "enable_k8s_beta_apis": [
+     "enabled_apis"
+    ],
+    "enterprise_config": [
+     "cluster_tier",
+     "desired_tier"
+    ],
+    "fleet": [
+     "membership",
+     "membership_id",
+     "membership_location",
+     "membership_type",
+     "pre_registered",
+     "project"
+    ],
+    "gateway_api_config": [
+     "channel"
+    ],
+    "gke_auto_upgrade_config": [
+     "patch_mode"
+    ],
+    "identity_service_config": [
+     "enabled"
+    ],
+    "ip_allocation_policy": [
+     "additional_ip_ranges_config",
+     "additional_pod_ranges_config",
+     "auto_ipam_config",
+     "cluster_ipv4_cidr_block",
+     "cluster_secondary_range_name",
+     "network_tier_config",
+     "pod_cidr_overprovision_config",
+     "services_ipv4_cidr_block",
+     "services_secondary_range_name",
+     "stack_type"
+    ],
+    "ip_allocation_policy.additional_ip_ranges_config": [
+     "pod_ipv4_range_names",
+     "status",
+     "subnetwork"
+    ],
+    "ip_allocation_policy.additional_pod_ranges_config": [
+     "pod_range_names"
+    ],
+    "ip_allocation_policy.auto_ipam_config": [
+     "enabled"
+    ],
+    "ip_allocation_policy.network_tier_config": [
+     "network_tier"
+    ],
+    "ip_allocation_policy.pod_cidr_overprovision_config": [
+     "disabled"
+    ],
+    "logging_config": [
+     "enable_components"
+    ],
+    "maintenance_policy": [
+     "daily_maintenance_window",
+     "disruption_budget",
+     "maintenance_exclusion",
+     "recurring_maintenance_window",
+     "recurring_window"
+    ],
+    "maintenance_policy.daily_maintenance_window": [
+     "duration",
+     "start_time"
+    ],
+    "maintenance_policy.disruption_budget": [
+     "last_disruption_time",
+     "last_minor_version_disruption_time",
+     "minor_version_disruption_interval",
+     "patch_version_disruption_interval"
+    ],
+    "maintenance_policy.maintenance_exclusion": [
+     "end_time",
+     "exclusion_name",
+     "exclusion_options",
+     "start_time"
+    ],
+    "maintenance_policy.maintenance_exclusion.exclusion_options": [
+     "end_time_behavior",
+     "scope"
+    ],
+    "maintenance_policy.recurring_maintenance_window": [
+     "delay_until",
+     "recurrence",
+     "window_duration",
+     "window_start_time"
+    ],
+    "maintenance_policy.recurring_maintenance_window.delay_until": [
+     "day",
+     "month",
+     "year"
+    ],
+    "maintenance_policy.recurring_maintenance_window.window_start_time": [
+     "hours",
+     "minutes",
+     "seconds"
+    ],
+    "maintenance_policy.recurring_window": [
+     "end_time",
+     "recurrence",
+     "start_time"
+    ],
+    "managed_opentelemetry_config": [
+     "scope"
+    ],
+    "master_auth": [
+     "client_certificate",
+     "client_certificate_config",
+     "client_key",
+     "cluster_ca_certificate"
+    ],
+    "master_auth.client_certificate_config": [
+     "issue_client_certificate"
+    ],
+    "master_authorized_networks_config": [
+     "cidr_blocks",
+     "gcp_public_cidrs_access_enabled",
+     "private_endpoint_enforcement_enabled"
+    ],
+    "master_authorized_networks_config.cidr_blocks": [
+     "cidr_block",
+     "display_name"
+    ],
+    "mesh_certificates": [
+     "enable_certificates"
+    ],
+    "monitoring_config": [
+     "advanced_datapath_observability_config",
+     "enable_components",
+     "managed_prometheus"
+    ],
+    "monitoring_config.advanced_datapath_observability_config": [
+     "enable_metrics",
+     "enable_relay"
+    ],
+    "monitoring_config.managed_prometheus": [
+     "auto_monitoring_config",
+     "enabled"
+    ],
+    "monitoring_config.managed_prometheus.auto_monitoring_config": [
+     "scope"
+    ],
+    "network_performance_config": [
+     "total_egress_bandwidth_tier"
+    ],
+    "network_policy": [
+     "enabled",
+     "provider"
+    ],
+    "node_config": [
+     "advanced_machine_features",
+     "boot_disk",
+     "boot_disk_kms_key",
+     "confidential_nodes",
+     "containerd_config",
+     "disk_size_gb",
+     "disk_type",
+     "effective_taints",
+     "enable_confidential_storage",
+     "ephemeral_storage_local_ssd_config",
+     "fast_socket",
+     "flex_start",
+     "gcfs_config",
+     "gpudirect_strategy",
+     "guest_accelerator",
+     "gvnic",
+     "image_type",
+     "kubelet_config",
+     "labels",
+     "linux_node_config",
+     "local_nvme_ssd_block_config",
+     "local_ssd_count",
+     "local_ssd_encryption_mode",
+     "logging_variant",
+     "machine_type",
+     "max_run_duration",
+     "metadata",
+     "min_cpu_platform",
+     "node_group",
+     "node_image_config",
+     "oauth_scopes",
+     "preemptible",
+     "reservation_affinity",
+     "resource_labels",
+     "resource_manager_tags",
+     "sandbox_config",
+     "secondary_boot_disks",
+     "service_account",
+     "shielded_instance_config",
+     "sole_tenant_config",
+     "spot",
+     "storage_pools",
+     "tags",
+     "taint",
+     "taint_config",
+     "windows_node_config",
+     "workload_metadata_config"
+    ],
+    "node_config.advanced_machine_features": [
+     "enable_nested_virtualization",
+     "performance_monitoring_unit",
+     "threads_per_core"
+    ],
+    "node_config.boot_disk": [
+     "disk_type",
+     "provisioned_iops",
+     "provisioned_throughput",
+     "size_gb"
+    ],
+    "node_config.confidential_nodes": [
+     "confidential_instance_type",
+     "enabled"
+    ],
+    "node_config.containerd_config": [
+     "private_registry_access_config",
+     "registry_hosts",
+     "writable_cgroups"
+    ],
+    "node_config.containerd_config.private_registry_access_config": [
+     "certificate_authority_domain_config",
+     "enabled"
+    ],
+    "node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config": [
+     "fqdns",
+     "gcp_secret_manager_certificate_config"
+    ],
+    "node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config.gcp_secret_manager_certificate_config": [
+     "secret_uri"
+    ],
+    "node_config.containerd_config.registry_hosts": [
+     "hosts",
+     "server"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts": [
+     "ca",
+     "capabilities",
+     "client",
+     "dial_timeout",
+     "header",
+     "host",
+     "override_path"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.ca": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.client": [
+     "cert",
+     "key"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.client.cert": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.client.key": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.header": [
+     "key",
+     "value"
+    ],
+    "node_config.containerd_config.writable_cgroups": [
+     "enabled"
+    ],
+    "node_config.effective_taints": [
+     "effect",
+     "key",
+     "value"
+    ],
+    "node_config.ephemeral_storage_local_ssd_config": [
+     "data_cache_count",
+     "local_ssd_count"
+    ],
+    "node_config.fast_socket": [
+     "enabled"
+    ],
+    "node_config.gcfs_config": [
+     "enabled"
+    ],
+    "node_config.guest_accelerator": [
+     "count",
+     "gpu_driver_installation_config",
+     "gpu_partition_size",
+     "gpu_sharing_config",
+     "type"
+    ],
+    "node_config.guest_accelerator.gpu_driver_installation_config": [
+     "gpu_driver_version"
+    ],
+    "node_config.guest_accelerator.gpu_sharing_config": [
+     "gpu_sharing_strategy",
+     "max_shared_clients_per_gpu"
+    ],
+    "node_config.gvnic": [
+     "enabled"
+    ],
+    "node_config.kubelet_config": [
+     "allowed_unsafe_sysctls",
+     "container_log_max_files",
+     "container_log_max_size",
+     "cpu_cfs_quota",
+     "cpu_cfs_quota_period",
+     "cpu_manager_policy",
+     "crash_loop_back_off",
+     "eviction_max_pod_grace_period_seconds",
+     "eviction_minimum_reclaim",
+     "eviction_soft",
+     "eviction_soft_grace_period",
+     "image_gc_high_threshold_percent",
+     "image_gc_low_threshold_percent",
+     "image_maximum_gc_age",
+     "image_minimum_gc_age",
+     "insecure_kubelet_readonly_port_enabled",
+     "max_parallel_image_pulls",
+     "memory_manager",
+     "pod_pids_limit",
+     "shutdown_grace_period_critical_pods_seconds",
+     "shutdown_grace_period_seconds",
+     "single_process_oom_kill",
+     "topology_manager"
+    ],
+    "node_config.kubelet_config.crash_loop_back_off": [
+     "max_container_restart_period"
+    ],
+    "node_config.kubelet_config.eviction_minimum_reclaim": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_config.kubelet_config.eviction_soft": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_config.kubelet_config.eviction_soft_grace_period": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_config.kubelet_config.memory_manager": [
+     "policy"
+    ],
+    "node_config.kubelet_config.topology_manager": [
+     "policy",
+     "scope"
+    ],
+    "node_config.linux_node_config": [
+     "accurate_time_config",
+     "cgroup_mode",
+     "custom_node_init",
+     "hugepages_config",
+     "node_kernel_module_loading",
+     "swap_config",
+     "sysctls",
+     "transparent_hugepage_defrag",
+     "transparent_hugepage_enabled"
+    ],
+    "node_config.linux_node_config.accurate_time_config": [
+     "enable_ptp_kvm_time_sync"
+    ],
+    "node_config.linux_node_config.custom_node_init": [
+     "init_script"
+    ],
+    "node_config.linux_node_config.custom_node_init.init_script": [
+     "gcp_secret_manager_secret_uri",
+     "gcs_generation",
+     "gcs_uri"
+    ],
+    "node_config.linux_node_config.hugepages_config": [
+     "hugepage_size_1g",
+     "hugepage_size_2m"
+    ],
+    "node_config.linux_node_config.node_kernel_module_loading": [
+     "policy"
+    ],
+    "node_config.linux_node_config.swap_config": [
+     "boot_disk_profile",
+     "dedicated_local_ssd_profile",
+     "enabled",
+     "encryption_config",
+     "ephemeral_local_ssd_profile"
+    ],
+    "node_config.linux_node_config.swap_config.boot_disk_profile": [
+     "swap_size_gib",
+     "swap_size_percent"
+    ],
+    "node_config.linux_node_config.swap_config.dedicated_local_ssd_profile": [
+     "disk_count"
+    ],
+    "node_config.linux_node_config.swap_config.encryption_config": [
+     "disabled"
+    ],
+    "node_config.linux_node_config.swap_config.ephemeral_local_ssd_profile": [
+     "swap_size_gib",
+     "swap_size_percent"
+    ],
+    "node_config.local_nvme_ssd_block_config": [
+     "local_ssd_count"
+    ],
+    "node_config.node_image_config": [
+     "image",
+     "image_project"
+    ],
+    "node_config.reservation_affinity": [
+     "consume_reservation_type",
+     "key",
+     "values"
+    ],
+    "node_config.sandbox_config": [
+     "type"
+    ],
+    "node_config.secondary_boot_disks": [
+     "disk_image",
+     "mode"
+    ],
+    "node_config.shielded_instance_config": [
+     "enable_integrity_monitoring",
+     "enable_secure_boot"
+    ],
+    "node_config.sole_tenant_config": [
+     "min_node_cpus",
+     "node_affinity"
+    ],
+    "node_config.sole_tenant_config.node_affinity": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "node_config.taint": [
+     "effect",
+     "key",
+     "value"
+    ],
+    "node_config.taint_config": [
+     "architecture_taint_behavior"
+    ],
+    "node_config.windows_node_config": [
+     "osversion"
+    ],
+    "node_config.workload_metadata_config": [
+     "mode"
+    ],
+    "node_creation_config": [
+     "node_creation_mode"
+    ],
+    "node_pool": [
+     "autoscaling",
+     "best_effort_provisioning",
+     "ignore_node_count_changes",
+     "initial_node_count",
+     "instance_group_urls",
+     "maintenance_policy",
+     "managed_instance_group_urls",
+     "management",
+     "max_pods_per_node",
+     "name",
+     "name_prefix",
+     "network_config",
+     "node_config",
+     "node_count",
+     "node_drain_config",
+     "node_locations",
+     "placement_policy",
+     "queued_provisioning",
+     "upgrade_settings",
+     "version"
+    ],
+    "node_pool.autoscaling": [
+     "location_policy",
+     "max_node_count",
+     "min_node_count",
+     "total_max_node_count",
+     "total_min_node_count"
+    ],
+    "node_pool.best_effort_provisioning": [
+     "enabled",
+     "min_provision_nodes"
+    ],
+    "node_pool.maintenance_policy": [
+     "exclusion_until_end_of_support"
+    ],
+    "node_pool.maintenance_policy.exclusion_until_end_of_support": [
+     "enabled",
+     "end_time",
+     "start_time"
+    ],
+    "node_pool.management": [
+     "auto_repair",
+     "auto_upgrade"
+    ],
+    "node_pool.network_config": [
+     "accelerator_network_profile",
+     "additional_node_network_configs",
+     "additional_pod_network_configs",
+     "create_pod_range",
+     "enable_private_nodes",
+     "network_performance_config",
+     "pod_cidr_overprovision_config",
+     "pod_ipv4_cidr_block",
+     "pod_range",
+     "subnetwork"
+    ],
+    "node_pool.network_config.additional_node_network_configs": [
+     "network",
+     "subnetwork"
+    ],
+    "node_pool.network_config.additional_pod_network_configs": [
+     "max_pods_per_node",
+     "secondary_pod_range",
+     "subnetwork"
+    ],
+    "node_pool.network_config.network_performance_config": [
+     "total_egress_bandwidth_tier"
+    ],
+    "node_pool.network_config.pod_cidr_overprovision_config": [
+     "disabled"
+    ],
+    "node_pool.node_config": [
+     "advanced_machine_features",
+     "boot_disk",
+     "boot_disk_kms_key",
+     "confidential_nodes",
+     "containerd_config",
+     "disk_size_gb",
+     "disk_type",
+     "effective_taints",
+     "enable_confidential_storage",
+     "ephemeral_storage_local_ssd_config",
+     "fast_socket",
+     "flex_start",
+     "gcfs_config",
+     "gpudirect_strategy",
+     "guest_accelerator",
+     "gvnic",
+     "image_type",
+     "kubelet_config",
+     "labels",
+     "linux_node_config",
+     "local_nvme_ssd_block_config",
+     "local_ssd_count",
+     "local_ssd_encryption_mode",
+     "logging_variant",
+     "machine_type",
+     "max_run_duration",
+     "metadata",
+     "min_cpu_platform",
+     "node_group",
+     "node_image_config",
+     "oauth_scopes",
+     "preemptible",
+     "reservation_affinity",
+     "resource_labels",
+     "resource_manager_tags",
+     "sandbox_config",
+     "secondary_boot_disks",
+     "service_account",
+     "shielded_instance_config",
+     "sole_tenant_config",
+     "spot",
+     "storage_pools",
+     "tags",
+     "taint",
+     "taint_config",
+     "windows_node_config",
+     "workload_metadata_config"
+    ],
+    "node_pool.node_config.advanced_machine_features": [
+     "enable_nested_virtualization",
+     "performance_monitoring_unit",
+     "threads_per_core"
+    ],
+    "node_pool.node_config.boot_disk": [
+     "disk_type",
+     "provisioned_iops",
+     "provisioned_throughput",
+     "size_gb"
+    ],
+    "node_pool.node_config.confidential_nodes": [
+     "confidential_instance_type",
+     "enabled"
+    ],
+    "node_pool.node_config.containerd_config": [
+     "private_registry_access_config",
+     "registry_hosts",
+     "writable_cgroups"
+    ],
+    "node_pool.node_config.containerd_config.private_registry_access_config": [
+     "certificate_authority_domain_config",
+     "enabled"
+    ],
+    "node_pool.node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config": [
+     "fqdns",
+     "gcp_secret_manager_certificate_config"
+    ],
+    "node_pool.node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config.gcp_secret_manager_certificate_config": [
+     "secret_uri"
+    ],
+    "node_pool.node_config.containerd_config.registry_hosts": [
+     "hosts",
+     "server"
+    ],
+    "node_pool.node_config.containerd_config.registry_hosts.hosts": [
+     "ca",
+     "capabilities",
+     "client",
+     "dial_timeout",
+     "header",
+     "host",
+     "override_path"
+    ],
+    "node_pool.node_config.containerd_config.registry_hosts.hosts.ca": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_pool.node_config.containerd_config.registry_hosts.hosts.client": [
+     "cert",
+     "key"
+    ],
+    "node_pool.node_config.containerd_config.registry_hosts.hosts.client.cert": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_pool.node_config.containerd_config.registry_hosts.hosts.client.key": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_pool.node_config.containerd_config.registry_hosts.hosts.header": [
+     "key",
+     "value"
+    ],
+    "node_pool.node_config.containerd_config.writable_cgroups": [
+     "enabled"
+    ],
+    "node_pool.node_config.effective_taints": [
+     "effect",
+     "key",
+     "value"
+    ],
+    "node_pool.node_config.ephemeral_storage_local_ssd_config": [
+     "data_cache_count",
+     "local_ssd_count"
+    ],
+    "node_pool.node_config.fast_socket": [
+     "enabled"
+    ],
+    "node_pool.node_config.gcfs_config": [
+     "enabled"
+    ],
+    "node_pool.node_config.guest_accelerator": [
+     "count",
+     "gpu_driver_installation_config",
+     "gpu_partition_size",
+     "gpu_sharing_config",
+     "type"
+    ],
+    "node_pool.node_config.guest_accelerator.gpu_driver_installation_config": [
+     "gpu_driver_version"
+    ],
+    "node_pool.node_config.guest_accelerator.gpu_sharing_config": [
+     "gpu_sharing_strategy",
+     "max_shared_clients_per_gpu"
+    ],
+    "node_pool.node_config.gvnic": [
+     "enabled"
+    ],
+    "node_pool.node_config.kubelet_config": [
+     "allowed_unsafe_sysctls",
+     "container_log_max_files",
+     "container_log_max_size",
+     "cpu_cfs_quota",
+     "cpu_cfs_quota_period",
+     "cpu_manager_policy",
+     "crash_loop_back_off",
+     "eviction_max_pod_grace_period_seconds",
+     "eviction_minimum_reclaim",
+     "eviction_soft",
+     "eviction_soft_grace_period",
+     "image_gc_high_threshold_percent",
+     "image_gc_low_threshold_percent",
+     "image_maximum_gc_age",
+     "image_minimum_gc_age",
+     "insecure_kubelet_readonly_port_enabled",
+     "max_parallel_image_pulls",
+     "memory_manager",
+     "pod_pids_limit",
+     "shutdown_grace_period_critical_pods_seconds",
+     "shutdown_grace_period_seconds",
+     "single_process_oom_kill",
+     "topology_manager"
+    ],
+    "node_pool.node_config.kubelet_config.crash_loop_back_off": [
+     "max_container_restart_period"
+    ],
+    "node_pool.node_config.kubelet_config.eviction_minimum_reclaim": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_pool.node_config.kubelet_config.eviction_soft": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_pool.node_config.kubelet_config.eviction_soft_grace_period": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_pool.node_config.kubelet_config.memory_manager": [
+     "policy"
+    ],
+    "node_pool.node_config.kubelet_config.topology_manager": [
+     "policy",
+     "scope"
+    ],
+    "node_pool.node_config.linux_node_config": [
+     "accurate_time_config",
+     "cgroup_mode",
+     "custom_node_init",
+     "hugepages_config",
+     "node_kernel_module_loading",
+     "swap_config",
+     "sysctls",
+     "transparent_hugepage_defrag",
+     "transparent_hugepage_enabled"
+    ],
+    "node_pool.node_config.linux_node_config.accurate_time_config": [
+     "enable_ptp_kvm_time_sync"
+    ],
+    "node_pool.node_config.linux_node_config.custom_node_init": [
+     "init_script"
+    ],
+    "node_pool.node_config.linux_node_config.custom_node_init.init_script": [
+     "gcp_secret_manager_secret_uri",
+     "gcs_generation",
+     "gcs_uri"
+    ],
+    "node_pool.node_config.linux_node_config.hugepages_config": [
+     "hugepage_size_1g",
+     "hugepage_size_2m"
+    ],
+    "node_pool.node_config.linux_node_config.node_kernel_module_loading": [
+     "policy"
+    ],
+    "node_pool.node_config.linux_node_config.swap_config": [
+     "boot_disk_profile",
+     "dedicated_local_ssd_profile",
+     "enabled",
+     "encryption_config",
+     "ephemeral_local_ssd_profile"
+    ],
+    "node_pool.node_config.linux_node_config.swap_config.boot_disk_profile": [
+     "swap_size_gib",
+     "swap_size_percent"
+    ],
+    "node_pool.node_config.linux_node_config.swap_config.dedicated_local_ssd_profile": [
+     "disk_count"
+    ],
+    "node_pool.node_config.linux_node_config.swap_config.encryption_config": [
+     "disabled"
+    ],
+    "node_pool.node_config.linux_node_config.swap_config.ephemeral_local_ssd_profile": [
+     "swap_size_gib",
+     "swap_size_percent"
+    ],
+    "node_pool.node_config.local_nvme_ssd_block_config": [
+     "local_ssd_count"
+    ],
+    "node_pool.node_config.node_image_config": [
+     "image",
+     "image_project"
+    ],
+    "node_pool.node_config.reservation_affinity": [
+     "consume_reservation_type",
+     "key",
+     "values"
+    ],
+    "node_pool.node_config.sandbox_config": [
+     "type"
+    ],
+    "node_pool.node_config.secondary_boot_disks": [
+     "disk_image",
+     "mode"
+    ],
+    "node_pool.node_config.shielded_instance_config": [
+     "enable_integrity_monitoring",
+     "enable_secure_boot"
+    ],
+    "node_pool.node_config.sole_tenant_config": [
+     "min_node_cpus",
+     "node_affinity"
+    ],
+    "node_pool.node_config.sole_tenant_config.node_affinity": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "node_pool.node_config.taint": [
+     "effect",
+     "key",
+     "value"
+    ],
+    "node_pool.node_config.taint_config": [
+     "architecture_taint_behavior"
+    ],
+    "node_pool.node_config.windows_node_config": [
+     "osversion"
+    ],
+    "node_pool.node_config.workload_metadata_config": [
+     "mode"
+    ],
+    "node_pool.node_drain_config": [
+     "grace_termination_duration",
+     "pdb_timeout_duration",
+     "respect_pdb_during_node_pool_deletion"
+    ],
+    "node_pool.placement_policy": [
+     "policy_name",
+     "tpu_topology",
+     "type"
+    ],
+    "node_pool.queued_provisioning": [
+     "enabled"
+    ],
+    "node_pool.upgrade_settings": [
+     "blue_green_settings",
+     "max_surge",
+     "max_unavailable",
+     "strategy"
+    ],
+    "node_pool.upgrade_settings.blue_green_settings": [
+     "node_pool_soak_duration",
+     "standard_rollout_policy"
+    ],
+    "node_pool.upgrade_settings.blue_green_settings.standard_rollout_policy": [
+     "batch_node_count",
+     "batch_percentage",
+     "batch_soak_duration"
+    ],
+    "node_pool_auto_config": [
+     "linux_node_config",
+     "network_tags",
+     "node_kubelet_config",
+     "resource_manager_tags"
+    ],
+    "node_pool_auto_config.linux_node_config": [
+     "cgroup_mode",
+     "node_kernel_module_loading"
+    ],
+    "node_pool_auto_config.linux_node_config.node_kernel_module_loading": [
+     "policy"
+    ],
+    "node_pool_auto_config.network_tags": [
+     "tags"
+    ],
+    "node_pool_auto_config.node_kubelet_config": [
+     "insecure_kubelet_readonly_port_enabled"
+    ],
+    "node_pool_defaults": [
+     "node_config_defaults"
+    ],
+    "node_pool_defaults.node_config_defaults": [
+     "containerd_config",
+     "gcfs_config",
+     "insecure_kubelet_readonly_port_enabled",
+     "logging_variant"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config": [
+     "private_registry_access_config",
+     "registry_hosts",
+     "writable_cgroups"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.private_registry_access_config": [
+     "certificate_authority_domain_config",
+     "enabled"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.private_registry_access_config.certificate_authority_domain_config": [
+     "fqdns",
+     "gcp_secret_manager_certificate_config"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.private_registry_access_config.certificate_authority_domain_config.gcp_secret_manager_certificate_config": [
+     "secret_uri"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts": [
+     "hosts",
+     "server"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts": [
+     "ca",
+     "capabilities",
+     "client",
+     "dial_timeout",
+     "header",
+     "host",
+     "override_path"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts.ca": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts.client": [
+     "cert",
+     "key"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts.client.cert": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts.client.key": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.registry_hosts.hosts.header": [
+     "key",
+     "value"
+    ],
+    "node_pool_defaults.node_config_defaults.containerd_config.writable_cgroups": [
+     "enabled"
+    ],
+    "node_pool_defaults.node_config_defaults.gcfs_config": [
+     "enabled"
+    ],
+    "notification_config": [
+     "pubsub"
+    ],
+    "notification_config.pubsub": [
+     "enabled",
+     "filter",
+     "topic"
+    ],
+    "notification_config.pubsub.filter": [
+     "event_type"
+    ],
+    "pod_autoscaling": [
+     "hpa_profile"
+    ],
+    "private_cluster_config": [
+     "enable_private_endpoint",
+     "enable_private_nodes",
+     "master_global_access_config",
+     "master_ipv4_cidr_block",
+     "peering_name",
+     "private_endpoint",
+     "private_endpoint_subnetwork",
+     "public_endpoint"
+    ],
+    "private_cluster_config.master_global_access_config": [
+     "enabled"
+    ],
+    "rbac_binding_config": [
+     "enable_insecure_binding_system_authenticated",
+     "enable_insecure_binding_system_unauthenticated"
+    ],
+    "release_channel": [
+     "channel"
+    ],
+    "resource_usage_export_config": [
+     "bigquery_destination",
+     "enable_network_egress_metering",
+     "enable_resource_consumption_metering"
+    ],
+    "resource_usage_export_config.bigquery_destination": [
+     "dataset_id"
+    ],
+    "rollback_safe_upgrade": [
+     "control_plane_soak_duration"
+    ],
+    "schedule_upgrade_config": [
+     "enabled"
+    ],
+    "secret_manager_config": [
+     "enabled",
+     "rotation_config"
+    ],
+    "secret_manager_config.rotation_config": [
+     "enabled",
+     "rotation_interval"
+    ],
+    "secret_sync_config": [
+     "enabled",
+     "rotation_config"
+    ],
+    "secret_sync_config.rotation_config": [
+     "enabled",
+     "rotation_interval"
+    ],
+    "security_posture_config": [
+     "mode",
+     "vulnerability_mode"
+    ],
+    "service_external_ips_config": [
+     "enabled"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ],
+    "user_managed_keys_config": [
+     "aggregation_ca",
+     "cluster_ca",
+     "control_plane_disk_encryption_key",
+     "control_plane_disk_encryption_key_versions",
+     "etcd_api_ca",
+     "etcd_peer_ca",
+     "gkeops_etcd_backup_encryption_key",
+     "service_account_signing_keys",
+     "service_account_verification_keys"
+    ],
+    "vertical_pod_autoscaling": [
+     "enabled"
+    ],
+    "workload_identity_config": [
+     "workload_pool"
+    ]
+   },
+   "numbers": [
+    "default_max_pods_per_node",
+    "initial_node_count"
+   ],
+   "read_only": [
+    "effective_labels",
+    "emulated_version",
+    "endpoint",
+    "label_fingerprint",
+    "master_version",
+    "operation",
+    "self_link",
+    "services_ipv4_cidr",
+    "terraform_labels",
+    "tpu_ipv4_cidr_block"
+   ],
+   "required": [
+    "name"
+   ],
+   "top_level": [
+    "addons_config",
+    "allow_net_admin",
+    "anonymous_authentication_config",
+    "authenticator_groups_config",
+    "autopilot_cluster_policy_config",
+    "autopilot_privileged_admission",
+    "binary_authorization",
+    "cluster_autoscaling",
+    "cluster_ipv4_cidr",
+    "confidential_nodes",
+    "connection",
+    "control_plane_endpoints_config",
+    "cost_management_config",
+    "count",
+    "database_encryption",
+    "datapath_provider",
+    "dataplane_optimization_mode",
+    "default_max_pods_per_node",
+    "default_snat_status",
+    "deletion_policy",
+    "deletion_protection",
+    "depends_on",
+    "description",
+    "desired_emulated_version",
+    "disable_l4_lb_firewall_reconciliation",
+    "dns_config",
+    "dynamic",
+    "effective_labels",
+    "emulated_version",
+    "enable_autopilot",
+    "enable_cilium_clusterwide_network_policy",
+    "enable_fqdn_network_policy",
+    "enable_intranode_visibility",
+    "enable_k8s_beta_apis",
+    "enable_kubernetes_alpha",
+    "enable_l4_ilb_subsetting",
+    "enable_legacy_abac",
+    "enable_multi_networking",
+    "enable_shielded_nodes",
+    "enable_tpu",
+    "endpoint",
+    "enterprise_config",
+    "fleet",
+    "for_each",
+    "gateway_api_config",
+    "gke_auto_upgrade_config",
+    "id",
+    "identity_service_config",
+    "ignore_node_count_changes",
+    "in_transit_encryption_config",
+    "initial_node_count",
+    "ip_allocation_policy",
+    "label_fingerprint",
+    "lifecycle",
+    "location",
+    "logging_config",
+    "logging_service",
+    "maintenance_policy",
+    "managed_opentelemetry_config",
+    "master_auth",
+    "master_authorized_networks_config",
+    "master_version",
+    "mesh_certificates",
+    "min_master_version",
+    "monitoring_config",
+    "monitoring_service",
+    "name",
+    "network",
+    "network_performance_config",
+    "network_policy",
+    "networking_mode",
+    "node_config",
+    "node_creation_config",
+    "node_locations",
+    "node_pool",
+    "node_pool_auto_config",
+    "node_pool_defaults",
+    "node_version",
+    "notification_config",
+    "operation",
+    "pod_autoscaling",
+    "private_cluster_config",
+    "private_ipv6_google_access",
+    "project",
+    "provider",
+    "provisioner",
+    "rbac_binding_config",
+    "release_channel",
+    "remove_default_node_pool",
+    "resource_labels",
+    "resource_usage_export_config",
+    "rollback_safe_upgrade",
+    "schedule_upgrade_config",
+    "secret_manager_config",
+    "secret_sync_config",
+    "security_posture_config",
+    "self_link",
+    "service_external_ips_config",
+    "services_ipv4_cidr",
+    "skip_node_pool_refresh",
+    "subnetwork",
+    "terraform_labels",
+    "timeouts",
+    "tpu_ipv4_cidr_block",
+    "user_managed_keys_config",
+    "vertical_pod_autoscaling",
+    "workload_identity_config"
+   ]
+  },
+  "google_container_node_pool": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "block": [
+       "maintenance_policy",
+       "node_drain_config"
+      ],
+      "bool": [
+       "ignore_node_count_changes"
+      ],
+      "list(string)": [
+       "instance_group_urls",
+       "managed_instance_group_urls"
+      ],
+      "number": [
+       "initial_node_count",
+       "max_pods_per_node",
+       "node_count"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "set(string)": [
+       "node_locations"
+      ],
+      "single_block": [
+       "autoscaling",
+       "best_effort_provisioning",
+       "management",
+       "network_config",
+       "node_config",
+       "placement_policy",
+       "queued_provisioning",
+       "upgrade_settings"
+      ],
+      "string": [
+       "cluster",
+       "deletion_policy",
+       "id",
+       "location",
+       "name",
+       "name_prefix",
+       "operation",
+       "project",
+       "version"
+      ]
+     },
+     "lengths": {
+      "name_prefix": [
+       null,
+       31
+      ]
+     },
+     "ranges": {
+      "node_count": [
+       0,
+       null
+      ]
+     },
+     "required": [
+      "cluster"
+     ],
+     "whole": [
+      "initial_node_count",
+      "max_pods_per_node",
+      "node_count"
+     ]
+    },
+    "autoscaling": {
+     "kinds": {
+      "number": [
+       "max_node_count",
+       "min_node_count",
+       "total_max_node_count",
+       "total_min_node_count"
+      ],
+      "string": [
+       "location_policy"
+      ]
+     },
+     "ranges": {
+      "max_node_count": [
+       0,
+       null
+      ],
+      "min_node_count": [
+       0,
+       null
+      ],
+      "total_max_node_count": [
+       0,
+       null
+      ],
+      "total_min_node_count": [
+       0,
+       null
+      ]
+     },
+     "values": {
+      "location_policy": [
+       "BALANCED",
+       "ANY"
+      ]
+     },
+     "whole": [
+      "max_node_count",
+      "min_node_count",
+      "total_max_node_count",
+      "total_min_node_count"
+     ]
+    },
+    "best_effort_provisioning": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "number": [
+       "min_provision_nodes"
+      ]
+     },
+     "ranges": {
+      "min_provision_nodes": [
+       0,
+       null
+      ]
+     },
+     "required": [
+      "enabled"
+     ],
+     "whole": [
+      "min_provision_nodes"
+     ]
+    },
+    "maintenance_policy": {
+     "kinds": {
+      "block": [
+       "exclusion_until_end_of_support"
+      ]
+     }
+    },
+    "maintenance_policy.exclusion_until_end_of_support": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "string": [
+       "end_time",
+       "start_time"
+      ]
+     }
+    },
+    "management": {
+     "kinds": {
+      "bool": [
+       "auto_repair",
+       "auto_upgrade"
+      ]
+     }
+    },
+    "network_config": {
+     "kinds": {
+      "block": [
+       "additional_node_network_configs",
+       "additional_pod_network_configs"
+      ],
+      "bool": [
+       "create_pod_range",
+       "enable_private_nodes"
+      ],
+      "single_block": [
+       "network_performance_config",
+       "pod_cidr_overprovision_config"
+      ],
+      "string": [
+       "accelerator_network_profile",
+       "pod_ipv4_cidr_block",
+       "pod_range",
+       "subnetwork"
+      ]
+     }
+    },
+    "network_config.additional_node_network_configs": {
+     "kinds": {
+      "string": [
+       "network",
+       "subnetwork"
+      ]
+     }
+    },
+    "network_config.additional_pod_network_configs": {
+     "kinds": {
+      "number": [
+       "max_pods_per_node"
+      ],
+      "string": [
+       "secondary_pod_range",
+       "subnetwork"
+      ]
+     },
+     "whole": [
+      "max_pods_per_node"
+     ]
+    },
+    "network_config.network_performance_config": {
+     "kinds": {
+      "string": [
+       "total_egress_bandwidth_tier"
+      ]
+     },
+     "required": [
+      "total_egress_bandwidth_tier"
+     ]
+    },
+    "network_config.pod_cidr_overprovision_config": {
+     "kinds": {
+      "bool": [
+       "disabled"
+      ]
+     },
+     "required": [
+      "disabled"
+     ]
+    },
+    "node_config": {
+     "kinds": {
+      "block": [
+       "guest_accelerator",
+       "node_image_config",
+       "secondary_boot_disks",
+       "taint"
+      ],
+      "bool": [
+       "enable_confidential_storage",
+       "flex_start",
+       "preemptible",
+       "spot"
+      ],
+      "list(object)": [
+       "effective_taints"
+      ],
+      "list(string)": [
+       "storage_pools",
+       "tags"
+      ],
+      "map(string)": [
+       "labels",
+       "metadata",
+       "resource_labels",
+       "resource_manager_tags"
+      ],
+      "number": [
+       "disk_size_gb",
+       "local_ssd_count"
+      ],
+      "set(string)": [
+       "oauth_scopes"
+      ],
+      "single_block": [
+       "advanced_machine_features",
+       "boot_disk",
+       "confidential_nodes",
+       "containerd_config",
+       "ephemeral_storage_local_ssd_config",
+       "fast_socket",
+       "gcfs_config",
+       "gvnic",
+       "kubelet_config",
+       "linux_node_config",
+       "local_nvme_ssd_block_config",
+       "reservation_affinity",
+       "sandbox_config",
+       "shielded_instance_config",
+       "sole_tenant_config",
+       "taint_config",
+       "windows_node_config",
+       "workload_metadata_config"
+      ],
+      "string": [
+       "boot_disk_kms_key",
+       "disk_type",
+       "gpudirect_strategy",
+       "image_type",
+       "local_ssd_encryption_mode",
+       "logging_variant",
+       "machine_type",
+       "max_run_duration",
+       "min_cpu_platform",
+       "node_group",
+       "service_account"
+      ]
+     },
+     "ranges": {
+      "disk_size_gb": [
+       10,
+       null
+      ],
+      "local_ssd_count": [
+       0,
+       null
+      ]
+     },
+     "values": {
+      "local_ssd_encryption_mode": [
+       "STANDARD_ENCRYPTION",
+       "EPHEMERAL_KEY_ENCRYPTION"
+      ],
+      "logging_variant": [
+       "DEFAULT",
+       "MAX_THROUGHPUT"
+      ]
+     },
+     "whole": [
+      "disk_size_gb",
+      "local_ssd_count"
+     ]
+    },
+    "node_config.advanced_machine_features": {
+     "kinds": {
+      "bool": [
+       "enable_nested_virtualization"
+      ],
+      "number": [
+       "threads_per_core"
+      ],
+      "string": [
+       "performance_monitoring_unit"
+      ]
+     },
+     "required": [
+      "threads_per_core"
+     ],
+     "values": {
+      "performance_monitoring_unit": [
+       "ARCHITECTURAL",
+       "STANDARD",
+       "ENHANCED"
+      ]
+     },
+     "whole": [
+      "threads_per_core"
+     ]
+    },
+    "node_config.boot_disk": {
+     "kinds": {
+      "number": [
+       "provisioned_iops",
+       "provisioned_throughput",
+       "size_gb"
+      ],
+      "string": [
+       "disk_type"
+      ]
+     },
+     "ranges": {
+      "size_gb": [
+       10,
+       null
+      ]
+     },
+     "whole": [
+      "provisioned_iops",
+      "provisioned_throughput",
+      "size_gb"
+     ]
+    },
+    "node_config.confidential_nodes": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "string": [
+       "confidential_instance_type"
+      ]
+     },
+     "required": [
+      "enabled"
+     ],
+     "values": {
+      "confidential_instance_type": [
+       "SEV",
+       "SEV_SNP",
+       "TDX"
+      ]
+     }
+    },
+    "node_config.containerd_config": {
+     "kinds": {
+      "block": [
+       "registry_hosts"
+      ],
+      "single_block": [
+       "private_registry_access_config",
+       "writable_cgroups"
+      ]
+     }
+    },
+    "node_config.containerd_config.private_registry_access_config": {
+     "kinds": {
+      "block": [
+       "certificate_authority_domain_config"
+      ],
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config": {
+     "kinds": {
+      "list(string)": [
+       "fqdns"
+      ],
+      "single_block": [
+       "gcp_secret_manager_certificate_config"
+      ]
+     },
+     "required": [
+      "fqdns",
+      "gcp_secret_manager_certificate_config"
+     ]
+    },
+    "node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config.gcp_secret_manager_certificate_config": {
+     "kinds": {
+      "string": [
+       "secret_uri"
+      ]
+     },
+     "required": [
+      "secret_uri"
+     ]
+    },
+    "node_config.containerd_config.registry_hosts": {
+     "kinds": {
+      "block": [
+       "hosts"
+      ],
+      "string": [
+       "server"
+      ]
+     },
+     "required": [
+      "server"
+     ]
+    },
+    "node_config.containerd_config.registry_hosts.hosts": {
+     "kinds": {
+      "block": [
+       "ca",
+       "client",
+       "header"
+      ],
+      "bool": [
+       "override_path"
+      ],
+      "list(string)": [
+       "capabilities"
+      ],
+      "string": [
+       "dial_timeout",
+       "host"
+      ]
+     },
+     "required": [
+      "host"
+     ]
+    },
+    "node_config.containerd_config.registry_hosts.hosts.ca": {
+     "kinds": {
+      "string": [
+       "gcp_secret_manager_secret_uri"
+      ]
+     }
+    },
+    "node_config.containerd_config.registry_hosts.hosts.client": {
+     "kinds": {
+      "single_block": [
+       "cert",
+       "key"
+      ]
+     },
+     "required": [
+      "cert"
+     ]
+    },
+    "node_config.containerd_config.registry_hosts.hosts.client.cert": {
+     "kinds": {
+      "string": [
+       "gcp_secret_manager_secret_uri"
+      ]
+     }
+    },
+    "node_config.containerd_config.registry_hosts.hosts.client.key": {
+     "kinds": {
+      "string": [
+       "gcp_secret_manager_secret_uri"
+      ]
+     }
+    },
+    "node_config.containerd_config.registry_hosts.hosts.header": {
+     "kinds": {
+      "list(string)": [
+       "value"
+      ],
+      "string": [
+       "key"
+      ]
+     },
+     "required": [
+      "key",
+      "value"
+     ]
+    },
+    "node_config.containerd_config.writable_cgroups": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_config.effective_taints": {
+     "kinds": {
+      "string": [
+       "effect",
+       "key",
+       "value"
+      ]
+     },
+     "object_type": true
+    },
+    "node_config.ephemeral_storage_local_ssd_config": {
+     "kinds": {
+      "number": [
+       "data_cache_count",
+       "local_ssd_count"
+      ]
+     },
+     "ranges": {
+      "data_cache_count": [
+       0,
+       null
+      ],
+      "local_ssd_count": [
+       0,
+       null
+      ]
+     },
+     "required": [
+      "local_ssd_count"
+     ],
+     "whole": [
+      "data_cache_count",
+      "local_ssd_count"
+     ]
+    },
+    "node_config.fast_socket": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_config.gcfs_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_config.guest_accelerator": {
+     "kinds": {
+      "number": [
+       "count"
+      ],
+      "single_block": [
+       "gpu_driver_installation_config",
+       "gpu_sharing_config"
+      ],
+      "string": [
+       "gpu_partition_size",
+       "type"
+      ]
+     },
+     "required": [
+      "count",
+      "type"
+     ]
+    },
+    "node_config.guest_accelerator.gpu_driver_installation_config": {
+     "kinds": {
+      "string": [
+       "gpu_driver_version"
+      ]
+     },
+     "required": [
+      "gpu_driver_version"
+     ],
+     "values": {
+      "gpu_driver_version": [
+       "GPU_DRIVER_VERSION_UNSPECIFIED",
+       "INSTALLATION_DISABLED",
+       "DEFAULT",
+       "LATEST"
+      ]
+     }
+    },
+    "node_config.guest_accelerator.gpu_sharing_config": {
+     "kinds": {
+      "number": [
+       "max_shared_clients_per_gpu"
+      ],
+      "string": [
+       "gpu_sharing_strategy"
+      ]
+     },
+     "required": [
+      "gpu_sharing_strategy",
+      "max_shared_clients_per_gpu"
+     ],
+     "whole": [
+      "max_shared_clients_per_gpu"
+     ]
+    },
+    "node_config.gvnic": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "node_config.kubelet_config": {
+     "kinds": {
+      "bool": [
+       "cpu_cfs_quota",
+       "single_process_oom_kill"
+      ],
+      "list(string)": [
+       "allowed_unsafe_sysctls"
+      ],
+      "number": [
+       "container_log_max_files",
+       "eviction_max_pod_grace_period_seconds",
+       "image_gc_high_threshold_percent",
+       "image_gc_low_threshold_percent",
+       "max_parallel_image_pulls",
+       "pod_pids_limit",
+       "shutdown_grace_period_critical_pods_seconds",
+       "shutdown_grace_period_seconds"
+      ],
+      "single_block": [
+       "crash_loop_back_off",
+       "eviction_minimum_reclaim",
+       "eviction_soft",
+       "eviction_soft_grace_period",
+       "memory_manager",
+       "topology_manager"
+      ],
+      "string": [
+       "container_log_max_size",
+       "cpu_cfs_quota_period",
+       "cpu_manager_policy",
+       "image_maximum_gc_age",
+       "image_minimum_gc_age",
+       "insecure_kubelet_readonly_port_enabled"
+      ]
+     },
+     "values": {
+      "cpu_manager_policy": [
+       "static",
+       "none",
+       ""
+      ],
+      "insecure_kubelet_readonly_port_enabled": [
+       "FALSE",
+       "TRUE"
+      ]
+     },
+     "whole": [
+      "container_log_max_files",
+      "eviction_max_pod_grace_period_seconds",
+      "image_gc_high_threshold_percent",
+      "image_gc_low_threshold_percent",
+      "max_parallel_image_pulls",
+      "pod_pids_limit",
+      "shutdown_grace_period_critical_pods_seconds",
+      "shutdown_grace_period_seconds"
+     ]
+    },
+    "node_config.kubelet_config.crash_loop_back_off": {
+     "kinds": {
+      "string": [
+       "max_container_restart_period"
+      ]
+     }
+    },
+    "node_config.kubelet_config.eviction_minimum_reclaim": {
+     "kinds": {
+      "string": [
+       "imagefs_available",
+       "imagefs_inodes_free",
+       "memory_available",
+       "nodefs_available",
+       "nodefs_inodes_free",
+       "pid_available"
+      ]
+     }
+    },
+    "node_config.kubelet_config.eviction_soft": {
+     "kinds": {
+      "string": [
+       "imagefs_available",
+       "imagefs_inodes_free",
+       "memory_available",
+       "nodefs_available",
+       "nodefs_inodes_free",
+       "pid_available"
+      ]
+     }
+    },
+    "node_config.kubelet_config.eviction_soft_grace_period": {
+     "kinds": {
+      "string": [
+       "imagefs_available",
+       "imagefs_inodes_free",
+       "memory_available",
+       "nodefs_available",
+       "nodefs_inodes_free",
+       "pid_available"
+      ]
+     }
+    },
+    "node_config.kubelet_config.memory_manager": {
+     "kinds": {
+      "string": [
+       "policy"
+      ]
+     },
+     "values": {
+      "policy": [
+       "None",
+       "Static",
+       ""
+      ]
+     }
+    },
+    "node_config.kubelet_config.topology_manager": {
+     "kinds": {
+      "string": [
+       "policy",
+       "scope"
+      ]
+     },
+     "values": {
+      "policy": [
+       "none",
+       "restricted",
+       "single-numa-node",
+       "best-effort",
+       ""
+      ],
+      "scope": [
+       "container",
+       "pod",
+       ""
+      ]
+     }
+    },
+    "node_config.linux_node_config": {
+     "kinds": {
+      "map(string)": [
+       "sysctls"
+      ],
+      "single_block": [
+       "accurate_time_config",
+       "custom_node_init",
+       "hugepages_config",
+       "node_kernel_module_loading",
+       "swap_config"
+      ],
+      "string": [
+       "cgroup_mode",
+       "transparent_hugepage_defrag",
+       "transparent_hugepage_enabled"
+      ]
+     },
+     "values": {
+      "cgroup_mode": [
+       "CGROUP_MODE_UNSPECIFIED",
+       "CGROUP_MODE_V1",
+       "CGROUP_MODE_V2"
+      ],
+      "transparent_hugepage_defrag": [
+       "TRANSPARENT_HUGEPAGE_DEFRAG_ALWAYS",
+       "TRANSPARENT_HUGEPAGE_DEFRAG_DEFER",
+       "TRANSPARENT_HUGEPAGE_DEFRAG_DEFER_WITH_MADVISE",
+       "TRANSPARENT_HUGEPAGE_DEFRAG_MADVISE",
+       "TRANSPARENT_HUGEPAGE_DEFRAG_NEVER",
+       "TRANSPARENT_HUGEPAGE_DEFRAG_UNSPECIFIED"
+      ],
+      "transparent_hugepage_enabled": [
+       "TRANSPARENT_HUGEPAGE_ENABLED_ALWAYS",
+       "TRANSPARENT_HUGEPAGE_ENABLED_MADVISE",
+       "TRANSPARENT_HUGEPAGE_ENABLED_NEVER",
+       "TRANSPARENT_HUGEPAGE_ENABLED_UNSPECIFIED"
+      ]
+     }
+    },
+    "node_config.linux_node_config.accurate_time_config": {
+     "kinds": {
+      "bool": [
+       "enable_ptp_kvm_time_sync"
+      ]
+     }
+    },
+    "node_config.linux_node_config.custom_node_init": {
+     "kinds": {
+      "single_block": [
+       "init_script"
+      ]
+     }
+    },
+    "node_config.linux_node_config.custom_node_init.init_script": {
+     "kinds": {
+      "number": [
+       "gcs_generation"
+      ],
+      "string": [
+       "gcp_secret_manager_secret_uri",
+       "gcs_uri"
+      ]
+     },
+     "whole": [
+      "gcs_generation"
+     ]
+    },
+    "node_config.linux_node_config.hugepages_config": {
+     "kinds": {
+      "number": [
+       "hugepage_size_1g",
+       "hugepage_size_2m"
+      ]
+     },
+     "whole": [
+      "hugepage_size_1g",
+      "hugepage_size_2m"
+     ]
+    },
+    "node_config.linux_node_config.node_kernel_module_loading": {
+     "kinds": {
+      "string": [
+       "policy"
+      ]
+     },
+     "values": {
+      "policy": [
+       "POLICY_UNSPECIFIED",
+       "ENFORCE_SIGNED_MODULES",
+       "DO_NOT_ENFORCE_SIGNED_MODULES"
+      ]
+     }
+    },
+    "node_config.linux_node_config.swap_config": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "single_block": [
+       "boot_disk_profile",
+       "dedicated_local_ssd_profile",
+       "encryption_config",
+       "ephemeral_local_ssd_profile"
+      ]
+     }
+    },
+    "node_config.linux_node_config.swap_config.boot_disk_profile": {
+     "kinds": {
+      "number": [
+       "swap_size_gib",
+       "swap_size_percent"
+      ]
+     },
+     "whole": [
+      "swap_size_gib",
+      "swap_size_percent"
+     ]
+    },
+    "node_config.linux_node_config.swap_config.dedicated_local_ssd_profile": {
+     "kinds": {
+      "number": [
+       "disk_count"
+      ]
+     },
+     "whole": [
+      "disk_count"
+     ]
+    },
+    "node_config.linux_node_config.swap_config.encryption_config": {
+     "kinds": {
+      "bool": [
+       "disabled"
+      ]
+     }
+    },
+    "node_config.linux_node_config.swap_config.ephemeral_local_ssd_profile": {
+     "kinds": {
+      "number": [
+       "swap_size_gib",
+       "swap_size_percent"
+      ]
+     },
+     "whole": [
+      "swap_size_gib",
+      "swap_size_percent"
+     ]
+    },
+    "node_config.local_nvme_ssd_block_config": {
+     "kinds": {
+      "number": [
+       "local_ssd_count"
+      ]
+     },
+     "ranges": {
+      "local_ssd_count": [
+       0,
+       null
+      ]
+     },
+     "required": [
+      "local_ssd_count"
+     ],
+     "whole": [
+      "local_ssd_count"
+     ]
+    },
+    "node_config.node_image_config": {
+     "kinds": {
+      "string": [
+       "image",
+       "image_project"
+      ]
+     }
+    },
+    "node_config.reservation_affinity": {
+     "kinds": {
+      "set(string)": [
+       "values"
+      ],
+      "string": [
+       "consume_reservation_type",
+       "key"
+      ]
+     },
+     "required": [
+      "consume_reservation_type"
+     ],
+     "values": {
+      "consume_reservation_type": [
+       "UNSPECIFIED",
+       "NO_RESERVATION",
+       "ANY_RESERVATION",
+       "SPECIFIC_RESERVATION",
+       "ANY_RESERVATION_THEN_FAIL"
+      ]
+     }
+    },
+    "node_config.sandbox_config": {
+     "kinds": {
+      "string": [
+       "type"
+      ]
+     },
+     "required": [
+      "type"
+     ],
+     "values": {
+      "type": [
+       "GVISOR",
+       "MICROVM"
+      ]
+     }
+    },
+    "node_config.secondary_boot_disks": {
+     "kinds": {
+      "string": [
+       "disk_image",
+       "mode"
+      ]
+     },
+     "required": [
+      "disk_image"
+     ]
+    },
+    "node_config.shielded_instance_config": {
+     "kinds": {
+      "bool": [
+       "enable_integrity_monitoring",
+       "enable_secure_boot"
+      ]
+     }
+    },
+    "node_config.sole_tenant_config": {
+     "kinds": {
+      "number": [
+       "min_node_cpus"
+      ],
+      "set_block": [
+       "node_affinity"
+      ]
+     },
+     "required": [
+      "node_affinity"
+     ],
+     "whole": [
+      "min_node_cpus"
+     ]
+    },
+    "node_config.sole_tenant_config.node_affinity": {
+     "kinds": {
+      "list(string)": [
+       "values"
+      ],
+      "string": [
+       "key",
+       "operator"
+      ]
+     },
+     "required": [
+      "key",
+      "operator",
+      "values"
+     ],
+     "values": {
+      "operator": [
+       "IN",
+       "NOT_IN"
+      ]
+     }
+    },
+    "node_config.taint": {
+     "kinds": {
+      "string": [
+       "effect",
+       "key",
+       "value"
+      ]
+     },
+     "required": [
+      "effect",
+      "key",
+      "value"
+     ],
+     "values": {
+      "effect": [
+       "NO_SCHEDULE",
+       "PREFER_NO_SCHEDULE",
+       "NO_EXECUTE"
+      ]
+     }
+    },
+    "node_config.taint_config": {
+     "kinds": {
+      "string": [
+       "architecture_taint_behavior"
+      ]
+     },
+     "required": [
+      "architecture_taint_behavior"
+     ],
+     "values": {
+      "architecture_taint_behavior": [
+       "ARCHITECTURE_TAINT_BEHAVIOR_UNSPECIFIED",
+       "NONE",
+       "ARM"
+      ]
+     }
+    },
+    "node_config.windows_node_config": {
+     "kinds": {
+      "string": [
+       "osversion"
+      ]
+     },
+     "values": {
+      "osversion": [
+       "OS_VERSION_UNSPECIFIED",
+       "OS_VERSION_LTSC2019",
+       "OS_VERSION_LTSC2022"
+      ]
+     }
+    },
+    "node_config.workload_metadata_config": {
+     "kinds": {
+      "string": [
+       "mode"
+      ]
+     },
+     "required": [
+      "mode"
+     ],
+     "values": {
+      "mode": [
+       "MODE_UNSPECIFIED",
+       "GCE_METADATA",
+       "GKE_METADATA"
+      ]
+     }
+    },
+    "node_drain_config": {
+     "kinds": {
+      "bool": [
+       "respect_pdb_during_node_pool_deletion"
+      ],
+      "string": [
+       "grace_termination_duration",
+       "pdb_timeout_duration"
+      ]
+     }
+    },
+    "placement_policy": {
+     "kinds": {
+      "string": [
+       "policy_name",
+       "tpu_topology",
+       "type"
+      ]
+     },
+     "required": [
+      "type"
+     ]
+    },
+    "queued_provisioning": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ]
+     },
+     "required": [
+      "enabled"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "update"
+      ]
+     }
+    },
+    "upgrade_settings": {
+     "kinds": {
+      "number": [
+       "max_surge",
+       "max_unavailable"
+      ],
+      "single_block": [
+       "blue_green_settings"
+      ],
+      "string": [
+       "strategy"
+      ]
+     },
+     "ranges": {
+      "max_surge": [
+       0,
+       null
+      ],
+      "max_unavailable": [
+       0,
+       null
+      ]
+     },
+     "values": {
+      "strategy": [
+       "SURGE",
+       "BLUE_GREEN",
+       "SHORT_LIVED"
+      ]
+     },
+     "whole": [
+      "max_surge",
+      "max_unavailable"
+     ]
+    },
+    "upgrade_settings.blue_green_settings": {
+     "kinds": {
+      "single_block": [
+       "standard_rollout_policy"
+      ],
+      "string": [
+       "node_pool_soak_duration"
+      ]
+     },
+     "required": [
+      "standard_rollout_policy"
+     ]
+    },
+    "upgrade_settings.blue_green_settings.standard_rollout_policy": {
+     "kinds": {
+      "number": [
+       "batch_node_count",
+       "batch_percentage"
+      ],
+      "string": [
+       "batch_soak_duration"
+      ]
+     },
+     "ranges": {
+      "batch_percentage": [
+       0,
+       1
+      ]
+     },
+     "whole": [
+      "batch_node_count"
+     ]
+    }
+   },
+   "booleans": [
+    "ignore_node_count_changes"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "initial_node_count",
+    "location",
+    "max_pods_per_node",
+    "name",
+    "name_prefix",
+    "node_count",
+    "node_locations",
+    "project",
+    "version"
+   ],
+   "force_new_nested": {
+    "best_effort_provisioning": [
+     "enabled",
+     "min_provision_nodes"
+    ],
+    "network_config": [
+     "accelerator_network_profile",
+     "additional_node_network_configs",
+     "additional_pod_network_configs",
+     "create_pod_range",
+     "pod_cidr_overprovision_config",
+     "pod_ipv4_cidr_block",
+     "pod_range",
+     "subnetwork"
+    ],
+    "network_config.additional_node_network_configs": [
+     "network",
+     "subnetwork"
+    ],
+    "network_config.additional_pod_network_configs": [
+     "max_pods_per_node",
+     "secondary_pod_range",
+     "subnetwork"
+    ],
+    "node_config": [
+     "advanced_machine_features",
+     "boot_disk_kms_key",
+     "enable_confidential_storage",
+     "ephemeral_storage_local_ssd_config",
+     "flex_start",
+     "local_nvme_ssd_block_config",
+     "local_ssd_count",
+     "local_ssd_encryption_mode",
+     "max_run_duration",
+     "metadata",
+     "min_cpu_platform",
+     "node_group",
+     "oauth_scopes",
+     "preemptible",
+     "reservation_affinity",
+     "sandbox_config",
+     "secondary_boot_disks",
+     "service_account",
+     "shielded_instance_config",
+     "sole_tenant_config",
+     "spot"
+    ],
+    "node_config.advanced_machine_features": [
+     "enable_nested_virtualization",
+     "threads_per_core"
+    ],
+    "node_config.confidential_nodes": [
+     "confidential_instance_type"
+    ],
+    "node_config.ephemeral_storage_local_ssd_config": [
+     "data_cache_count",
+     "local_ssd_count"
+    ],
+    "node_config.guest_accelerator": [
+     "count",
+     "gpu_partition_size",
+     "type"
+    ],
+    "node_config.local_nvme_ssd_block_config": [
+     "local_ssd_count"
+    ],
+    "node_config.reservation_affinity": [
+     "consume_reservation_type",
+     "key",
+     "values"
+    ],
+    "node_config.secondary_boot_disks": [
+     "disk_image",
+     "mode"
+    ],
+    "node_config.shielded_instance_config": [
+     "enable_integrity_monitoring",
+     "enable_secure_boot"
+    ],
+    "node_config.sole_tenant_config": [
+     "node_affinity"
+    ],
+    "node_config.sole_tenant_config.node_affinity": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "placement_policy": [
+     "policy_name"
+    ],
+    "queued_provisioning": [
+     "enabled"
+    ]
+   },
+   "force_new_top_level": [
+    "best_effort_provisioning",
+    "cluster",
+    "initial_node_count",
+    "location",
+    "max_pods_per_node",
+    "name",
+    "name_prefix",
+    "node_config",
+    "placement_policy",
+    "project",
+    "queued_provisioning"
+   ],
+   "nested_blocks": {
+    "autoscaling": [
+     "location_policy",
+     "max_node_count",
+     "min_node_count",
+     "total_max_node_count",
+     "total_min_node_count"
+    ],
+    "best_effort_provisioning": [
+     "enabled",
+     "min_provision_nodes"
+    ],
+    "maintenance_policy": [
+     "exclusion_until_end_of_support"
+    ],
+    "maintenance_policy.exclusion_until_end_of_support": [
+     "enabled",
+     "end_time",
+     "start_time"
+    ],
+    "management": [
+     "auto_repair",
+     "auto_upgrade"
+    ],
+    "network_config": [
+     "accelerator_network_profile",
+     "additional_node_network_configs",
+     "additional_pod_network_configs",
+     "create_pod_range",
+     "enable_private_nodes",
+     "network_performance_config",
+     "pod_cidr_overprovision_config",
+     "pod_ipv4_cidr_block",
+     "pod_range",
+     "subnetwork"
+    ],
+    "network_config.additional_node_network_configs": [
+     "network",
+     "subnetwork"
+    ],
+    "network_config.additional_pod_network_configs": [
+     "max_pods_per_node",
+     "secondary_pod_range",
+     "subnetwork"
+    ],
+    "network_config.network_performance_config": [
+     "total_egress_bandwidth_tier"
+    ],
+    "network_config.pod_cidr_overprovision_config": [
+     "disabled"
+    ],
+    "node_config": [
+     "advanced_machine_features",
+     "boot_disk",
+     "boot_disk_kms_key",
+     "confidential_nodes",
+     "containerd_config",
+     "disk_size_gb",
+     "disk_type",
+     "effective_taints",
+     "enable_confidential_storage",
+     "ephemeral_storage_local_ssd_config",
+     "fast_socket",
+     "flex_start",
+     "gcfs_config",
+     "gpudirect_strategy",
+     "guest_accelerator",
+     "gvnic",
+     "image_type",
+     "kubelet_config",
+     "labels",
+     "linux_node_config",
+     "local_nvme_ssd_block_config",
+     "local_ssd_count",
+     "local_ssd_encryption_mode",
+     "logging_variant",
+     "machine_type",
+     "max_run_duration",
+     "metadata",
+     "min_cpu_platform",
+     "node_group",
+     "node_image_config",
+     "oauth_scopes",
+     "preemptible",
+     "reservation_affinity",
+     "resource_labels",
+     "resource_manager_tags",
+     "sandbox_config",
+     "secondary_boot_disks",
+     "service_account",
+     "shielded_instance_config",
+     "sole_tenant_config",
+     "spot",
+     "storage_pools",
+     "tags",
+     "taint",
+     "taint_config",
+     "windows_node_config",
+     "workload_metadata_config"
+    ],
+    "node_config.advanced_machine_features": [
+     "enable_nested_virtualization",
+     "performance_monitoring_unit",
+     "threads_per_core"
+    ],
+    "node_config.boot_disk": [
+     "disk_type",
+     "provisioned_iops",
+     "provisioned_throughput",
+     "size_gb"
+    ],
+    "node_config.confidential_nodes": [
+     "confidential_instance_type",
+     "enabled"
+    ],
+    "node_config.containerd_config": [
+     "private_registry_access_config",
+     "registry_hosts",
+     "writable_cgroups"
+    ],
+    "node_config.containerd_config.private_registry_access_config": [
+     "certificate_authority_domain_config",
+     "enabled"
+    ],
+    "node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config": [
+     "fqdns",
+     "gcp_secret_manager_certificate_config"
+    ],
+    "node_config.containerd_config.private_registry_access_config.certificate_authority_domain_config.gcp_secret_manager_certificate_config": [
+     "secret_uri"
+    ],
+    "node_config.containerd_config.registry_hosts": [
+     "hosts",
+     "server"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts": [
+     "ca",
+     "capabilities",
+     "client",
+     "dial_timeout",
+     "header",
+     "host",
+     "override_path"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.ca": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.client": [
+     "cert",
+     "key"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.client.cert": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.client.key": [
+     "gcp_secret_manager_secret_uri"
+    ],
+    "node_config.containerd_config.registry_hosts.hosts.header": [
+     "key",
+     "value"
+    ],
+    "node_config.containerd_config.writable_cgroups": [
+     "enabled"
+    ],
+    "node_config.effective_taints": [
+     "effect",
+     "key",
+     "value"
+    ],
+    "node_config.ephemeral_storage_local_ssd_config": [
+     "data_cache_count",
+     "local_ssd_count"
+    ],
+    "node_config.fast_socket": [
+     "enabled"
+    ],
+    "node_config.gcfs_config": [
+     "enabled"
+    ],
+    "node_config.guest_accelerator": [
+     "count",
+     "gpu_driver_installation_config",
+     "gpu_partition_size",
+     "gpu_sharing_config",
+     "type"
+    ],
+    "node_config.guest_accelerator.gpu_driver_installation_config": [
+     "gpu_driver_version"
+    ],
+    "node_config.guest_accelerator.gpu_sharing_config": [
+     "gpu_sharing_strategy",
+     "max_shared_clients_per_gpu"
+    ],
+    "node_config.gvnic": [
+     "enabled"
+    ],
+    "node_config.kubelet_config": [
+     "allowed_unsafe_sysctls",
+     "container_log_max_files",
+     "container_log_max_size",
+     "cpu_cfs_quota",
+     "cpu_cfs_quota_period",
+     "cpu_manager_policy",
+     "crash_loop_back_off",
+     "eviction_max_pod_grace_period_seconds",
+     "eviction_minimum_reclaim",
+     "eviction_soft",
+     "eviction_soft_grace_period",
+     "image_gc_high_threshold_percent",
+     "image_gc_low_threshold_percent",
+     "image_maximum_gc_age",
+     "image_minimum_gc_age",
+     "insecure_kubelet_readonly_port_enabled",
+     "max_parallel_image_pulls",
+     "memory_manager",
+     "pod_pids_limit",
+     "shutdown_grace_period_critical_pods_seconds",
+     "shutdown_grace_period_seconds",
+     "single_process_oom_kill",
+     "topology_manager"
+    ],
+    "node_config.kubelet_config.crash_loop_back_off": [
+     "max_container_restart_period"
+    ],
+    "node_config.kubelet_config.eviction_minimum_reclaim": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_config.kubelet_config.eviction_soft": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_config.kubelet_config.eviction_soft_grace_period": [
+     "imagefs_available",
+     "imagefs_inodes_free",
+     "memory_available",
+     "nodefs_available",
+     "nodefs_inodes_free",
+     "pid_available"
+    ],
+    "node_config.kubelet_config.memory_manager": [
+     "policy"
+    ],
+    "node_config.kubelet_config.topology_manager": [
+     "policy",
+     "scope"
+    ],
+    "node_config.linux_node_config": [
+     "accurate_time_config",
+     "cgroup_mode",
+     "custom_node_init",
+     "hugepages_config",
+     "node_kernel_module_loading",
+     "swap_config",
+     "sysctls",
+     "transparent_hugepage_defrag",
+     "transparent_hugepage_enabled"
+    ],
+    "node_config.linux_node_config.accurate_time_config": [
+     "enable_ptp_kvm_time_sync"
+    ],
+    "node_config.linux_node_config.custom_node_init": [
+     "init_script"
+    ],
+    "node_config.linux_node_config.custom_node_init.init_script": [
+     "gcp_secret_manager_secret_uri",
+     "gcs_generation",
+     "gcs_uri"
+    ],
+    "node_config.linux_node_config.hugepages_config": [
+     "hugepage_size_1g",
+     "hugepage_size_2m"
+    ],
+    "node_config.linux_node_config.node_kernel_module_loading": [
+     "policy"
+    ],
+    "node_config.linux_node_config.swap_config": [
+     "boot_disk_profile",
+     "dedicated_local_ssd_profile",
+     "enabled",
+     "encryption_config",
+     "ephemeral_local_ssd_profile"
+    ],
+    "node_config.linux_node_config.swap_config.boot_disk_profile": [
+     "swap_size_gib",
+     "swap_size_percent"
+    ],
+    "node_config.linux_node_config.swap_config.dedicated_local_ssd_profile": [
+     "disk_count"
+    ],
+    "node_config.linux_node_config.swap_config.encryption_config": [
+     "disabled"
+    ],
+    "node_config.linux_node_config.swap_config.ephemeral_local_ssd_profile": [
+     "swap_size_gib",
+     "swap_size_percent"
+    ],
+    "node_config.local_nvme_ssd_block_config": [
+     "local_ssd_count"
+    ],
+    "node_config.node_image_config": [
+     "image",
+     "image_project"
+    ],
+    "node_config.reservation_affinity": [
+     "consume_reservation_type",
+     "key",
+     "values"
+    ],
+    "node_config.sandbox_config": [
+     "type"
+    ],
+    "node_config.secondary_boot_disks": [
+     "disk_image",
+     "mode"
+    ],
+    "node_config.shielded_instance_config": [
+     "enable_integrity_monitoring",
+     "enable_secure_boot"
+    ],
+    "node_config.sole_tenant_config": [
+     "min_node_cpus",
+     "node_affinity"
+    ],
+    "node_config.sole_tenant_config.node_affinity": [
+     "key",
+     "operator",
+     "values"
+    ],
+    "node_config.taint": [
+     "effect",
+     "key",
+     "value"
+    ],
+    "node_config.taint_config": [
+     "architecture_taint_behavior"
+    ],
+    "node_config.windows_node_config": [
+     "osversion"
+    ],
+    "node_config.workload_metadata_config": [
+     "mode"
+    ],
+    "node_drain_config": [
+     "grace_termination_duration",
+     "pdb_timeout_duration",
+     "respect_pdb_during_node_pool_deletion"
+    ],
+    "placement_policy": [
+     "policy_name",
+     "tpu_topology",
+     "type"
+    ],
+    "queued_provisioning": [
+     "enabled"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ],
+    "upgrade_settings": [
+     "blue_green_settings",
+     "max_surge",
+     "max_unavailable",
+     "strategy"
+    ],
+    "upgrade_settings.blue_green_settings": [
+     "node_pool_soak_duration",
+     "standard_rollout_policy"
+    ],
+    "upgrade_settings.blue_green_settings.standard_rollout_policy": [
+     "batch_node_count",
+     "batch_percentage",
+     "batch_soak_duration"
+    ]
+   },
+   "numbers": [
+    "initial_node_count",
+    "max_pods_per_node",
+    "node_count"
+   ],
+   "read_only": [
+    "instance_group_urls",
+    "managed_instance_group_urls",
+    "operation"
+   ],
+   "required": [
+    "cluster"
+   ],
+   "top_level": [
+    "autoscaling",
+    "best_effort_provisioning",
+    "cluster",
+    "connection",
+    "count",
+    "deletion_policy",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "ignore_node_count_changes",
+    "initial_node_count",
+    "instance_group_urls",
+    "lifecycle",
+    "location",
+    "maintenance_policy",
+    "managed_instance_group_urls",
+    "management",
+    "max_pods_per_node",
+    "name",
+    "name_prefix",
+    "network_config",
+    "node_config",
+    "node_count",
+    "node_drain_config",
+    "node_locations",
+    "operation",
+    "placement_policy",
+    "project",
+    "provider",
+    "provisioner",
+    "queued_provisioning",
+    "timeouts",
+    "upgrade_settings",
+    "version"
+   ]
+  },
+  "google_dns_managed_zone": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "bool": [
+       "force_destroy"
+      ],
+      "list(string)": [
+       "name_servers"
+      ],
+      "map(string)": [
+       "effective_labels",
+       "labels",
+       "terraform_labels"
+      ],
+      "number": [
+       "managed_zone_id"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "single_block": [
+       "cloud_logging_config",
+       "dnssec_config",
+       "forwarding_config",
+       "peering_config",
+       "private_visibility_config"
+      ],
+      "string": [
+       "creation_time",
+       "deletion_policy",
+       "description",
+       "dns_name",
+       "id",
+       "name",
+       "project",
+       "visibility"
+      ]
+     },
+     "required": [
+      "dns_name",
+      "name"
+     ],
+     "values": {
+      "visibility": [
+       "private",
+       "public",
+       ""
+      ]
+     }
+    },
+    "cloud_logging_config": {
+     "kinds": {
+      "bool": [
+       "enable_logging"
+      ]
+     },
+     "required": [
+      "enable_logging"
+     ]
+    },
+    "dnssec_config": {
+     "kinds": {
+      "block": [
+       "default_key_specs"
+      ],
+      "string": [
+       "kind",
+       "non_existence",
+       "state"
+      ]
+     },
+     "one_of": [
+      [
+       "default_key_specs",
+       "kind",
+       "non_existence",
+       "state"
+      ]
+     ],
+     "values": {
+      "non_existence": [
+       "nsec",
+       "nsec3",
+       ""
+      ],
+      "state": [
+       "off",
+       "on",
+       "transfer",
+       ""
+      ]
+     }
+    },
+    "dnssec_config.default_key_specs": {
+     "kinds": {
+      "number": [
+       "key_length"
+      ],
+      "string": [
+       "algorithm",
+       "key_type",
+       "kind"
+      ]
+     },
+     "values": {
+      "algorithm": [
+       "ecdsap256sha256",
+       "ecdsap384sha384",
+       "rsasha1",
+       "rsasha256",
+       "rsasha512",
+       ""
+      ],
+      "key_type": [
+       "keySigning",
+       "zoneSigning",
+       ""
+      ]
+     },
+     "whole": [
+      "key_length"
+     ]
+    },
+    "forwarding_config": {
+     "kinds": {
+      "block": [
+       "outbound_endpoints"
+      ],
+      "set_block": [
+       "target_name_servers"
+      ]
+     },
+     "required": [
+      "target_name_servers"
+     ]
+    },
+    "forwarding_config.outbound_endpoints": {
+     "kinds": {
+      "string": [
+       "name"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "forwarding_config.target_name_servers": {
+     "kinds": {
+      "string": [
+       "domain_name",
+       "forwarding_path",
+       "ipv4_address",
+       "ipv6_address"
+      ]
+     },
+     "values": {
+      "forwarding_path": [
+       "default",
+       "private",
+       ""
+      ]
+     }
+    },
+    "peering_config": {
+     "kinds": {
+      "single_block": [
+       "target_network"
+      ]
+     },
+     "required": [
+      "target_network"
+     ]
+    },
+    "peering_config.target_network": {
+     "kinds": {
+      "string": [
+       "network_url"
+      ]
+     },
+     "required": [
+      "network_url"
+     ]
+    },
+    "private_visibility_config": {
+     "kinds": {
+      "block": [
+       "gke_clusters"
+      ],
+      "set_block": [
+       "networks"
+      ]
+     }
+    },
+    "private_visibility_config.gke_clusters": {
+     "kinds": {
+      "string": [
+       "gke_cluster_name"
+      ]
+     },
+     "required": [
+      "gke_cluster_name"
+     ]
+    },
+    "private_visibility_config.networks": {
+     "kinds": {
+      "string": [
+       "network_url"
+      ]
+     },
+     "required": [
+      "network_url"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "update"
+      ]
+     }
+    }
+   },
+   "booleans": [
+    "force_destroy"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "project"
+   ],
+   "critical": true,
+   "force_new_top_level": [
+    "dns_name",
+    "name",
+    "project",
+    "visibility"
+   ],
+   "nested_blocks": {
+    "cloud_logging_config": [
+     "enable_logging"
+    ],
+    "dnssec_config": [
+     "default_key_specs",
+     "kind",
+     "non_existence",
+     "state"
+    ],
+    "dnssec_config.default_key_specs": [
+     "algorithm",
+     "key_length",
+     "key_type",
+     "kind"
+    ],
+    "forwarding_config": [
+     "outbound_endpoints",
+     "target_name_servers"
+    ],
+    "forwarding_config.outbound_endpoints": [
+     "name"
+    ],
+    "forwarding_config.target_name_servers": [
+     "domain_name",
+     "forwarding_path",
+     "ipv4_address",
+     "ipv6_address"
+    ],
+    "peering_config": [
+     "target_network"
+    ],
+    "peering_config.target_network": [
+     "network_url"
+    ],
+    "private_visibility_config": [
+     "gke_clusters",
+     "networks"
+    ],
+    "private_visibility_config.gke_clusters": [
+     "gke_cluster_name"
+    ],
+    "private_visibility_config.networks": [
+     "network_url"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "read_only": [
+    "creation_time",
+    "effective_labels",
+    "managed_zone_id",
+    "name_servers",
+    "terraform_labels"
+   ],
+   "required": [
+    "dns_name",
+    "name"
+   ],
+   "top_level": [
+    "cloud_logging_config",
+    "connection",
+    "count",
+    "creation_time",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dns_name",
+    "dnssec_config",
+    "dynamic",
+    "effective_labels",
+    "for_each",
+    "force_destroy",
+    "forwarding_config",
+    "id",
+    "labels",
+    "lifecycle",
+    "managed_zone_id",
+    "name",
+    "name_servers",
+    "peering_config",
+    "private_visibility_config",
+    "project",
+    "provider",
+    "provisioner",
+    "terraform_labels",
+    "timeouts",
+    "visibility"
+   ]
+  },
+  "google_dns_record_set": {
+   "arguments": {
+    "": {
+     "excluded": {
+      "routing_policy": [
+       "rrdatas"
+      ]
+     },
+     "kinds": {
+      "list(string)": [
+       "rrdatas"
+      ],
+      "number": [
+       "ttl"
+      ],
+      "single_block": [
+       "routing_policy"
+      ],
+      "string": [
+       "deletion_policy",
+       "id",
+       "managed_zone",
+       "name",
+       "project",
+       "type"
+      ]
+     },
+     "one_of": [
+      [
+       "routing_policy",
+       "rrdatas"
+      ]
+     ],
+     "required": [
+      "managed_zone",
+      "name",
+      "type"
+     ],
+     "whole": [
+      "ttl"
+     ]
+    },
+    "routing_policy": {
+     "excluded": {
+      "enable_geo_fencing": [
+       "wrr"
+      ],
+      "geo": [
+       "primary_backup",
+       "wrr"
+      ],
+      "primary_backup": [
+       "wrr"
+      ]
+     },
+     "kinds": {
+      "block": [
+       "geo",
+       "wrr"
+      ],
+      "bool": [
+       "enable_geo_fencing"
+      ],
+      "single_block": [
+       "primary_backup"
+      ],
+      "string": [
+       "health_check"
+      ]
+     },
+     "one_of": [
+      [
+       "geo",
+       "primary_backup",
+       "wrr"
+      ]
+     ]
+    },
+    "routing_policy.geo": {
+     "kinds": {
+      "list(string)": [
+       "rrdatas"
+      ],
+      "single_block": [
+       "health_checked_targets"
+      ],
+      "string": [
+       "location"
+      ]
+     },
+     "required": [
+      "location"
+     ]
+    },
+    "routing_policy.geo.health_checked_targets": {
+     "kinds": {
+      "block": [
+       "internal_load_balancers"
+      ],
+      "list(string)": [
+       "external_endpoints"
+      ]
+     }
+    },
+    "routing_policy.geo.health_checked_targets.internal_load_balancers": {
+     "kinds": {
+      "string": [
+       "ip_address",
+       "ip_protocol",
+       "load_balancer_type",
+       "network_url",
+       "port",
+       "project",
+       "region"
+      ]
+     },
+     "required": [
+      "ip_address",
+      "ip_protocol",
+      "network_url",
+      "port",
+      "project"
+     ],
+     "values": {
+      "ip_protocol": [
+       "tcp",
+       "udp"
+      ],
+      "load_balancer_type": [
+       "regionalL4ilb",
+       "regionalL7ilb",
+       "globalL7ilb"
+      ]
+     }
+    },
+    "routing_policy.primary_backup": {
+     "kinds": {
+      "block": [
+       "backup_geo"
+      ],
+      "bool": [
+       "enable_geo_fencing_for_backups"
+      ],
+      "number": [
+       "trickle_ratio"
+      ],
+      "single_block": [
+       "primary"
+      ]
+     },
+     "required": [
+      "backup_geo",
+      "primary"
+     ]
+    },
+    "routing_policy.primary_backup.backup_geo": {
+     "kinds": {
+      "list(string)": [
+       "rrdatas"
+      ],
+      "single_block": [
+       "health_checked_targets"
+      ],
+      "string": [
+       "location"
+      ]
+     },
+     "required": [
+      "location"
+     ]
+    },
+    "routing_policy.primary_backup.backup_geo.health_checked_targets": {
+     "kinds": {
+      "block": [
+       "internal_load_balancers"
+      ],
+      "list(string)": [
+       "external_endpoints"
+      ]
+     }
+    },
+    "routing_policy.primary_backup.backup_geo.health_checked_targets.internal_load_balancers": {
+     "kinds": {
+      "string": [
+       "ip_address",
+       "ip_protocol",
+       "load_balancer_type",
+       "network_url",
+       "port",
+       "project",
+       "region"
+      ]
+     },
+     "required": [
+      "ip_address",
+      "ip_protocol",
+      "network_url",
+      "port",
+      "project"
+     ],
+     "values": {
+      "ip_protocol": [
+       "tcp",
+       "udp"
+      ],
+      "load_balancer_type": [
+       "regionalL4ilb",
+       "regionalL7ilb",
+       "globalL7ilb"
+      ]
+     }
+    },
+    "routing_policy.primary_backup.primary": {
+     "kinds": {
+      "block": [
+       "internal_load_balancers"
+      ],
+      "list(string)": [
+       "external_endpoints"
+      ]
+     }
+    },
+    "routing_policy.primary_backup.primary.internal_load_balancers": {
+     "kinds": {
+      "string": [
+       "ip_address",
+       "ip_protocol",
+       "load_balancer_type",
+       "network_url",
+       "port",
+       "project",
+       "region"
+      ]
+     },
+     "required": [
+      "ip_address",
+      "ip_protocol",
+      "network_url",
+      "port",
+      "project"
+     ],
+     "values": {
+      "ip_protocol": [
+       "tcp",
+       "udp"
+      ],
+      "load_balancer_type": [
+       "regionalL4ilb",
+       "regionalL7ilb",
+       "globalL7ilb"
+      ]
+     }
+    },
+    "routing_policy.wrr": {
+     "kinds": {
+      "list(string)": [
+       "rrdatas"
+      ],
+      "number": [
+       "weight"
+      ],
+      "single_block": [
+       "health_checked_targets"
+      ]
+     },
+     "required": [
+      "weight"
+     ]
+    },
+    "routing_policy.wrr.health_checked_targets": {
+     "kinds": {
+      "block": [
+       "internal_load_balancers"
+      ],
+      "list(string)": [
+       "external_endpoints"
+      ]
+     }
+    },
+    "routing_policy.wrr.health_checked_targets.internal_load_balancers": {
+     "kinds": {
+      "string": [
+       "ip_address",
+       "ip_protocol",
+       "load_balancer_type",
+       "network_url",
+       "port",
+       "project",
+       "region"
+      ]
+     },
+     "required": [
+      "ip_address",
+      "ip_protocol",
+      "network_url",
+      "port",
+      "project"
+     ],
+     "values": {
+      "ip_protocol": [
+       "tcp",
+       "udp"
+      ],
+      "load_balancer_type": [
+       "regionalL4ilb",
+       "regionalL7ilb",
+       "globalL7ilb"
+      ]
+     }
+    }
+   },
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "project"
+   ],
+   "force_new_nested": {
+    "routing_policy": [
+     "health_check"
+    ]
+   },
+   "force_new_top_level": [
+    "managed_zone",
+    "name",
+    "project"
+   ],
+   "nested_blocks": {
+    "routing_policy": [
+     "enable_geo_fencing",
+     "geo",
+     "health_check",
+     "primary_backup",
+     "wrr"
+    ],
+    "routing_policy.geo": [
+     "health_checked_targets",
+     "location",
+     "rrdatas"
+    ],
+    "routing_policy.geo.health_checked_targets": [
+     "external_endpoints",
+     "internal_load_balancers"
+    ],
+    "routing_policy.geo.health_checked_targets.internal_load_balancers": [
+     "ip_address",
+     "ip_protocol",
+     "load_balancer_type",
+     "network_url",
+     "port",
+     "project",
+     "region"
+    ],
+    "routing_policy.primary_backup": [
+     "backup_geo",
+     "enable_geo_fencing_for_backups",
+     "primary",
+     "trickle_ratio"
+    ],
+    "routing_policy.primary_backup.backup_geo": [
+     "health_checked_targets",
+     "location",
+     "rrdatas"
+    ],
+    "routing_policy.primary_backup.backup_geo.health_checked_targets": [
+     "external_endpoints",
+     "internal_load_balancers"
+    ],
+    "routing_policy.primary_backup.backup_geo.health_checked_targets.internal_load_balancers": [
+     "ip_address",
+     "ip_protocol",
+     "load_balancer_type",
+     "network_url",
+     "port",
+     "project",
+     "region"
+    ],
+    "routing_policy.primary_backup.primary": [
+     "external_endpoints",
+     "internal_load_balancers"
+    ],
+    "routing_policy.primary_backup.primary.internal_load_balancers": [
+     "ip_address",
+     "ip_protocol",
+     "load_balancer_type",
+     "network_url",
+     "port",
+     "project",
+     "region"
+    ],
+    "routing_policy.wrr": [
+     "health_checked_targets",
+     "rrdatas",
+     "weight"
+    ],
+    "routing_policy.wrr.health_checked_targets": [
+     "external_endpoints",
+     "internal_load_balancers"
+    ],
+    "routing_policy.wrr.health_checked_targets.internal_load_balancers": [
+     "ip_address",
+     "ip_protocol",
+     "load_balancer_type",
+     "network_url",
+     "port",
+     "project",
+     "region"
+    ]
+   },
+   "numbers": [
+    "ttl"
+   ],
+   "required": [
+    "managed_zone",
+    "name",
+    "type"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "deletion_policy",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "managed_zone",
+    "name",
+    "project",
+    "provider",
+    "provisioner",
+    "routing_policy",
+    "rrdatas",
+    "ttl",
+    "type"
+   ]
+  },
+  "google_kms_crypto_key": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "bool": [
+       "import_only",
+       "skip_initial_version_creation"
+      ],
+      "list(object)": [
+       "primary"
+      ],
+      "map(string)": [
+       "effective_labels",
+       "labels",
+       "terraform_labels"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "single_block": [
+       "version_template"
+      ],
+      "string": [
+       "crypto_key_backend",
+       "deletion_policy",
+       "destroy_scheduled_duration",
+       "id",
+       "key_ring",
+       "name",
+       "purpose",
+       "rotation_period"
+      ]
+     },
+     "refused_characters": {
+      "rotation_period": "*"
+     },
+     "required": [
+      "key_ring",
+      "name"
+     ]
+    },
+    "primary": {
+     "kinds": {
+      "string": [
+       "name",
+       "state"
+      ]
+     },
+     "object_type": true
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "update"
+      ]
+     }
+    },
+    "version_template": {
+     "kinds": {
+      "string": [
+       "algorithm",
+       "protection_level"
+      ]
+     },
+     "required": [
+      "algorithm"
+     ]
+    }
+   },
+   "booleans": [
+    "import_only",
+    "skip_initial_version_creation"
+   ],
+   "computed_when_absent": [
+    "crypto_key_backend",
+    "deletion_policy",
+    "destroy_scheduled_duration",
+    "id",
+    "import_only"
+   ],
+   "critical": true,
+   "force_new_nested": {
+    "version_template": [
+     "protection_level"
+    ]
+   },
+   "force_new_top_level": [
+    "crypto_key_backend",
+    "destroy_scheduled_duration",
+    "import_only",
+    "key_ring",
+    "name",
+    "purpose"
+   ],
+   "nested_blocks": {
+    "primary": [
+     "name",
+     "state"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ],
+    "version_template": [
+     "algorithm",
+     "protection_level"
+    ]
+   },
+   "read_only": [
+    "effective_labels",
+    "primary",
+    "terraform_labels"
+   ],
+   "required": [
+    "key_ring",
+    "name"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "crypto_key_backend",
+    "deletion_policy",
+    "depends_on",
+    "destroy_scheduled_duration",
+    "dynamic",
+    "effective_labels",
+    "for_each",
+    "id",
+    "import_only",
+    "key_ring",
+    "labels",
+    "lifecycle",
+    "name",
+    "primary",
+    "provider",
+    "provisioner",
+    "purpose",
+    "rotation_period",
+    "skip_initial_version_creation",
+    "terraform_labels",
+    "timeouts",
+    "version_template"
+   ]
+  },
+  "google_kms_crypto_key_iam_member": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "single_block": [
+       "condition"
+      ],
+      "string": [
+       "crypto_key_id",
+       "etag",
+       "id",
+       "member",
+       "role"
+      ]
+     },
+     "required": [
+      "crypto_key_id",
+      "member",
+      "role"
+     ]
+    },
+    "condition": {
+     "kinds": {
+      "string": [
+       "description",
+       "expression",
+       "title"
+      ]
+     },
+     "required": [
+      "expression",
+      "title"
+     ]
+    }
+   },
+   "computed_when_absent": [
+    "id"
+   ],
+   "force_new_nested": {
+    "condition": [
+     "description",
+     "expression",
+     "title"
+    ]
+   },
+   "force_new_top_level": [
+    "condition",
+    "crypto_key_id",
+    "member",
+    "role"
+   ],
+   "nested_blocks": {
+    "condition": [
+     "description",
+     "expression",
+     "title"
+    ]
+   },
+   "read_only": [
+    "etag"
+   ],
+   "required": [
+    "crypto_key_id",
+    "member",
+    "role"
+   ],
+   "top_level": [
+    "condition",
+    "connection",
+    "count",
+    "crypto_key_id",
+    "depends_on",
+    "dynamic",
+    "etag",
+    "for_each",
+    "id",
+    "lifecycle",
+    "member",
+    "provider",
+    "provisioner",
+    "role"
+   ]
+  },
+  "google_kms_key_ring": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "object_block": [
+       "timeouts"
+      ],
+      "string": [
+       "id",
+       "location",
+       "name",
+       "project"
+      ]
+     },
+     "required": [
+      "location",
+      "name"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete"
+      ]
+     }
+    }
+   },
+   "computed_when_absent": [
+    "id",
+    "project"
+   ],
+   "critical": true,
+   "force_new_top_level": [
+    "location",
+    "name",
+    "project"
+   ],
+   "nested_blocks": {
+    "timeouts": [
+     "create",
+     "delete"
+    ]
+   },
+   "required": [
+    "location",
+    "name"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "location",
+    "name",
+    "project",
+    "provider",
+    "provisioner",
+    "timeouts"
+   ]
+  },
+  "google_network_connectivity_spoke": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "list(object)": [
+       "reasons"
+      ],
+      "map(string)": [
+       "effective_labels",
+       "labels",
+       "terraform_labels"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "single_block": [
+       "gateway",
+       "linked_interconnect_attachments",
+       "linked_producer_vpc_network",
+       "linked_router_appliance_instances",
+       "linked_vpc_network",
+       "linked_vpn_tunnels"
+      ],
+      "string": [
+       "create_time",
+       "deletion_policy",
+       "description",
+       "group",
+       "hub",
+       "id",
+       "location",
+       "name",
+       "project",
+       "state",
+       "unique_id",
+       "update_time"
+      ]
+     },
+     "required": [
+      "hub",
+      "location",
+      "name"
+     ]
+    },
+    "gateway": {
+     "kinds": {
+      "block": [
+       "ip_range_reservations"
+      ],
+      "list(string)": [
+       "routers"
+      ],
+      "string": [
+       "capacity"
+      ]
+     },
+     "required": [
+      "capacity",
+      "ip_range_reservations"
+     ],
+     "values": {
+      "capacity": [
+       "CAPACITY_1_GBPS",
+       "CAPACITY_10_GBPS",
+       "CAPACITY_100_GBPS"
+      ]
+     }
+    },
+    "gateway.ip_range_reservations": {
+     "kinds": {
+      "string": [
+       "ip_range"
+      ]
+     },
+     "required": [
+      "ip_range"
+     ]
+    },
+    "linked_interconnect_attachments": {
+     "kinds": {
+      "bool": [
+       "site_to_site_data_transfer"
+      ],
+      "list(string)": [
+       "exclude_export_ranges",
+       "exclude_import_ranges",
+       "include_export_ranges",
+       "include_import_ranges",
+       "uris"
+      ]
+     },
+     "required": [
+      "site_to_site_data_transfer",
+      "uris"
+     ]
+    },
+    "linked_producer_vpc_network": {
+     "kinds": {
+      "list(string)": [
+       "exclude_export_ranges",
+       "include_export_ranges"
+      ],
+      "string": [
+       "network",
+       "peering",
+       "producer_network"
+      ]
+     },
+     "required": [
+      "network",
+      "peering"
+     ]
+    },
+    "linked_router_appliance_instances": {
+     "kinds": {
+      "block": [
+       "instances"
+      ],
+      "bool": [
+       "site_to_site_data_transfer"
+      ],
+      "list(string)": [
+       "exclude_export_ranges",
+       "exclude_import_ranges",
+       "include_export_ranges",
+       "include_import_ranges"
+      ]
+     },
+     "required": [
+      "instances",
+      "site_to_site_data_transfer"
+     ]
+    },
+    "linked_router_appliance_instances.instances": {
+     "kinds": {
+      "string": [
+       "ip_address",
+       "virtual_machine"
+      ]
+     },
+     "required": [
+      "ip_address",
+      "virtual_machine"
+     ]
+    },
+    "linked_vpc_network": {
+     "kinds": {
+      "list(string)": [
+       "exclude_export_ranges",
+       "include_export_ranges"
+      ],
+      "string": [
+       "uri"
+      ]
+     },
+     "required": [
+      "uri"
+     ]
+    },
+    "linked_vpn_tunnels": {
+     "kinds": {
+      "bool": [
+       "site_to_site_data_transfer"
+      ],
+      "list(string)": [
+       "exclude_export_ranges",
+       "exclude_import_ranges",
+       "include_export_ranges",
+       "include_import_ranges",
+       "uris"
+      ]
+     },
+     "required": [
+      "site_to_site_data_transfer",
+      "uris"
+     ]
+    },
+    "reasons": {
+     "kinds": {
+      "string": [
+       "code",
+       "message",
+       "user_details"
+      ]
+     },
+     "object_type": true
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "update"
+      ]
+     }
+    }
+   },
+   "computed_when_absent": [
+    "deletion_policy",
+    "group",
+    "id",
+    "project"
+   ],
+   "force_new_nested": {
+    "gateway": [
+     "ip_range_reservations"
+    ],
+    "gateway.ip_range_reservations": [
+     "ip_range"
+    ],
+    "linked_interconnect_attachments": [
+     "site_to_site_data_transfer",
+     "uris"
+    ],
+    "linked_producer_vpc_network": [
+     "network",
+     "peering"
+    ],
+    "linked_router_appliance_instances": [
+     "site_to_site_data_transfer"
+    ],
+    "linked_vpc_network": [
+     "uri"
+    ],
+    "linked_vpn_tunnels": [
+     "site_to_site_data_transfer",
+     "uris"
+    ]
+   },
+   "force_new_top_level": [
+    "gateway",
+    "group",
+    "hub",
+    "linked_producer_vpc_network",
+    "location",
+    "name",
+    "project"
+   ],
+   "nested_blocks": {
+    "gateway": [
+     "capacity",
+     "ip_range_reservations",
+     "routers"
+    ],
+    "gateway.ip_range_reservations": [
+     "ip_range"
+    ],
+    "linked_interconnect_attachments": [
+     "exclude_export_ranges",
+     "exclude_import_ranges",
+     "include_export_ranges",
+     "include_import_ranges",
+     "site_to_site_data_transfer",
+     "uris"
+    ],
+    "linked_producer_vpc_network": [
+     "exclude_export_ranges",
+     "include_export_ranges",
+     "network",
+     "peering",
+     "producer_network"
+    ],
+    "linked_router_appliance_instances": [
+     "exclude_export_ranges",
+     "exclude_import_ranges",
+     "include_export_ranges",
+     "include_import_ranges",
+     "instances",
+     "site_to_site_data_transfer"
+    ],
+    "linked_router_appliance_instances.instances": [
+     "ip_address",
+     "virtual_machine"
+    ],
+    "linked_vpc_network": [
+     "exclude_export_ranges",
+     "include_export_ranges",
+     "uri"
+    ],
+    "linked_vpn_tunnels": [
+     "exclude_export_ranges",
+     "exclude_import_ranges",
+     "include_export_ranges",
+     "include_import_ranges",
+     "site_to_site_data_transfer",
+     "uris"
+    ],
+    "reasons": [
+     "code",
+     "message",
+     "user_details"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "read_only": [
+    "create_time",
+    "effective_labels",
+    "reasons",
+    "state",
+    "terraform_labels",
+    "unique_id",
+    "update_time"
+   ],
+   "required": [
+    "hub",
+    "location",
+    "name"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "create_time",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "effective_labels",
+    "for_each",
+    "gateway",
+    "group",
+    "hub",
+    "id",
+    "labels",
+    "lifecycle",
+    "linked_interconnect_attachments",
+    "linked_producer_vpc_network",
+    "linked_router_appliance_instances",
+    "linked_vpc_network",
+    "linked_vpn_tunnels",
+    "location",
+    "name",
+    "project",
+    "provider",
+    "provisioner",
+    "reasons",
+    "state",
+    "terraform_labels",
+    "timeouts",
+    "unique_id",
+    "update_time"
+   ]
+  },
+  "google_project_iam_binding": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "set(string)": [
+       "members"
+      ],
+      "single_block": [
+       "condition"
+      ],
+      "string": [
+       "etag",
+       "id",
+       "project",
+       "role"
+      ]
+     },
+     "required": [
+      "members",
+      "project",
+      "role"
+     ]
+    },
+    "condition": {
+     "kinds": {
+      "string": [
+       "description",
+       "expression",
+       "title"
+      ]
+     },
+     "required": [
+      "expression",
+      "title"
+     ]
+    }
+   },
+   "computed_when_absent": [
+    "id"
+   ],
+   "force_new_nested": {
+    "condition": [
+     "description",
+     "expression",
+     "title"
+    ]
+   },
+   "force_new_top_level": [
+    "condition",
+    "project",
+    "role"
+   ],
+   "nested_blocks": {
+    "condition": [
+     "description",
+     "expression",
+     "title"
+    ]
+   },
+   "read_only": [
+    "etag"
+   ],
+   "required": [
+    "members",
+    "project",
+    "role"
+   ],
+   "top_level": [
+    "condition",
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "etag",
+    "for_each",
+    "id",
+    "lifecycle",
+    "members",
+    "project",
+    "provider",
+    "provisioner",
+    "role"
+   ]
+  },
+  "google_project_iam_member": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "single_block": [
+       "condition"
+      ],
+      "string": [
+       "etag",
+       "id",
+       "member",
+       "project",
+       "role"
+      ]
+     },
+     "required": [
+      "member",
+      "project",
+      "role"
+     ]
+    },
+    "condition": {
+     "kinds": {
+      "string": [
+       "description",
+       "expression",
+       "title"
+      ]
+     },
+     "required": [
+      "expression",
+      "title"
+     ]
+    }
+   },
+   "computed_when_absent": [
+    "id"
+   ],
+   "force_new_nested": {
+    "condition": [
+     "description",
+     "expression",
+     "title"
+    ]
+   },
+   "force_new_top_level": [
+    "condition",
+    "member",
+    "project",
+    "role"
+   ],
+   "nested_blocks": {
+    "condition": [
+     "description",
+     "expression",
+     "title"
+    ]
+   },
+   "read_only": [
+    "etag"
+   ],
+   "required": [
+    "member",
+    "project",
+    "role"
+   ],
+   "top_level": [
+    "condition",
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "etag",
+    "for_each",
+    "id",
+    "lifecycle",
+    "member",
+    "project",
+    "provider",
+    "provisioner",
+    "role"
+   ]
+  }
+ }
+}

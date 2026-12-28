@@ -1,6 +1,7 @@
 # Positives.
 resource "aws_lambda_function" "no_role" {
   function_name = "orders"
+  filename      = "orders.zip"
 }
 
 resource "aws_subnet" "no_vpc" {

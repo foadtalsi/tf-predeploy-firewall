@@ -231,9 +231,10 @@ def _version_of(value: Value) -> str:
 
 
 def provider_of(resource_type: str) -> str:
-    """Return the prefix before the first underscore, such as aws for aws_eip."""
+    """Return the prefix before the first underscore, such as aws for aws_eip, or the whole name for
+    `external` and `http`, whose data source is named like the provider."""
     prefix, separator, _ = resource_type.partition("_")
-    return prefix if separator else ""
+    return prefix if separator or resource_type in ("external", "http") else ""
 
 
 #: Providers that serve another provider's resource types under a schema of

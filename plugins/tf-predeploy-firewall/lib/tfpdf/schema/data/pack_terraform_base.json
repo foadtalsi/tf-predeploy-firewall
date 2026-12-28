@@ -1,0 +1,42 @@
+{
+ "format_version": 1,
+ "id": "terraform-base",
+ "provider": "terraform",
+ "provider_version": "",
+ "resources": {
+  "terraform_data": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "any": [
+       "input",
+       "output",
+       "triggers_replace"
+      ],
+      "string": [
+       "id"
+      ]
+     }
+    }
+   },
+   "read_only": [
+    "id",
+    "output"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "input",
+    "lifecycle",
+    "output",
+    "provider",
+    "provisioner",
+    "triggers_replace"
+   ]
+  }
+ }
+}

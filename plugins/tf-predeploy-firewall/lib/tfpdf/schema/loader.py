@@ -12,6 +12,8 @@ from importlib import resources
 from typing import IO, Any
 
 from ..providerversion import provider_of
+from .arguments import Arguments
+from .arguments import read as read_arguments
 
 #: The on-disk pack layout this build understands. A pack declaring a newer
 #: version is rejected rather than half-read: a pack is security-relevant data,
@@ -90,6 +92,8 @@ class _PackResource:
     constraints: Constraints | None = None
     #: Paths written as arguments, `name = { ... }`, that Terraform refuses as blocks.
     object_arguments: list[str] = field(default_factory=list)
+    #: The kind of every argument. None in a pack generated before it was recorded.
+    arguments: Arguments | None = None
 
 
 class LoadedPack:
@@ -156,6 +160,7 @@ def _decode_resource(raw: Any) -> _PackResource:
         conflicts_with=[list(g) for g in (raw.get("conflicts_with") or [])],
         constraints=_decode_constraints(raw),
         object_arguments=list(raw.get("object_arguments") or []),
+        arguments=read_arguments(raw["arguments"]) if raw.get("arguments") else None,
     )
 
 
@@ -266,6 +271,16 @@ class KnowledgeBase:
         """The paths of a type that take `name = { ... }` and refuse `name { ... }`."""
         entry = self._lookup(r_type, provider)
         return list(entry.object_arguments) if entry is not None else []
+
+    def arguments(self, r_type: str, provider: str = "") -> Arguments | None:
+        """What a type accepts for each argument, or None when no loaded pack records it. A pack
+        without it does not hide an earlier one that has it."""
+        wanted = provider or provider_of(r_type)
+        for pack in reversed(self._packs):
+            resource = pack.resource(r_type) if pack.provider == wanted else None
+            if resource is not None and resource.arguments is not None:
+                return resource.arguments
+        return None
 
     def is_critical(self, r_type: str) -> bool:
         """Check whether the resource type is stateful and should have prevent_destroy protection.

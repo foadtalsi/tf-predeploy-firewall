@@ -1,0 +1,4007 @@
+{
+ "format_version": 1,
+ "id": "google-base",
+ "provider": "google",
+ "provider_version": "8.12.0",
+ "resources": {
+  "google_compute_router": {
+   "arguments": {
+    "": {
+     "excluded": {
+      "ncc_gateway": [
+       "network"
+      ]
+     },
+     "kinds": {
+      "bool": [
+       "encrypted_interconnect_router"
+      ],
+      "number": [
+       "router_id"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "single_block": [
+       "bgp",
+       "md5_authentication_keys",
+       "params"
+      ],
+      "string": [
+       "creation_timestamp",
+       "deletion_policy",
+       "description",
+       "id",
+       "name",
+       "ncc_gateway",
+       "network",
+       "project",
+       "region",
+       "self_link"
+      ]
+     },
+     "patterns": {
+      "name": "^(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?)$"
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "bgp": {
+     "kinds": {
+      "list(string)": [
+       "advertised_groups"
+      ],
+      "number": [
+       "asn",
+       "keepalive_interval"
+      ],
+      "set_block": [
+       "advertised_ip_ranges"
+      ],
+      "string": [
+       "advertise_mode",
+       "identifier_range"
+      ]
+     },
+     "required": [
+      "asn"
+     ],
+     "values": {
+      "advertise_mode": [
+       "DEFAULT",
+       "CUSTOM",
+       ""
+      ]
+     },
+     "whole": [
+      "asn",
+      "keepalive_interval"
+     ]
+    },
+    "bgp.advertised_ip_ranges": {
+     "kinds": {
+      "string": [
+       "description",
+       "range"
+      ]
+     },
+     "required": [
+      "range"
+     ]
+    },
+    "md5_authentication_keys": {
+     "kinds": {
+      "string": [
+       "key",
+       "name"
+      ]
+     },
+     "required": [
+      "key",
+      "name"
+     ],
+     "sensitive": [
+      "key"
+     ]
+    },
+    "params": {
+     "kinds": {
+      "map(string)": [
+       "resource_manager_tags"
+      ]
+     }
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "update"
+      ]
+     }
+    }
+   },
+   "booleans": [
+    "encrypted_interconnect_router"
+   ],
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "project",
+    "region"
+   ],
+   "force_new_top_level": [
+    "encrypted_interconnect_router",
+    "name",
+    "ncc_gateway",
+    "network",
+    "params",
+    "project",
+    "region"
+   ],
+   "nested_blocks": {
+    "bgp": [
+     "advertise_mode",
+     "advertised_groups",
+     "advertised_ip_ranges",
+     "asn",
+     "identifier_range",
+     "keepalive_interval"
+    ],
+    "bgp.advertised_ip_ranges": [
+     "description",
+     "range"
+    ],
+    "md5_authentication_keys": [
+     "key",
+     "name"
+    ],
+    "params": [
+     "resource_manager_tags"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "read_only": [
+    "creation_timestamp",
+    "router_id",
+    "self_link"
+   ],
+   "required": [
+    "name"
+   ],
+   "top_level": [
+    "bgp",
+    "connection",
+    "count",
+    "creation_timestamp",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "encrypted_interconnect_router",
+    "for_each",
+    "id",
+    "lifecycle",
+    "md5_authentication_keys",
+    "name",
+    "ncc_gateway",
+    "network",
+    "params",
+    "project",
+    "provider",
+    "provisioner",
+    "region",
+    "router_id",
+    "self_link",
+    "timeouts"
+   ]
+  },
+  "google_compute_router_nat": {
+   "arguments": {
+    "": {
+     "excluded": {
+      "drain_nat_ips": [
+       "initial_nat_ips"
+      ]
+     },
+     "kinds": {
+      "bool": [
+       "enable_dynamic_port_allocation",
+       "enable_endpoint_independent_mapping"
+      ],
+      "list(string)": [
+       "endpoint_types"
+      ],
+      "number": [
+       "icmp_idle_timeout_sec",
+       "max_ports_per_vm",
+       "min_ports_per_vm",
+       "tcp_established_idle_timeout_sec",
+       "tcp_time_wait_timeout_sec",
+       "tcp_transitory_idle_timeout_sec",
+       "udp_idle_timeout_sec"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "set(string)": [
+       "drain_nat_ips",
+       "initial_nat_ips",
+       "nat_ips"
+      ],
+      "set_block": [
+       "nat64_subnetwork",
+       "rules",
+       "subnetwork"
+      ],
+      "single_block": [
+       "log_config"
+      ],
+      "string": [
+       "auto_network_tier",
+       "deletion_policy",
+       "id",
+       "name",
+       "nat_ip_allocate_option",
+       "project",
+       "region",
+       "router",
+       "source_subnetwork_ip_ranges_to_nat",
+       "source_subnetwork_ip_ranges_to_nat64",
+       "type"
+      ]
+     },
+     "patterns": {
+      "name": "^[a-z]([-a-z0-9]*[a-z0-9])?$"
+     },
+     "required": [
+      "name",
+      "router",
+      "source_subnetwork_ip_ranges_to_nat"
+     ],
+     "values": {
+      "auto_network_tier": [
+       "PREMIUM",
+       "STANDARD",
+       ""
+      ],
+      "nat_ip_allocate_option": [
+       "MANUAL_ONLY",
+       "AUTO_ONLY",
+       ""
+      ],
+      "source_subnetwork_ip_ranges_to_nat": [
+       "ALL_SUBNETWORKS_ALL_IP_RANGES",
+       "ALL_SUBNETWORKS_ALL_PRIMARY_IP_RANGES",
+       "LIST_OF_SUBNETWORKS"
+      ],
+      "source_subnetwork_ip_ranges_to_nat64": [
+       "ALL_IPV6_SUBNETWORKS",
+       "LIST_OF_IPV6_SUBNETWORKS",
+       ""
+      ],
+      "type": [
+       "PUBLIC",
+       "PRIVATE",
+       ""
+      ]
+     },
+     "whole": [
+      "icmp_idle_timeout_sec",
+      "max_ports_per_vm",
+      "min_ports_per_vm",
+      "tcp_established_idle_timeout_sec",
+      "tcp_time_wait_timeout_sec",
+      "tcp_transitory_idle_timeout_sec",
+      "udp_idle_timeout_sec"
+     ]
+    },
+    "log_config": {
+     "kinds": {
+      "bool": [
+       "enable"
+      ],
+      "string": [
+       "filter"
+      ]
+     },
+     "required": [
+      "enable",
+      "filter"
+     ],
+     "values": {
+      "filter": [
+       "ERRORS_ONLY",
+       "TRANSLATIONS_ONLY",
+       "ALL"
+      ]
+     }
+    },
+    "nat64_subnetwork": {
+     "kinds": {
+      "string": [
+       "name"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "rules": {
+     "kinds": {
+      "number": [
+       "rule_number"
+      ],
+      "single_block": [
+       "action"
+      ],
+      "string": [
+       "description",
+       "match"
+      ]
+     },
+     "ranges": {
+      "rule_number": [
+       0,
+       65000
+      ]
+     },
+     "required": [
+      "match",
+      "rule_number"
+     ],
+     "whole": [
+      "rule_number"
+     ]
+    },
+    "rules.action": {
+     "kinds": {
+      "set(string)": [
+       "source_nat_active_ips",
+       "source_nat_active_ranges",
+       "source_nat_drain_ips",
+       "source_nat_drain_ranges"
+      ]
+     }
+    },
+    "subnetwork": {
+     "kinds": {
+      "set(string)": [
+       "secondary_ip_range_names",
+       "source_ip_ranges_to_nat"
+      ],
+      "string": [
+       "name"
+      ]
+     },
+     "required": [
+      "name",
+      "source_ip_ranges_to_nat"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "update"
+      ]
+     }
+    }
+   },
+   "booleans": [
+    "enable_dynamic_port_allocation",
+    "enable_endpoint_independent_mapping"
+   ],
+   "computed_when_absent": [
+    "auto_network_tier",
+    "deletion_policy",
+    "drain_nat_ips",
+    "enable_dynamic_port_allocation",
+    "enable_endpoint_independent_mapping",
+    "endpoint_types",
+    "id",
+    "min_ports_per_vm",
+    "nat_ips",
+    "project",
+    "region"
+   ],
+   "force_new_top_level": [
+    "endpoint_types",
+    "initial_nat_ips",
+    "name",
+    "project",
+    "region",
+    "router",
+    "type"
+   ],
+   "nested_blocks": {
+    "log_config": [
+     "enable",
+     "filter"
+    ],
+    "nat64_subnetwork": [
+     "name"
+    ],
+    "rules": [
+     "action",
+     "description",
+     "match",
+     "rule_number"
+    ],
+    "rules.action": [
+     "source_nat_active_ips",
+     "source_nat_active_ranges",
+     "source_nat_drain_ips",
+     "source_nat_drain_ranges"
+    ],
+    "subnetwork": [
+     "name",
+     "secondary_ip_range_names",
+     "source_ip_ranges_to_nat"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "numbers": [
+    "icmp_idle_timeout_sec",
+    "max_ports_per_vm",
+    "min_ports_per_vm",
+    "tcp_established_idle_timeout_sec",
+    "tcp_time_wait_timeout_sec",
+    "tcp_transitory_idle_timeout_sec",
+    "udp_idle_timeout_sec"
+   ],
+   "required": [
+    "name",
+    "router",
+    "source_subnetwork_ip_ranges_to_nat"
+   ],
+   "top_level": [
+    "auto_network_tier",
+    "connection",
+    "count",
+    "deletion_policy",
+    "depends_on",
+    "drain_nat_ips",
+    "dynamic",
+    "enable_dynamic_port_allocation",
+    "enable_endpoint_independent_mapping",
+    "endpoint_types",
+    "for_each",
+    "icmp_idle_timeout_sec",
+    "id",
+    "initial_nat_ips",
+    "lifecycle",
+    "log_config",
+    "max_ports_per_vm",
+    "min_ports_per_vm",
+    "name",
+    "nat64_subnetwork",
+    "nat_ip_allocate_option",
+    "nat_ips",
+    "project",
+    "provider",
+    "provisioner",
+    "region",
+    "router",
+    "rules",
+    "source_subnetwork_ip_ranges_to_nat",
+    "source_subnetwork_ip_ranges_to_nat64",
+    "subnetwork",
+    "tcp_established_idle_timeout_sec",
+    "tcp_time_wait_timeout_sec",
+    "tcp_transitory_idle_timeout_sec",
+    "timeouts",
+    "type",
+    "udp_idle_timeout_sec"
+   ]
+  },
+  "google_compute_subnetwork": {
+   "arguments": {
+    "": {
+     "formats": {
+      "external_ipv6_prefix": "cidr",
+      "internal_ipv6_prefix": "cidr",
+      "ip_cidr_range": "cidr"
+     },
+     "kinds": {
+      "block": [
+       "secondary_ip_range"
+      ],
+      "bool": [
+       "allow_subnet_cidr_routes_overlap",
+       "private_ip_google_access",
+       "send_secondary_ip_range_if_empty"
+      ],
+      "number": [
+       "subnetwork_id"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "single_block": [
+       "log_config",
+       "params"
+      ],
+      "string": [
+       "creation_timestamp",
+       "deletion_policy",
+       "description",
+       "external_ipv6_prefix",
+       "fingerprint",
+       "gateway_address",
+       "id",
+       "internal_ipv6_prefix",
+       "ip_cidr_range",
+       "ip_collection",
+       "ipv6_access_type",
+       "ipv6_cidr_range",
+       "ipv6_gce_endpoint",
+       "name",
+       "network",
+       "private_ipv6_google_access",
+       "project",
+       "purpose",
+       "region",
+       "reserved_internal_range",
+       "resolve_subnet_mask",
+       "role",
+       "self_link",
+       "stack_type",
+       "state"
+      ]
+     },
+     "patterns": {
+      "name": "^(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?)$"
+     },
+     "required": [
+      "name",
+      "network"
+     ],
+     "values": {
+      "ipv6_access_type": [
+       "EXTERNAL",
+       "INTERNAL",
+       ""
+      ],
+      "resolve_subnet_mask": [
+       "ARP_ALL_RANGES",
+       "ARP_PRIMARY_RANGE",
+       "ARP_BROADCAST_PRIMARY_RANGE",
+       "ARP_BROADCAST_PRIMARY_RANGE_WITH_LEARNING",
+       ""
+      ],
+      "role": [
+       "ACTIVE",
+       "BACKUP",
+       ""
+      ],
+      "stack_type": [
+       "IPV4_ONLY",
+       "IPV4_IPV6",
+       "IPV6_ONLY",
+       ""
+      ]
+     }
+    },
+    "log_config": {
+     "kinds": {
+      "number": [
+       "flow_sampling"
+      ],
+      "set(string)": [
+       "metadata_fields"
+      ],
+      "string": [
+       "aggregation_interval",
+       "filter_expr",
+       "metadata"
+      ]
+     },
+     "one_of": [
+      [
+       "aggregation_interval",
+       "filter_expr",
+       "flow_sampling",
+       "metadata"
+      ]
+     ],
+     "values": {
+      "aggregation_interval": [
+       "INTERVAL_5_SEC",
+       "INTERVAL_30_SEC",
+       "INTERVAL_1_MIN",
+       "INTERVAL_5_MIN",
+       "INTERVAL_10_MIN",
+       "INTERVAL_15_MIN",
+       ""
+      ],
+      "metadata": [
+       "EXCLUDE_ALL_METADATA",
+       "INCLUDE_ALL_METADATA",
+       "CUSTOM_METADATA",
+       ""
+      ]
+     }
+    },
+    "params": {
+     "kinds": {
+      "map(string)": [
+       "resource_manager_tags"
+      ]
+     }
+    },
+    "secondary_ip_range": {
+     "formats": {
+      "ip_cidr_range": "cidr"
+     },
+     "kinds": {
+      "string": [
+       "ip_cidr_range",
+       "range_name",
+       "reserved_internal_range"
+      ]
+     },
+     "patterns": {
+      "range_name": "^(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?)$"
+     },
+     "required": [
+      "range_name"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "update"
+      ]
+     }
+    }
+   },
+   "booleans": [
+    "allow_subnet_cidr_routes_overlap",
+    "private_ip_google_access",
+    "send_secondary_ip_range_if_empty"
+   ],
+   "computed_when_absent": [
+    "allow_subnet_cidr_routes_overlap",
+    "deletion_policy",
+    "external_ipv6_prefix",
+    "id",
+    "internal_ipv6_prefix",
+    "ip_cidr_range",
+    "private_ip_google_access",
+    "private_ipv6_google_access",
+    "project",
+    "purpose",
+    "region",
+    "stack_type"
+   ],
+   "force_new_nested": {
+    "params": [
+     "resource_manager_tags"
+    ]
+   },
+   "force_new_top_level": [
+    "description",
+    "internal_ipv6_prefix",
+    "name",
+    "network",
+    "params",
+    "project",
+    "region",
+    "reserved_internal_range",
+    "resolve_subnet_mask"
+   ],
+   "nested_blocks": {
+    "log_config": [
+     "aggregation_interval",
+     "filter_expr",
+     "flow_sampling",
+     "metadata",
+     "metadata_fields"
+    ],
+    "params": [
+     "resource_manager_tags"
+    ],
+    "secondary_ip_range": [
+     "ip_cidr_range",
+     "range_name",
+     "reserved_internal_range"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "read_only": [
+    "creation_timestamp",
+    "fingerprint",
+    "gateway_address",
+    "ipv6_cidr_range",
+    "ipv6_gce_endpoint",
+    "self_link",
+    "state",
+    "subnetwork_id"
+   ],
+   "required": [
+    "name",
+    "network"
+   ],
+   "top_level": [
+    "allow_subnet_cidr_routes_overlap",
+    "connection",
+    "count",
+    "creation_timestamp",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "external_ipv6_prefix",
+    "fingerprint",
+    "for_each",
+    "gateway_address",
+    "id",
+    "internal_ipv6_prefix",
+    "ip_cidr_range",
+    "ip_collection",
+    "ipv6_access_type",
+    "ipv6_cidr_range",
+    "ipv6_gce_endpoint",
+    "lifecycle",
+    "log_config",
+    "name",
+    "network",
+    "params",
+    "private_ip_google_access",
+    "private_ipv6_google_access",
+    "project",
+    "provider",
+    "provisioner",
+    "purpose",
+    "region",
+    "reserved_internal_range",
+    "resolve_subnet_mask",
+    "role",
+    "secondary_ip_range",
+    "self_link",
+    "send_secondary_ip_range_if_empty",
+    "stack_type",
+    "state",
+    "subnetwork_id",
+    "timeouts"
+   ]
+  },
+  "google_compute_url_map": {
+   "arguments": {
+    "": {
+     "excluded": {
+      "default_route_action": [
+       "default_url_redirect"
+      ]
+     },
+     "kinds": {
+      "block": [
+       "path_matcher",
+       "test"
+      ],
+      "number": [
+       "map_id"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "set_block": [
+       "host_rule"
+      ],
+      "single_block": [
+       "default_custom_error_response_policy",
+       "default_route_action",
+       "default_url_redirect",
+       "header_action"
+      ],
+      "string": [
+       "creation_timestamp",
+       "default_service",
+       "deletion_policy",
+       "description",
+       "fingerprint",
+       "id",
+       "name",
+       "project",
+       "self_link"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "default_custom_error_response_policy": {
+     "kinds": {
+      "block": [
+       "error_response_rule"
+      ],
+      "string": [
+       "error_service"
+      ]
+     }
+    },
+    "default_custom_error_response_policy.error_response_rule": {
+     "kinds": {
+      "list(string)": [
+       "match_response_codes"
+      ],
+      "number": [
+       "override_response_code"
+      ],
+      "string": [
+       "path"
+      ]
+     },
+     "whole": [
+      "override_response_code"
+     ]
+    },
+    "default_route_action": {
+     "kinds": {
+      "block": [
+       "weighted_backend_services"
+      ],
+      "single_block": [
+       "cache_policy",
+       "cors_policy",
+       "fault_injection_policy",
+       "image_optimization_policy",
+       "max_stream_duration",
+       "request_mirror_policy",
+       "retry_policy",
+       "timeout",
+       "url_rewrite"
+      ]
+     },
+     "one_of": [
+      [
+       "cache_policy",
+       "cors_policy",
+       "fault_injection_policy",
+       "image_optimization_policy",
+       "request_mirror_policy",
+       "retry_policy",
+       "timeout",
+       "url_rewrite",
+       "weighted_backend_services"
+      ]
+     ]
+    },
+    "default_route_action.cache_policy": {
+     "kinds": {
+      "block": [
+       "negative_caching_policy"
+      ],
+      "bool": [
+       "negative_caching",
+       "request_coalescing"
+      ],
+      "list(string)": [
+       "cache_bypass_request_header_names"
+      ],
+      "single_block": [
+       "cache_key_policy",
+       "client_ttl",
+       "default_ttl",
+       "max_ttl",
+       "serve_while_stale"
+      ],
+      "string": [
+       "cache_mode"
+      ]
+     },
+     "one_of": [
+      [
+       "cache_bypass_request_header_names",
+       "cache_key_policy",
+       "cache_mode",
+       "client_ttl",
+       "default_ttl",
+       "max_ttl",
+       "negative_caching",
+       "negative_caching_policy",
+       "request_coalescing",
+       "serve_while_stale"
+      ]
+     ],
+     "values": {
+      "cache_mode": [
+       "USE_ORIGIN_HEADERS",
+       "FORCE_CACHE_ALL",
+       "CACHE_ALL_STATIC",
+       ""
+      ]
+     }
+    },
+    "default_route_action.cache_policy.cache_key_policy": {
+     "excluded": {
+      "excluded_query_parameters": [
+       "included_query_parameters"
+      ]
+     },
+     "kinds": {
+      "bool": [
+       "include_host",
+       "include_protocol",
+       "include_query_string"
+      ],
+      "list(string)": [
+       "excluded_query_parameters",
+       "included_cookie_names",
+       "included_header_names",
+       "included_query_parameters"
+      ]
+     },
+     "one_of": [
+      [
+       "excluded_query_parameters",
+       "include_host",
+       "include_protocol",
+       "include_query_string",
+       "included_cookie_names",
+       "included_header_names",
+       "included_query_parameters"
+      ]
+     ]
+    },
+    "default_route_action.cache_policy.client_ttl": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "default_route_action.cache_policy.default_ttl": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "default_route_action.cache_policy.max_ttl": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "default_route_action.cache_policy.negative_caching_policy": {
+     "kinds": {
+      "number": [
+       "code"
+      ],
+      "single_block": [
+       "ttl"
+      ]
+     },
+     "whole": [
+      "code"
+     ]
+    },
+    "default_route_action.cache_policy.negative_caching_policy.ttl": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "default_route_action.cache_policy.serve_while_stale": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "default_route_action.cors_policy": {
+     "kinds": {
+      "bool": [
+       "allow_credentials",
+       "disabled"
+      ],
+      "list(string)": [
+       "allow_headers",
+       "allow_methods",
+       "allow_origin_regexes",
+       "allow_origins",
+       "expose_headers"
+      ],
+      "number": [
+       "max_age"
+      ]
+     },
+     "one_of": [
+      [
+       "allow_credentials",
+       "allow_headers",
+       "allow_methods",
+       "allow_origin_regexes",
+       "allow_origins",
+       "disabled",
+       "expose_headers",
+       "max_age"
+      ]
+     ],
+     "whole": [
+      "max_age"
+     ]
+    },
+    "default_route_action.fault_injection_policy": {
+     "kinds": {
+      "single_block": [
+       "abort",
+       "delay"
+      ]
+     },
+     "one_of": [
+      [
+       "abort",
+       "delay"
+      ]
+     ]
+    },
+    "default_route_action.fault_injection_policy.abort": {
+     "kinds": {
+      "number": [
+       "http_status",
+       "percentage"
+      ]
+     },
+     "one_of": [
+      [
+       "http_status",
+       "percentage"
+      ]
+     ],
+     "ranges": {
+      "http_status": [
+       200,
+       599
+      ],
+      "percentage": [
+       0,
+       100
+      ]
+     },
+     "whole": [
+      "http_status"
+     ]
+    },
+    "default_route_action.fault_injection_policy.delay": {
+     "kinds": {
+      "number": [
+       "percentage"
+      ],
+      "single_block": [
+       "fixed_delay"
+      ]
+     },
+     "one_of": [
+      [
+       "fixed_delay",
+       "percentage"
+      ]
+     ],
+     "ranges": {
+      "percentage": [
+       0,
+       100
+      ]
+     }
+    },
+    "default_route_action.fault_injection_policy.delay.fixed_delay": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "one_of": [
+      [
+       "nanos",
+       "seconds"
+      ]
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "default_route_action.image_optimization_policy": {
+     "kinds": {
+      "string": [
+       "query_parameter_interpretation"
+      ]
+     },
+     "values": {
+      "query_parameter_interpretation": [
+       "DISABLED",
+       "ENABLED",
+       ""
+      ]
+     }
+    },
+    "default_route_action.max_stream_duration": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "default_route_action.request_mirror_policy": {
+     "kinds": {
+      "number": [
+       "mirror_percent"
+      ],
+      "string": [
+       "backend_service"
+      ]
+     },
+     "ranges": {
+      "mirror_percent": [
+       0,
+       100
+      ]
+     },
+     "required": [
+      "backend_service"
+     ]
+    },
+    "default_route_action.retry_policy": {
+     "kinds": {
+      "list(string)": [
+       "retry_conditions"
+      ],
+      "number": [
+       "num_retries"
+      ],
+      "single_block": [
+       "per_try_timeout"
+      ]
+     },
+     "one_of": [
+      [
+       "num_retries",
+       "per_try_timeout",
+       "retry_conditions"
+      ]
+     ],
+     "ranges": {
+      "num_retries": [
+       1,
+       null
+      ]
+     },
+     "whole": [
+      "num_retries"
+     ]
+    },
+    "default_route_action.retry_policy.per_try_timeout": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "one_of": [
+      [
+       "nanos",
+       "seconds"
+      ]
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "default_route_action.timeout": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "one_of": [
+      [
+       "nanos",
+       "seconds"
+      ]
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "default_route_action.url_rewrite": {
+     "kinds": {
+      "string": [
+       "host_rewrite",
+       "path_prefix_rewrite"
+      ]
+     },
+     "one_of": [
+      [
+       "host_rewrite",
+       "path_prefix_rewrite"
+      ]
+     ]
+    },
+    "default_route_action.weighted_backend_services": {
+     "kinds": {
+      "number": [
+       "weight"
+      ],
+      "single_block": [
+       "header_action"
+      ],
+      "string": [
+       "backend_service"
+      ]
+     },
+     "ranges": {
+      "weight": [
+       0,
+       1000
+      ]
+     },
+     "whole": [
+      "weight"
+     ]
+    },
+    "default_route_action.weighted_backend_services.header_action": {
+     "kinds": {
+      "block": [
+       "request_headers_to_add",
+       "response_headers_to_add"
+      ],
+      "list(string)": [
+       "request_headers_to_remove",
+       "response_headers_to_remove"
+      ]
+     }
+    },
+    "default_route_action.weighted_backend_services.header_action.request_headers_to_add": {
+     "kinds": {
+      "bool": [
+       "replace"
+      ],
+      "string": [
+       "header_name",
+       "header_value"
+      ]
+     }
+    },
+    "default_route_action.weighted_backend_services.header_action.response_headers_to_add": {
+     "kinds": {
+      "bool": [
+       "replace"
+      ],
+      "string": [
+       "header_name",
+       "header_value"
+      ]
+     }
+    },
+    "default_url_redirect": {
+     "kinds": {
+      "bool": [
+       "https_redirect",
+       "strip_query"
+      ],
+      "string": [
+       "host_redirect",
+       "path_redirect",
+       "prefix_redirect",
+       "redirect_response_code"
+      ]
+     },
+     "required": [
+      "strip_query"
+     ],
+     "values": {
+      "redirect_response_code": [
+       "FOUND",
+       "MOVED_PERMANENTLY_DEFAULT",
+       "PERMANENT_REDIRECT",
+       "SEE_OTHER",
+       "TEMPORARY_REDIRECT",
+       ""
+      ]
+     }
+    },
+    "header_action": {
+     "kinds": {
+      "block": [
+       "request_headers_to_add",
+       "response_headers_to_add"
+      ],
+      "list(string)": [
+       "request_headers_to_remove",
+       "response_headers_to_remove"
+      ]
+     },
+     "one_of": [
+      [
+       "request_headers_to_add",
+       "request_headers_to_remove",
+       "response_headers_to_add",
+       "response_headers_to_remove"
+      ]
+     ]
+    },
+    "header_action.request_headers_to_add": {
+     "kinds": {
+      "bool": [
+       "replace"
+      ],
+      "string": [
+       "header_name",
+       "header_value"
+      ]
+     },
+     "required": [
+      "header_name",
+      "header_value",
+      "replace"
+     ]
+    },
+    "header_action.response_headers_to_add": {
+     "kinds": {
+      "bool": [
+       "replace"
+      ],
+      "string": [
+       "header_name",
+       "header_value"
+      ]
+     },
+     "required": [
+      "header_name",
+      "header_value",
+      "replace"
+     ]
+    },
+    "host_rule": {
+     "kinds": {
+      "set(string)": [
+       "hosts"
+      ],
+      "string": [
+       "description",
+       "path_matcher"
+      ]
+     },
+     "required": [
+      "hosts",
+      "path_matcher"
+     ]
+    },
+    "path_matcher": {
+     "kinds": {
+      "block": [
+       "path_rule",
+       "route_rules"
+      ],
+      "single_block": [
+       "default_custom_error_response_policy",
+       "default_route_action",
+       "default_url_redirect",
+       "header_action"
+      ],
+      "string": [
+       "default_service",
+       "description",
+       "name"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "path_matcher.default_custom_error_response_policy": {
+     "kinds": {
+      "block": [
+       "error_response_rule"
+      ],
+      "string": [
+       "error_service"
+      ]
+     }
+    },
+    "path_matcher.default_custom_error_response_policy.error_response_rule": {
+     "kinds": {
+      "list(string)": [
+       "match_response_codes"
+      ],
+      "number": [
+       "override_response_code"
+      ],
+      "string": [
+       "path"
+      ]
+     },
+     "whole": [
+      "override_response_code"
+     ]
+    },
+    "path_matcher.default_route_action": {
+     "kinds": {
+      "block": [
+       "weighted_backend_services"
+      ],
+      "single_block": [
+       "cache_policy",
+       "cors_policy",
+       "fault_injection_policy",
+       "image_optimization_policy",
+       "max_stream_duration",
+       "request_mirror_policy",
+       "retry_policy",
+       "timeout",
+       "url_rewrite"
+      ]
+     }
+    },
+    "path_matcher.default_route_action.cache_policy": {
+     "kinds": {
+      "block": [
+       "negative_caching_policy"
+      ],
+      "bool": [
+       "negative_caching",
+       "request_coalescing"
+      ],
+      "list(string)": [
+       "cache_bypass_request_header_names"
+      ],
+      "single_block": [
+       "cache_key_policy",
+       "client_ttl",
+       "default_ttl",
+       "max_ttl",
+       "serve_while_stale"
+      ],
+      "string": [
+       "cache_mode"
+      ]
+     },
+     "values": {
+      "cache_mode": [
+       "USE_ORIGIN_HEADERS",
+       "FORCE_CACHE_ALL",
+       "CACHE_ALL_STATIC",
+       ""
+      ]
+     }
+    },
+    "path_matcher.default_route_action.cache_policy.cache_key_policy": {
+     "kinds": {
+      "bool": [
+       "include_host",
+       "include_protocol",
+       "include_query_string"
+      ],
+      "list(string)": [
+       "excluded_query_parameters",
+       "included_cookie_names",
+       "included_header_names",
+       "included_query_parameters"
+      ]
+     }
+    },
+    "path_matcher.default_route_action.cache_policy.client_ttl": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.default_route_action.cache_policy.default_ttl": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.default_route_action.cache_policy.max_ttl": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.default_route_action.cache_policy.negative_caching_policy": {
+     "kinds": {
+      "number": [
+       "code"
+      ],
+      "single_block": [
+       "ttl"
+      ]
+     },
+     "whole": [
+      "code"
+     ]
+    },
+    "path_matcher.default_route_action.cache_policy.negative_caching_policy.ttl": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.default_route_action.cache_policy.serve_while_stale": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.default_route_action.cors_policy": {
+     "kinds": {
+      "bool": [
+       "allow_credentials",
+       "disabled"
+      ],
+      "list(string)": [
+       "allow_headers",
+       "allow_methods",
+       "allow_origin_regexes",
+       "allow_origins",
+       "expose_headers"
+      ],
+      "number": [
+       "max_age"
+      ]
+     },
+     "whole": [
+      "max_age"
+     ]
+    },
+    "path_matcher.default_route_action.fault_injection_policy": {
+     "kinds": {
+      "single_block": [
+       "abort",
+       "delay"
+      ]
+     }
+    },
+    "path_matcher.default_route_action.fault_injection_policy.abort": {
+     "kinds": {
+      "number": [
+       "http_status",
+       "percentage"
+      ]
+     },
+     "ranges": {
+      "http_status": [
+       200,
+       599
+      ],
+      "percentage": [
+       0,
+       100
+      ]
+     },
+     "whole": [
+      "http_status"
+     ]
+    },
+    "path_matcher.default_route_action.fault_injection_policy.delay": {
+     "kinds": {
+      "number": [
+       "percentage"
+      ],
+      "single_block": [
+       "fixed_delay"
+      ]
+     },
+     "ranges": {
+      "percentage": [
+       0,
+       100
+      ]
+     }
+    },
+    "path_matcher.default_route_action.fault_injection_policy.delay.fixed_delay": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.default_route_action.image_optimization_policy": {
+     "kinds": {
+      "string": [
+       "query_parameter_interpretation"
+      ]
+     },
+     "values": {
+      "query_parameter_interpretation": [
+       "DISABLED",
+       "ENABLED",
+       ""
+      ]
+     }
+    },
+    "path_matcher.default_route_action.max_stream_duration": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.default_route_action.request_mirror_policy": {
+     "kinds": {
+      "number": [
+       "mirror_percent"
+      ],
+      "string": [
+       "backend_service"
+      ]
+     },
+     "ranges": {
+      "mirror_percent": [
+       0,
+       100
+      ]
+     },
+     "required": [
+      "backend_service"
+     ]
+    },
+    "path_matcher.default_route_action.retry_policy": {
+     "kinds": {
+      "list(string)": [
+       "retry_conditions"
+      ],
+      "number": [
+       "num_retries"
+      ],
+      "single_block": [
+       "per_try_timeout"
+      ]
+     },
+     "ranges": {
+      "num_retries": [
+       1,
+       null
+      ]
+     },
+     "whole": [
+      "num_retries"
+     ]
+    },
+    "path_matcher.default_route_action.retry_policy.per_try_timeout": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.default_route_action.timeout": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.default_route_action.url_rewrite": {
+     "kinds": {
+      "string": [
+       "host_rewrite",
+       "path_prefix_rewrite"
+      ]
+     }
+    },
+    "path_matcher.default_route_action.weighted_backend_services": {
+     "kinds": {
+      "number": [
+       "weight"
+      ],
+      "single_block": [
+       "header_action"
+      ],
+      "string": [
+       "backend_service"
+      ]
+     },
+     "ranges": {
+      "weight": [
+       0,
+       1000
+      ]
+     },
+     "whole": [
+      "weight"
+     ]
+    },
+    "path_matcher.default_route_action.weighted_backend_services.header_action": {
+     "kinds": {
+      "block": [
+       "request_headers_to_add",
+       "response_headers_to_add"
+      ],
+      "list(string)": [
+       "request_headers_to_remove",
+       "response_headers_to_remove"
+      ]
+     }
+    },
+    "path_matcher.default_route_action.weighted_backend_services.header_action.request_headers_to_add": {
+     "kinds": {
+      "bool": [
+       "replace"
+      ],
+      "string": [
+       "header_name",
+       "header_value"
+      ]
+     }
+    },
+    "path_matcher.default_route_action.weighted_backend_services.header_action.response_headers_to_add": {
+     "kinds": {
+      "bool": [
+       "replace"
+      ],
+      "string": [
+       "header_name",
+       "header_value"
+      ]
+     }
+    },
+    "path_matcher.default_url_redirect": {
+     "kinds": {
+      "bool": [
+       "https_redirect",
+       "strip_query"
+      ],
+      "string": [
+       "host_redirect",
+       "path_redirect",
+       "prefix_redirect",
+       "redirect_response_code"
+      ]
+     },
+     "required": [
+      "strip_query"
+     ],
+     "values": {
+      "redirect_response_code": [
+       "FOUND",
+       "MOVED_PERMANENTLY_DEFAULT",
+       "PERMANENT_REDIRECT",
+       "SEE_OTHER",
+       "TEMPORARY_REDIRECT",
+       ""
+      ]
+     }
+    },
+    "path_matcher.header_action": {
+     "kinds": {
+      "block": [
+       "request_headers_to_add",
+       "response_headers_to_add"
+      ],
+      "list(string)": [
+       "request_headers_to_remove",
+       "response_headers_to_remove"
+      ]
+     }
+    },
+    "path_matcher.header_action.request_headers_to_add": {
+     "kinds": {
+      "bool": [
+       "replace"
+      ],
+      "string": [
+       "header_name",
+       "header_value"
+      ]
+     },
+     "required": [
+      "header_name",
+      "header_value",
+      "replace"
+     ]
+    },
+    "path_matcher.header_action.response_headers_to_add": {
+     "kinds": {
+      "bool": [
+       "replace"
+      ],
+      "string": [
+       "header_name",
+       "header_value"
+      ]
+     },
+     "required": [
+      "header_name",
+      "header_value",
+      "replace"
+     ]
+    },
+    "path_matcher.path_rule": {
+     "kinds": {
+      "set(string)": [
+       "paths"
+      ],
+      "single_block": [
+       "custom_error_response_policy",
+       "route_action",
+       "url_redirect"
+      ],
+      "string": [
+       "service"
+      ]
+     },
+     "required": [
+      "paths"
+     ]
+    },
+    "path_matcher.path_rule.custom_error_response_policy": {
+     "kinds": {
+      "block": [
+       "error_response_rule"
+      ],
+      "string": [
+       "error_service"
+      ]
+     }
+    },
+    "path_matcher.path_rule.custom_error_response_policy.error_response_rule": {
+     "kinds": {
+      "list(string)": [
+       "match_response_codes"
+      ],
+      "number": [
+       "override_response_code"
+      ],
+      "string": [
+       "path"
+      ]
+     },
+     "whole": [
+      "override_response_code"
+     ]
+    },
+    "path_matcher.path_rule.route_action": {
+     "kinds": {
+      "block": [
+       "weighted_backend_services"
+      ],
+      "single_block": [
+       "cache_policy",
+       "cors_policy",
+       "fault_injection_policy",
+       "image_optimization_policy",
+       "max_stream_duration",
+       "request_mirror_policy",
+       "retry_policy",
+       "timeout",
+       "url_rewrite"
+      ]
+     }
+    },
+    "path_matcher.path_rule.route_action.cache_policy": {
+     "kinds": {
+      "block": [
+       "negative_caching_policy"
+      ],
+      "bool": [
+       "negative_caching",
+       "request_coalescing"
+      ],
+      "list(string)": [
+       "cache_bypass_request_header_names"
+      ],
+      "single_block": [
+       "cache_key_policy",
+       "client_ttl",
+       "default_ttl",
+       "max_ttl",
+       "serve_while_stale"
+      ],
+      "string": [
+       "cache_mode"
+      ]
+     },
+     "values": {
+      "cache_mode": [
+       "USE_ORIGIN_HEADERS",
+       "FORCE_CACHE_ALL",
+       "CACHE_ALL_STATIC",
+       ""
+      ]
+     }
+    },
+    "path_matcher.path_rule.route_action.cache_policy.cache_key_policy": {
+     "kinds": {
+      "bool": [
+       "include_host",
+       "include_protocol",
+       "include_query_string"
+      ],
+      "list(string)": [
+       "excluded_query_parameters",
+       "included_cookie_names",
+       "included_header_names",
+       "included_query_parameters"
+      ]
+     }
+    },
+    "path_matcher.path_rule.route_action.cache_policy.client_ttl": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.path_rule.route_action.cache_policy.default_ttl": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.path_rule.route_action.cache_policy.max_ttl": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.path_rule.route_action.cache_policy.negative_caching_policy": {
+     "kinds": {
+      "number": [
+       "code"
+      ],
+      "single_block": [
+       "ttl"
+      ]
+     },
+     "whole": [
+      "code"
+     ]
+    },
+    "path_matcher.path_rule.route_action.cache_policy.negative_caching_policy.ttl": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "required": [
+      "seconds"
+     ]
+    },
+    "path_matcher.path_rule.route_action.cache_policy.serve_while_stale": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.path_rule.route_action.cors_policy": {
+     "kinds": {
+      "bool": [
+       "allow_credentials",
+       "disabled"
+      ],
+      "list(string)": [
+       "allow_headers",
+       "allow_methods",
+       "allow_origin_regexes",
+       "allow_origins",
+       "expose_headers"
+      ],
+      "number": [
+       "max_age"
+      ]
+     },
+     "required": [
+      "disabled"
+     ],
+     "whole": [
+      "max_age"
+     ]
+    },
+    "path_matcher.path_rule.route_action.fault_injection_policy": {
+     "kinds": {
+      "single_block": [
+       "abort",
+       "delay"
+      ]
+     }
+    },
+    "path_matcher.path_rule.route_action.fault_injection_policy.abort": {
+     "kinds": {
+      "number": [
+       "http_status",
+       "percentage"
+      ]
+     },
+     "required": [
+      "http_status",
+      "percentage"
+     ],
+     "whole": [
+      "http_status"
+     ]
+    },
+    "path_matcher.path_rule.route_action.fault_injection_policy.delay": {
+     "kinds": {
+      "number": [
+       "percentage"
+      ],
+      "single_block": [
+       "fixed_delay"
+      ]
+     },
+     "required": [
+      "fixed_delay",
+      "percentage"
+     ]
+    },
+    "path_matcher.path_rule.route_action.fault_injection_policy.delay.fixed_delay": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "required": [
+      "seconds"
+     ]
+    },
+    "path_matcher.path_rule.route_action.image_optimization_policy": {
+     "kinds": {
+      "string": [
+       "query_parameter_interpretation"
+      ]
+     },
+     "values": {
+      "query_parameter_interpretation": [
+       "DISABLED",
+       "ENABLED",
+       ""
+      ]
+     }
+    },
+    "path_matcher.path_rule.route_action.max_stream_duration": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.path_rule.route_action.request_mirror_policy": {
+     "kinds": {
+      "number": [
+       "mirror_percent"
+      ],
+      "string": [
+       "backend_service"
+      ]
+     },
+     "ranges": {
+      "mirror_percent": [
+       0,
+       100
+      ]
+     },
+     "required": [
+      "backend_service"
+     ]
+    },
+    "path_matcher.path_rule.route_action.retry_policy": {
+     "kinds": {
+      "list(string)": [
+       "retry_conditions"
+      ],
+      "number": [
+       "num_retries"
+      ],
+      "single_block": [
+       "per_try_timeout"
+      ]
+     },
+     "whole": [
+      "num_retries"
+     ]
+    },
+    "path_matcher.path_rule.route_action.retry_policy.per_try_timeout": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.path_rule.route_action.timeout": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.path_rule.route_action.url_rewrite": {
+     "kinds": {
+      "string": [
+       "host_rewrite",
+       "path_prefix_rewrite"
+      ]
+     }
+    },
+    "path_matcher.path_rule.route_action.weighted_backend_services": {
+     "kinds": {
+      "number": [
+       "weight"
+      ],
+      "single_block": [
+       "header_action"
+      ],
+      "string": [
+       "backend_service"
+      ]
+     },
+     "required": [
+      "backend_service",
+      "weight"
+     ],
+     "whole": [
+      "weight"
+     ]
+    },
+    "path_matcher.path_rule.route_action.weighted_backend_services.header_action": {
+     "kinds": {
+      "block": [
+       "request_headers_to_add",
+       "response_headers_to_add"
+      ],
+      "list(string)": [
+       "request_headers_to_remove",
+       "response_headers_to_remove"
+      ]
+     }
+    },
+    "path_matcher.path_rule.route_action.weighted_backend_services.header_action.request_headers_to_add": {
+     "kinds": {
+      "bool": [
+       "replace"
+      ],
+      "string": [
+       "header_name",
+       "header_value"
+      ]
+     },
+     "required": [
+      "header_name",
+      "header_value",
+      "replace"
+     ]
+    },
+    "path_matcher.path_rule.route_action.weighted_backend_services.header_action.response_headers_to_add": {
+     "kinds": {
+      "bool": [
+       "replace"
+      ],
+      "string": [
+       "header_name",
+       "header_value"
+      ]
+     },
+     "required": [
+      "header_name",
+      "header_value",
+      "replace"
+     ]
+    },
+    "path_matcher.path_rule.url_redirect": {
+     "kinds": {
+      "bool": [
+       "https_redirect",
+       "strip_query"
+      ],
+      "string": [
+       "host_redirect",
+       "path_redirect",
+       "prefix_redirect",
+       "redirect_response_code"
+      ]
+     },
+     "required": [
+      "strip_query"
+     ],
+     "values": {
+      "redirect_response_code": [
+       "FOUND",
+       "MOVED_PERMANENTLY_DEFAULT",
+       "PERMANENT_REDIRECT",
+       "SEE_OTHER",
+       "TEMPORARY_REDIRECT",
+       ""
+      ]
+     }
+    },
+    "path_matcher.route_rules": {
+     "kinds": {
+      "block": [
+       "match_rules"
+      ],
+      "number": [
+       "priority"
+      ],
+      "single_block": [
+       "custom_error_response_policy",
+       "header_action",
+       "route_action",
+       "url_redirect"
+      ],
+      "string": [
+       "service"
+      ]
+     },
+     "required": [
+      "priority"
+     ],
+     "whole": [
+      "priority"
+     ]
+    },
+    "path_matcher.route_rules.custom_error_response_policy": {
+     "kinds": {
+      "block": [
+       "error_response_rule"
+      ],
+      "string": [
+       "error_service"
+      ]
+     }
+    },
+    "path_matcher.route_rules.custom_error_response_policy.error_response_rule": {
+     "kinds": {
+      "list(string)": [
+       "match_response_codes"
+      ],
+      "number": [
+       "override_response_code"
+      ],
+      "string": [
+       "path"
+      ]
+     },
+     "whole": [
+      "override_response_code"
+     ]
+    },
+    "path_matcher.route_rules.header_action": {
+     "kinds": {
+      "block": [
+       "request_headers_to_add",
+       "response_headers_to_add"
+      ],
+      "list(string)": [
+       "request_headers_to_remove",
+       "response_headers_to_remove"
+      ]
+     }
+    },
+    "path_matcher.route_rules.header_action.request_headers_to_add": {
+     "kinds": {
+      "bool": [
+       "replace"
+      ],
+      "string": [
+       "header_name",
+       "header_value"
+      ]
+     },
+     "required": [
+      "header_name",
+      "header_value",
+      "replace"
+     ]
+    },
+    "path_matcher.route_rules.header_action.response_headers_to_add": {
+     "kinds": {
+      "bool": [
+       "replace"
+      ],
+      "string": [
+       "header_name",
+       "header_value"
+      ]
+     },
+     "required": [
+      "header_name",
+      "header_value",
+      "replace"
+     ]
+    },
+    "path_matcher.route_rules.match_rules": {
+     "kinds": {
+      "block": [
+       "header_matches",
+       "metadata_filters",
+       "query_parameter_matches"
+      ],
+      "bool": [
+       "ignore_case"
+      ],
+      "string": [
+       "full_path_match",
+       "path_template_match",
+       "prefix_match",
+       "regex_match"
+      ]
+     }
+    },
+    "path_matcher.route_rules.match_rules.header_matches": {
+     "kinds": {
+      "bool": [
+       "invert_match",
+       "present_match"
+      ],
+      "single_block": [
+       "range_match"
+      ],
+      "string": [
+       "exact_match",
+       "header_name",
+       "prefix_match",
+       "regex_match",
+       "suffix_match"
+      ]
+     },
+     "required": [
+      "header_name"
+     ]
+    },
+    "path_matcher.route_rules.match_rules.header_matches.range_match": {
+     "kinds": {
+      "number": [
+       "range_end",
+       "range_start"
+      ]
+     },
+     "required": [
+      "range_end",
+      "range_start"
+     ],
+     "whole": [
+      "range_end",
+      "range_start"
+     ]
+    },
+    "path_matcher.route_rules.match_rules.metadata_filters": {
+     "kinds": {
+      "block": [
+       "filter_labels"
+      ],
+      "string": [
+       "filter_match_criteria"
+      ]
+     },
+     "required": [
+      "filter_labels",
+      "filter_match_criteria"
+     ],
+     "values": {
+      "filter_match_criteria": [
+       "MATCH_ALL",
+       "MATCH_ANY"
+      ]
+     }
+    },
+    "path_matcher.route_rules.match_rules.metadata_filters.filter_labels": {
+     "kinds": {
+      "string": [
+       "name",
+       "value"
+      ]
+     },
+     "required": [
+      "name",
+      "value"
+     ]
+    },
+    "path_matcher.route_rules.match_rules.query_parameter_matches": {
+     "kinds": {
+      "bool": [
+       "present_match"
+      ],
+      "string": [
+       "exact_match",
+       "name",
+       "regex_match"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "path_matcher.route_rules.route_action": {
+     "kinds": {
+      "block": [
+       "weighted_backend_services"
+      ],
+      "single_block": [
+       "cache_policy",
+       "cors_policy",
+       "fault_injection_policy",
+       "image_optimization_policy",
+       "max_stream_duration",
+       "request_mirror_policy",
+       "retry_policy",
+       "timeout",
+       "url_rewrite"
+      ]
+     }
+    },
+    "path_matcher.route_rules.route_action.cache_policy": {
+     "kinds": {
+      "block": [
+       "negative_caching_policy"
+      ],
+      "bool": [
+       "negative_caching",
+       "request_coalescing"
+      ],
+      "list(string)": [
+       "cache_bypass_request_header_names"
+      ],
+      "single_block": [
+       "cache_key_policy",
+       "client_ttl",
+       "default_ttl",
+       "max_ttl",
+       "serve_while_stale"
+      ],
+      "string": [
+       "cache_mode"
+      ]
+     },
+     "values": {
+      "cache_mode": [
+       "USE_ORIGIN_HEADERS",
+       "FORCE_CACHE_ALL",
+       "CACHE_ALL_STATIC",
+       ""
+      ]
+     }
+    },
+    "path_matcher.route_rules.route_action.cache_policy.cache_key_policy": {
+     "kinds": {
+      "bool": [
+       "include_host",
+       "include_protocol",
+       "include_query_string"
+      ],
+      "list(string)": [
+       "excluded_query_parameters",
+       "included_cookie_names",
+       "included_header_names",
+       "included_query_parameters"
+      ]
+     }
+    },
+    "path_matcher.route_rules.route_action.cache_policy.client_ttl": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.route_rules.route_action.cache_policy.default_ttl": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.route_rules.route_action.cache_policy.max_ttl": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.route_rules.route_action.cache_policy.negative_caching_policy": {
+     "kinds": {
+      "number": [
+       "code"
+      ],
+      "single_block": [
+       "ttl"
+      ]
+     },
+     "whole": [
+      "code"
+     ]
+    },
+    "path_matcher.route_rules.route_action.cache_policy.negative_caching_policy.ttl": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "required": [
+      "seconds"
+     ]
+    },
+    "path_matcher.route_rules.route_action.cache_policy.serve_while_stale": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "ranges": {
+      "nanos": [
+       0,
+       0
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.route_rules.route_action.cors_policy": {
+     "kinds": {
+      "bool": [
+       "allow_credentials",
+       "disabled"
+      ],
+      "list(string)": [
+       "allow_headers",
+       "allow_methods",
+       "allow_origin_regexes",
+       "allow_origins",
+       "expose_headers"
+      ],
+      "number": [
+       "max_age"
+      ]
+     },
+     "whole": [
+      "max_age"
+     ]
+    },
+    "path_matcher.route_rules.route_action.fault_injection_policy": {
+     "kinds": {
+      "single_block": [
+       "abort",
+       "delay"
+      ]
+     }
+    },
+    "path_matcher.route_rules.route_action.fault_injection_policy.abort": {
+     "kinds": {
+      "number": [
+       "http_status",
+       "percentage"
+      ]
+     },
+     "whole": [
+      "http_status"
+     ]
+    },
+    "path_matcher.route_rules.route_action.fault_injection_policy.delay": {
+     "kinds": {
+      "number": [
+       "percentage"
+      ],
+      "single_block": [
+       "fixed_delay"
+      ]
+     }
+    },
+    "path_matcher.route_rules.route_action.fault_injection_policy.delay.fixed_delay": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "required": [
+      "seconds"
+     ]
+    },
+    "path_matcher.route_rules.route_action.image_optimization_policy": {
+     "kinds": {
+      "string": [
+       "query_parameter_interpretation"
+      ]
+     },
+     "values": {
+      "query_parameter_interpretation": [
+       "DISABLED",
+       "ENABLED",
+       ""
+      ]
+     }
+    },
+    "path_matcher.route_rules.route_action.max_stream_duration": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.route_rules.route_action.request_mirror_policy": {
+     "kinds": {
+      "number": [
+       "mirror_percent"
+      ],
+      "string": [
+       "backend_service"
+      ]
+     },
+     "ranges": {
+      "mirror_percent": [
+       0,
+       100
+      ]
+     },
+     "required": [
+      "backend_service"
+     ]
+    },
+    "path_matcher.route_rules.route_action.retry_policy": {
+     "kinds": {
+      "list(string)": [
+       "retry_conditions"
+      ],
+      "number": [
+       "num_retries"
+      ],
+      "single_block": [
+       "per_try_timeout"
+      ]
+     },
+     "required": [
+      "num_retries"
+     ],
+     "whole": [
+      "num_retries"
+     ]
+    },
+    "path_matcher.route_rules.route_action.retry_policy.per_try_timeout": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.route_rules.route_action.timeout": {
+     "kinds": {
+      "number": [
+       "nanos"
+      ],
+      "string": [
+       "seconds"
+      ]
+     },
+     "required": [
+      "seconds"
+     ],
+     "whole": [
+      "nanos"
+     ]
+    },
+    "path_matcher.route_rules.route_action.url_rewrite": {
+     "kinds": {
+      "single_block": [
+       "regex_rewrite"
+      ],
+      "string": [
+       "host_rewrite",
+       "path_prefix_rewrite",
+       "path_template_rewrite"
+      ]
+     }
+    },
+    "path_matcher.route_rules.route_action.url_rewrite.regex_rewrite": {
+     "kinds": {
+      "string": [
+       "path_pattern",
+       "path_substitution"
+      ]
+     },
+     "required": [
+      "path_pattern",
+      "path_substitution"
+     ]
+    },
+    "path_matcher.route_rules.route_action.weighted_backend_services": {
+     "kinds": {
+      "number": [
+       "weight"
+      ],
+      "single_block": [
+       "header_action"
+      ],
+      "string": [
+       "backend_service"
+      ]
+     },
+     "required": [
+      "backend_service",
+      "weight"
+     ],
+     "whole": [
+      "weight"
+     ]
+    },
+    "path_matcher.route_rules.route_action.weighted_backend_services.header_action": {
+     "kinds": {
+      "block": [
+       "request_headers_to_add",
+       "response_headers_to_add"
+      ],
+      "list(string)": [
+       "request_headers_to_remove",
+       "response_headers_to_remove"
+      ]
+     }
+    },
+    "path_matcher.route_rules.route_action.weighted_backend_services.header_action.request_headers_to_add": {
+     "kinds": {
+      "bool": [
+       "replace"
+      ],
+      "string": [
+       "header_name",
+       "header_value"
+      ]
+     },
+     "required": [
+      "header_name",
+      "header_value",
+      "replace"
+     ]
+    },
+    "path_matcher.route_rules.route_action.weighted_backend_services.header_action.response_headers_to_add": {
+     "kinds": {
+      "bool": [
+       "replace"
+      ],
+      "string": [
+       "header_name",
+       "header_value"
+      ]
+     },
+     "required": [
+      "header_name",
+      "header_value",
+      "replace"
+     ]
+    },
+    "path_matcher.route_rules.url_redirect": {
+     "kinds": {
+      "bool": [
+       "https_redirect",
+       "strip_query"
+      ],
+      "string": [
+       "host_redirect",
+       "path_redirect",
+       "prefix_redirect",
+       "redirect_response_code"
+      ]
+     },
+     "values": {
+      "redirect_response_code": [
+       "FOUND",
+       "MOVED_PERMANENTLY_DEFAULT",
+       "PERMANENT_REDIRECT",
+       "SEE_OTHER",
+       "TEMPORARY_REDIRECT",
+       ""
+      ]
+     }
+    },
+    "test": {
+     "kinds": {
+      "block": [
+       "headers"
+      ],
+      "number": [
+       "expected_redirect_response_code"
+      ],
+      "string": [
+       "description",
+       "expected_output_url",
+       "host",
+       "path",
+       "service"
+      ]
+     },
+     "required": [
+      "host",
+      "path"
+     ],
+     "whole": [
+      "expected_redirect_response_code"
+     ]
+    },
+    "test.headers": {
+     "kinds": {
+      "string": [
+       "name",
+       "value"
+      ]
+     },
+     "required": [
+      "name",
+      "value"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "update"
+      ]
+     }
+    }
+   },
+   "computed_when_absent": [
+    "deletion_policy",
+    "id",
+    "project"
+   ],
+   "force_new_top_level": [
+    "name",
+    "project"
+   ],
+   "nested_blocks": {
+    "default_custom_error_response_policy": [
+     "error_response_rule",
+     "error_service"
+    ],
+    "default_custom_error_response_policy.error_response_rule": [
+     "match_response_codes",
+     "override_response_code",
+     "path"
+    ],
+    "default_route_action": [
+     "cache_policy",
+     "cors_policy",
+     "fault_injection_policy",
+     "image_optimization_policy",
+     "max_stream_duration",
+     "request_mirror_policy",
+     "retry_policy",
+     "timeout",
+     "url_rewrite",
+     "weighted_backend_services"
+    ],
+    "default_route_action.cache_policy": [
+     "cache_bypass_request_header_names",
+     "cache_key_policy",
+     "cache_mode",
+     "client_ttl",
+     "default_ttl",
+     "max_ttl",
+     "negative_caching",
+     "negative_caching_policy",
+     "request_coalescing",
+     "serve_while_stale"
+    ],
+    "default_route_action.cache_policy.cache_key_policy": [
+     "excluded_query_parameters",
+     "include_host",
+     "include_protocol",
+     "include_query_string",
+     "included_cookie_names",
+     "included_header_names",
+     "included_query_parameters"
+    ],
+    "default_route_action.cache_policy.client_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.cache_policy.default_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.cache_policy.max_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.cache_policy.negative_caching_policy": [
+     "code",
+     "ttl"
+    ],
+    "default_route_action.cache_policy.negative_caching_policy.ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.cache_policy.serve_while_stale": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.cors_policy": [
+     "allow_credentials",
+     "allow_headers",
+     "allow_methods",
+     "allow_origin_regexes",
+     "allow_origins",
+     "disabled",
+     "expose_headers",
+     "max_age"
+    ],
+    "default_route_action.fault_injection_policy": [
+     "abort",
+     "delay"
+    ],
+    "default_route_action.fault_injection_policy.abort": [
+     "http_status",
+     "percentage"
+    ],
+    "default_route_action.fault_injection_policy.delay": [
+     "fixed_delay",
+     "percentage"
+    ],
+    "default_route_action.fault_injection_policy.delay.fixed_delay": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.image_optimization_policy": [
+     "query_parameter_interpretation"
+    ],
+    "default_route_action.max_stream_duration": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.request_mirror_policy": [
+     "backend_service",
+     "mirror_percent"
+    ],
+    "default_route_action.retry_policy": [
+     "num_retries",
+     "per_try_timeout",
+     "retry_conditions"
+    ],
+    "default_route_action.retry_policy.per_try_timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "default_route_action.url_rewrite": [
+     "host_rewrite",
+     "path_prefix_rewrite"
+    ],
+    "default_route_action.weighted_backend_services": [
+     "backend_service",
+     "header_action",
+     "weight"
+    ],
+    "default_route_action.weighted_backend_services.header_action": [
+     "request_headers_to_add",
+     "request_headers_to_remove",
+     "response_headers_to_add",
+     "response_headers_to_remove"
+    ],
+    "default_route_action.weighted_backend_services.header_action.request_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "default_route_action.weighted_backend_services.header_action.response_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "default_url_redirect": [
+     "host_redirect",
+     "https_redirect",
+     "path_redirect",
+     "prefix_redirect",
+     "redirect_response_code",
+     "strip_query"
+    ],
+    "header_action": [
+     "request_headers_to_add",
+     "request_headers_to_remove",
+     "response_headers_to_add",
+     "response_headers_to_remove"
+    ],
+    "header_action.request_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "header_action.response_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "host_rule": [
+     "description",
+     "hosts",
+     "path_matcher"
+    ],
+    "path_matcher": [
+     "default_custom_error_response_policy",
+     "default_route_action",
+     "default_service",
+     "default_url_redirect",
+     "description",
+     "header_action",
+     "name",
+     "path_rule",
+     "route_rules"
+    ],
+    "path_matcher.default_custom_error_response_policy": [
+     "error_response_rule",
+     "error_service"
+    ],
+    "path_matcher.default_custom_error_response_policy.error_response_rule": [
+     "match_response_codes",
+     "override_response_code",
+     "path"
+    ],
+    "path_matcher.default_route_action": [
+     "cache_policy",
+     "cors_policy",
+     "fault_injection_policy",
+     "image_optimization_policy",
+     "max_stream_duration",
+     "request_mirror_policy",
+     "retry_policy",
+     "timeout",
+     "url_rewrite",
+     "weighted_backend_services"
+    ],
+    "path_matcher.default_route_action.cache_policy": [
+     "cache_bypass_request_header_names",
+     "cache_key_policy",
+     "cache_mode",
+     "client_ttl",
+     "default_ttl",
+     "max_ttl",
+     "negative_caching",
+     "negative_caching_policy",
+     "request_coalescing",
+     "serve_while_stale"
+    ],
+    "path_matcher.default_route_action.cache_policy.cache_key_policy": [
+     "excluded_query_parameters",
+     "include_host",
+     "include_protocol",
+     "include_query_string",
+     "included_cookie_names",
+     "included_header_names",
+     "included_query_parameters"
+    ],
+    "path_matcher.default_route_action.cache_policy.client_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.cache_policy.default_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.cache_policy.max_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.cache_policy.negative_caching_policy": [
+     "code",
+     "ttl"
+    ],
+    "path_matcher.default_route_action.cache_policy.negative_caching_policy.ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.cache_policy.serve_while_stale": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.cors_policy": [
+     "allow_credentials",
+     "allow_headers",
+     "allow_methods",
+     "allow_origin_regexes",
+     "allow_origins",
+     "disabled",
+     "expose_headers",
+     "max_age"
+    ],
+    "path_matcher.default_route_action.fault_injection_policy": [
+     "abort",
+     "delay"
+    ],
+    "path_matcher.default_route_action.fault_injection_policy.abort": [
+     "http_status",
+     "percentage"
+    ],
+    "path_matcher.default_route_action.fault_injection_policy.delay": [
+     "fixed_delay",
+     "percentage"
+    ],
+    "path_matcher.default_route_action.fault_injection_policy.delay.fixed_delay": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.image_optimization_policy": [
+     "query_parameter_interpretation"
+    ],
+    "path_matcher.default_route_action.max_stream_duration": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.request_mirror_policy": [
+     "backend_service",
+     "mirror_percent"
+    ],
+    "path_matcher.default_route_action.retry_policy": [
+     "num_retries",
+     "per_try_timeout",
+     "retry_conditions"
+    ],
+    "path_matcher.default_route_action.retry_policy.per_try_timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.default_route_action.url_rewrite": [
+     "host_rewrite",
+     "path_prefix_rewrite"
+    ],
+    "path_matcher.default_route_action.weighted_backend_services": [
+     "backend_service",
+     "header_action",
+     "weight"
+    ],
+    "path_matcher.default_route_action.weighted_backend_services.header_action": [
+     "request_headers_to_add",
+     "request_headers_to_remove",
+     "response_headers_to_add",
+     "response_headers_to_remove"
+    ],
+    "path_matcher.default_route_action.weighted_backend_services.header_action.request_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.default_route_action.weighted_backend_services.header_action.response_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.default_url_redirect": [
+     "host_redirect",
+     "https_redirect",
+     "path_redirect",
+     "prefix_redirect",
+     "redirect_response_code",
+     "strip_query"
+    ],
+    "path_matcher.header_action": [
+     "request_headers_to_add",
+     "request_headers_to_remove",
+     "response_headers_to_add",
+     "response_headers_to_remove"
+    ],
+    "path_matcher.header_action.request_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.header_action.response_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.path_rule": [
+     "custom_error_response_policy",
+     "paths",
+     "route_action",
+     "service",
+     "url_redirect"
+    ],
+    "path_matcher.path_rule.custom_error_response_policy": [
+     "error_response_rule",
+     "error_service"
+    ],
+    "path_matcher.path_rule.custom_error_response_policy.error_response_rule": [
+     "match_response_codes",
+     "override_response_code",
+     "path"
+    ],
+    "path_matcher.path_rule.route_action": [
+     "cache_policy",
+     "cors_policy",
+     "fault_injection_policy",
+     "image_optimization_policy",
+     "max_stream_duration",
+     "request_mirror_policy",
+     "retry_policy",
+     "timeout",
+     "url_rewrite",
+     "weighted_backend_services"
+    ],
+    "path_matcher.path_rule.route_action.cache_policy": [
+     "cache_bypass_request_header_names",
+     "cache_key_policy",
+     "cache_mode",
+     "client_ttl",
+     "default_ttl",
+     "max_ttl",
+     "negative_caching",
+     "negative_caching_policy",
+     "request_coalescing",
+     "serve_while_stale"
+    ],
+    "path_matcher.path_rule.route_action.cache_policy.cache_key_policy": [
+     "excluded_query_parameters",
+     "include_host",
+     "include_protocol",
+     "include_query_string",
+     "included_cookie_names",
+     "included_header_names",
+     "included_query_parameters"
+    ],
+    "path_matcher.path_rule.route_action.cache_policy.client_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.cache_policy.default_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.cache_policy.max_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.cache_policy.negative_caching_policy": [
+     "code",
+     "ttl"
+    ],
+    "path_matcher.path_rule.route_action.cache_policy.negative_caching_policy.ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.cache_policy.serve_while_stale": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.cors_policy": [
+     "allow_credentials",
+     "allow_headers",
+     "allow_methods",
+     "allow_origin_regexes",
+     "allow_origins",
+     "disabled",
+     "expose_headers",
+     "max_age"
+    ],
+    "path_matcher.path_rule.route_action.fault_injection_policy": [
+     "abort",
+     "delay"
+    ],
+    "path_matcher.path_rule.route_action.fault_injection_policy.abort": [
+     "http_status",
+     "percentage"
+    ],
+    "path_matcher.path_rule.route_action.fault_injection_policy.delay": [
+     "fixed_delay",
+     "percentage"
+    ],
+    "path_matcher.path_rule.route_action.fault_injection_policy.delay.fixed_delay": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.image_optimization_policy": [
+     "query_parameter_interpretation"
+    ],
+    "path_matcher.path_rule.route_action.max_stream_duration": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.request_mirror_policy": [
+     "backend_service",
+     "mirror_percent"
+    ],
+    "path_matcher.path_rule.route_action.retry_policy": [
+     "num_retries",
+     "per_try_timeout",
+     "retry_conditions"
+    ],
+    "path_matcher.path_rule.route_action.retry_policy.per_try_timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.path_rule.route_action.url_rewrite": [
+     "host_rewrite",
+     "path_prefix_rewrite"
+    ],
+    "path_matcher.path_rule.route_action.weighted_backend_services": [
+     "backend_service",
+     "header_action",
+     "weight"
+    ],
+    "path_matcher.path_rule.route_action.weighted_backend_services.header_action": [
+     "request_headers_to_add",
+     "request_headers_to_remove",
+     "response_headers_to_add",
+     "response_headers_to_remove"
+    ],
+    "path_matcher.path_rule.route_action.weighted_backend_services.header_action.request_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.path_rule.route_action.weighted_backend_services.header_action.response_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.path_rule.url_redirect": [
+     "host_redirect",
+     "https_redirect",
+     "path_redirect",
+     "prefix_redirect",
+     "redirect_response_code",
+     "strip_query"
+    ],
+    "path_matcher.route_rules": [
+     "custom_error_response_policy",
+     "header_action",
+     "match_rules",
+     "priority",
+     "route_action",
+     "service",
+     "url_redirect"
+    ],
+    "path_matcher.route_rules.custom_error_response_policy": [
+     "error_response_rule",
+     "error_service"
+    ],
+    "path_matcher.route_rules.custom_error_response_policy.error_response_rule": [
+     "match_response_codes",
+     "override_response_code",
+     "path"
+    ],
+    "path_matcher.route_rules.header_action": [
+     "request_headers_to_add",
+     "request_headers_to_remove",
+     "response_headers_to_add",
+     "response_headers_to_remove"
+    ],
+    "path_matcher.route_rules.header_action.request_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.route_rules.header_action.response_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.route_rules.match_rules": [
+     "full_path_match",
+     "header_matches",
+     "ignore_case",
+     "metadata_filters",
+     "path_template_match",
+     "prefix_match",
+     "query_parameter_matches",
+     "regex_match"
+    ],
+    "path_matcher.route_rules.match_rules.header_matches": [
+     "exact_match",
+     "header_name",
+     "invert_match",
+     "prefix_match",
+     "present_match",
+     "range_match",
+     "regex_match",
+     "suffix_match"
+    ],
+    "path_matcher.route_rules.match_rules.header_matches.range_match": [
+     "range_end",
+     "range_start"
+    ],
+    "path_matcher.route_rules.match_rules.metadata_filters": [
+     "filter_labels",
+     "filter_match_criteria"
+    ],
+    "path_matcher.route_rules.match_rules.metadata_filters.filter_labels": [
+     "name",
+     "value"
+    ],
+    "path_matcher.route_rules.match_rules.query_parameter_matches": [
+     "exact_match",
+     "name",
+     "present_match",
+     "regex_match"
+    ],
+    "path_matcher.route_rules.route_action": [
+     "cache_policy",
+     "cors_policy",
+     "fault_injection_policy",
+     "image_optimization_policy",
+     "max_stream_duration",
+     "request_mirror_policy",
+     "retry_policy",
+     "timeout",
+     "url_rewrite",
+     "weighted_backend_services"
+    ],
+    "path_matcher.route_rules.route_action.cache_policy": [
+     "cache_bypass_request_header_names",
+     "cache_key_policy",
+     "cache_mode",
+     "client_ttl",
+     "default_ttl",
+     "max_ttl",
+     "negative_caching",
+     "negative_caching_policy",
+     "request_coalescing",
+     "serve_while_stale"
+    ],
+    "path_matcher.route_rules.route_action.cache_policy.cache_key_policy": [
+     "excluded_query_parameters",
+     "include_host",
+     "include_protocol",
+     "include_query_string",
+     "included_cookie_names",
+     "included_header_names",
+     "included_query_parameters"
+    ],
+    "path_matcher.route_rules.route_action.cache_policy.client_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.cache_policy.default_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.cache_policy.max_ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.cache_policy.negative_caching_policy": [
+     "code",
+     "ttl"
+    ],
+    "path_matcher.route_rules.route_action.cache_policy.negative_caching_policy.ttl": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.cache_policy.serve_while_stale": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.cors_policy": [
+     "allow_credentials",
+     "allow_headers",
+     "allow_methods",
+     "allow_origin_regexes",
+     "allow_origins",
+     "disabled",
+     "expose_headers",
+     "max_age"
+    ],
+    "path_matcher.route_rules.route_action.fault_injection_policy": [
+     "abort",
+     "delay"
+    ],
+    "path_matcher.route_rules.route_action.fault_injection_policy.abort": [
+     "http_status",
+     "percentage"
+    ],
+    "path_matcher.route_rules.route_action.fault_injection_policy.delay": [
+     "fixed_delay",
+     "percentage"
+    ],
+    "path_matcher.route_rules.route_action.fault_injection_policy.delay.fixed_delay": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.image_optimization_policy": [
+     "query_parameter_interpretation"
+    ],
+    "path_matcher.route_rules.route_action.max_stream_duration": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.request_mirror_policy": [
+     "backend_service",
+     "mirror_percent"
+    ],
+    "path_matcher.route_rules.route_action.retry_policy": [
+     "num_retries",
+     "per_try_timeout",
+     "retry_conditions"
+    ],
+    "path_matcher.route_rules.route_action.retry_policy.per_try_timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.timeout": [
+     "nanos",
+     "seconds"
+    ],
+    "path_matcher.route_rules.route_action.url_rewrite": [
+     "host_rewrite",
+     "path_prefix_rewrite",
+     "path_template_rewrite",
+     "regex_rewrite"
+    ],
+    "path_matcher.route_rules.route_action.url_rewrite.regex_rewrite": [
+     "path_pattern",
+     "path_substitution"
+    ],
+    "path_matcher.route_rules.route_action.weighted_backend_services": [
+     "backend_service",
+     "header_action",
+     "weight"
+    ],
+    "path_matcher.route_rules.route_action.weighted_backend_services.header_action": [
+     "request_headers_to_add",
+     "request_headers_to_remove",
+     "response_headers_to_add",
+     "response_headers_to_remove"
+    ],
+    "path_matcher.route_rules.route_action.weighted_backend_services.header_action.request_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.route_rules.route_action.weighted_backend_services.header_action.response_headers_to_add": [
+     "header_name",
+     "header_value",
+     "replace"
+    ],
+    "path_matcher.route_rules.url_redirect": [
+     "host_redirect",
+     "https_redirect",
+     "path_redirect",
+     "prefix_redirect",
+     "redirect_response_code",
+     "strip_query"
+    ],
+    "test": [
+     "description",
+     "expected_output_url",
+     "expected_redirect_response_code",
+     "headers",
+     "host",
+     "path",
+     "service"
+    ],
+    "test.headers": [
+     "name",
+     "value"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "update"
+    ]
+   },
+   "read_only": [
+    "creation_timestamp",
+    "fingerprint",
+    "map_id",
+    "self_link"
+   ],
+   "required": [
+    "name"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "creation_timestamp",
+    "default_custom_error_response_policy",
+    "default_route_action",
+    "default_service",
+    "default_url_redirect",
+    "deletion_policy",
+    "depends_on",
+    "description",
+    "dynamic",
+    "fingerprint",
+    "for_each",
+    "header_action",
+    "host_rule",
+    "id",
+    "lifecycle",
+    "map_id",
+    "name",
+    "path_matcher",
+    "project",
+    "provider",
+    "provisioner",
+    "self_link",
+    "test",
+    "timeouts"
+   ]
+  }
+ }
+}

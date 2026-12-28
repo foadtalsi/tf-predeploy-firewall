@@ -53,6 +53,7 @@ from .destroyed_modules import destroyed_through_modules
 from .fix import validate_fix
 from .schema_checks import ForceNewChangeRule
 from .unresolved import GUARD_CATEGORIES
+from .validity import forget_called_modules
 from .weakened import (
     ProtectionRemovedRule,
     ProviderLocationChangedRule,
@@ -127,6 +128,8 @@ class ScopeCache:
     __slots__ = (
         "_calls_by_directory",
         "_dir_resources_by_directory",
+        "_files_on_disk",
+        "_head_by_directory",
         "_head_by_path",
         "_module_scopes",
         "_pins_by_directory",
@@ -156,6 +159,12 @@ class ScopeCache:
         # All scanned files, indexed by path, so constraints in sibling versions.tf files work
         # even without repo_dir.
         self._head_by_path = head_by_path or {}
+        self._head_by_directory: dict[str, dict[str, bytes]] = {}
+        for path, content in self._head_by_path.items():
+            if _is_scope_file(path):
+                in_directory = self._head_by_directory.setdefault(str(Path(path).parent), {})
+                in_directory[path] = content
+        self._files_on_disk: dict[str, dict[str, bytes]] = {}
 
     def provider_pins_for(self, path: str) -> dict[str, ProviderPin]:
         """The provider versions the module holding this file can run with, preferring scanned
@@ -307,10 +316,9 @@ class ScopeCache:
     ) -> dict[str, bytes]:
         """A directory's Terraform and auto-loaded variable files: disk first, then the scanned
         contents, then this file's head content, so the revision under review wins."""
-        files = self._read_dir(directory) if self.repo_dir else {}
-        for other, content in self._head_by_path.items():
-            if str(Path(other).parent) == directory and _is_scope_file(other):
-                files[other] = content
+        if directory not in self._files_on_disk:
+            self._files_on_disk[directory] = self._read_dir(directory) if self.repo_dir else {}
+        files = {**self._files_on_disk[directory], **self._head_by_directory.get(directory, {})}
         for removed in self._removed_paths:
             files.pop(removed, None)
         if path is not None and head_content is not None:
@@ -603,6 +611,7 @@ def _run(
     """Scan files and apply exclusions. Report HCL errors as findings while continuing with other
     files.
     """
+    forget_called_modules()
     findings: list[Finding] = []
     inline_by_file: dict[str, dict[int, set[str]]] = {}
     changed_attrs: dict[str, set[ChangedAttrKey]] = {}
@@ -911,6 +920,11 @@ def _parse_base(
     return parse_file_with_context(changed_file.path, changed_file.base_content, scope)
 
 
+def _rules_that_read_values(ruleset: list[Rule]) -> list[Rule]:
+    """The rules that can find something else when the same file is read with other values."""
+    return [rule for rule in ruleset if not getattr(rule, "reads_only_the_text", False)]
+
+
 def with_instance_findings(
     file_input: FileInput,
     already_found: list[Finding],
@@ -939,7 +953,7 @@ def with_instance_findings(
         base_resources={},
     )
     instance_findings: list[Finding] = []
-    for rule in ruleset:
+    for rule in _rules_that_read_values(ruleset):
         instance_findings.extend(rule.check(instance_input, knowledge_base))
 
     still_unreadable = {
@@ -1213,6 +1227,7 @@ def findings_through_module_calls(
     """
     seen = {_finding_key(finding) for finding in already_found}
     found: list[Finding] = []
+    ruleset = _rules_that_read_values(ruleset)
     for call in calls:
         scope = scopes.for_module_call(path, head_content, call)
         try:
@@ -1369,6 +1384,11 @@ SCHEMA_DERIVED_RULES = frozenset(
         "unknown_block",
         "invalid_argument_type",
         "unknown_data_or_provider_argument",
+        "attribute_misread",
+        "block_written_twice",
+        "combination_not_accepted",
+        "unknown_resource_type",
+        "value_not_accepted",
     }
 )
 

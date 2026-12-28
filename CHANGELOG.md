@@ -7,6 +7,7 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 
 | Version | Date | In one line |
 |---|---|---|
+| v1.22.0 | 2026-12-28 | Twenty-one experimental rules for what `terraform validate` or the apply refuses: values, arguments that need or exclude each other, resources that do not go together; faster scans of large repositories |
 | v1.21.0 | 2026-12-28 | Fourteen experimental rules for mistakes public repositories had to repair, and no more false blocks on Terragrunt projects and on modules under `.terraform` |
 | v1.20.0 | 2026-12-26 | Reports name what to fix first, long pull request comments are posted, fewer false blocks after reading the findings of 64 public repositories |
 | v1.19.0 | 2026-12-25 | Far fewer false blocks: guarded `[0]` reads, public values in `.tfvars`, references to a secret, folders shared between modules |
@@ -35,6 +36,72 @@ release; see the [usage guide](docs/usage.md) for current behavior.
 | v1.2.x | 2026-08-24 to 2026-09-06 | Fail-closed analysis, benchmark and rule maturity, release attestations |
 
 ## [Unreleased]
+
+## [v1.22.0] - 2026-12-28
+
+### Added
+
+- The scanner now knows, for every argument of the resource types and data sources it covers, its
+  kind (text, number, list, block), whether it is required, the values, numbers, lengths and
+  characters the provider accepts, and which arguments exclude or need each other. They come from
+  the providers' schemas and from what each provider answers to `terraform validate`.
+- Twenty-one experimental rules, which report and never block, for what Terraform, a provider or a
+  cloud refuses:
+  - `value_not_accepted`: `retention_in_days = 45`, `type = "RollingUpdates"`, a name that is too long or
+    holds a character the provider refuses;
+  - `combination_not_accepted`: arguments that exclude each other, or one without the one it needs;
+  - `block_written_twice`: a second block where the provider takes one;
+  - `attribute_misread`: an attribute read that the variable, local or resource does not have;
+  - `unknown_resource_type`: a resource type or data source the provider does not have;
+  - `module_argument_type`: a value of the wrong kind given to a module of the repository;
+  - `module_provider_refused`: a module that is not given a provider it needs, or one that configures
+    its own provider and is repeated or given another;
+  - `wrong_identifier`: an argument given the identifier of another thing, such as
+    `subnet_id = aws_vpc.main.id`, or a name where an ARN is expected. `terraform validate` accepts
+    these, and the apply fails;
+  - `refused_at_apply`: about two hundred settings that `terraform validate` accepts and the apply
+    refuses, such as a number in the environment of an ECS container, a stream without its view type,
+    a PostgreSQL size of another edition, or a policy statement without a resource. It reads the
+    JSON documents of ECS tasks, IAM policies, state machines, image lifecycles and event rules,
+    and compares a value with those the documentation of AWS and Google lists: `postgres_14`
+    instead of `POSTGRES_14`. It also knows about 750 conditions written in the documentation of
+    AWS, Azure and Google: an argument required when another has some value, or one that is only
+    for some values, such as a `throughput` on a volume that is not `gp3`, and a hundred ranges of
+    numbers;
+  - `linked_resources_refused`: two resources that name each other and do not go together. A Lambda
+    function with a role only EC2 may use, an HTTP listener on a network load balancer, a machine in
+    another region than its subnet, a certificate used before it is validated. It also reports what
+    is missing beside a resource: a bucket that receives the logs of CloudTrail without a policy, a
+    bucket opened to everyone while its public access is still blocked, a notification created
+    before the permission it needs;
+  - `function_argument_type`, `function_value_refused` and `expression_refused`: a function called with
+    what it does not take, or an operation Terraform cannot compute;
+  - `known_after_apply`: a `count` or `for_each` that depends on a value known only after the apply;
+  - `invalid_variable_type`, `default_refused_by_validation`, `invalid_version_constraint`,
+    `provider_chosen_by_value`, `terraform_block_refused`, `backend_refused` and `missing_file`.
+- Base packs for the small providers `archive`, `azuread`, `cloudinit`, `local`, `null`, `random`,
+  `time` and `tls`, and for `terraform_data`.
+
+### Changed
+
+- Large repositories are scanned faster, most of all those whose modules are called many times: the
+  rules that only read how a file is written no longer run again for each call.
+- `iam_example_account_id` reports an example account once per resource, however many times the
+  resource names it.
+
+### Fixed
+
+- `undeclared_reference` accepts an attribute of an instance inside `try` or `can`, which Terraform
+  replaces by the next value, and reports a missing resource of the small providers.
+- `unknown_count_expression` accepts a `count` that reads a data source.
+- `route_table_duplicate_default_route` no longer reports two routes that go through different
+  `for_each` collections.
+- `sg_egress_dropped` no longer reports the security group of an interface VPC endpoint, which
+  opens no connection.
+- `nonsensitive_on_secret` accepts `nonsensitive(toset(keys(var.secrets)))`: the keys are not secret.
+- `conflicting_arguments` accepts an argument that is null exactly when the `dynamic` block beside
+  it exists.
+- The resource type suggested for an unknown one is always the same from one scan to the next.
 
 ## [v1.21.0] - 2026-12-28
 

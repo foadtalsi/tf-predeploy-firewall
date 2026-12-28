@@ -203,6 +203,19 @@ def test_a_reference_between_quotes(
         ("lifecycle_not_literal", True, "create_before_destroy = !local.protected"),
         ("lifecycle_not_literal", False, "prevent_destroy = true"),
         ("lifecycle_not_literal", False, "prevent_destroy = !true"),
+        ("lifecycle_not_literal", False, 'prevent_destroy = "true"'),
+        ("lifecycle_not_literal", True, 'prevent_destroy = "yes"'),
+        ("lifecycle_not_literal", True, "prevent_destroy = 1"),
+        ("lifecycle_not_literal", True, "prevent_destroy = null"),
+        ("terraform_block_refused", True, "ignore_changes = input"),
+        ("terraform_block_refused", True, 'ignore_changes = "all"'),
+        ("terraform_block_refused", True, 'ignore_changes = ["*"]'),
+        ("terraform_block_refused", False, "ignore_changes = all"),
+        ("terraform_block_refused", False, "ignore_changes = [input]"),
+        ("terraform_block_refused", False, 'ignore_changes = ["input"]'),
+        ("terraform_block_refused", True, "replace_triggered_by = terraform_data.b"),
+        ("terraform_block_refused", True, 'replace_triggered_by = ["terraform_data.b"]'),
+        ("terraform_block_refused", False, "replace_triggered_by = [terraform_data.b]"),
     ],
 )
 def test_a_lifecycle_setting_is_written_out(
@@ -897,7 +910,9 @@ def test_an_unused_provider_is_not_read(kb: KnowledgeBase, tmp_path: Path) -> No
     assert not _found(kb, tmp_path, "undeclared_reference", provider)
     assert _found(kb, tmp_path, "undeclared_reference", provider + QUEUE % "aws.logs")
     default = provider.replace('  alias  = "logs"\n', "")
-    assert _found(kb, tmp_path, "undeclared_reference", default)
+    assert not _found(kb, tmp_path, "undeclared_reference", default)
+    used = default + 'data "aws_region" "here" {\n}\n'
+    assert _found(kb, tmp_path, "undeclared_reference", used)
 
 
 def test_a_provider_cannot_be_read(kb: KnowledgeBase, tmp_path: Path) -> None:

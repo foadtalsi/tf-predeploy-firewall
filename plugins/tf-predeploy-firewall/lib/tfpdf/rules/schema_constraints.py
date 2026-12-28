@@ -122,6 +122,10 @@ _BUILTIN_CONFLICTS: dict[str, tuple[tuple[str, ...], ...]] = {
 }
 
 
+def is_a_known_conflict(type_: str, name: str, other: str) -> bool:
+    return any(name in group and other in group for group in _BUILTIN_CONFLICTS.get(type_, ()))
+
+
 def _present_names(res: Resource) -> dict[str, int]:
     """Return {attr_or_block_name: 1-based line} for all top-level arguments and blocks."""
     present: dict[str, int] = {}
@@ -228,8 +232,12 @@ def _is_null_guarded_pair(
     if len(active) == 2:
         a, b = active
         rhs_a, rhs_b = rhs_by_name[a], rhs_by_name[b]
-        a_null_tern = bool(_NULL_TERNARY_RE.search(rhs_a))
-        b_null_tern = bool(_NULL_TERNARY_RE.search(rhs_b))
+        # A `dynamic` block that goes through a variable may generate nothing.
+        generated = {
+            block.labels[0] for block in res.blocks if block.type == "dynamic" and block.labels
+        }
+        a_null_tern = a in generated or bool(_NULL_TERNARY_RE.search(rhs_a))
+        b_null_tern = b in generated or bool(_NULL_TERNARY_RE.search(rhs_b))
         # Both are ternary expressions with a `null` branch.
         if a_null_tern and b_null_tern:
             return True
@@ -344,13 +352,6 @@ class ConflictingArgumentsRule:
                 hit = [name for name in group if name in present]
                 if len(hit) < 2:
                     continue
-                # Special case: `self = false` does not conflict with `cidr_blocks`.
-                if "self" in hit:
-                    self_attr = res.attributes.get("self")
-                    if self_attr is not None and self_attr.raw_value == "false":
-                        hit = [n for n in hit if n != "self"]
-                        if len(hit) < 2:
-                            continue
                 # Special case: attributes mutually excluded via `null` or `null`-branch ternaries.
                 if _is_null_guarded_pair(
                     file_input.head_source, res, hit, _optional_variables(file_input)

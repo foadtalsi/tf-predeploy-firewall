@@ -1,0 +1,131 @@
+{
+ "arguments": {
+  "local_command": {
+   "": {
+    "kinds": {
+     "bool": [
+      "allow_non_zero_exit_code"
+     ],
+     "list(string)": [
+      "arguments"
+     ],
+     "number": [
+      "exit_code"
+     ],
+     "string": [
+      "command",
+      "stderr",
+      "stdin",
+      "stdout",
+      "working_directory"
+     ]
+    },
+    "required": [
+     "command"
+    ]
+   }
+  },
+  "local_file": {
+   "": {
+    "kinds": {
+     "string": [
+      "content",
+      "content_base64",
+      "content_base64sha256",
+      "content_base64sha512",
+      "content_md5",
+      "content_sha1",
+      "content_sha256",
+      "content_sha512",
+      "filename",
+      "id"
+     ]
+    },
+    "required": [
+     "filename"
+    ]
+   }
+  },
+  "local_sensitive_file": {
+   "": {
+    "kinds": {
+     "string": [
+      "content",
+      "content_base64",
+      "content_base64sha256",
+      "content_base64sha512",
+      "content_md5",
+      "content_sha1",
+      "content_sha256",
+      "content_sha512",
+      "filename",
+      "id"
+     ]
+    },
+    "required": [
+     "filename"
+    ],
+    "sensitive": [
+     "content",
+     "content_base64"
+    ]
+   }
+  }
+ },
+ "provider": "local",
+ "provider_arguments": {
+  "": {
+   "kinds": {}
+  }
+ },
+ "provider_block": {
+  "": []
+ },
+ "provider_version": "2.9.1",
+ "resource_types": [
+  "local_file",
+  "local_sensitive_file"
+ ],
+ "resources": {
+  "local_command": {
+   "": [
+    "allow_non_zero_exit_code",
+    "arguments",
+    "command",
+    "exit_code",
+    "stderr",
+    "stdin",
+    "stdout",
+    "working_directory"
+   ]
+  },
+  "local_file": {
+   "": [
+    "content",
+    "content_base64",
+    "content_base64sha256",
+    "content_base64sha512",
+    "content_md5",
+    "content_sha1",
+    "content_sha256",
+    "content_sha512",
+    "filename",
+    "id"
+   ]
+  },
+  "local_sensitive_file": {
+   "": [
+    "content",
+    "content_base64",
+    "content_base64sha256",
+    "content_base64sha512",
+    "content_md5",
+    "content_sha1",
+    "content_sha256",
+    "content_sha512",
+    "filename",
+    "id"
+   ]
+  }
+ }
+}

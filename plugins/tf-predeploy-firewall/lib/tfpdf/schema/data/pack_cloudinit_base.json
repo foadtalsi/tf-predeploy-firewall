@@ -1,0 +1,83 @@
+{
+ "format_version": 1,
+ "id": "cloudinit-base",
+ "provider": "cloudinit",
+ "provider_version": "2.4.1",
+ "resources": {
+  "cloudinit_config": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "block": [
+       "part"
+      ],
+      "bool": [
+       "base64_encode",
+       "gzip"
+      ],
+      "string": [
+       "boundary",
+       "id",
+       "rendered"
+      ]
+     },
+     "one_of": [
+      [
+       "part"
+      ]
+     ]
+    },
+    "part": {
+     "kinds": {
+      "string": [
+       "content",
+       "content_type",
+       "filename",
+       "merge_type"
+      ]
+     },
+     "required": [
+      "content"
+     ]
+    }
+   },
+   "booleans": [
+    "base64_encode",
+    "gzip"
+   ],
+   "computed_when_absent": [
+    "base64_encode",
+    "boundary",
+    "gzip"
+   ],
+   "nested_blocks": {
+    "part": [
+     "content",
+     "content_type",
+     "filename",
+     "merge_type"
+    ]
+   },
+   "read_only": [
+    "id",
+    "rendered"
+   ],
+   "top_level": [
+    "base64_encode",
+    "boundary",
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "gzip",
+    "id",
+    "lifecycle",
+    "part",
+    "provider",
+    "provisioner",
+    "rendered"
+   ]
+  }
+ }
+}

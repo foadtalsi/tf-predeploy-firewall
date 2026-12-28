@@ -1,0 +1,8873 @@
+{
+ "arguments": {
+  "google_compute_address": {
+   "": {
+    "kinds": {
+     "number": [
+      "prefix_length"
+     ],
+     "string": [
+      "address",
+      "address_id",
+      "address_type",
+      "id",
+      "name",
+      "network",
+      "network_tier",
+      "project",
+      "purpose",
+      "region",
+      "self_link",
+      "status",
+      "subnetwork",
+      "users"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_addresses": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "addresses"
+     ],
+     "string": [
+      "filter",
+      "id",
+      "project",
+      "region"
+     ]
+    }
+   },
+   "addresses": {
+    "kinds": {
+     "number": [
+      "prefix_length"
+     ],
+     "string": [
+      "address",
+      "address_type",
+      "description",
+      "name",
+      "region",
+      "self_link",
+      "status"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_backend_bucket": {
+   "": {
+    "kinds": {
+     "bool": [
+      "enable_cdn"
+     ],
+     "list(object)": [
+      "cdn_policy",
+      "params"
+     ],
+     "list(string)": [
+      "custom_response_headers"
+     ],
+     "string": [
+      "bucket_name",
+      "compression_mode",
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "edge_security_policy",
+      "id",
+      "load_balancing_scheme",
+      "name",
+      "project",
+      "self_link"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "cdn_policy": {
+    "kinds": {
+     "bool": [
+      "negative_caching",
+      "request_coalescing"
+     ],
+     "list(object)": [
+      "bypass_cache_on_request_headers",
+      "cache_key_policy",
+      "negative_caching_policy"
+     ],
+     "number": [
+      "client_ttl",
+      "default_ttl",
+      "max_ttl",
+      "serve_while_stale",
+      "signed_url_cache_max_age_sec"
+     ],
+     "string": [
+      "cache_mode"
+     ]
+    },
+    "object_type": true
+   },
+   "cdn_policy.bypass_cache_on_request_headers": {
+    "kinds": {
+     "string": [
+      "header_name"
+     ]
+    },
+    "object_type": true
+   },
+   "cdn_policy.cache_key_policy": {
+    "kinds": {
+     "list(string)": [
+      "include_http_headers",
+      "query_string_whitelist"
+     ]
+    },
+    "object_type": true
+   },
+   "cdn_policy.negative_caching_policy": {
+    "kinds": {
+     "number": [
+      "code",
+      "ttl"
+     ]
+    },
+    "object_type": true
+   },
+   "params": {
+    "kinds": {
+     "map(string)": [
+      "resource_manager_tags"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_backend_service": {
+   "": {
+    "kinds": {
+     "bool": [
+      "enable_cdn"
+     ],
+     "list(object)": [
+      "cdn_policy",
+      "circuit_breakers",
+      "consistent_hash",
+      "custom_metrics",
+      "iap",
+      "locality_lb_policies",
+      "log_config",
+      "max_stream_duration",
+      "outlier_detection",
+      "params",
+      "security_settings",
+      "strong_session_affinity_cookie",
+      "tls_settings"
+     ],
+     "number": [
+      "affinity_cookie_ttl_sec",
+      "connection_draining_timeout_sec",
+      "external_managed_migration_testing_percentage",
+      "generated_id",
+      "timeout_sec"
+     ],
+     "set(object)": [
+      "backend"
+     ],
+     "set(string)": [
+      "custom_request_headers",
+      "custom_response_headers",
+      "health_checks"
+     ],
+     "string": [
+      "compression_mode",
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "edge_security_policy",
+      "external_managed_migration_state",
+      "fingerprint",
+      "id",
+      "ip_address_selection_policy",
+      "load_balancing_scheme",
+      "locality_lb_policy",
+      "name",
+      "port_name",
+      "project",
+      "protocol",
+      "security_policy",
+      "self_link",
+      "service_lb_policy",
+      "session_affinity"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "backend": {
+    "kinds": {
+     "list(object)": [
+      "custom_metrics"
+     ],
+     "number": [
+      "capacity_scaler",
+      "max_connections",
+      "max_connections_per_endpoint",
+      "max_connections_per_instance",
+      "max_rate",
+      "max_rate_per_endpoint",
+      "max_rate_per_instance",
+      "max_utilization"
+     ],
+     "string": [
+      "balancing_mode",
+      "description",
+      "group",
+      "preference"
+     ]
+    },
+    "object_type": true
+   },
+   "backend.custom_metrics": {
+    "kinds": {
+     "bool": [
+      "dry_run"
+     ],
+     "number": [
+      "max_utilization"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "cdn_policy": {
+    "kinds": {
+     "bool": [
+      "negative_caching",
+      "request_coalescing"
+     ],
+     "list(object)": [
+      "bypass_cache_on_request_headers",
+      "cache_key_policy",
+      "negative_caching_policy"
+     ],
+     "number": [
+      "client_ttl",
+      "default_ttl",
+      "max_ttl",
+      "serve_while_stale",
+      "signed_url_cache_max_age_sec"
+     ],
+     "string": [
+      "cache_mode"
+     ]
+    },
+    "object_type": true
+   },
+   "cdn_policy.bypass_cache_on_request_headers": {
+    "kinds": {
+     "string": [
+      "header_name"
+     ]
+    },
+    "object_type": true
+   },
+   "cdn_policy.cache_key_policy": {
+    "kinds": {
+     "bool": [
+      "include_host",
+      "include_protocol",
+      "include_query_string"
+     ],
+     "list(string)": [
+      "include_http_headers",
+      "include_named_cookies"
+     ],
+     "set(string)": [
+      "query_string_blacklist",
+      "query_string_whitelist"
+     ]
+    },
+    "object_type": true
+   },
+   "cdn_policy.negative_caching_policy": {
+    "kinds": {
+     "number": [
+      "code",
+      "ttl"
+     ]
+    },
+    "object_type": true
+   },
+   "circuit_breakers": {
+    "kinds": {
+     "number": [
+      "max_connections",
+      "max_pending_requests",
+      "max_requests",
+      "max_requests_per_connection",
+      "max_retries"
+     ]
+    },
+    "object_type": true
+   },
+   "consistent_hash": {
+    "kinds": {
+     "list(object)": [
+      "http_cookie"
+     ],
+     "number": [
+      "minimum_ring_size"
+     ],
+     "string": [
+      "http_header_name"
+     ]
+    },
+    "object_type": true
+   },
+   "consistent_hash.http_cookie": {
+    "kinds": {
+     "list(object)": [
+      "ttl"
+     ],
+     "string": [
+      "name",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "consistent_hash.http_cookie.ttl": {
+    "kinds": {
+     "number": [
+      "nanos",
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "custom_metrics": {
+    "kinds": {
+     "bool": [
+      "dry_run"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "iap": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "string": [
+      "oauth2_client_id",
+      "oauth2_client_id_wo",
+      "oauth2_client_id_wo_version",
+      "oauth2_client_secret",
+      "oauth2_client_secret_sha256",
+      "oauth2_client_secret_wo",
+      "oauth2_client_secret_wo_version"
+     ]
+    },
+    "object_type": true
+   },
+   "locality_lb_policies": {
+    "kinds": {
+     "list(object)": [
+      "custom_policy",
+      "policy"
+     ]
+    },
+    "object_type": true
+   },
+   "locality_lb_policies.custom_policy": {
+    "kinds": {
+     "string": [
+      "data",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "locality_lb_policies.policy": {
+    "kinds": {
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "log_config": {
+    "kinds": {
+     "bool": [
+      "enable"
+     ],
+     "list(object)": [
+      "request_headers",
+      "response_headers"
+     ],
+     "list(string)": [
+      "optional_fields"
+     ],
+     "number": [
+      "sample_rate"
+     ],
+     "string": [
+      "optional_mode"
+     ]
+    },
+    "object_type": true
+   },
+   "log_config.request_headers": {
+    "kinds": {
+     "string": [
+      "header_name"
+     ]
+    },
+    "object_type": true
+   },
+   "log_config.response_headers": {
+    "kinds": {
+     "string": [
+      "header_name"
+     ]
+    },
+    "object_type": true
+   },
+   "max_stream_duration": {
+    "kinds": {
+     "number": [
+      "nanos"
+     ],
+     "string": [
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "outlier_detection": {
+    "kinds": {
+     "list(object)": [
+      "base_ejection_time",
+      "interval"
+     ],
+     "number": [
+      "consecutive_errors",
+      "consecutive_gateway_failure",
+      "enforcing_consecutive_errors",
+      "enforcing_consecutive_gateway_failure",
+      "enforcing_success_rate",
+      "max_ejection_percent",
+      "success_rate_minimum_hosts",
+      "success_rate_request_volume",
+      "success_rate_stdev_factor"
+     ]
+    },
+    "object_type": true
+   },
+   "outlier_detection.base_ejection_time": {
+    "kinds": {
+     "number": [
+      "nanos",
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "outlier_detection.interval": {
+    "kinds": {
+     "number": [
+      "nanos",
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "params": {
+    "kinds": {
+     "map(string)": [
+      "resource_manager_tags"
+     ]
+    },
+    "object_type": true
+   },
+   "security_settings": {
+    "kinds": {
+     "list(object)": [
+      "aws_v4_authentication"
+     ],
+     "list(string)": [
+      "subject_alt_names"
+     ],
+     "string": [
+      "client_tls_policy"
+     ]
+    },
+    "object_type": true
+   },
+   "security_settings.aws_v4_authentication": {
+    "kinds": {
+     "string": [
+      "access_key",
+      "access_key_id",
+      "access_key_version",
+      "origin_region"
+     ]
+    },
+    "object_type": true
+   },
+   "strong_session_affinity_cookie": {
+    "kinds": {
+     "list(object)": [
+      "ttl"
+     ],
+     "string": [
+      "name",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "strong_session_affinity_cookie.ttl": {
+    "kinds": {
+     "number": [
+      "nanos",
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "tls_settings": {
+    "kinds": {
+     "list(object)": [
+      "subject_alt_names"
+     ],
+     "string": [
+      "authentication_config",
+      "identity",
+      "sni"
+     ]
+    },
+    "object_type": true
+   },
+   "tls_settings.subject_alt_names": {
+    "kinds": {
+     "string": [
+      "dns_name",
+      "uniform_resource_identifier"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_default_service_account": {
+   "": {
+    "kinds": {
+     "string": [
+      "display_name",
+      "email",
+      "id",
+      "member",
+      "name",
+      "project",
+      "unique_id"
+     ]
+    }
+   }
+  },
+  "google_compute_disk": {
+   "": {
+    "kinds": {
+     "bool": [
+      "create_snapshot_before_destroy",
+      "enable_confidential_compute"
+     ],
+     "list(object)": [
+      "async_primary_disk",
+      "disk_encryption_key",
+      "params",
+      "source_image_encryption_key",
+      "source_snapshot_encryption_key"
+     ],
+     "list(string)": [
+      "licenses",
+      "users"
+     ],
+     "map(string)": [
+      "effective_labels",
+      "labels",
+      "terraform_labels"
+     ],
+     "number": [
+      "physical_block_size_bytes",
+      "provisioned_iops",
+      "provisioned_throughput",
+      "size"
+     ],
+     "set(object)": [
+      "guest_os_features"
+     ],
+     "string": [
+      "access_mode",
+      "architecture",
+      "create_snapshot_before_destroy_prefix",
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "disk_id",
+      "id",
+      "image",
+      "label_fingerprint",
+      "last_attach_timestamp",
+      "last_detach_timestamp",
+      "name",
+      "project",
+      "self_link",
+      "snapshot",
+      "source_disk",
+      "source_disk_id",
+      "source_image_id",
+      "source_instant_snapshot",
+      "source_instant_snapshot_id",
+      "source_snapshot_id",
+      "source_storage_object",
+      "storage_pool",
+      "type",
+      "zone"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "async_primary_disk": {
+    "kinds": {
+     "string": [
+      "disk"
+     ]
+    },
+    "object_type": true
+   },
+   "disk_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_self_link",
+      "kms_key_service_account",
+      "raw_key",
+      "raw_key_wo",
+      "raw_key_wo_version",
+      "rsa_encrypted_key",
+      "rsa_encrypted_key_wo",
+      "rsa_encrypted_key_wo_version",
+      "sha256"
+     ]
+    },
+    "object_type": true
+   },
+   "guest_os_features": {
+    "kinds": {
+     "string": [
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "params": {
+    "kinds": {
+     "map(string)": [
+      "resource_manager_tags"
+     ]
+    },
+    "object_type": true
+   },
+   "source_image_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_self_link",
+      "kms_key_service_account",
+      "raw_key",
+      "sha256"
+     ]
+    },
+    "object_type": true
+   },
+   "source_snapshot_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_self_link",
+      "kms_key_service_account",
+      "raw_key",
+      "sha256"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_disk_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "name",
+      "policy_data",
+      "project",
+      "zone"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_firewall_policy_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "name",
+      "policy_data"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_forwarding_rule": {
+   "": {
+    "kinds": {
+     "bool": [
+      "all_ports",
+      "allow_global_access",
+      "allow_psc_global_access",
+      "is_mirroring_collector",
+      "no_automate_dns_zone",
+      "recreate_closed_psc"
+     ],
+     "list(object)": [
+      "service_directory_registrations"
+     ],
+     "list(string)": [
+      "source_ip_ranges"
+     ],
+     "map(string)": [
+      "effective_labels",
+      "labels",
+      "terraform_labels"
+     ],
+     "number": [
+      "forwarding_rule_id"
+     ],
+     "set(string)": [
+      "ports"
+     ],
+     "string": [
+      "backend_service",
+      "base_forwarding_rule",
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "id",
+      "ip_address",
+      "ip_collection",
+      "ip_protocol",
+      "ip_version",
+      "label_fingerprint",
+      "load_balancing_scheme",
+      "name",
+      "network",
+      "network_tier",
+      "port_range",
+      "project",
+      "psc_connection_id",
+      "psc_connection_status",
+      "region",
+      "self_link",
+      "service_label",
+      "service_name",
+      "subnetwork",
+      "target"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "service_directory_registrations": {
+    "kinds": {
+     "string": [
+      "namespace",
+      "service"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_forwarding_rules": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "rules"
+     ],
+     "string": [
+      "id",
+      "project",
+      "region"
+     ]
+    }
+   },
+   "rules": {
+    "kinds": {
+     "bool": [
+      "all_ports",
+      "allow_global_access",
+      "allow_psc_global_access",
+      "is_mirroring_collector",
+      "no_automate_dns_zone",
+      "recreate_closed_psc"
+     ],
+     "list(object)": [
+      "service_directory_registrations"
+     ],
+     "list(string)": [
+      "source_ip_ranges"
+     ],
+     "map(string)": [
+      "effective_labels",
+      "labels",
+      "terraform_labels"
+     ],
+     "number": [
+      "forwarding_rule_id"
+     ],
+     "set(string)": [
+      "ports"
+     ],
+     "string": [
+      "backend_service",
+      "base_forwarding_rule",
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "ip_address",
+      "ip_collection",
+      "ip_protocol",
+      "ip_version",
+      "label_fingerprint",
+      "load_balancing_scheme",
+      "name",
+      "network",
+      "network_tier",
+      "port_range",
+      "project",
+      "psc_connection_id",
+      "psc_connection_status",
+      "region",
+      "self_link",
+      "service_label",
+      "service_name",
+      "subnetwork",
+      "target"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.service_directory_registrations": {
+    "kinds": {
+     "string": [
+      "namespace",
+      "service"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_global_address": {
+   "": {
+    "kinds": {
+     "number": [
+      "prefix_length"
+     ],
+     "string": [
+      "address",
+      "address_type",
+      "id",
+      "name",
+      "network",
+      "network_tier",
+      "project",
+      "purpose",
+      "self_link",
+      "status",
+      "subnetwork",
+      "users"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_global_forwarding_rule": {
+   "": {
+    "kinds": {
+     "bool": [
+      "no_automate_dns_zone"
+     ],
+     "list(object)": [
+      "metadata_filters",
+      "service_directory_registrations"
+     ],
+     "list(string)": [
+      "ip_addresses",
+      "source_ip_ranges"
+     ],
+     "map(string)": [
+      "effective_labels",
+      "labels",
+      "terraform_labels"
+     ],
+     "number": [
+      "external_managed_backend_bucket_migration_testing_percentage",
+      "forwarding_rule_id"
+     ],
+     "string": [
+      "backend_service",
+      "base_forwarding_rule",
+      "deletion_policy",
+      "description",
+      "external_managed_backend_bucket_migration_state",
+      "id",
+      "ip_address",
+      "ip_protocol",
+      "ip_version",
+      "label_fingerprint",
+      "load_balancing_scheme",
+      "name",
+      "network",
+      "network_tier",
+      "port_range",
+      "project",
+      "psc_connection_id",
+      "psc_connection_status",
+      "self_link",
+      "subnetwork",
+      "target"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "metadata_filters": {
+    "kinds": {
+     "list(object)": [
+      "filter_labels"
+     ],
+     "string": [
+      "filter_match_criteria"
+     ]
+    },
+    "object_type": true
+   },
+   "metadata_filters.filter_labels": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "service_directory_registrations": {
+    "kinds": {
+     "string": [
+      "namespace",
+      "service_directory_region"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_ha_vpn_gateway": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "params",
+      "vpn_interfaces"
+     ],
+     "map(string)": [
+      "effective_labels",
+      "labels",
+      "terraform_labels"
+     ],
+     "string": [
+      "deletion_policy",
+      "description",
+      "gateway_ip_version",
+      "id",
+      "label_fingerprint",
+      "name",
+      "network",
+      "project",
+      "region",
+      "self_link",
+      "stack_type"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "params": {
+    "kinds": {
+     "map(string)": [
+      "resource_manager_tags"
+     ]
+    },
+    "object_type": true
+   },
+   "vpn_interfaces": {
+    "kinds": {
+     "number": [
+      "id"
+     ],
+     "string": [
+      "interconnect_attachment",
+      "ip_address"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_health_check": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "grpc_health_check",
+      "grpc_tls_health_check",
+      "http2_health_check",
+      "http_health_check",
+      "https_health_check",
+      "log_config",
+      "ssl_health_check",
+      "tcp_health_check"
+     ],
+     "list(string)": [
+      "source_regions"
+     ],
+     "number": [
+      "check_interval_sec",
+      "healthy_threshold",
+      "timeout_sec",
+      "unhealthy_threshold"
+     ],
+     "string": [
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "id",
+      "name",
+      "project",
+      "self_link",
+      "type"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "grpc_health_check": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "grpc_service_name",
+      "port_name",
+      "port_specification"
+     ]
+    },
+    "object_type": true
+   },
+   "grpc_tls_health_check": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "grpc_service_name",
+      "port_specification"
+     ]
+    },
+    "object_type": true
+   },
+   "http2_health_check": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "host",
+      "port_name",
+      "port_specification",
+      "proxy_header",
+      "request_path",
+      "response"
+     ]
+    },
+    "object_type": true
+   },
+   "http_health_check": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "host",
+      "port_name",
+      "port_specification",
+      "proxy_header",
+      "request_path",
+      "response"
+     ]
+    },
+    "object_type": true
+   },
+   "https_health_check": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "host",
+      "port_name",
+      "port_specification",
+      "proxy_header",
+      "request_path",
+      "response"
+     ]
+    },
+    "object_type": true
+   },
+   "log_config": {
+    "kinds": {
+     "bool": [
+      "enable"
+     ]
+    },
+    "object_type": true
+   },
+   "ssl_health_check": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "port_name",
+      "port_specification",
+      "proxy_header",
+      "request",
+      "response"
+     ]
+    },
+    "object_type": true
+   },
+   "tcp_health_check": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "port_name",
+      "port_specification",
+      "proxy_header",
+      "request",
+      "response"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_image": {
+   "": {
+    "excluded": {
+     "family": [
+      "filter",
+      "name"
+     ],
+     "filter": [
+      "name"
+     ]
+    },
+    "kinds": {
+     "bool": [
+      "most_recent"
+     ],
+     "list(string)": [
+      "licenses"
+     ],
+     "map(string)": [
+      "labels"
+     ],
+     "number": [
+      "archive_size_bytes",
+      "disk_size_gb"
+     ],
+     "string": [
+      "creation_timestamp",
+      "description",
+      "family",
+      "filter",
+      "id",
+      "image_encryption_key_sha256",
+      "image_id",
+      "label_fingerprint",
+      "name",
+      "project",
+      "self_link",
+      "source_disk",
+      "source_disk_encryption_key_sha256",
+      "source_disk_id",
+      "source_image_id",
+      "status"
+     ]
+    },
+    "one_of": [
+     [
+      "family",
+      "filter",
+      "name"
+     ]
+    ]
+   }
+  },
+  "google_compute_image_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "image",
+      "policy_data",
+      "project"
+     ]
+    },
+    "required": [
+     "image"
+    ]
+   }
+  },
+  "google_compute_images": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "images"
+     ],
+     "string": [
+      "filter",
+      "id",
+      "project"
+     ]
+    }
+   },
+   "images": {
+    "kinds": {
+     "map(string)": [
+      "labels"
+     ],
+     "number": [
+      "archive_size_bytes",
+      "disk_size_gb",
+      "image_id"
+     ],
+     "string": [
+      "creation_timestamp",
+      "description",
+      "family",
+      "name",
+      "self_link",
+      "source_disk",
+      "source_disk_id",
+      "source_image_id"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_instance": {
+   "": {
+    "kinds": {
+     "bool": [
+      "allow_stopping_for_update",
+      "can_ip_forward",
+      "deletion_protection",
+      "enable_display"
+     ],
+     "list(object)": [
+      "advanced_machine_features",
+      "attached_disk",
+      "boot_disk",
+      "confidential_instance_config",
+      "guest_accelerator",
+      "instance_encryption_key",
+      "network_interface",
+      "network_performance_config",
+      "params",
+      "reservation_affinity",
+      "scheduling",
+      "scratch_disk",
+      "service_account",
+      "shielded_instance_config",
+      "workload_identity_config"
+     ],
+     "list(string)": [
+      "resource_policies"
+     ],
+     "map(string)": [
+      "effective_labels",
+      "labels",
+      "metadata",
+      "terraform_labels"
+     ],
+     "set(string)": [
+      "tags"
+     ],
+     "string": [
+      "cpu_platform",
+      "creation_timestamp",
+      "current_status",
+      "deletion_policy",
+      "description",
+      "desired_status",
+      "hostname",
+      "id",
+      "instance_id",
+      "key_revocation_action_type",
+      "label_fingerprint",
+      "machine_type",
+      "metadata_fingerprint",
+      "metadata_startup_script",
+      "min_cpu_platform",
+      "name",
+      "project",
+      "self_link",
+      "tags_fingerprint",
+      "zone"
+     ]
+    }
+   },
+   "advanced_machine_features": {
+    "kinds": {
+     "bool": [
+      "enable_nested_virtualization",
+      "enable_uefi_networking"
+     ],
+     "number": [
+      "threads_per_core",
+      "visible_core_count"
+     ],
+     "string": [
+      "performance_monitoring_unit",
+      "turbo_mode"
+     ]
+    },
+    "object_type": true
+   },
+   "attached_disk": {
+    "kinds": {
+     "bool": [
+      "force_attach"
+     ],
+     "string": [
+      "device_name",
+      "disk_encryption_key_raw",
+      "disk_encryption_key_rsa",
+      "disk_encryption_key_sha256",
+      "disk_encryption_service_account",
+      "kms_key_self_link",
+      "mode",
+      "source"
+     ]
+    },
+    "object_type": true
+   },
+   "boot_disk": {
+    "kinds": {
+     "bool": [
+      "auto_delete",
+      "force_attach"
+     ],
+     "list(object)": [
+      "initialize_params"
+     ],
+     "list(string)": [
+      "guest_os_features"
+     ],
+     "string": [
+      "device_name",
+      "disk_encryption_key_raw",
+      "disk_encryption_key_rsa",
+      "disk_encryption_key_sha256",
+      "disk_encryption_service_account",
+      "interface",
+      "kms_key_self_link",
+      "mode",
+      "source"
+     ]
+    },
+    "object_type": true
+   },
+   "boot_disk.initialize_params": {
+    "kinds": {
+     "bool": [
+      "enable_confidential_compute"
+     ],
+     "list(object)": [
+      "source_image_encryption_key",
+      "source_snapshot_encryption_key"
+     ],
+     "list(string)": [
+      "replica_zones",
+      "resource_policies"
+     ],
+     "map(string)": [
+      "labels",
+      "resource_manager_tags"
+     ],
+     "number": [
+      "provisioned_iops",
+      "provisioned_throughput",
+      "size"
+     ],
+     "string": [
+      "architecture",
+      "image",
+      "snapshot",
+      "storage_pool",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "boot_disk.initialize_params.source_image_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_self_link",
+      "kms_key_service_account",
+      "raw_key",
+      "rsa_encrypted_key",
+      "sha256"
+     ]
+    },
+    "object_type": true
+   },
+   "boot_disk.initialize_params.source_snapshot_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_self_link",
+      "kms_key_service_account",
+      "raw_key",
+      "rsa_encrypted_key",
+      "sha256"
+     ]
+    },
+    "object_type": true
+   },
+   "confidential_instance_config": {
+    "kinds": {
+     "bool": [
+      "enable_confidential_compute"
+     ],
+     "string": [
+      "confidential_instance_type"
+     ]
+    },
+    "object_type": true
+   },
+   "guest_accelerator": {
+    "kinds": {
+     "number": [
+      "count"
+     ],
+     "string": [
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "instance_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_self_link",
+      "kms_key_service_account",
+      "sha256"
+     ]
+    },
+    "object_type": true
+   },
+   "network_interface": {
+    "kinds": {
+     "bool": [
+      "enable_vpc_scoped_dns"
+     ],
+     "list(object)": [
+      "access_config",
+      "alias_ip_range",
+      "ipv6_access_config"
+     ],
+     "number": [
+      "internal_ipv6_prefix_length",
+      "queue_count",
+      "vlan"
+     ],
+     "string": [
+      "igmp_query",
+      "ipv6_access_type",
+      "ipv6_address",
+      "name",
+      "network",
+      "network_attachment",
+      "network_ip",
+      "nic_type",
+      "parent_nic_name",
+      "service_class_id",
+      "stack_type",
+      "subnetwork",
+      "subnetwork_project"
+     ]
+    },
+    "object_type": true
+   },
+   "network_interface.access_config": {
+    "kinds": {
+     "string": [
+      "nat_ip",
+      "network_tier",
+      "public_ptr_domain_name"
+     ]
+    },
+    "object_type": true
+   },
+   "network_interface.alias_ip_range": {
+    "kinds": {
+     "string": [
+      "ip_cidr_range",
+      "subnetwork_range_name"
+     ]
+    },
+    "object_type": true
+   },
+   "network_interface.ipv6_access_config": {
+    "kinds": {
+     "string": [
+      "external_ipv6",
+      "external_ipv6_prefix_length",
+      "name",
+      "network_tier",
+      "public_ptr_domain_name"
+     ]
+    },
+    "object_type": true
+   },
+   "network_performance_config": {
+    "kinds": {
+     "string": [
+      "total_egress_bandwidth_tier"
+     ]
+    },
+    "object_type": true
+   },
+   "params": {
+    "kinds": {
+     "map(string)": [
+      "resource_manager_tags"
+     ]
+    },
+    "object_type": true
+   },
+   "reservation_affinity": {
+    "kinds": {
+     "list(object)": [
+      "specific_reservation"
+     ],
+     "string": [
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "reservation_affinity.specific_reservation": {
+    "kinds": {
+     "list(string)": [
+      "values"
+     ],
+     "string": [
+      "key"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling": {
+    "kinds": {
+     "bool": [
+      "automatic_restart",
+      "preemptible"
+     ],
+     "list(object)": [
+      "local_ssd_recovery_timeout",
+      "max_run_duration",
+      "on_instance_stop_action",
+      "preemption_notice_duration"
+     ],
+     "number": [
+      "availability_domain",
+      "host_error_timeout_seconds",
+      "min_node_cpus"
+     ],
+     "set(object)": [
+      "node_affinities"
+     ],
+     "string": [
+      "instance_termination_action",
+      "on_host_maintenance",
+      "provisioning_model",
+      "termination_time"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling.local_ssd_recovery_timeout": {
+    "kinds": {
+     "number": [
+      "nanos",
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling.max_run_duration": {
+    "kinds": {
+     "number": [
+      "nanos",
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling.node_affinities": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling.on_instance_stop_action": {
+    "kinds": {
+     "bool": [
+      "discard_local_ssd"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling.preemption_notice_duration": {
+    "kinds": {
+     "number": [
+      "nanos",
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "scratch_disk": {
+    "kinds": {
+     "number": [
+      "size"
+     ],
+     "string": [
+      "device_name",
+      "interface"
+     ]
+    },
+    "object_type": true
+   },
+   "service_account": {
+    "kinds": {
+     "set(string)": [
+      "scopes"
+     ],
+     "string": [
+      "email"
+     ]
+    },
+    "object_type": true
+   },
+   "shielded_instance_config": {
+    "kinds": {
+     "bool": [
+      "enable_integrity_monitoring",
+      "enable_secure_boot",
+      "enable_vtpm"
+     ]
+    },
+    "object_type": true
+   },
+   "workload_identity_config": {
+    "kinds": {
+     "bool": [
+      "identity_certificate_enabled"
+     ],
+     "string": [
+      "identity"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_instance_group": {
+   "": {
+    "excluded": {
+     "name": [
+      "self_link"
+     ],
+     "self_link": [
+      "zone"
+     ]
+    },
+    "kinds": {
+     "list(object)": [
+      "named_port"
+     ],
+     "number": [
+      "size"
+     ],
+     "set(string)": [
+      "instances"
+     ],
+     "string": [
+      "deletion_policy",
+      "description",
+      "id",
+      "name",
+      "network",
+      "project",
+      "self_link",
+      "zone"
+     ]
+    }
+   },
+   "named_port": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_instance_group_manager": {
+   "": {
+    "kinds": {
+     "bool": [
+      "wait_for_instances"
+     ],
+     "list(object)": [
+      "all_instances_config",
+      "auto_healing_policies",
+      "instance_lifecycle_policy",
+      "resource_policies",
+      "standby_policy",
+      "stateful_external_ip",
+      "stateful_internal_ip",
+      "status",
+      "target_size_policy",
+      "update_policy",
+      "version"
+     ],
+     "number": [
+      "instance_group_manager_id",
+      "target_size",
+      "target_stopped_size",
+      "target_suspended_size"
+     ],
+     "set(object)": [
+      "named_port",
+      "stateful_disk"
+     ],
+     "set(string)": [
+      "target_pools"
+     ],
+     "string": [
+      "base_instance_name",
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "fingerprint",
+      "id",
+      "instance_group",
+      "list_managed_instances_results",
+      "name",
+      "operation",
+      "project",
+      "self_link",
+      "wait_for_instances_status",
+      "zone"
+     ]
+    }
+   },
+   "all_instances_config": {
+    "kinds": {
+     "map(string)": [
+      "labels",
+      "metadata"
+     ]
+    },
+    "object_type": true
+   },
+   "auto_healing_policies": {
+    "kinds": {
+     "number": [
+      "initial_delay_sec"
+     ],
+     "string": [
+      "health_check"
+     ]
+    },
+    "object_type": true
+   },
+   "instance_lifecycle_policy": {
+    "kinds": {
+     "list(object)": [
+      "on_repair"
+     ],
+     "string": [
+      "default_action_on_failure",
+      "force_update_on_repair",
+      "on_failed_health_check"
+     ]
+    },
+    "object_type": true
+   },
+   "instance_lifecycle_policy.on_repair": {
+    "kinds": {
+     "string": [
+      "allow_changing_zone"
+     ]
+    },
+    "object_type": true
+   },
+   "named_port": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "resource_policies": {
+    "kinds": {
+     "string": [
+      "workload_policy"
+     ]
+    },
+    "object_type": true
+   },
+   "standby_policy": {
+    "kinds": {
+     "number": [
+      "initial_delay_sec"
+     ],
+     "string": [
+      "mode"
+     ]
+    },
+    "object_type": true
+   },
+   "stateful_disk": {
+    "kinds": {
+     "string": [
+      "delete_rule",
+      "device_name"
+     ]
+    },
+    "object_type": true
+   },
+   "stateful_external_ip": {
+    "kinds": {
+     "string": [
+      "delete_rule",
+      "interface_name"
+     ]
+    },
+    "object_type": true
+   },
+   "stateful_internal_ip": {
+    "kinds": {
+     "string": [
+      "delete_rule",
+      "interface_name"
+     ]
+    },
+    "object_type": true
+   },
+   "status": {
+    "kinds": {
+     "bool": [
+      "is_stable"
+     ],
+     "list(object)": [
+      "all_instances_config",
+      "stateful",
+      "version_target"
+     ]
+    },
+    "object_type": true
+   },
+   "status.all_instances_config": {
+    "kinds": {
+     "bool": [
+      "effective"
+     ],
+     "string": [
+      "current_revision"
+     ]
+    },
+    "object_type": true
+   },
+   "status.stateful": {
+    "kinds": {
+     "bool": [
+      "has_stateful_config"
+     ],
+     "list(object)": [
+      "per_instance_configs"
+     ]
+    },
+    "object_type": true
+   },
+   "status.stateful.per_instance_configs": {
+    "kinds": {
+     "bool": [
+      "all_effective"
+     ]
+    },
+    "object_type": true
+   },
+   "status.version_target": {
+    "kinds": {
+     "bool": [
+      "is_reached"
+     ]
+    },
+    "object_type": true
+   },
+   "target_size_policy": {
+    "kinds": {
+     "string": [
+      "mode"
+     ]
+    },
+    "object_type": true
+   },
+   "update_policy": {
+    "kinds": {
+     "number": [
+      "max_surge_fixed",
+      "max_surge_percent",
+      "max_unavailable_fixed",
+      "max_unavailable_percent"
+     ],
+     "string": [
+      "minimal_action",
+      "most_disruptive_allowed_action",
+      "replacement_method",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "version": {
+    "kinds": {
+     "list(object)": [
+      "target_size"
+     ],
+     "string": [
+      "instance_template",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "version.target_size": {
+    "kinds": {
+     "number": [
+      "fixed",
+      "percent"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_instance_groups": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "instance_groups"
+     ],
+     "string": [
+      "filter",
+      "id",
+      "project",
+      "zone"
+     ]
+    }
+   },
+   "instance_groups": {
+    "kinds": {
+     "list(object)": [
+      "named_port"
+     ],
+     "number": [
+      "size"
+     ],
+     "string": [
+      "deletion_policy",
+      "description",
+      "name",
+      "network",
+      "project",
+      "self_link",
+      "zone"
+     ]
+    },
+    "object_type": true
+   },
+   "instance_groups.named_port": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_instance_guest_attributes": {
+   "": {
+    "excluded": {
+     "query_path": [
+      "variable_key"
+     ]
+    },
+    "kinds": {
+     "list(object)": [
+      "query_value"
+     ],
+     "string": [
+      "id",
+      "name",
+      "project",
+      "query_path",
+      "region",
+      "variable_key",
+      "variable_value",
+      "zone"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "query_value": {
+    "kinds": {
+     "string": [
+      "key",
+      "namespace",
+      "value"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_instance_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "instance_name",
+      "policy_data",
+      "project",
+      "zone"
+     ]
+    },
+    "required": [
+     "instance_name"
+    ]
+   }
+  },
+  "google_compute_instance_serial_port": {
+   "": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "contents",
+      "id",
+      "instance",
+      "project",
+      "zone"
+     ]
+    },
+    "required": [
+     "instance",
+     "port"
+    ],
+    "whole": [
+     "port"
+    ]
+   }
+  },
+  "google_compute_instance_template": {
+   "": {
+    "excluded": {
+     "filter": [
+      "name",
+      "self_link_unique"
+     ],
+     "name": [
+      "self_link_unique"
+     ]
+    },
+    "kinds": {
+     "bool": [
+      "can_ip_forward",
+      "most_recent"
+     ],
+     "list(object)": [
+      "advanced_machine_features",
+      "confidential_instance_config",
+      "disk",
+      "guest_accelerator",
+      "network_interface",
+      "network_performance_config",
+      "reservation_affinity",
+      "scheduling",
+      "service_account",
+      "shielded_instance_config",
+      "workload_identity_config"
+     ],
+     "list(string)": [
+      "resource_policies"
+     ],
+     "map(string)": [
+      "effective_labels",
+      "labels",
+      "metadata",
+      "resource_manager_tags",
+      "terraform_labels"
+     ],
+     "set(string)": [
+      "tags"
+     ],
+     "string": [
+      "creation_timestamp",
+      "description",
+      "filter",
+      "id",
+      "instance_description",
+      "key_revocation_action_type",
+      "machine_type",
+      "metadata_fingerprint",
+      "metadata_startup_script",
+      "min_cpu_platform",
+      "name",
+      "name_prefix",
+      "numeric_id",
+      "project",
+      "region",
+      "self_link",
+      "self_link_unique",
+      "tags_fingerprint"
+     ]
+    },
+    "one_of": [
+     [
+      "filter",
+      "name",
+      "self_link_unique"
+     ]
+    ]
+   },
+   "advanced_machine_features": {
+    "kinds": {
+     "bool": [
+      "enable_nested_virtualization",
+      "enable_uefi_networking"
+     ],
+     "number": [
+      "threads_per_core",
+      "visible_core_count"
+     ],
+     "string": [
+      "performance_monitoring_unit",
+      "turbo_mode"
+     ]
+    },
+    "object_type": true
+   },
+   "confidential_instance_config": {
+    "kinds": {
+     "bool": [
+      "enable_confidential_compute"
+     ],
+     "string": [
+      "confidential_instance_type"
+     ]
+    },
+    "object_type": true
+   },
+   "disk": {
+    "kinds": {
+     "bool": [
+      "auto_delete",
+      "boot"
+     ],
+     "list(object)": [
+      "disk_encryption_key",
+      "source_image_encryption_key",
+      "source_snapshot_encryption_key"
+     ],
+     "list(string)": [
+      "guest_os_features",
+      "resource_policies"
+     ],
+     "map(string)": [
+      "labels",
+      "resource_manager_tags"
+     ],
+     "number": [
+      "disk_size_gb",
+      "provisioned_iops",
+      "provisioned_throughput"
+     ],
+     "string": [
+      "architecture",
+      "device_name",
+      "disk_name",
+      "disk_type",
+      "interface",
+      "mode",
+      "source",
+      "source_image",
+      "source_snapshot",
+      "storage_pool",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "disk.disk_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_self_link",
+      "kms_key_service_account"
+     ]
+    },
+    "object_type": true
+   },
+   "disk.source_image_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_self_link",
+      "kms_key_service_account",
+      "raw_key",
+      "rsa_encrypted_key"
+     ]
+    },
+    "object_type": true
+   },
+   "disk.source_snapshot_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_self_link",
+      "kms_key_service_account",
+      "raw_key",
+      "rsa_encrypted_key"
+     ]
+    },
+    "object_type": true
+   },
+   "guest_accelerator": {
+    "kinds": {
+     "number": [
+      "count"
+     ],
+     "string": [
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "network_interface": {
+    "kinds": {
+     "bool": [
+      "enable_vpc_scoped_dns"
+     ],
+     "list(object)": [
+      "access_config",
+      "alias_ip_range",
+      "ipv6_access_config"
+     ],
+     "number": [
+      "internal_ipv6_prefix_length",
+      "queue_count",
+      "vlan"
+     ],
+     "string": [
+      "igmp_query",
+      "ipv6_access_type",
+      "ipv6_address",
+      "name",
+      "network",
+      "network_attachment",
+      "network_ip",
+      "nic_type",
+      "parent_nic_name",
+      "service_class_id",
+      "stack_type",
+      "subnetwork",
+      "subnetwork_project"
+     ]
+    },
+    "object_type": true
+   },
+   "network_interface.access_config": {
+    "kinds": {
+     "string": [
+      "nat_ip",
+      "network_tier",
+      "public_ptr_domain_name"
+     ]
+    },
+    "object_type": true
+   },
+   "network_interface.alias_ip_range": {
+    "kinds": {
+     "string": [
+      "ip_cidr_range",
+      "subnetwork_range_name"
+     ]
+    },
+    "object_type": true
+   },
+   "network_interface.ipv6_access_config": {
+    "kinds": {
+     "string": [
+      "external_ipv6",
+      "external_ipv6_prefix_length",
+      "name",
+      "network_tier",
+      "public_ptr_domain_name"
+     ]
+    },
+    "object_type": true
+   },
+   "network_performance_config": {
+    "kinds": {
+     "string": [
+      "total_egress_bandwidth_tier"
+     ]
+    },
+    "object_type": true
+   },
+   "reservation_affinity": {
+    "kinds": {
+     "list(object)": [
+      "specific_reservation"
+     ],
+     "string": [
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "reservation_affinity.specific_reservation": {
+    "kinds": {
+     "list(string)": [
+      "values"
+     ],
+     "string": [
+      "key"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling": {
+    "kinds": {
+     "bool": [
+      "automatic_restart",
+      "preemptible"
+     ],
+     "list(object)": [
+      "local_ssd_recovery_timeout",
+      "max_run_duration",
+      "on_instance_stop_action",
+      "preemption_notice_duration"
+     ],
+     "number": [
+      "availability_domain",
+      "host_error_timeout_seconds",
+      "min_node_cpus"
+     ],
+     "set(object)": [
+      "node_affinities"
+     ],
+     "string": [
+      "instance_termination_action",
+      "on_host_maintenance",
+      "provisioning_model",
+      "termination_time"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling.local_ssd_recovery_timeout": {
+    "kinds": {
+     "number": [
+      "nanos",
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling.max_run_duration": {
+    "kinds": {
+     "number": [
+      "nanos",
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling.node_affinities": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling.on_instance_stop_action": {
+    "kinds": {
+     "bool": [
+      "discard_local_ssd"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling.preemption_notice_duration": {
+    "kinds": {
+     "number": [
+      "nanos",
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "service_account": {
+    "kinds": {
+     "set(string)": [
+      "scopes"
+     ],
+     "string": [
+      "email"
+     ]
+    },
+    "object_type": true
+   },
+   "shielded_instance_config": {
+    "kinds": {
+     "bool": [
+      "enable_integrity_monitoring",
+      "enable_secure_boot",
+      "enable_vtpm"
+     ]
+    },
+    "object_type": true
+   },
+   "workload_identity_config": {
+    "kinds": {
+     "bool": [
+      "identity_certificate_enabled"
+     ],
+     "string": [
+      "identity"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_instance_template_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "name",
+      "policy_data",
+      "project"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_instant_snapshot_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "name",
+      "policy_data",
+      "project",
+      "zone"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_interconnect_location": {
+   "": {
+    "kinds": {
+     "string": [
+      "address",
+      "availability_zone",
+      "city",
+      "continent",
+      "description",
+      "facility_provider",
+      "facility_provider_facility_id",
+      "id",
+      "name",
+      "peeringdb_facility_id",
+      "project",
+      "self_link",
+      "status"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_interconnect_locations": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "locations"
+     ],
+     "string": [
+      "id",
+      "project"
+     ]
+    }
+   },
+   "locations": {
+    "kinds": {
+     "bool": [
+      "supports_pzs"
+     ],
+     "list(string)": [
+      "available_features",
+      "available_link_types"
+     ],
+     "string": [
+      "address",
+      "availability_zone",
+      "city",
+      "continent",
+      "description",
+      "facility_provider",
+      "facility_provider_facility_id",
+      "name",
+      "peeringdb_facility_id",
+      "self_link",
+      "status"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_lb_ip_ranges": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "http_ssl_tcp_internal",
+      "network"
+     ],
+     "string": [
+      "id"
+     ]
+    }
+   }
+  },
+  "google_compute_machine_types": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "machine_types"
+     ],
+     "string": [
+      "filter",
+      "id",
+      "project",
+      "zone"
+     ]
+    }
+   },
+   "machine_types": {
+    "kinds": {
+     "bool": [
+      "is_shared_cpus"
+     ],
+     "list(object)": [
+      "accelerators"
+     ],
+     "number": [
+      "guest_cpus",
+      "maximum_persistent_disks",
+      "maximum_persistent_disks_size_gb",
+      "memory_mb"
+     ],
+     "set(object)": [
+      "deprecated"
+     ],
+     "string": [
+      "architecture",
+      "description",
+      "name",
+      "self_link"
+     ]
+    },
+    "object_type": true
+   },
+   "machine_types.accelerators": {
+    "kinds": {
+     "number": [
+      "guest_accelerator_count"
+     ],
+     "string": [
+      "guest_accelerator_type"
+     ]
+    },
+    "object_type": true
+   },
+   "machine_types.deprecated": {
+    "kinds": {
+     "string": [
+      "replacement",
+      "state"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_network": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "subnetworks_self_links"
+     ],
+     "number": [
+      "network_id"
+     ],
+     "string": [
+      "description",
+      "gateway_ipv4",
+      "id",
+      "internal_ipv6_range",
+      "name",
+      "network_profile",
+      "numeric_id",
+      "project",
+      "self_link"
+     ]
+    }
+   }
+  },
+  "google_compute_network_attachment": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "connection_endpoints"
+     ],
+     "list(string)": [
+      "producer_accept_lists",
+      "producer_reject_lists",
+      "subnetworks"
+     ],
+     "string": [
+      "connection_preference",
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "fingerprint",
+      "id",
+      "kind",
+      "name",
+      "network",
+      "project",
+      "region",
+      "self_link",
+      "self_link_with_id"
+     ]
+    },
+    "required": [
+     "name",
+     "region"
+    ]
+   },
+   "connection_endpoints": {
+    "kinds": {
+     "string": [
+      "ip_address",
+      "project_id_or_num",
+      "secondary_ip_cidr_ranges",
+      "status",
+      "subnetwork"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_network_endpoint_group": {
+   "": {
+    "kinds": {
+     "number": [
+      "default_port",
+      "generated_id",
+      "size"
+     ],
+     "string": [
+      "deletion_policy",
+      "description",
+      "id",
+      "name",
+      "network",
+      "network_endpoint_type",
+      "project",
+      "self_link",
+      "subnetwork",
+      "zone"
+     ]
+    }
+   }
+  },
+  "google_compute_network_endpoint_groups": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "network_endpoint_groups"
+     ],
+     "string": [
+      "filter",
+      "id",
+      "project",
+      "zone"
+     ]
+    }
+   },
+   "network_endpoint_groups": {
+    "kinds": {
+     "number": [
+      "default_port",
+      "generated_id",
+      "size"
+     ],
+     "string": [
+      "deletion_policy",
+      "description",
+      "name",
+      "network",
+      "network_endpoint_type",
+      "project",
+      "self_link",
+      "subnetwork",
+      "zone"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_network_firewall_policy_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "name",
+      "policy_data",
+      "project"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_network_peering": {
+   "": {
+    "kinds": {
+     "bool": [
+      "export_custom_routes",
+      "export_subnet_routes_with_public_ip",
+      "import_custom_routes",
+      "import_subnet_routes_with_public_ip"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "string": [
+      "deletion_policy",
+      "id",
+      "name",
+      "network",
+      "peer_network",
+      "stack_type",
+      "state",
+      "state_details",
+      "update_strategy"
+     ]
+    },
+    "patterns": {
+     "name": "^(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?)$",
+     "network": "projects/((?:(?:[-a-z0-9]{1,63}\\.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?)))/global/networks/((?:[a-z](?:[-a-z0-9]*[a-z0-9])?))$"
+    },
+    "required": [
+     "name",
+     "network"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "google_compute_networks": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "networks"
+     ],
+     "string": [
+      "id",
+      "project",
+      "self_link"
+     ]
+    }
+   }
+  },
+  "google_compute_node_types": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "names"
+     ],
+     "string": [
+      "id",
+      "project",
+      "zone"
+     ]
+    }
+   }
+  },
+  "google_compute_region_backend_service": {
+   "": {
+    "kinds": {
+     "bool": [
+      "enable_cdn"
+     ],
+     "list(object)": [
+      "cdn_policy",
+      "circuit_breakers",
+      "connection_tracking_policy",
+      "consistent_hash",
+      "custom_metrics",
+      "failover_policy",
+      "ha_policy",
+      "iap",
+      "log_config",
+      "network_pass_through_lb_traffic_policy",
+      "outlier_detection",
+      "params",
+      "strong_session_affinity_cookie",
+      "tls_settings"
+     ],
+     "number": [
+      "affinity_cookie_ttl_sec",
+      "connection_draining_timeout_sec",
+      "generated_id",
+      "timeout_sec"
+     ],
+     "set(object)": [
+      "backend"
+     ],
+     "set(string)": [
+      "health_checks"
+     ],
+     "string": [
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "fingerprint",
+      "id",
+      "ip_address_selection_policy",
+      "load_balancing_scheme",
+      "locality_lb_policy",
+      "name",
+      "network",
+      "port_name",
+      "project",
+      "protocol",
+      "region",
+      "security_policy",
+      "self_link",
+      "service_lb_policy",
+      "session_affinity"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "backend": {
+    "kinds": {
+     "bool": [
+      "failover"
+     ],
+     "list(object)": [
+      "custom_metrics"
+     ],
+     "number": [
+      "capacity_scaler",
+      "max_connections",
+      "max_connections_per_endpoint",
+      "max_connections_per_instance",
+      "max_rate",
+      "max_rate_per_endpoint",
+      "max_rate_per_instance",
+      "max_utilization"
+     ],
+     "string": [
+      "balancing_mode",
+      "description",
+      "group"
+     ]
+    },
+    "object_type": true
+   },
+   "backend.custom_metrics": {
+    "kinds": {
+     "bool": [
+      "dry_run"
+     ],
+     "number": [
+      "max_utilization"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "cdn_policy": {
+    "kinds": {
+     "bool": [
+      "negative_caching"
+     ],
+     "list(object)": [
+      "cache_key_policy",
+      "negative_caching_policy"
+     ],
+     "number": [
+      "client_ttl",
+      "default_ttl",
+      "max_ttl",
+      "serve_while_stale",
+      "signed_url_cache_max_age_sec"
+     ],
+     "string": [
+      "cache_mode"
+     ]
+    },
+    "object_type": true
+   },
+   "cdn_policy.cache_key_policy": {
+    "kinds": {
+     "bool": [
+      "include_host",
+      "include_protocol",
+      "include_query_string"
+     ],
+     "list(string)": [
+      "include_named_cookies"
+     ],
+     "set(string)": [
+      "query_string_blacklist",
+      "query_string_whitelist"
+     ]
+    },
+    "object_type": true
+   },
+   "cdn_policy.negative_caching_policy": {
+    "kinds": {
+     "number": [
+      "code"
+     ]
+    },
+    "object_type": true
+   },
+   "circuit_breakers": {
+    "kinds": {
+     "number": [
+      "max_connections",
+      "max_pending_requests",
+      "max_requests",
+      "max_requests_per_connection",
+      "max_retries"
+     ]
+    },
+    "object_type": true
+   },
+   "connection_tracking_policy": {
+    "kinds": {
+     "bool": [
+      "enable_strong_affinity"
+     ],
+     "number": [
+      "idle_timeout_sec"
+     ],
+     "string": [
+      "connection_persistence_on_unhealthy_backends",
+      "tracking_mode"
+     ]
+    },
+    "object_type": true
+   },
+   "consistent_hash": {
+    "kinds": {
+     "list(object)": [
+      "http_cookie"
+     ],
+     "number": [
+      "minimum_ring_size"
+     ],
+     "string": [
+      "http_header_name"
+     ]
+    },
+    "object_type": true
+   },
+   "consistent_hash.http_cookie": {
+    "kinds": {
+     "list(object)": [
+      "ttl"
+     ],
+     "string": [
+      "name",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "consistent_hash.http_cookie.ttl": {
+    "kinds": {
+     "number": [
+      "nanos",
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "custom_metrics": {
+    "kinds": {
+     "bool": [
+      "dry_run"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "failover_policy": {
+    "kinds": {
+     "bool": [
+      "disable_connection_drain_on_failover",
+      "drop_traffic_if_unhealthy"
+     ],
+     "number": [
+      "failover_ratio"
+     ]
+    },
+    "object_type": true
+   },
+   "ha_policy": {
+    "kinds": {
+     "list(object)": [
+      "leader"
+     ],
+     "string": [
+      "fast_ip_move"
+     ]
+    },
+    "object_type": true
+   },
+   "ha_policy.leader": {
+    "kinds": {
+     "list(object)": [
+      "network_endpoint"
+     ],
+     "string": [
+      "backend_group"
+     ]
+    },
+    "object_type": true
+   },
+   "ha_policy.leader.network_endpoint": {
+    "kinds": {
+     "string": [
+      "instance"
+     ]
+    },
+    "object_type": true
+   },
+   "iap": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "string": [
+      "oauth2_client_id",
+      "oauth2_client_secret",
+      "oauth2_client_secret_sha256"
+     ]
+    },
+    "object_type": true
+   },
+   "log_config": {
+    "kinds": {
+     "bool": [
+      "enable"
+     ],
+     "list(object)": [
+      "request_headers",
+      "response_headers"
+     ],
+     "list(string)": [
+      "optional_fields"
+     ],
+     "number": [
+      "sample_rate"
+     ],
+     "string": [
+      "optional_mode"
+     ]
+    },
+    "object_type": true
+   },
+   "log_config.request_headers": {
+    "kinds": {
+     "string": [
+      "header_name"
+     ]
+    },
+    "object_type": true
+   },
+   "log_config.response_headers": {
+    "kinds": {
+     "string": [
+      "header_name"
+     ]
+    },
+    "object_type": true
+   },
+   "network_pass_through_lb_traffic_policy": {
+    "kinds": {
+     "list(object)": [
+      "zonal_affinity"
+     ]
+    },
+    "object_type": true
+   },
+   "network_pass_through_lb_traffic_policy.zonal_affinity": {
+    "kinds": {
+     "number": [
+      "spillover_ratio"
+     ],
+     "string": [
+      "spillover"
+     ]
+    },
+    "object_type": true
+   },
+   "outlier_detection": {
+    "kinds": {
+     "list(object)": [
+      "base_ejection_time",
+      "interval"
+     ],
+     "number": [
+      "consecutive_errors",
+      "consecutive_gateway_failure",
+      "enforcing_consecutive_errors",
+      "enforcing_consecutive_gateway_failure",
+      "enforcing_success_rate",
+      "max_ejection_percent",
+      "success_rate_minimum_hosts",
+      "success_rate_request_volume",
+      "success_rate_stdev_factor"
+     ]
+    },
+    "object_type": true
+   },
+   "outlier_detection.base_ejection_time": {
+    "kinds": {
+     "number": [
+      "nanos",
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "outlier_detection.interval": {
+    "kinds": {
+     "number": [
+      "nanos",
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "params": {
+    "kinds": {
+     "map(string)": [
+      "resource_manager_tags"
+     ]
+    },
+    "object_type": true
+   },
+   "strong_session_affinity_cookie": {
+    "kinds": {
+     "list(object)": [
+      "ttl"
+     ],
+     "string": [
+      "name",
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "strong_session_affinity_cookie.ttl": {
+    "kinds": {
+     "number": [
+      "nanos",
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "tls_settings": {
+    "kinds": {
+     "list(object)": [
+      "subject_alt_names"
+     ],
+     "string": [
+      "authentication_config",
+      "identity",
+      "sni"
+     ]
+    },
+    "object_type": true
+   },
+   "tls_settings.subject_alt_names": {
+    "kinds": {
+     "string": [
+      "dns_name",
+      "uniform_resource_identifier"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_region_disk": {
+   "": {
+    "kinds": {
+     "bool": [
+      "create_snapshot_before_destroy"
+     ],
+     "list(object)": [
+      "async_primary_disk",
+      "disk_encryption_key",
+      "source_image_encryption_key",
+      "source_snapshot_encryption_key"
+     ],
+     "list(string)": [
+      "licenses",
+      "replica_zones",
+      "users"
+     ],
+     "map(string)": [
+      "effective_labels",
+      "labels",
+      "terraform_labels"
+     ],
+     "number": [
+      "physical_block_size_bytes",
+      "provisioned_iops",
+      "provisioned_throughput",
+      "size"
+     ],
+     "set(object)": [
+      "guest_os_features"
+     ],
+     "string": [
+      "access_mode",
+      "create_snapshot_before_destroy_prefix",
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "disk_id",
+      "id",
+      "image",
+      "label_fingerprint",
+      "last_attach_timestamp",
+      "last_detach_timestamp",
+      "name",
+      "project",
+      "region",
+      "self_link",
+      "snapshot",
+      "source_disk",
+      "source_disk_id",
+      "source_image_id",
+      "source_snapshot_id",
+      "type"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "async_primary_disk": {
+    "kinds": {
+     "string": [
+      "disk"
+     ]
+    },
+    "object_type": true
+   },
+   "disk_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_name",
+      "raw_key",
+      "raw_key_wo",
+      "raw_key_wo_version",
+      "rsa_encrypted_key",
+      "rsa_encrypted_key_wo",
+      "rsa_encrypted_key_wo_version",
+      "sha256"
+     ]
+    },
+    "object_type": true
+   },
+   "guest_os_features": {
+    "kinds": {
+     "string": [
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "source_image_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_name",
+      "kms_key_service_account",
+      "raw_key",
+      "rsa_encrypted_key",
+      "sha256"
+     ]
+    },
+    "object_type": true
+   },
+   "source_snapshot_encryption_key": {
+    "kinds": {
+     "string": [
+      "raw_key",
+      "sha256"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_region_disk_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "name",
+      "policy_data",
+      "project",
+      "region"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_region_instance_group": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "instances"
+     ],
+     "number": [
+      "size"
+     ],
+     "string": [
+      "id",
+      "name",
+      "project",
+      "region",
+      "self_link"
+     ]
+    }
+   },
+   "instances": {
+    "kinds": {
+     "list(object)": [
+      "named_ports"
+     ],
+     "string": [
+      "instance",
+      "status"
+     ]
+    },
+    "object_type": true
+   },
+   "instances.named_ports": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_region_instance_group_manager": {
+   "": {
+    "kinds": {
+     "bool": [
+      "wait_for_instances"
+     ],
+     "list(object)": [
+      "all_instances_config",
+      "auto_healing_policies",
+      "instance_flexibility_policy",
+      "instance_lifecycle_policy",
+      "resource_policies",
+      "standby_policy",
+      "stateful_external_ip",
+      "stateful_internal_ip",
+      "status",
+      "target_size_policy",
+      "update_policy",
+      "version"
+     ],
+     "number": [
+      "instance_group_manager_id",
+      "target_size",
+      "target_stopped_size",
+      "target_suspended_size"
+     ],
+     "set(object)": [
+      "named_port",
+      "stateful_disk"
+     ],
+     "set(string)": [
+      "distribution_policy_zones",
+      "target_pools"
+     ],
+     "string": [
+      "base_instance_name",
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "distribution_policy_target_shape",
+      "fingerprint",
+      "id",
+      "instance_group",
+      "list_managed_instances_results",
+      "name",
+      "project",
+      "region",
+      "self_link",
+      "wait_for_instances_status"
+     ]
+    }
+   },
+   "all_instances_config": {
+    "kinds": {
+     "map(string)": [
+      "labels",
+      "metadata"
+     ]
+    },
+    "object_type": true
+   },
+   "auto_healing_policies": {
+    "kinds": {
+     "number": [
+      "initial_delay_sec"
+     ],
+     "string": [
+      "health_check"
+     ]
+    },
+    "object_type": true
+   },
+   "instance_flexibility_policy": {
+    "kinds": {
+     "set(object)": [
+      "instance_selections"
+     ]
+    },
+    "object_type": true
+   },
+   "instance_flexibility_policy.instance_selections": {
+    "kinds": {
+     "list(object)": [
+      "disks"
+     ],
+     "number": [
+      "rank"
+     ],
+     "set(string)": [
+      "machine_types"
+     ],
+     "string": [
+      "min_cpu_platform",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "instance_flexibility_policy.instance_selections.disks": {
+    "kinds": {
+     "bool": [
+      "auto_delete",
+      "boot"
+     ],
+     "list(object)": [
+      "disk_encryption_key",
+      "source_image_encryption_key",
+      "source_snapshot_encryption_key"
+     ],
+     "list(string)": [
+      "guest_os_features",
+      "resource_policies"
+     ],
+     "number": [
+      "disk_size_gb",
+      "provisioned_iops",
+      "provisioned_throughput"
+     ],
+     "set(object)": [
+      "labels",
+      "resource_manager_tags"
+     ],
+     "string": [
+      "architecture",
+      "device_name",
+      "disk_name",
+      "disk_type",
+      "interface",
+      "mode",
+      "source",
+      "source_image",
+      "source_snapshot",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "instance_flexibility_policy.instance_selections.disks.disk_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_self_link",
+      "kms_key_service_account",
+      "raw_key",
+      "rsa_encrypted_key"
+     ]
+    },
+    "object_type": true
+   },
+   "instance_flexibility_policy.instance_selections.disks.labels": {
+    "kinds": {
+     "string": [
+      "key",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "instance_flexibility_policy.instance_selections.disks.resource_manager_tags": {
+    "kinds": {
+     "string": [
+      "key",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "instance_flexibility_policy.instance_selections.disks.source_image_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_self_link",
+      "kms_key_service_account",
+      "raw_key",
+      "rsa_encrypted_key"
+     ]
+    },
+    "object_type": true
+   },
+   "instance_flexibility_policy.instance_selections.disks.source_snapshot_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_self_link",
+      "kms_key_service_account",
+      "raw_key",
+      "rsa_encrypted_key"
+     ]
+    },
+    "object_type": true
+   },
+   "instance_lifecycle_policy": {
+    "kinds": {
+     "list(object)": [
+      "on_repair"
+     ],
+     "string": [
+      "default_action_on_failure",
+      "force_update_on_repair",
+      "on_failed_health_check"
+     ]
+    },
+    "object_type": true
+   },
+   "instance_lifecycle_policy.on_repair": {
+    "kinds": {
+     "string": [
+      "allow_changing_zone"
+     ]
+    },
+    "object_type": true
+   },
+   "named_port": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "resource_policies": {
+    "kinds": {
+     "string": [
+      "workload_policy"
+     ]
+    },
+    "object_type": true
+   },
+   "standby_policy": {
+    "kinds": {
+     "number": [
+      "initial_delay_sec"
+     ],
+     "string": [
+      "mode"
+     ]
+    },
+    "object_type": true
+   },
+   "stateful_disk": {
+    "kinds": {
+     "string": [
+      "delete_rule",
+      "device_name"
+     ]
+    },
+    "object_type": true
+   },
+   "stateful_external_ip": {
+    "kinds": {
+     "string": [
+      "delete_rule",
+      "interface_name"
+     ]
+    },
+    "object_type": true
+   },
+   "stateful_internal_ip": {
+    "kinds": {
+     "string": [
+      "delete_rule",
+      "interface_name"
+     ]
+    },
+    "object_type": true
+   },
+   "status": {
+    "kinds": {
+     "bool": [
+      "is_stable"
+     ],
+     "list(object)": [
+      "all_instances_config",
+      "stateful",
+      "version_target"
+     ]
+    },
+    "object_type": true
+   },
+   "status.all_instances_config": {
+    "kinds": {
+     "bool": [
+      "effective"
+     ],
+     "string": [
+      "current_revision"
+     ]
+    },
+    "object_type": true
+   },
+   "status.stateful": {
+    "kinds": {
+     "bool": [
+      "has_stateful_config"
+     ],
+     "list(object)": [
+      "per_instance_configs"
+     ]
+    },
+    "object_type": true
+   },
+   "status.stateful.per_instance_configs": {
+    "kinds": {
+     "bool": [
+      "all_effective"
+     ]
+    },
+    "object_type": true
+   },
+   "status.version_target": {
+    "kinds": {
+     "bool": [
+      "is_reached"
+     ]
+    },
+    "object_type": true
+   },
+   "target_size_policy": {
+    "kinds": {
+     "string": [
+      "mode"
+     ]
+    },
+    "object_type": true
+   },
+   "update_policy": {
+    "kinds": {
+     "number": [
+      "max_surge_fixed",
+      "max_surge_percent",
+      "max_unavailable_fixed",
+      "max_unavailable_percent"
+     ],
+     "string": [
+      "instance_redistribution_type",
+      "minimal_action",
+      "most_disruptive_allowed_action",
+      "replacement_method",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "version": {
+    "kinds": {
+     "list(object)": [
+      "target_size"
+     ],
+     "string": [
+      "instance_template",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "version.target_size": {
+    "kinds": {
+     "number": [
+      "fixed",
+      "percent"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_region_instance_template": {
+   "": {
+    "excluded": {
+     "filter": [
+      "name"
+     ]
+    },
+    "kinds": {
+     "bool": [
+      "can_ip_forward",
+      "most_recent"
+     ],
+     "list(object)": [
+      "advanced_machine_features",
+      "confidential_instance_config",
+      "disk",
+      "guest_accelerator",
+      "network_interface",
+      "network_performance_config",
+      "reservation_affinity",
+      "scheduling",
+      "service_account",
+      "shielded_instance_config",
+      "workload_identity_config"
+     ],
+     "list(string)": [
+      "resource_policies"
+     ],
+     "map(string)": [
+      "effective_labels",
+      "labels",
+      "metadata",
+      "resource_manager_tags",
+      "terraform_labels"
+     ],
+     "set(string)": [
+      "tags"
+     ],
+     "string": [
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "filter",
+      "id",
+      "instance_description",
+      "key_revocation_action_type",
+      "machine_type",
+      "metadata_fingerprint",
+      "metadata_startup_script",
+      "min_cpu_platform",
+      "name",
+      "name_prefix",
+      "numeric_id",
+      "project",
+      "region",
+      "self_link",
+      "tags_fingerprint"
+     ]
+    },
+    "one_of": [
+     [
+      "filter",
+      "name"
+     ]
+    ]
+   },
+   "advanced_machine_features": {
+    "kinds": {
+     "bool": [
+      "enable_nested_virtualization",
+      "enable_uefi_networking"
+     ],
+     "number": [
+      "threads_per_core",
+      "visible_core_count"
+     ],
+     "string": [
+      "performance_monitoring_unit",
+      "turbo_mode"
+     ]
+    },
+    "object_type": true
+   },
+   "confidential_instance_config": {
+    "kinds": {
+     "bool": [
+      "enable_confidential_compute"
+     ],
+     "string": [
+      "confidential_instance_type"
+     ]
+    },
+    "object_type": true
+   },
+   "disk": {
+    "kinds": {
+     "bool": [
+      "auto_delete",
+      "boot"
+     ],
+     "list(object)": [
+      "disk_encryption_key",
+      "source_image_encryption_key",
+      "source_snapshot_encryption_key"
+     ],
+     "list(string)": [
+      "guest_os_features",
+      "resource_policies"
+     ],
+     "map(string)": [
+      "labels",
+      "resource_manager_tags"
+     ],
+     "number": [
+      "disk_size_gb",
+      "provisioned_iops",
+      "provisioned_throughput"
+     ],
+     "string": [
+      "architecture",
+      "device_name",
+      "disk_name",
+      "disk_type",
+      "interface",
+      "mode",
+      "source",
+      "source_image",
+      "source_snapshot",
+      "storage_pool",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "disk.disk_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_self_link",
+      "kms_key_service_account"
+     ]
+    },
+    "object_type": true
+   },
+   "disk.source_image_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_self_link",
+      "kms_key_service_account",
+      "raw_key",
+      "rsa_encrypted_key"
+     ]
+    },
+    "object_type": true
+   },
+   "disk.source_snapshot_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_self_link",
+      "kms_key_service_account",
+      "raw_key",
+      "rsa_encrypted_key"
+     ]
+    },
+    "object_type": true
+   },
+   "guest_accelerator": {
+    "kinds": {
+     "number": [
+      "count"
+     ],
+     "string": [
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "network_interface": {
+    "kinds": {
+     "bool": [
+      "enable_vpc_scoped_dns"
+     ],
+     "list(object)": [
+      "access_config",
+      "alias_ip_range",
+      "ipv6_access_config"
+     ],
+     "number": [
+      "internal_ipv6_prefix_length",
+      "queue_count",
+      "vlan"
+     ],
+     "string": [
+      "igmp_query",
+      "ipv6_access_type",
+      "ipv6_address",
+      "name",
+      "network",
+      "network_attachment",
+      "network_ip",
+      "nic_type",
+      "parent_nic_name",
+      "service_class_id",
+      "stack_type",
+      "subnetwork",
+      "subnetwork_project"
+     ]
+    },
+    "object_type": true
+   },
+   "network_interface.access_config": {
+    "kinds": {
+     "string": [
+      "nat_ip",
+      "network_tier",
+      "public_ptr_domain_name"
+     ]
+    },
+    "object_type": true
+   },
+   "network_interface.alias_ip_range": {
+    "kinds": {
+     "string": [
+      "ip_cidr_range",
+      "subnetwork_range_name"
+     ]
+    },
+    "object_type": true
+   },
+   "network_interface.ipv6_access_config": {
+    "kinds": {
+     "string": [
+      "external_ipv6",
+      "external_ipv6_prefix_length",
+      "name",
+      "network_tier",
+      "public_ptr_domain_name"
+     ]
+    },
+    "object_type": true
+   },
+   "network_performance_config": {
+    "kinds": {
+     "string": [
+      "total_egress_bandwidth_tier"
+     ]
+    },
+    "object_type": true
+   },
+   "reservation_affinity": {
+    "kinds": {
+     "list(object)": [
+      "specific_reservation"
+     ],
+     "string": [
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "reservation_affinity.specific_reservation": {
+    "kinds": {
+     "list(string)": [
+      "values"
+     ],
+     "string": [
+      "key"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling": {
+    "kinds": {
+     "bool": [
+      "automatic_restart",
+      "preemptible"
+     ],
+     "list(object)": [
+      "local_ssd_recovery_timeout",
+      "max_run_duration",
+      "on_instance_stop_action",
+      "preemption_notice_duration"
+     ],
+     "number": [
+      "availability_domain",
+      "host_error_timeout_seconds",
+      "min_node_cpus"
+     ],
+     "set(object)": [
+      "node_affinities"
+     ],
+     "string": [
+      "instance_termination_action",
+      "on_host_maintenance",
+      "provisioning_model",
+      "termination_time"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling.local_ssd_recovery_timeout": {
+    "kinds": {
+     "number": [
+      "nanos",
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling.max_run_duration": {
+    "kinds": {
+     "number": [
+      "nanos",
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling.node_affinities": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "operator"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling.on_instance_stop_action": {
+    "kinds": {
+     "bool": [
+      "discard_local_ssd"
+     ]
+    },
+    "object_type": true
+   },
+   "scheduling.preemption_notice_duration": {
+    "kinds": {
+     "number": [
+      "nanos",
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "service_account": {
+    "kinds": {
+     "set(string)": [
+      "scopes"
+     ],
+     "string": [
+      "email"
+     ]
+    },
+    "object_type": true
+   },
+   "shielded_instance_config": {
+    "kinds": {
+     "bool": [
+      "enable_integrity_monitoring",
+      "enable_secure_boot",
+      "enable_vtpm"
+     ]
+    },
+    "object_type": true
+   },
+   "workload_identity_config": {
+    "kinds": {
+     "bool": [
+      "identity_certificate_enabled"
+     ],
+     "string": [
+      "identity"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_region_instant_snapshot_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "name",
+      "policy_data",
+      "project",
+      "region"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_region_network_endpoint_group": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "app_engine",
+      "cloud_function",
+      "cloud_run",
+      "psc_data"
+     ],
+     "string": [
+      "deletion_policy",
+      "description",
+      "id",
+      "name",
+      "network",
+      "network_endpoint_type",
+      "project",
+      "psc_target_service",
+      "region",
+      "self_link",
+      "subnetwork"
+     ]
+    }
+   },
+   "app_engine": {
+    "kinds": {
+     "string": [
+      "service",
+      "url_mask",
+      "version"
+     ]
+    },
+    "object_type": true
+   },
+   "cloud_function": {
+    "kinds": {
+     "string": [
+      "function",
+      "url_mask"
+     ]
+    },
+    "object_type": true
+   },
+   "cloud_run": {
+    "kinds": {
+     "string": [
+      "service",
+      "tag",
+      "url_mask"
+     ]
+    },
+    "object_type": true
+   },
+   "psc_data": {
+    "kinds": {
+     "string": [
+      "consumer_psc_address",
+      "producer_port",
+      "psc_connection_id",
+      "psc_connection_status"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_region_network_firewall_policy_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "name",
+      "policy_data",
+      "project",
+      "region"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_region_security_policy": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "advanced_options_config",
+      "ddos_protection_config",
+      "rules",
+      "user_defined_fields"
+     ],
+     "string": [
+      "deletion_policy",
+      "description",
+      "fingerprint",
+      "id",
+      "name",
+      "policy_id",
+      "project",
+      "region",
+      "self_link",
+      "self_link_with_policy_id",
+      "type"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "advanced_options_config": {
+    "kinds": {
+     "list(object)": [
+      "json_custom_config"
+     ],
+     "set(string)": [
+      "user_ip_request_headers"
+     ],
+     "string": [
+      "json_parsing",
+      "log_level"
+     ]
+    },
+    "object_type": true
+   },
+   "advanced_options_config.json_custom_config": {
+    "kinds": {
+     "set(string)": [
+      "content_types"
+     ]
+    },
+    "object_type": true
+   },
+   "ddos_protection_config": {
+    "kinds": {
+     "string": [
+      "ddos_protection"
+     ]
+    },
+    "object_type": true
+   },
+   "rules": {
+    "kinds": {
+     "bool": [
+      "preview"
+     ],
+     "list(object)": [
+      "match",
+      "network_match",
+      "preconfigured_waf_config",
+      "rate_limit_options"
+     ],
+     "number": [
+      "priority"
+     ],
+     "string": [
+      "action",
+      "description"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.match": {
+    "kinds": {
+     "list(object)": [
+      "config",
+      "expr"
+     ],
+     "string": [
+      "versioned_expr"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.match.config": {
+    "kinds": {
+     "list(string)": [
+      "src_ip_ranges"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.match.expr": {
+    "kinds": {
+     "string": [
+      "expression"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.network_match": {
+    "kinds": {
+     "list(number)": [
+      "src_asns"
+     ],
+     "list(object)": [
+      "user_defined_fields"
+     ],
+     "list(string)": [
+      "dest_ip_ranges",
+      "dest_ports",
+      "ip_protocols",
+      "src_ip_ranges",
+      "src_ports",
+      "src_region_codes"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.network_match.user_defined_fields": {
+    "kinds": {
+     "list(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.preconfigured_waf_config": {
+    "kinds": {
+     "list(object)": [
+      "exclusion"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.preconfigured_waf_config.exclusion": {
+    "kinds": {
+     "list(object)": [
+      "request_body",
+      "request_cookie",
+      "request_header",
+      "request_query_param",
+      "request_uri"
+     ],
+     "list(string)": [
+      "target_rule_ids"
+     ],
+     "string": [
+      "target_rule_set"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.preconfigured_waf_config.exclusion.request_body": {
+    "kinds": {
+     "string": [
+      "operator",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.preconfigured_waf_config.exclusion.request_cookie": {
+    "kinds": {
+     "string": [
+      "operator",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.preconfigured_waf_config.exclusion.request_header": {
+    "kinds": {
+     "string": [
+      "operator",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.preconfigured_waf_config.exclusion.request_query_param": {
+    "kinds": {
+     "string": [
+      "operator",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.preconfigured_waf_config.exclusion.request_uri": {
+    "kinds": {
+     "string": [
+      "operator",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.rate_limit_options": {
+    "kinds": {
+     "list(object)": [
+      "ban_threshold",
+      "enforce_on_key_configs",
+      "rate_limit_threshold"
+     ],
+     "number": [
+      "ban_duration_sec"
+     ],
+     "string": [
+      "conform_action",
+      "enforce_on_key",
+      "enforce_on_key_name",
+      "exceed_action"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.rate_limit_options.ban_threshold": {
+    "kinds": {
+     "number": [
+      "count",
+      "interval_sec"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.rate_limit_options.enforce_on_key_configs": {
+    "kinds": {
+     "string": [
+      "enforce_on_key_name",
+      "enforce_on_key_type"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.rate_limit_options.rate_limit_threshold": {
+    "kinds": {
+     "number": [
+      "count",
+      "interval_sec"
+     ]
+    },
+    "object_type": true
+   },
+   "user_defined_fields": {
+    "kinds": {
+     "number": [
+      "offset",
+      "size"
+     ],
+     "string": [
+      "base",
+      "mask",
+      "name"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_region_ssl_certificate": {
+   "": {
+    "kinds": {
+     "number": [
+      "certificate_id"
+     ],
+     "string": [
+      "certificate",
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "expire_time",
+      "id",
+      "name",
+      "name_prefix",
+      "private_key",
+      "private_key_wo",
+      "private_key_wo_version",
+      "project",
+      "region",
+      "self_link"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_region_ssl_policy": {
+   "": {
+    "kinds": {
+     "set(string)": [
+      "custom_features",
+      "enabled_features"
+     ],
+     "string": [
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "fingerprint",
+      "id",
+      "min_tls_version",
+      "name",
+      "post_quantum_key_exchange",
+      "profile",
+      "project",
+      "region",
+      "self_link"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_region_target_http_proxy": {
+   "": {
+    "kinds": {
+     "number": [
+      "http_keep_alive_timeout_sec",
+      "proxy_id"
+     ],
+     "string": [
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "id",
+      "name",
+      "project",
+      "region",
+      "self_link",
+      "url_map"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_region_target_https_proxy": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "certificate_manager_certificates",
+      "ssl_certificates"
+     ],
+     "number": [
+      "http_keep_alive_timeout_sec",
+      "proxy_id"
+     ],
+     "string": [
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "id",
+      "name",
+      "project",
+      "region",
+      "self_link",
+      "server_tls_policy",
+      "ssl_policy",
+      "url_map"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_regions": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "names"
+     ],
+     "string": [
+      "id",
+      "project",
+      "status"
+     ]
+    },
+    "values": {
+     "status": [
+      "UP",
+      "DOWN"
+     ]
+    }
+   }
+  },
+  "google_compute_reservation": {
+   "": {
+    "kinds": {
+     "bool": [
+      "satisfies_pzs",
+      "specific_reservation_required"
+     ],
+     "list(object)": [
+      "delete_after_duration",
+      "params",
+      "reservation_sharing_policy",
+      "resource_status",
+      "share_settings",
+      "specific_reservation"
+     ],
+     "list(string)": [
+      "block_names",
+      "linked_commitments"
+     ],
+     "string": [
+      "commitment",
+      "creation_timestamp",
+      "delete_at_time",
+      "deletion_policy",
+      "description",
+      "id",
+      "kind",
+      "name",
+      "project",
+      "self_link",
+      "status",
+      "zone"
+     ]
+    },
+    "required": [
+     "name",
+     "zone"
+    ]
+   },
+   "delete_after_duration": {
+    "kinds": {
+     "number": [
+      "nanos"
+     ],
+     "string": [
+      "seconds"
+     ]
+    },
+    "object_type": true
+   },
+   "params": {
+    "kinds": {
+     "map(string)": [
+      "resource_manager_tags"
+     ]
+    },
+    "object_type": true
+   },
+   "reservation_sharing_policy": {
+    "kinds": {
+     "string": [
+      "service_share_type"
+     ]
+    },
+    "object_type": true
+   },
+   "resource_status": {
+    "kinds": {
+     "list(object)": [
+      "health_info",
+      "reservation_maintenance",
+      "specific_sku_allocation"
+     ],
+     "number": [
+      "reservation_block_count"
+     ]
+    },
+    "object_type": true
+   },
+   "resource_status.health_info": {
+    "kinds": {
+     "number": [
+      "degraded_block_count",
+      "healthy_block_count"
+     ],
+     "string": [
+      "health_status"
+     ]
+    },
+    "object_type": true
+   },
+   "resource_status.reservation_maintenance": {
+    "kinds": {
+     "list(object)": [
+      "upcoming_group_maintenance"
+     ],
+     "number": [
+      "instance_maintenance_ongoing_count",
+      "instance_maintenance_pending_count",
+      "maintenance_ongoing_count",
+      "maintenance_pending_count",
+      "subblock_infra_maintenance_ongoing_count",
+      "subblock_infra_maintenance_pending_count"
+     ],
+     "string": [
+      "scheduling_type"
+     ]
+    },
+    "object_type": true
+   },
+   "resource_status.reservation_maintenance.upcoming_group_maintenance": {
+    "kinds": {
+     "bool": [
+      "can_reschedule",
+      "maintenance_on_shutdown"
+     ],
+     "list(string)": [
+      "maintenance_reasons"
+     ],
+     "string": [
+      "latest_window_start_time",
+      "maintenance_status",
+      "type",
+      "window_end_time",
+      "window_start_time"
+     ]
+    },
+    "object_type": true
+   },
+   "resource_status.specific_sku_allocation": {
+    "kinds": {
+     "map(string)": [
+      "utilizations"
+     ],
+     "string": [
+      "source_instance_template_id"
+     ]
+    },
+    "object_type": true
+   },
+   "share_settings": {
+    "kinds": {
+     "set(object)": [
+      "project_map"
+     ],
+     "string": [
+      "share_type"
+     ]
+    },
+    "object_type": true
+   },
+   "share_settings.project_map": {
+    "kinds": {
+     "string": [
+      "id",
+      "project_id"
+     ]
+    },
+    "object_type": true
+   },
+   "specific_reservation": {
+    "kinds": {
+     "list(object)": [
+      "instance_properties"
+     ],
+     "number": [
+      "assured_count",
+      "count",
+      "in_use_count"
+     ],
+     "string": [
+      "source_instance_template"
+     ]
+    },
+    "object_type": true
+   },
+   "specific_reservation.instance_properties": {
+    "kinds": {
+     "list(object)": [
+      "guest_accelerators",
+      "local_ssds"
+     ],
+     "string": [
+      "location_hint",
+      "machine_type",
+      "min_cpu_platform"
+     ]
+    },
+    "object_type": true
+   },
+   "specific_reservation.instance_properties.guest_accelerators": {
+    "kinds": {
+     "number": [
+      "accelerator_count"
+     ],
+     "string": [
+      "accelerator_type"
+     ]
+    },
+    "object_type": true
+   },
+   "specific_reservation.instance_properties.local_ssds": {
+    "kinds": {
+     "number": [
+      "disk_size_gb"
+     ],
+     "string": [
+      "interface"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_reservation_block": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "health_info",
+      "physical_topology",
+      "reservation_maintenance"
+     ],
+     "list(string)": [
+      "sub_block_names"
+     ],
+     "number": [
+      "block_count",
+      "in_use_count",
+      "reservation_sub_block_count",
+      "reservation_sub_block_in_use_count"
+     ],
+     "string": [
+      "creation_timestamp",
+      "id",
+      "kind",
+      "name",
+      "project",
+      "reservation",
+      "resource_id",
+      "self_link",
+      "self_link_with_id",
+      "status",
+      "zone"
+     ]
+    },
+    "required": [
+     "name",
+     "reservation"
+    ]
+   },
+   "health_info": {
+    "kinds": {
+     "number": [
+      "degraded_sub_block_count",
+      "healthy_sub_block_count"
+     ],
+     "string": [
+      "health_status"
+     ]
+    },
+    "object_type": true
+   },
+   "physical_topology": {
+    "kinds": {
+     "string": [
+      "block",
+      "cluster"
+     ]
+    },
+    "object_type": true
+   },
+   "reservation_maintenance": {
+    "kinds": {
+     "number": [
+      "instance_maintenance_ongoing_count",
+      "instance_maintenance_pending_count",
+      "maintenance_ongoing_count",
+      "maintenance_pending_count",
+      "subblock_infra_maintenance_ongoing_count",
+      "subblock_infra_maintenance_pending_count"
+     ],
+     "string": [
+      "scheduling_type"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_reservation_sub_block": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "health_info",
+      "physical_topology",
+      "reservation_sub_block_maintenance"
+     ],
+     "number": [
+      "in_use_count",
+      "sub_block_count"
+     ],
+     "string": [
+      "creation_timestamp",
+      "id",
+      "kind",
+      "name",
+      "project",
+      "reservation",
+      "reservation_block",
+      "resource_id",
+      "self_link",
+      "self_link_with_id",
+      "status",
+      "zone"
+     ]
+    },
+    "required": [
+     "name",
+     "reservation",
+     "reservation_block"
+    ]
+   },
+   "health_info": {
+    "kinds": {
+     "number": [
+      "degraded_host_count",
+      "degraded_infra_count",
+      "healthy_host_count",
+      "healthy_infra_count"
+     ],
+     "string": [
+      "health_status"
+     ]
+    },
+    "object_type": true
+   },
+   "physical_topology": {
+    "kinds": {
+     "string": [
+      "block",
+      "cluster",
+      "sub_block"
+     ]
+    },
+    "object_type": true
+   },
+   "reservation_sub_block_maintenance": {
+    "kinds": {
+     "number": [
+      "instance_maintenance_ongoing_count",
+      "instance_maintenance_pending_count",
+      "maintenance_ongoing_count",
+      "maintenance_pending_count",
+      "subblock_infra_maintenance_ongoing_count",
+      "subblock_infra_maintenance_pending_count"
+     ],
+     "string": [
+      "scheduling_type"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_resource_policy": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "disk_consistency_group_policy",
+      "group_placement_policy",
+      "instance_schedule_policy",
+      "snapshot_schedule_policy",
+      "workload_policy"
+     ],
+     "string": [
+      "deletion_policy",
+      "description",
+      "id",
+      "name",
+      "project",
+      "region",
+      "self_link"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "disk_consistency_group_policy": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ]
+    },
+    "object_type": true
+   },
+   "group_placement_policy": {
+    "kinds": {
+     "number": [
+      "availability_domain_count",
+      "vm_count"
+     ],
+     "string": [
+      "collocation",
+      "gpu_topology"
+     ]
+    },
+    "object_type": true
+   },
+   "instance_schedule_policy": {
+    "kinds": {
+     "list(object)": [
+      "vm_start_schedule",
+      "vm_stop_schedule"
+     ],
+     "string": [
+      "expiration_time",
+      "start_time",
+      "time_zone"
+     ]
+    },
+    "object_type": true
+   },
+   "instance_schedule_policy.vm_start_schedule": {
+    "kinds": {
+     "string": [
+      "schedule"
+     ]
+    },
+    "object_type": true
+   },
+   "instance_schedule_policy.vm_stop_schedule": {
+    "kinds": {
+     "string": [
+      "schedule"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot_schedule_policy": {
+    "kinds": {
+     "list(object)": [
+      "retention_policy",
+      "schedule",
+      "snapshot_properties"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot_schedule_policy.retention_policy": {
+    "kinds": {
+     "number": [
+      "max_retention_days"
+     ],
+     "string": [
+      "on_source_disk_delete"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot_schedule_policy.schedule": {
+    "kinds": {
+     "list(object)": [
+      "daily_schedule",
+      "hourly_schedule",
+      "weekly_schedule"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot_schedule_policy.schedule.daily_schedule": {
+    "kinds": {
+     "number": [
+      "days_in_cycle"
+     ],
+     "string": [
+      "start_time"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot_schedule_policy.schedule.hourly_schedule": {
+    "kinds": {
+     "number": [
+      "hours_in_cycle"
+     ],
+     "string": [
+      "start_time"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot_schedule_policy.schedule.weekly_schedule": {
+    "kinds": {
+     "set(object)": [
+      "day_of_weeks"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot_schedule_policy.schedule.weekly_schedule.day_of_weeks": {
+    "kinds": {
+     "string": [
+      "day",
+      "start_time"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot_schedule_policy.snapshot_properties": {
+    "kinds": {
+     "bool": [
+      "guest_flush"
+     ],
+     "map(string)": [
+      "labels"
+     ],
+     "set(string)": [
+      "storage_locations"
+     ],
+     "string": [
+      "chain_name"
+     ]
+    },
+    "object_type": true
+   },
+   "workload_policy": {
+    "kinds": {
+     "string": [
+      "accelerator_topology",
+      "max_topology_distance",
+      "type"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_router": {
+   "": {
+    "kinds": {
+     "bool": [
+      "encrypted_interconnect_router"
+     ],
+     "list(object)": [
+      "bgp",
+      "md5_authentication_keys",
+      "params"
+     ],
+     "number": [
+      "router_id"
+     ],
+     "string": [
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "id",
+      "name",
+      "ncc_gateway",
+      "network",
+      "project",
+      "region",
+      "self_link"
+     ]
+    },
+    "required": [
+     "name",
+     "network"
+    ]
+   },
+   "bgp": {
+    "kinds": {
+     "list(string)": [
+      "advertised_groups"
+     ],
+     "number": [
+      "asn",
+      "keepalive_interval"
+     ],
+     "set(object)": [
+      "advertised_ip_ranges"
+     ],
+     "string": [
+      "advertise_mode",
+      "identifier_range"
+     ]
+    },
+    "object_type": true
+   },
+   "bgp.advertised_ip_ranges": {
+    "kinds": {
+     "string": [
+      "description",
+      "range"
+     ]
+    },
+    "object_type": true
+   },
+   "md5_authentication_keys": {
+    "kinds": {
+     "string": [
+      "key",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "params": {
+    "kinds": {
+     "map(string)": [
+      "resource_manager_tags"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_router_nat": {
+   "": {
+    "kinds": {
+     "bool": [
+      "enable_dynamic_port_allocation",
+      "enable_endpoint_independent_mapping"
+     ],
+     "list(object)": [
+      "log_config"
+     ],
+     "list(string)": [
+      "endpoint_types"
+     ],
+     "number": [
+      "icmp_idle_timeout_sec",
+      "max_ports_per_vm",
+      "min_ports_per_vm",
+      "tcp_established_idle_timeout_sec",
+      "tcp_time_wait_timeout_sec",
+      "tcp_transitory_idle_timeout_sec",
+      "udp_idle_timeout_sec"
+     ],
+     "set(object)": [
+      "nat64_subnetwork",
+      "rules",
+      "subnetwork"
+     ],
+     "set(string)": [
+      "drain_nat_ips",
+      "initial_nat_ips",
+      "nat_ips"
+     ],
+     "string": [
+      "auto_network_tier",
+      "deletion_policy",
+      "id",
+      "name",
+      "nat_ip_allocate_option",
+      "project",
+      "region",
+      "router",
+      "source_subnetwork_ip_ranges_to_nat",
+      "source_subnetwork_ip_ranges_to_nat64",
+      "type"
+     ]
+    },
+    "required": [
+     "name",
+     "router"
+    ]
+   },
+   "log_config": {
+    "kinds": {
+     "bool": [
+      "enable"
+     ],
+     "string": [
+      "filter"
+     ]
+    },
+    "object_type": true
+   },
+   "nat64_subnetwork": {
+    "kinds": {
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "rules": {
+    "kinds": {
+     "list(object)": [
+      "action"
+     ],
+     "number": [
+      "rule_number"
+     ],
+     "string": [
+      "description",
+      "match"
+     ]
+    },
+    "object_type": true
+   },
+   "rules.action": {
+    "kinds": {
+     "set(string)": [
+      "source_nat_active_ips",
+      "source_nat_active_ranges",
+      "source_nat_drain_ips",
+      "source_nat_drain_ranges"
+     ]
+    },
+    "object_type": true
+   },
+   "subnetwork": {
+    "kinds": {
+     "set(string)": [
+      "secondary_ip_range_names",
+      "source_ip_ranges_to_nat"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_router_status": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "best_routes",
+      "best_routes_for_router"
+     ],
+     "string": [
+      "id",
+      "name",
+      "network",
+      "project",
+      "region"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "best_routes": {
+    "kinds": {
+     "list(object)": [
+      "as_paths",
+      "params",
+      "warnings"
+     ],
+     "number": [
+      "priority"
+     ],
+     "set(string)": [
+      "tags"
+     ],
+     "string": [
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "dest_range",
+      "name",
+      "network",
+      "next_hop_gateway",
+      "next_hop_hub",
+      "next_hop_ilb",
+      "next_hop_instance",
+      "next_hop_instance_zone",
+      "next_hop_inter_region_cost",
+      "next_hop_ip",
+      "next_hop_med",
+      "next_hop_network",
+      "next_hop_origin",
+      "next_hop_peering",
+      "next_hop_vpn_tunnel",
+      "project",
+      "route_status",
+      "route_type",
+      "self_link"
+     ]
+    },
+    "object_type": true
+   },
+   "best_routes.as_paths": {
+    "kinds": {
+     "list(number)": [
+      "as_lists"
+     ],
+     "string": [
+      "path_segment_type"
+     ]
+    },
+    "object_type": true
+   },
+   "best_routes.params": {
+    "kinds": {
+     "map(string)": [
+      "resource_manager_tags"
+     ]
+    },
+    "object_type": true
+   },
+   "best_routes.warnings": {
+    "kinds": {
+     "list(object)": [
+      "data"
+     ],
+     "string": [
+      "code",
+      "message"
+     ]
+    },
+    "object_type": true
+   },
+   "best_routes.warnings.data": {
+    "kinds": {
+     "string": [
+      "key",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "best_routes_for_router": {
+    "kinds": {
+     "list(object)": [
+      "as_paths",
+      "params",
+      "warnings"
+     ],
+     "number": [
+      "priority"
+     ],
+     "set(string)": [
+      "tags"
+     ],
+     "string": [
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "dest_range",
+      "name",
+      "network",
+      "next_hop_gateway",
+      "next_hop_hub",
+      "next_hop_ilb",
+      "next_hop_instance",
+      "next_hop_instance_zone",
+      "next_hop_inter_region_cost",
+      "next_hop_ip",
+      "next_hop_med",
+      "next_hop_network",
+      "next_hop_origin",
+      "next_hop_peering",
+      "next_hop_vpn_tunnel",
+      "project",
+      "route_status",
+      "route_type",
+      "self_link"
+     ]
+    },
+    "object_type": true
+   },
+   "best_routes_for_router.as_paths": {
+    "kinds": {
+     "list(number)": [
+      "as_lists"
+     ],
+     "string": [
+      "path_segment_type"
+     ]
+    },
+    "object_type": true
+   },
+   "best_routes_for_router.params": {
+    "kinds": {
+     "map(string)": [
+      "resource_manager_tags"
+     ]
+    },
+    "object_type": true
+   },
+   "best_routes_for_router.warnings": {
+    "kinds": {
+     "list(object)": [
+      "data"
+     ],
+     "string": [
+      "code",
+      "message"
+     ]
+    },
+    "object_type": true
+   },
+   "best_routes_for_router.warnings.data": {
+    "kinds": {
+     "string": [
+      "key",
+      "value"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_routers": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "routers"
+     ],
+     "string": [
+      "id",
+      "project",
+      "region"
+     ]
+    }
+   },
+   "routers": {
+    "kinds": {
+     "bool": [
+      "encrypted_interconnect_router"
+     ],
+     "list(object)": [
+      "bgp",
+      "bgp_peers",
+      "interfaces",
+      "md5_authentication_keys",
+      "nats"
+     ],
+     "string": [
+      "creation_timestamp",
+      "description",
+      "name",
+      "network",
+      "self_link"
+     ]
+    },
+    "object_type": true
+   },
+   "routers.bgp": {
+    "kinds": {
+     "list(object)": [
+      "advertised_ip_ranges"
+     ],
+     "list(string)": [
+      "advertised_groups"
+     ],
+     "number": [
+      "asn",
+      "keepalive_interval"
+     ],
+     "string": [
+      "advertise_mode"
+     ]
+    },
+    "object_type": true
+   },
+   "routers.bgp.advertised_ip_ranges": {
+    "kinds": {
+     "string": [
+      "description",
+      "range"
+     ]
+    },
+    "object_type": true
+   },
+   "routers.bgp_peers": {
+    "kinds": {
+     "bool": [
+      "enable_ipv6"
+     ],
+     "number": [
+      "advertised_route_priority",
+      "peer_asn"
+     ],
+     "string": [
+      "advertise_mode",
+      "enable",
+      "interface_name",
+      "ip_address",
+      "management_type",
+      "name",
+      "peer_ip_address"
+     ]
+    },
+    "object_type": true
+   },
+   "routers.interfaces": {
+    "kinds": {
+     "string": [
+      "ip_range",
+      "linked_interconnect_attachment",
+      "linked_vpn_tunnel",
+      "name",
+      "private_ip_address",
+      "redundant_interface",
+      "subnetwork"
+     ]
+    },
+    "object_type": true
+   },
+   "routers.md5_authentication_keys": {
+    "kinds": {
+     "string": [
+      "key",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "routers.nats": {
+    "kinds": {
+     "bool": [
+      "enable_endpoint_independent_mapping"
+     ],
+     "list(string)": [
+      "nat_ips"
+     ],
+     "number": [
+      "icmp_idle_timeout_sec",
+      "min_ports_per_vm",
+      "tcp_established_idle_timeout_sec",
+      "tcp_transitory_idle_timeout_sec",
+      "udp_idle_timeout_sec"
+     ],
+     "string": [
+      "name",
+      "nat_ip_allocate_option",
+      "source_subnetwork_ip_ranges_to_nat"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_security_policy": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "adaptive_protection_config",
+      "advanced_options_config",
+      "recaptcha_options_config"
+     ],
+     "map(string)": [
+      "effective_labels",
+      "labels",
+      "terraform_labels"
+     ],
+     "set(object)": [
+      "rule"
+     ],
+     "string": [
+      "deletion_policy",
+      "description",
+      "fingerprint",
+      "id",
+      "label_fingerprint",
+      "name",
+      "project",
+      "self_link",
+      "type"
+     ]
+    }
+   },
+   "adaptive_protection_config": {
+    "kinds": {
+     "list(object)": [
+      "layer_7_ddos_defense_config"
+     ]
+    },
+    "object_type": true
+   },
+   "adaptive_protection_config.layer_7_ddos_defense_config": {
+    "kinds": {
+     "bool": [
+      "enable"
+     ],
+     "list(object)": [
+      "threshold_configs"
+     ],
+     "string": [
+      "rule_visibility"
+     ]
+    },
+    "object_type": true
+   },
+   "adaptive_protection_config.layer_7_ddos_defense_config.threshold_configs": {
+    "kinds": {
+     "list(object)": [
+      "traffic_granularity_configs"
+     ],
+     "number": [
+      "auto_deploy_confidence_threshold",
+      "auto_deploy_expiration_sec",
+      "auto_deploy_impacted_baseline_threshold",
+      "auto_deploy_load_threshold",
+      "detection_absolute_qps",
+      "detection_load_threshold",
+      "detection_relative_to_baseline_qps"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "adaptive_protection_config.layer_7_ddos_defense_config.threshold_configs.traffic_granularity_configs": {
+    "kinds": {
+     "bool": [
+      "enable_each_unique_value"
+     ],
+     "string": [
+      "type",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "advanced_options_config": {
+    "kinds": {
+     "list(object)": [
+      "json_custom_config"
+     ],
+     "set(string)": [
+      "user_ip_request_headers"
+     ],
+     "string": [
+      "json_parsing",
+      "log_level",
+      "request_body_inspection_size"
+     ]
+    },
+    "object_type": true
+   },
+   "advanced_options_config.json_custom_config": {
+    "kinds": {
+     "set(string)": [
+      "content_types"
+     ]
+    },
+    "object_type": true
+   },
+   "recaptcha_options_config": {
+    "kinds": {
+     "string": [
+      "redirect_site_key"
+     ]
+    },
+    "object_type": true
+   },
+   "rule": {
+    "kinds": {
+     "bool": [
+      "preview"
+     ],
+     "list(object)": [
+      "header_action",
+      "match",
+      "preconfigured_waf_config",
+      "rate_limit_options",
+      "redirect_options"
+     ],
+     "number": [
+      "priority"
+     ],
+     "string": [
+      "action",
+      "description"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.header_action": {
+    "kinds": {
+     "list(object)": [
+      "request_headers_to_adds"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.header_action.request_headers_to_adds": {
+    "kinds": {
+     "string": [
+      "header_name",
+      "header_value"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.match": {
+    "kinds": {
+     "list(object)": [
+      "config",
+      "expr",
+      "expr_options"
+     ],
+     "string": [
+      "versioned_expr"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.match.config": {
+    "kinds": {
+     "set(string)": [
+      "src_ip_ranges"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.match.expr": {
+    "kinds": {
+     "string": [
+      "expression"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.match.expr_options": {
+    "kinds": {
+     "list(object)": [
+      "recaptcha_options"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.match.expr_options.recaptcha_options": {
+    "kinds": {
+     "list(string)": [
+      "action_token_site_keys",
+      "session_token_site_keys"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.preconfigured_waf_config": {
+    "kinds": {
+     "list(object)": [
+      "exclusion"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.preconfigured_waf_config.exclusion": {
+    "kinds": {
+     "list(object)": [
+      "request_body",
+      "request_cookie",
+      "request_header",
+      "request_query_param",
+      "request_uri"
+     ],
+     "set(string)": [
+      "target_rule_ids"
+     ],
+     "string": [
+      "target_rule_set"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.preconfigured_waf_config.exclusion.request_body": {
+    "kinds": {
+     "string": [
+      "operator",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.preconfigured_waf_config.exclusion.request_cookie": {
+    "kinds": {
+     "string": [
+      "operator",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.preconfigured_waf_config.exclusion.request_header": {
+    "kinds": {
+     "string": [
+      "operator",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.preconfigured_waf_config.exclusion.request_query_param": {
+    "kinds": {
+     "string": [
+      "operator",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.preconfigured_waf_config.exclusion.request_uri": {
+    "kinds": {
+     "string": [
+      "operator",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.rate_limit_options": {
+    "kinds": {
+     "list(object)": [
+      "ban_threshold",
+      "enforce_on_key_configs",
+      "exceed_redirect_options",
+      "rate_limit_threshold"
+     ],
+     "number": [
+      "ban_duration_sec"
+     ],
+     "string": [
+      "conform_action",
+      "enforce_on_key",
+      "enforce_on_key_name",
+      "exceed_action"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.rate_limit_options.ban_threshold": {
+    "kinds": {
+     "number": [
+      "count",
+      "interval_sec"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.rate_limit_options.enforce_on_key_configs": {
+    "kinds": {
+     "string": [
+      "enforce_on_key_name",
+      "enforce_on_key_type"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.rate_limit_options.exceed_redirect_options": {
+    "kinds": {
+     "string": [
+      "target",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.rate_limit_options.rate_limit_threshold": {
+    "kinds": {
+     "number": [
+      "count",
+      "interval_sec"
+     ]
+    },
+    "object_type": true
+   },
+   "rule.redirect_options": {
+    "kinds": {
+     "string": [
+      "target",
+      "type"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_service_attachment": {
+   "": {
+    "kinds": {
+     "bool": [
+      "enable_proxy_protocol",
+      "reconcile_connections",
+      "send_propagated_connection_limit_if_zero",
+      "show_nat_ips"
+     ],
+     "list(object)": [
+      "connected_endpoints",
+      "psc_service_attachment_id"
+     ],
+     "list(string)": [
+      "domain_names"
+     ],
+     "number": [
+      "nat_ips_per_endpoint",
+      "propagated_connection_limit",
+      "service_attachment_id"
+     ],
+     "set(object)": [
+      "consumer_accept_lists"
+     ],
+     "set(string)": [
+      "consumer_reject_lists",
+      "nat_subnets"
+     ],
+     "string": [
+      "connection_preference",
+      "deletion_policy",
+      "description",
+      "fingerprint",
+      "id",
+      "name",
+      "project",
+      "region",
+      "self_link",
+      "target_service"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "connected_endpoints": {
+    "kinds": {
+     "list(string)": [
+      "nat_ips"
+     ],
+     "number": [
+      "propagated_connection_count"
+     ],
+     "string": [
+      "consumer_network",
+      "endpoint",
+      "psc_connection_id",
+      "status"
+     ]
+    },
+    "object_type": true
+   },
+   "consumer_accept_lists": {
+    "kinds": {
+     "number": [
+      "connection_limit"
+     ],
+     "string": [
+      "endpoint_url",
+      "network_url",
+      "project_id_or_num"
+     ]
+    },
+    "object_type": true
+   },
+   "psc_service_attachment_id": {
+    "kinds": {
+     "string": [
+      "high",
+      "low"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_service_attachments": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "service_attachments"
+     ],
+     "string": [
+      "filter",
+      "id",
+      "project",
+      "region"
+     ]
+    }
+   },
+   "service_attachments": {
+    "kinds": {
+     "bool": [
+      "enable_proxy_protocol",
+      "reconcile_connections",
+      "send_propagated_connection_limit_if_zero",
+      "show_nat_ips"
+     ],
+     "list(object)": [
+      "connected_endpoints",
+      "psc_service_attachment_id"
+     ],
+     "list(string)": [
+      "domain_names"
+     ],
+     "number": [
+      "nat_ips_per_endpoint",
+      "propagated_connection_limit",
+      "service_attachment_id"
+     ],
+     "set(object)": [
+      "consumer_accept_lists"
+     ],
+     "set(string)": [
+      "consumer_reject_lists",
+      "nat_subnets"
+     ],
+     "string": [
+      "connection_preference",
+      "deletion_policy",
+      "description",
+      "fingerprint",
+      "name",
+      "project",
+      "region",
+      "self_link",
+      "target_service"
+     ]
+    },
+    "object_type": true
+   },
+   "service_attachments.connected_endpoints": {
+    "kinds": {
+     "list(string)": [
+      "nat_ips"
+     ],
+     "number": [
+      "propagated_connection_count"
+     ],
+     "string": [
+      "consumer_network",
+      "endpoint",
+      "psc_connection_id",
+      "status"
+     ]
+    },
+    "object_type": true
+   },
+   "service_attachments.consumer_accept_lists": {
+    "kinds": {
+     "number": [
+      "connection_limit"
+     ],
+     "string": [
+      "endpoint_url",
+      "network_url",
+      "project_id_or_num"
+     ]
+    },
+    "object_type": true
+   },
+   "service_attachments.psc_service_attachment_id": {
+    "kinds": {
+     "string": [
+      "high",
+      "low"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_snapshot": {
+   "": {
+    "excluded": {
+     "filter": [
+      "name"
+     ]
+    },
+    "kinds": {
+     "bool": [
+      "most_recent"
+     ],
+     "list(object)": [
+      "params",
+      "snapshot_encryption_key",
+      "source_disk_encryption_key"
+     ],
+     "list(string)": [
+      "licenses",
+      "storage_locations"
+     ],
+     "map(string)": [
+      "effective_labels",
+      "labels",
+      "terraform_labels"
+     ],
+     "number": [
+      "disk_size_gb",
+      "snapshot_id",
+      "storage_bytes"
+     ],
+     "string": [
+      "chain_name",
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "filter",
+      "id",
+      "label_fingerprint",
+      "name",
+      "project",
+      "self_link",
+      "snapshot_type",
+      "source_disk",
+      "source_instant_snapshot",
+      "zone"
+     ]
+    },
+    "one_of": [
+     [
+      "filter",
+      "name"
+     ]
+    ]
+   },
+   "params": {
+    "kinds": {
+     "map(string)": [
+      "resource_manager_tags"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_self_link",
+      "kms_key_service_account",
+      "raw_key",
+      "rsa_encrypted_key",
+      "sha256"
+     ]
+    },
+    "object_type": true
+   },
+   "source_disk_encryption_key": {
+    "kinds": {
+     "string": [
+      "kms_key_self_link",
+      "kms_key_service_account",
+      "raw_key",
+      "rsa_encrypted_key"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_snapshot_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "name",
+      "policy_data",
+      "project"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_ssl_certificate": {
+   "": {
+    "kinds": {
+     "number": [
+      "certificate_id"
+     ],
+     "string": [
+      "certificate",
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "expire_time",
+      "id",
+      "name",
+      "name_prefix",
+      "private_key",
+      "private_key_wo",
+      "private_key_wo_version",
+      "project",
+      "self_link"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_ssl_policy": {
+   "": {
+    "kinds": {
+     "set(string)": [
+      "custom_features",
+      "enabled_features"
+     ],
+     "string": [
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "fingerprint",
+      "id",
+      "min_tls_version",
+      "name",
+      "post_quantum_key_exchange",
+      "profile",
+      "project",
+      "self_link"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_storage_pool": {
+   "": {
+    "kinds": {
+     "bool": [
+      "deletion_protection"
+     ],
+     "list(object)": [
+      "params",
+      "resource_status",
+      "status"
+     ],
+     "map(string)": [
+      "effective_labels",
+      "labels",
+      "terraform_labels"
+     ],
+     "string": [
+      "capacity_provisioning_type",
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "id",
+      "kind",
+      "label_fingerprint",
+      "name",
+      "performance_provisioning_type",
+      "pool_provisioned_capacity_gb",
+      "pool_provisioned_iops",
+      "pool_provisioned_throughput",
+      "project",
+      "storage_pool_type",
+      "zone"
+     ]
+    },
+    "required": [
+     "name",
+     "zone"
+    ]
+   },
+   "params": {
+    "kinds": {
+     "map(string)": [
+      "resource_manager_tags"
+     ]
+    },
+    "object_type": true
+   },
+   "resource_status": {
+    "kinds": {
+     "string": [
+      "disk_count",
+      "last_resize_timestamp",
+      "max_total_provisioned_disk_capacity_gb",
+      "pool_used_capacity_bytes",
+      "pool_used_iops",
+      "pool_used_throughput",
+      "pool_user_written_bytes",
+      "total_provisioned_disk_capacity_gb",
+      "total_provisioned_disk_iops",
+      "total_provisioned_disk_throughput"
+     ]
+    },
+    "object_type": true
+   },
+   "status": {
+    "kinds": {
+     "string": [
+      "disk_count",
+      "last_resize_timestamp",
+      "max_total_provisioned_disk_capacity_gb",
+      "pool_used_capacity_bytes",
+      "pool_used_iops",
+      "pool_used_throughput",
+      "pool_user_written_bytes",
+      "total_provisioned_disk_capacity_gb",
+      "total_provisioned_disk_iops",
+      "total_provisioned_disk_throughput"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_storage_pool_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "name",
+      "policy_data",
+      "project",
+      "zone"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_storage_pool_types": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "deprecated"
+     ],
+     "list(string)": [
+      "supported_disk_types"
+     ],
+     "number": [
+      "id",
+      "max_pool_provisioned_capacity_gb",
+      "max_pool_provisioned_iops",
+      "max_pool_provisioned_throughput",
+      "min_pool_provisioned_capacity_gb",
+      "min_pool_provisioned_iops",
+      "min_pool_provisioned_throughput"
+     ],
+     "string": [
+      "creation_timestamp",
+      "description",
+      "kind",
+      "name",
+      "project",
+      "self_link",
+      "self_link_with_id",
+      "storage_pool_type",
+      "zone"
+     ]
+    },
+    "required": [
+     "storage_pool_type",
+     "zone"
+    ]
+   },
+   "deprecated": {
+    "kinds": {
+     "string": [
+      "deleted",
+      "deprecated",
+      "obsolete",
+      "replacement",
+      "state"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_subnetwork": {
+   "": {
+    "kinds": {
+     "bool": [
+      "private_ip_google_access"
+     ],
+     "list(object)": [
+      "secondary_ip_range"
+     ],
+     "number": [
+      "subnetwork_id"
+     ],
+     "string": [
+      "description",
+      "external_ipv6_prefix",
+      "gateway_address",
+      "id",
+      "internal_ipv6_prefix",
+      "ip_cidr_range",
+      "ipv6_access_type",
+      "name",
+      "network",
+      "project",
+      "region",
+      "self_link",
+      "stack_type"
+     ]
+    }
+   },
+   "secondary_ip_range": {
+    "kinds": {
+     "string": [
+      "ip_cidr_range",
+      "range_name"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_subnetwork_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "policy_data",
+      "project",
+      "region",
+      "subnetwork"
+     ]
+    },
+    "required": [
+     "subnetwork"
+    ]
+   }
+  },
+  "google_compute_subnetworks": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "subnetworks"
+     ],
+     "string": [
+      "filter",
+      "id",
+      "project",
+      "region"
+     ]
+    }
+   },
+   "subnetworks": {
+    "kinds": {
+     "bool": [
+      "private_ip_google_access"
+     ],
+     "string": [
+      "description",
+      "ip_cidr_range",
+      "name",
+      "network",
+      "network_name",
+      "network_self_link",
+      "self_link"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "google_compute_target_http_proxy": {
+   "": {
+    "kinds": {
+     "bool": [
+      "proxy_bind"
+     ],
+     "number": [
+      "http_keep_alive_timeout_sec",
+      "proxy_id"
+     ],
+     "string": [
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "fingerprint",
+      "id",
+      "name",
+      "project",
+      "self_link",
+      "url_map"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_target_https_proxy": {
+   "": {
+    "kinds": {
+     "bool": [
+      "proxy_bind"
+     ],
+     "list(string)": [
+      "certificate_manager_certificates",
+      "ssl_certificates"
+     ],
+     "number": [
+      "http_keep_alive_timeout_sec",
+      "proxy_id"
+     ],
+     "string": [
+      "certificate_map",
+      "creation_timestamp",
+      "deletion_policy",
+      "description",
+      "fingerprint",
+      "id",
+      "name",
+      "project",
+      "quic_override",
+      "self_link",
+      "server_tls_policy",
+      "ssl_policy",
+      "tls_early_data",
+      "url_map"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_vpn_gateway": {
+   "": {
+    "kinds": {
+     "string": [
+      "description",
+      "id",
+      "name",
+      "network",
+      "project",
+      "region",
+      "self_link"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "google_compute_zones": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "names"
+     ],
+     "string": [
+      "id",
+      "project",
+      "region",
+      "status"
+     ]
+    },
+    "values": {
+     "status": [
+      "UP",
+      "DOWN"
+     ]
+    }
+   }
+  },
+  "google_container_analysis_note_iam_policy": {
+   "": {
+    "kinds": {
+     "string": [
+      "etag",
+      "id",
+      "note",
+      "policy_data",
+      "project"
+     ]
+    },
+    "required": [
+     "note"
+    ]
+   }
+  },
+  "google_container_attached_install_manifest": {
+   "": {
+    "kinds": {
+     "string": [
+      "cluster_id",
+      "id",
+      "location",
+      "manifest",
+      "platform_version",
+      "project"
+     ]
+    },
+    "required": [
+     "cluster_id",
+     "location",
+     "platform_version",
+     "project"
+    ]
+   }
+  },
+  "google_container_attached_versions": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "valid_versions"
+     ],
+     "string": [
+      "id",
+      "location",
+      "project"
+     ]
+    },
+    "required": [
+     "location",
+     "project"
+    ]
+   }
+  },
+  "google_container_aws_versions": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "supported_regions",
+      "valid_versions"
+     ],
+     "string": [
+      "id",
+      "location",
+      "project"
+     ]
+    }
+   }
+  },
+  "google_container_azure_versions": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "supported_regions",
+      "valid_versions"
+     ],
+     "string": [
+      "id",
+      "location",
+      "project"
+     ]
+    }
+   }
+  }
+ },
+ "provider": "google",
+ "provider_arguments": {
+  "": {
+   "kinds": {
+    "block": [
+     "batching",
+     "external_credentials"
+    ],
+    "bool": [
+     "add_terraform_attribution_label",
+     "prefer_global_endpoints",
+     "prefer_regional_endpoints",
+     "user_project_override"
+    ],
+    "list(string)": [
+     "impersonate_service_account_delegates",
+     "scopes"
+    ],
+    "map(string)": [
+     "default_labels"
+    ],
+    "string": [
+     "access_approval_custom_endpoint",
+     "access_context_manager_custom_endpoint",
+     "access_token",
+     "active_directory_custom_endpoint",
+     "agent_identity_custom_endpoint",
+     "agent_registry_custom_endpoint",
+     "agentic_applications_custom_endpoint",
+     "alloydb_custom_endpoint",
+     "apigee_custom_endpoint",
+     "apihub_custom_endpoint",
+     "apikeys_custom_endpoint",
+     "app_engine_custom_endpoint",
+     "apphub_custom_endpoint",
+     "artifact_registry_custom_endpoint",
+     "assured_workloads_custom_endpoint",
+     "backup_dr_custom_endpoint",
+     "beyondcorp_custom_endpoint",
+     "big_query_custom_endpoint",
+     "biglake_custom_endpoint",
+     "biglake_hive_custom_endpoint",
+     "biglake_iceberg_custom_endpoint",
+     "bigquery_analytics_hub_custom_endpoint",
+     "bigquery_connection_custom_endpoint",
+     "bigquery_data_transfer_custom_endpoint",
+     "bigquery_datapolicy_custom_endpoint",
+     "bigquery_datapolicyv2_custom_endpoint",
+     "bigquery_reservation_custom_endpoint",
+     "bigtable_custom_endpoint",
+     "billing_budgets_custom_endpoint",
+     "billing_custom_endpoint",
+     "billing_project",
+     "binary_authorization_custom_endpoint",
+     "blockchain_node_engine_custom_endpoint",
+     "certificate_manager_custom_endpoint",
+     "ces_custom_endpoint",
+     "chronicle_custom_endpoint",
+     "cloud_asset_custom_endpoint",
+     "cloud_billing_custom_endpoint",
+     "cloud_build_custom_endpoint",
+     "cloud_functions_custom_endpoint",
+     "cloud_identity_custom_endpoint",
+     "cloud_ids_custom_endpoint",
+     "cloud_quotas_custom_endpoint",
+     "cloud_resource_manager_custom_endpoint",
+     "cloud_run_custom_endpoint",
+     "cloud_run_v2_custom_endpoint",
+     "cloud_scheduler_custom_endpoint",
+     "cloud_security_compliance_custom_endpoint",
+     "cloud_support_custom_endpoint",
+     "cloud_tasks_custom_endpoint",
+     "cloudbuildv2_custom_endpoint",
+     "clouddeploy_custom_endpoint",
+     "clouddomains_custom_endpoint",
+     "cloudfunctions2_custom_endpoint",
+     "colab_custom_endpoint",
+     "composer_custom_endpoint",
+     "compute_custom_endpoint",
+     "config_custom_endpoint",
+     "contact_center_insights_custom_endpoint",
+     "container_analysis_custom_endpoint",
+     "container_attached_custom_endpoint",
+     "container_aws_custom_endpoint",
+     "container_azure_custom_endpoint",
+     "container_custom_endpoint",
+     "core_billing_custom_endpoint",
+     "credentials",
+     "data_catalog_custom_endpoint",
+     "data_fusion_custom_endpoint",
+     "data_lineage_custom_endpoint",
+     "data_loss_prevention_custom_endpoint",
+     "data_pipeline_custom_endpoint",
+     "database_migration_service_custom_endpoint",
+     "dataflow_custom_endpoint",
+     "dataform_custom_endpoint",
+     "dataplex_custom_endpoint",
+     "dataproc_custom_endpoint",
+     "dataproc_gdc_custom_endpoint",
+     "dataproc_metastore_custom_endpoint",
+     "datastream_custom_endpoint",
+     "deletion_policy",
+     "deployment_manager_custom_endpoint",
+     "design_center_custom_endpoint",
+     "developer_connect_custom_endpoint",
+     "dialogflow_custom_endpoint",
+     "dialogflow_cx_custom_endpoint",
+     "discovery_engine_custom_endpoint",
+     "dns_custom_endpoint",
+     "document_ai_custom_endpoint",
+     "document_ai_warehouse_custom_endpoint",
+     "edgecontainer_custom_endpoint",
+     "edgenetwork_custom_endpoint",
+     "essential_contacts_custom_endpoint",
+     "eventarc_custom_endpoint",
+     "filestore_custom_endpoint",
+     "firebase_app_check_custom_endpoint",
+     "firebase_app_hosting_custom_endpoint",
+     "firebase_data_connect_custom_endpoint",
+     "firebase_remote_config_custom_endpoint",
+     "firebaserules_custom_endpoint",
+     "firestore_custom_endpoint",
+     "gemini_custom_endpoint",
+     "gemini_data_analytics_custom_endpoint",
+     "gke_backup_custom_endpoint",
+     "gke_hub2_custom_endpoint",
+     "gke_hub_custom_endpoint",
+     "gkeonprem_custom_endpoint",
+     "healthcare_custom_endpoint",
+     "hypercomputecluster_custom_endpoint",
+     "iam2_custom_endpoint",
+     "iam3_custom_endpoint",
+     "iam_beta_custom_endpoint",
+     "iam_credentials_custom_endpoint",
+     "iam_custom_endpoint",
+     "iam_workforce_pool_custom_endpoint",
+     "iap_custom_endpoint",
+     "identity_platform_custom_endpoint",
+     "impersonate_service_account",
+     "integration_connectors_custom_endpoint",
+     "integrations_custom_endpoint",
+     "kms_custom_endpoint",
+     "license_manager_custom_endpoint",
+     "logging_custom_endpoint",
+     "looker_custom_endpoint",
+     "lustre_custom_endpoint",
+     "managed_kafka_custom_endpoint",
+     "memcache_custom_endpoint",
+     "memorystore_custom_endpoint",
+     "migration_center_custom_endpoint",
+     "model_armor_custom_endpoint",
+     "model_armor_global_custom_endpoint",
+     "monitoring_custom_endpoint",
+     "netapp_custom_endpoint",
+     "network_connectivity_custom_endpoint",
+     "network_connectivityv1_custom_endpoint",
+     "network_management_custom_endpoint",
+     "network_managementv1_custom_endpoint",
+     "network_security_custom_endpoint",
+     "network_services_custom_endpoint",
+     "observability_custom_endpoint",
+     "oracle_database_custom_endpoint",
+     "org_policy_custom_endpoint",
+     "os_config_custom_endpoint",
+     "os_config_v2_custom_endpoint",
+     "os_login_custom_endpoint",
+     "parallelstore_custom_endpoint",
+     "parameter_manager_custom_endpoint",
+     "parameter_manager_regional_custom_endpoint",
+     "poll_interval",
+     "privateca_custom_endpoint",
+     "privileged_access_manager_custom_endpoint",
+     "project",
+     "public_ca_custom_endpoint",
+     "pubsub_custom_endpoint",
+     "pubsub_lite_custom_endpoint",
+     "recaptcha_enterprise_custom_endpoint",
+     "redis_custom_endpoint",
+     "region",
+     "request_reason",
+     "request_timeout",
+     "resource_manager3_custom_endpoint",
+     "resource_manager_custom_endpoint",
+     "resource_manager_v3_custom_endpoint",
+     "saas_runtime_custom_endpoint",
+     "secret_manager_custom_endpoint",
+     "secret_manager_regional_custom_endpoint",
+     "secure_source_manager_custom_endpoint",
+     "security_center_custom_endpoint",
+     "security_center_management_custom_endpoint",
+     "security_center_v2_custom_endpoint",
+     "securityposture_custom_endpoint",
+     "service_directory_custom_endpoint",
+     "service_management_custom_endpoint",
+     "service_networking_custom_endpoint",
+     "service_usage_custom_endpoint",
+     "site_verification_custom_endpoint",
+     "source_repo_custom_endpoint",
+     "spanner_custom_endpoint",
+     "sql_custom_endpoint",
+     "storage_batch_operations_custom_endpoint",
+     "storage_control_custom_endpoint",
+     "storage_custom_endpoint",
+     "storage_ftp_custom_endpoint",
+     "storage_insights_custom_endpoint",
+     "storage_transfer_custom_endpoint",
+     "tags_custom_endpoint",
+     "tags_location_custom_endpoint",
+     "terraform_attribution_label_addition_strategy",
+     "transcoder_custom_endpoint",
+     "universe_domain",
+     "vector_search_custom_endpoint",
+     "vertex_ai_custom_endpoint",
+     "vmwareengine_custom_endpoint",
+     "vpc_access_custom_endpoint",
+     "workbench_custom_endpoint",
+     "workflows_custom_endpoint",
+     "workload_identity_custom_endpoint",
+     "workstations_custom_endpoint",
+     "zone"
+    ]
+   }
+  },
+  "batching": {
+   "kinds": {
+    "bool": [
+     "enable_batching"
+    ],
+    "string": [
+     "send_after"
+    ]
+   }
+  },
+  "external_credentials": {
+   "kinds": {
+    "string": [
+     "audience",
+     "identity_token",
+     "service_account_email"
+    ]
+   },
+   "required": [
+    "audience",
+    "identity_token",
+    "service_account_email"
+   ]
+  }
+ },
+ "provider_block": {
+  "": [
+   "access_approval_custom_endpoint",
+   "access_context_manager_custom_endpoint",
+   "access_token",
+   "active_directory_custom_endpoint",
+   "add_terraform_attribution_label",
+   "agent_identity_custom_endpoint",
+   "agent_registry_custom_endpoint",
+   "agentic_applications_custom_endpoint",
+   "alloydb_custom_endpoint",
+   "apigee_custom_endpoint",
+   "apihub_custom_endpoint",
+   "apikeys_custom_endpoint",
+   "app_engine_custom_endpoint",
+   "apphub_custom_endpoint",
+   "artifact_registry_custom_endpoint",
+   "assured_workloads_custom_endpoint",
+   "backup_dr_custom_endpoint",
+   "batching",
+   "beyondcorp_custom_endpoint",
+   "big_query_custom_endpoint",
+   "biglake_custom_endpoint",
+   "biglake_hive_custom_endpoint",
+   "biglake_iceberg_custom_endpoint",
+   "bigquery_analytics_hub_custom_endpoint",
+   "bigquery_connection_custom_endpoint",
+   "bigquery_data_transfer_custom_endpoint",
+   "bigquery_datapolicy_custom_endpoint",
+   "bigquery_datapolicyv2_custom_endpoint",
+   "bigquery_reservation_custom_endpoint",
+   "bigtable_custom_endpoint",
+   "billing_budgets_custom_endpoint",
+   "billing_custom_endpoint",
+   "billing_project",
+   "binary_authorization_custom_endpoint",
+   "blockchain_node_engine_custom_endpoint",
+   "certificate_manager_custom_endpoint",
+   "ces_custom_endpoint",
+   "chronicle_custom_endpoint",
+   "cloud_asset_custom_endpoint",
+   "cloud_billing_custom_endpoint",
+   "cloud_build_custom_endpoint",
+   "cloud_functions_custom_endpoint",
+   "cloud_identity_custom_endpoint",
+   "cloud_ids_custom_endpoint",
+   "cloud_quotas_custom_endpoint",
+   "cloud_resource_manager_custom_endpoint",
+   "cloud_run_custom_endpoint",
+   "cloud_run_v2_custom_endpoint",
+   "cloud_scheduler_custom_endpoint",
+   "cloud_security_compliance_custom_endpoint",
+   "cloud_support_custom_endpoint",
+   "cloud_tasks_custom_endpoint",
+   "cloudbuildv2_custom_endpoint",
+   "clouddeploy_custom_endpoint",
+   "clouddomains_custom_endpoint",
+   "cloudfunctions2_custom_endpoint",
+   "colab_custom_endpoint",
+   "composer_custom_endpoint",
+   "compute_custom_endpoint",
+   "config_custom_endpoint",
+   "contact_center_insights_custom_endpoint",
+   "container_analysis_custom_endpoint",
+   "container_attached_custom_endpoint",
+   "container_aws_custom_endpoint",
+   "container_azure_custom_endpoint",
+   "container_custom_endpoint",
+   "core_billing_custom_endpoint",
+   "credentials",
+   "data_catalog_custom_endpoint",
+   "data_fusion_custom_endpoint",
+   "data_lineage_custom_endpoint",
+   "data_loss_prevention_custom_endpoint",
+   "data_pipeline_custom_endpoint",
+   "database_migration_service_custom_endpoint",
+   "dataflow_custom_endpoint",
+   "dataform_custom_endpoint",
+   "dataplex_custom_endpoint",
+   "dataproc_custom_endpoint",
+   "dataproc_gdc_custom_endpoint",
+   "dataproc_metastore_custom_endpoint",
+   "datastream_custom_endpoint",
+   "default_labels",
+   "deletion_policy",
+   "deployment_manager_custom_endpoint",
+   "design_center_custom_endpoint",
+   "developer_connect_custom_endpoint",
+   "dialogflow_custom_endpoint",
+   "dialogflow_cx_custom_endpoint",
+   "discovery_engine_custom_endpoint",
+   "dns_custom_endpoint",
+   "document_ai_custom_endpoint",
+   "document_ai_warehouse_custom_endpoint",
+   "edgecontainer_custom_endpoint",
+   "edgenetwork_custom_endpoint",
+   "essential_contacts_custom_endpoint",
+   "eventarc_custom_endpoint",
+   "external_credentials",
+   "filestore_custom_endpoint",
+   "firebase_app_check_custom_endpoint",
+   "firebase_app_hosting_custom_endpoint",
+   "firebase_data_connect_custom_endpoint",
+   "firebase_remote_config_custom_endpoint",
+   "firebaserules_custom_endpoint",
+   "firestore_custom_endpoint",
+   "gemini_custom_endpoint",
+   "gemini_data_analytics_custom_endpoint",
+   "gke_backup_custom_endpoint",
+   "gke_hub2_custom_endpoint",
+   "gke_hub_custom_endpoint",
+   "gkeonprem_custom_endpoint",
+   "healthcare_custom_endpoint",
+   "hypercomputecluster_custom_endpoint",
+   "iam2_custom_endpoint",
+   "iam3_custom_endpoint",
+   "iam_beta_custom_endpoint",
+   "iam_credentials_custom_endpoint",
+   "iam_custom_endpoint",
+   "iam_workforce_pool_custom_endpoint",
+   "iap_custom_endpoint",
+   "identity_platform_custom_endpoint",
+   "impersonate_service_account",
+   "impersonate_service_account_delegates",
+   "integration_connectors_custom_endpoint",
+   "integrations_custom_endpoint",
+   "kms_custom_endpoint",
+   "license_manager_custom_endpoint",
+   "logging_custom_endpoint",
+   "looker_custom_endpoint",
+   "lustre_custom_endpoint",
+   "managed_kafka_custom_endpoint",
+   "memcache_custom_endpoint",
+   "memorystore_custom_endpoint",
+   "migration_center_custom_endpoint",
+   "model_armor_custom_endpoint",
+   "model_armor_global_custom_endpoint",
+   "monitoring_custom_endpoint",
+   "netapp_custom_endpoint",
+   "network_connectivity_custom_endpoint",
+   "network_connectivityv1_custom_endpoint",
+   "network_management_custom_endpoint",
+   "network_managementv1_custom_endpoint",
+   "network_security_custom_endpoint",
+   "network_services_custom_endpoint",
+   "observability_custom_endpoint",
+   "oracle_database_custom_endpoint",
+   "org_policy_custom_endpoint",
+   "os_config_custom_endpoint",
+   "os_config_v2_custom_endpoint",
+   "os_login_custom_endpoint",
+   "parallelstore_custom_endpoint",
+   "parameter_manager_custom_endpoint",
+   "parameter_manager_regional_custom_endpoint",
+   "poll_interval",
+   "prefer_global_endpoints",
+   "prefer_regional_endpoints",
+   "privateca_custom_endpoint",
+   "privileged_access_manager_custom_endpoint",
+   "project",
+   "public_ca_custom_endpoint",
+   "pubsub_custom_endpoint",
+   "pubsub_lite_custom_endpoint",
+   "recaptcha_enterprise_custom_endpoint",
+   "redis_custom_endpoint",
+   "region",
+   "request_reason",
+   "request_timeout",
+   "resource_manager3_custom_endpoint",
+   "resource_manager_custom_endpoint",
+   "resource_manager_v3_custom_endpoint",
+   "saas_runtime_custom_endpoint",
+   "scopes",
+   "secret_manager_custom_endpoint",
+   "secret_manager_regional_custom_endpoint",
+   "secure_source_manager_custom_endpoint",
+   "security_center_custom_endpoint",
+   "security_center_management_custom_endpoint",
+   "security_center_v2_custom_endpoint",
+   "securityposture_custom_endpoint",
+   "service_directory_custom_endpoint",
+   "service_management_custom_endpoint",
+   "service_networking_custom_endpoint",
+   "service_usage_custom_endpoint",
+   "site_verification_custom_endpoint",
+   "source_repo_custom_endpoint",
+   "spanner_custom_endpoint",
+   "sql_custom_endpoint",
+   "storage_batch_operations_custom_endpoint",
+   "storage_control_custom_endpoint",
+   "storage_custom_endpoint",
+   "storage_ftp_custom_endpoint",
+   "storage_insights_custom_endpoint",
+   "storage_transfer_custom_endpoint",
+   "tags_custom_endpoint",
+   "tags_location_custom_endpoint",
+   "terraform_attribution_label_addition_strategy",
+   "transcoder_custom_endpoint",
+   "universe_domain",
+   "user_project_override",
+   "vector_search_custom_endpoint",
+   "vertex_ai_custom_endpoint",
+   "vmwareengine_custom_endpoint",
+   "vpc_access_custom_endpoint",
+   "workbench_custom_endpoint",
+   "workflows_custom_endpoint",
+   "workload_identity_custom_endpoint",
+   "workstations_custom_endpoint",
+   "zone"
+  ],
+  "batching": [
+   "enable_batching",
+   "send_after"
+  ],
+  "external_credentials": [
+   "audience",
+   "identity_token",
+   "service_account_email"
+  ]
+ },
+ "provider_version": "8.12.0",
+ "resources": {
+  "google_compute_address": {
+   "": [
+    "address",
+    "address_id",
+    "address_type",
+    "id",
+    "name",
+    "network",
+    "network_tier",
+    "prefix_length",
+    "project",
+    "purpose",
+    "region",
+    "self_link",
+    "status",
+    "subnetwork",
+    "users"
+   ]
+  },
+  "google_compute_addresses": {
+   "": [
+    "addresses",
+    "filter",
+    "id",
+    "project",
+    "region"
+   ]
+  },
+  "google_compute_backend_bucket": {
+   "": [
+    "bucket_name",
+    "cdn_policy",
+    "compression_mode",
+    "creation_timestamp",
+    "custom_response_headers",
+    "deletion_policy",
+    "description",
+    "edge_security_policy",
+    "enable_cdn",
+    "id",
+    "load_balancing_scheme",
+    "name",
+    "params",
+    "project",
+    "self_link"
+   ]
+  },
+  "google_compute_backend_service": {
+   "": [
+    "affinity_cookie_ttl_sec",
+    "backend",
+    "cdn_policy",
+    "circuit_breakers",
+    "compression_mode",
+    "connection_draining_timeout_sec",
+    "consistent_hash",
+    "creation_timestamp",
+    "custom_metrics",
+    "custom_request_headers",
+    "custom_response_headers",
+    "deletion_policy",
+    "description",
+    "edge_security_policy",
+    "enable_cdn",
+    "external_managed_migration_state",
+    "external_managed_migration_testing_percentage",
+    "fingerprint",
+    "generated_id",
+    "health_checks",
+    "iap",
+    "id",
+    "ip_address_selection_policy",
+    "load_balancing_scheme",
+    "locality_lb_policies",
+    "locality_lb_policy",
+    "log_config",
+    "max_stream_duration",
+    "name",
+    "outlier_detection",
+    "params",
+    "port_name",
+    "project",
+    "protocol",
+    "security_policy",
+    "security_settings",
+    "self_link",
+    "service_lb_policy",
+    "session_affinity",
+    "strong_session_affinity_cookie",
+    "timeout_sec",
+    "tls_settings"
+   ]
+  },
+  "google_compute_default_service_account": {
+   "": [
+    "display_name",
+    "email",
+    "id",
+    "member",
+    "name",
+    "project",
+    "unique_id"
+   ]
+  },
+  "google_compute_disk": {
+   "": [
+    "access_mode",
+    "architecture",
+    "async_primary_disk",
+    "create_snapshot_before_destroy",
+    "create_snapshot_before_destroy_prefix",
+    "creation_timestamp",
+    "deletion_policy",
+    "description",
+    "disk_encryption_key",
+    "disk_id",
+    "effective_labels",
+    "enable_confidential_compute",
+    "guest_os_features",
+    "id",
+    "image",
+    "label_fingerprint",
+    "labels",
+    "last_attach_timestamp",
+    "last_detach_timestamp",
+    "licenses",
+    "name",
+    "params",
+    "physical_block_size_bytes",
+    "project",
+    "provisioned_iops",
+    "provisioned_throughput",
+    "self_link",
+    "size",
+    "snapshot",
+    "source_disk",
+    "source_disk_id",
+    "source_image_encryption_key",
+    "source_image_id",
+    "source_instant_snapshot",
+    "source_instant_snapshot_id",
+    "source_snapshot_encryption_key",
+    "source_snapshot_id",
+    "source_storage_object",
+    "storage_pool",
+    "terraform_labels",
+    "type",
+    "users",
+    "zone"
+   ]
+  },
+  "google_compute_disk_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "name",
+    "policy_data",
+    "project",
+    "zone"
+   ]
+  },
+  "google_compute_firewall_policy_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "name",
+    "policy_data"
+   ]
+  },
+  "google_compute_forwarding_rule": {
+   "": [
+    "all_ports",
+    "allow_global_access",
+    "allow_psc_global_access",
+    "backend_service",
+    "base_forwarding_rule",
+    "creation_timestamp",
+    "deletion_policy",
+    "description",
+    "effective_labels",
+    "forwarding_rule_id",
+    "id",
+    "ip_address",
+    "ip_collection",
+    "ip_protocol",
+    "ip_version",
+    "is_mirroring_collector",
+    "label_fingerprint",
+    "labels",
+    "load_balancing_scheme",
+    "name",
+    "network",
+    "network_tier",
+    "no_automate_dns_zone",
+    "port_range",
+    "ports",
+    "project",
+    "psc_connection_id",
+    "psc_connection_status",
+    "recreate_closed_psc",
+    "region",
+    "self_link",
+    "service_directory_registrations",
+    "service_label",
+    "service_name",
+    "source_ip_ranges",
+    "subnetwork",
+    "target",
+    "terraform_labels"
+   ]
+  },
+  "google_compute_forwarding_rules": {
+   "": [
+    "id",
+    "project",
+    "region",
+    "rules"
+   ]
+  },
+  "google_compute_global_address": {
+   "": [
+    "address",
+    "address_type",
+    "id",
+    "name",
+    "network",
+    "network_tier",
+    "prefix_length",
+    "project",
+    "purpose",
+    "self_link",
+    "status",
+    "subnetwork",
+    "users"
+   ]
+  },
+  "google_compute_global_forwarding_rule": {
+   "": [
+    "backend_service",
+    "base_forwarding_rule",
+    "deletion_policy",
+    "description",
+    "effective_labels",
+    "external_managed_backend_bucket_migration_state",
+    "external_managed_backend_bucket_migration_testing_percentage",
+    "forwarding_rule_id",
+    "id",
+    "ip_address",
+    "ip_addresses",
+    "ip_protocol",
+    "ip_version",
+    "label_fingerprint",
+    "labels",
+    "load_balancing_scheme",
+    "metadata_filters",
+    "name",
+    "network",
+    "network_tier",
+    "no_automate_dns_zone",
+    "port_range",
+    "project",
+    "psc_connection_id",
+    "psc_connection_status",
+    "self_link",
+    "service_directory_registrations",
+    "source_ip_ranges",
+    "subnetwork",
+    "target",
+    "terraform_labels"
+   ]
+  },
+  "google_compute_ha_vpn_gateway": {
+   "": [
+    "deletion_policy",
+    "description",
+    "effective_labels",
+    "gateway_ip_version",
+    "id",
+    "label_fingerprint",
+    "labels",
+    "name",
+    "network",
+    "params",
+    "project",
+    "region",
+    "self_link",
+    "stack_type",
+    "terraform_labels",
+    "vpn_interfaces"
+   ]
+  },
+  "google_compute_health_check": {
+   "": [
+    "check_interval_sec",
+    "creation_timestamp",
+    "deletion_policy",
+    "description",
+    "grpc_health_check",
+    "grpc_tls_health_check",
+    "healthy_threshold",
+    "http2_health_check",
+    "http_health_check",
+    "https_health_check",
+    "id",
+    "log_config",
+    "name",
+    "project",
+    "self_link",
+    "source_regions",
+    "ssl_health_check",
+    "tcp_health_check",
+    "timeout_sec",
+    "type",
+    "unhealthy_threshold"
+   ]
+  },
+  "google_compute_image": {
+   "": [
+    "archive_size_bytes",
+    "creation_timestamp",
+    "description",
+    "disk_size_gb",
+    "family",
+    "filter",
+    "id",
+    "image_encryption_key_sha256",
+    "image_id",
+    "label_fingerprint",
+    "labels",
+    "licenses",
+    "most_recent",
+    "name",
+    "project",
+    "self_link",
+    "source_disk",
+    "source_disk_encryption_key_sha256",
+    "source_disk_id",
+    "source_image_id",
+    "status"
+   ]
+  },
+  "google_compute_image_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "image",
+    "policy_data",
+    "project"
+   ]
+  },
+  "google_compute_images": {
+   "": [
+    "filter",
+    "id",
+    "images",
+    "project"
+   ]
+  },
+  "google_compute_instance": {
+   "": [
+    "advanced_machine_features",
+    "allow_stopping_for_update",
+    "attached_disk",
+    "boot_disk",
+    "can_ip_forward",
+    "confidential_instance_config",
+    "cpu_platform",
+    "creation_timestamp",
+    "current_status",
+    "deletion_policy",
+    "deletion_protection",
+    "description",
+    "desired_status",
+    "effective_labels",
+    "enable_display",
+    "guest_accelerator",
+    "hostname",
+    "id",
+    "instance_encryption_key",
+    "instance_id",
+    "key_revocation_action_type",
+    "label_fingerprint",
+    "labels",
+    "machine_type",
+    "metadata",
+    "metadata_fingerprint",
+    "metadata_startup_script",
+    "min_cpu_platform",
+    "name",
+    "network_interface",
+    "network_performance_config",
+    "params",
+    "project",
+    "reservation_affinity",
+    "resource_policies",
+    "scheduling",
+    "scratch_disk",
+    "self_link",
+    "service_account",
+    "shielded_instance_config",
+    "tags",
+    "tags_fingerprint",
+    "terraform_labels",
+    "workload_identity_config",
+    "zone"
+   ]
+  },
+  "google_compute_instance_group": {
+   "": [
+    "deletion_policy",
+    "description",
+    "id",
+    "instances",
+    "name",
+    "named_port",
+    "network",
+    "project",
+    "self_link",
+    "size",
+    "zone"
+   ]
+  },
+  "google_compute_instance_group_manager": {
+   "": [
+    "all_instances_config",
+    "auto_healing_policies",
+    "base_instance_name",
+    "creation_timestamp",
+    "deletion_policy",
+    "description",
+    "fingerprint",
+    "id",
+    "instance_group",
+    "instance_group_manager_id",
+    "instance_lifecycle_policy",
+    "list_managed_instances_results",
+    "name",
+    "named_port",
+    "operation",
+    "project",
+    "resource_policies",
+    "self_link",
+    "standby_policy",
+    "stateful_disk",
+    "stateful_external_ip",
+    "stateful_internal_ip",
+    "status",
+    "target_pools",
+    "target_size",
+    "target_size_policy",
+    "target_stopped_size",
+    "target_suspended_size",
+    "update_policy",
+    "version",
+    "wait_for_instances",
+    "wait_for_instances_status",
+    "zone"
+   ]
+  },
+  "google_compute_instance_groups": {
+   "": [
+    "filter",
+    "id",
+    "instance_groups",
+    "project",
+    "zone"
+   ]
+  },
+  "google_compute_instance_guest_attributes": {
+   "": [
+    "id",
+    "name",
+    "project",
+    "query_path",
+    "query_value",
+    "region",
+    "variable_key",
+    "variable_value",
+    "zone"
+   ]
+  },
+  "google_compute_instance_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "instance_name",
+    "policy_data",
+    "project",
+    "zone"
+   ]
+  },
+  "google_compute_instance_serial_port": {
+   "": [
+    "contents",
+    "id",
+    "instance",
+    "port",
+    "project",
+    "zone"
+   ]
+  },
+  "google_compute_instance_template": {
+   "": [
+    "advanced_machine_features",
+    "can_ip_forward",
+    "confidential_instance_config",
+    "creation_timestamp",
+    "description",
+    "disk",
+    "effective_labels",
+    "filter",
+    "guest_accelerator",
+    "id",
+    "instance_description",
+    "key_revocation_action_type",
+    "labels",
+    "machine_type",
+    "metadata",
+    "metadata_fingerprint",
+    "metadata_startup_script",
+    "min_cpu_platform",
+    "most_recent",
+    "name",
+    "name_prefix",
+    "network_interface",
+    "network_performance_config",
+    "numeric_id",
+    "project",
+    "region",
+    "reservation_affinity",
+    "resource_manager_tags",
+    "resource_policies",
+    "scheduling",
+    "self_link",
+    "self_link_unique",
+    "service_account",
+    "shielded_instance_config",
+    "tags",
+    "tags_fingerprint",
+    "terraform_labels",
+    "workload_identity_config"
+   ]
+  },
+  "google_compute_instance_template_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "name",
+    "policy_data",
+    "project"
+   ]
+  },
+  "google_compute_instant_snapshot_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "name",
+    "policy_data",
+    "project",
+    "zone"
+   ]
+  },
+  "google_compute_interconnect_location": {
+   "": [
+    "address",
+    "availability_zone",
+    "city",
+    "continent",
+    "description",
+    "facility_provider",
+    "facility_provider_facility_id",
+    "id",
+    "name",
+    "peeringdb_facility_id",
+    "project",
+    "self_link",
+    "status"
+   ]
+  },
+  "google_compute_interconnect_locations": {
+   "": [
+    "id",
+    "locations",
+    "project"
+   ]
+  },
+  "google_compute_lb_ip_ranges": {
+   "": [
+    "http_ssl_tcp_internal",
+    "id",
+    "network"
+   ]
+  },
+  "google_compute_machine_types": {
+   "": [
+    "filter",
+    "id",
+    "machine_types",
+    "project",
+    "zone"
+   ]
+  },
+  "google_compute_network": {
+   "": [
+    "description",
+    "gateway_ipv4",
+    "id",
+    "internal_ipv6_range",
+    "name",
+    "network_id",
+    "network_profile",
+    "numeric_id",
+    "project",
+    "self_link",
+    "subnetworks_self_links"
+   ]
+  },
+  "google_compute_network_attachment": {
+   "": [
+    "connection_endpoints",
+    "connection_preference",
+    "creation_timestamp",
+    "deletion_policy",
+    "description",
+    "fingerprint",
+    "id",
+    "kind",
+    "name",
+    "network",
+    "producer_accept_lists",
+    "producer_reject_lists",
+    "project",
+    "region",
+    "self_link",
+    "self_link_with_id",
+    "subnetworks"
+   ]
+  },
+  "google_compute_network_endpoint_group": {
+   "": [
+    "default_port",
+    "deletion_policy",
+    "description",
+    "generated_id",
+    "id",
+    "name",
+    "network",
+    "network_endpoint_type",
+    "project",
+    "self_link",
+    "size",
+    "subnetwork",
+    "zone"
+   ]
+  },
+  "google_compute_network_endpoint_groups": {
+   "": [
+    "filter",
+    "id",
+    "network_endpoint_groups",
+    "project",
+    "zone"
+   ]
+  },
+  "google_compute_network_firewall_policy_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "name",
+    "policy_data",
+    "project"
+   ]
+  },
+  "google_compute_network_peering": {
+   "": [
+    "deletion_policy",
+    "export_custom_routes",
+    "export_subnet_routes_with_public_ip",
+    "id",
+    "import_custom_routes",
+    "import_subnet_routes_with_public_ip",
+    "name",
+    "network",
+    "peer_network",
+    "stack_type",
+    "state",
+    "state_details",
+    "timeouts",
+    "update_strategy"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "google_compute_networks": {
+   "": [
+    "id",
+    "networks",
+    "project",
+    "self_link"
+   ]
+  },
+  "google_compute_node_types": {
+   "": [
+    "id",
+    "names",
+    "project",
+    "zone"
+   ]
+  },
+  "google_compute_region_backend_service": {
+   "": [
+    "affinity_cookie_ttl_sec",
+    "backend",
+    "cdn_policy",
+    "circuit_breakers",
+    "connection_draining_timeout_sec",
+    "connection_tracking_policy",
+    "consistent_hash",
+    "creation_timestamp",
+    "custom_metrics",
+    "deletion_policy",
+    "description",
+    "enable_cdn",
+    "failover_policy",
+    "fingerprint",
+    "generated_id",
+    "ha_policy",
+    "health_checks",
+    "iap",
+    "id",
+    "ip_address_selection_policy",
+    "load_balancing_scheme",
+    "locality_lb_policy",
+    "log_config",
+    "name",
+    "network",
+    "network_pass_through_lb_traffic_policy",
+    "outlier_detection",
+    "params",
+    "port_name",
+    "project",
+    "protocol",
+    "region",
+    "security_policy",
+    "self_link",
+    "service_lb_policy",
+    "session_affinity",
+    "strong_session_affinity_cookie",
+    "timeout_sec",
+    "tls_settings"
+   ]
+  },
+  "google_compute_region_disk": {
+   "": [
+    "access_mode",
+    "async_primary_disk",
+    "create_snapshot_before_destroy",
+    "create_snapshot_before_destroy_prefix",
+    "creation_timestamp",
+    "deletion_policy",
+    "description",
+    "disk_encryption_key",
+    "disk_id",
+    "effective_labels",
+    "guest_os_features",
+    "id",
+    "image",
+    "label_fingerprint",
+    "labels",
+    "last_attach_timestamp",
+    "last_detach_timestamp",
+    "licenses",
+    "name",
+    "physical_block_size_bytes",
+    "project",
+    "provisioned_iops",
+    "provisioned_throughput",
+    "region",
+    "replica_zones",
+    "self_link",
+    "size",
+    "snapshot",
+    "source_disk",
+    "source_disk_id",
+    "source_image_encryption_key",
+    "source_image_id",
+    "source_snapshot_encryption_key",
+    "source_snapshot_id",
+    "terraform_labels",
+    "type",
+    "users"
+   ]
+  },
+  "google_compute_region_disk_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "name",
+    "policy_data",
+    "project",
+    "region"
+   ]
+  },
+  "google_compute_region_instance_group": {
+   "": [
+    "id",
+    "instances",
+    "name",
+    "project",
+    "region",
+    "self_link",
+    "size"
+   ]
+  },
+  "google_compute_region_instance_group_manager": {
+   "": [
+    "all_instances_config",
+    "auto_healing_policies",
+    "base_instance_name",
+    "creation_timestamp",
+    "deletion_policy",
+    "description",
+    "distribution_policy_target_shape",
+    "distribution_policy_zones",
+    "fingerprint",
+    "id",
+    "instance_flexibility_policy",
+    "instance_group",
+    "instance_group_manager_id",
+    "instance_lifecycle_policy",
+    "list_managed_instances_results",
+    "name",
+    "named_port",
+    "project",
+    "region",
+    "resource_policies",
+    "self_link",
+    "standby_policy",
+    "stateful_disk",
+    "stateful_external_ip",
+    "stateful_internal_ip",
+    "status",
+    "target_pools",
+    "target_size",
+    "target_size_policy",
+    "target_stopped_size",
+    "target_suspended_size",
+    "update_policy",
+    "version",
+    "wait_for_instances",
+    "wait_for_instances_status"
+   ]
+  },
+  "google_compute_region_instance_template": {
+   "": [
+    "advanced_machine_features",
+    "can_ip_forward",
+    "confidential_instance_config",
+    "creation_timestamp",
+    "deletion_policy",
+    "description",
+    "disk",
+    "effective_labels",
+    "filter",
+    "guest_accelerator",
+    "id",
+    "instance_description",
+    "key_revocation_action_type",
+    "labels",
+    "machine_type",
+    "metadata",
+    "metadata_fingerprint",
+    "metadata_startup_script",
+    "min_cpu_platform",
+    "most_recent",
+    "name",
+    "name_prefix",
+    "network_interface",
+    "network_performance_config",
+    "numeric_id",
+    "project",
+    "region",
+    "reservation_affinity",
+    "resource_manager_tags",
+    "resource_policies",
+    "scheduling",
+    "self_link",
+    "service_account",
+    "shielded_instance_config",
+    "tags",
+    "tags_fingerprint",
+    "terraform_labels",
+    "workload_identity_config"
+   ]
+  },
+  "google_compute_region_instant_snapshot_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "name",
+    "policy_data",
+    "project",
+    "region"
+   ]
+  },
+  "google_compute_region_network_endpoint_group": {
+   "": [
+    "app_engine",
+    "cloud_function",
+    "cloud_run",
+    "deletion_policy",
+    "description",
+    "id",
+    "name",
+    "network",
+    "network_endpoint_type",
+    "project",
+    "psc_data",
+    "psc_target_service",
+    "region",
+    "self_link",
+    "subnetwork"
+   ]
+  },
+  "google_compute_region_network_firewall_policy_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "name",
+    "policy_data",
+    "project",
+    "region"
+   ]
+  },
+  "google_compute_region_security_policy": {
+   "": [
+    "advanced_options_config",
+    "ddos_protection_config",
+    "deletion_policy",
+    "description",
+    "fingerprint",
+    "id",
+    "name",
+    "policy_id",
+    "project",
+    "region",
+    "rules",
+    "self_link",
+    "self_link_with_policy_id",
+    "type",
+    "user_defined_fields"
+   ]
+  },
+  "google_compute_region_ssl_certificate": {
+   "": [
+    "certificate",
+    "certificate_id",
+    "creation_timestamp",
+    "deletion_policy",
+    "description",
+    "expire_time",
+    "id",
+    "name",
+    "name_prefix",
+    "private_key",
+    "private_key_wo",
+    "private_key_wo_version",
+    "project",
+    "region",
+    "self_link"
+   ]
+  },
+  "google_compute_region_ssl_policy": {
+   "": [
+    "creation_timestamp",
+    "custom_features",
+    "deletion_policy",
+    "description",
+    "enabled_features",
+    "fingerprint",
+    "id",
+    "min_tls_version",
+    "name",
+    "post_quantum_key_exchange",
+    "profile",
+    "project",
+    "region",
+    "self_link"
+   ]
+  },
+  "google_compute_region_target_http_proxy": {
+   "": [
+    "creation_timestamp",
+    "deletion_policy",
+    "description",
+    "http_keep_alive_timeout_sec",
+    "id",
+    "name",
+    "project",
+    "proxy_id",
+    "region",
+    "self_link",
+    "url_map"
+   ]
+  },
+  "google_compute_region_target_https_proxy": {
+   "": [
+    "certificate_manager_certificates",
+    "creation_timestamp",
+    "deletion_policy",
+    "description",
+    "http_keep_alive_timeout_sec",
+    "id",
+    "name",
+    "project",
+    "proxy_id",
+    "region",
+    "self_link",
+    "server_tls_policy",
+    "ssl_certificates",
+    "ssl_policy",
+    "url_map"
+   ]
+  },
+  "google_compute_regions": {
+   "": [
+    "id",
+    "names",
+    "project",
+    "status"
+   ]
+  },
+  "google_compute_reservation": {
+   "": [
+    "block_names",
+    "commitment",
+    "creation_timestamp",
+    "delete_after_duration",
+    "delete_at_time",
+    "deletion_policy",
+    "description",
+    "id",
+    "kind",
+    "linked_commitments",
+    "name",
+    "params",
+    "project",
+    "reservation_sharing_policy",
+    "resource_status",
+    "satisfies_pzs",
+    "self_link",
+    "share_settings",
+    "specific_reservation",
+    "specific_reservation_required",
+    "status",
+    "zone"
+   ]
+  },
+  "google_compute_reservation_block": {
+   "": [
+    "block_count",
+    "creation_timestamp",
+    "health_info",
+    "id",
+    "in_use_count",
+    "kind",
+    "name",
+    "physical_topology",
+    "project",
+    "reservation",
+    "reservation_maintenance",
+    "reservation_sub_block_count",
+    "reservation_sub_block_in_use_count",
+    "resource_id",
+    "self_link",
+    "self_link_with_id",
+    "status",
+    "sub_block_names",
+    "zone"
+   ]
+  },
+  "google_compute_reservation_sub_block": {
+   "": [
+    "creation_timestamp",
+    "health_info",
+    "id",
+    "in_use_count",
+    "kind",
+    "name",
+    "physical_topology",
+    "project",
+    "reservation",
+    "reservation_block",
+    "reservation_sub_block_maintenance",
+    "resource_id",
+    "self_link",
+    "self_link_with_id",
+    "status",
+    "sub_block_count",
+    "zone"
+   ]
+  },
+  "google_compute_resource_policy": {
+   "": [
+    "deletion_policy",
+    "description",
+    "disk_consistency_group_policy",
+    "group_placement_policy",
+    "id",
+    "instance_schedule_policy",
+    "name",
+    "project",
+    "region",
+    "self_link",
+    "snapshot_schedule_policy",
+    "workload_policy"
+   ]
+  },
+  "google_compute_router": {
+   "": [
+    "bgp",
+    "creation_timestamp",
+    "deletion_policy",
+    "description",
+    "encrypted_interconnect_router",
+    "id",
+    "md5_authentication_keys",
+    "name",
+    "ncc_gateway",
+    "network",
+    "params",
+    "project",
+    "region",
+    "router_id",
+    "self_link"
+   ]
+  },
+  "google_compute_router_nat": {
+   "": [
+    "auto_network_tier",
+    "deletion_policy",
+    "drain_nat_ips",
+    "enable_dynamic_port_allocation",
+    "enable_endpoint_independent_mapping",
+    "endpoint_types",
+    "icmp_idle_timeout_sec",
+    "id",
+    "initial_nat_ips",
+    "log_config",
+    "max_ports_per_vm",
+    "min_ports_per_vm",
+    "name",
+    "nat64_subnetwork",
+    "nat_ip_allocate_option",
+    "nat_ips",
+    "project",
+    "region",
+    "router",
+    "rules",
+    "source_subnetwork_ip_ranges_to_nat",
+    "source_subnetwork_ip_ranges_to_nat64",
+    "subnetwork",
+    "tcp_established_idle_timeout_sec",
+    "tcp_time_wait_timeout_sec",
+    "tcp_transitory_idle_timeout_sec",
+    "type",
+    "udp_idle_timeout_sec"
+   ]
+  },
+  "google_compute_router_status": {
+   "": [
+    "best_routes",
+    "best_routes_for_router",
+    "id",
+    "name",
+    "network",
+    "project",
+    "region"
+   ]
+  },
+  "google_compute_routers": {
+   "": [
+    "id",
+    "project",
+    "region",
+    "routers"
+   ]
+  },
+  "google_compute_security_policy": {
+   "": [
+    "adaptive_protection_config",
+    "advanced_options_config",
+    "deletion_policy",
+    "description",
+    "effective_labels",
+    "fingerprint",
+    "id",
+    "label_fingerprint",
+    "labels",
+    "name",
+    "project",
+    "recaptcha_options_config",
+    "rule",
+    "self_link",
+    "terraform_labels",
+    "type"
+   ]
+  },
+  "google_compute_service_attachment": {
+   "": [
+    "connected_endpoints",
+    "connection_preference",
+    "consumer_accept_lists",
+    "consumer_reject_lists",
+    "deletion_policy",
+    "description",
+    "domain_names",
+    "enable_proxy_protocol",
+    "fingerprint",
+    "id",
+    "name",
+    "nat_ips_per_endpoint",
+    "nat_subnets",
+    "project",
+    "propagated_connection_limit",
+    "psc_service_attachment_id",
+    "reconcile_connections",
+    "region",
+    "self_link",
+    "send_propagated_connection_limit_if_zero",
+    "service_attachment_id",
+    "show_nat_ips",
+    "target_service"
+   ]
+  },
+  "google_compute_service_attachments": {
+   "": [
+    "filter",
+    "id",
+    "project",
+    "region",
+    "service_attachments"
+   ]
+  },
+  "google_compute_snapshot": {
+   "": [
+    "chain_name",
+    "creation_timestamp",
+    "deletion_policy",
+    "description",
+    "disk_size_gb",
+    "effective_labels",
+    "filter",
+    "id",
+    "label_fingerprint",
+    "labels",
+    "licenses",
+    "most_recent",
+    "name",
+    "params",
+    "project",
+    "self_link",
+    "snapshot_encryption_key",
+    "snapshot_id",
+    "snapshot_type",
+    "source_disk",
+    "source_disk_encryption_key",
+    "source_instant_snapshot",
+    "storage_bytes",
+    "storage_locations",
+    "terraform_labels",
+    "zone"
+   ]
+  },
+  "google_compute_snapshot_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "name",
+    "policy_data",
+    "project"
+   ]
+  },
+  "google_compute_ssl_certificate": {
+   "": [
+    "certificate",
+    "certificate_id",
+    "creation_timestamp",
+    "deletion_policy",
+    "description",
+    "expire_time",
+    "id",
+    "name",
+    "name_prefix",
+    "private_key",
+    "private_key_wo",
+    "private_key_wo_version",
+    "project",
+    "self_link"
+   ]
+  },
+  "google_compute_ssl_policy": {
+   "": [
+    "creation_timestamp",
+    "custom_features",
+    "deletion_policy",
+    "description",
+    "enabled_features",
+    "fingerprint",
+    "id",
+    "min_tls_version",
+    "name",
+    "post_quantum_key_exchange",
+    "profile",
+    "project",
+    "self_link"
+   ]
+  },
+  "google_compute_storage_pool": {
+   "": [
+    "capacity_provisioning_type",
+    "creation_timestamp",
+    "deletion_policy",
+    "deletion_protection",
+    "description",
+    "effective_labels",
+    "id",
+    "kind",
+    "label_fingerprint",
+    "labels",
+    "name",
+    "params",
+    "performance_provisioning_type",
+    "pool_provisioned_capacity_gb",
+    "pool_provisioned_iops",
+    "pool_provisioned_throughput",
+    "project",
+    "resource_status",
+    "status",
+    "storage_pool_type",
+    "terraform_labels",
+    "zone"
+   ]
+  },
+  "google_compute_storage_pool_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "name",
+    "policy_data",
+    "project",
+    "zone"
+   ]
+  },
+  "google_compute_storage_pool_types": {
+   "": [
+    "creation_timestamp",
+    "deprecated",
+    "description",
+    "id",
+    "kind",
+    "max_pool_provisioned_capacity_gb",
+    "max_pool_provisioned_iops",
+    "max_pool_provisioned_throughput",
+    "min_pool_provisioned_capacity_gb",
+    "min_pool_provisioned_iops",
+    "min_pool_provisioned_throughput",
+    "name",
+    "project",
+    "self_link",
+    "self_link_with_id",
+    "storage_pool_type",
+    "supported_disk_types",
+    "zone"
+   ]
+  },
+  "google_compute_subnetwork": {
+   "": [
+    "description",
+    "external_ipv6_prefix",
+    "gateway_address",
+    "id",
+    "internal_ipv6_prefix",
+    "ip_cidr_range",
+    "ipv6_access_type",
+    "name",
+    "network",
+    "private_ip_google_access",
+    "project",
+    "region",
+    "secondary_ip_range",
+    "self_link",
+    "stack_type",
+    "subnetwork_id"
+   ]
+  },
+  "google_compute_subnetwork_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "policy_data",
+    "project",
+    "region",
+    "subnetwork"
+   ]
+  },
+  "google_compute_subnetworks": {
+   "": [
+    "filter",
+    "id",
+    "project",
+    "region",
+    "subnetworks"
+   ]
+  },
+  "google_compute_target_http_proxy": {
+   "": [
+    "creation_timestamp",
+    "deletion_policy",
+    "description",
+    "fingerprint",
+    "http_keep_alive_timeout_sec",
+    "id",
+    "name",
+    "project",
+    "proxy_bind",
+    "proxy_id",
+    "self_link",
+    "url_map"
+   ]
+  },
+  "google_compute_target_https_proxy": {
+   "": [
+    "certificate_manager_certificates",
+    "certificate_map",
+    "creation_timestamp",
+    "deletion_policy",
+    "description",
+    "fingerprint",
+    "http_keep_alive_timeout_sec",
+    "id",
+    "name",
+    "project",
+    "proxy_bind",
+    "proxy_id",
+    "quic_override",
+    "self_link",
+    "server_tls_policy",
+    "ssl_certificates",
+    "ssl_policy",
+    "tls_early_data",
+    "url_map"
+   ]
+  },
+  "google_compute_vpn_gateway": {
+   "": [
+    "description",
+    "id",
+    "name",
+    "network",
+    "project",
+    "region",
+    "self_link"
+   ]
+  },
+  "google_compute_zones": {
+   "": [
+    "id",
+    "names",
+    "project",
+    "region",
+    "status"
+   ]
+  },
+  "google_container_analysis_note_iam_policy": {
+   "": [
+    "etag",
+    "id",
+    "note",
+    "policy_data",
+    "project"
+   ]
+  },
+  "google_container_attached_install_manifest": {
+   "": [
+    "cluster_id",
+    "id",
+    "location",
+    "manifest",
+    "platform_version",
+    "project"
+   ]
+  },
+  "google_container_attached_versions": {
+   "": [
+    "id",
+    "location",
+    "project",
+    "valid_versions"
+   ]
+  },
+  "google_container_aws_versions": {
+   "": [
+    "id",
+    "location",
+    "project",
+    "supported_regions",
+    "valid_versions"
+   ]
+  },
+  "google_container_azure_versions": {
+   "": [
+    "id",
+    "location",
+    "project",
+    "supported_regions",
+    "valid_versions"
+   ]
+  }
+ }
+}

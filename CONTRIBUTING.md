@@ -76,8 +76,13 @@ it, run `gofmt`, `go vet ./...`, and `go test ./...` from
 Before a release, with Terraform installed:
 
 - `python tools/update_iam_actions.py`: the IAM actions AWS publishes;
+- `python tools/update_documented_values.py AWS_DIRECTORY GOOGLE_DIRECTORY`: the values the
+  documentation lists for each argument. It takes `--answers` too;
+- `python tools/update_documented_needs.py SCHEMAS AWS_DIRECTORY AZURE_DIRECTORY GOOGLE_DIRECTORY`:
+  what the documentation says an argument needs, or is only for. It takes `--answers` too;
 - `python tools/update_signatures.py`: the arguments of data sources and `provider` blocks, and
-  the inputs and outputs of the most used registry modules.
+  the inputs and outputs of the most used registry modules. Give it `--answers` too, or the values
+  each argument accepts are lost.
 
 ## Keep changes readable
 

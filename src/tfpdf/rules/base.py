@@ -63,7 +63,12 @@ class FileInput:
 
 
 class Rule(Protocol):
-    """A single risk detector."""
+    """A single risk detector.
+
+    A rule that judges how the files are written, and reads neither the resources nor the scope of
+    its input, says so with `reads_only_the_text = True`. It is not run again for each call of a
+    module, where only the values differ.
+    """
 
     def check(
         self, file_input: FileInput, knowledge_base: KnowledgeBase | None

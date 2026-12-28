@@ -1,6 +1,6 @@
 {
  "scanner": {
-  "version": "1.21.0",
+  "version": "1.22.0",
   "caught": {
    "tree03/c0003": [
     "load_balancer_deletion_allowed"
@@ -27,7 +27,8 @@
     "invalid_headers_not_dropped"
    ],
    "tree23/c0023": [
-    "invalid_headers_not_dropped"
+    "invalid_headers_not_dropped",
+    "linked_resources_refused"
    ],
    "tree00/c0024": [
     "invalid_headers_not_dropped"
@@ -140,11 +141,19 @@
    "tree20/c0164": [
     "cloudfront_allows_http"
    ],
+   "tree22/c0166": [
+    "refused_at_apply"
+   ],
    "tree23/c0167": [
+    "refused_at_apply",
     "transit_encryption_not_enforced"
    ],
    "tree00/c0168": [
-    "cloudfront_default_certificate"
+    "cloudfront_default_certificate",
+    "refused_at_apply"
+   ],
+   "tree01/c0169": [
+    "refused_at_apply"
    ],
    "tree03/c0171": [
     "waf_missing"
@@ -268,6 +277,7 @@
     "vpc_changes_not_watched"
    ],
    "tree06/c0270": [
+    "linked_resources_refused",
     "log_retention_not_set"
    ],
    "tree08/c0272": [
@@ -327,6 +337,9 @@
    ],
    "tree11/c0323": [
     "database_logs_not_exported"
+   ],
+   "tree16/c0328": [
+    "linked_resources_refused"
    ],
    "tree18/c0330": [
     "point_in_time_recovery_disabled"
@@ -407,7 +420,8 @@
     "machine_without_role"
    ],
    "tree03/c0387": [
-    "image_tag_mutable"
+    "image_tag_mutable",
+    "linked_resources_refused"
    ],
    "tree05/c0389": [
     "iam_wildcard"
@@ -448,6 +462,9 @@
    ],
    "tree19/c0427": [
     "cluster_secrets_not_encrypted"
+   ],
+   "tree20/c0428": [
+    "value_not_accepted"
    ],
    "tree22/c0430": [
     "eks_public_endpoint_by_default"
@@ -803,6 +820,9 @@
    "tree23/c0695": [
     "iam_wildcard"
    ],
+   "tree02/c0698": [
+    "value_not_accepted"
+   ],
    "tree07/c0703": [
     "function_without_dead_letter_queue"
    ],
@@ -919,6 +939,9 @@
    ],
    "tree13/c0829": [
     "remote_module_made_public"
+   ],
+   "tree16/c0832": [
+    "refused_at_apply"
    ],
    "tree17/c0833": [
     "encryption_at_rest_disabled"
@@ -1041,9 +1064,11 @@
     "public_acl"
    ],
    "tree00/c0936": [
+    "linked_resources_refused",
     "public_acl"
    ],
    "tree01/c0937": [
+    "linked_resources_refused",
     "public_acl"
    ],
    "tree05/c0941": [
@@ -1070,11 +1095,9 @@
    "tree16/c0952": [
     "anonymous_access_under_condition"
    ],
-   "tree19/c0955": [
-    "iam_document_wildcard_action"
-   ],
    "tree22/c0958": [
-    "anonymous_access_under_condition"
+    "anonymous_access_under_condition",
+    "linked_resources_refused"
    ],
    "tree23/c0959": [
     "anonymous_access_under_condition"
@@ -1178,6 +1201,9 @@
    "tree06/c1086": [
     "s3_versioning_not_enabled"
    ],
+   "tree11/c1091": [
+    "terraform_block_refused"
+   ],
    "tree14/c1094": [
     "customer_managed_key_missing"
    ],
@@ -1229,8 +1255,20 @@
    "tree21/c1149": [
     "security_group_not_used"
    ],
+   "tree02/c1154": [
+    "value_not_accepted"
+   ],
+   "tree04/c1156": [
+    "value_not_accepted"
+   ],
    "tree05/c1157": [
     "remote_module_made_public"
+   ],
+   "tree10/c1162": [
+    "value_not_accepted"
+   ],
+   "tree12/c1164": [
+    "value_not_accepted"
    ],
    "tree23/c1175": [
     "organization_without_guardrails"
@@ -1426,7 +1464,8 @@
     "public_subnets_in_module"
    ],
    "tree09/c1353": [
-    "cloudfront_default_certificate"
+    "cloudfront_default_certificate",
+    "refused_at_apply"
    ],
    "tree11/c1355": [
     "stored_data_not_encrypted"
@@ -1543,7 +1582,8 @@
     "aks_disks_without_own_key"
    ],
    "tree21/c1413": [
-    "aks_network_policy_not_set"
+    "aks_network_policy_not_set",
+    "value_not_accepted"
    ],
    "tree23/c1415": [
     "aks_public_api",
@@ -1647,7 +1687,8 @@
     "app_runtime_outdated"
    ],
    "tree11/c1499": [
-    "app_runtime_outdated"
+    "app_runtime_outdated",
+    "value_not_accepted"
    ],
    "tree13/c1501": [
     "fabric_cluster_without_directory"
@@ -1788,6 +1829,7 @@
     "geo_redundant_backup_off"
    ],
    "tree21/c1653": [
+    "value_not_accepted",
     "weak_tls_policy"
    ],
    "tree23/c1655": [
@@ -1818,7 +1860,8 @@
     "public_network_access_allowed"
    ],
    "tree19/c1675": [
-    "machine_has_public_address"
+    "machine_has_public_address",
+    "value_not_accepted"
    ],
    "tree21/c1677": [
     "flow_log_disabled"
@@ -1869,6 +1912,7 @@
     "cache_without_identity"
    ],
    "tree13/c1717": [
+    "value_not_accepted",
     "weak_tls_policy"
    ],
    "tree18/c1722": [
@@ -1878,7 +1922,8 @@
     "azure_database_open_to_internet"
    ],
    "tree00/c1728": [
-    "diagnostics_not_sent"
+    "diagnostics_not_sent",
+    "value_not_accepted"
    ],
    "tree02/c1730": [
     "weak_access_control"
@@ -1924,6 +1969,7 @@
     "transit_encryption_not_enforced"
    ],
    "tree23/c1799": [
+    "value_not_accepted",
     "weak_tls_policy"
    ],
    "tree01/c1801": [
@@ -2266,10 +2312,12 @@
     "cloud_sql_ssl_not_required"
    ],
    "tree06/c2166": [
-    "cloud_sql_ssl_not_required"
+    "cloud_sql_ssl_not_required",
+    "value_not_accepted"
    ],
    "tree07/c2167": [
-    "cloud_sql_ssl_not_required"
+    "cloud_sql_ssl_not_required",
+    "value_not_accepted"
    ],
    "tree15/c2175": [
     "sql_logs_incomplete"

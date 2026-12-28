@@ -1,0 +1,589 @@
+{
+ "format_version": 1,
+ "id": "random-base",
+ "provider": "random",
+ "provider_version": "3.9.1",
+ "resources": {
+  "random_bytes": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "map(string)": [
+       "keepers"
+      ],
+      "number": [
+       "length"
+      ],
+      "string": [
+       "base64",
+       "hex"
+      ]
+     },
+     "ranges": {
+      "length": [
+       1,
+       null
+      ]
+     },
+     "required": [
+      "length"
+     ],
+     "sensitive": [
+      "base64",
+      "hex"
+     ],
+     "whole": [
+      "length"
+     ]
+    }
+   },
+   "numbers": [
+    "length"
+   ],
+   "read_only": [
+    "base64",
+    "hex"
+   ],
+   "required": [
+    "length"
+   ],
+   "top_level": [
+    "base64",
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "hex",
+    "keepers",
+    "length",
+    "lifecycle",
+    "provider",
+    "provisioner"
+   ]
+  },
+  "random_id": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "map(string)": [
+       "keepers"
+      ],
+      "number": [
+       "byte_length"
+      ],
+      "string": [
+       "b64_std",
+       "b64_url",
+       "dec",
+       "hex",
+       "id",
+       "prefix"
+      ]
+     },
+     "required": [
+      "byte_length"
+     ],
+     "whole": [
+      "byte_length"
+     ]
+    }
+   },
+   "numbers": [
+    "byte_length"
+   ],
+   "read_only": [
+    "b64_std",
+    "b64_url",
+    "dec",
+    "hex",
+    "id"
+   ],
+   "required": [
+    "byte_length"
+   ],
+   "top_level": [
+    "b64_std",
+    "b64_url",
+    "byte_length",
+    "connection",
+    "count",
+    "dec",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "hex",
+    "id",
+    "keepers",
+    "lifecycle",
+    "prefix",
+    "provider",
+    "provisioner"
+   ]
+  },
+  "random_integer": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "map(string)": [
+       "keepers"
+      ],
+      "number": [
+       "max",
+       "min",
+       "result"
+      ],
+      "string": [
+       "id",
+       "seed"
+      ]
+     },
+     "required": [
+      "max",
+      "min"
+     ],
+     "whole": [
+      "max",
+      "min"
+     ]
+    }
+   },
+   "numbers": [
+    "max",
+    "min"
+   ],
+   "read_only": [
+    "id",
+    "result"
+   ],
+   "required": [
+    "max",
+    "min"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "keepers",
+    "lifecycle",
+    "max",
+    "min",
+    "provider",
+    "provisioner",
+    "result",
+    "seed"
+   ]
+  },
+  "random_password": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "bool": [
+       "lower",
+       "number",
+       "numeric",
+       "special",
+       "upper"
+      ],
+      "map(string)": [
+       "keepers"
+      ],
+      "number": [
+       "length",
+       "min_lower",
+       "min_numeric",
+       "min_special",
+       "min_upper"
+      ],
+      "string": [
+       "bcrypt_hash",
+       "id",
+       "override_special",
+       "result"
+      ]
+     },
+     "ranges": {
+      "length": [
+       1,
+       null
+      ]
+     },
+     "required": [
+      "length"
+     ],
+     "sensitive": [
+      "bcrypt_hash",
+      "result"
+     ],
+     "whole": [
+      "length",
+      "min_lower",
+      "min_numeric",
+      "min_special",
+      "min_upper"
+     ]
+    }
+   },
+   "booleans": [
+    "lower",
+    "number",
+    "numeric",
+    "special",
+    "upper"
+   ],
+   "computed_when_absent": [
+    "lower",
+    "min_lower",
+    "min_numeric",
+    "min_special",
+    "min_upper",
+    "number",
+    "numeric",
+    "special",
+    "upper"
+   ],
+   "numbers": [
+    "length",
+    "min_lower",
+    "min_numeric",
+    "min_special",
+    "min_upper"
+   ],
+   "read_only": [
+    "bcrypt_hash",
+    "id",
+    "result"
+   ],
+   "required": [
+    "length"
+   ],
+   "top_level": [
+    "bcrypt_hash",
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "keepers",
+    "length",
+    "lifecycle",
+    "lower",
+    "min_lower",
+    "min_numeric",
+    "min_special",
+    "min_upper",
+    "number",
+    "numeric",
+    "override_special",
+    "provider",
+    "provisioner",
+    "result",
+    "special",
+    "upper"
+   ]
+  },
+  "random_pet": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "map(string)": [
+       "keepers"
+      ],
+      "number": [
+       "length"
+      ],
+      "string": [
+       "id",
+       "prefix",
+       "separator"
+      ]
+     },
+     "whole": [
+      "length"
+     ]
+    }
+   },
+   "computed_when_absent": [
+    "length",
+    "separator"
+   ],
+   "numbers": [
+    "length"
+   ],
+   "read_only": [
+    "id"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "keepers",
+    "length",
+    "lifecycle",
+    "prefix",
+    "provider",
+    "provisioner",
+    "separator"
+   ]
+  },
+  "random_shuffle": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "list(string)": [
+       "input",
+       "result"
+      ],
+      "map(string)": [
+       "keepers"
+      ],
+      "number": [
+       "result_count"
+      ],
+      "string": [
+       "id",
+       "seed"
+      ]
+     },
+     "required": [
+      "input"
+     ],
+     "whole": [
+      "result_count"
+     ]
+    }
+   },
+   "numbers": [
+    "result_count"
+   ],
+   "read_only": [
+    "id",
+    "result"
+   ],
+   "required": [
+    "input"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "input",
+    "keepers",
+    "lifecycle",
+    "provider",
+    "provisioner",
+    "result",
+    "result_count",
+    "seed"
+   ]
+  },
+  "random_string": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "bool": [
+       "lower",
+       "number",
+       "numeric",
+       "special",
+       "upper"
+      ],
+      "map(string)": [
+       "keepers"
+      ],
+      "number": [
+       "length",
+       "min_lower",
+       "min_numeric",
+       "min_special",
+       "min_upper"
+      ],
+      "string": [
+       "id",
+       "override_special",
+       "result"
+      ]
+     },
+     "ranges": {
+      "length": [
+       1,
+       null
+      ]
+     },
+     "required": [
+      "length"
+     ],
+     "whole": [
+      "length",
+      "min_lower",
+      "min_numeric",
+      "min_special",
+      "min_upper"
+     ]
+    }
+   },
+   "booleans": [
+    "lower",
+    "number",
+    "numeric",
+    "special",
+    "upper"
+   ],
+   "computed_when_absent": [
+    "lower",
+    "min_lower",
+    "min_numeric",
+    "min_special",
+    "min_upper",
+    "number",
+    "numeric",
+    "special",
+    "upper"
+   ],
+   "numbers": [
+    "length",
+    "min_lower",
+    "min_numeric",
+    "min_special",
+    "min_upper"
+   ],
+   "read_only": [
+    "id",
+    "result"
+   ],
+   "required": [
+    "length"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "keepers",
+    "length",
+    "lifecycle",
+    "lower",
+    "min_lower",
+    "min_numeric",
+    "min_special",
+    "min_upper",
+    "number",
+    "numeric",
+    "override_special",
+    "provider",
+    "provisioner",
+    "result",
+    "special",
+    "upper"
+   ]
+  },
+  "random_uuid": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "map(string)": [
+       "keepers"
+      ],
+      "string": [
+       "id",
+       "result"
+      ]
+     }
+    }
+   },
+   "read_only": [
+    "id",
+    "result"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "keepers",
+    "lifecycle",
+    "provider",
+    "provisioner",
+    "result"
+   ]
+  },
+  "random_uuid4": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "map(string)": [
+       "keepers"
+      ],
+      "string": [
+       "id",
+       "result"
+      ]
+     }
+    }
+   },
+   "read_only": [
+    "id",
+    "result"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "keepers",
+    "lifecycle",
+    "provider",
+    "provisioner",
+    "result"
+   ]
+  },
+  "random_uuid7": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "map(string)": [
+       "keepers"
+      ],
+      "string": [
+       "id",
+       "result"
+      ]
+     }
+    }
+   },
+   "read_only": [
+    "id",
+    "result"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "keepers",
+    "lifecycle",
+    "provider",
+    "provisioner",
+    "result"
+   ]
+  }
+ }
+}

@@ -1,0 +1,10271 @@
+{
+ "arguments": {
+  "aws_ec2_spot_price": {
+   "": {
+    "any_case": [
+     "instance_type"
+    ],
+    "kinds": {
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "availability_zone",
+      "id",
+      "instance_type",
+      "region",
+      "spot_price",
+      "spot_price_timestamp"
+     ]
+    },
+    "values": {
+     "instance_type": [
+      "a1.medium",
+      "a1.large",
+      "a1.xlarge",
+      "a1.2xlarge",
+      "a1.4xlarge",
+      "a1.metal",
+      "c1.medium",
+      "c1.xlarge",
+      "c3.large",
+      "c3.xlarge",
+      "c3.2xlarge",
+      "c3.4xlarge",
+      "c3.8xlarge",
+      "c4.large",
+      "c4.xlarge",
+      "c4.2xlarge",
+      "c4.4xlarge",
+      "c4.8xlarge",
+      "c5.large",
+      "c5.xlarge",
+      "c5.2xlarge",
+      "c5.4xlarge",
+      "c5.9xlarge",
+      "c5.12xlarge",
+      "c5.18xlarge",
+      "c5.24xlarge",
+      "c5.metal",
+      "c5a.large",
+      "c5a.xlarge",
+      "c5a.2xlarge",
+      "c5a.4xlarge",
+      "c5a.8xlarge",
+      "c5a.12xlarge",
+      "c5a.16xlarge",
+      "c5a.24xlarge",
+      "c5ad.large",
+      "c5ad.xlarge",
+      "c5ad.2xlarge",
+      "c5ad.4xlarge",
+      "c5ad.8xlarge",
+      "c5ad.12xlarge",
+      "c5ad.16xlarge",
+      "c5ad.24xlarge",
+      "c5d.large",
+      "c5d.xlarge",
+      "c5d.2xlarge",
+      "c5d.4xlarge",
+      "c5d.9xlarge",
+      "c5d.12xlarge",
+      "c5d.18xlarge",
+      "c5d.24xlarge",
+      "c5d.metal",
+      "c5n.large",
+      "c5n.xlarge",
+      "c5n.2xlarge",
+      "c5n.4xlarge",
+      "c5n.9xlarge",
+      "c5n.18xlarge",
+      "c5n.metal",
+      "c6g.medium",
+      "c6g.large",
+      "c6g.xlarge",
+      "c6g.2xlarge",
+      "c6g.4xlarge",
+      "c6g.8xlarge",
+      "c6g.12xlarge",
+      "c6g.16xlarge",
+      "c6g.metal",
+      "c6gd.medium",
+      "c6gd.large",
+      "c6gd.xlarge",
+      "c6gd.2xlarge",
+      "c6gd.4xlarge",
+      "c6gd.8xlarge",
+      "c6gd.12xlarge",
+      "c6gd.16xlarge",
+      "c6gd.metal",
+      "c6gn.medium",
+      "c6gn.large",
+      "c6gn.xlarge",
+      "c6gn.2xlarge",
+      "c6gn.4xlarge",
+      "c6gn.8xlarge",
+      "c6gn.12xlarge",
+      "c6gn.16xlarge",
+      "c6i.large",
+      "c6i.xlarge",
+      "c6i.2xlarge",
+      "c6i.4xlarge",
+      "c6i.8xlarge",
+      "c6i.12xlarge",
+      "c6i.16xlarge",
+      "c6i.24xlarge",
+      "c6i.32xlarge",
+      "c6i.metal",
+      "cc1.4xlarge",
+      "cc2.8xlarge",
+      "cg1.4xlarge",
+      "cr1.8xlarge",
+      "d2.xlarge",
+      "d2.2xlarge",
+      "d2.4xlarge",
+      "d2.8xlarge",
+      "d3.xlarge",
+      "d3.2xlarge",
+      "d3.4xlarge",
+      "d3.8xlarge",
+      "d3en.xlarge",
+      "d3en.2xlarge",
+      "d3en.4xlarge",
+      "d3en.6xlarge",
+      "d3en.8xlarge",
+      "d3en.12xlarge",
+      "dl1.24xlarge",
+      "f1.2xlarge",
+      "f1.4xlarge",
+      "f1.16xlarge",
+      "g2.2xlarge",
+      "g2.8xlarge",
+      "g3.4xlarge",
+      "g3.8xlarge",
+      "g3.16xlarge",
+      "g3s.xlarge",
+      "g4ad.xlarge",
+      "g4ad.2xlarge",
+      "g4ad.4xlarge",
+      "g4ad.8xlarge",
+      "g4ad.16xlarge",
+      "g4dn.xlarge",
+      "g4dn.2xlarge",
+      "g4dn.4xlarge",
+      "g4dn.8xlarge",
+      "g4dn.12xlarge",
+      "g4dn.16xlarge",
+      "g4dn.metal",
+      "g5.xlarge",
+      "g5.2xlarge",
+      "g5.4xlarge",
+      "g5.8xlarge",
+      "g5.12xlarge",
+      "g5.16xlarge",
+      "g5.24xlarge",
+      "g5.48xlarge",
+      "g5g.xlarge",
+      "g5g.2xlarge",
+      "g5g.4xlarge",
+      "g5g.8xlarge",
+      "g5g.16xlarge",
+      "g5g.metal",
+      "hi1.4xlarge",
+      "hpc6a.48xlarge",
+      "hs1.8xlarge",
+      "h1.2xlarge",
+      "h1.4xlarge",
+      "h1.8xlarge",
+      "h1.16xlarge",
+      "i2.xlarge",
+      "i2.2xlarge",
+      "i2.4xlarge",
+      "i2.8xlarge",
+      "i3.large",
+      "i3.xlarge",
+      "i3.2xlarge",
+      "i3.4xlarge",
+      "i3.8xlarge",
+      "i3.16xlarge",
+      "i3.metal",
+      "i3en.large",
+      "i3en.xlarge",
+      "i3en.2xlarge",
+      "i3en.3xlarge",
+      "i3en.6xlarge",
+      "i3en.12xlarge",
+      "i3en.24xlarge",
+      "i3en.metal",
+      "im4gn.large",
+      "im4gn.xlarge",
+      "im4gn.2xlarge",
+      "im4gn.4xlarge",
+      "im4gn.8xlarge",
+      "im4gn.16xlarge",
+      "inf1.xlarge",
+      "inf1.2xlarge",
+      "inf1.6xlarge",
+      "inf1.24xlarge",
+      "is4gen.medium",
+      "is4gen.large",
+      "is4gen.xlarge",
+      "is4gen.2xlarge",
+      "is4gen.4xlarge",
+      "is4gen.8xlarge",
+      "m1.small",
+      "m1.medium",
+      "m1.large",
+      "m1.xlarge",
+      "m2.xlarge",
+      "m2.2xlarge",
+      "m2.4xlarge",
+      "m3.medium",
+      "m3.large",
+      "m3.xlarge",
+      "m3.2xlarge",
+      "m4.large",
+      "m4.xlarge",
+      "m4.2xlarge",
+      "m4.4xlarge",
+      "m4.10xlarge",
+      "m4.16xlarge",
+      "m5.large",
+      "m5.xlarge",
+      "m5.2xlarge",
+      "m5.4xlarge",
+      "m5.8xlarge",
+      "m5.12xlarge",
+      "m5.16xlarge",
+      "m5.24xlarge",
+      "m5.metal",
+      "m5a.large",
+      "m5a.xlarge",
+      "m5a.2xlarge",
+      "m5a.4xlarge",
+      "m5a.8xlarge",
+      "m5a.12xlarge",
+      "m5a.16xlarge",
+      "m5a.24xlarge",
+      "m5ad.large",
+      "m5ad.xlarge",
+      "m5ad.2xlarge",
+      "m5ad.4xlarge",
+      "m5ad.8xlarge",
+      "m5ad.12xlarge",
+      "m5ad.16xlarge",
+      "m5ad.24xlarge",
+      "m5d.large",
+      "m5d.xlarge",
+      "m5d.2xlarge",
+      "m5d.4xlarge",
+      "m5d.8xlarge",
+      "m5d.12xlarge",
+      "m5d.16xlarge",
+      "m5d.24xlarge",
+      "m5d.metal",
+      "m5dn.large",
+      "m5dn.xlarge",
+      "m5dn.2xlarge",
+      "m5dn.4xlarge",
+      "m5dn.8xlarge",
+      "m5dn.12xlarge",
+      "m5dn.16xlarge",
+      "m5dn.24xlarge",
+      "m5dn.metal",
+      "m5n.large",
+      "m5n.xlarge",
+      "m5n.2xlarge",
+      "m5n.4xlarge",
+      "m5n.8xlarge",
+      "m5n.12xlarge",
+      "m5n.16xlarge",
+      "m5n.24xlarge",
+      "m5n.metal",
+      "m5zn.large",
+      "m5zn.xlarge",
+      "m5zn.2xlarge",
+      "m5zn.3xlarge",
+      "m5zn.6xlarge",
+      "m5zn.12xlarge",
+      "m5zn.metal",
+      "m6a.large",
+      "m6a.xlarge",
+      "m6a.2xlarge",
+      "m6a.4xlarge",
+      "m6a.8xlarge",
+      "m6a.12xlarge",
+      "m6a.16xlarge",
+      "m6a.24xlarge",
+      "m6a.32xlarge",
+      "m6a.48xlarge",
+      "m6g.metal",
+      "m6g.medium",
+      "m6g.large",
+      "m6g.xlarge",
+      "m6g.2xlarge",
+      "m6g.4xlarge",
+      "m6g.8xlarge",
+      "m6g.12xlarge",
+      "m6g.16xlarge",
+      "m6gd.metal",
+      "m6gd.medium",
+      "m6gd.large",
+      "m6gd.xlarge",
+      "m6gd.2xlarge",
+      "m6gd.4xlarge",
+      "m6gd.8xlarge",
+      "m6gd.12xlarge",
+      "m6gd.16xlarge",
+      "m6i.large",
+      "m6i.xlarge",
+      "m6i.2xlarge",
+      "m6i.4xlarge",
+      "m6i.8xlarge",
+      "m6i.12xlarge",
+      "m6i.16xlarge",
+      "m6i.24xlarge",
+      "m6i.32xlarge",
+      "m6i.metal",
+      "mac1.metal",
+      "p2.xlarge",
+      "p2.8xlarge",
+      "p2.16xlarge",
+      "p3.2xlarge",
+      "p3.8xlarge",
+      "p3.16xlarge",
+      "p3dn.24xlarge",
+      "p4d.24xlarge",
+      "r3.large",
+      "r3.xlarge",
+      "r3.2xlarge",
+      "r3.4xlarge",
+      "r3.8xlarge",
+      "r4.large",
+      "r4.xlarge",
+      "r4.2xlarge",
+      "r4.4xlarge",
+      "r4.8xlarge",
+      "r4.16xlarge",
+      "r5.large",
+      "r5.xlarge",
+      "r5.2xlarge",
+      "r5.4xlarge",
+      "r5.8xlarge",
+      "r5.12xlarge",
+      "r5.16xlarge",
+      "r5.24xlarge",
+      "r5.metal",
+      "r5a.large",
+      "r5a.xlarge",
+      "r5a.2xlarge",
+      "r5a.4xlarge",
+      "r5a.8xlarge",
+      "r5a.12xlarge",
+      "r5a.16xlarge",
+      "r5a.24xlarge",
+      "r5ad.large",
+      "r5ad.xlarge",
+      "r5ad.2xlarge",
+      "r5ad.4xlarge",
+      "r5ad.8xlarge",
+      "r5ad.12xlarge",
+      "r5ad.16xlarge",
+      "r5ad.24xlarge",
+      "r5b.large",
+      "r5b.xlarge",
+      "r5b.2xlarge",
+      "r5b.4xlarge",
+      "r5b.8xlarge",
+      "r5b.12xlarge",
+      "r5b.16xlarge",
+      "r5b.24xlarge",
+      "r5b.metal",
+      "r5d.large",
+      "r5d.xlarge",
+      "r5d.2xlarge",
+      "r5d.4xlarge",
+      "r5d.8xlarge",
+      "r5d.12xlarge",
+      "r5d.16xlarge",
+      "r5d.24xlarge",
+      "r5d.metal",
+      "r5dn.large",
+      "r5dn.xlarge",
+      "r5dn.2xlarge",
+      "r5dn.4xlarge",
+      "r5dn.8xlarge",
+      "r5dn.12xlarge",
+      "r5dn.16xlarge",
+      "r5dn.24xlarge",
+      "r5dn.metal",
+      "r5n.large",
+      "r5n.xlarge",
+      "r5n.2xlarge",
+      "r5n.4xlarge",
+      "r5n.8xlarge",
+      "r5n.12xlarge",
+      "r5n.16xlarge",
+      "r5n.24xlarge",
+      "r5n.metal",
+      "r6g.medium",
+      "r6g.large",
+      "r6g.xlarge",
+      "r6g.2xlarge",
+      "r6g.4xlarge",
+      "r6g.8xlarge",
+      "r6g.12xlarge",
+      "r6g.16xlarge",
+      "r6g.metal",
+      "r6gd.medium",
+      "r6gd.large",
+      "r6gd.xlarge",
+      "r6gd.2xlarge",
+      "r6gd.4xlarge",
+      "r6gd.8xlarge",
+      "r6gd.12xlarge",
+      "r6gd.16xlarge",
+      "r6gd.metal",
+      "r6i.large",
+      "r6i.xlarge",
+      "r6i.2xlarge",
+      "r6i.4xlarge",
+      "r6i.8xlarge",
+      "r6i.12xlarge",
+      "r6i.16xlarge",
+      "r6i.24xlarge",
+      "r6i.32xlarge",
+      "r6i.metal",
+      "t1.micro",
+      "t2.nano",
+      "t2.micro",
+      "t2.small",
+      "t2.medium",
+      "t2.large",
+      "t2.xlarge",
+      "t2.2xlarge",
+      "t3.nano",
+      "t3.micro",
+      "t3.small",
+      "t3.medium",
+      "t3.large",
+      "t3.xlarge",
+      "t3.2xlarge",
+      "t3a.nano",
+      "t3a.micro",
+      "t3a.small",
+      "t3a.medium",
+      "t3a.large",
+      "t3a.xlarge",
+      "t3a.2xlarge",
+      "t4g.nano",
+      "t4g.micro",
+      "t4g.small",
+      "t4g.medium",
+      "t4g.large",
+      "t4g.xlarge",
+      "t4g.2xlarge",
+      "u-6tb1.56xlarge",
+      "u-6tb1.112xlarge",
+      "u-9tb1.112xlarge",
+      "u-12tb1.112xlarge",
+      "u-6tb1.metal",
+      "u-9tb1.metal",
+      "u-12tb1.metal",
+      "u-18tb1.metal",
+      "u-24tb1.metal",
+      "vt1.3xlarge",
+      "vt1.6xlarge",
+      "vt1.24xlarge",
+      "x1.16xlarge",
+      "x1.32xlarge",
+      "x1e.xlarge",
+      "x1e.2xlarge",
+      "x1e.4xlarge",
+      "x1e.8xlarge",
+      "x1e.16xlarge",
+      "x1e.32xlarge",
+      "x2iezn.2xlarge",
+      "x2iezn.4xlarge",
+      "x2iezn.6xlarge",
+      "x2iezn.8xlarge",
+      "x2iezn.12xlarge",
+      "x2iezn.metal",
+      "x2gd.medium",
+      "x2gd.large",
+      "x2gd.xlarge",
+      "x2gd.2xlarge",
+      "x2gd.4xlarge",
+      "x2gd.8xlarge",
+      "x2gd.12xlarge",
+      "x2gd.16xlarge",
+      "x2gd.metal",
+      "z1d.large",
+      "z1d.xlarge",
+      "z1d.2xlarge",
+      "z1d.3xlarge",
+      "z1d.6xlarge",
+      "z1d.12xlarge",
+      "z1d.metal",
+      "x2idn.16xlarge",
+      "x2idn.24xlarge",
+      "x2idn.32xlarge",
+      "x2iedn.xlarge",
+      "x2iedn.2xlarge",
+      "x2iedn.4xlarge",
+      "x2iedn.8xlarge",
+      "x2iedn.16xlarge",
+      "x2iedn.24xlarge",
+      "x2iedn.32xlarge",
+      "c6a.large",
+      "c6a.xlarge",
+      "c6a.2xlarge",
+      "c6a.4xlarge",
+      "c6a.8xlarge",
+      "c6a.12xlarge",
+      "c6a.16xlarge",
+      "c6a.24xlarge",
+      "c6a.32xlarge",
+      "c6a.48xlarge",
+      "c6a.metal",
+      "m6a.metal",
+      "i4i.large",
+      "i4i.xlarge",
+      "i4i.2xlarge",
+      "i4i.4xlarge",
+      "i4i.8xlarge",
+      "i4i.16xlarge",
+      "i4i.32xlarge",
+      "i4i.metal",
+      "x2idn.metal",
+      "x2iedn.metal",
+      "c7g.medium",
+      "c7g.large",
+      "c7g.xlarge",
+      "c7g.2xlarge",
+      "c7g.4xlarge",
+      "c7g.8xlarge",
+      "c7g.12xlarge",
+      "c7g.16xlarge",
+      "mac2.metal",
+      "c6id.large",
+      "c6id.xlarge",
+      "c6id.2xlarge",
+      "c6id.4xlarge",
+      "c6id.8xlarge",
+      "c6id.12xlarge",
+      "c6id.16xlarge",
+      "c6id.24xlarge",
+      "c6id.32xlarge",
+      "c6id.metal",
+      "m6id.large",
+      "m6id.xlarge",
+      "m6id.2xlarge",
+      "m6id.4xlarge",
+      "m6id.8xlarge",
+      "m6id.12xlarge",
+      "m6id.16xlarge",
+      "m6id.24xlarge",
+      "m6id.32xlarge",
+      "m6id.metal",
+      "r6id.large",
+      "r6id.xlarge",
+      "r6id.2xlarge",
+      "r6id.4xlarge",
+      "r6id.8xlarge",
+      "r6id.12xlarge",
+      "r6id.16xlarge",
+      "r6id.24xlarge",
+      "r6id.32xlarge",
+      "r6id.metal",
+      "r6a.large",
+      "r6a.xlarge",
+      "r6a.2xlarge",
+      "r6a.4xlarge",
+      "r6a.8xlarge",
+      "r6a.12xlarge",
+      "r6a.16xlarge",
+      "r6a.24xlarge",
+      "r6a.32xlarge",
+      "r6a.48xlarge",
+      "r6a.metal",
+      "p4de.24xlarge",
+      "u-3tb1.56xlarge",
+      "u-18tb1.112xlarge",
+      "u-24tb1.112xlarge",
+      "trn1.2xlarge",
+      "trn1.32xlarge",
+      "hpc6id.32xlarge",
+      "c6in.large",
+      "c6in.xlarge",
+      "c6in.2xlarge",
+      "c6in.4xlarge",
+      "c6in.8xlarge",
+      "c6in.12xlarge",
+      "c6in.16xlarge",
+      "c6in.24xlarge",
+      "c6in.32xlarge",
+      "m6in.large",
+      "m6in.xlarge",
+      "m6in.2xlarge",
+      "m6in.4xlarge",
+      "m6in.8xlarge",
+      "m6in.12xlarge",
+      "m6in.16xlarge",
+      "m6in.24xlarge",
+      "m6in.32xlarge",
+      "m6idn.large",
+      "m6idn.xlarge",
+      "m6idn.2xlarge",
+      "m6idn.4xlarge",
+      "m6idn.8xlarge",
+      "m6idn.12xlarge",
+      "m6idn.16xlarge",
+      "m6idn.24xlarge",
+      "m6idn.32xlarge",
+      "r6in.large",
+      "r6in.xlarge",
+      "r6in.2xlarge",
+      "r6in.4xlarge",
+      "r6in.8xlarge",
+      "r6in.12xlarge",
+      "r6in.16xlarge",
+      "r6in.24xlarge",
+      "r6in.32xlarge",
+      "r6idn.large",
+      "r6idn.xlarge",
+      "r6idn.2xlarge",
+      "r6idn.4xlarge",
+      "r6idn.8xlarge",
+      "r6idn.12xlarge",
+      "r6idn.16xlarge",
+      "r6idn.24xlarge",
+      "r6idn.32xlarge",
+      "c7g.metal",
+      "m7g.medium",
+      "m7g.large",
+      "m7g.xlarge",
+      "m7g.2xlarge",
+      "m7g.4xlarge",
+      "m7g.8xlarge",
+      "m7g.12xlarge",
+      "m7g.16xlarge",
+      "m7g.metal",
+      "r7g.medium",
+      "r7g.large",
+      "r7g.xlarge",
+      "r7g.2xlarge",
+      "r7g.4xlarge",
+      "r7g.8xlarge",
+      "r7g.12xlarge",
+      "r7g.16xlarge",
+      "r7g.metal",
+      "c6in.metal",
+      "m6in.metal",
+      "m6idn.metal",
+      "r6in.metal",
+      "r6idn.metal",
+      "inf2.xlarge",
+      "inf2.8xlarge",
+      "inf2.24xlarge",
+      "inf2.48xlarge",
+      "trn1n.32xlarge",
+      "i4g.large",
+      "i4g.xlarge",
+      "i4g.2xlarge",
+      "i4g.4xlarge",
+      "i4g.8xlarge",
+      "i4g.16xlarge",
+      "hpc7g.4xlarge",
+      "hpc7g.8xlarge",
+      "hpc7g.16xlarge",
+      "c7gn.medium",
+      "c7gn.large",
+      "c7gn.xlarge",
+      "c7gn.2xlarge",
+      "c7gn.4xlarge",
+      "c7gn.8xlarge",
+      "c7gn.12xlarge",
+      "c7gn.16xlarge",
+      "p5.48xlarge",
+      "m7i.large",
+      "m7i.xlarge",
+      "m7i.2xlarge",
+      "m7i.4xlarge",
+      "m7i.8xlarge",
+      "m7i.12xlarge",
+      "m7i.16xlarge",
+      "m7i.24xlarge",
+      "m7i.48xlarge",
+      "m7i-flex.large",
+      "m7i-flex.xlarge",
+      "m7i-flex.2xlarge",
+      "m7i-flex.4xlarge",
+      "m7i-flex.8xlarge",
+      "m7a.medium",
+      "m7a.large",
+      "m7a.xlarge",
+      "m7a.2xlarge",
+      "m7a.4xlarge",
+      "m7a.8xlarge",
+      "m7a.12xlarge",
+      "m7a.16xlarge",
+      "m7a.24xlarge",
+      "m7a.32xlarge",
+      "m7a.48xlarge",
+      "m7a.metal-48xl",
+      "hpc7a.12xlarge",
+      "hpc7a.24xlarge",
+      "hpc7a.48xlarge",
+      "hpc7a.96xlarge",
+      "c7gd.medium",
+      "c7gd.large",
+      "c7gd.xlarge",
+      "c7gd.2xlarge",
+      "c7gd.4xlarge",
+      "c7gd.8xlarge",
+      "c7gd.12xlarge",
+      "c7gd.16xlarge",
+      "m7gd.medium",
+      "m7gd.large",
+      "m7gd.xlarge",
+      "m7gd.2xlarge",
+      "m7gd.4xlarge",
+      "m7gd.8xlarge",
+      "m7gd.12xlarge",
+      "m7gd.16xlarge",
+      "r7gd.medium",
+      "r7gd.large",
+      "r7gd.xlarge",
+      "r7gd.2xlarge",
+      "r7gd.4xlarge",
+      "r7gd.8xlarge",
+      "r7gd.12xlarge",
+      "r7gd.16xlarge",
+      "r7a.medium",
+      "r7a.large",
+      "r7a.xlarge",
+      "r7a.2xlarge",
+      "r7a.4xlarge",
+      "r7a.8xlarge",
+      "r7a.12xlarge",
+      "r7a.16xlarge",
+      "r7a.24xlarge",
+      "r7a.32xlarge",
+      "r7a.48xlarge",
+      "c7i.large",
+      "c7i.xlarge",
+      "c7i.2xlarge",
+      "c7i.4xlarge",
+      "c7i.8xlarge",
+      "c7i.12xlarge",
+      "c7i.16xlarge",
+      "c7i.24xlarge",
+      "c7i.48xlarge",
+      "mac2-m2pro.metal",
+      "r7iz.large",
+      "r7iz.xlarge",
+      "r7iz.2xlarge",
+      "r7iz.4xlarge",
+      "r7iz.8xlarge",
+      "r7iz.12xlarge",
+      "r7iz.16xlarge",
+      "r7iz.32xlarge",
+      "c7a.medium",
+      "c7a.large",
+      "c7a.xlarge",
+      "c7a.2xlarge",
+      "c7a.4xlarge",
+      "c7a.8xlarge",
+      "c7a.12xlarge",
+      "c7a.16xlarge",
+      "c7a.24xlarge",
+      "c7a.32xlarge",
+      "c7a.48xlarge",
+      "c7a.metal-48xl",
+      "r7a.metal-48xl",
+      "r7i.large",
+      "r7i.xlarge",
+      "r7i.2xlarge",
+      "r7i.4xlarge",
+      "r7i.8xlarge",
+      "r7i.12xlarge",
+      "r7i.16xlarge",
+      "r7i.24xlarge",
+      "r7i.48xlarge",
+      "dl2q.24xlarge",
+      "mac2-m2.metal",
+      "i4i.12xlarge",
+      "i4i.24xlarge",
+      "c7i.metal-24xl",
+      "c7i.metal-48xl",
+      "m7i.metal-24xl",
+      "m7i.metal-48xl",
+      "r7i.metal-24xl",
+      "r7i.metal-48xl",
+      "r7iz.metal-16xl",
+      "r7iz.metal-32xl",
+      "c7gd.metal",
+      "m7gd.metal",
+      "r7gd.metal",
+      "g6.xlarge",
+      "g6.2xlarge",
+      "g6.4xlarge",
+      "g6.8xlarge",
+      "g6.12xlarge",
+      "g6.16xlarge",
+      "g6.24xlarge",
+      "g6.48xlarge",
+      "gr6.4xlarge",
+      "gr6.8xlarge",
+      "c7i-flex.large",
+      "c7i-flex.xlarge",
+      "c7i-flex.2xlarge",
+      "c7i-flex.4xlarge",
+      "c7i-flex.8xlarge",
+      "u7i-12tb.224xlarge",
+      "u7in-16tb.224xlarge",
+      "u7in-24tb.224xlarge",
+      "u7in-32tb.224xlarge",
+      "u7ib-12tb.224xlarge",
+      "c7gn.metal",
+      "r8g.medium",
+      "r8g.large",
+      "r8g.xlarge",
+      "r8g.2xlarge",
+      "r8g.4xlarge",
+      "r8g.8xlarge",
+      "r8g.12xlarge",
+      "r8g.16xlarge",
+      "r8g.24xlarge",
+      "r8g.48xlarge",
+      "r8g.metal-24xl",
+      "r8g.metal-48xl",
+      "mac2-m1ultra.metal",
+      "g6e.xlarge",
+      "g6e.2xlarge",
+      "g6e.4xlarge",
+      "g6e.8xlarge",
+      "g6e.12xlarge",
+      "g6e.16xlarge",
+      "g6e.24xlarge",
+      "g6e.48xlarge",
+      "c8g.medium",
+      "c8g.large",
+      "c8g.xlarge",
+      "c8g.2xlarge",
+      "c8g.4xlarge",
+      "c8g.8xlarge",
+      "c8g.12xlarge",
+      "c8g.16xlarge",
+      "c8g.24xlarge",
+      "c8g.48xlarge",
+      "c8g.metal-24xl",
+      "c8g.metal-48xl",
+      "m8g.medium",
+      "m8g.large",
+      "m8g.xlarge",
+      "m8g.2xlarge",
+      "m8g.4xlarge",
+      "m8g.8xlarge",
+      "m8g.12xlarge",
+      "m8g.16xlarge",
+      "m8g.24xlarge",
+      "m8g.48xlarge",
+      "m8g.metal-24xl",
+      "m8g.metal-48xl",
+      "x8g.medium",
+      "x8g.large",
+      "x8g.xlarge",
+      "x8g.2xlarge",
+      "x8g.4xlarge",
+      "x8g.8xlarge",
+      "x8g.12xlarge",
+      "x8g.16xlarge",
+      "x8g.24xlarge",
+      "x8g.48xlarge",
+      "x8g.metal-24xl",
+      "x8g.metal-48xl",
+      "i7ie.large",
+      "i7ie.xlarge",
+      "i7ie.2xlarge",
+      "i7ie.3xlarge",
+      "i7ie.6xlarge",
+      "i7ie.12xlarge",
+      "i7ie.18xlarge",
+      "i7ie.24xlarge",
+      "i7ie.48xlarge",
+      "i8g.large",
+      "i8g.xlarge",
+      "i8g.2xlarge",
+      "i8g.4xlarge",
+      "i8g.8xlarge",
+      "i8g.12xlarge",
+      "i8g.16xlarge",
+      "i8g.24xlarge",
+      "i8g.metal-24xl",
+      "u7i-6tb.112xlarge",
+      "u7i-8tb.112xlarge",
+      "u7inh-32tb.480xlarge",
+      "p5e.48xlarge",
+      "p5en.48xlarge",
+      "f2.12xlarge",
+      "f2.48xlarge",
+      "trn2.48xlarge",
+      "c7i-flex.12xlarge",
+      "c7i-flex.16xlarge",
+      "m7i-flex.12xlarge",
+      "m7i-flex.16xlarge",
+      "i7ie.metal-24xl",
+      "i7ie.metal-48xl",
+      "i8g.48xlarge",
+      "c8gd.medium",
+      "c8gd.large",
+      "c8gd.xlarge",
+      "c8gd.2xlarge",
+      "c8gd.4xlarge",
+      "c8gd.8xlarge",
+      "c8gd.12xlarge",
+      "c8gd.16xlarge",
+      "c8gd.24xlarge",
+      "c8gd.48xlarge",
+      "c8gd.metal-24xl",
+      "c8gd.metal-48xl",
+      "i7i.large",
+      "i7i.xlarge",
+      "i7i.2xlarge",
+      "i7i.4xlarge",
+      "i7i.8xlarge",
+      "i7i.12xlarge",
+      "i7i.16xlarge",
+      "i7i.24xlarge",
+      "i7i.48xlarge",
+      "i7i.metal-24xl",
+      "i7i.metal-48xl",
+      "p6-b200.48xlarge",
+      "m8gd.medium",
+      "m8gd.large",
+      "m8gd.xlarge",
+      "m8gd.2xlarge",
+      "m8gd.4xlarge",
+      "m8gd.8xlarge",
+      "m8gd.12xlarge",
+      "m8gd.16xlarge",
+      "m8gd.24xlarge",
+      "m8gd.48xlarge",
+      "m8gd.metal-24xl",
+      "m8gd.metal-48xl",
+      "r8gd.medium",
+      "r8gd.large",
+      "r8gd.xlarge",
+      "r8gd.2xlarge",
+      "r8gd.4xlarge",
+      "r8gd.8xlarge",
+      "r8gd.12xlarge",
+      "r8gd.16xlarge",
+      "r8gd.24xlarge",
+      "r8gd.48xlarge",
+      "r8gd.metal-24xl",
+      "r8gd.metal-48xl",
+      "c8gn.medium",
+      "c8gn.large",
+      "c8gn.xlarge",
+      "c8gn.2xlarge",
+      "c8gn.4xlarge",
+      "c8gn.8xlarge",
+      "c8gn.12xlarge",
+      "c8gn.16xlarge",
+      "c8gn.24xlarge",
+      "c8gn.48xlarge",
+      "c8gn.metal-24xl",
+      "c8gn.metal-48xl",
+      "f2.6xlarge",
+      "p6e-gb200.36xlarge",
+      "g6f.large",
+      "g6f.xlarge",
+      "g6f.2xlarge",
+      "g6f.4xlarge",
+      "gr6f.4xlarge",
+      "p5.4xlarge",
+      "r8i.large",
+      "r8i.xlarge",
+      "r8i.2xlarge",
+      "r8i.4xlarge",
+      "r8i.8xlarge",
+      "r8i.12xlarge",
+      "r8i.16xlarge",
+      "r8i.24xlarge",
+      "r8i.32xlarge",
+      "r8i.48xlarge",
+      "r8i.96xlarge",
+      "r8i.metal-48xl",
+      "r8i.metal-96xl",
+      "r8i-flex.large",
+      "r8i-flex.xlarge",
+      "r8i-flex.2xlarge",
+      "r8i-flex.4xlarge",
+      "r8i-flex.8xlarge",
+      "r8i-flex.12xlarge",
+      "r8i-flex.16xlarge",
+      "m8i.large",
+      "m8i.xlarge",
+      "m8i.2xlarge",
+      "m8i.4xlarge",
+      "m8i.8xlarge",
+      "m8i.12xlarge",
+      "m8i.16xlarge",
+      "m8i.24xlarge",
+      "m8i.32xlarge",
+      "m8i.48xlarge",
+      "m8i.96xlarge",
+      "m8i.metal-48xl",
+      "m8i.metal-96xl",
+      "m8i-flex.large",
+      "m8i-flex.xlarge",
+      "m8i-flex.2xlarge",
+      "m8i-flex.4xlarge",
+      "m8i-flex.8xlarge",
+      "m8i-flex.12xlarge",
+      "m8i-flex.16xlarge",
+      "i8ge.large",
+      "i8ge.xlarge",
+      "i8ge.2xlarge",
+      "i8ge.3xlarge",
+      "i8ge.6xlarge",
+      "i8ge.12xlarge",
+      "i8ge.18xlarge",
+      "i8ge.24xlarge",
+      "i8ge.48xlarge",
+      "i8ge.metal-24xl",
+      "i8ge.metal-48xl",
+      "mac-m4.metal",
+      "mac-m4pro.metal",
+      "r8gn.medium",
+      "r8gn.large",
+      "r8gn.xlarge",
+      "r8gn.2xlarge",
+      "r8gn.4xlarge",
+      "r8gn.8xlarge",
+      "r8gn.12xlarge",
+      "r8gn.16xlarge",
+      "r8gn.24xlarge",
+      "r8gn.48xlarge",
+      "r8gn.metal-24xl",
+      "r8gn.metal-48xl",
+      "c8i.large",
+      "c8i.xlarge",
+      "c8i.2xlarge",
+      "c8i.4xlarge",
+      "c8i.8xlarge",
+      "c8i.12xlarge",
+      "c8i.16xlarge",
+      "c8i.24xlarge",
+      "c8i.32xlarge",
+      "c8i.48xlarge",
+      "c8i.96xlarge",
+      "c8i.metal-48xl",
+      "c8i.metal-96xl",
+      "c8i-flex.large",
+      "c8i-flex.xlarge",
+      "c8i-flex.2xlarge",
+      "c8i-flex.4xlarge",
+      "c8i-flex.8xlarge",
+      "c8i-flex.12xlarge",
+      "c8i-flex.16xlarge",
+      "r8gb.medium",
+      "r8gb.large",
+      "r8gb.xlarge",
+      "r8gb.2xlarge",
+      "r8gb.4xlarge",
+      "r8gb.8xlarge",
+      "r8gb.12xlarge",
+      "r8gb.16xlarge",
+      "r8gb.24xlarge",
+      "r8gb.metal-24xl",
+      "m8a.medium",
+      "m8a.large",
+      "m8a.xlarge",
+      "m8a.2xlarge",
+      "m8a.4xlarge",
+      "m8a.8xlarge",
+      "m8a.12xlarge",
+      "m8a.16xlarge",
+      "m8a.24xlarge",
+      "m8a.48xlarge",
+      "m8a.metal-24xl",
+      "m8a.metal-48xl",
+      "trn2.3xlarge",
+      "r8a.medium",
+      "r8a.large",
+      "r8a.xlarge",
+      "r8a.2xlarge",
+      "r8a.4xlarge",
+      "r8a.8xlarge",
+      "r8a.12xlarge",
+      "r8a.16xlarge",
+      "r8a.24xlarge",
+      "r8a.48xlarge",
+      "r8a.metal-24xl",
+      "r8a.metal-48xl",
+      "p6-b300.48xlarge",
+      "c8a.medium",
+      "c8a.large",
+      "c8a.xlarge",
+      "c8a.2xlarge",
+      "c8a.4xlarge",
+      "c8a.8xlarge",
+      "c8a.12xlarge",
+      "c8a.16xlarge",
+      "c8a.24xlarge",
+      "c8a.48xlarge",
+      "c8a.metal-24xl",
+      "c8a.metal-48xl",
+      "c8gb.12xlarge",
+      "c8gb.16xlarge",
+      "c8gb.24xlarge",
+      "c8gb.2xlarge",
+      "c8gb.4xlarge",
+      "c8gb.8xlarge",
+      "c8gb.large",
+      "c8gb.medium",
+      "c8gb.metal-24xl",
+      "c8gb.xlarge",
+      "c8gb.48xlarge",
+      "c8gb.metal-48xl",
+      "m8gb.12xlarge",
+      "m8gb.16xlarge",
+      "m8gb.24xlarge",
+      "m8gb.2xlarge",
+      "m8gb.4xlarge",
+      "m8gb.8xlarge",
+      "m8gb.large",
+      "m8gb.medium",
+      "m8gb.xlarge",
+      "m8gb.48xlarge",
+      "m8gb.metal-24xl",
+      "m8gb.metal-48xl",
+      "m8gn.12xlarge",
+      "m8gn.16xlarge",
+      "m8gn.24xlarge",
+      "m8gn.2xlarge",
+      "m8gn.48xlarge",
+      "m8gn.4xlarge",
+      "m8gn.8xlarge",
+      "m8gn.large",
+      "m8gn.medium",
+      "m8gn.xlarge",
+      "m8gn.metal-24xl",
+      "m8gn.metal-48xl",
+      "x8aedz.12xlarge",
+      "x8aedz.24xlarge",
+      "x8aedz.3xlarge",
+      "x8aedz.6xlarge",
+      "x8aedz.large",
+      "x8aedz.metal-12xl",
+      "x8aedz.metal-24xl",
+      "x8aedz.xlarge",
+      "m8azn.medium",
+      "m8azn.large",
+      "m8azn.xlarge",
+      "m8azn.3xlarge",
+      "m8azn.6xlarge",
+      "m8azn.12xlarge",
+      "m8azn.24xlarge",
+      "m8azn.metal-12xl",
+      "m8azn.metal-24xl",
+      "x8i.large",
+      "x8i.xlarge",
+      "x8i.2xlarge",
+      "x8i.4xlarge",
+      "x8i.8xlarge",
+      "x8i.12xlarge",
+      "x8i.16xlarge",
+      "x8i.24xlarge",
+      "x8i.32xlarge",
+      "x8i.48xlarge",
+      "x8i.64xlarge",
+      "x8i.96xlarge",
+      "x8i.metal-48xl",
+      "x8i.metal-96xl",
+      "mac-m4max.metal",
+      "g7e.2xlarge",
+      "g7e.4xlarge",
+      "g7e.8xlarge",
+      "g7e.12xlarge",
+      "g7e.24xlarge",
+      "g7e.48xlarge",
+      "r8id.large",
+      "r8id.xlarge",
+      "r8id.2xlarge",
+      "r8id.4xlarge",
+      "r8id.8xlarge",
+      "r8id.12xlarge",
+      "r8id.16xlarge",
+      "r8id.24xlarge",
+      "r8id.32xlarge",
+      "r8id.48xlarge",
+      "r8id.96xlarge",
+      "r8id.metal-48xl",
+      "r8id.metal-96xl",
+      "c8id.large",
+      "c8id.xlarge",
+      "c8id.2xlarge",
+      "c8id.4xlarge",
+      "c8id.8xlarge",
+      "c8id.12xlarge",
+      "c8id.16xlarge",
+      "c8id.24xlarge",
+      "c8id.32xlarge",
+      "c8id.48xlarge",
+      "c8id.96xlarge",
+      "c8id.metal-48xl",
+      "c8id.metal-96xl",
+      "m8id.large",
+      "m8id.xlarge",
+      "m8id.2xlarge",
+      "m8id.4xlarge",
+      "m8id.8xlarge",
+      "m8id.12xlarge",
+      "m8id.16xlarge",
+      "m8id.24xlarge",
+      "m8id.32xlarge",
+      "m8id.48xlarge",
+      "m8id.96xlarge",
+      "m8id.metal-48xl",
+      "m8id.metal-96xl",
+      "hpc8a.96xlarge",
+      "c8in.large",
+      "c8in.xlarge",
+      "c8in.2xlarge",
+      "c8in.4xlarge",
+      "c8in.8xlarge",
+      "c8in.12xlarge",
+      "c8in.16xlarge",
+      "c8in.24xlarge",
+      "c8in.32xlarge",
+      "c8in.48xlarge",
+      "c8in.96xlarge",
+      "c8in.metal-48xl",
+      "c8in.metal-96xl",
+      "c8ib.large",
+      "c8ib.xlarge",
+      "c8ib.2xlarge",
+      "c8ib.4xlarge",
+      "c8ib.8xlarge",
+      "c8ib.12xlarge",
+      "c8ib.16xlarge",
+      "c8ib.24xlarge",
+      "c8ib.32xlarge",
+      "c8ib.48xlarge",
+      "c8ib.96xlarge",
+      "c8ib.metal-48xl",
+      "c8ib.metal-96xl",
+      "r8in.large",
+      "r8in.xlarge",
+      "r8in.2xlarge",
+      "r8in.4xlarge",
+      "r8in.8xlarge",
+      "r8in.12xlarge",
+      "r8in.16xlarge",
+      "r8in.24xlarge",
+      "r8in.32xlarge",
+      "r8in.48xlarge",
+      "r8in.96xlarge",
+      "r8ib.large",
+      "r8ib.xlarge",
+      "r8ib.2xlarge",
+      "r8ib.4xlarge",
+      "r8ib.8xlarge",
+      "r8ib.12xlarge",
+      "r8ib.16xlarge",
+      "r8ib.24xlarge",
+      "r8ib.32xlarge",
+      "r8ib.48xlarge",
+      "r8ib.96xlarge",
+      "m8in.large",
+      "m8in.xlarge",
+      "m8in.2xlarge",
+      "m8in.4xlarge",
+      "m8in.8xlarge",
+      "m8in.12xlarge",
+      "m8in.16xlarge",
+      "m8in.24xlarge",
+      "m8in.32xlarge",
+      "m8in.48xlarge",
+      "m8in.96xlarge",
+      "m8ib.large",
+      "m8ib.xlarge",
+      "m8ib.2xlarge",
+      "m8ib.4xlarge",
+      "m8ib.8xlarge",
+      "m8ib.12xlarge",
+      "m8ib.16xlarge",
+      "m8ib.24xlarge",
+      "m8ib.32xlarge",
+      "m8ib.48xlarge",
+      "m8ib.96xlarge",
+      "m8ine.large",
+      "m8ine.xlarge",
+      "m8ine.2xlarge",
+      "m8ine.4xlarge",
+      "m8ine.8xlarge",
+      "m8ine.12xlarge",
+      "c8ine.large",
+      "c8ine.xlarge",
+      "c8ine.2xlarge",
+      "c8ine.4xlarge",
+      "c8ine.8xlarge",
+      "c8ine.12xlarge",
+      "m8idn.large",
+      "m8idn.xlarge",
+      "m8idn.2xlarge",
+      "m8idn.4xlarge",
+      "m8idn.8xlarge",
+      "m8idn.12xlarge",
+      "m8idn.16xlarge",
+      "m8idn.24xlarge",
+      "m8idn.32xlarge",
+      "m8idn.48xlarge",
+      "m8idn.96xlarge",
+      "r8idn.large",
+      "r8idn.xlarge",
+      "r8idn.2xlarge",
+      "r8idn.4xlarge",
+      "r8idn.8xlarge",
+      "r8idn.12xlarge",
+      "r8idn.16xlarge",
+      "r8idn.24xlarge",
+      "r8idn.32xlarge",
+      "r8idn.48xlarge",
+      "r8idn.96xlarge",
+      "m8idb.large",
+      "m8idb.xlarge",
+      "m8idb.2xlarge",
+      "m8idb.4xlarge",
+      "m8idb.8xlarge",
+      "m8idb.12xlarge",
+      "m8idb.16xlarge",
+      "m8idb.24xlarge",
+      "m8idb.32xlarge",
+      "m8idb.48xlarge",
+      "m8idb.96xlarge",
+      "r8idb.large",
+      "r8idb.xlarge",
+      "r8idb.2xlarge",
+      "r8idb.4xlarge",
+      "r8idb.8xlarge",
+      "r8idb.12xlarge",
+      "r8idb.16xlarge",
+      "r8idb.24xlarge",
+      "r8idb.32xlarge",
+      "r8idb.48xlarge",
+      "r8idb.96xlarge",
+      "mac-m3ultra.metal",
+      "m9g.large",
+      "m9g.xlarge",
+      "m9g.2xlarge",
+      "m9g.4xlarge",
+      "m9g.8xlarge",
+      "m9g.12xlarge",
+      "m9g.16xlarge",
+      "m9g.24xlarge",
+      "m9g.48xlarge",
+      "m9g.metal-24xl",
+      "m9g.metal-48xl",
+      "m9gd.large",
+      "m9gd.xlarge",
+      "m9gd.2xlarge",
+      "m9gd.4xlarge",
+      "m9gd.8xlarge",
+      "m9gd.12xlarge",
+      "m9gd.16xlarge",
+      "m9gd.24xlarge",
+      "m9gd.48xlarge",
+      "m9gd.metal-24xl",
+      "m9gd.metal-48xl",
+      "r8in.metal-48xl",
+      "r8in.metal-96xl",
+      "r8ib.metal-48xl",
+      "r8ib.metal-96xl",
+      "r8idn.metal-48xl",
+      "r8idn.metal-96xl",
+      "r8idb.metal-48xl",
+      "r8idb.metal-96xl",
+      "m8in.metal-48xl",
+      "m8in.metal-96xl",
+      "m8ib.metal-48xl",
+      "m8ib.metal-96xl",
+      "m8idn.metal-48xl",
+      "m8idn.metal-96xl",
+      "m8idb.metal-48xl",
+      "m8idb.metal-96xl",
+      "g7.2xlarge",
+      "g7.4xlarge",
+      "g7.8xlarge",
+      "g7.12xlarge",
+      "g7.24xlarge",
+      "g7.48xlarge",
+      "c9g.medium",
+      "c9g.large",
+      "c9g.xlarge",
+      "c9g.2xlarge",
+      "c9g.4xlarge",
+      "c9g.8xlarge",
+      "c9g.12xlarge",
+      "c9g.16xlarge",
+      "c9g.24xlarge",
+      "c9g.48xlarge",
+      "c9g.metal-48xl",
+      "c9gd.medium",
+      "c9gd.large",
+      "c9gd.xlarge",
+      "c9gd.2xlarge",
+      "c9gd.4xlarge",
+      "c9gd.8xlarge",
+      "c9gd.12xlarge",
+      "c9gd.16xlarge",
+      "c9gd.24xlarge",
+      "c9gd.48xlarge",
+      "c9gd.metal-48xl",
+      "r9g.medium",
+      "r9g.large",
+      "r9g.xlarge",
+      "r9g.2xlarge",
+      "r9g.4xlarge",
+      "r9g.8xlarge",
+      "r9g.12xlarge",
+      "r9g.16xlarge",
+      "r9g.24xlarge",
+      "r9g.48xlarge",
+      "r9g.metal-48xl",
+      "r9gd.medium",
+      "r9gd.large",
+      "r9gd.xlarge",
+      "r9gd.2xlarge",
+      "r9gd.4xlarge",
+      "r9gd.8xlarge",
+      "r9gd.12xlarge",
+      "r9gd.16xlarge",
+      "r9gd.24xlarge",
+      "r9gd.48xlarge",
+      "r9gd.metal-48xl",
+      "m9g.medium",
+      "t8i.nano",
+      "t8i.micro",
+      "t8i.small",
+      "t8i.medium",
+      "i8g.metal-48xl",
+      "r8gb.48xlarge",
+      "r8gb.metal-48xl",
+      "m9gd.medium",
+      "trn2u.48xlarge"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_ec2_transit_gateway": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "transit_gateway_cidr_blocks"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "amazon_side_asn"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "arn",
+      "association_default_route_table_id",
+      "auto_accept_shared_attachments",
+      "default_route_table_association",
+      "default_route_table_propagation",
+      "description",
+      "dns_support",
+      "encryption_support",
+      "id",
+      "multicast_support",
+      "owner_id",
+      "propagation_default_route_table_id",
+      "region",
+      "security_group_referencing_support",
+      "vpn_ecmp_support"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_ec2_transit_gateway_attachment": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "arn",
+      "association_state",
+      "association_transit_gateway_route_table_id",
+      "id",
+      "region",
+      "resource_id",
+      "resource_owner_id",
+      "resource_type",
+      "state",
+      "transit_gateway_attachment_id",
+      "transit_gateway_id",
+      "transit_gateway_owner_id"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   }
+  },
+  "aws_ec2_transit_gateway_attachments": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "ids"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "id",
+      "region"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_ec2_transit_gateway_connect": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "id",
+      "protocol",
+      "region",
+      "transit_gateway_connect_id",
+      "transit_gateway_id",
+      "transport_attachment_id"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_ec2_transit_gateway_connect_peer": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "inside_cidr_blocks"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set(string)": [
+      "bgp_transit_gateway_addresses"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "arn",
+      "bgp_asn",
+      "bgp_peer_address",
+      "id",
+      "peer_address",
+      "region",
+      "transit_gateway_address",
+      "transit_gateway_attachment_id",
+      "transit_gateway_connect_peer_id"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_ec2_transit_gateway_dx_gateway_attachment": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "arn",
+      "dx_gateway_id",
+      "id",
+      "region",
+      "transit_gateway_id"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_ec2_transit_gateway_multicast_domain": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "associations",
+      "members",
+      "sources"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "arn",
+      "auto_accept_shared_associations",
+      "id",
+      "igmpv2_support",
+      "owner_id",
+      "region",
+      "state",
+      "static_sources_support",
+      "transit_gateway_attachment_id",
+      "transit_gateway_id",
+      "transit_gateway_multicast_domain_id"
+     ]
+    }
+   },
+   "associations": {
+    "kinds": {
+     "string": [
+      "subnet_id",
+      "transit_gateway_attachment_id"
+     ]
+    },
+    "object_type": true
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "members": {
+    "kinds": {
+     "string": [
+      "group_ip_address",
+      "network_interface_id"
+     ]
+    },
+    "object_type": true
+   },
+   "sources": {
+    "kinds": {
+     "string": [
+      "group_ip_address",
+      "network_interface_id"
+     ]
+    },
+    "object_type": true
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_ec2_transit_gateway_peering_attachment": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "arn",
+      "id",
+      "peer_account_id",
+      "peer_region",
+      "peer_transit_gateway_id",
+      "region",
+      "state",
+      "transit_gateway_id"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_ec2_transit_gateway_peering_attachments": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "ids"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "id",
+      "region"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_ec2_transit_gateway_route_table": {
+   "": {
+    "kinds": {
+     "bool": [
+      "default_association_route_table",
+      "default_propagation_route_table"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "arn",
+      "id",
+      "region",
+      "transit_gateway_id"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_ec2_transit_gateway_route_table_associations": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "ids"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "id",
+      "region",
+      "transit_gateway_route_table_id"
+     ]
+    },
+    "required": [
+     "transit_gateway_route_table_id"
+    ]
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_ec2_transit_gateway_route_table_propagations": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "ids"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "id",
+      "region",
+      "transit_gateway_route_table_id"
+     ]
+    },
+    "required": [
+     "transit_gateway_route_table_id"
+    ]
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_ec2_transit_gateway_route_table_routes": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "routes"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "id",
+      "region",
+      "transit_gateway_route_table_id"
+     ]
+    },
+    "required": [
+     "filter",
+     "transit_gateway_route_table_id"
+    ]
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "routes": {
+    "kinds": {
+     "string": [
+      "destination_cidr_block",
+      "prefix_list_id",
+      "state",
+      "transit_gateway_route_table_announcement_id",
+      "type"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_ec2_transit_gateway_route_tables": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "ids"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "id",
+      "region"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_ec2_transit_gateway_vpc_attachment": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set(string)": [
+      "subnet_ids"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "appliance_mode_support",
+      "arn",
+      "dns_support",
+      "id",
+      "ipv6_support",
+      "region",
+      "security_group_referencing_support",
+      "transit_gateway_id",
+      "vpc_id",
+      "vpc_owner_id"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_ec2_transit_gateway_vpc_attachments": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "ids"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "id",
+      "region"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_ec2_transit_gateway_vpn_attachment": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "id",
+      "region",
+      "transit_gateway_id",
+      "vpn_connection_id"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_ecr_authorization_token": {
+   "": {
+    "kinds": {
+     "string": [
+      "authorization_token",
+      "expires_at",
+      "id",
+      "password",
+      "proxy_endpoint",
+      "region",
+      "registry_id",
+      "user_name"
+     ]
+    },
+    "sensitive": [
+     "authorization_token",
+     "password"
+    ]
+   }
+  },
+  "aws_ecr_image": {
+   "": {
+    "excluded": {
+     "image_digest": [
+      "most_recent"
+     ],
+     "image_tag": [
+      "most_recent"
+     ]
+    },
+    "kinds": {
+     "bool": [
+      "most_recent"
+     ],
+     "list(string)": [
+      "image_tags"
+     ],
+     "number": [
+      "image_pushed_at",
+      "image_size_in_bytes"
+     ],
+     "string": [
+      "id",
+      "image_digest",
+      "image_tag",
+      "image_uri",
+      "region",
+      "registry_id",
+      "repository_name"
+     ]
+    },
+    "one_of": [
+     [
+      "image_digest",
+      "image_tag",
+      "most_recent"
+     ]
+    ],
+    "required": [
+     "repository_name"
+    ]
+   }
+  },
+  "aws_ecr_images": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "image_ids"
+     ],
+     "string": [
+      "region",
+      "registry_id",
+      "repository_name"
+     ]
+    },
+    "required": [
+     "repository_name"
+    ]
+   },
+   "image_ids": {
+    "kinds": {
+     "string": [
+      "image_digest",
+      "image_tag"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_ecr_lifecycle_policy_document": {
+   "": {
+    "kinds": {
+     "block": [
+      "rule"
+     ],
+     "string": [
+      "json"
+     ]
+    },
+    "one_of": [
+     [
+      "rule"
+     ]
+    ]
+   },
+   "rule": {
+    "kinds": {
+     "number": [
+      "priority"
+     ],
+     "single_block": [
+      "action",
+      "selection"
+     ],
+     "string": [
+      "description"
+     ]
+    },
+    "ranges": {
+     "priority": [
+      1,
+      null
+     ]
+    },
+    "required": [
+     "priority"
+    ],
+    "whole": [
+     "priority"
+    ]
+   },
+   "rule.action": {
+    "kinds": {
+     "string": [
+      "target_storage_class",
+      "type"
+     ]
+    },
+    "required": [
+     "type"
+    ],
+    "values": {
+     "target_storage_class": [
+      "archive"
+     ],
+     "type": [
+      "expire",
+      "transition"
+     ]
+    }
+   },
+   "rule.selection": {
+    "kinds": {
+     "list(string)": [
+      "tag_pattern_list",
+      "tag_prefix_list"
+     ],
+     "number": [
+      "count_number"
+     ],
+     "string": [
+      "count_type",
+      "count_unit",
+      "storage_class",
+      "tag_status"
+     ]
+    },
+    "ranges": {
+     "count_number": [
+      1,
+      null
+     ]
+    },
+    "required": [
+     "count_number",
+     "count_type",
+     "tag_status"
+    ],
+    "values": {
+     "count_type": [
+      "imageCountMoreThan",
+      "sinceImagePulled",
+      "sinceImagePushed",
+      "sinceImageTransitioned"
+     ],
+     "storage_class": [
+      "archive",
+      "standard"
+     ],
+     "tag_status": [
+      "any",
+      "tagged",
+      "untagged"
+     ]
+    },
+    "whole": [
+     "count_number"
+    ]
+   }
+  },
+  "aws_ecr_pull_through_cache_rule": {
+   "": {
+    "kinds": {
+     "string": [
+      "credential_arn",
+      "custom_role_arn",
+      "ecr_repository_prefix",
+      "id",
+      "region",
+      "registry_id",
+      "upstream_registry_url",
+      "upstream_repository_prefix"
+     ]
+    },
+    "lengths": {
+     "ecr_repository_prefix": [
+      2,
+      30
+     ]
+    },
+    "required": [
+     "ecr_repository_prefix"
+    ]
+   }
+  },
+  "aws_ecr_repositories": {
+   "": {
+    "kinds": {
+     "set(string)": [
+      "names"
+     ],
+     "string": [
+      "id",
+      "region"
+     ]
+    }
+   }
+  },
+  "aws_ecr_repository": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "encryption_configuration",
+      "image_scanning_configuration",
+      "image_tag_mutability_exclusion_filter"
+     ],
+     "list(string)": [
+      "most_recent_image_tags"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "string": [
+      "arn",
+      "id",
+      "image_tag_mutability",
+      "name",
+      "region",
+      "registry_id",
+      "repository_url"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "encryption_configuration": {
+    "kinds": {
+     "string": [
+      "encryption_type",
+      "kms_key"
+     ]
+    },
+    "object_type": true
+   },
+   "image_scanning_configuration": {
+    "kinds": {
+     "bool": [
+      "scan_on_push"
+     ]
+    },
+    "object_type": true
+   },
+   "image_tag_mutability_exclusion_filter": {
+    "kinds": {
+     "string": [
+      "filter",
+      "filter_type"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_ecr_repository_creation_template": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "encryption_configuration",
+      "image_tag_mutability_exclusion_filter"
+     ],
+     "map(string)": [
+      "resource_tags"
+     ],
+     "set(string)": [
+      "applied_for"
+     ],
+     "string": [
+      "custom_role_arn",
+      "description",
+      "id",
+      "image_tag_mutability",
+      "lifecycle_policy",
+      "prefix",
+      "region",
+      "registry_id",
+      "repository_policy"
+     ]
+    },
+    "lengths": {
+     "prefix": [
+      2,
+      256
+     ]
+    },
+    "required": [
+     "prefix"
+    ]
+   },
+   "encryption_configuration": {
+    "kinds": {
+     "string": [
+      "encryption_type",
+      "kms_key"
+     ]
+    },
+    "object_type": true
+   },
+   "image_tag_mutability_exclusion_filter": {
+    "kinds": {
+     "string": [
+      "filter",
+      "filter_type"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_ecrpublic_authorization_token": {
+   "": {
+    "kinds": {
+     "string": [
+      "authorization_token",
+      "expires_at",
+      "id",
+      "password",
+      "region",
+      "user_name"
+     ]
+    },
+    "sensitive": [
+     "authorization_token",
+     "password"
+    ]
+   }
+  },
+  "aws_ecrpublic_images": {
+   "": {
+    "kinds": {
+     "block": [
+      "image_ids"
+     ],
+     "list(object)": [
+      "images"
+     ],
+     "string": [
+      "region",
+      "registry_id",
+      "repository_name"
+     ]
+    },
+    "lengths": {
+     "repository_name": [
+      2,
+      205
+     ]
+    },
+    "required": [
+     "repository_name"
+    ]
+   },
+   "image_ids": {
+    "kinds": {
+     "string": [
+      "image_digest",
+      "image_tag"
+     ]
+    }
+   },
+   "images": {
+    "kinds": {
+     "list(string)": [
+      "image_tags"
+     ],
+     "number": [
+      "image_size_in_bytes"
+     ],
+     "string": [
+      "artifact_media_type",
+      "image_digest",
+      "image_manifest_media_type",
+      "image_pushed_at",
+      "registry_id",
+      "repository_name"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_ecs_cluster": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "service_connect_defaults"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "pending_tasks_count",
+      "registered_container_instances_count",
+      "running_tasks_count"
+     ],
+     "set(object)": [
+      "setting"
+     ],
+     "string": [
+      "arn",
+      "cluster_name",
+      "id",
+      "region",
+      "status"
+     ]
+    },
+    "required": [
+     "cluster_name"
+    ]
+   },
+   "service_connect_defaults": {
+    "kinds": {
+     "string": [
+      "namespace"
+     ]
+    },
+    "object_type": true
+   },
+   "setting": {
+    "kinds": {
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_ecs_clusters": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "cluster_arns"
+     ],
+     "string": [
+      "region"
+     ]
+    }
+   }
+  },
+  "aws_ecs_container_definition": {
+   "": {
+    "kinds": {
+     "bool": [
+      "disable_networking"
+     ],
+     "map(string)": [
+      "docker_labels",
+      "environment"
+     ],
+     "number": [
+      "cpu",
+      "memory",
+      "memory_reservation"
+     ],
+     "string": [
+      "container_name",
+      "id",
+      "image",
+      "image_digest",
+      "region",
+      "task_definition"
+     ]
+    },
+    "required": [
+     "container_name",
+     "task_definition"
+    ]
+   }
+  },
+  "aws_ecs_service": {
+   "": {
+    "kinds": {
+     "bool": [
+      "enable_ecs_managed_tags",
+      "enable_execute_command"
+     ],
+     "list(object)": [
+      "deployment_configuration",
+      "deployment_controller",
+      "deployments",
+      "events",
+      "network_configuration",
+      "ordered_placement_strategy",
+      "service_registries",
+      "task_sets"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "desired_count",
+      "health_check_grace_period_seconds",
+      "pending_count",
+      "running_count"
+     ],
+     "set(object)": [
+      "capacity_provider_strategy",
+      "load_balancer",
+      "placement_constraints"
+     ],
+     "string": [
+      "arn",
+      "availability_zone_rebalancing",
+      "cluster_arn",
+      "created_at",
+      "created_by",
+      "iam_role",
+      "id",
+      "launch_type",
+      "platform_family",
+      "platform_version",
+      "propagate_tags",
+      "region",
+      "scheduling_strategy",
+      "service_name",
+      "status",
+      "task_definition"
+     ]
+    },
+    "required": [
+     "cluster_arn",
+     "service_name"
+    ]
+   },
+   "capacity_provider_strategy": {
+    "kinds": {
+     "number": [
+      "base",
+      "weight"
+     ],
+     "string": [
+      "capacity_provider"
+     ]
+    },
+    "object_type": true
+   },
+   "deployment_configuration": {
+    "kinds": {
+     "list(object)": [
+      "alarms",
+      "canary_configuration",
+      "deployment_circuit_breaker",
+      "linear_configuration"
+     ],
+     "number": [
+      "maximum_percent",
+      "minimum_healthy_percent"
+     ],
+     "set(object)": [
+      "lifecycle_hook"
+     ],
+     "string": [
+      "bake_time_in_minutes",
+      "strategy"
+     ]
+    },
+    "object_type": true
+   },
+   "deployment_configuration.alarms": {
+    "kinds": {
+     "bool": [
+      "enable",
+      "rollback"
+     ],
+     "list(string)": [
+      "alarm_names"
+     ]
+    },
+    "object_type": true
+   },
+   "deployment_configuration.canary_configuration": {
+    "kinds": {
+     "number": [
+      "canary_percent"
+     ],
+     "string": [
+      "canary_bake_time_in_minutes"
+     ]
+    },
+    "object_type": true
+   },
+   "deployment_configuration.deployment_circuit_breaker": {
+    "kinds": {
+     "bool": [
+      "enable",
+      "rollback"
+     ]
+    },
+    "object_type": true
+   },
+   "deployment_configuration.lifecycle_hook": {
+    "kinds": {
+     "list(object)": [
+      "timeout_configuration"
+     ],
+     "list(string)": [
+      "lifecycle_stages"
+     ],
+     "string": [
+      "hook_details",
+      "hook_target_arn",
+      "role_arn",
+      "target_type"
+     ]
+    },
+    "object_type": true
+   },
+   "deployment_configuration.lifecycle_hook.timeout_configuration": {
+    "kinds": {
+     "string": [
+      "action",
+      "timeout_in_minutes"
+     ]
+    },
+    "object_type": true
+   },
+   "deployment_configuration.linear_configuration": {
+    "kinds": {
+     "number": [
+      "step_percent"
+     ],
+     "string": [
+      "step_bake_time_in_minutes"
+     ]
+    },
+    "object_type": true
+   },
+   "deployment_controller": {
+    "kinds": {
+     "string": [
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "deployments": {
+    "kinds": {
+     "number": [
+      "desired_count",
+      "pending_count",
+      "running_count"
+     ],
+     "string": [
+      "created_at",
+      "id",
+      "status",
+      "task_definition",
+      "updated_at"
+     ]
+    },
+    "object_type": true
+   },
+   "events": {
+    "kinds": {
+     "string": [
+      "created_at",
+      "id",
+      "message"
+     ]
+    },
+    "object_type": true
+   },
+   "load_balancer": {
+    "kinds": {
+     "list(object)": [
+      "advanced_configuration"
+     ],
+     "number": [
+      "container_port"
+     ],
+     "string": [
+      "container_name",
+      "elb_name",
+      "target_group_arn"
+     ]
+    },
+    "object_type": true
+   },
+   "load_balancer.advanced_configuration": {
+    "kinds": {
+     "string": [
+      "alternate_target_group_arn",
+      "production_listener_rule",
+      "role_arn",
+      "test_listener_rule"
+     ]
+    },
+    "object_type": true
+   },
+   "network_configuration": {
+    "kinds": {
+     "bool": [
+      "assign_public_ip"
+     ],
+     "set(string)": [
+      "security_groups",
+      "subnets"
+     ]
+    },
+    "object_type": true
+   },
+   "ordered_placement_strategy": {
+    "kinds": {
+     "string": [
+      "field",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "placement_constraints": {
+    "kinds": {
+     "string": [
+      "expression",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "service_registries": {
+    "kinds": {
+     "number": [
+      "container_port",
+      "port"
+     ],
+     "string": [
+      "container_name",
+      "registry_arn"
+     ]
+    },
+    "object_type": true
+   },
+   "task_sets": {
+    "kinds": {
+     "number": [
+      "pending_count",
+      "running_count"
+     ],
+     "string": [
+      "arn",
+      "created_at",
+      "id",
+      "stability_status",
+      "status",
+      "task_definition",
+      "updated_at"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_ecs_task_definition": {
+   "": {
+    "kinds": {
+     "bool": [
+      "enable_fault_injection"
+     ],
+     "list(object)": [
+      "ephemeral_storage",
+      "proxy_configuration",
+      "runtime_platform"
+     ],
+     "number": [
+      "revision"
+     ],
+     "set(object)": [
+      "placement_constraints",
+      "volume"
+     ],
+     "set(string)": [
+      "requires_compatibilities"
+     ],
+     "string": [
+      "arn",
+      "arn_without_revision",
+      "container_definitions",
+      "cpu",
+      "execution_role_arn",
+      "family",
+      "id",
+      "ipc_mode",
+      "memory",
+      "network_mode",
+      "pid_mode",
+      "region",
+      "status",
+      "task_definition",
+      "task_role_arn"
+     ]
+    },
+    "required": [
+     "task_definition"
+    ]
+   },
+   "ephemeral_storage": {
+    "kinds": {
+     "number": [
+      "size_in_gib"
+     ]
+    },
+    "object_type": true
+   },
+   "placement_constraints": {
+    "kinds": {
+     "string": [
+      "expression",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "proxy_configuration": {
+    "kinds": {
+     "map(string)": [
+      "properties"
+     ],
+     "string": [
+      "container_name",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "runtime_platform": {
+    "kinds": {
+     "string": [
+      "cpu_architecture",
+      "operating_system_family"
+     ]
+    },
+    "object_type": true
+   },
+   "volume": {
+    "kinds": {
+     "bool": [
+      "configure_at_launch"
+     ],
+     "list(object)": [
+      "docker_volume_configuration",
+      "efs_volume_configuration",
+      "fsx_windows_file_server_volume_configuration",
+      "s3files_volume_configuration"
+     ],
+     "string": [
+      "host_path",
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "volume.docker_volume_configuration": {
+    "kinds": {
+     "bool": [
+      "autoprovision"
+     ],
+     "map(string)": [
+      "driver_opts",
+      "labels"
+     ],
+     "string": [
+      "driver",
+      "scope"
+     ]
+    },
+    "object_type": true
+   },
+   "volume.efs_volume_configuration": {
+    "kinds": {
+     "list(object)": [
+      "authorization_config"
+     ],
+     "number": [
+      "transit_encryption_port"
+     ],
+     "string": [
+      "file_system_id",
+      "root_directory",
+      "transit_encryption"
+     ]
+    },
+    "object_type": true
+   },
+   "volume.efs_volume_configuration.authorization_config": {
+    "kinds": {
+     "string": [
+      "access_point_id",
+      "iam"
+     ]
+    },
+    "object_type": true
+   },
+   "volume.fsx_windows_file_server_volume_configuration": {
+    "kinds": {
+     "list(object)": [
+      "authorization_config"
+     ],
+     "string": [
+      "file_system_id",
+      "root_directory"
+     ]
+    },
+    "object_type": true
+   },
+   "volume.fsx_windows_file_server_volume_configuration.authorization_config": {
+    "kinds": {
+     "string": [
+      "credentials_parameter",
+      "domain"
+     ]
+    },
+    "object_type": true
+   },
+   "volume.s3files_volume_configuration": {
+    "kinds": {
+     "number": [
+      "transit_encryption_port"
+     ],
+     "string": [
+      "access_point_arn",
+      "file_system_arn",
+      "root_directory"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_ecs_task_execution": {
+   "": {
+    "kinds": {
+     "block": [
+      "placement_strategy"
+     ],
+     "bool": [
+      "enable_ecs_managed_tags",
+      "enable_execute_command"
+     ],
+     "list(string)": [
+      "task_arns"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "desired_count"
+     ],
+     "set_block": [
+      "capacity_provider_strategy",
+      "placement_constraints"
+     ],
+     "single_block": [
+      "network_configuration",
+      "overrides"
+     ],
+     "string": [
+      "client_token",
+      "cluster",
+      "group",
+      "id",
+      "launch_type",
+      "platform_version",
+      "propagate_tags",
+      "reference_id",
+      "region",
+      "started_by",
+      "task_definition"
+     ]
+    },
+    "ranges": {
+     "desired_count": [
+      0,
+      10
+     ]
+    },
+    "required": [
+     "cluster",
+     "task_definition"
+    ],
+    "values": {
+     "launch_type": [
+      "EC2",
+      "FARGATE",
+      "EXTERNAL",
+      "MANAGED_INSTANCES"
+     ],
+     "propagate_tags": [
+      "TASK_DEFINITION",
+      "SERVICE",
+      "NONE"
+     ]
+    },
+    "whole": [
+     "desired_count"
+    ]
+   },
+   "capacity_provider_strategy": {
+    "kinds": {
+     "number": [
+      "base",
+      "weight"
+     ],
+     "string": [
+      "capacity_provider"
+     ]
+    },
+    "ranges": {
+     "base": [
+      0,
+      100000
+     ],
+     "weight": [
+      0,
+      1000
+     ]
+    },
+    "required": [
+     "capacity_provider"
+    ],
+    "whole": [
+     "base",
+     "weight"
+    ]
+   },
+   "network_configuration": {
+    "kinds": {
+     "bool": [
+      "assign_public_ip"
+     ],
+     "set(string)": [
+      "security_groups",
+      "subnets"
+     ]
+    },
+    "required": [
+     "subnets"
+    ]
+   },
+   "overrides": {
+    "kinds": {
+     "block": [
+      "container_overrides"
+     ],
+     "string": [
+      "cpu",
+      "execution_role_arn",
+      "memory",
+      "task_role_arn"
+     ]
+    }
+   },
+   "overrides.container_overrides": {
+    "kinds": {
+     "list(string)": [
+      "command"
+     ],
+     "number": [
+      "cpu",
+      "memory",
+      "memory_reservation"
+     ],
+     "set_block": [
+      "environment",
+      "resource_requirements"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name"
+    ],
+    "whole": [
+     "cpu",
+     "memory",
+     "memory_reservation"
+    ]
+   },
+   "overrides.container_overrides.environment": {
+    "kinds": {
+     "string": [
+      "key",
+      "value"
+     ]
+    },
+    "required": [
+     "key",
+     "value"
+    ]
+   },
+   "overrides.container_overrides.resource_requirements": {
+    "kinds": {
+     "string": [
+      "type",
+      "value"
+     ]
+    },
+    "required": [
+     "type",
+     "value"
+    ],
+    "values": {
+     "type": [
+      "GPU",
+      "InferenceAccelerator",
+      "NeuronDevice"
+     ]
+    }
+   },
+   "placement_constraints": {
+    "kinds": {
+     "string": [
+      "expression",
+      "type"
+     ]
+    },
+    "required": [
+     "type"
+    ],
+    "values": {
+     "type": [
+      "distinctInstance",
+      "memberOf"
+     ]
+    }
+   },
+   "placement_strategy": {
+    "kinds": {
+     "string": [
+      "field",
+      "type"
+     ]
+    },
+    "required": [
+     "type"
+    ]
+   }
+  },
+  "aws_efs_access_point": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "posix_user",
+      "root_directory"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "string": [
+      "access_point_id",
+      "arn",
+      "file_system_arn",
+      "file_system_id",
+      "id",
+      "owner_id",
+      "region"
+     ]
+    },
+    "required": [
+     "access_point_id"
+    ]
+   },
+   "posix_user": {
+    "kinds": {
+     "number": [
+      "gid",
+      "uid"
+     ],
+     "set(number)": [
+      "secondary_gids"
+     ]
+    },
+    "object_type": true
+   },
+   "root_directory": {
+    "kinds": {
+     "list(object)": [
+      "creation_info"
+     ],
+     "string": [
+      "path"
+     ]
+    },
+    "object_type": true
+   },
+   "root_directory.creation_info": {
+    "kinds": {
+     "number": [
+      "owner_gid",
+      "owner_uid"
+     ],
+     "string": [
+      "permissions"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_efs_access_points": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "arns",
+      "ids"
+     ],
+     "string": [
+      "file_system_id",
+      "id",
+      "region"
+     ]
+    },
+    "required": [
+     "file_system_id"
+    ]
+   }
+  },
+  "aws_efs_file_system": {
+   "": {
+    "kinds": {
+     "bool": [
+      "encrypted"
+     ],
+     "list(object)": [
+      "lifecycle_policy",
+      "protection"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "provisioned_throughput_in_mibps",
+      "size_in_bytes"
+     ],
+     "string": [
+      "arn",
+      "availability_zone_id",
+      "availability_zone_name",
+      "creation_token",
+      "dns_name",
+      "file_system_id",
+      "id",
+      "kms_key_id",
+      "name",
+      "performance_mode",
+      "region",
+      "throughput_mode"
+     ]
+    },
+    "lengths": {
+     "creation_token": [
+      null,
+      64
+     ]
+    }
+   },
+   "lifecycle_policy": {
+    "kinds": {
+     "string": [
+      "transition_to_archive",
+      "transition_to_ia",
+      "transition_to_primary_storage_class"
+     ]
+    },
+    "object_type": true
+   },
+   "protection": {
+    "kinds": {
+     "string": [
+      "replication_overwrite"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_efs_mount_target": {
+   "": {
+    "kinds": {
+     "set(string)": [
+      "security_groups"
+     ],
+     "string": [
+      "access_point_id",
+      "availability_zone_id",
+      "availability_zone_name",
+      "dns_name",
+      "file_system_arn",
+      "file_system_id",
+      "id",
+      "ip_address",
+      "ip_address_type",
+      "ipv6_address",
+      "mount_target_dns_name",
+      "mount_target_id",
+      "network_interface_id",
+      "owner_id",
+      "region",
+      "subnet_id"
+     ]
+    }
+   }
+  },
+  "aws_eip": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "arn",
+      "association_id",
+      "carrier_ip",
+      "customer_owned_ip",
+      "customer_owned_ipv4_pool",
+      "domain",
+      "id",
+      "instance_id",
+      "ipam_pool_id",
+      "network_interface_id",
+      "network_interface_owner_id",
+      "private_dns",
+      "private_ip",
+      "ptr_record",
+      "public_dns",
+      "public_ip",
+      "public_ipv4_pool",
+      "region"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_eips": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "allocation_ids",
+      "public_ips"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "object_block": [
+      "timeouts"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "id",
+      "region"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "timeouts": {
+    "kinds": {
+     "string": [
+      "read"
+     ]
+    }
+   }
+  },
+  "aws_eks_access_entry": {
+   "": {
+    "formats": {
+     "principal_arn": "arn"
+    },
+    "kinds": {
+     "map(string)": [
+      "tags",
+      "tags_all"
+     ],
+     "set(string)": [
+      "kubernetes_groups"
+     ],
+     "string": [
+      "access_entry_arn",
+      "cluster_name",
+      "created_at",
+      "id",
+      "modified_at",
+      "principal_arn",
+      "region",
+      "type",
+      "user_name"
+     ]
+    },
+    "patterns": {
+     "cluster_name": "^[0-9A-Za-z][0-9A-Za-z_-]*$"
+    },
+    "required": [
+     "cluster_name",
+     "principal_arn"
+    ]
+   }
+  },
+  "aws_eks_access_policies": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "access_policies"
+     ],
+     "string": [
+      "region"
+     ]
+    }
+   },
+   "access_policies": {
+    "kinds": {
+     "string": [
+      "arn",
+      "name"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_eks_addon": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "set(object)": [
+      "pod_identity_association"
+     ],
+     "string": [
+      "addon_name",
+      "addon_version",
+      "arn",
+      "cluster_name",
+      "configuration_values",
+      "created_at",
+      "id",
+      "modified_at",
+      "region",
+      "service_account_role_arn"
+     ]
+    },
+    "patterns": {
+     "cluster_name": "^[0-9A-Za-z][0-9A-Za-z_-]*$"
+    },
+    "required": [
+     "addon_name",
+     "cluster_name"
+    ]
+   },
+   "pod_identity_association": {
+    "kinds": {
+     "string": [
+      "role_arn",
+      "service_account"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_eks_addon_version": {
+   "": {
+    "kinds": {
+     "bool": [
+      "most_recent"
+     ],
+     "string": [
+      "addon_name",
+      "id",
+      "kubernetes_version",
+      "region",
+      "version"
+     ]
+    },
+    "required": [
+     "addon_name",
+     "kubernetes_version"
+    ]
+   }
+  },
+  "aws_eks_cluster": {
+   "": {
+    "kinds": {
+     "bool": [
+      "deletion_protection"
+     ],
+     "list(object)": [
+      "access_config",
+      "certificate_authority",
+      "compute_config",
+      "control_plane_scaling_config",
+      "identity",
+      "kube_api_server_config",
+      "kube_controller_manager_config",
+      "kube_scheduler_config",
+      "kubernetes_network_config",
+      "outpost_config",
+      "remote_network_config",
+      "storage_config",
+      "upgrade_policy",
+      "vpc_config",
+      "zonal_shift_config"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "set(string)": [
+      "enabled_cluster_log_types"
+     ],
+     "string": [
+      "arn",
+      "cluster_id",
+      "created_at",
+      "endpoint",
+      "id",
+      "name",
+      "platform_version",
+      "region",
+      "role_arn",
+      "status",
+      "version"
+     ]
+    },
+    "patterns": {
+     "name": "^[0-9A-Za-z][0-9A-Za-z_-]*$"
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "access_config": {
+    "kinds": {
+     "bool": [
+      "bootstrap_cluster_creator_admin_permissions"
+     ],
+     "string": [
+      "authentication_mode"
+     ]
+    },
+    "object_type": true
+   },
+   "certificate_authority": {
+    "kinds": {
+     "string": [
+      "data"
+     ]
+    },
+    "object_type": true
+   },
+   "compute_config": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "set(string)": [
+      "node_pools"
+     ],
+     "string": [
+      "node_role_arn"
+     ]
+    },
+    "object_type": true
+   },
+   "control_plane_scaling_config": {
+    "kinds": {
+     "string": [
+      "tier"
+     ]
+    },
+    "object_type": true
+   },
+   "identity": {
+    "kinds": {
+     "list(object)": [
+      "oidc"
+     ]
+    },
+    "object_type": true
+   },
+   "identity.oidc": {
+    "kinds": {
+     "string": [
+      "issuer"
+     ]
+    },
+    "object_type": true
+   },
+   "kube_api_server_config": {
+    "kinds": {
+     "list(object)": [
+      "service_node_port_range"
+     ],
+     "string": [
+      "event_ttl"
+     ]
+    },
+    "object_type": true
+   },
+   "kube_api_server_config.service_node_port_range": {
+    "kinds": {
+     "number": [
+      "max_port",
+      "min_port"
+     ]
+    },
+    "object_type": true
+   },
+   "kube_controller_manager_config": {
+    "kinds": {
+     "list(object)": [
+      "horizontal_pod_autoscaler_controller_config",
+      "pod_gc_controller_config"
+     ]
+    },
+    "object_type": true
+   },
+   "kube_controller_manager_config.horizontal_pod_autoscaler_controller_config": {
+    "kinds": {
+     "string": [
+      "horizontal_pod_autoscaler_sync_period"
+     ]
+    },
+    "object_type": true
+   },
+   "kube_controller_manager_config.pod_gc_controller_config": {
+    "kinds": {
+     "number": [
+      "terminated_pod_gc_threshold"
+     ]
+    },
+    "object_type": true
+   },
+   "kube_scheduler_config": {
+    "kinds": {
+     "list(object)": [
+      "node_resources_fit"
+     ]
+    },
+    "object_type": true
+   },
+   "kube_scheduler_config.node_resources_fit": {
+    "kinds": {
+     "list(object)": [
+      "scoring_strategy"
+     ]
+    },
+    "object_type": true
+   },
+   "kube_scheduler_config.node_resources_fit.scoring_strategy": {
+    "kinds": {
+     "list(object)": [
+      "resource"
+     ],
+     "string": [
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "kube_scheduler_config.node_resources_fit.scoring_strategy.resource": {
+    "kinds": {
+     "number": [
+      "weight"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "kubernetes_network_config": {
+    "kinds": {
+     "list(object)": [
+      "elastic_load_balancing"
+     ],
+     "string": [
+      "ip_family",
+      "service_ipv4_cidr",
+      "service_ipv6_cidr"
+     ]
+    },
+    "object_type": true
+   },
+   "kubernetes_network_config.elastic_load_balancing": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ]
+    },
+    "object_type": true
+   },
+   "outpost_config": {
+    "kinds": {
+     "list(object)": [
+      "control_plane_placement",
+      "etcd_placement"
+     ],
+     "set(string)": [
+      "outpost_arns"
+     ],
+     "string": [
+      "control_plane_instance_type",
+      "etcd_instance_type"
+     ]
+    },
+    "object_type": true
+   },
+   "outpost_config.control_plane_placement": {
+    "kinds": {
+     "string": [
+      "group_name",
+      "spread_level"
+     ]
+    },
+    "object_type": true
+   },
+   "outpost_config.etcd_placement": {
+    "kinds": {
+     "string": [
+      "spread_level"
+     ]
+    },
+    "object_type": true
+   },
+   "remote_network_config": {
+    "kinds": {
+     "list(object)": [
+      "remote_node_networks",
+      "remote_pod_networks"
+     ]
+    },
+    "object_type": true
+   },
+   "remote_network_config.remote_node_networks": {
+    "kinds": {
+     "set(string)": [
+      "cidrs"
+     ]
+    },
+    "object_type": true
+   },
+   "remote_network_config.remote_pod_networks": {
+    "kinds": {
+     "set(string)": [
+      "cidrs"
+     ]
+    },
+    "object_type": true
+   },
+   "storage_config": {
+    "kinds": {
+     "list(object)": [
+      "block_storage"
+     ]
+    },
+    "object_type": true
+   },
+   "storage_config.block_storage": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ]
+    },
+    "object_type": true
+   },
+   "upgrade_policy": {
+    "kinds": {
+     "string": [
+      "support_type"
+     ]
+    },
+    "object_type": true
+   },
+   "vpc_config": {
+    "kinds": {
+     "bool": [
+      "endpoint_private_access",
+      "endpoint_public_access"
+     ],
+     "set(string)": [
+      "public_access_cidrs",
+      "security_group_ids",
+      "subnet_ids"
+     ],
+     "string": [
+      "cluster_security_group_id",
+      "control_plane_egress_mode",
+      "vpc_id"
+     ]
+    },
+    "object_type": true
+   },
+   "zonal_shift_config": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_eks_cluster_auth": {
+   "": {
+    "kinds": {
+     "string": [
+      "id",
+      "name",
+      "region",
+      "token"
+     ]
+    },
+    "required": [
+     "name"
+    ],
+    "sensitive": [
+     "token"
+    ]
+   }
+  },
+  "aws_eks_cluster_versions": {
+   "": {
+    "kinds": {
+     "bool": [
+      "default_only",
+      "include_all"
+     ],
+     "list(object)": [
+      "cluster_versions"
+     ],
+     "list(string)": [
+      "cluster_versions_only"
+     ],
+     "string": [
+      "cluster_type",
+      "region",
+      "version_status"
+     ]
+    },
+    "values": {
+     "version_status": [
+      "UNSUPPORTED",
+      "STANDARD_SUPPORT",
+      "EXTENDED_SUPPORT"
+     ]
+    }
+   },
+   "cluster_versions": {
+    "kinds": {
+     "bool": [
+      "default_version"
+     ],
+     "list(object)": [
+      "control_plane_component_config",
+      "control_plane_scaling_tiers"
+     ],
+     "string": [
+      "cluster_type",
+      "cluster_version",
+      "default_platform_version",
+      "end_of_extended_support_date",
+      "end_of_standard_support_date",
+      "kubernetes_patch_version",
+      "release_date",
+      "version_status"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config": {
+    "kinds": {
+     "list(object)": [
+      "kube_api_server_config",
+      "kube_controller_manager_config",
+      "kube_scheduler_config"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_api_server_config": {
+    "kinds": {
+     "list(object)": [
+      "event_ttl",
+      "service_node_port_range"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_api_server_config.event_ttl": {
+    "kinds": {
+     "list(object)": [
+      "constraints"
+     ],
+     "string": [
+      "default_value"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_api_server_config.event_ttl.constraints": {
+    "kinds": {
+     "string": [
+      "max",
+      "min"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_api_server_config.service_node_port_range": {
+    "kinds": {
+     "list(object)": [
+      "constraints",
+      "default_value"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_api_server_config.service_node_port_range.constraints": {
+    "kinds": {
+     "list(object)": [
+      "max_port",
+      "min_port"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_api_server_config.service_node_port_range.constraints.max_port": {
+    "kinds": {
+     "number": [
+      "max",
+      "min"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_api_server_config.service_node_port_range.constraints.min_port": {
+    "kinds": {
+     "number": [
+      "max",
+      "min"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_api_server_config.service_node_port_range.default_value": {
+    "kinds": {
+     "number": [
+      "max_port",
+      "min_port"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_controller_manager_config": {
+    "kinds": {
+     "list(object)": [
+      "horizontal_pod_autoscaler_controller_config",
+      "pod_gc_controller_config"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_controller_manager_config.horizontal_pod_autoscaler_controller_config": {
+    "kinds": {
+     "list(object)": [
+      "horizontal_pod_autoscaler_sync_period"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_controller_manager_config.horizontal_pod_autoscaler_controller_config.horizontal_pod_autoscaler_sync_period": {
+    "kinds": {
+     "list(object)": [
+      "constraints"
+     ],
+     "string": [
+      "default_value"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_controller_manager_config.horizontal_pod_autoscaler_controller_config.horizontal_pod_autoscaler_sync_period.constraints": {
+    "kinds": {
+     "string": [
+      "max",
+      "min"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_controller_manager_config.pod_gc_controller_config": {
+    "kinds": {
+     "list(object)": [
+      "terminated_pod_gc_threshold"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_controller_manager_config.pod_gc_controller_config.terminated_pod_gc_threshold": {
+    "kinds": {
+     "list(object)": [
+      "constraints"
+     ],
+     "number": [
+      "default_value"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_controller_manager_config.pod_gc_controller_config.terminated_pod_gc_threshold.constraints": {
+    "kinds": {
+     "number": [
+      "max",
+      "min"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_scheduler_config": {
+    "kinds": {
+     "list(object)": [
+      "node_resources_fit"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_scheduler_config.node_resources_fit": {
+    "kinds": {
+     "list(object)": [
+      "scoring_strategy"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_scheduler_config.node_resources_fit.scoring_strategy": {
+    "kinds": {
+     "list(object)": [
+      "constraints",
+      "default_value"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_scheduler_config.node_resources_fit.scoring_strategy.constraints": {
+    "kinds": {
+     "list(object)": [
+      "resources",
+      "scoring_strategy"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_scheduler_config.node_resources_fit.scoring_strategy.constraints.resources": {
+    "kinds": {
+     "list(object)": [
+      "name",
+      "weight"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_scheduler_config.node_resources_fit.scoring_strategy.constraints.resources.name": {
+    "kinds": {
+     "list(string)": [
+      "allowed_values"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_scheduler_config.node_resources_fit.scoring_strategy.constraints.resources.weight": {
+    "kinds": {
+     "number": [
+      "max",
+      "min"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_scheduler_config.node_resources_fit.scoring_strategy.constraints.scoring_strategy": {
+    "kinds": {
+     "list(string)": [
+      "allowed_values"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_scheduler_config.node_resources_fit.scoring_strategy.default_value": {
+    "kinds": {
+     "list(object)": [
+      "resources"
+     ],
+     "string": [
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_component_config.kube_scheduler_config.node_resources_fit.scoring_strategy.default_value.resources": {
+    "kinds": {
+     "number": [
+      "weight"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers": {
+    "kinds": {
+     "list(object)": [
+      "control_plane_component_config_overrides"
+     ],
+     "number": [
+      "api_request_concurrency",
+      "cluster_database_size_gb",
+      "pod_scheduling_rate_per_second"
+     ],
+     "string": [
+      "tier_name"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides": {
+    "kinds": {
+     "list(object)": [
+      "kube_api_server_config",
+      "kube_controller_manager_config",
+      "kube_scheduler_config"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_api_server_config": {
+    "kinds": {
+     "list(object)": [
+      "event_ttl",
+      "service_node_port_range"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_api_server_config.event_ttl": {
+    "kinds": {
+     "list(object)": [
+      "constraints"
+     ],
+     "string": [
+      "default_value"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_api_server_config.event_ttl.constraints": {
+    "kinds": {
+     "string": [
+      "max",
+      "min"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_api_server_config.service_node_port_range": {
+    "kinds": {
+     "list(object)": [
+      "constraints",
+      "default_value"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_api_server_config.service_node_port_range.constraints": {
+    "kinds": {
+     "list(object)": [
+      "max_port",
+      "min_port"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_api_server_config.service_node_port_range.constraints.max_port": {
+    "kinds": {
+     "number": [
+      "max",
+      "min"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_api_server_config.service_node_port_range.constraints.min_port": {
+    "kinds": {
+     "number": [
+      "max",
+      "min"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_api_server_config.service_node_port_range.default_value": {
+    "kinds": {
+     "number": [
+      "max_port",
+      "min_port"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_controller_manager_config": {
+    "kinds": {
+     "list(object)": [
+      "horizontal_pod_autoscaler_controller_config",
+      "pod_gc_controller_config"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_controller_manager_config.horizontal_pod_autoscaler_controller_config": {
+    "kinds": {
+     "list(object)": [
+      "horizontal_pod_autoscaler_sync_period"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_controller_manager_config.horizontal_pod_autoscaler_controller_config.horizontal_pod_autoscaler_sync_period": {
+    "kinds": {
+     "list(object)": [
+      "constraints"
+     ],
+     "string": [
+      "default_value"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_controller_manager_config.horizontal_pod_autoscaler_controller_config.horizontal_pod_autoscaler_sync_period.constraints": {
+    "kinds": {
+     "string": [
+      "max",
+      "min"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_controller_manager_config.pod_gc_controller_config": {
+    "kinds": {
+     "list(object)": [
+      "terminated_pod_gc_threshold"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_controller_manager_config.pod_gc_controller_config.terminated_pod_gc_threshold": {
+    "kinds": {
+     "list(object)": [
+      "constraints"
+     ],
+     "number": [
+      "default_value"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_controller_manager_config.pod_gc_controller_config.terminated_pod_gc_threshold.constraints": {
+    "kinds": {
+     "number": [
+      "max",
+      "min"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_scheduler_config": {
+    "kinds": {
+     "list(object)": [
+      "node_resources_fit"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_scheduler_config.node_resources_fit": {
+    "kinds": {
+     "list(object)": [
+      "scoring_strategy"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_scheduler_config.node_resources_fit.scoring_strategy": {
+    "kinds": {
+     "list(object)": [
+      "constraints",
+      "default_value"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_scheduler_config.node_resources_fit.scoring_strategy.constraints": {
+    "kinds": {
+     "list(object)": [
+      "resources",
+      "scoring_strategy"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_scheduler_config.node_resources_fit.scoring_strategy.constraints.resources": {
+    "kinds": {
+     "list(object)": [
+      "name",
+      "weight"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_scheduler_config.node_resources_fit.scoring_strategy.constraints.resources.name": {
+    "kinds": {
+     "list(string)": [
+      "allowed_values"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_scheduler_config.node_resources_fit.scoring_strategy.constraints.resources.weight": {
+    "kinds": {
+     "number": [
+      "max",
+      "min"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_scheduler_config.node_resources_fit.scoring_strategy.constraints.scoring_strategy": {
+    "kinds": {
+     "list(string)": [
+      "allowed_values"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_scheduler_config.node_resources_fit.scoring_strategy.default_value": {
+    "kinds": {
+     "list(object)": [
+      "resources"
+     ],
+     "string": [
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_versions.control_plane_scaling_tiers.control_plane_component_config_overrides.kube_scheduler_config.node_resources_fit.scoring_strategy.default_value.resources": {
+    "kinds": {
+     "number": [
+      "weight"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_eks_clusters": {
+   "": {
+    "kinds": {
+     "set(string)": [
+      "names"
+     ],
+     "string": [
+      "id",
+      "region"
+     ]
+    }
+   }
+  },
+  "aws_eks_node_group": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "launch_template",
+      "remote_access",
+      "resources",
+      "scaling_config",
+      "taints",
+      "update_config",
+      "warm_pool_config"
+     ],
+     "list(string)": [
+      "instance_types"
+     ],
+     "map(string)": [
+      "labels",
+      "tags"
+     ],
+     "number": [
+      "disk_size"
+     ],
+     "set(string)": [
+      "subnet_ids"
+     ],
+     "string": [
+      "ami_type",
+      "arn",
+      "capacity_type",
+      "cluster_name",
+      "id",
+      "node_group_name",
+      "node_role_arn",
+      "region",
+      "release_version",
+      "status",
+      "version"
+     ]
+    },
+    "required": [
+     "cluster_name",
+     "node_group_name"
+    ]
+   },
+   "launch_template": {
+    "kinds": {
+     "string": [
+      "id",
+      "name",
+      "version"
+     ]
+    },
+    "object_type": true
+   },
+   "remote_access": {
+    "kinds": {
+     "set(string)": [
+      "source_security_group_ids"
+     ],
+     "string": [
+      "ec2_ssh_key"
+     ]
+    },
+    "object_type": true
+   },
+   "resources": {
+    "kinds": {
+     "list(object)": [
+      "autoscaling_groups"
+     ],
+     "string": [
+      "remote_access_security_group_id"
+     ]
+    },
+    "object_type": true
+   },
+   "resources.autoscaling_groups": {
+    "kinds": {
+     "string": [
+      "name"
+     ]
+    },
+    "object_type": true
+   },
+   "scaling_config": {
+    "kinds": {
+     "number": [
+      "desired_size",
+      "max_size",
+      "min_size"
+     ]
+    },
+    "object_type": true
+   },
+   "taints": {
+    "kinds": {
+     "string": [
+      "effect",
+      "key",
+      "value"
+     ]
+    },
+    "object_type": true
+   },
+   "update_config": {
+    "kinds": {
+     "number": [
+      "max_unavailable",
+      "max_unavailable_percentage"
+     ],
+     "string": [
+      "update_strategy"
+     ]
+    },
+    "object_type": true
+   },
+   "warm_pool_config": {
+    "kinds": {
+     "bool": [
+      "reuse_on_scale_in"
+     ],
+     "number": [
+      "max_group_prepared_capacity",
+      "min_size"
+     ],
+     "string": [
+      "pool_state"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_eks_node_groups": {
+   "": {
+    "kinds": {
+     "set(string)": [
+      "names"
+     ],
+     "string": [
+      "cluster_name",
+      "id",
+      "region"
+     ]
+    },
+    "required": [
+     "cluster_name"
+    ]
+   }
+  },
+  "aws_elastic_beanstalk_application": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "appversion_lifecycle"
+     ],
+     "string": [
+      "arn",
+      "description",
+      "id",
+      "name",
+      "region"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "appversion_lifecycle": {
+    "kinds": {
+     "bool": [
+      "delete_source_from_s3"
+     ],
+     "number": [
+      "max_age_in_days",
+      "max_count"
+     ],
+     "string": [
+      "service_role"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_elastic_beanstalk_hosted_zone": {
+   "": {
+    "kinds": {
+     "string": [
+      "id",
+      "region"
+     ]
+    }
+   }
+  },
+  "aws_elastic_beanstalk_solution_stack": {
+   "": {
+    "kinds": {
+     "bool": [
+      "most_recent"
+     ],
+     "string": [
+      "id",
+      "name",
+      "name_regex",
+      "region"
+     ]
+    },
+    "required": [
+     "name_regex"
+    ]
+   }
+  },
+  "aws_elasticache_cluster": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "cache_nodes"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "num_cache_nodes",
+      "port",
+      "snapshot_retention_limit"
+     ],
+     "set(object)": [
+      "log_delivery_configuration"
+     ],
+     "set(string)": [
+      "security_group_ids"
+     ],
+     "string": [
+      "arn",
+      "availability_zone",
+      "cluster_address",
+      "cluster_id",
+      "configuration_endpoint",
+      "engine",
+      "engine_version",
+      "id",
+      "ip_discovery",
+      "maintenance_window",
+      "network_type",
+      "node_type",
+      "notification_topic_arn",
+      "parameter_group_name",
+      "preferred_outpost_arn",
+      "region",
+      "replication_group_id",
+      "snapshot_window",
+      "subnet_group_name"
+     ]
+    },
+    "required": [
+     "cluster_id"
+    ]
+   },
+   "cache_nodes": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "address",
+      "availability_zone",
+      "id",
+      "outpost_arn"
+     ]
+    },
+    "object_type": true
+   },
+   "log_delivery_configuration": {
+    "kinds": {
+     "string": [
+      "destination",
+      "destination_type",
+      "log_format",
+      "log_type"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_elasticache_replication_group": {
+   "": {
+    "kinds": {
+     "bool": [
+      "auth_token_enabled",
+      "automatic_failover_enabled",
+      "multi_az_enabled"
+     ],
+     "number": [
+      "num_cache_clusters",
+      "num_node_groups",
+      "port",
+      "replicas_per_node_group",
+      "snapshot_retention_limit"
+     ],
+     "set(object)": [
+      "log_delivery_configuration",
+      "node_group_configuration"
+     ],
+     "set(string)": [
+      "member_clusters"
+     ],
+     "string": [
+      "arn",
+      "cluster_mode",
+      "configuration_endpoint_address",
+      "description",
+      "id",
+      "node_type",
+      "primary_endpoint_address",
+      "reader_endpoint_address",
+      "region",
+      "replication_group_id",
+      "snapshot_window"
+     ]
+    },
+    "lengths": {
+     "replication_group_id": [
+      1,
+      40
+     ]
+    },
+    "refused_characters": {
+     "replication_group_id": "_. /:@#,+()=*!"
+    },
+    "required": [
+     "replication_group_id"
+    ]
+   },
+   "log_delivery_configuration": {
+    "kinds": {
+     "string": [
+      "destination",
+      "destination_type",
+      "log_format",
+      "log_type"
+     ]
+    },
+    "object_type": true
+   },
+   "node_group_configuration": {
+    "kinds": {
+     "list(string)": [
+      "replica_availability_zones",
+      "replica_outpost_arns"
+     ],
+     "number": [
+      "replica_count"
+     ],
+     "string": [
+      "node_group_id",
+      "primary_availability_zone",
+      "primary_outpost_arn",
+      "slots"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_elasticache_reserved_cache_node_offering": {
+   "": {
+    "kinds": {
+     "number": [
+      "fixed_price"
+     ],
+     "string": [
+      "cache_node_type",
+      "duration",
+      "offering_id",
+      "offering_type",
+      "product_description",
+      "region"
+     ]
+    },
+    "required": [
+     "cache_node_type",
+     "duration",
+     "offering_type",
+     "product_description"
+    ],
+    "values": {
+     "offering_type": [
+      "Light Utilization",
+      "Medium Utilization",
+      "Heavy Utilization",
+      "Partial Upfront",
+      "All Upfront",
+      "No Upfront"
+     ],
+     "product_description": [
+      "memcached",
+      "redis",
+      "valkey"
+     ]
+    }
+   }
+  },
+  "aws_elasticache_serverless_cache": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "security_group_ids",
+      "subnet_ids"
+     ],
+     "number": [
+      "snapshot_retention_limit"
+     ],
+     "object": [
+      "cache_usage_limits",
+      "endpoint",
+      "reader_endpoint"
+     ],
+     "string": [
+      "arn",
+      "connection_type",
+      "create_time",
+      "daily_snapshot_time",
+      "description",
+      "engine",
+      "full_engine_version",
+      "kms_key_id",
+      "major_engine_version",
+      "name",
+      "region",
+      "status",
+      "user_group_id"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "cache_usage_limits": {
+    "kinds": {
+     "object": [
+      "data_storage",
+      "ecpu_per_second"
+     ]
+    },
+    "object_type": true
+   },
+   "cache_usage_limits.data_storage": {
+    "kinds": {
+     "number": [
+      "maximum",
+      "minimum"
+     ],
+     "string": [
+      "unit"
+     ]
+    },
+    "object_type": true
+   },
+   "cache_usage_limits.ecpu_per_second": {
+    "kinds": {
+     "number": [
+      "maximum",
+      "minimum"
+     ]
+    },
+    "object_type": true
+   },
+   "endpoint": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "address"
+     ]
+    },
+    "object_type": true
+   },
+   "reader_endpoint": {
+    "kinds": {
+     "number": [
+      "port"
+     ],
+     "string": [
+      "address"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_elasticache_service_update_actions": {
+   "": {
+    "excluded": {
+     "cache_cluster_id": [
+      "replication_group_id"
+     ]
+    },
+    "kinds": {
+     "list(object)": [
+      "update_actions"
+     ],
+     "set(string)": [
+      "service_update_status"
+     ],
+     "string": [
+      "cache_cluster_id",
+      "region",
+      "replication_group_id"
+     ]
+    },
+    "values": {
+     "service_update_status": [
+      "available",
+      "cancelled",
+      "expired"
+     ]
+    }
+   },
+   "update_actions": {
+    "kinds": {
+     "string": [
+      "cache_cluster_id",
+      "engine",
+      "estimated_update_time",
+      "recommended_apply_by_date",
+      "release_date",
+      "replication_group_id",
+      "service_update_name",
+      "service_update_severity",
+      "service_update_status",
+      "service_update_type",
+      "update_action_status"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_elasticache_service_updates": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "service_updates"
+     ],
+     "set(string)": [
+      "status"
+     ],
+     "string": [
+      "region"
+     ]
+    },
+    "values": {
+     "status": [
+      "available",
+      "cancelled",
+      "expired"
+     ]
+    }
+   },
+   "service_updates": {
+    "kinds": {
+     "bool": [
+      "auto_update_after_recommended_apply_by_date"
+     ],
+     "string": [
+      "description",
+      "end_date",
+      "engine",
+      "engine_version",
+      "estimated_update_time",
+      "name",
+      "recommended_apply_by_date",
+      "release_date",
+      "severity",
+      "status",
+      "type"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_elasticache_subnet_group": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "set(string)": [
+      "subnet_ids"
+     ],
+     "string": [
+      "arn",
+      "description",
+      "id",
+      "name",
+      "region",
+      "vpc_id"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "aws_elasticache_user": {
+   "": {
+    "kinds": {
+     "block": [
+      "authentication_mode"
+     ],
+     "bool": [
+      "no_password_required"
+     ],
+     "set(string)": [
+      "passwords"
+     ],
+     "string": [
+      "access_string",
+      "engine",
+      "id",
+      "region",
+      "user_id",
+      "user_name"
+     ]
+    },
+    "required": [
+     "user_id"
+    ],
+    "sensitive": [
+     "passwords"
+    ]
+   },
+   "authentication_mode": {
+    "kinds": {
+     "number": [
+      "password_count"
+     ],
+     "string": [
+      "type"
+     ]
+    },
+    "whole": [
+     "password_count"
+    ]
+   }
+  },
+  "aws_elasticsearch_domain": {
+   "": {
+    "kinds": {
+     "bool": [
+      "created",
+      "deleted",
+      "processing"
+     ],
+     "list(object)": [
+      "advanced_security_options",
+      "auto_tune_options",
+      "cluster_config",
+      "cognito_options",
+      "ebs_options",
+      "encryption_at_rest",
+      "node_to_node_encryption",
+      "snapshot_options",
+      "vpc_options"
+     ],
+     "map(string)": [
+      "advanced_options",
+      "tags"
+     ],
+     "set(object)": [
+      "log_publishing_options"
+     ],
+     "string": [
+      "access_policies",
+      "arn",
+      "domain_id",
+      "domain_name",
+      "elasticsearch_version",
+      "endpoint",
+      "id",
+      "kibana_endpoint",
+      "region"
+     ]
+    },
+    "required": [
+     "domain_name"
+    ]
+   },
+   "advanced_security_options": {
+    "kinds": {
+     "bool": [
+      "enabled",
+      "internal_user_database_enabled"
+     ]
+    },
+    "object_type": true
+   },
+   "auto_tune_options": {
+    "kinds": {
+     "set(object)": [
+      "maintenance_schedule"
+     ],
+     "string": [
+      "desired_state",
+      "rollback_on_disable"
+     ]
+    },
+    "object_type": true
+   },
+   "auto_tune_options.maintenance_schedule": {
+    "kinds": {
+     "list(object)": [
+      "duration"
+     ],
+     "string": [
+      "cron_expression_for_recurrence",
+      "start_at"
+     ]
+    },
+    "object_type": true
+   },
+   "auto_tune_options.maintenance_schedule.duration": {
+    "kinds": {
+     "number": [
+      "value"
+     ],
+     "string": [
+      "unit"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_config": {
+    "kinds": {
+     "bool": [
+      "dedicated_master_enabled",
+      "warm_enabled",
+      "zone_awareness_enabled"
+     ],
+     "list(object)": [
+      "cold_storage_options",
+      "zone_awareness_config"
+     ],
+     "number": [
+      "dedicated_master_count",
+      "instance_count",
+      "warm_count"
+     ],
+     "string": [
+      "dedicated_master_type",
+      "instance_type",
+      "warm_type"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_config.cold_storage_options": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ]
+    },
+    "object_type": true
+   },
+   "cluster_config.zone_awareness_config": {
+    "kinds": {
+     "number": [
+      "availability_zone_count"
+     ]
+    },
+    "object_type": true
+   },
+   "cognito_options": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "string": [
+      "identity_pool_id",
+      "role_arn",
+      "user_pool_id"
+     ]
+    },
+    "object_type": true
+   },
+   "ebs_options": {
+    "kinds": {
+     "bool": [
+      "ebs_enabled"
+     ],
+     "number": [
+      "iops",
+      "throughput",
+      "volume_size"
+     ],
+     "string": [
+      "volume_type"
+     ]
+    },
+    "object_type": true
+   },
+   "encryption_at_rest": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "string": [
+      "kms_key_id"
+     ]
+    },
+    "object_type": true
+   },
+   "log_publishing_options": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "string": [
+      "cloudwatch_log_group_arn",
+      "log_type"
+     ]
+    },
+    "object_type": true
+   },
+   "node_to_node_encryption": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ]
+    },
+    "object_type": true
+   },
+   "snapshot_options": {
+    "kinds": {
+     "number": [
+      "automated_snapshot_start_hour"
+     ]
+    },
+    "object_type": true
+   },
+   "vpc_options": {
+    "kinds": {
+     "set(string)": [
+      "availability_zones",
+      "security_group_ids",
+      "subnet_ids"
+     ],
+     "string": [
+      "vpc_id"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_elb": {
+   "": {
+    "kinds": {
+     "bool": [
+      "connection_draining",
+      "cross_zone_load_balancing",
+      "internal"
+     ],
+     "list(object)": [
+      "access_logs",
+      "health_check"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "connection_draining_timeout",
+      "idle_timeout"
+     ],
+     "set(object)": [
+      "listener"
+     ],
+     "set(string)": [
+      "availability_zones",
+      "instances",
+      "security_groups",
+      "subnets"
+     ],
+     "string": [
+      "arn",
+      "desync_mitigation_mode",
+      "dns_name",
+      "id",
+      "name",
+      "region",
+      "source_security_group",
+      "source_security_group_id",
+      "zone_id"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "access_logs": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "number": [
+      "interval"
+     ],
+     "string": [
+      "bucket",
+      "bucket_prefix"
+     ]
+    },
+    "object_type": true
+   },
+   "health_check": {
+    "kinds": {
+     "number": [
+      "healthy_threshold",
+      "interval",
+      "timeout",
+      "unhealthy_threshold"
+     ],
+     "string": [
+      "target"
+     ]
+    },
+    "object_type": true
+   },
+   "listener": {
+    "kinds": {
+     "number": [
+      "instance_port",
+      "lb_port"
+     ],
+     "string": [
+      "instance_protocol",
+      "lb_protocol",
+      "ssl_certificate_id"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_elb_hosted_zone_id": {
+   "": {
+    "kinds": {
+     "string": [
+      "id",
+      "region"
+     ]
+    }
+   }
+  },
+  "aws_elb_service_account": {
+   "": {
+    "kinds": {
+     "string": [
+      "arn",
+      "id",
+      "region"
+     ]
+    }
+   }
+  },
+  "aws_emr_release_labels": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "release_labels"
+     ],
+     "single_block": [
+      "filters"
+     ],
+     "string": [
+      "id",
+      "region"
+     ]
+    }
+   },
+   "filters": {
+    "kinds": {
+     "string": [
+      "application",
+      "prefix"
+     ]
+    }
+   }
+  },
+  "aws_emr_supported_instance_types": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "supported_instance_types"
+     ],
+     "string": [
+      "id",
+      "region",
+      "release_label"
+     ]
+    },
+    "required": [
+     "release_label"
+    ]
+   },
+   "supported_instance_types": {
+    "kinds": {
+     "bool": [
+      "ebs_optimized_available",
+      "ebs_optimized_by_default",
+      "ebs_storage_only",
+      "is_64_bits_only"
+     ],
+     "number": [
+      "memory_gb",
+      "number_of_disks",
+      "storage_gb",
+      "vcpu"
+     ],
+     "string": [
+      "architecture",
+      "instance_family_id",
+      "type"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_emrcontainers_virtual_cluster": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "container_provider"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "string": [
+      "arn",
+      "created_at",
+      "id",
+      "name",
+      "region",
+      "state",
+      "virtual_cluster_id"
+     ]
+    },
+    "required": [
+     "virtual_cluster_id"
+    ]
+   },
+   "container_provider": {
+    "kinds": {
+     "list(object)": [
+      "info"
+     ],
+     "string": [
+      "id",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "container_provider.info": {
+    "kinds": {
+     "list(object)": [
+      "eks_info"
+     ]
+    },
+    "object_type": true
+   },
+   "container_provider.info.eks_info": {
+    "kinds": {
+     "string": [
+      "namespace"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_fis_experiment_templates": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "ids"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "string": [
+      "region"
+     ]
+    }
+   }
+  },
+  "aws_fsx_ontap_file_system": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "disk_iops_configuration",
+      "endpoints"
+     ],
+     "list(string)": [
+      "network_interface_ids",
+      "subnet_ids"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "automatic_backup_retention_days",
+      "ha_pairs",
+      "storage_capacity",
+      "throughput_capacity",
+      "throughput_capacity_per_ha_pair"
+     ],
+     "set(string)": [
+      "route_table_ids"
+     ],
+     "string": [
+      "arn",
+      "daily_automatic_backup_start_time",
+      "deployment_type",
+      "dns_name",
+      "endpoint_ip_address_range",
+      "id",
+      "kms_key_id",
+      "network_type",
+      "owner_id",
+      "preferred_subnet_id",
+      "region",
+      "storage_type",
+      "vpc_id",
+      "weekly_maintenance_start_time"
+     ]
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "disk_iops_configuration": {
+    "kinds": {
+     "number": [
+      "iops"
+     ],
+     "string": [
+      "mode"
+     ]
+    },
+    "object_type": true
+   },
+   "endpoints": {
+    "kinds": {
+     "list(object)": [
+      "intercluster",
+      "management"
+     ]
+    },
+    "object_type": true
+   },
+   "endpoints.intercluster": {
+    "kinds": {
+     "set(string)": [
+      "ip_addresses"
+     ],
+     "string": [
+      "dns_name"
+     ]
+    },
+    "object_type": true
+   },
+   "endpoints.management": {
+    "kinds": {
+     "set(string)": [
+      "ip_addresses"
+     ],
+     "string": [
+      "dns_name"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_fsx_ontap_storage_virtual_machine": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "active_directory_configuration",
+      "endpoints"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "set(object)": [
+      "lifecycle_transition_reason"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "arn",
+      "creation_time",
+      "file_system_id",
+      "id",
+      "lifecycle_status",
+      "name",
+      "region",
+      "subtype",
+      "uuid"
+     ]
+    }
+   },
+   "active_directory_configuration": {
+    "kinds": {
+     "list(object)": [
+      "self_managed_active_directory_configuration"
+     ],
+     "string": [
+      "netbios_name"
+     ]
+    },
+    "object_type": true
+   },
+   "active_directory_configuration.self_managed_active_directory_configuration": {
+    "kinds": {
+     "set(string)": [
+      "dns_ips"
+     ],
+     "string": [
+      "domain_name",
+      "file_system_administrators_group",
+      "organizational_unit_distinguished_name",
+      "username"
+     ]
+    },
+    "object_type": true
+   },
+   "endpoints": {
+    "kinds": {
+     "list(object)": [
+      "iscsi",
+      "management",
+      "nfs",
+      "smb"
+     ]
+    },
+    "object_type": true
+   },
+   "endpoints.iscsi": {
+    "kinds": {
+     "set(string)": [
+      "ip_addresses"
+     ],
+     "string": [
+      "dns_name"
+     ]
+    },
+    "object_type": true
+   },
+   "endpoints.management": {
+    "kinds": {
+     "set(string)": [
+      "ip_addresses"
+     ],
+     "string": [
+      "dns_name"
+     ]
+    },
+    "object_type": true
+   },
+   "endpoints.nfs": {
+    "kinds": {
+     "set(string)": [
+      "ip_addresses"
+     ],
+     "string": [
+      "dns_name"
+     ]
+    },
+    "object_type": true
+   },
+   "endpoints.smb": {
+    "kinds": {
+     "set(string)": [
+      "ip_addresses"
+     ],
+     "string": [
+      "dns_name"
+     ]
+    },
+    "object_type": true
+   },
+   "filter": {
+    "kinds": {
+     "list(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   },
+   "lifecycle_transition_reason": {
+    "kinds": {
+     "string": [
+      "message"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_fsx_ontap_storage_virtual_machines": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "ids"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "id",
+      "region"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "list(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   }
+  },
+  "aws_fsx_openzfs_snapshot": {
+   "": {
+    "kinds": {
+     "bool": [
+      "most_recent"
+     ],
+     "list(string)": [
+      "snapshot_ids"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "set_block": [
+      "filter"
+     ],
+     "string": [
+      "arn",
+      "creation_time",
+      "id",
+      "name",
+      "region",
+      "snapshot_id",
+      "volume_id"
+     ]
+    }
+   },
+   "filter": {
+    "kinds": {
+     "list(string)": [
+      "values"
+     ],
+     "string": [
+      "name"
+     ]
+    },
+    "required": [
+     "name",
+     "values"
+    ]
+   }
+  },
+  "aws_fsx_windows_file_system": {
+   "": {
+    "kinds": {
+     "bool": [
+      "copy_tags_to_backups",
+      "skip_final_backup"
+     ],
+     "list(object)": [
+      "audit_log_configuration",
+      "disk_iops_configuration"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "automatic_backup_retention_days",
+      "storage_capacity",
+      "throughput_capacity"
+     ],
+     "set(string)": [
+      "aliases",
+      "network_interface_ids",
+      "security_group_ids",
+      "subnet_ids"
+     ],
+     "string": [
+      "active_directory_id",
+      "arn",
+      "backup_id",
+      "daily_automatic_backup_start_time",
+      "deployment_type",
+      "dns_name",
+      "id",
+      "kms_key_id",
+      "network_type",
+      "owner_id",
+      "preferred_file_server_ip",
+      "preferred_subnet_id",
+      "region",
+      "storage_type",
+      "vpc_id",
+      "weekly_maintenance_start_time"
+     ]
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "audit_log_configuration": {
+    "kinds": {
+     "string": [
+      "audit_log_destination",
+      "file_access_audit_log_level",
+      "file_share_access_audit_log_level"
+     ]
+    },
+    "object_type": true
+   },
+   "disk_iops_configuration": {
+    "kinds": {
+     "number": [
+      "iops"
+     ],
+     "string": [
+      "mode"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_globalaccelerator_accelerator": {
+   "": {
+    "formats": {
+     "arn": "arn"
+    },
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "list(object)": [
+      "attributes",
+      "ip_sets"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "string": [
+      "arn",
+      "dns_name",
+      "dual_stack_dns_name",
+      "hosted_zone_id",
+      "id",
+      "ip_address_type",
+      "name"
+     ]
+    }
+   },
+   "attributes": {
+    "kinds": {
+     "bool": [
+      "flow_logs_enabled"
+     ],
+     "string": [
+      "flow_logs_s3_bucket",
+      "flow_logs_s3_prefix"
+     ]
+    },
+    "object_type": true
+   },
+   "ip_sets": {
+    "kinds": {
+     "list(string)": [
+      "ip_addresses"
+     ],
+     "string": [
+      "ip_family"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_globalaccelerator_custom_routing_accelerator": {
+   "": {
+    "kinds": {
+     "bool": [
+      "enabled"
+     ],
+     "list(object)": [
+      "attributes",
+      "ip_sets"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "string": [
+      "arn",
+      "dns_name",
+      "hosted_zone_id",
+      "id",
+      "ip_address_type",
+      "name"
+     ]
+    }
+   },
+   "attributes": {
+    "kinds": {
+     "bool": [
+      "flow_logs_enabled"
+     ],
+     "string": [
+      "flow_logs_s3_bucket",
+      "flow_logs_s3_prefix"
+     ]
+    },
+    "object_type": true
+   },
+   "ip_sets": {
+    "kinds": {
+     "list(string)": [
+      "ip_addresses"
+     ],
+     "string": [
+      "ip_family"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_glue_catalog": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "catalog_properties",
+      "create_database_default_permissions",
+      "create_table_default_permissions",
+      "federated_catalog",
+      "target_redshift_catalog"
+     ],
+     "map(string)": [
+      "parameters",
+      "tags"
+     ],
+     "string": [
+      "allow_full_table_external_data_access",
+      "arn",
+      "catalog_id",
+      "create_time",
+      "description",
+      "name",
+      "region",
+      "update_time"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "catalog_properties": {
+    "kinds": {
+     "list(object)": [
+      "data_lake_access_properties",
+      "iceberg_optimization_properties"
+     ],
+     "map(string)": [
+      "custom_properties"
+     ]
+    },
+    "object_type": true
+   },
+   "catalog_properties.data_lake_access_properties": {
+    "kinds": {
+     "bool": [
+      "data_lake_access"
+     ],
+     "string": [
+      "catalog_type",
+      "data_transfer_role",
+      "kms_key",
+      "managed_workgroup_name",
+      "managed_workgroup_status",
+      "redshift_database_name",
+      "status_message"
+     ]
+    },
+    "object_type": true
+   },
+   "catalog_properties.iceberg_optimization_properties": {
+    "kinds": {
+     "map(string)": [
+      "compaction",
+      "orphan_file_deletion",
+      "retention"
+     ],
+     "string": [
+      "role_arn"
+     ]
+    },
+    "object_type": true
+   },
+   "create_database_default_permissions": {
+    "kinds": {
+     "list(object)": [
+      "principal"
+     ],
+     "list(string)": [
+      "permissions"
+     ]
+    },
+    "object_type": true
+   },
+   "create_database_default_permissions.principal": {
+    "kinds": {
+     "string": [
+      "data_lake_principal_identifier"
+     ]
+    },
+    "object_type": true
+   },
+   "create_table_default_permissions": {
+    "kinds": {
+     "list(object)": [
+      "principal"
+     ],
+     "list(string)": [
+      "permissions"
+     ]
+    },
+    "object_type": true
+   },
+   "create_table_default_permissions.principal": {
+    "kinds": {
+     "string": [
+      "data_lake_principal_identifier"
+     ]
+    },
+    "object_type": true
+   },
+   "federated_catalog": {
+    "kinds": {
+     "string": [
+      "connection_name",
+      "connection_type",
+      "identifier"
+     ]
+    },
+    "object_type": true
+   },
+   "target_redshift_catalog": {
+    "kinds": {
+     "string": [
+      "catalog_arn"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_glue_catalog_table": {
+   "": {
+    "excluded": {
+     "query_as_of_time": [
+      "transaction_id"
+     ]
+    },
+    "formats": {
+     "query_as_of_time": "rfc3339"
+    },
+    "kinds": {
+     "list(object)": [
+      "partition_index",
+      "partition_keys",
+      "storage_descriptor",
+      "target_table"
+     ],
+     "map(string)": [
+      "parameters"
+     ],
+     "number": [
+      "retention",
+      "transaction_id"
+     ],
+     "string": [
+      "arn",
+      "catalog_id",
+      "database_name",
+      "description",
+      "id",
+      "name",
+      "owner",
+      "query_as_of_time",
+      "region",
+      "table_type",
+      "view_expanded_text",
+      "view_original_text"
+     ]
+    },
+    "lengths": {
+     "name": [
+      1,
+      255
+     ]
+    },
+    "required": [
+     "database_name",
+     "name"
+    ],
+    "whole": [
+     "transaction_id"
+    ]
+   },
+   "partition_index": {
+    "kinds": {
+     "list(string)": [
+      "keys"
+     ],
+     "string": [
+      "index_name",
+      "index_status"
+     ]
+    },
+    "object_type": true
+   },
+   "partition_keys": {
+    "kinds": {
+     "map(string)": [
+      "parameters"
+     ],
+     "string": [
+      "comment",
+      "name",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "storage_descriptor": {
+    "kinds": {
+     "bool": [
+      "compressed",
+      "stored_as_sub_directories"
+     ],
+     "list(object)": [
+      "columns",
+      "schema_reference",
+      "ser_de_info",
+      "skewed_info",
+      "sort_columns"
+     ],
+     "list(string)": [
+      "additional_locations",
+      "bucket_columns"
+     ],
+     "map(string)": [
+      "parameters"
+     ],
+     "number": [
+      "number_of_buckets"
+     ],
+     "string": [
+      "input_format",
+      "location",
+      "output_format"
+     ]
+    },
+    "object_type": true
+   },
+   "storage_descriptor.columns": {
+    "kinds": {
+     "map(string)": [
+      "parameters"
+     ],
+     "string": [
+      "comment",
+      "name",
+      "type"
+     ]
+    },
+    "object_type": true
+   },
+   "storage_descriptor.schema_reference": {
+    "kinds": {
+     "list(object)": [
+      "schema_id"
+     ],
+     "number": [
+      "schema_version_number"
+     ],
+     "string": [
+      "schema_version_id"
+     ]
+    },
+    "object_type": true
+   },
+   "storage_descriptor.schema_reference.schema_id": {
+    "kinds": {
+     "string": [
+      "registry_name",
+      "schema_arn",
+      "schema_name"
+     ]
+    },
+    "object_type": true
+   },
+   "storage_descriptor.ser_de_info": {
+    "kinds": {
+     "map(string)": [
+      "parameters"
+     ],
+     "string": [
+      "name",
+      "serialization_library"
+     ]
+    },
+    "object_type": true
+   },
+   "storage_descriptor.skewed_info": {
+    "kinds": {
+     "list(string)": [
+      "skewed_column_names",
+      "skewed_column_values"
+     ],
+     "map(string)": [
+      "skewed_column_value_location_maps"
+     ]
+    },
+    "object_type": true
+   },
+   "storage_descriptor.sort_columns": {
+    "kinds": {
+     "number": [
+      "sort_order"
+     ],
+     "string": [
+      "column"
+     ]
+    },
+    "object_type": true
+   },
+   "target_table": {
+    "kinds": {
+     "string": [
+      "catalog_id",
+      "database_name",
+      "name",
+      "region"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_glue_connection": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "authentication_configuration",
+      "physical_connection_requirements"
+     ],
+     "list(string)": [
+      "match_criteria"
+     ],
+     "map(string)": [
+      "athena_properties",
+      "connection_properties",
+      "tags"
+     ],
+     "string": [
+      "arn",
+      "catalog_id",
+      "connection_type",
+      "description",
+      "id",
+      "name",
+      "region"
+     ]
+    },
+    "required": [
+     "id"
+    ],
+    "sensitive": [
+     "athena_properties",
+     "connection_properties"
+    ]
+   },
+   "authentication_configuration": {
+    "kinds": {
+     "list(object)": [
+      "basic_authentication_credentials",
+      "oauth2_properties"
+     ],
+     "map(string)": [
+      "custom_authentication_credentials"
+     ],
+     "string": [
+      "authentication_type",
+      "kms_key_arn",
+      "secret_arn"
+     ]
+    },
+    "object_type": true
+   },
+   "authentication_configuration.basic_authentication_credentials": {
+    "kinds": {
+     "string": [
+      "password",
+      "username"
+     ]
+    },
+    "object_type": true
+   },
+   "authentication_configuration.oauth2_properties": {
+    "kinds": {
+     "list(object)": [
+      "authorization_code_properties",
+      "oauth2_client_application",
+      "oauth2_credentials"
+     ],
+     "map(string)": [
+      "token_url_parameters_map"
+     ],
+     "string": [
+      "oauth2_grant_type",
+      "token_url"
+     ]
+    },
+    "object_type": true
+   },
+   "authentication_configuration.oauth2_properties.authorization_code_properties": {
+    "kinds": {
+     "string": [
+      "authorization_code",
+      "redirect_uri"
+     ]
+    },
+    "object_type": true
+   },
+   "authentication_configuration.oauth2_properties.oauth2_client_application": {
+    "kinds": {
+     "string": [
+      "aws_managed_client_application_reference",
+      "user_managed_client_application_client_id"
+     ]
+    },
+    "object_type": true
+   },
+   "authentication_configuration.oauth2_properties.oauth2_credentials": {
+    "kinds": {
+     "string": [
+      "access_token",
+      "jwt_token",
+      "refresh_token",
+      "user_managed_client_application_client_secret"
+     ]
+    },
+    "object_type": true
+   },
+   "physical_connection_requirements": {
+    "kinds": {
+     "set(string)": [
+      "security_group_id_list"
+     ],
+     "string": [
+      "availability_zone",
+      "subnet_id"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_glue_data_catalog_encryption_settings": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "data_catalog_encryption_settings"
+     ],
+     "string": [
+      "catalog_id",
+      "id",
+      "region"
+     ]
+    },
+    "required": [
+     "catalog_id"
+    ]
+   },
+   "data_catalog_encryption_settings": {
+    "kinds": {
+     "list(object)": [
+      "connection_password_encryption",
+      "encryption_at_rest"
+     ]
+    },
+    "object_type": true
+   },
+   "data_catalog_encryption_settings.connection_password_encryption": {
+    "kinds": {
+     "bool": [
+      "return_connection_password_encrypted"
+     ],
+     "string": [
+      "aws_kms_key_id"
+     ]
+    },
+    "object_type": true
+   },
+   "data_catalog_encryption_settings.encryption_at_rest": {
+    "kinds": {
+     "string": [
+      "catalog_encryption_mode",
+      "catalog_encryption_service_role",
+      "sse_aws_kms_key_id"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_glue_registry": {
+   "": {
+    "kinds": {
+     "string": [
+      "arn",
+      "description",
+      "name",
+      "region"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "aws_glue_script": {
+   "": {
+    "kinds": {
+     "block": [
+      "dag_edge",
+      "dag_node"
+     ],
+     "string": [
+      "id",
+      "language",
+      "python_script",
+      "region",
+      "scala_code"
+     ]
+    },
+    "required": [
+     "dag_edge",
+     "dag_node"
+    ],
+    "values": {
+     "language": [
+      "PYTHON",
+      "SCALA"
+     ]
+    }
+   },
+   "dag_edge": {
+    "kinds": {
+     "string": [
+      "source",
+      "target",
+      "target_parameter"
+     ]
+    },
+    "required": [
+     "source",
+     "target"
+    ]
+   },
+   "dag_node": {
+    "kinds": {
+     "block": [
+      "args"
+     ],
+     "number": [
+      "line_number"
+     ],
+     "string": [
+      "id",
+      "node_type"
+     ]
+    },
+    "required": [
+     "args",
+     "id",
+     "node_type"
+    ],
+    "whole": [
+     "line_number"
+    ]
+   },
+   "dag_node.args": {
+    "kinds": {
+     "bool": [
+      "param"
+     ],
+     "string": [
+      "name",
+      "value"
+     ]
+    },
+    "required": [
+     "name",
+     "value"
+    ]
+   }
+  },
+  "aws_grafana_workspace": {
+   "": {
+    "kinds": {
+     "list(string)": [
+      "authentication_providers",
+      "data_sources",
+      "notification_destinations",
+      "organizational_units"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "string": [
+      "account_access_type",
+      "arn",
+      "created_date",
+      "description",
+      "endpoint",
+      "grafana_version",
+      "id",
+      "kms_key_id",
+      "last_updated_date",
+      "name",
+      "organization_role_name",
+      "permission_type",
+      "region",
+      "role_arn",
+      "saml_configuration_status",
+      "stack_set_name",
+      "status",
+      "workspace_id"
+     ]
+    },
+    "required": [
+     "workspace_id"
+    ]
+   }
+  },
+  "aws_guardduty_detector": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "features"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "string": [
+      "arn",
+      "finding_publishing_frequency",
+      "id",
+      "region",
+      "service_role_arn",
+      "status"
+     ]
+    }
+   },
+   "features": {
+    "kinds": {
+     "list(object)": [
+      "additional_configuration"
+     ],
+     "string": [
+      "name",
+      "status"
+     ]
+    },
+    "object_type": true
+   },
+   "features.additional_configuration": {
+    "kinds": {
+     "string": [
+      "name",
+      "status"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_guardduty_finding_ids": {
+   "": {
+    "kinds": {
+     "bool": [
+      "has_findings"
+     ],
+     "list(string)": [
+      "finding_ids"
+     ],
+     "string": [
+      "detector_id",
+      "id",
+      "region"
+     ]
+    },
+    "required": [
+     "detector_id"
+    ]
+   }
+  },
+  "aws_iam_access_keys": {
+   "": {
+    "kinds": {
+     "set(object)": [
+      "access_keys"
+     ],
+     "string": [
+      "id",
+      "user"
+     ]
+    },
+    "required": [
+     "user"
+    ]
+   },
+   "access_keys": {
+    "kinds": {
+     "string": [
+      "access_key_id",
+      "create_date",
+      "status"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_iam_account_alias": {
+   "": {
+    "kinds": {
+     "string": [
+      "account_alias",
+      "id"
+     ]
+    }
+   }
+  },
+  "aws_iam_group": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "users"
+     ],
+     "string": [
+      "arn",
+      "group_id",
+      "group_name",
+      "id",
+      "path"
+     ]
+    },
+    "required": [
+     "group_name"
+    ]
+   },
+   "users": {
+    "kinds": {
+     "string": [
+      "arn",
+      "path",
+      "user_id",
+      "user_name"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_iam_instance_profile": {
+   "": {
+    "kinds": {
+     "string": [
+      "arn",
+      "create_date",
+      "id",
+      "name",
+      "path",
+      "role_arn",
+      "role_id",
+      "role_name"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  "aws_iam_instance_profiles": {
+   "": {
+    "kinds": {
+     "set(string)": [
+      "arns",
+      "names",
+      "paths"
+     ],
+     "string": [
+      "id",
+      "role_name"
+     ]
+    },
+    "lengths": {
+     "role_name": [
+      1,
+      64
+     ]
+    },
+    "refused_characters": {
+     "role_name": " /:#()*!"
+    },
+    "required": [
+     "role_name"
+    ]
+   }
+  },
+  "aws_iam_openid_connect_provider": {
+   "": {
+    "excluded": {
+     "arn": [
+      "url"
+     ]
+    },
+    "formats": {
+     "arn": "arn"
+    },
+    "kinds": {
+     "list(string)": [
+      "client_id_list",
+      "thumbprint_list"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "string": [
+      "arn",
+      "id",
+      "url"
+     ]
+    },
+    "one_of": [
+     [
+      "arn",
+      "url"
+     ]
+    ]
+   }
+  },
+  "aws_iam_outbound_web_identity_federation": {
+   "": {
+    "kinds": {
+     "string": [
+      "issuer_identifier"
+     ]
+    }
+   }
+  },
+  "aws_iam_policy": {
+   "": {
+    "excluded": {
+     "arn": [
+      "name",
+      "path_prefix"
+     ]
+    },
+    "formats": {
+     "arn": "arn"
+    },
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "attachment_count"
+     ],
+     "string": [
+      "arn",
+      "description",
+      "id",
+      "name",
+      "path",
+      "path_prefix",
+      "policy",
+      "policy_id"
+     ]
+    },
+    "lengths": {
+     "path_prefix": [
+      1,
+      512
+     ]
+    }
+   }
+  },
+  "aws_iam_policy_document": {
+   "": {
+    "formats": {
+     "override_policy_documents": "json",
+     "source_policy_documents": "json"
+    },
+    "kinds": {
+     "block": [
+      "statement"
+     ],
+     "list(string)": [
+      "override_policy_documents",
+      "source_policy_documents"
+     ],
+     "string": [
+      "id",
+      "json",
+      "minified_json",
+      "override_json",
+      "policy_id",
+      "source_json",
+      "version"
+     ]
+    }
+   },
+   "statement": {
+    "kinds": {
+     "set(string)": [
+      "actions",
+      "not_actions",
+      "not_resources",
+      "resources"
+     ],
+     "set_block": [
+      "condition",
+      "not_principals",
+      "principals"
+     ],
+     "string": [
+      "effect",
+      "sid"
+     ]
+    },
+    "values": {
+     "effect": [
+      "Allow",
+      "Deny"
+     ]
+    }
+   },
+   "statement.condition": {
+    "kinds": {
+     "list(string)": [
+      "values"
+     ],
+     "string": [
+      "test",
+      "variable"
+     ]
+    },
+    "required": [
+     "test",
+     "values",
+     "variable"
+    ]
+   },
+   "statement.not_principals": {
+    "kinds": {
+     "set(string)": [
+      "identifiers"
+     ],
+     "string": [
+      "type"
+     ]
+    },
+    "required": [
+     "identifiers",
+     "type"
+    ]
+   },
+   "statement.principals": {
+    "kinds": {
+     "set(string)": [
+      "identifiers"
+     ],
+     "string": [
+      "type"
+     ]
+    },
+    "required": [
+     "identifiers",
+     "type"
+    ]
+   }
+  },
+  "aws_iam_principal_policy_simulation": {
+   "": {
+    "formats": {
+     "additional_policies_json": "json",
+     "caller_arn": "arn",
+     "permissions_boundary_policies_json": "json",
+     "policy_source_arn": "arn",
+     "resource_arns": "arn",
+     "resource_policy_json": "json"
+    },
+    "kinds": {
+     "bool": [
+      "all_allowed"
+     ],
+     "set(object)": [
+      "results"
+     ],
+     "set(string)": [
+      "action_names",
+      "additional_policies_json",
+      "permissions_boundary_policies_json",
+      "resource_arns"
+     ],
+     "set_block": [
+      "context"
+     ],
+     "string": [
+      "caller_arn",
+      "id",
+      "policy_source_arn",
+      "resource_handling_option",
+      "resource_owner_account_id",
+      "resource_policy_json"
+     ]
+    },
+    "patterns": {
+     "resource_owner_account_id": "^\\d{12}$"
+    },
+    "required": [
+     "action_names",
+     "policy_source_arn"
+    ]
+   },
+   "context": {
+    "kinds": {
+     "set(string)": [
+      "values"
+     ],
+     "string": [
+      "key",
+      "type"
+     ]
+    },
+    "required": [
+     "key",
+     "type",
+     "values"
+    ]
+   },
+   "results": {
+    "kinds": {
+     "bool": [
+      "allowed"
+     ],
+     "map(string)": [
+      "decision_details"
+     ],
+     "set(object)": [
+      "matched_statements"
+     ],
+     "set(string)": [
+      "missing_context_keys"
+     ],
+     "string": [
+      "action_name",
+      "decision",
+      "resource_arn"
+     ]
+    },
+    "object_type": true
+   },
+   "results.matched_statements": {
+    "kinds": {
+     "string": [
+      "source_policy_id",
+      "source_policy_type"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_iam_role": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "role_last_used"
+     ],
+     "map(string)": [
+      "tags"
+     ],
+     "number": [
+      "max_session_duration"
+     ],
+     "string": [
+      "arn",
+      "assume_role_policy",
+      "create_date",
+      "description",
+      "id",
+      "name",
+      "path",
+      "permissions_boundary",
+      "unique_id"
+     ]
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "role_last_used": {
+    "kinds": {
+     "string": [
+      "last_used_date",
+      "region"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_iam_role_policies": {
+   "": {
+    "kinds": {
+     "set(string)": [
+      "policy_names"
+     ],
+     "string": [
+      "role_name"
+     ]
+    },
+    "lengths": {
+     "role_name": [
+      1,
+      64
+     ]
+    },
+    "refused_characters": {
+     "role_name": " /:#()*!"
+    },
+    "required": [
+     "role_name"
+    ]
+   }
+  },
+  "aws_iam_role_policy_attachments": {
+   "": {
+    "kinds": {
+     "list(object)": [
+      "attached_policies"
+     ],
+     "string": [
+      "path_prefix",
+      "role_name"
+     ]
+    },
+    "required": [
+     "role_name"
+    ]
+   },
+   "attached_policies": {
+    "kinds": {
+     "string": [
+      "policy_arn",
+      "policy_name"
+     ]
+    },
+    "object_type": true
+   }
+  },
+  "aws_iam_roles": {
+   "": {
+    "kinds": {
+     "set(string)": [
+      "arns",
+      "names"
+     ],
+     "string": [
+      "id",
+      "name_regex",
+      "path_prefix"
+     ]
+    }
+   }
+  },
+  "aws_iam_saml_provider": {
+   "": {
+    "formats": {
+     "arn": "arn"
+    },
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "string": [
+      "arn",
+      "create_date",
+      "id",
+      "name",
+      "saml_metadata_document",
+      "saml_provider_uuid",
+      "valid_until"
+     ]
+    },
+    "required": [
+     "arn"
+    ]
+   }
+  },
+  "aws_iam_server_certificate": {
+   "": {
+    "excluded": {
+     "name": [
+      "name_prefix"
+     ]
+    },
+    "kinds": {
+     "bool": [
+      "latest"
+     ],
+     "string": [
+      "arn",
+      "certificate_body",
+      "certificate_chain",
+      "expiration_date",
+      "id",
+      "name",
+      "name_prefix",
+      "path",
+      "path_prefix",
+      "upload_date"
+     ]
+    },
+    "lengths": {
+     "name": [
+      null,
+      128
+     ],
+     "name_prefix": [
+      null,
+      102
+     ]
+    }
+   }
+  },
+  "aws_iam_session_context": {
+   "": {
+    "formats": {
+     "arn": "arn"
+    },
+    "kinds": {
+     "string": [
+      "arn",
+      "id",
+      "issuer_arn",
+      "issuer_id",
+      "issuer_name",
+      "session_name"
+     ]
+    },
+    "required": [
+     "arn"
+    ]
+   }
+  },
+  "aws_iam_user": {
+   "": {
+    "kinds": {
+     "map(string)": [
+      "tags"
+     ],
+     "string": [
+      "arn",
+      "id",
+      "path",
+      "permissions_boundary",
+      "user_id",
+      "user_name"
+     ]
+    },
+    "required": [
+     "user_name"
+    ]
+   }
+  },
+  "aws_iam_user_ssh_key": {
+   "": {
+    "kinds": {
+     "string": [
+      "encoding",
+      "fingerprint",
+      "id",
+      "public_key",
+      "ssh_public_key_id",
+      "status",
+      "username"
+     ]
+    },
+    "required": [
+     "encoding",
+     "ssh_public_key_id",
+     "username"
+    ],
+    "values": {
+     "encoding": [
+      "SSH",
+      "PEM"
+     ]
+    }
+   }
+  },
+  "aws_iam_users": {
+   "": {
+    "kinds": {
+     "set(string)": [
+      "arns",
+      "names"
+     ],
+     "string": [
+      "id",
+      "name_regex",
+      "path_prefix"
+     ]
+    }
+   }
+  },
+  "aws_identitystore_group": {
+   "": {
+    "excluded": {
+     "alternate_identifier": [
+      "group_id"
+     ]
+    },
+    "kinds": {
+     "list(object)": [
+      "external_ids"
+     ],
+     "single_block": [
+      "alternate_identifier"
+     ],
+     "string": [
+      "description",
+      "display_name",
+      "group_id",
+      "id",
+      "identity_store_id",
+      "region"
+     ]
+    },
+    "lengths": {
+     "group_id": [
+      1,
+      47
+     ],
+     "identity_store_id": [
+      1,
+      64
+     ]
+    },
+    "one_of": [
+     [
+      "alternate_identifier",
+      "group_id"
+     ]
+    ],
+    "required": [
+     "identity_store_id"
+    ]
+   },
+   "alternate_identifier": {
+    "excluded": {
+     "external_id": [
+      "unique_attribute"
+     ]
+    },
+    "kinds": {
+     "single_block": [
+      "external_id",
+      "unique_attribute"
+     ]
+    },
+    "one_of": [
+     [
+      "external_id",
+      "unique_attribute"
+     ]
+    ]
+   },
+   "alternate_identifier.external_id": {
+    "kinds": {
+     "string": [
+      "id",
+      "issuer"
+     ]
+    },
+    "required": [
+     "id",
+     "issuer"
+    ]
+   },
+   "alternate_identifier.unique_attribute": {
+    "kinds": {
+     "string": [
+      "attribute_path",
+      "attribute_value"
+     ]
+    },
+    "required": [
+     "attribute_path",
+     "attribute_value"
+    ]
+   },
+   "external_ids": {
+    "kinds": {
+     "string": [
+      "id",
+      "issuer"
+     ]
+    },
+    "object_type": true
+   }
+  }
+ },
+ "provider": "aws",
+ "provider_arguments": {
+  "": {
+   "kinds": {
+    "block": [
+     "assume_role",
+     "assume_role_with_web_identity",
+     "default_tags",
+     "ignore_tags"
+    ],
+    "bool": [
+     "insecure",
+     "s3_use_path_style",
+     "skip_credentials_validation",
+     "skip_region_validation",
+     "skip_requesting_account_id",
+     "use_dualstack_endpoint",
+     "use_fips_endpoint"
+    ],
+    "list(string)": [
+     "shared_config_files",
+     "shared_credentials_files",
+     "user_agent"
+    ],
+    "number": [
+     "max_retries",
+     "token_bucket_rate_limiter_capacity"
+    ],
+    "set(string)": [
+     "allowed_account_ids",
+     "forbidden_account_ids"
+    ],
+    "set_block": [
+     "endpoints"
+    ],
+    "string": [
+     "access_key",
+     "custom_ca_bundle",
+     "ec2_metadata_service_endpoint",
+     "ec2_metadata_service_endpoint_mode",
+     "http_proxy",
+     "https_proxy",
+     "no_proxy",
+     "profile",
+     "region",
+     "retry_mode",
+     "s3_us_east_1_regional_endpoint",
+     "secret_key",
+     "skip_metadata_api_check",
+     "sts_region",
+     "tag_policy_compliance",
+     "token"
+    ]
+   }
+  },
+  "assume_role": {
+   "kinds": {
+    "map(string)": [
+     "tags"
+    ],
+    "set(string)": [
+     "policy_arns",
+     "transitive_tag_keys"
+    ],
+    "string": [
+     "duration",
+     "external_id",
+     "policy",
+     "role_arn",
+     "session_name",
+     "source_identity"
+    ]
+   }
+  },
+  "assume_role_with_web_identity": {
+   "kinds": {
+    "set(string)": [
+     "policy_arns"
+    ],
+    "string": [
+     "duration",
+     "policy",
+     "role_arn",
+     "session_name",
+     "web_identity_token",
+     "web_identity_token_file"
+    ]
+   }
+  },
+  "default_tags": {
+   "kinds": {
+    "map(string)": [
+     "tags"
+    ]
+   }
+  },
+  "endpoints": {
+   "kinds": {
+    "string": [
+     "accessanalyzer",
+     "account",
+     "accountaccess",
+     "acm",
+     "acmpca",
+     "agentregistry",
+     "amg",
+     "amp",
+     "amplify",
+     "apigateway",
+     "apigatewayv2",
+     "appautoscaling",
+     "appconfig",
+     "appfabric",
+     "appflow",
+     "appintegrations",
+     "appintegrationsservice",
+     "applicationautoscaling",
+     "applicationinsights",
+     "applicationsignals",
+     "appmesh",
+     "appregistry",
+     "apprunner",
+     "appstream",
+     "appsync",
+     "arcregionswitch",
+     "arczonalshift",
+     "athena",
+     "auditmanager",
+     "autoscaling",
+     "autoscalingplans",
+     "backup",
+     "batch",
+     "bcmdataexports",
+     "beanstalk",
+     "bedrock",
+     "bedrockagent",
+     "bedrockagentcore",
+     "bedrockdataautomation",
+     "bedrockruntime",
+     "billing",
+     "budgets",
+     "ce",
+     "chatbot",
+     "chime",
+     "chimesdkmediapipelines",
+     "chimesdkvoice",
+     "cleanrooms",
+     "cloud9",
+     "cloudcontrol",
+     "cloudcontrolapi",
+     "cloudformation",
+     "cloudfront",
+     "cloudfrontkeyvaluestore",
+     "cloudhsm",
+     "cloudhsmv2",
+     "cloudsearch",
+     "cloudtrail",
+     "cloudwatch",
+     "cloudwatchevents",
+     "cloudwatchevidently",
+     "cloudwatchlog",
+     "cloudwatchlogs",
+     "cloudwatchobservabilityaccessmanager",
+     "cloudwatchomni",
+     "cloudwatchrum",
+     "codeartifact",
+     "codebuild",
+     "codecatalyst",
+     "codecommit",
+     "codeconnections",
+     "codedeploy",
+     "codeguruprofiler",
+     "codegurureviewer",
+     "codepipeline",
+     "codestarconnections",
+     "codestarnotifications",
+     "cognitoidentity",
+     "cognitoidentityprovider",
+     "cognitoidp",
+     "comprehend",
+     "computeoptimizer",
+     "config",
+     "configservice",
+     "connect",
+     "connectcases",
+     "continuum",
+     "controltower",
+     "costandusagereportservice",
+     "costexplorer",
+     "costoptimizationhub",
+     "cur",
+     "customerprofiles",
+     "databasemigration",
+     "databasemigrationservice",
+     "databrew",
+     "dataexchange",
+     "datapipeline",
+     "datasync",
+     "datazone",
+     "dax",
+     "deploy",
+     "detective",
+     "devicefarm",
+     "devopsagent",
+     "devopsguru",
+     "directconnect",
+     "directoryservice",
+     "directoryservicedata",
+     "dlm",
+     "dms",
+     "docdb",
+     "docdbelastic",
+     "drs",
+     "ds",
+     "dsql",
+     "dynamodb",
+     "ec2",
+     "ecr",
+     "ecrpublic",
+     "ecs",
+     "efs",
+     "eks",
+     "elasticache",
+     "elasticbeanstalk",
+     "elasticloadbalancing",
+     "elasticloadbalancingv2",
+     "elasticsearch",
+     "elasticsearchservice",
+     "elastictranscoder",
+     "elb",
+     "elbv2",
+     "emr",
+     "emrcontainers",
+     "emrserverless",
+     "es",
+     "eventbridge",
+     "eventbridgev2",
+     "events",
+     "evidently",
+     "evs",
+     "finspace",
+     "firehose",
+     "fis",
+     "fms",
+     "fsx",
+     "gamelift",
+     "glacier",
+     "globalaccelerator",
+     "glue",
+     "gluedatabrew",
+     "grafana",
+     "greengrass",
+     "groundstation",
+     "guardduty",
+     "healthlake",
+     "iam",
+     "identitystore",
+     "imagebuilder",
+     "inspector",
+     "inspector2",
+     "inspectorv2",
+     "interconnect",
+     "internetmonitor",
+     "invoicing",
+     "iot",
+     "ivs",
+     "ivschat",
+     "kafka",
+     "kafkaconnect",
+     "kendra",
+     "keyspaces",
+     "kinesis",
+     "kinesisanalytics",
+     "kinesisanalyticsv2",
+     "kinesisvideo",
+     "kms",
+     "lakeformation",
+     "lambda",
+     "lambdacore",
+     "lambdamicrovms",
+     "lambdaweb",
+     "launchwizard",
+     "lex",
+     "lexmodelbuilding",
+     "lexmodelbuildingservice",
+     "lexmodels",
+     "lexmodelsv2",
+     "lexv2models",
+     "licensemanager",
+     "lightsail",
+     "location",
+     "locationservice",
+     "logs",
+     "m2",
+     "macie2",
+     "mailmanager",
+     "managedgrafana",
+     "mediaconnect",
+     "mediaconvert",
+     "medialive",
+     "mediapackage",
+     "mediapackagev2",
+     "mediapackagevod",
+     "mediastore",
+     "memorydb",
+     "mgn",
+     "mpa",
+     "mq",
+     "msk",
+     "mwaa",
+     "mwaaserverless",
+     "neptune",
+     "neptunegraph",
+     "networkfirewall",
+     "networkflowmonitor",
+     "networkmanager",
+     "networkmonitor",
+     "networksecuritymanager",
+     "notifications",
+     "notificationscontacts",
+     "oam",
+     "observabilityadmin",
+     "odb",
+     "opensearch",
+     "opensearchingestion",
+     "opensearchserverless",
+     "opensearchservice",
+     "organizations",
+     "osis",
+     "outposts",
+     "paymentcryptography",
+     "pcaconnectorad",
+     "pcs",
+     "pinpoint",
+     "pinpointsmsvoicev2",
+     "pipes",
+     "polly",
+     "pricing",
+     "pricingplanmanager",
+     "prometheus",
+     "prometheusservice",
+     "qbusiness",
+     "qldb",
+     "quicksight",
+     "ram",
+     "rbin",
+     "rds",
+     "rdsdata",
+     "rdsdataservice",
+     "recyclebin",
+     "redshift",
+     "redshiftdata",
+     "redshiftdataapiservice",
+     "redshiftserverless",
+     "rekognition",
+     "resiliencehub",
+     "resiliencehubv2",
+     "resourceexplorer2",
+     "resourcegroups",
+     "resourcegroupstagging",
+     "resourcegroupstaggingapi",
+     "rolesanywhere",
+     "route53",
+     "route53domains",
+     "route53profiles",
+     "route53recoverycontrolconfig",
+     "route53recoveryreadiness",
+     "route53resolver",
+     "rum",
+     "s3",
+     "s3api",
+     "s3control",
+     "s3files",
+     "s3outposts",
+     "s3tables",
+     "s3vectors",
+     "sagemaker",
+     "savingsplans",
+     "scheduler",
+     "schemas",
+     "secretsmanager",
+     "securityhub",
+     "securityir",
+     "securitylake",
+     "serverlessapplicationrepository",
+     "serverlessapprepo",
+     "serverlessrepo",
+     "servicecatalog",
+     "servicecatalogappregistry",
+     "servicediscovery",
+     "servicequotas",
+     "ses",
+     "sesv2",
+     "sfn",
+     "shield",
+     "signer",
+     "sns",
+     "sqs",
+     "ssm",
+     "ssmcontacts",
+     "ssmincidents",
+     "ssmquicksetup",
+     "ssmsap",
+     "sso",
+     "ssoadmin",
+     "stepfunctions",
+     "storagegateway",
+     "sts",
+     "swf",
+     "synthetics",
+     "taxsettings",
+     "timestreaminfluxdb",
+     "timestreamquery",
+     "timestreamwrite",
+     "transcribe",
+     "transcribeservice",
+     "transfer",
+     "uxc",
+     "verifiedpermissions",
+     "vpclattice",
+     "waf",
+     "wafregional",
+     "wafv2",
+     "wellarchitected",
+     "workmail",
+     "workspaces",
+     "workspacesweb",
+     "xray"
+    ]
+   }
+  },
+  "ignore_tags": {
+   "kinds": {
+    "set(string)": [
+     "key_prefixes",
+     "keys"
+    ]
+   }
+  }
+ },
+ "provider_block": {
+  "": [
+   "access_key",
+   "allowed_account_ids",
+   "assume_role",
+   "assume_role_with_web_identity",
+   "custom_ca_bundle",
+   "default_tags",
+   "ec2_metadata_service_endpoint",
+   "ec2_metadata_service_endpoint_mode",
+   "endpoints",
+   "forbidden_account_ids",
+   "http_proxy",
+   "https_proxy",
+   "ignore_tags",
+   "insecure",
+   "max_retries",
+   "no_proxy",
+   "profile",
+   "region",
+   "retry_mode",
+   "s3_us_east_1_regional_endpoint",
+   "s3_use_path_style",
+   "secret_key",
+   "shared_config_files",
+   "shared_credentials_files",
+   "skip_credentials_validation",
+   "skip_metadata_api_check",
+   "skip_region_validation",
+   "skip_requesting_account_id",
+   "sts_region",
+   "tag_policy_compliance",
+   "token",
+   "token_bucket_rate_limiter_capacity",
+   "use_dualstack_endpoint",
+   "use_fips_endpoint",
+   "user_agent"
+  ],
+  "assume_role": [
+   "duration",
+   "external_id",
+   "policy",
+   "policy_arns",
+   "role_arn",
+   "session_name",
+   "source_identity",
+   "tags",
+   "transitive_tag_keys"
+  ],
+  "assume_role_with_web_identity": [
+   "duration",
+   "policy",
+   "policy_arns",
+   "role_arn",
+   "session_name",
+   "web_identity_token",
+   "web_identity_token_file"
+  ],
+  "default_tags": [
+   "tags"
+  ],
+  "endpoints": [
+   "accessanalyzer",
+   "account",
+   "accountaccess",
+   "acm",
+   "acmpca",
+   "agentregistry",
+   "amg",
+   "amp",
+   "amplify",
+   "apigateway",
+   "apigatewayv2",
+   "appautoscaling",
+   "appconfig",
+   "appfabric",
+   "appflow",
+   "appintegrations",
+   "appintegrationsservice",
+   "applicationautoscaling",
+   "applicationinsights",
+   "applicationsignals",
+   "appmesh",
+   "appregistry",
+   "apprunner",
+   "appstream",
+   "appsync",
+   "arcregionswitch",
+   "arczonalshift",
+   "athena",
+   "auditmanager",
+   "autoscaling",
+   "autoscalingplans",
+   "backup",
+   "batch",
+   "bcmdataexports",
+   "beanstalk",
+   "bedrock",
+   "bedrockagent",
+   "bedrockagentcore",
+   "bedrockdataautomation",
+   "bedrockruntime",
+   "billing",
+   "budgets",
+   "ce",
+   "chatbot",
+   "chime",
+   "chimesdkmediapipelines",
+   "chimesdkvoice",
+   "cleanrooms",
+   "cloud9",
+   "cloudcontrol",
+   "cloudcontrolapi",
+   "cloudformation",
+   "cloudfront",
+   "cloudfrontkeyvaluestore",
+   "cloudhsm",
+   "cloudhsmv2",
+   "cloudsearch",
+   "cloudtrail",
+   "cloudwatch",
+   "cloudwatchevents",
+   "cloudwatchevidently",
+   "cloudwatchlog",
+   "cloudwatchlogs",
+   "cloudwatchobservabilityaccessmanager",
+   "cloudwatchomni",
+   "cloudwatchrum",
+   "codeartifact",
+   "codebuild",
+   "codecatalyst",
+   "codecommit",
+   "codeconnections",
+   "codedeploy",
+   "codeguruprofiler",
+   "codegurureviewer",
+   "codepipeline",
+   "codestarconnections",
+   "codestarnotifications",
+   "cognitoidentity",
+   "cognitoidentityprovider",
+   "cognitoidp",
+   "comprehend",
+   "computeoptimizer",
+   "config",
+   "configservice",
+   "connect",
+   "connectcases",
+   "continuum",
+   "controltower",
+   "costandusagereportservice",
+   "costexplorer",
+   "costoptimizationhub",
+   "cur",
+   "customerprofiles",
+   "databasemigration",
+   "databasemigrationservice",
+   "databrew",
+   "dataexchange",
+   "datapipeline",
+   "datasync",
+   "datazone",
+   "dax",
+   "deploy",
+   "detective",
+   "devicefarm",
+   "devopsagent",
+   "devopsguru",
+   "directconnect",
+   "directoryservice",
+   "directoryservicedata",
+   "dlm",
+   "dms",
+   "docdb",
+   "docdbelastic",
+   "drs",
+   "ds",
+   "dsql",
+   "dynamodb",
+   "ec2",
+   "ecr",
+   "ecrpublic",
+   "ecs",
+   "efs",
+   "eks",
+   "elasticache",
+   "elasticbeanstalk",
+   "elasticloadbalancing",
+   "elasticloadbalancingv2",
+   "elasticsearch",
+   "elasticsearchservice",
+   "elastictranscoder",
+   "elb",
+   "elbv2",
+   "emr",
+   "emrcontainers",
+   "emrserverless",
+   "es",
+   "eventbridge",
+   "eventbridgev2",
+   "events",
+   "evidently",
+   "evs",
+   "finspace",
+   "firehose",
+   "fis",
+   "fms",
+   "fsx",
+   "gamelift",
+   "glacier",
+   "globalaccelerator",
+   "glue",
+   "gluedatabrew",
+   "grafana",
+   "greengrass",
+   "groundstation",
+   "guardduty",
+   "healthlake",
+   "iam",
+   "identitystore",
+   "imagebuilder",
+   "inspector",
+   "inspector2",
+   "inspectorv2",
+   "interconnect",
+   "internetmonitor",
+   "invoicing",
+   "iot",
+   "ivs",
+   "ivschat",
+   "kafka",
+   "kafkaconnect",
+   "kendra",
+   "keyspaces",
+   "kinesis",
+   "kinesisanalytics",
+   "kinesisanalyticsv2",
+   "kinesisvideo",
+   "kms",
+   "lakeformation",
+   "lambda",
+   "lambdacore",
+   "lambdamicrovms",
+   "lambdaweb",
+   "launchwizard",
+   "lex",
+   "lexmodelbuilding",
+   "lexmodelbuildingservice",
+   "lexmodels",
+   "lexmodelsv2",
+   "lexv2models",
+   "licensemanager",
+   "lightsail",
+   "location",
+   "locationservice",
+   "logs",
+   "m2",
+   "macie2",
+   "mailmanager",
+   "managedgrafana",
+   "mediaconnect",
+   "mediaconvert",
+   "medialive",
+   "mediapackage",
+   "mediapackagev2",
+   "mediapackagevod",
+   "mediastore",
+   "memorydb",
+   "mgn",
+   "mpa",
+   "mq",
+   "msk",
+   "mwaa",
+   "mwaaserverless",
+   "neptune",
+   "neptunegraph",
+   "networkfirewall",
+   "networkflowmonitor",
+   "networkmanager",
+   "networkmonitor",
+   "networksecuritymanager",
+   "notifications",
+   "notificationscontacts",
+   "oam",
+   "observabilityadmin",
+   "odb",
+   "opensearch",
+   "opensearchingestion",
+   "opensearchserverless",
+   "opensearchservice",
+   "organizations",
+   "osis",
+   "outposts",
+   "paymentcryptography",
+   "pcaconnectorad",
+   "pcs",
+   "pinpoint",
+   "pinpointsmsvoicev2",
+   "pipes",
+   "polly",
+   "pricing",
+   "pricingplanmanager",
+   "prometheus",
+   "prometheusservice",
+   "qbusiness",
+   "qldb",
+   "quicksight",
+   "ram",
+   "rbin",
+   "rds",
+   "rdsdata",
+   "rdsdataservice",
+   "recyclebin",
+   "redshift",
+   "redshiftdata",
+   "redshiftdataapiservice",
+   "redshiftserverless",
+   "rekognition",
+   "resiliencehub",
+   "resiliencehubv2",
+   "resourceexplorer2",
+   "resourcegroups",
+   "resourcegroupstagging",
+   "resourcegroupstaggingapi",
+   "rolesanywhere",
+   "route53",
+   "route53domains",
+   "route53profiles",
+   "route53recoverycontrolconfig",
+   "route53recoveryreadiness",
+   "route53resolver",
+   "rum",
+   "s3",
+   "s3api",
+   "s3control",
+   "s3files",
+   "s3outposts",
+   "s3tables",
+   "s3vectors",
+   "sagemaker",
+   "savingsplans",
+   "scheduler",
+   "schemas",
+   "secretsmanager",
+   "securityhub",
+   "securityir",
+   "securitylake",
+   "serverlessapplicationrepository",
+   "serverlessapprepo",
+   "serverlessrepo",
+   "servicecatalog",
+   "servicecatalogappregistry",
+   "servicediscovery",
+   "servicequotas",
+   "ses",
+   "sesv2",
+   "sfn",
+   "shield",
+   "signer",
+   "sns",
+   "sqs",
+   "ssm",
+   "ssmcontacts",
+   "ssmincidents",
+   "ssmquicksetup",
+   "ssmsap",
+   "sso",
+   "ssoadmin",
+   "stepfunctions",
+   "storagegateway",
+   "sts",
+   "swf",
+   "synthetics",
+   "taxsettings",
+   "timestreaminfluxdb",
+   "timestreamquery",
+   "timestreamwrite",
+   "transcribe",
+   "transcribeservice",
+   "transfer",
+   "uxc",
+   "verifiedpermissions",
+   "vpclattice",
+   "waf",
+   "wafregional",
+   "wafv2",
+   "wellarchitected",
+   "workmail",
+   "workspaces",
+   "workspacesweb",
+   "xray"
+  ],
+  "ignore_tags": [
+   "key_prefixes",
+   "keys"
+  ]
+ },
+ "provider_version": "6.75.0",
+ "resources": {
+  "aws_ec2_spot_price": {
+   "": [
+    "availability_zone",
+    "filter",
+    "id",
+    "instance_type",
+    "region",
+    "spot_price",
+    "spot_price_timestamp",
+    "timeouts"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_ec2_transit_gateway": {
+   "": [
+    "amazon_side_asn",
+    "arn",
+    "association_default_route_table_id",
+    "auto_accept_shared_attachments",
+    "default_route_table_association",
+    "default_route_table_propagation",
+    "description",
+    "dns_support",
+    "encryption_support",
+    "filter",
+    "id",
+    "multicast_support",
+    "owner_id",
+    "propagation_default_route_table_id",
+    "region",
+    "security_group_referencing_support",
+    "tags",
+    "timeouts",
+    "transit_gateway_cidr_blocks",
+    "vpn_ecmp_support"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_ec2_transit_gateway_attachment": {
+   "": [
+    "arn",
+    "association_state",
+    "association_transit_gateway_route_table_id",
+    "filter",
+    "id",
+    "region",
+    "resource_id",
+    "resource_owner_id",
+    "resource_type",
+    "state",
+    "tags",
+    "transit_gateway_attachment_id",
+    "transit_gateway_id",
+    "transit_gateway_owner_id"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ]
+  },
+  "aws_ec2_transit_gateway_attachments": {
+   "": [
+    "filter",
+    "id",
+    "ids",
+    "region",
+    "tags",
+    "timeouts"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_ec2_transit_gateway_connect": {
+   "": [
+    "filter",
+    "id",
+    "protocol",
+    "region",
+    "tags",
+    "timeouts",
+    "transit_gateway_connect_id",
+    "transit_gateway_id",
+    "transport_attachment_id"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_ec2_transit_gateway_connect_peer": {
+   "": [
+    "arn",
+    "bgp_asn",
+    "bgp_peer_address",
+    "bgp_transit_gateway_addresses",
+    "filter",
+    "id",
+    "inside_cidr_blocks",
+    "peer_address",
+    "region",
+    "tags",
+    "timeouts",
+    "transit_gateway_address",
+    "transit_gateway_attachment_id",
+    "transit_gateway_connect_peer_id"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_ec2_transit_gateway_dx_gateway_attachment": {
+   "": [
+    "arn",
+    "dx_gateway_id",
+    "filter",
+    "id",
+    "region",
+    "tags",
+    "timeouts",
+    "transit_gateway_id"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_ec2_transit_gateway_multicast_domain": {
+   "": [
+    "arn",
+    "associations",
+    "auto_accept_shared_associations",
+    "filter",
+    "id",
+    "igmpv2_support",
+    "members",
+    "owner_id",
+    "region",
+    "sources",
+    "state",
+    "static_sources_support",
+    "tags",
+    "timeouts",
+    "transit_gateway_attachment_id",
+    "transit_gateway_id",
+    "transit_gateway_multicast_domain_id"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_ec2_transit_gateway_peering_attachment": {
+   "": [
+    "arn",
+    "filter",
+    "id",
+    "peer_account_id",
+    "peer_region",
+    "peer_transit_gateway_id",
+    "region",
+    "state",
+    "tags",
+    "timeouts",
+    "transit_gateway_id"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_ec2_transit_gateway_peering_attachments": {
+   "": [
+    "filter",
+    "id",
+    "ids",
+    "region",
+    "timeouts"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_ec2_transit_gateway_route_table": {
+   "": [
+    "arn",
+    "default_association_route_table",
+    "default_propagation_route_table",
+    "filter",
+    "id",
+    "region",
+    "tags",
+    "timeouts",
+    "transit_gateway_id"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_ec2_transit_gateway_route_table_associations": {
+   "": [
+    "filter",
+    "id",
+    "ids",
+    "region",
+    "timeouts",
+    "transit_gateway_route_table_id"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_ec2_transit_gateway_route_table_propagations": {
+   "": [
+    "filter",
+    "id",
+    "ids",
+    "region",
+    "timeouts",
+    "transit_gateway_route_table_id"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_ec2_transit_gateway_route_table_routes": {
+   "": [
+    "filter",
+    "id",
+    "region",
+    "routes",
+    "transit_gateway_route_table_id"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ]
+  },
+  "aws_ec2_transit_gateway_route_tables": {
+   "": [
+    "filter",
+    "id",
+    "ids",
+    "region",
+    "tags",
+    "timeouts"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_ec2_transit_gateway_vpc_attachment": {
+   "": [
+    "appliance_mode_support",
+    "arn",
+    "dns_support",
+    "filter",
+    "id",
+    "ipv6_support",
+    "region",
+    "security_group_referencing_support",
+    "subnet_ids",
+    "tags",
+    "timeouts",
+    "transit_gateway_id",
+    "vpc_id",
+    "vpc_owner_id"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_ec2_transit_gateway_vpc_attachments": {
+   "": [
+    "filter",
+    "id",
+    "ids",
+    "region",
+    "timeouts"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_ec2_transit_gateway_vpn_attachment": {
+   "": [
+    "filter",
+    "id",
+    "region",
+    "tags",
+    "timeouts",
+    "transit_gateway_id",
+    "vpn_connection_id"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_ecr_authorization_token": {
+   "": [
+    "authorization_token",
+    "expires_at",
+    "id",
+    "password",
+    "proxy_endpoint",
+    "region",
+    "registry_id",
+    "user_name"
+   ]
+  },
+  "aws_ecr_image": {
+   "": [
+    "id",
+    "image_digest",
+    "image_pushed_at",
+    "image_size_in_bytes",
+    "image_tag",
+    "image_tags",
+    "image_uri",
+    "most_recent",
+    "region",
+    "registry_id",
+    "repository_name"
+   ]
+  },
+  "aws_ecr_images": {
+   "": [
+    "image_ids",
+    "region",
+    "registry_id",
+    "repository_name"
+   ]
+  },
+  "aws_ecr_lifecycle_policy_document": {
+   "": [
+    "json",
+    "rule"
+   ],
+   "rule": [
+    "action",
+    "description",
+    "priority",
+    "selection"
+   ],
+   "rule.action": [
+    "target_storage_class",
+    "type"
+   ],
+   "rule.selection": [
+    "count_number",
+    "count_type",
+    "count_unit",
+    "storage_class",
+    "tag_pattern_list",
+    "tag_prefix_list",
+    "tag_status"
+   ]
+  },
+  "aws_ecr_pull_through_cache_rule": {
+   "": [
+    "credential_arn",
+    "custom_role_arn",
+    "ecr_repository_prefix",
+    "id",
+    "region",
+    "registry_id",
+    "upstream_registry_url",
+    "upstream_repository_prefix"
+   ]
+  },
+  "aws_ecr_repositories": {
+   "": [
+    "id",
+    "names",
+    "region"
+   ]
+  },
+  "aws_ecr_repository": {
+   "": [
+    "arn",
+    "encryption_configuration",
+    "id",
+    "image_scanning_configuration",
+    "image_tag_mutability",
+    "image_tag_mutability_exclusion_filter",
+    "most_recent_image_tags",
+    "name",
+    "region",
+    "registry_id",
+    "repository_url",
+    "tags"
+   ]
+  },
+  "aws_ecr_repository_creation_template": {
+   "": [
+    "applied_for",
+    "custom_role_arn",
+    "description",
+    "encryption_configuration",
+    "id",
+    "image_tag_mutability",
+    "image_tag_mutability_exclusion_filter",
+    "lifecycle_policy",
+    "prefix",
+    "region",
+    "registry_id",
+    "repository_policy",
+    "resource_tags"
+   ]
+  },
+  "aws_ecrpublic_authorization_token": {
+   "": [
+    "authorization_token",
+    "expires_at",
+    "id",
+    "password",
+    "region",
+    "user_name"
+   ]
+  },
+  "aws_ecrpublic_images": {
+   "": [
+    "image_ids",
+    "images",
+    "region",
+    "registry_id",
+    "repository_name"
+   ],
+   "image_ids": [
+    "image_digest",
+    "image_tag"
+   ]
+  },
+  "aws_ecs_cluster": {
+   "": [
+    "arn",
+    "cluster_name",
+    "id",
+    "pending_tasks_count",
+    "region",
+    "registered_container_instances_count",
+    "running_tasks_count",
+    "service_connect_defaults",
+    "setting",
+    "status",
+    "tags"
+   ]
+  },
+  "aws_ecs_clusters": {
+   "": [
+    "cluster_arns",
+    "region"
+   ]
+  },
+  "aws_ecs_container_definition": {
+   "": [
+    "container_name",
+    "cpu",
+    "disable_networking",
+    "docker_labels",
+    "environment",
+    "id",
+    "image",
+    "image_digest",
+    "memory",
+    "memory_reservation",
+    "region",
+    "task_definition"
+   ]
+  },
+  "aws_ecs_service": {
+   "": [
+    "arn",
+    "availability_zone_rebalancing",
+    "capacity_provider_strategy",
+    "cluster_arn",
+    "created_at",
+    "created_by",
+    "deployment_configuration",
+    "deployment_controller",
+    "deployments",
+    "desired_count",
+    "enable_ecs_managed_tags",
+    "enable_execute_command",
+    "events",
+    "health_check_grace_period_seconds",
+    "iam_role",
+    "id",
+    "launch_type",
+    "load_balancer",
+    "network_configuration",
+    "ordered_placement_strategy",
+    "pending_count",
+    "placement_constraints",
+    "platform_family",
+    "platform_version",
+    "propagate_tags",
+    "region",
+    "running_count",
+    "scheduling_strategy",
+    "service_name",
+    "service_registries",
+    "status",
+    "tags",
+    "task_definition",
+    "task_sets"
+   ]
+  },
+  "aws_ecs_task_definition": {
+   "": [
+    "arn",
+    "arn_without_revision",
+    "container_definitions",
+    "cpu",
+    "enable_fault_injection",
+    "ephemeral_storage",
+    "execution_role_arn",
+    "family",
+    "id",
+    "ipc_mode",
+    "memory",
+    "network_mode",
+    "pid_mode",
+    "placement_constraints",
+    "proxy_configuration",
+    "region",
+    "requires_compatibilities",
+    "revision",
+    "runtime_platform",
+    "status",
+    "task_definition",
+    "task_role_arn",
+    "volume"
+   ]
+  },
+  "aws_ecs_task_execution": {
+   "": [
+    "capacity_provider_strategy",
+    "client_token",
+    "cluster",
+    "desired_count",
+    "enable_ecs_managed_tags",
+    "enable_execute_command",
+    "group",
+    "id",
+    "launch_type",
+    "network_configuration",
+    "overrides",
+    "placement_constraints",
+    "placement_strategy",
+    "platform_version",
+    "propagate_tags",
+    "reference_id",
+    "region",
+    "started_by",
+    "tags",
+    "task_arns",
+    "task_definition"
+   ],
+   "capacity_provider_strategy": [
+    "base",
+    "capacity_provider",
+    "weight"
+   ],
+   "network_configuration": [
+    "assign_public_ip",
+    "security_groups",
+    "subnets"
+   ],
+   "overrides": [
+    "container_overrides",
+    "cpu",
+    "execution_role_arn",
+    "memory",
+    "task_role_arn"
+   ],
+   "overrides.container_overrides": [
+    "command",
+    "cpu",
+    "environment",
+    "memory",
+    "memory_reservation",
+    "name",
+    "resource_requirements"
+   ],
+   "overrides.container_overrides.environment": [
+    "key",
+    "value"
+   ],
+   "overrides.container_overrides.resource_requirements": [
+    "type",
+    "value"
+   ],
+   "placement_constraints": [
+    "expression",
+    "type"
+   ],
+   "placement_strategy": [
+    "field",
+    "type"
+   ]
+  },
+  "aws_efs_access_point": {
+   "": [
+    "access_point_id",
+    "arn",
+    "file_system_arn",
+    "file_system_id",
+    "id",
+    "owner_id",
+    "posix_user",
+    "region",
+    "root_directory",
+    "tags"
+   ]
+  },
+  "aws_efs_access_points": {
+   "": [
+    "arns",
+    "file_system_id",
+    "id",
+    "ids",
+    "region"
+   ]
+  },
+  "aws_efs_file_system": {
+   "": [
+    "arn",
+    "availability_zone_id",
+    "availability_zone_name",
+    "creation_token",
+    "dns_name",
+    "encrypted",
+    "file_system_id",
+    "id",
+    "kms_key_id",
+    "lifecycle_policy",
+    "name",
+    "performance_mode",
+    "protection",
+    "provisioned_throughput_in_mibps",
+    "region",
+    "size_in_bytes",
+    "tags",
+    "throughput_mode"
+   ]
+  },
+  "aws_efs_mount_target": {
+   "": [
+    "access_point_id",
+    "availability_zone_id",
+    "availability_zone_name",
+    "dns_name",
+    "file_system_arn",
+    "file_system_id",
+    "id",
+    "ip_address",
+    "ip_address_type",
+    "ipv6_address",
+    "mount_target_dns_name",
+    "mount_target_id",
+    "network_interface_id",
+    "owner_id",
+    "region",
+    "security_groups",
+    "subnet_id"
+   ]
+  },
+  "aws_eip": {
+   "": [
+    "arn",
+    "association_id",
+    "carrier_ip",
+    "customer_owned_ip",
+    "customer_owned_ipv4_pool",
+    "domain",
+    "filter",
+    "id",
+    "instance_id",
+    "ipam_pool_id",
+    "network_interface_id",
+    "network_interface_owner_id",
+    "private_dns",
+    "private_ip",
+    "ptr_record",
+    "public_dns",
+    "public_ip",
+    "public_ipv4_pool",
+    "region",
+    "tags",
+    "timeouts"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_eips": {
+   "": [
+    "allocation_ids",
+    "filter",
+    "id",
+    "public_ips",
+    "region",
+    "tags",
+    "timeouts"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ],
+   "timeouts": [
+    "read"
+   ]
+  },
+  "aws_eks_access_entry": {
+   "": [
+    "access_entry_arn",
+    "cluster_name",
+    "created_at",
+    "id",
+    "kubernetes_groups",
+    "modified_at",
+    "principal_arn",
+    "region",
+    "tags",
+    "tags_all",
+    "type",
+    "user_name"
+   ]
+  },
+  "aws_eks_access_policies": {
+   "": [
+    "access_policies",
+    "region"
+   ]
+  },
+  "aws_eks_addon": {
+   "": [
+    "addon_name",
+    "addon_version",
+    "arn",
+    "cluster_name",
+    "configuration_values",
+    "created_at",
+    "id",
+    "modified_at",
+    "pod_identity_association",
+    "region",
+    "service_account_role_arn",
+    "tags"
+   ]
+  },
+  "aws_eks_addon_version": {
+   "": [
+    "addon_name",
+    "id",
+    "kubernetes_version",
+    "most_recent",
+    "region",
+    "version"
+   ]
+  },
+  "aws_eks_cluster": {
+   "": [
+    "access_config",
+    "arn",
+    "certificate_authority",
+    "cluster_id",
+    "compute_config",
+    "control_plane_scaling_config",
+    "created_at",
+    "deletion_protection",
+    "enabled_cluster_log_types",
+    "endpoint",
+    "id",
+    "identity",
+    "kube_api_server_config",
+    "kube_controller_manager_config",
+    "kube_scheduler_config",
+    "kubernetes_network_config",
+    "name",
+    "outpost_config",
+    "platform_version",
+    "region",
+    "remote_network_config",
+    "role_arn",
+    "status",
+    "storage_config",
+    "tags",
+    "upgrade_policy",
+    "version",
+    "vpc_config",
+    "zonal_shift_config"
+   ]
+  },
+  "aws_eks_cluster_auth": {
+   "": [
+    "id",
+    "name",
+    "region",
+    "token"
+   ]
+  },
+  "aws_eks_cluster_versions": {
+   "": [
+    "cluster_type",
+    "cluster_versions",
+    "cluster_versions_only",
+    "default_only",
+    "include_all",
+    "region",
+    "version_status"
+   ]
+  },
+  "aws_eks_clusters": {
+   "": [
+    "id",
+    "names",
+    "region"
+   ]
+  },
+  "aws_eks_node_group": {
+   "": [
+    "ami_type",
+    "arn",
+    "capacity_type",
+    "cluster_name",
+    "disk_size",
+    "id",
+    "instance_types",
+    "labels",
+    "launch_template",
+    "node_group_name",
+    "node_role_arn",
+    "region",
+    "release_version",
+    "remote_access",
+    "resources",
+    "scaling_config",
+    "status",
+    "subnet_ids",
+    "tags",
+    "taints",
+    "update_config",
+    "version",
+    "warm_pool_config"
+   ]
+  },
+  "aws_eks_node_groups": {
+   "": [
+    "cluster_name",
+    "id",
+    "names",
+    "region"
+   ]
+  },
+  "aws_elastic_beanstalk_application": {
+   "": [
+    "appversion_lifecycle",
+    "arn",
+    "description",
+    "id",
+    "name",
+    "region"
+   ]
+  },
+  "aws_elastic_beanstalk_hosted_zone": {
+   "": [
+    "id",
+    "region"
+   ]
+  },
+  "aws_elastic_beanstalk_solution_stack": {
+   "": [
+    "id",
+    "most_recent",
+    "name",
+    "name_regex",
+    "region"
+   ]
+  },
+  "aws_elasticache_cluster": {
+   "": [
+    "arn",
+    "availability_zone",
+    "cache_nodes",
+    "cluster_address",
+    "cluster_id",
+    "configuration_endpoint",
+    "engine",
+    "engine_version",
+    "id",
+    "ip_discovery",
+    "log_delivery_configuration",
+    "maintenance_window",
+    "network_type",
+    "node_type",
+    "notification_topic_arn",
+    "num_cache_nodes",
+    "parameter_group_name",
+    "port",
+    "preferred_outpost_arn",
+    "region",
+    "replication_group_id",
+    "security_group_ids",
+    "snapshot_retention_limit",
+    "snapshot_window",
+    "subnet_group_name",
+    "tags"
+   ]
+  },
+  "aws_elasticache_replication_group": {
+   "": [
+    "arn",
+    "auth_token_enabled",
+    "automatic_failover_enabled",
+    "cluster_mode",
+    "configuration_endpoint_address",
+    "description",
+    "id",
+    "log_delivery_configuration",
+    "member_clusters",
+    "multi_az_enabled",
+    "node_group_configuration",
+    "node_type",
+    "num_cache_clusters",
+    "num_node_groups",
+    "port",
+    "primary_endpoint_address",
+    "reader_endpoint_address",
+    "region",
+    "replicas_per_node_group",
+    "replication_group_id",
+    "snapshot_retention_limit",
+    "snapshot_window"
+   ]
+  },
+  "aws_elasticache_reserved_cache_node_offering": {
+   "": [
+    "cache_node_type",
+    "duration",
+    "fixed_price",
+    "offering_id",
+    "offering_type",
+    "product_description",
+    "region"
+   ]
+  },
+  "aws_elasticache_serverless_cache": {
+   "": [
+    "arn",
+    "cache_usage_limits",
+    "connection_type",
+    "create_time",
+    "daily_snapshot_time",
+    "description",
+    "endpoint",
+    "engine",
+    "full_engine_version",
+    "kms_key_id",
+    "major_engine_version",
+    "name",
+    "reader_endpoint",
+    "region",
+    "security_group_ids",
+    "snapshot_retention_limit",
+    "status",
+    "subnet_ids",
+    "user_group_id"
+   ]
+  },
+  "aws_elasticache_service_update_actions": {
+   "": [
+    "cache_cluster_id",
+    "region",
+    "replication_group_id",
+    "service_update_status",
+    "update_actions"
+   ]
+  },
+  "aws_elasticache_service_updates": {
+   "": [
+    "region",
+    "service_updates",
+    "status"
+   ]
+  },
+  "aws_elasticache_subnet_group": {
+   "": [
+    "arn",
+    "description",
+    "id",
+    "name",
+    "region",
+    "subnet_ids",
+    "tags",
+    "vpc_id"
+   ]
+  },
+  "aws_elasticache_user": {
+   "": [
+    "access_string",
+    "authentication_mode",
+    "engine",
+    "id",
+    "no_password_required",
+    "passwords",
+    "region",
+    "user_id",
+    "user_name"
+   ],
+   "authentication_mode": [
+    "password_count",
+    "type"
+   ]
+  },
+  "aws_elasticsearch_domain": {
+   "": [
+    "access_policies",
+    "advanced_options",
+    "advanced_security_options",
+    "arn",
+    "auto_tune_options",
+    "cluster_config",
+    "cognito_options",
+    "created",
+    "deleted",
+    "domain_id",
+    "domain_name",
+    "ebs_options",
+    "elasticsearch_version",
+    "encryption_at_rest",
+    "endpoint",
+    "id",
+    "kibana_endpoint",
+    "log_publishing_options",
+    "node_to_node_encryption",
+    "processing",
+    "region",
+    "snapshot_options",
+    "tags",
+    "vpc_options"
+   ]
+  },
+  "aws_elb": {
+   "": [
+    "access_logs",
+    "arn",
+    "availability_zones",
+    "connection_draining",
+    "connection_draining_timeout",
+    "cross_zone_load_balancing",
+    "desync_mitigation_mode",
+    "dns_name",
+    "health_check",
+    "id",
+    "idle_timeout",
+    "instances",
+    "internal",
+    "listener",
+    "name",
+    "region",
+    "security_groups",
+    "source_security_group",
+    "source_security_group_id",
+    "subnets",
+    "tags",
+    "zone_id"
+   ]
+  },
+  "aws_elb_hosted_zone_id": {
+   "": [
+    "id",
+    "region"
+   ]
+  },
+  "aws_elb_service_account": {
+   "": [
+    "arn",
+    "id",
+    "region"
+   ]
+  },
+  "aws_emr_release_labels": {
+   "": [
+    "filters",
+    "id",
+    "region",
+    "release_labels"
+   ],
+   "filters": [
+    "application",
+    "prefix"
+   ]
+  },
+  "aws_emr_supported_instance_types": {
+   "": [
+    "id",
+    "region",
+    "release_label",
+    "supported_instance_types"
+   ]
+  },
+  "aws_emrcontainers_virtual_cluster": {
+   "": [
+    "arn",
+    "container_provider",
+    "created_at",
+    "id",
+    "name",
+    "region",
+    "state",
+    "tags",
+    "virtual_cluster_id"
+   ]
+  },
+  "aws_fis_experiment_templates": {
+   "": [
+    "ids",
+    "region",
+    "tags"
+   ]
+  },
+  "aws_fsx_ontap_file_system": {
+   "": [
+    "arn",
+    "automatic_backup_retention_days",
+    "daily_automatic_backup_start_time",
+    "deployment_type",
+    "disk_iops_configuration",
+    "dns_name",
+    "endpoint_ip_address_range",
+    "endpoints",
+    "ha_pairs",
+    "id",
+    "kms_key_id",
+    "network_interface_ids",
+    "network_type",
+    "owner_id",
+    "preferred_subnet_id",
+    "region",
+    "route_table_ids",
+    "storage_capacity",
+    "storage_type",
+    "subnet_ids",
+    "tags",
+    "throughput_capacity",
+    "throughput_capacity_per_ha_pair",
+    "vpc_id",
+    "weekly_maintenance_start_time"
+   ]
+  },
+  "aws_fsx_ontap_storage_virtual_machine": {
+   "": [
+    "active_directory_configuration",
+    "arn",
+    "creation_time",
+    "endpoints",
+    "file_system_id",
+    "filter",
+    "id",
+    "lifecycle_status",
+    "lifecycle_transition_reason",
+    "name",
+    "region",
+    "subtype",
+    "tags",
+    "uuid"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ]
+  },
+  "aws_fsx_ontap_storage_virtual_machines": {
+   "": [
+    "filter",
+    "id",
+    "ids",
+    "region"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ]
+  },
+  "aws_fsx_openzfs_snapshot": {
+   "": [
+    "arn",
+    "creation_time",
+    "filter",
+    "id",
+    "most_recent",
+    "name",
+    "region",
+    "snapshot_id",
+    "snapshot_ids",
+    "tags",
+    "volume_id"
+   ],
+   "filter": [
+    "name",
+    "values"
+   ]
+  },
+  "aws_fsx_windows_file_system": {
+   "": [
+    "active_directory_id",
+    "aliases",
+    "arn",
+    "audit_log_configuration",
+    "automatic_backup_retention_days",
+    "backup_id",
+    "copy_tags_to_backups",
+    "daily_automatic_backup_start_time",
+    "deployment_type",
+    "disk_iops_configuration",
+    "dns_name",
+    "id",
+    "kms_key_id",
+    "network_interface_ids",
+    "network_type",
+    "owner_id",
+    "preferred_file_server_ip",
+    "preferred_subnet_id",
+    "region",
+    "security_group_ids",
+    "skip_final_backup",
+    "storage_capacity",
+    "storage_type",
+    "subnet_ids",
+    "tags",
+    "throughput_capacity",
+    "vpc_id",
+    "weekly_maintenance_start_time"
+   ]
+  },
+  "aws_globalaccelerator_accelerator": {
+   "": [
+    "arn",
+    "attributes",
+    "dns_name",
+    "dual_stack_dns_name",
+    "enabled",
+    "hosted_zone_id",
+    "id",
+    "ip_address_type",
+    "ip_sets",
+    "name",
+    "tags"
+   ]
+  },
+  "aws_globalaccelerator_custom_routing_accelerator": {
+   "": [
+    "arn",
+    "attributes",
+    "dns_name",
+    "enabled",
+    "hosted_zone_id",
+    "id",
+    "ip_address_type",
+    "ip_sets",
+    "name",
+    "tags"
+   ]
+  },
+  "aws_glue_catalog": {
+   "": [
+    "allow_full_table_external_data_access",
+    "arn",
+    "catalog_id",
+    "catalog_properties",
+    "create_database_default_permissions",
+    "create_table_default_permissions",
+    "create_time",
+    "description",
+    "federated_catalog",
+    "name",
+    "parameters",
+    "region",
+    "tags",
+    "target_redshift_catalog",
+    "update_time"
+   ]
+  },
+  "aws_glue_catalog_table": {
+   "": [
+    "arn",
+    "catalog_id",
+    "database_name",
+    "description",
+    "id",
+    "name",
+    "owner",
+    "parameters",
+    "partition_index",
+    "partition_keys",
+    "query_as_of_time",
+    "region",
+    "retention",
+    "storage_descriptor",
+    "table_type",
+    "target_table",
+    "transaction_id",
+    "view_expanded_text",
+    "view_original_text"
+   ]
+  },
+  "aws_glue_connection": {
+   "": [
+    "arn",
+    "athena_properties",
+    "authentication_configuration",
+    "catalog_id",
+    "connection_properties",
+    "connection_type",
+    "description",
+    "id",
+    "match_criteria",
+    "name",
+    "physical_connection_requirements",
+    "region",
+    "tags"
+   ]
+  },
+  "aws_glue_data_catalog_encryption_settings": {
+   "": [
+    "catalog_id",
+    "data_catalog_encryption_settings",
+    "id",
+    "region"
+   ]
+  },
+  "aws_glue_registry": {
+   "": [
+    "arn",
+    "description",
+    "name",
+    "region"
+   ]
+  },
+  "aws_glue_script": {
+   "": [
+    "dag_edge",
+    "dag_node",
+    "id",
+    "language",
+    "python_script",
+    "region",
+    "scala_code"
+   ],
+   "dag_edge": [
+    "source",
+    "target",
+    "target_parameter"
+   ],
+   "dag_node": [
+    "args",
+    "id",
+    "line_number",
+    "node_type"
+   ],
+   "dag_node.args": [
+    "name",
+    "param",
+    "value"
+   ]
+  },
+  "aws_grafana_workspace": {
+   "": [
+    "account_access_type",
+    "arn",
+    "authentication_providers",
+    "created_date",
+    "data_sources",
+    "description",
+    "endpoint",
+    "grafana_version",
+    "id",
+    "kms_key_id",
+    "last_updated_date",
+    "name",
+    "notification_destinations",
+    "organization_role_name",
+    "organizational_units",
+    "permission_type",
+    "region",
+    "role_arn",
+    "saml_configuration_status",
+    "stack_set_name",
+    "status",
+    "tags",
+    "workspace_id"
+   ]
+  },
+  "aws_guardduty_detector": {
+   "": [
+    "arn",
+    "features",
+    "finding_publishing_frequency",
+    "id",
+    "region",
+    "service_role_arn",
+    "status",
+    "tags"
+   ]
+  },
+  "aws_guardduty_finding_ids": {
+   "": [
+    "detector_id",
+    "finding_ids",
+    "has_findings",
+    "id",
+    "region"
+   ]
+  },
+  "aws_iam_access_keys": {
+   "": [
+    "access_keys",
+    "id",
+    "user"
+   ]
+  },
+  "aws_iam_account_alias": {
+   "": [
+    "account_alias",
+    "id"
+   ]
+  },
+  "aws_iam_group": {
+   "": [
+    "arn",
+    "group_id",
+    "group_name",
+    "id",
+    "path",
+    "users"
+   ]
+  },
+  "aws_iam_instance_profile": {
+   "": [
+    "arn",
+    "create_date",
+    "id",
+    "name",
+    "path",
+    "role_arn",
+    "role_id",
+    "role_name"
+   ]
+  },
+  "aws_iam_instance_profiles": {
+   "": [
+    "arns",
+    "id",
+    "names",
+    "paths",
+    "role_name"
+   ]
+  },
+  "aws_iam_openid_connect_provider": {
+   "": [
+    "arn",
+    "client_id_list",
+    "id",
+    "tags",
+    "thumbprint_list",
+    "url"
+   ]
+  },
+  "aws_iam_outbound_web_identity_federation": {
+   "": [
+    "issuer_identifier"
+   ]
+  },
+  "aws_iam_policy": {
+   "": [
+    "arn",
+    "attachment_count",
+    "description",
+    "id",
+    "name",
+    "path",
+    "path_prefix",
+    "policy",
+    "policy_id",
+    "tags"
+   ]
+  },
+  "aws_iam_policy_document": {
+   "": [
+    "id",
+    "json",
+    "minified_json",
+    "override_json",
+    "override_policy_documents",
+    "policy_id",
+    "source_json",
+    "source_policy_documents",
+    "statement",
+    "version"
+   ],
+   "statement": [
+    "actions",
+    "condition",
+    "effect",
+    "not_actions",
+    "not_principals",
+    "not_resources",
+    "principals",
+    "resources",
+    "sid"
+   ],
+   "statement.condition": [
+    "test",
+    "values",
+    "variable"
+   ],
+   "statement.not_principals": [
+    "identifiers",
+    "type"
+   ],
+   "statement.principals": [
+    "identifiers",
+    "type"
+   ]
+  },
+  "aws_iam_principal_policy_simulation": {
+   "": [
+    "action_names",
+    "additional_policies_json",
+    "all_allowed",
+    "caller_arn",
+    "context",
+    "id",
+    "permissions_boundary_policies_json",
+    "policy_source_arn",
+    "resource_arns",
+    "resource_handling_option",
+    "resource_owner_account_id",
+    "resource_policy_json",
+    "results"
+   ],
+   "context": [
+    "key",
+    "type",
+    "values"
+   ]
+  },
+  "aws_iam_role": {
+   "": [
+    "arn",
+    "assume_role_policy",
+    "create_date",
+    "description",
+    "id",
+    "max_session_duration",
+    "name",
+    "path",
+    "permissions_boundary",
+    "role_last_used",
+    "tags",
+    "unique_id"
+   ]
+  },
+  "aws_iam_role_policies": {
+   "": [
+    "policy_names",
+    "role_name"
+   ]
+  },
+  "aws_iam_role_policy_attachments": {
+   "": [
+    "attached_policies",
+    "path_prefix",
+    "role_name"
+   ]
+  },
+  "aws_iam_roles": {
+   "": [
+    "arns",
+    "id",
+    "name_regex",
+    "names",
+    "path_prefix"
+   ]
+  },
+  "aws_iam_saml_provider": {
+   "": [
+    "arn",
+    "create_date",
+    "id",
+    "name",
+    "saml_metadata_document",
+    "saml_provider_uuid",
+    "tags",
+    "valid_until"
+   ]
+  },
+  "aws_iam_server_certificate": {
+   "": [
+    "arn",
+    "certificate_body",
+    "certificate_chain",
+    "expiration_date",
+    "id",
+    "latest",
+    "name",
+    "name_prefix",
+    "path",
+    "path_prefix",
+    "upload_date"
+   ]
+  },
+  "aws_iam_session_context": {
+   "": [
+    "arn",
+    "id",
+    "issuer_arn",
+    "issuer_id",
+    "issuer_name",
+    "session_name"
+   ]
+  },
+  "aws_iam_user": {
+   "": [
+    "arn",
+    "id",
+    "path",
+    "permissions_boundary",
+    "tags",
+    "user_id",
+    "user_name"
+   ]
+  },
+  "aws_iam_user_ssh_key": {
+   "": [
+    "encoding",
+    "fingerprint",
+    "id",
+    "public_key",
+    "ssh_public_key_id",
+    "status",
+    "username"
+   ]
+  },
+  "aws_iam_users": {
+   "": [
+    "arns",
+    "id",
+    "name_regex",
+    "names",
+    "path_prefix"
+   ]
+  },
+  "aws_identitystore_group": {
+   "": [
+    "alternate_identifier",
+    "description",
+    "display_name",
+    "external_ids",
+    "group_id",
+    "id",
+    "identity_store_id",
+    "region"
+   ],
+   "alternate_identifier": [
+    "external_id",
+    "unique_attribute"
+   ],
+   "alternate_identifier.external_id": [
+    "id",
+    "issuer"
+   ],
+   "alternate_identifier.unique_attribute": [
+    "attribute_path",
+    "attribute_value"
+   ]
+  }
+ }
+}

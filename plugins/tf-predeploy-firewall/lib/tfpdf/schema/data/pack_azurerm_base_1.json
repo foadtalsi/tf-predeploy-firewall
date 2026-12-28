@@ -1,0 +1,8895 @@
+{
+ "format_version": 1,
+ "id": "azurerm-base",
+ "provider": "azurerm",
+ "provider_version": "5.16.0",
+ "resources": {
+  "azurerm_application_gateway": {
+   "arguments": {
+    "": {
+     "formats": {
+      "firewall_policy_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/applicationGatewayWebApplicationFirewallPolicies/applicationGatewayWebApplicationFirewallPolicyName"
+     },
+     "kinds": {
+      "block": [
+       "backend",
+       "custom_error_configuration",
+       "frontend_ip_configuration",
+       "gateway_ip_configuration",
+       "rewrite_rule_set",
+       "ssl_profile",
+       "trusted_client_certificate",
+       "trusted_root_certificate",
+       "url_path_map"
+      ],
+      "bool": [
+       "fips_enabled",
+       "force_firewall_policy_association",
+       "http2_enabled"
+      ],
+      "map(string)": [
+       "tags"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "set(object)": [
+       "private_endpoint_connection"
+      ],
+      "set(string)": [
+       "zones"
+      ],
+      "set_block": [
+       "backend_address_pool",
+       "backend_http_settings",
+       "frontend_port",
+       "http_listener",
+       "listener",
+       "private_link_configuration",
+       "probe",
+       "redirect_configuration",
+       "request_routing_rule",
+       "routing_rule",
+       "ssl_certificate"
+      ],
+      "single_block": [
+       "autoscale_configuration",
+       "global",
+       "identity",
+       "sku",
+       "ssl_policy",
+       "waf_configuration"
+      ],
+      "string": [
+       "firewall_policy_id",
+       "id",
+       "location",
+       "name",
+       "resource_group_name"
+      ]
+     },
+     "lengths": {
+      "resource_group_name": [
+       null,
+       90
+      ]
+     },
+     "one_of": [
+      [
+       "backend",
+       "backend_http_settings"
+      ],
+      [
+       "http_listener",
+       "listener"
+      ],
+      [
+       "request_routing_rule",
+       "routing_rule"
+      ]
+     ],
+     "refused_characters": {
+      "resource_group_name": " /:@#,+=*!"
+     },
+     "required": [
+      "backend_address_pool",
+      "frontend_ip_configuration",
+      "frontend_port",
+      "gateway_ip_configuration",
+      "location",
+      "name",
+      "resource_group_name",
+      "sku"
+     ]
+    },
+    "autoscale_configuration": {
+     "kinds": {
+      "number": [
+       "max_capacity",
+       "min_capacity"
+      ]
+     },
+     "ranges": {
+      "max_capacity": [
+       2,
+       125
+      ],
+      "min_capacity": [
+       0,
+       100
+      ]
+     },
+     "required": [
+      "min_capacity"
+     ],
+     "whole": [
+      "max_capacity",
+      "min_capacity"
+     ]
+    },
+    "backend": {
+     "kinds": {
+      "bool": [
+       "client_ip_preservation_enabled"
+      ],
+      "list(string)": [
+       "trusted_root_certificate_names"
+      ],
+      "number": [
+       "port",
+       "timeout_in_seconds"
+      ],
+      "string": [
+       "host_name",
+       "id",
+       "name",
+       "probe_id",
+       "probe_name",
+       "protocol"
+      ]
+     },
+     "lengths": {
+      "name": [
+       null,
+       80
+      ],
+      "probe_name": [
+       null,
+       80
+      ],
+      "trusted_root_certificate_names": [
+       null,
+       80
+      ]
+     },
+     "ranges": {
+      "port": [
+       1,
+       65535
+      ],
+      "timeout_in_seconds": [
+       1,
+       86400
+      ]
+     },
+     "refused_characters": {
+      "probe_name": " /:@#,+()=*!",
+      "trusted_root_certificate_names": " /:@#,+()=*!"
+     },
+     "required": [
+      "name",
+      "port",
+      "protocol"
+     ],
+     "values": {
+      "protocol": [
+       "Tcp",
+       "Tls"
+      ]
+     },
+     "whole": [
+      "port",
+      "timeout_in_seconds"
+     ]
+    },
+    "backend_address_pool": {
+     "formats": {
+      "ip_addresses": "ip"
+     },
+     "kinds": {
+      "set(string)": [
+       "fqdns",
+       "ip_addresses"
+      ],
+      "string": [
+       "id",
+       "name"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "backend_http_settings": {
+     "kinds": {
+      "bool": [
+       "certificate_chain_validation_enabled",
+       "dedicated_backend_connection_enabled",
+       "pick_host_name_from_backend_address",
+       "sni_validation_enabled"
+      ],
+      "list(string)": [
+       "trusted_root_certificate_names"
+      ],
+      "number": [
+       "port",
+       "request_timeout"
+      ],
+      "single_block": [
+       "connection_draining"
+      ],
+      "string": [
+       "affinity_cookie_name",
+       "cookie_based_affinity",
+       "host_name",
+       "id",
+       "name",
+       "path",
+       "probe_id",
+       "probe_name",
+       "protocol",
+       "sni_name"
+      ]
+     },
+     "ranges": {
+      "port": [
+       1,
+       65535
+      ],
+      "request_timeout": [
+       1,
+       86400
+      ]
+     },
+     "required": [
+      "cookie_based_affinity",
+      "name",
+      "port",
+      "protocol"
+     ],
+     "values": {
+      "cookie_based_affinity": [
+       "Disabled",
+       "Enabled"
+      ],
+      "protocol": [
+       "Http",
+       "Https"
+      ]
+     },
+     "whole": [
+      "port",
+      "request_timeout"
+     ]
+    },
+    "backend_http_settings.connection_draining": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "number": [
+       "drain_timeout_sec"
+      ]
+     },
+     "ranges": {
+      "drain_timeout_sec": [
+       1,
+       3600
+      ]
+     },
+     "required": [
+      "drain_timeout_sec",
+      "enabled"
+     ],
+     "whole": [
+      "drain_timeout_sec"
+     ]
+    },
+    "custom_error_configuration": {
+     "kinds": {
+      "string": [
+       "custom_error_page_url",
+       "id",
+       "status_code"
+      ]
+     },
+     "required": [
+      "custom_error_page_url",
+      "status_code"
+     ],
+     "values": {
+      "status_code": [
+       "HttpStatus500",
+       "HttpStatus504",
+       "HttpStatus503",
+       "HttpStatus502",
+       "HttpStatus400",
+       "HttpStatus408",
+       "HttpStatus405",
+       "HttpStatus404",
+       "HttpStatus403"
+      ]
+     }
+    },
+    "frontend_ip_configuration": {
+     "kinds": {
+      "string": [
+       "id",
+       "name",
+       "private_ip_address",
+       "private_ip_address_allocation",
+       "private_link_configuration_id",
+       "private_link_configuration_name",
+       "public_ip_address_id",
+       "subnet_id"
+      ]
+     },
+     "required": [
+      "name"
+     ],
+     "values": {
+      "private_ip_address_allocation": [
+       "Dynamic",
+       "Static"
+      ]
+     }
+    },
+    "frontend_port": {
+     "kinds": {
+      "number": [
+       "port"
+      ],
+      "string": [
+       "id",
+       "name"
+      ]
+     },
+     "ranges": {
+      "port": [
+       1,
+       65535
+      ]
+     },
+     "required": [
+      "name",
+      "port"
+     ],
+     "whole": [
+      "port"
+     ]
+    },
+    "gateway_ip_configuration": {
+     "formats": {
+      "subnet_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualNetworks/virtualNetworksValue/subnets/subnetValue"
+     },
+     "kinds": {
+      "string": [
+       "id",
+       "name",
+       "subnet_id"
+      ]
+     },
+     "required": [
+      "name",
+      "subnet_id"
+     ]
+    },
+    "global": {
+     "kinds": {
+      "bool": [
+       "request_buffering_enabled",
+       "response_buffering_enabled"
+      ]
+     },
+     "required": [
+      "request_buffering_enabled",
+      "response_buffering_enabled"
+     ]
+    },
+    "http_listener": {
+     "formats": {
+      "firewall_policy_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/applicationGatewayWebApplicationFirewallPolicies/applic"
+     },
+     "kinds": {
+      "block": [
+       "custom_error_configuration"
+      ],
+      "bool": [
+       "require_sni"
+      ],
+      "set(string)": [
+       "host_names"
+      ],
+      "string": [
+       "firewall_policy_id",
+       "frontend_ip_configuration_id",
+       "frontend_ip_configuration_name",
+       "frontend_port_id",
+       "frontend_port_name",
+       "host_name",
+       "id",
+       "name",
+       "protocol",
+       "ssl_certificate_id",
+       "ssl_certificate_name",
+       "ssl_profile_id",
+       "ssl_profile_name"
+      ]
+     },
+     "required": [
+      "frontend_ip_configuration_name",
+      "frontend_port_name",
+      "name",
+      "protocol"
+     ],
+     "values": {
+      "protocol": [
+       "Http",
+       "Https"
+      ]
+     }
+    },
+    "http_listener.custom_error_configuration": {
+     "kinds": {
+      "string": [
+       "custom_error_page_url",
+       "id",
+       "status_code"
+      ]
+     },
+     "required": [
+      "custom_error_page_url",
+      "status_code"
+     ],
+     "values": {
+      "status_code": [
+       "HttpStatus500",
+       "HttpStatus504",
+       "HttpStatus503",
+       "HttpStatus502",
+       "HttpStatus400",
+       "HttpStatus408",
+       "HttpStatus405",
+       "HttpStatus404",
+       "HttpStatus403"
+      ]
+     }
+    },
+    "identity": {
+     "formats": {
+      "identity_ids": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ManagedIdentity/userAssignedIdentities/userAssignedIdentityValue"
+     },
+     "kinds": {
+      "set(string)": [
+       "identity_ids"
+      ],
+      "string": [
+       "principal_id",
+       "tenant_id",
+       "type"
+      ]
+     },
+     "required": [
+      "type"
+     ],
+     "values": {
+      "type": [
+       "UserAssigned",
+       "SystemAssigned",
+       "SystemAssigned, UserAssigned"
+      ]
+     }
+    },
+    "listener": {
+     "kinds": {
+      "set(string)": [
+       "host_names"
+      ],
+      "string": [
+       "frontend_ip_configuration_id",
+       "frontend_ip_configuration_name",
+       "frontend_port_id",
+       "frontend_port_name",
+       "id",
+       "name",
+       "protocol",
+       "ssl_certificate_id",
+       "ssl_certificate_name",
+       "ssl_profile_id",
+       "ssl_profile_name"
+      ]
+     },
+     "lengths": {
+      "frontend_ip_configuration_name": [
+       null,
+       80
+      ],
+      "frontend_port_name": [
+       null,
+       80
+      ],
+      "name": [
+       null,
+       80
+      ],
+      "ssl_certificate_name": [
+       null,
+       80
+      ],
+      "ssl_profile_name": [
+       null,
+       80
+      ]
+     },
+     "refused_characters": {
+      "frontend_ip_configuration_name": " /:@#,+()=*!",
+      "frontend_port_name": " /:@#,+()=*!",
+      "ssl_certificate_name": " /:@#,+()=*!",
+      "ssl_profile_name": " /:@#,+()=*!"
+     },
+     "required": [
+      "frontend_ip_configuration_name",
+      "frontend_port_name",
+      "name",
+      "protocol"
+     ],
+     "values": {
+      "protocol": [
+       "Tcp",
+       "Tls"
+      ]
+     }
+    },
+    "private_endpoint_connection": {
+     "kinds": {
+      "string": [
+       "id",
+       "name"
+      ]
+     },
+     "object_type": true
+    },
+    "private_link_configuration": {
+     "kinds": {
+      "block": [
+       "ip_configuration"
+      ],
+      "string": [
+       "id",
+       "name"
+      ]
+     },
+     "required": [
+      "ip_configuration",
+      "name"
+     ]
+    },
+    "private_link_configuration.ip_configuration": {
+     "formats": {
+      "subnet_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualNetworks/virtualNetworksValue/subnets/subnetValue"
+     },
+     "kinds": {
+      "bool": [
+       "primary"
+      ],
+      "string": [
+       "name",
+       "private_ip_address",
+       "private_ip_address_allocation",
+       "subnet_id"
+      ]
+     },
+     "required": [
+      "name",
+      "primary",
+      "private_ip_address_allocation",
+      "subnet_id"
+     ],
+     "values": {
+      "private_ip_address_allocation": [
+       "Dynamic",
+       "Static"
+      ]
+     }
+    },
+    "probe": {
+     "kinds": {
+      "bool": [
+       "pick_host_name_from_backend_http_settings",
+       "proxy_protocol_header_enabled"
+      ],
+      "number": [
+       "interval",
+       "minimum_servers",
+       "port",
+       "timeout",
+       "unhealthy_threshold"
+      ],
+      "single_block": [
+       "match"
+      ],
+      "string": [
+       "host",
+       "id",
+       "name",
+       "path",
+       "protocol"
+      ]
+     },
+     "lengths": {
+      "name": [
+       null,
+       80
+      ]
+     },
+     "ranges": {
+      "interval": [
+       1,
+       86400
+      ],
+      "port": [
+       1,
+       65535
+      ],
+      "timeout": [
+       1,
+       86400
+      ],
+      "unhealthy_threshold": [
+       1,
+       20
+      ]
+     },
+     "required": [
+      "interval",
+      "name",
+      "protocol",
+      "timeout",
+      "unhealthy_threshold"
+     ],
+     "values": {
+      "protocol": [
+       "Http",
+       "Https",
+       "Tcp",
+       "Tls"
+      ]
+     },
+     "whole": [
+      "interval",
+      "minimum_servers",
+      "port",
+      "timeout",
+      "unhealthy_threshold"
+     ]
+    },
+    "probe.match": {
+     "kinds": {
+      "list(string)": [
+       "status_code"
+      ],
+      "string": [
+       "body"
+      ]
+     },
+     "required": [
+      "status_code"
+     ]
+    },
+    "redirect_configuration": {
+     "kinds": {
+      "bool": [
+       "include_path",
+       "include_query_string"
+      ],
+      "string": [
+       "id",
+       "name",
+       "redirect_type",
+       "target_listener_id",
+       "target_listener_name",
+       "target_url"
+      ]
+     },
+     "required": [
+      "name",
+      "redirect_type"
+     ],
+     "values": {
+      "redirect_type": [
+       "Found",
+       "Permanent",
+       "SeeOther",
+       "Temporary"
+      ]
+     }
+    },
+    "request_routing_rule": {
+     "kinds": {
+      "number": [
+       "priority"
+      ],
+      "string": [
+       "backend_address_pool_id",
+       "backend_address_pool_name",
+       "backend_http_settings_id",
+       "backend_http_settings_name",
+       "http_listener_id",
+       "http_listener_name",
+       "id",
+       "name",
+       "redirect_configuration_id",
+       "redirect_configuration_name",
+       "rewrite_rule_set_id",
+       "rewrite_rule_set_name",
+       "rule_type",
+       "url_path_map_id",
+       "url_path_map_name"
+      ]
+     },
+     "ranges": {
+      "priority": [
+       1,
+       20000
+      ]
+     },
+     "required": [
+      "http_listener_name",
+      "name",
+      "rule_type"
+     ],
+     "values": {
+      "rule_type": [
+       "Basic",
+       "PathBasedRouting"
+      ]
+     },
+     "whole": [
+      "priority"
+     ]
+    },
+    "rewrite_rule_set": {
+     "kinds": {
+      "block": [
+       "rewrite_rule"
+      ],
+      "string": [
+       "id",
+       "name"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "rewrite_rule_set.rewrite_rule": {
+     "kinds": {
+      "block": [
+       "condition",
+       "request_header_configuration",
+       "response_header_configuration"
+      ],
+      "number": [
+       "rule_sequence"
+      ],
+      "single_block": [
+       "url"
+      ],
+      "string": [
+       "name"
+      ]
+     },
+     "ranges": {
+      "rule_sequence": [
+       1,
+       1000
+      ]
+     },
+     "required": [
+      "name",
+      "rule_sequence"
+     ],
+     "whole": [
+      "rule_sequence"
+     ]
+    },
+    "rewrite_rule_set.rewrite_rule.condition": {
+     "kinds": {
+      "bool": [
+       "ignore_case",
+       "negate"
+      ],
+      "string": [
+       "pattern",
+       "variable"
+      ]
+     },
+     "required": [
+      "pattern",
+      "variable"
+     ]
+    },
+    "rewrite_rule_set.rewrite_rule.request_header_configuration": {
+     "kinds": {
+      "string": [
+       "header_name",
+       "header_value"
+      ]
+     },
+     "required": [
+      "header_name",
+      "header_value"
+     ]
+    },
+    "rewrite_rule_set.rewrite_rule.response_header_configuration": {
+     "kinds": {
+      "string": [
+       "header_name",
+       "header_value"
+      ]
+     },
+     "required": [
+      "header_name",
+      "header_value"
+     ]
+    },
+    "rewrite_rule_set.rewrite_rule.url": {
+     "kinds": {
+      "bool": [
+       "reroute"
+      ],
+      "string": [
+       "components",
+       "path",
+       "query_string"
+      ]
+     },
+     "values": {
+      "components": [
+       "path_only",
+       "query_string_only"
+      ]
+     }
+    },
+    "routing_rule": {
+     "kinds": {
+      "number": [
+       "priority"
+      ],
+      "string": [
+       "backend_address_pool_id",
+       "backend_address_pool_name",
+       "backend_id",
+       "backend_name",
+       "id",
+       "listener_id",
+       "listener_name",
+       "name"
+      ]
+     },
+     "lengths": {
+      "backend_address_pool_name": [
+       null,
+       80
+      ],
+      "backend_name": [
+       null,
+       80
+      ],
+      "listener_name": [
+       null,
+       80
+      ],
+      "name": [
+       null,
+       80
+      ]
+     },
+     "ranges": {
+      "priority": [
+       1,
+       20000
+      ]
+     },
+     "refused_characters": {
+      "backend_address_pool_name": " /:@#,+()=*!",
+      "backend_name": " /:@#,+()=*!",
+      "listener_name": " /:@#,+()=*!"
+     },
+     "required": [
+      "backend_address_pool_name",
+      "backend_name",
+      "listener_name",
+      "name",
+      "priority"
+     ],
+     "whole": [
+      "priority"
+     ]
+    },
+    "sku": {
+     "kinds": {
+      "number": [
+       "capacity"
+      ],
+      "string": [
+       "name",
+       "tier"
+      ]
+     },
+     "required": [
+      "name",
+      "tier"
+     ],
+     "values": {
+      "name": [
+       "Basic",
+       "Standard_Large",
+       "Standard_Medium",
+       "Standard_Small",
+       "Standard_v2",
+       "WAF_Large",
+       "WAF_Medium",
+       "WAF_v2"
+      ],
+      "tier": [
+       "Basic",
+       "Standard",
+       "Standard_v2",
+       "WAF",
+       "WAF_v2"
+      ]
+     },
+     "whole": [
+      "capacity"
+     ]
+    },
+    "ssl_certificate": {
+     "kinds": {
+      "string": [
+       "data",
+       "id",
+       "key_vault_secret_id",
+       "name",
+       "password",
+       "public_cert_data"
+      ]
+     },
+     "required": [
+      "name"
+     ],
+     "sensitive": [
+      "data",
+      "password"
+     ]
+    },
+    "ssl_policy": {
+     "any_case": [
+      "cipher_suites"
+     ],
+     "kinds": {
+      "list(string)": [
+       "cipher_suites",
+       "disabled_protocols"
+      ],
+      "string": [
+       "min_protocol_version",
+       "policy_name",
+       "policy_type"
+      ]
+     },
+     "values": {
+      "cipher_suites": [
+       "TLS_DHE_DSS_WITH_AES_128_CBC_SHA",
+       "TLS_DHE_DSS_WITH_AES_128_CBC_SHA256",
+       "TLS_DHE_DSS_WITH_AES_256_CBC_SHA",
+       "TLS_DHE_DSS_WITH_AES_256_CBC_SHA256",
+       "TLS_DHE_DSS_WITH_3DES_EDE_CBC_SHA",
+       "TLS_DHE_RSA_WITH_AES_128_CBC_SHA",
+       "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256",
+       "TLS_DHE_RSA_WITH_AES_256_CBC_SHA",
+       "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384",
+       "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA",
+       "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256",
+       "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+       "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA",
+       "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384",
+       "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+       "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+       "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256",
+       "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+       "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+       "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384",
+       "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+       "TLS_RSA_WITH_AES_128_CBC_SHA",
+       "TLS_RSA_WITH_AES_128_CBC_SHA256",
+       "TLS_RSA_WITH_AES_128_GCM_SHA256",
+       "TLS_RSA_WITH_AES_256_CBC_SHA",
+       "TLS_RSA_WITH_AES_256_CBC_SHA256",
+       "TLS_RSA_WITH_AES_256_GCM_SHA384",
+       "TLS_RSA_WITH_3DES_EDE_CBC_SHA"
+      ],
+      "disabled_protocols": [
+       "TLSv1_1",
+       "TLSv1_3",
+       "TLSv1_2",
+       "TLSv1_0"
+      ],
+      "min_protocol_version": [
+       "TLSv1_1",
+       "TLSv1_3",
+       "TLSv1_2",
+       "TLSv1_0"
+      ],
+      "policy_type": [
+       "Custom",
+       "CustomV2",
+       "Predefined"
+      ]
+     }
+    },
+    "ssl_profile": {
+     "kinds": {
+      "bool": [
+       "verify_client_certificate_issuer_dn"
+      ],
+      "list(string)": [
+       "trusted_client_certificate_names"
+      ],
+      "single_block": [
+       "ssl_policy"
+      ],
+      "string": [
+       "client_authentication_mode",
+       "id",
+       "name",
+       "verify_client_certificate_revocation"
+      ]
+     },
+     "required": [
+      "name"
+     ],
+     "values": {
+      "client_authentication_mode": [
+       "Passthrough",
+       "Strict"
+      ],
+      "verify_client_certificate_revocation": [
+       "OCSP"
+      ]
+     }
+    },
+    "ssl_profile.ssl_policy": {
+     "kinds": {
+      "list(string)": [
+       "cipher_suites",
+       "disabled_protocols"
+      ],
+      "string": [
+       "min_protocol_version",
+       "policy_name",
+       "policy_type"
+      ]
+     },
+     "values": {
+      "disabled_protocols": [
+       "TLSv1_1",
+       "TLSv1_3",
+       "TLSv1_2",
+       "TLSv1_0"
+      ],
+      "min_protocol_version": [
+       "TLSv1_1",
+       "TLSv1_3",
+       "TLSv1_2",
+       "TLSv1_0"
+      ],
+      "policy_type": [
+       "Custom",
+       "CustomV2",
+       "Predefined"
+      ]
+     }
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "read",
+       "update"
+      ]
+     }
+    },
+    "trusted_client_certificate": {
+     "kinds": {
+      "string": [
+       "data",
+       "id",
+       "name"
+      ]
+     },
+     "required": [
+      "data",
+      "name"
+     ],
+     "sensitive": [
+      "data"
+     ]
+    },
+    "trusted_root_certificate": {
+     "kinds": {
+      "string": [
+       "data",
+       "id",
+       "key_vault_secret_id",
+       "name"
+      ]
+     },
+     "required": [
+      "name"
+     ],
+     "sensitive": [
+      "data"
+     ]
+    },
+    "url_path_map": {
+     "kinds": {
+      "block": [
+       "path_rule"
+      ],
+      "string": [
+       "default_backend_address_pool_id",
+       "default_backend_address_pool_name",
+       "default_backend_http_settings_id",
+       "default_backend_http_settings_name",
+       "default_redirect_configuration_id",
+       "default_redirect_configuration_name",
+       "default_rewrite_rule_set_id",
+       "default_rewrite_rule_set_name",
+       "id",
+       "name"
+      ]
+     },
+     "required": [
+      "name",
+      "path_rule"
+     ]
+    },
+    "url_path_map.path_rule": {
+     "formats": {
+      "firewall_policy_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/applicationGatewayWebApplicationFirewallPolicies/applic"
+     },
+     "kinds": {
+      "list(string)": [
+       "paths"
+      ],
+      "string": [
+       "backend_address_pool_id",
+       "backend_address_pool_name",
+       "backend_http_settings_id",
+       "backend_http_settings_name",
+       "firewall_policy_id",
+       "id",
+       "name",
+       "redirect_configuration_id",
+       "redirect_configuration_name",
+       "rewrite_rule_set_id",
+       "rewrite_rule_set_name"
+      ]
+     },
+     "required": [
+      "name",
+      "paths"
+     ]
+    },
+    "waf_configuration": {
+     "any_case": [
+      "rule_set_version"
+     ],
+     "kinds": {
+      "block": [
+       "disabled_rule_group",
+       "exclusion"
+      ],
+      "bool": [
+       "enabled",
+       "request_body_check"
+      ],
+      "number": [
+       "file_upload_limit_mb",
+       "max_request_body_size_kb"
+      ],
+      "string": [
+       "firewall_mode",
+       "rule_set_type",
+       "rule_set_version"
+      ]
+     },
+     "ranges": {
+      "file_upload_limit_mb": [
+       1,
+       750
+      ],
+      "max_request_body_size_kb": [
+       1,
+       128
+      ]
+     },
+     "required": [
+      "enabled",
+      "firewall_mode",
+      "rule_set_version"
+     ],
+     "values": {
+      "firewall_mode": [
+       "Detection",
+       "Prevention"
+      ],
+      "rule_set_type": [
+       "OWASP",
+       "Microsoft_BotManagerRuleSet",
+       "Microsoft_DefaultRuleSet"
+      ],
+      "rule_set_version": [
+       "0.1",
+       "1.0",
+       "1.1",
+       "2.1",
+       "2.2",
+       "2.2.9",
+       "3.0",
+       "3.1",
+       "3.2"
+      ]
+     },
+     "whole": [
+      "file_upload_limit_mb",
+      "max_request_body_size_kb"
+     ]
+    },
+    "waf_configuration.disabled_rule_group": {
+     "kinds": {
+      "list(number)": [
+       "rules"
+      ],
+      "string": [
+       "rule_group_name"
+      ]
+     },
+     "ranges": {
+      "rules": [
+       1,
+       null
+      ]
+     },
+     "required": [
+      "rule_group_name"
+     ],
+     "whole": [
+      "rules"
+     ]
+    },
+    "waf_configuration.exclusion": {
+     "kinds": {
+      "string": [
+       "match_variable",
+       "selector",
+       "selector_match_operator"
+      ]
+     },
+     "required": [
+      "match_variable"
+     ],
+     "values": {
+      "match_variable": [
+       "RequestArgKeys",
+       "RequestArgNames",
+       "RequestArgValues",
+       "RequestCookieKeys",
+       "RequestCookieNames",
+       "RequestCookieValues",
+       "RequestHeaderKeys",
+       "RequestHeaderNames",
+       "RequestHeaderValues"
+      ],
+      "selector_match_operator": [
+       "Contains",
+       "EndsWith",
+       "Equals",
+       "EqualsAny",
+       "StartsWith"
+      ]
+     }
+    }
+   },
+   "booleans": [
+    "fips_enabled",
+    "force_firewall_policy_association",
+    "http2_enabled"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
+   "force_new_top_level": [
+    "name"
+   ],
+   "nested_blocks": {
+    "autoscale_configuration": [
+     "max_capacity",
+     "min_capacity"
+    ],
+    "backend": [
+     "client_ip_preservation_enabled",
+     "host_name",
+     "id",
+     "name",
+     "port",
+     "probe_id",
+     "probe_name",
+     "protocol",
+     "timeout_in_seconds",
+     "trusted_root_certificate_names"
+    ],
+    "backend_address_pool": [
+     "fqdns",
+     "id",
+     "ip_addresses",
+     "name"
+    ],
+    "backend_http_settings": [
+     "affinity_cookie_name",
+     "certificate_chain_validation_enabled",
+     "connection_draining",
+     "cookie_based_affinity",
+     "dedicated_backend_connection_enabled",
+     "host_name",
+     "id",
+     "name",
+     "path",
+     "pick_host_name_from_backend_address",
+     "port",
+     "probe_id",
+     "probe_name",
+     "protocol",
+     "request_timeout",
+     "sni_name",
+     "sni_validation_enabled",
+     "trusted_root_certificate_names"
+    ],
+    "backend_http_settings.connection_draining": [
+     "drain_timeout_sec",
+     "enabled"
+    ],
+    "custom_error_configuration": [
+     "custom_error_page_url",
+     "id",
+     "status_code"
+    ],
+    "frontend_ip_configuration": [
+     "id",
+     "name",
+     "private_ip_address",
+     "private_ip_address_allocation",
+     "private_link_configuration_id",
+     "private_link_configuration_name",
+     "public_ip_address_id",
+     "subnet_id"
+    ],
+    "frontend_port": [
+     "id",
+     "name",
+     "port"
+    ],
+    "gateway_ip_configuration": [
+     "id",
+     "name",
+     "subnet_id"
+    ],
+    "global": [
+     "request_buffering_enabled",
+     "response_buffering_enabled"
+    ],
+    "http_listener": [
+     "custom_error_configuration",
+     "firewall_policy_id",
+     "frontend_ip_configuration_id",
+     "frontend_ip_configuration_name",
+     "frontend_port_id",
+     "frontend_port_name",
+     "host_name",
+     "host_names",
+     "id",
+     "name",
+     "protocol",
+     "require_sni",
+     "ssl_certificate_id",
+     "ssl_certificate_name",
+     "ssl_profile_id",
+     "ssl_profile_name"
+    ],
+    "http_listener.custom_error_configuration": [
+     "custom_error_page_url",
+     "id",
+     "status_code"
+    ],
+    "identity": [
+     "identity_ids",
+     "principal_id",
+     "tenant_id",
+     "type"
+    ],
+    "listener": [
+     "frontend_ip_configuration_id",
+     "frontend_ip_configuration_name",
+     "frontend_port_id",
+     "frontend_port_name",
+     "host_names",
+     "id",
+     "name",
+     "protocol",
+     "ssl_certificate_id",
+     "ssl_certificate_name",
+     "ssl_profile_id",
+     "ssl_profile_name"
+    ],
+    "private_endpoint_connection": [
+     "id",
+     "name"
+    ],
+    "private_link_configuration": [
+     "id",
+     "ip_configuration",
+     "name"
+    ],
+    "private_link_configuration.ip_configuration": [
+     "name",
+     "primary",
+     "private_ip_address",
+     "private_ip_address_allocation",
+     "subnet_id"
+    ],
+    "probe": [
+     "host",
+     "id",
+     "interval",
+     "match",
+     "minimum_servers",
+     "name",
+     "path",
+     "pick_host_name_from_backend_http_settings",
+     "port",
+     "protocol",
+     "proxy_protocol_header_enabled",
+     "timeout",
+     "unhealthy_threshold"
+    ],
+    "probe.match": [
+     "body",
+     "status_code"
+    ],
+    "redirect_configuration": [
+     "id",
+     "include_path",
+     "include_query_string",
+     "name",
+     "redirect_type",
+     "target_listener_id",
+     "target_listener_name",
+     "target_url"
+    ],
+    "request_routing_rule": [
+     "backend_address_pool_id",
+     "backend_address_pool_name",
+     "backend_http_settings_id",
+     "backend_http_settings_name",
+     "http_listener_id",
+     "http_listener_name",
+     "id",
+     "name",
+     "priority",
+     "redirect_configuration_id",
+     "redirect_configuration_name",
+     "rewrite_rule_set_id",
+     "rewrite_rule_set_name",
+     "rule_type",
+     "url_path_map_id",
+     "url_path_map_name"
+    ],
+    "rewrite_rule_set": [
+     "id",
+     "name",
+     "rewrite_rule"
+    ],
+    "rewrite_rule_set.rewrite_rule": [
+     "condition",
+     "name",
+     "request_header_configuration",
+     "response_header_configuration",
+     "rule_sequence",
+     "url"
+    ],
+    "rewrite_rule_set.rewrite_rule.condition": [
+     "ignore_case",
+     "negate",
+     "pattern",
+     "variable"
+    ],
+    "rewrite_rule_set.rewrite_rule.request_header_configuration": [
+     "header_name",
+     "header_value"
+    ],
+    "rewrite_rule_set.rewrite_rule.response_header_configuration": [
+     "header_name",
+     "header_value"
+    ],
+    "rewrite_rule_set.rewrite_rule.url": [
+     "components",
+     "path",
+     "query_string",
+     "reroute"
+    ],
+    "routing_rule": [
+     "backend_address_pool_id",
+     "backend_address_pool_name",
+     "backend_id",
+     "backend_name",
+     "id",
+     "listener_id",
+     "listener_name",
+     "name",
+     "priority"
+    ],
+    "sku": [
+     "capacity",
+     "name",
+     "tier"
+    ],
+    "ssl_certificate": [
+     "data",
+     "id",
+     "key_vault_secret_id",
+     "name",
+     "password",
+     "public_cert_data"
+    ],
+    "ssl_policy": [
+     "cipher_suites",
+     "disabled_protocols",
+     "min_protocol_version",
+     "policy_name",
+     "policy_type"
+    ],
+    "ssl_profile": [
+     "client_authentication_mode",
+     "id",
+     "name",
+     "ssl_policy",
+     "trusted_client_certificate_names",
+     "verify_client_certificate_issuer_dn",
+     "verify_client_certificate_revocation"
+    ],
+    "ssl_profile.ssl_policy": [
+     "cipher_suites",
+     "disabled_protocols",
+     "min_protocol_version",
+     "policy_name",
+     "policy_type"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ],
+    "trusted_client_certificate": [
+     "data",
+     "id",
+     "name"
+    ],
+    "trusted_root_certificate": [
+     "data",
+     "id",
+     "key_vault_secret_id",
+     "name"
+    ],
+    "url_path_map": [
+     "default_backend_address_pool_id",
+     "default_backend_address_pool_name",
+     "default_backend_http_settings_id",
+     "default_backend_http_settings_name",
+     "default_redirect_configuration_id",
+     "default_redirect_configuration_name",
+     "default_rewrite_rule_set_id",
+     "default_rewrite_rule_set_name",
+     "id",
+     "name",
+     "path_rule"
+    ],
+    "url_path_map.path_rule": [
+     "backend_address_pool_id",
+     "backend_address_pool_name",
+     "backend_http_settings_id",
+     "backend_http_settings_name",
+     "firewall_policy_id",
+     "id",
+     "name",
+     "paths",
+     "redirect_configuration_id",
+     "redirect_configuration_name",
+     "rewrite_rule_set_id",
+     "rewrite_rule_set_name"
+    ],
+    "waf_configuration": [
+     "disabled_rule_group",
+     "enabled",
+     "exclusion",
+     "file_upload_limit_mb",
+     "firewall_mode",
+     "max_request_body_size_kb",
+     "request_body_check",
+     "rule_set_type",
+     "rule_set_version"
+    ],
+    "waf_configuration.disabled_rule_group": [
+     "rule_group_name",
+     "rules"
+    ],
+    "waf_configuration.exclusion": [
+     "match_variable",
+     "selector",
+     "selector_match_operator"
+    ]
+   },
+   "read_only": [
+    "private_endpoint_connection"
+   ],
+   "required": [
+    "backend_address_pool",
+    "frontend_ip_configuration",
+    "frontend_port",
+    "gateway_ip_configuration",
+    "location",
+    "name",
+    "resource_group_name",
+    "sku"
+   ],
+   "top_level": [
+    "autoscale_configuration",
+    "backend",
+    "backend_address_pool",
+    "backend_http_settings",
+    "connection",
+    "count",
+    "custom_error_configuration",
+    "depends_on",
+    "dynamic",
+    "fips_enabled",
+    "firewall_policy_id",
+    "for_each",
+    "force_firewall_policy_association",
+    "frontend_ip_configuration",
+    "frontend_port",
+    "gateway_ip_configuration",
+    "global",
+    "http2_enabled",
+    "http_listener",
+    "id",
+    "identity",
+    "lifecycle",
+    "listener",
+    "location",
+    "name",
+    "private_endpoint_connection",
+    "private_link_configuration",
+    "probe",
+    "provider",
+    "provisioner",
+    "redirect_configuration",
+    "request_routing_rule",
+    "resource_group_name",
+    "rewrite_rule_set",
+    "routing_rule",
+    "sku",
+    "ssl_certificate",
+    "ssl_policy",
+    "ssl_profile",
+    "tags",
+    "timeouts",
+    "trusted_client_certificate",
+    "trusted_root_certificate",
+    "url_path_map",
+    "waf_configuration",
+    "zones"
+   ]
+  },
+  "azurerm_application_insights": {
+   "arguments": {
+    "": {
+     "any_case": [
+      "retention_in_days"
+     ],
+     "formats": {
+      "workspace_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.OperationalInsights/workspaces/workspaceName"
+     },
+     "kinds": {
+      "bool": [
+       "daily_data_cap_notifications_enabled",
+       "force_customer_storage_for_profiler",
+       "internet_ingestion_enabled",
+       "internet_query_enabled",
+       "ip_masking_enabled",
+       "local_authentication_enabled"
+      ],
+      "map(string)": [
+       "tags"
+      ],
+      "number": [
+       "daily_data_cap_in_gb",
+       "retention_in_days",
+       "sampling_percentage"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "string": [
+       "app_id",
+       "application_type",
+       "connection_string",
+       "id",
+       "instrumentation_key",
+       "location",
+       "name",
+       "resource_group_name",
+       "workspace_id"
+      ]
+     },
+     "lengths": {
+      "resource_group_name": [
+       null,
+       90
+      ]
+     },
+     "ranges": {
+      "daily_data_cap_in_gb": [
+       0,
+       null
+      ],
+      "sampling_percentage": [
+       0,
+       100
+      ]
+     },
+     "refused_characters": {
+      "resource_group_name": " /:@#,+=*!"
+     },
+     "required": [
+      "application_type",
+      "location",
+      "name",
+      "resource_group_name"
+     ],
+     "sensitive": [
+      "connection_string",
+      "instrumentation_key"
+     ],
+     "values": {
+      "application_type": [
+       "web",
+       "other",
+       "java",
+       "MobileCenter",
+       "phone",
+       "store",
+       "ios",
+       "Node.JS"
+      ],
+      "retention_in_days": [
+       "30",
+       "60",
+       "90",
+       "120",
+       "180",
+       "270",
+       "365",
+       "550",
+       "730"
+      ]
+     },
+     "whole": [
+      "retention_in_days"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "read",
+       "update"
+      ]
+     }
+    }
+   },
+   "booleans": [
+    "daily_data_cap_notifications_enabled",
+    "force_customer_storage_for_profiler",
+    "internet_ingestion_enabled",
+    "internet_query_enabled",
+    "ip_masking_enabled",
+    "local_authentication_enabled"
+   ],
+   "computed_when_absent": [
+    "id",
+    "workspace_id"
+   ],
+   "critical": true,
+   "force_new_top_level": [
+    "application_type",
+    "name"
+   ],
+   "nested_blocks": {
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ]
+   },
+   "numbers": [
+    "daily_data_cap_in_gb",
+    "retention_in_days",
+    "sampling_percentage"
+   ],
+   "read_only": [
+    "app_id",
+    "connection_string",
+    "instrumentation_key"
+   ],
+   "required": [
+    "application_type",
+    "location",
+    "name",
+    "resource_group_name"
+   ],
+   "top_level": [
+    "app_id",
+    "application_type",
+    "connection",
+    "connection_string",
+    "count",
+    "daily_data_cap_in_gb",
+    "daily_data_cap_notifications_enabled",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "force_customer_storage_for_profiler",
+    "id",
+    "instrumentation_key",
+    "internet_ingestion_enabled",
+    "internet_query_enabled",
+    "ip_masking_enabled",
+    "lifecycle",
+    "local_authentication_enabled",
+    "location",
+    "name",
+    "provider",
+    "provisioner",
+    "resource_group_name",
+    "retention_in_days",
+    "sampling_percentage",
+    "tags",
+    "timeouts",
+    "workspace_id"
+   ]
+  },
+  "azurerm_bastion_host": {
+   "arguments": {
+    "": {
+     "formats": {
+      "virtual_network_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualNetworks/virtualNetworksValue"
+     },
+     "kinds": {
+      "bool": [
+       "copy_paste_enabled",
+       "file_copy_enabled",
+       "ip_connect_enabled",
+       "kerberos_enabled",
+       "private_only_enabled",
+       "session_recording_enabled",
+       "shareable_link_enabled",
+       "tunneling_enabled"
+      ],
+      "map(string)": [
+       "tags"
+      ],
+      "number": [
+       "scale_units"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "set(string)": [
+       "zones"
+      ],
+      "single_block": [
+       "ip_configuration"
+      ],
+      "string": [
+       "dns_name",
+       "id",
+       "location",
+       "name",
+       "resource_group_name",
+       "sku",
+       "virtual_network_id"
+      ]
+     },
+     "lengths": {
+      "name": [
+       1,
+       80
+      ],
+      "resource_group_name": [
+       null,
+       90
+      ]
+     },
+     "ranges": {
+      "scale_units": [
+       2,
+       50
+      ]
+     },
+     "refused_characters": {
+      "name": " /:@#,+()=*!",
+      "resource_group_name": " /:@#,+=*!"
+     },
+     "required": [
+      "location",
+      "name",
+      "resource_group_name"
+     ],
+     "values": {
+      "sku": [
+       "Basic",
+       "Developer",
+       "Premium",
+       "Standard"
+      ]
+     },
+     "whole": [
+      "scale_units"
+     ]
+    },
+    "ip_configuration": {
+     "formats": {
+      "public_ip_address_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPAddresses/publicIPAddressesValue",
+      "subnet_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualNetworks/virtualNetworksValue/subnets/subnetValue"
+     },
+     "kinds": {
+      "string": [
+       "name",
+       "public_ip_address_id",
+       "subnet_id"
+      ]
+     },
+     "lengths": {
+      "name": [
+       null,
+       80
+      ]
+     },
+     "required": [
+      "name",
+      "subnet_id"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "read",
+       "update"
+      ]
+     }
+    }
+   },
+   "booleans": [
+    "copy_paste_enabled",
+    "file_copy_enabled",
+    "ip_connect_enabled",
+    "kerberos_enabled",
+    "session_recording_enabled",
+    "shareable_link_enabled",
+    "tunneling_enabled"
+   ],
+   "computed_when_absent": [
+    "id"
+   ],
+   "force_new_nested": {
+    "ip_configuration": [
+     "name",
+     "public_ip_address_id",
+     "subnet_id"
+    ]
+   },
+   "force_new_top_level": [
+    "ip_configuration",
+    "name",
+    "virtual_network_id"
+   ],
+   "nested_blocks": {
+    "ip_configuration": [
+     "name",
+     "public_ip_address_id",
+     "subnet_id"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ]
+   },
+   "numbers": [
+    "scale_units"
+   ],
+   "read_only": [
+    "dns_name",
+    "private_only_enabled"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name"
+   ],
+   "top_level": [
+    "connection",
+    "copy_paste_enabled",
+    "count",
+    "depends_on",
+    "dns_name",
+    "dynamic",
+    "file_copy_enabled",
+    "for_each",
+    "id",
+    "ip_configuration",
+    "ip_connect_enabled",
+    "kerberos_enabled",
+    "lifecycle",
+    "location",
+    "name",
+    "private_only_enabled",
+    "provider",
+    "provisioner",
+    "resource_group_name",
+    "scale_units",
+    "session_recording_enabled",
+    "shareable_link_enabled",
+    "sku",
+    "tags",
+    "timeouts",
+    "tunneling_enabled",
+    "virtual_network_id",
+    "zones"
+   ]
+  },
+  "azurerm_container_registry": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "block": [
+       "georeplications"
+      ],
+      "bool": [
+       "admin_enabled",
+       "anonymous_pull_enabled",
+       "azuread_authentication_as_arm_policy_enabled",
+       "data_endpoint_enabled",
+       "export_policy_enabled",
+       "network_rule_bypass_for_tasks_enabled",
+       "public_network_access_enabled",
+       "quarantine_policy_enabled",
+       "zone_redundancy_enabled"
+      ],
+      "list(object)": [
+       "encryption",
+       "network_rule_set"
+      ],
+      "map(string)": [
+       "tags"
+      ],
+      "number": [
+       "retention_policy_in_days"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "set(string)": [
+       "data_endpoint_host_names"
+      ],
+      "single_block": [
+       "identity"
+      ],
+      "string": [
+       "admin_password",
+       "admin_username",
+       "id",
+       "location",
+       "login_server",
+       "name",
+       "network_rule_bypass_option",
+       "resource_group_name",
+       "role_assignment_mode",
+       "sku"
+      ]
+     },
+     "lengths": {
+      "name": [
+       5,
+       50
+      ],
+      "resource_group_name": [
+       null,
+       90
+      ]
+     },
+     "ranges": {
+      "retention_policy_in_days": [
+       0,
+       365
+      ]
+     },
+     "refused_characters": {
+      "name": "_-. /:@#,+()=*!",
+      "resource_group_name": " /:@#,+=*!"
+     },
+     "required": [
+      "location",
+      "name",
+      "resource_group_name",
+      "sku"
+     ],
+     "sensitive": [
+      "admin_password"
+     ],
+     "values": {
+      "network_rule_bypass_option": [
+       "AzureServices",
+       "None"
+      ],
+      "role_assignment_mode": [
+       "AbacRepositoryPermissions",
+       "LegacyRegistryPermissions"
+      ],
+      "sku": [
+       "Basic",
+       "Standard",
+       "Premium"
+      ]
+     },
+     "whole": [
+      "retention_policy_in_days"
+     ]
+    },
+    "encryption": {
+     "formats": {
+      "identity_client_id": "uuid"
+     },
+     "kinds": {
+      "string": [
+       "identity_client_id",
+       "key_vault_key_id"
+      ]
+     },
+     "object_type": true,
+     "required": [
+      "identity_client_id",
+      "key_vault_key_id"
+     ],
+     "required_in_block": [
+      "identity_client_id",
+      "key_vault_key_id"
+     ]
+    },
+    "georeplications": {
+     "kinds": {
+      "bool": [
+       "global_endpoint_routing_enabled",
+       "zone_redundancy_enabled"
+      ],
+      "map(string)": [
+       "tags"
+      ],
+      "string": [
+       "location"
+      ]
+     },
+     "required": [
+      "global_endpoint_routing_enabled",
+      "location"
+     ]
+    },
+    "identity": {
+     "formats": {
+      "identity_ids": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ManagedIdentity/userAssignedIdentities/userAssignedIdentityValue"
+     },
+     "kinds": {
+      "set(string)": [
+       "identity_ids"
+      ],
+      "string": [
+       "principal_id",
+       "tenant_id",
+       "type"
+      ]
+     },
+     "required": [
+      "type"
+     ],
+     "values": {
+      "type": [
+       "UserAssigned",
+       "SystemAssigned",
+       "SystemAssigned, UserAssigned"
+      ]
+     }
+    },
+    "network_rule_set": {
+     "kinds": {
+      "set(object)": [
+       "ip_rule"
+      ],
+      "string": [
+       "default_action"
+      ]
+     },
+     "object_type": true,
+     "required": [
+      "default_action",
+      "ip_rule"
+     ],
+     "values": {
+      "default_action": [
+       "Allow",
+       "Deny"
+      ]
+     }
+    },
+    "network_rule_set.ip_rule": {
+     "kinds": {
+      "string": [
+       "action",
+       "ip_range"
+      ]
+     },
+     "object_type": true,
+     "required": [
+      "action",
+      "ip_range"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "read",
+       "update"
+      ]
+     }
+    }
+   },
+   "booleans": [
+    "admin_enabled",
+    "anonymous_pull_enabled",
+    "azuread_authentication_as_arm_policy_enabled",
+    "data_endpoint_enabled",
+    "export_policy_enabled",
+    "network_rule_bypass_for_tasks_enabled",
+    "public_network_access_enabled",
+    "quarantine_policy_enabled",
+    "zone_redundancy_enabled"
+   ],
+   "computed_when_absent": [
+    "id",
+    "network_rule_set"
+   ],
+   "critical": true,
+   "force_new_top_level": [
+    "name",
+    "zone_redundancy_enabled"
+   ],
+   "nested_blocks": {
+    "encryption": [
+     "identity_client_id",
+     "key_vault_key_id"
+    ],
+    "georeplications": [
+     "global_endpoint_routing_enabled",
+     "location",
+     "tags",
+     "zone_redundancy_enabled"
+    ],
+    "identity": [
+     "identity_ids",
+     "principal_id",
+     "tenant_id",
+     "type"
+    ],
+    "network_rule_set": [
+     "default_action",
+     "ip_rule"
+    ],
+    "network_rule_set.ip_rule": [
+     "action",
+     "ip_range"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ]
+   },
+   "numbers": [
+    "retention_policy_in_days"
+   ],
+   "read_only": [
+    "admin_password",
+    "admin_username",
+    "data_endpoint_host_names",
+    "login_server"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name",
+    "sku"
+   ],
+   "top_level": [
+    "admin_enabled",
+    "admin_password",
+    "admin_username",
+    "anonymous_pull_enabled",
+    "azuread_authentication_as_arm_policy_enabled",
+    "connection",
+    "count",
+    "data_endpoint_enabled",
+    "data_endpoint_host_names",
+    "depends_on",
+    "dynamic",
+    "encryption",
+    "export_policy_enabled",
+    "for_each",
+    "georeplications",
+    "id",
+    "identity",
+    "lifecycle",
+    "location",
+    "login_server",
+    "name",
+    "network_rule_bypass_for_tasks_enabled",
+    "network_rule_bypass_option",
+    "network_rule_set",
+    "provider",
+    "provisioner",
+    "public_network_access_enabled",
+    "quarantine_policy_enabled",
+    "resource_group_name",
+    "retention_policy_in_days",
+    "role_assignment_mode",
+    "sku",
+    "tags",
+    "timeouts",
+    "zone_redundancy_enabled"
+   ]
+  },
+  "azurerm_cosmosdb_account": {
+   "arguments": {
+    "": {
+     "any_case": [
+      "mongo_server_version"
+     ],
+     "kinds": {
+      "bool": [
+       "access_key_metadata_writes_enabled",
+       "analytical_storage_enabled",
+       "automatic_failover_enabled",
+       "burst_capacity_enabled",
+       "free_tier_enabled",
+       "is_virtual_network_filter_enabled",
+       "local_authentication_enabled",
+       "multiple_write_locations_enabled",
+       "network_acl_bypass_for_azure_services",
+       "partition_merge_enabled",
+       "public_network_access_enabled"
+      ],
+      "list(string)": [
+       "network_acl_bypass_ids",
+       "read_endpoints",
+       "write_endpoints"
+      ],
+      "map(string)": [
+       "tags"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "set(string)": [
+       "ip_range_filter"
+      ],
+      "set_block": [
+       "capabilities",
+       "geo_location",
+       "virtual_network_rule"
+      ],
+      "single_block": [
+       "analytical_storage",
+       "backup",
+       "capacity",
+       "consistency_policy",
+       "cors_rule",
+       "identity",
+       "restore"
+      ],
+      "string": [
+       "create_mode",
+       "default_identity_type",
+       "endpoint",
+       "id",
+       "key_vault_key_id",
+       "kind",
+       "location",
+       "minimal_tls_version",
+       "mongo_server_version",
+       "name",
+       "offer_type",
+       "primary_key",
+       "primary_mongodb_connection_string",
+       "primary_readonly_key",
+       "primary_readonly_mongodb_connection_string",
+       "primary_readonly_sql_connection_string",
+       "primary_sql_connection_string",
+       "resource_group_name",
+       "secondary_key",
+       "secondary_mongodb_connection_string",
+       "secondary_readonly_key",
+       "secondary_readonly_mongodb_connection_string",
+       "secondary_readonly_sql_connection_string",
+       "secondary_sql_connection_string"
+      ]
+     },
+     "lengths": {
+      "name": [
+       null,
+       50
+      ],
+      "resource_group_name": [
+       null,
+       90
+      ]
+     },
+     "refused_characters": {
+      "name": "A_. /:@#,+()=*!",
+      "resource_group_name": " /:@#,+=*!"
+     },
+     "required": [
+      "consistency_policy",
+      "geo_location",
+      "location",
+      "name",
+      "offer_type",
+      "resource_group_name"
+     ],
+     "sensitive": [
+      "primary_key",
+      "primary_mongodb_connection_string",
+      "primary_readonly_key",
+      "primary_readonly_mongodb_connection_string",
+      "primary_readonly_sql_connection_string",
+      "primary_sql_connection_string",
+      "secondary_key",
+      "secondary_mongodb_connection_string",
+      "secondary_readonly_key",
+      "secondary_readonly_mongodb_connection_string",
+      "secondary_readonly_sql_connection_string",
+      "secondary_sql_connection_string"
+     ],
+     "values": {
+      "create_mode": [
+       "Default",
+       "Restore"
+      ],
+      "kind": [
+       "GlobalDocumentDB",
+       "MongoDB",
+       "Parse"
+      ],
+      "minimal_tls_version": [
+       "Tls12"
+      ],
+      "mongo_server_version": [
+       "5.0",
+       "4.2",
+       "4.0",
+       "7.0",
+       "6.0",
+       "3.6",
+       "3.2"
+      ],
+      "offer_type": [
+       "Standard"
+      ]
+     }
+    },
+    "analytical_storage": {
+     "kinds": {
+      "string": [
+       "schema_type"
+      ]
+     },
+     "required": [
+      "schema_type"
+     ],
+     "values": {
+      "schema_type": [
+       "FullFidelity",
+       "WellDefined"
+      ]
+     }
+    },
+    "backup": {
+     "kinds": {
+      "number": [
+       "interval_in_minutes",
+       "retention_in_hours"
+      ],
+      "string": [
+       "storage_redundancy",
+       "tier",
+       "type"
+      ]
+     },
+     "ranges": {
+      "interval_in_minutes": [
+       60,
+       1440
+      ],
+      "retention_in_hours": [
+       8,
+       720
+      ]
+     },
+     "required": [
+      "type"
+     ],
+     "values": {
+      "storage_redundancy": [
+       "Geo",
+       "Local",
+       "Zone"
+      ],
+      "tier": [
+       "Continuous7Days",
+       "Continuous30Days"
+      ],
+      "type": [
+       "Continuous",
+       "Periodic"
+      ]
+     },
+     "whole": [
+      "interval_in_minutes",
+      "retention_in_hours"
+     ]
+    },
+    "capabilities": {
+     "any_case": [
+      "name"
+     ],
+     "kinds": {
+      "string": [
+       "name"
+      ]
+     },
+     "required": [
+      "name"
+     ],
+     "values": {
+      "name": [
+       "EnableAggregationPipeline",
+       "EnableCassandra",
+       "EnableGremlin",
+       "EnableTable",
+       "EnableServerless",
+       "EnableMongo",
+       "EnableMongo16MBDocumentSupport",
+       "MongoDBv3.4",
+       "mongoEnableDocLevelTTL",
+       "DeleteAllItemsByPartitionKey",
+       "DisableRateLimitingResponses",
+       "AllowSelfServeUpgradeToMongo36",
+       "EnableMongoRetryableWrites",
+       "EnableMongoRoleBasedAccessControl",
+       "EnableUniqueCompoundNestedDocs",
+       "EnableNoSQLVectorSearch",
+       "EnableNoSQLFullTextSearch",
+       "EnableTtlOnCustomPath",
+       "EnablePartialUniqueIndex",
+       "EnableFabricNetworkAclBypass"
+      ]
+     }
+    },
+    "capacity": {
+     "kinds": {
+      "number": [
+       "total_throughput_limit"
+      ]
+     },
+     "ranges": {
+      "total_throughput_limit": [
+       -1,
+       null
+      ]
+     },
+     "required": [
+      "total_throughput_limit"
+     ],
+     "whole": [
+      "total_throughput_limit"
+     ]
+    },
+    "consistency_policy": {
+     "kinds": {
+      "number": [
+       "max_interval_in_seconds",
+       "max_staleness_prefix"
+      ],
+      "string": [
+       "consistency_level"
+      ]
+     },
+     "ranges": {
+      "max_interval_in_seconds": [
+       5,
+       86400
+      ],
+      "max_staleness_prefix": [
+       10,
+       2147483647
+      ]
+     },
+     "required": [
+      "consistency_level"
+     ],
+     "values": {
+      "consistency_level": [
+       "BoundedStaleness",
+       "ConsistentPrefix",
+       "Eventual",
+       "Session",
+       "Strong"
+      ]
+     },
+     "whole": [
+      "max_interval_in_seconds",
+      "max_staleness_prefix"
+     ]
+    },
+    "cors_rule": {
+     "kinds": {
+      "list(string)": [
+       "allowed_headers",
+       "allowed_methods",
+       "allowed_origins",
+       "exposed_headers"
+      ],
+      "number": [
+       "max_age_in_seconds"
+      ]
+     },
+     "ranges": {
+      "max_age_in_seconds": [
+       1,
+       2147483647
+      ]
+     },
+     "required": [
+      "allowed_headers",
+      "allowed_methods",
+      "allowed_origins",
+      "exposed_headers"
+     ],
+     "values": {
+      "allowed_methods": [
+       "DELETE",
+       "GET",
+       "HEAD",
+       "MERGE",
+       "POST",
+       "OPTIONS",
+       "PUT",
+       "PATCH"
+      ]
+     },
+     "whole": [
+      "max_age_in_seconds"
+     ]
+    },
+    "geo_location": {
+     "kinds": {
+      "bool": [
+       "zone_redundant"
+      ],
+      "number": [
+       "failover_priority"
+      ],
+      "string": [
+       "id",
+       "location"
+      ]
+     },
+     "ranges": {
+      "failover_priority": [
+       0,
+       null
+      ]
+     },
+     "required": [
+      "failover_priority",
+      "location"
+     ],
+     "whole": [
+      "failover_priority"
+     ]
+    },
+    "identity": {
+     "formats": {
+      "identity_ids": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ManagedIdentity/userAssignedIdentities/userAssignedIdentityValue"
+     },
+     "kinds": {
+      "set(string)": [
+       "identity_ids"
+      ],
+      "string": [
+       "principal_id",
+       "tenant_id",
+       "type"
+      ]
+     },
+     "required": [
+      "type"
+     ],
+     "values": {
+      "type": [
+       "UserAssigned",
+       "SystemAssigned",
+       "SystemAssigned, UserAssigned"
+      ]
+     }
+    },
+    "restore": {
+     "formats": {
+      "restore_timestamp_in_utc": "rfc3339",
+      "source_cosmosdb_account_id": "/subscriptions/12345678-1234-9876-4563-123456789012/providers/Microsoft.DocumentDB/locations/locationName/restorableDatabaseAccounts/instanceId"
+     },
+     "kinds": {
+      "block": [
+       "gremlin_database"
+      ],
+      "list(string)": [
+       "tables_to_restore"
+      ],
+      "set_block": [
+       "database"
+      ],
+      "string": [
+       "restore_timestamp_in_utc",
+       "source_cosmosdb_account_id"
+      ]
+     },
+     "lengths": {
+      "tables_to_restore": [
+       1,
+       255
+      ]
+     },
+     "required": [
+      "restore_timestamp_in_utc",
+      "source_cosmosdb_account_id"
+     ]
+    },
+    "restore.database": {
+     "kinds": {
+      "set(string)": [
+       "collection_names"
+      ],
+      "string": [
+       "name"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "restore.gremlin_database": {
+     "kinds": {
+      "list(string)": [
+       "graph_names"
+      ],
+      "string": [
+       "name"
+      ]
+     },
+     "lengths": {
+      "graph_names": [
+       1,
+       255
+      ],
+      "name": [
+       1,
+       255
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "read",
+       "update"
+      ]
+     }
+    },
+    "virtual_network_rule": {
+     "kinds": {
+      "bool": [
+       "ignore_missing_vnet_service_endpoint"
+      ],
+      "string": [
+       "id"
+      ]
+     },
+     "lengths": {
+      "id": [
+       null,
+       298
+      ]
+     },
+     "required": [
+      "id"
+     ]
+    }
+   },
+   "booleans": [
+    "access_key_metadata_writes_enabled",
+    "analytical_storage_enabled",
+    "automatic_failover_enabled",
+    "burst_capacity_enabled",
+    "free_tier_enabled",
+    "is_virtual_network_filter_enabled",
+    "local_authentication_enabled",
+    "multiple_write_locations_enabled",
+    "network_acl_bypass_for_azure_services",
+    "partition_merge_enabled",
+    "public_network_access_enabled"
+   ],
+   "computed_when_absent": [
+    "create_mode",
+    "id",
+    "mongo_server_version"
+   ],
+   "critical": true,
+   "force_new_nested": {
+    "restore": [
+     "database",
+     "gremlin_database",
+     "restore_timestamp_in_utc",
+     "source_cosmosdb_account_id",
+     "tables_to_restore"
+    ],
+    "restore.database": [
+     "collection_names",
+     "name"
+    ],
+    "restore.gremlin_database": [
+     "graph_names",
+     "name"
+    ]
+   },
+   "force_new_top_level": [
+    "create_mode",
+    "free_tier_enabled",
+    "key_vault_key_id",
+    "kind",
+    "name"
+   ],
+   "nested_blocks": {
+    "analytical_storage": [
+     "schema_type"
+    ],
+    "backup": [
+     "interval_in_minutes",
+     "retention_in_hours",
+     "storage_redundancy",
+     "tier",
+     "type"
+    ],
+    "capabilities": [
+     "name"
+    ],
+    "capacity": [
+     "total_throughput_limit"
+    ],
+    "consistency_policy": [
+     "consistency_level",
+     "max_interval_in_seconds",
+     "max_staleness_prefix"
+    ],
+    "cors_rule": [
+     "allowed_headers",
+     "allowed_methods",
+     "allowed_origins",
+     "exposed_headers",
+     "max_age_in_seconds"
+    ],
+    "geo_location": [
+     "failover_priority",
+     "id",
+     "location",
+     "zone_redundant"
+    ],
+    "identity": [
+     "identity_ids",
+     "principal_id",
+     "tenant_id",
+     "type"
+    ],
+    "restore": [
+     "database",
+     "gremlin_database",
+     "restore_timestamp_in_utc",
+     "source_cosmosdb_account_id",
+     "tables_to_restore"
+    ],
+    "restore.database": [
+     "collection_names",
+     "name"
+    ],
+    "restore.gremlin_database": [
+     "graph_names",
+     "name"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ],
+    "virtual_network_rule": [
+     "id",
+     "ignore_missing_vnet_service_endpoint"
+    ]
+   },
+   "read_only": [
+    "endpoint",
+    "primary_key",
+    "primary_mongodb_connection_string",
+    "primary_readonly_key",
+    "primary_readonly_mongodb_connection_string",
+    "primary_readonly_sql_connection_string",
+    "primary_sql_connection_string",
+    "read_endpoints",
+    "secondary_key",
+    "secondary_mongodb_connection_string",
+    "secondary_readonly_key",
+    "secondary_readonly_mongodb_connection_string",
+    "secondary_readonly_sql_connection_string",
+    "secondary_sql_connection_string",
+    "write_endpoints"
+   ],
+   "required": [
+    "consistency_policy",
+    "geo_location",
+    "location",
+    "name",
+    "offer_type",
+    "resource_group_name"
+   ],
+   "top_level": [
+    "access_key_metadata_writes_enabled",
+    "analytical_storage",
+    "analytical_storage_enabled",
+    "automatic_failover_enabled",
+    "backup",
+    "burst_capacity_enabled",
+    "capabilities",
+    "capacity",
+    "connection",
+    "consistency_policy",
+    "cors_rule",
+    "count",
+    "create_mode",
+    "default_identity_type",
+    "depends_on",
+    "dynamic",
+    "endpoint",
+    "for_each",
+    "free_tier_enabled",
+    "geo_location",
+    "id",
+    "identity",
+    "ip_range_filter",
+    "is_virtual_network_filter_enabled",
+    "key_vault_key_id",
+    "kind",
+    "lifecycle",
+    "local_authentication_enabled",
+    "location",
+    "minimal_tls_version",
+    "mongo_server_version",
+    "multiple_write_locations_enabled",
+    "name",
+    "network_acl_bypass_for_azure_services",
+    "network_acl_bypass_ids",
+    "offer_type",
+    "partition_merge_enabled",
+    "primary_key",
+    "primary_mongodb_connection_string",
+    "primary_readonly_key",
+    "primary_readonly_mongodb_connection_string",
+    "primary_readonly_sql_connection_string",
+    "primary_sql_connection_string",
+    "provider",
+    "provisioner",
+    "public_network_access_enabled",
+    "read_endpoints",
+    "resource_group_name",
+    "restore",
+    "secondary_key",
+    "secondary_mongodb_connection_string",
+    "secondary_readonly_key",
+    "secondary_readonly_mongodb_connection_string",
+    "secondary_readonly_sql_connection_string",
+    "secondary_sql_connection_string",
+    "tags",
+    "timeouts",
+    "virtual_network_rule",
+    "write_endpoints"
+   ]
+  },
+  "azurerm_dns_zone": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "map(string)": [
+       "tags"
+      ],
+      "number": [
+       "max_number_of_record_sets",
+       "number_of_record_sets"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "set(string)": [
+       "name_servers"
+      ],
+      "single_block": [
+       "soa_record"
+      ],
+      "string": [
+       "id",
+       "name",
+       "resource_group_name"
+      ]
+     },
+     "lengths": {
+      "resource_group_name": [
+       null,
+       90
+      ]
+     },
+     "refused_characters": {
+      "resource_group_name": " /:@#,+=*!"
+     },
+     "required": [
+      "name",
+      "resource_group_name"
+     ]
+    },
+    "soa_record": {
+     "kinds": {
+      "map(string)": [
+       "tags"
+      ],
+      "number": [
+       "expire_time",
+       "minimum_ttl",
+       "refresh_time",
+       "retry_time",
+       "serial_number",
+       "ttl"
+      ],
+      "string": [
+       "email",
+       "fqdn",
+       "host_name"
+      ]
+     },
+     "ranges": {
+      "expire_time": [
+       0,
+       null
+      ],
+      "minimum_ttl": [
+       0,
+       null
+      ],
+      "refresh_time": [
+       0,
+       null
+      ],
+      "retry_time": [
+       0,
+       null
+      ],
+      "serial_number": [
+       0,
+       null
+      ],
+      "ttl": [
+       0,
+       2147483647
+      ]
+     },
+     "required": [
+      "email"
+     ],
+     "whole": [
+      "expire_time",
+      "minimum_ttl",
+      "refresh_time",
+      "retry_time",
+      "serial_number",
+      "ttl"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "read",
+       "update"
+      ]
+     }
+    }
+   },
+   "computed_when_absent": [
+    "id"
+   ],
+   "critical": true,
+   "force_new_top_level": [
+    "name"
+   ],
+   "nested_blocks": {
+    "soa_record": [
+     "email",
+     "expire_time",
+     "fqdn",
+     "host_name",
+     "minimum_ttl",
+     "refresh_time",
+     "retry_time",
+     "serial_number",
+     "tags",
+     "ttl"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ]
+   },
+   "read_only": [
+    "max_number_of_record_sets",
+    "name_servers",
+    "number_of_record_sets"
+   ],
+   "required": [
+    "name",
+    "resource_group_name"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "max_number_of_record_sets",
+    "name",
+    "name_servers",
+    "number_of_record_sets",
+    "provider",
+    "provisioner",
+    "resource_group_name",
+    "soa_record",
+    "tags",
+    "timeouts"
+   ]
+  },
+  "azurerm_eventhub": {
+   "arguments": {
+    "": {
+     "formats": {
+      "namespace_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.EventHub/namespaces/namespaceName"
+     },
+     "kinds": {
+      "number": [
+       "message_retention",
+       "partition_count"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "set(string)": [
+       "partition_ids"
+      ],
+      "single_block": [
+       "capture_description",
+       "retention_description"
+      ],
+      "string": [
+       "id",
+       "name",
+       "namespace_id",
+       "status"
+      ]
+     },
+     "lengths": {
+      "name": [
+       null,
+       256
+      ]
+     },
+     "one_of": [
+      [
+       "message_retention",
+       "retention_description"
+      ]
+     ],
+     "refused_characters": {
+      "name": " /:@#,+()=*!"
+     },
+     "required": [
+      "name",
+      "namespace_id",
+      "partition_count"
+     ],
+     "values": {
+      "status": [
+       "Active",
+       "Disabled",
+       "SendDisabled"
+      ]
+     },
+     "whole": [
+      "message_retention",
+      "partition_count"
+     ]
+    },
+    "capture_description": {
+     "kinds": {
+      "bool": [
+       "enabled",
+       "skip_empty_archives"
+      ],
+      "number": [
+       "interval_in_seconds",
+       "size_limit_in_bytes"
+      ],
+      "single_block": [
+       "destination"
+      ],
+      "string": [
+       "encoding"
+      ]
+     },
+     "ranges": {
+      "interval_in_seconds": [
+       60,
+       900
+      ],
+      "size_limit_in_bytes": [
+       10485760,
+       524288000
+      ]
+     },
+     "required": [
+      "destination",
+      "enabled",
+      "encoding"
+     ],
+     "values": {
+      "encoding": [
+       "Avro",
+       "AvroDeflate"
+      ]
+     },
+     "whole": [
+      "interval_in_seconds",
+      "size_limit_in_bytes"
+     ]
+    },
+    "capture_description.destination": {
+     "formats": {
+      "storage_account_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Storage/storageAccounts/storageAccountValue",
+      "storage_authentication_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ManagedIdentity/userAssignedIdentities/userAssignedIdentityValue"
+     },
+     "kinds": {
+      "string": [
+       "archive_name_format",
+       "blob_container_name",
+       "name",
+       "storage_account_id",
+       "storage_authentication_id",
+       "storage_authentication_type"
+      ]
+     },
+     "required": [
+      "archive_name_format",
+      "blob_container_name",
+      "name",
+      "storage_account_id"
+     ],
+     "values": {
+      "name": [
+       "EventHubArchive.AzureBlockBlob"
+      ],
+      "storage_authentication_type": [
+       "StorageSAS",
+       "SystemAssigned",
+       "UserAssigned"
+      ]
+     }
+    },
+    "retention_description": {
+     "excluded": {
+      "retention_time_in_hours": [
+       "tombstone_retention_time_in_hours"
+      ]
+     },
+     "kinds": {
+      "number": [
+       "retention_time_in_hours",
+       "tombstone_retention_time_in_hours"
+      ],
+      "string": [
+       "cleanup_policy"
+      ]
+     },
+     "one_of": [
+      [
+       "retention_time_in_hours",
+       "tombstone_retention_time_in_hours"
+      ]
+     ],
+     "required": [
+      "cleanup_policy"
+     ],
+     "values": {
+      "cleanup_policy": [
+       "Compact",
+       "Delete"
+      ]
+     },
+     "whole": [
+      "retention_time_in_hours",
+      "tombstone_retention_time_in_hours"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "read",
+       "update"
+      ]
+     }
+    }
+   },
+   "computed_when_absent": [
+    "id",
+    "message_retention"
+   ],
+   "critical": true,
+   "force_new_nested": {
+    "retention_description": [
+     "cleanup_policy"
+    ]
+   },
+   "force_new_top_level": [
+    "name",
+    "namespace_id"
+   ],
+   "nested_blocks": {
+    "capture_description": [
+     "destination",
+     "enabled",
+     "encoding",
+     "interval_in_seconds",
+     "size_limit_in_bytes",
+     "skip_empty_archives"
+    ],
+    "capture_description.destination": [
+     "archive_name_format",
+     "blob_container_name",
+     "name",
+     "storage_account_id",
+     "storage_authentication_id",
+     "storage_authentication_type"
+    ],
+    "retention_description": [
+     "cleanup_policy",
+     "retention_time_in_hours",
+     "tombstone_retention_time_in_hours"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ]
+   },
+   "numbers": [
+    "message_retention",
+    "partition_count"
+   ],
+   "read_only": [
+    "partition_ids"
+   ],
+   "required": [
+    "name",
+    "namespace_id",
+    "partition_count"
+   ],
+   "top_level": [
+    "capture_description",
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "lifecycle",
+    "message_retention",
+    "name",
+    "namespace_id",
+    "partition_count",
+    "partition_ids",
+    "provider",
+    "provisioner",
+    "retention_description",
+    "status",
+    "timeouts"
+   ]
+  },
+  "azurerm_eventhub_namespace": {
+   "arguments": {
+    "": {
+     "any_case": [
+      "minimum_tls_version"
+     ],
+     "formats": {
+      "dedicated_cluster_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.EventHub/clusters/clusterName"
+     },
+     "kinds": {
+      "bool": [
+       "auto_inflate_enabled",
+       "local_authentication_enabled",
+       "public_network_access_enabled"
+      ],
+      "list(object)": [
+       "network_rulesets"
+      ],
+      "map(string)": [
+       "tags"
+      ],
+      "number": [
+       "capacity",
+       "maximum_throughput_units"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "single_block": [
+       "identity"
+      ],
+      "string": [
+       "dedicated_cluster_id",
+       "default_primary_connection_string",
+       "default_primary_connection_string_alias",
+       "default_primary_key",
+       "default_secondary_connection_string",
+       "default_secondary_connection_string_alias",
+       "default_secondary_key",
+       "id",
+       "location",
+       "minimum_tls_version",
+       "name",
+       "resource_group_name",
+       "sku"
+      ]
+     },
+     "lengths": {
+      "name": [
+       null,
+       50
+      ],
+      "resource_group_name": [
+       null,
+       90
+      ]
+     },
+     "ranges": {
+      "maximum_throughput_units": [
+       0,
+       40
+      ]
+     },
+     "refused_characters": {
+      "name": "_. /:@#,+()=*!",
+      "resource_group_name": " /:@#,+=*!"
+     },
+     "required": [
+      "location",
+      "name",
+      "resource_group_name",
+      "sku"
+     ],
+     "sensitive": [
+      "default_primary_connection_string",
+      "default_primary_connection_string_alias",
+      "default_primary_key",
+      "default_secondary_connection_string",
+      "default_secondary_connection_string_alias",
+      "default_secondary_key"
+     ],
+     "values": {
+      "minimum_tls_version": [
+       "1.2"
+      ],
+      "sku": [
+       "Basic",
+       "Premium",
+       "Standard"
+      ]
+     },
+     "whole": [
+      "capacity",
+      "maximum_throughput_units"
+     ]
+    },
+    "identity": {
+     "formats": {
+      "identity_ids": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ManagedIdentity/userAssignedIdentities/userAssignedIdentityValue"
+     },
+     "kinds": {
+      "set(string)": [
+       "identity_ids"
+      ],
+      "string": [
+       "principal_id",
+       "tenant_id",
+       "type"
+      ]
+     },
+     "required": [
+      "type"
+     ],
+     "values": {
+      "type": [
+       "UserAssigned",
+       "SystemAssigned",
+       "SystemAssigned, UserAssigned"
+      ]
+     }
+    },
+    "network_rulesets": {
+     "kinds": {
+      "bool": [
+       "public_network_access_enabled",
+       "trusted_service_access_enabled"
+      ],
+      "list(object)": [
+       "ip_rule"
+      ],
+      "set(object)": [
+       "virtual_network_rule"
+      ],
+      "string": [
+       "default_action"
+      ]
+     },
+     "object_type": true,
+     "required": [
+      "default_action",
+      "ip_rule",
+      "public_network_access_enabled",
+      "trusted_service_access_enabled",
+      "virtual_network_rule"
+     ],
+     "required_in_block": [
+      "default_action"
+     ],
+     "values": {
+      "default_action": [
+       "Allow",
+       "Deny"
+      ]
+     }
+    },
+    "network_rulesets.ip_rule": {
+     "kinds": {
+      "string": [
+       "action",
+       "ip_mask"
+      ]
+     },
+     "object_type": true,
+     "required": [
+      "action",
+      "ip_mask"
+     ]
+    },
+    "network_rulesets.virtual_network_rule": {
+     "kinds": {
+      "bool": [
+       "ignore_missing_virtual_network_service_endpoint"
+      ],
+      "string": [
+       "subnet_id"
+      ]
+     },
+     "object_type": true,
+     "required": [
+      "ignore_missing_virtual_network_service_endpoint",
+      "subnet_id"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "read",
+       "update"
+      ]
+     }
+    }
+   },
+   "booleans": [
+    "auto_inflate_enabled",
+    "local_authentication_enabled",
+    "public_network_access_enabled"
+   ],
+   "computed_when_absent": [
+    "id",
+    "network_rulesets"
+   ],
+   "critical": true,
+   "force_new_top_level": [
+    "dedicated_cluster_id",
+    "name"
+   ],
+   "nested_blocks": {
+    "identity": [
+     "identity_ids",
+     "principal_id",
+     "tenant_id",
+     "type"
+    ],
+    "network_rulesets": [
+     "default_action",
+     "ip_rule",
+     "public_network_access_enabled",
+     "trusted_service_access_enabled",
+     "virtual_network_rule"
+    ],
+    "network_rulesets.ip_rule": [
+     "action",
+     "ip_mask"
+    ],
+    "network_rulesets.virtual_network_rule": [
+     "ignore_missing_virtual_network_service_endpoint",
+     "subnet_id"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ]
+   },
+   "numbers": [
+    "capacity",
+    "maximum_throughput_units"
+   ],
+   "read_only": [
+    "default_primary_connection_string",
+    "default_primary_connection_string_alias",
+    "default_primary_key",
+    "default_secondary_connection_string",
+    "default_secondary_connection_string_alias",
+    "default_secondary_key"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name",
+    "sku"
+   ],
+   "top_level": [
+    "auto_inflate_enabled",
+    "capacity",
+    "connection",
+    "count",
+    "dedicated_cluster_id",
+    "default_primary_connection_string",
+    "default_primary_connection_string_alias",
+    "default_primary_key",
+    "default_secondary_connection_string",
+    "default_secondary_connection_string_alias",
+    "default_secondary_key",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "identity",
+    "lifecycle",
+    "local_authentication_enabled",
+    "location",
+    "maximum_throughput_units",
+    "minimum_tls_version",
+    "name",
+    "network_rulesets",
+    "provider",
+    "provisioner",
+    "public_network_access_enabled",
+    "resource_group_name",
+    "sku",
+    "tags",
+    "timeouts"
+   ]
+  },
+  "azurerm_firewall": {
+   "arguments": {
+    "": {
+     "formats": {
+      "dns_servers": "ip",
+      "firewall_policy_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/firewallPolicies/firewallPolicyName"
+     },
+     "kinds": {
+      "block": [
+       "ip_configuration"
+      ],
+      "bool": [
+       "dns_proxy_enabled"
+      ],
+      "list(string)": [
+       "dns_servers"
+      ],
+      "map(string)": [
+       "tags"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "set(string)": [
+       "private_ip_ranges",
+       "zones"
+      ],
+      "single_block": [
+       "management_ip_configuration",
+       "virtual_hub"
+      ],
+      "string": [
+       "firewall_policy_id",
+       "id",
+       "location",
+       "name",
+       "resource_group_name",
+       "sku_name",
+       "sku_tier",
+       "threat_intel_mode"
+      ]
+     },
+     "lengths": {
+      "resource_group_name": [
+       null,
+       90
+      ]
+     },
+     "refused_characters": {
+      "name": " /:@#,+()=*!",
+      "resource_group_name": " /:@#,+=*!"
+     },
+     "required": [
+      "location",
+      "name",
+      "resource_group_name",
+      "sku_name",
+      "sku_tier"
+     ],
+     "values": {
+      "sku_name": [
+       "AZFW_Hub",
+       "AZFW_VNet"
+      ],
+      "sku_tier": [
+       "Basic",
+       "Premium",
+       "Standard"
+      ],
+      "threat_intel_mode": [
+       "Alert",
+       "Deny",
+       "Off"
+      ]
+     }
+    },
+    "ip_configuration": {
+     "formats": {
+      "public_ip_address_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPAddresses/publicIPAddressesValue",
+      "subnet_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualNetworks/virtualNetworksValue/subnets/subnetValue"
+     },
+     "kinds": {
+      "string": [
+       "name",
+       "private_ip_address",
+       "public_ip_address_id",
+       "subnet_id"
+      ]
+     },
+     "required": [
+      "name"
+     ]
+    },
+    "management_ip_configuration": {
+     "formats": {
+      "public_ip_address_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPAddresses/publicIPAddressesValue",
+      "subnet_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualNetworks/virtualNetworksValue/subnets/subnetValue"
+     },
+     "kinds": {
+      "string": [
+       "name",
+       "private_ip_address",
+       "public_ip_address_id",
+       "subnet_id"
+      ]
+     },
+     "required": [
+      "name",
+      "public_ip_address_id",
+      "subnet_id"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "read",
+       "update"
+      ]
+     }
+    },
+    "virtual_hub": {
+     "formats": {
+      "virtual_hub_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualHubs/virtualHubName"
+     },
+     "kinds": {
+      "list(string)": [
+       "public_ip_addresses"
+      ],
+      "number": [
+       "public_ip_count"
+      ],
+      "string": [
+       "private_ip_address",
+       "virtual_hub_id"
+      ]
+     },
+     "ranges": {
+      "public_ip_count": [
+       1,
+       null
+      ]
+     },
+     "required": [
+      "virtual_hub_id"
+     ],
+     "whole": [
+      "public_ip_count"
+     ]
+    }
+   },
+   "booleans": [
+    "dns_proxy_enabled"
+   ],
+   "computed_when_absent": [
+    "dns_proxy_enabled",
+    "id",
+    "threat_intel_mode"
+   ],
+   "force_new_nested": {
+    "ip_configuration": [
+     "subnet_id"
+    ],
+    "management_ip_configuration": [
+     "subnet_id"
+    ]
+   },
+   "force_new_top_level": [
+    "management_ip_configuration",
+    "name",
+    "sku_name"
+   ],
+   "nested_blocks": {
+    "ip_configuration": [
+     "name",
+     "private_ip_address",
+     "public_ip_address_id",
+     "subnet_id"
+    ],
+    "management_ip_configuration": [
+     "name",
+     "private_ip_address",
+     "public_ip_address_id",
+     "subnet_id"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ],
+    "virtual_hub": [
+     "private_ip_address",
+     "public_ip_addresses",
+     "public_ip_count",
+     "virtual_hub_id"
+    ]
+   },
+   "required": [
+    "location",
+    "name",
+    "resource_group_name",
+    "sku_name",
+    "sku_tier"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dns_proxy_enabled",
+    "dns_servers",
+    "dynamic",
+    "firewall_policy_id",
+    "for_each",
+    "id",
+    "ip_configuration",
+    "lifecycle",
+    "location",
+    "management_ip_configuration",
+    "name",
+    "private_ip_ranges",
+    "provider",
+    "provisioner",
+    "resource_group_name",
+    "sku_name",
+    "sku_tier",
+    "tags",
+    "threat_intel_mode",
+    "timeouts",
+    "virtual_hub",
+    "zones"
+   ]
+  },
+  "azurerm_key_vault": {
+   "arguments": {
+    "": {
+     "formats": {
+      "tenant_id": "uuid"
+     },
+     "kinds": {
+      "bool": [
+       "enabled_for_deployment",
+       "enabled_for_disk_encryption",
+       "enabled_for_template_deployment",
+       "public_network_access_enabled",
+       "purge_protection_enabled",
+       "rbac_authorization_enabled"
+      ],
+      "list(object)": [
+       "access_policy"
+      ],
+      "map(string)": [
+       "tags"
+      ],
+      "number": [
+       "soft_delete_retention_days"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "single_block": [
+       "network_acls"
+      ],
+      "string": [
+       "id",
+       "location",
+       "name",
+       "resource_group_name",
+       "sku_name",
+       "tenant_id",
+       "vault_uri"
+      ]
+     },
+     "lengths": {
+      "name": [
+       null,
+       24
+      ],
+      "resource_group_name": [
+       null,
+       90
+      ]
+     },
+     "ranges": {
+      "soft_delete_retention_days": [
+       7,
+       90
+      ]
+     },
+     "refused_characters": {
+      "name": "_. /:@#,+()=*!",
+      "resource_group_name": " /:@#,+=*!"
+     },
+     "required": [
+      "location",
+      "name",
+      "rbac_authorization_enabled",
+      "resource_group_name",
+      "sku_name",
+      "tenant_id"
+     ],
+     "values": {
+      "sku_name": [
+       "premium",
+       "standard"
+      ]
+     },
+     "whole": [
+      "soft_delete_retention_days"
+     ]
+    },
+    "access_policy": {
+     "formats": {
+      "object_id": "uuid",
+      "tenant_id": "uuid"
+     },
+     "kinds": {
+      "list(string)": [
+       "certificate_permissions",
+       "key_permissions",
+       "secret_permissions",
+       "storage_permissions"
+      ],
+      "string": [
+       "application_id",
+       "object_id",
+       "tenant_id"
+      ]
+     },
+     "object_type": true,
+     "required": [
+      "application_id",
+      "certificate_permissions",
+      "key_permissions",
+      "object_id",
+      "secret_permissions",
+      "storage_permissions",
+      "tenant_id"
+     ],
+     "required_in_block": [
+      "object_id",
+      "tenant_id"
+     ],
+     "values": {
+      "certificate_permissions": [
+       "Get",
+       "List",
+       "Update",
+       "Create",
+       "Import",
+       "Delete",
+       "Recover",
+       "Backup",
+       "Restore",
+       "ManageContacts",
+       "ManageIssuers",
+       "GetIssuers",
+       "ListIssuers",
+       "SetIssuers",
+       "DeleteIssuers",
+       "Purge"
+      ],
+      "key_permissions": [
+       "Get",
+       "List",
+       "Update",
+       "Create",
+       "Import",
+       "Delete",
+       "Recover",
+       "Backup",
+       "Restore",
+       "Decrypt",
+       "Encrypt",
+       "UnwrapKey",
+       "WrapKey",
+       "Verify",
+       "Sign",
+       "Purge",
+       "Release",
+       "Rotate",
+       "GetRotationPolicy",
+       "SetRotationPolicy"
+      ],
+      "secret_permissions": [
+       "Get",
+       "List",
+       "Set",
+       "Delete",
+       "Recover",
+       "Backup",
+       "Restore",
+       "Purge"
+      ],
+      "storage_permissions": [
+       "Backup",
+       "Delete",
+       "DeleteSAS",
+       "Get",
+       "GetSAS",
+       "List",
+       "ListSAS",
+       "Purge",
+       "Recover",
+       "RegenerateKey",
+       "Restore",
+       "Set",
+       "SetSAS",
+       "Update"
+      ]
+     }
+    },
+    "network_acls": {
+     "kinds": {
+      "set(string)": [
+       "ip_rules",
+       "virtual_network_subnet_ids"
+      ],
+      "string": [
+       "bypass",
+       "default_action"
+      ]
+     },
+     "required": [
+      "bypass",
+      "default_action"
+     ],
+     "values": {
+      "bypass": [
+       "AzureServices",
+       "None"
+      ],
+      "default_action": [
+       "Allow",
+       "Deny"
+      ]
+     }
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "read",
+       "update"
+      ]
+     }
+    }
+   },
+   "booleans": [
+    "enabled_for_deployment",
+    "enabled_for_disk_encryption",
+    "enabled_for_template_deployment",
+    "public_network_access_enabled",
+    "purge_protection_enabled",
+    "rbac_authorization_enabled"
+   ],
+   "computed_when_absent": [
+    "access_policy",
+    "id"
+   ],
+   "critical": true,
+   "force_new_top_level": [
+    "name"
+   ],
+   "nested_blocks": {
+    "access_policy": [
+     "application_id",
+     "certificate_permissions",
+     "key_permissions",
+     "object_id",
+     "secret_permissions",
+     "storage_permissions",
+     "tenant_id"
+    ],
+    "network_acls": [
+     "bypass",
+     "default_action",
+     "ip_rules",
+     "virtual_network_subnet_ids"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ]
+   },
+   "numbers": [
+    "soft_delete_retention_days"
+   ],
+   "read_only": [
+    "vault_uri"
+   ],
+   "required": [
+    "location",
+    "name",
+    "rbac_authorization_enabled",
+    "resource_group_name",
+    "sku_name",
+    "tenant_id"
+   ],
+   "top_level": [
+    "access_policy",
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "enabled_for_deployment",
+    "enabled_for_disk_encryption",
+    "enabled_for_template_deployment",
+    "for_each",
+    "id",
+    "lifecycle",
+    "location",
+    "name",
+    "network_acls",
+    "provider",
+    "provisioner",
+    "public_network_access_enabled",
+    "purge_protection_enabled",
+    "rbac_authorization_enabled",
+    "resource_group_name",
+    "sku_name",
+    "soft_delete_retention_days",
+    "tags",
+    "tenant_id",
+    "timeouts",
+    "vault_uri"
+   ]
+  },
+  "azurerm_key_vault_access_policy": {
+   "arguments": {
+    "": {
+     "formats": {
+      "application_id": "uuid",
+      "key_vault_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.KeyVault/vaults/vaultValue",
+      "object_id": "uuid",
+      "tenant_id": "uuid"
+     },
+     "kinds": {
+      "list(string)": [
+       "certificate_permissions",
+       "key_permissions",
+       "secret_permissions",
+       "storage_permissions"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "string": [
+       "application_id",
+       "id",
+       "key_vault_id",
+       "object_id",
+       "tenant_id"
+      ]
+     },
+     "required": [
+      "key_vault_id",
+      "object_id",
+      "tenant_id"
+     ],
+     "values": {
+      "certificate_permissions": [
+       "Get",
+       "List",
+       "Update",
+       "Create",
+       "Import",
+       "Delete",
+       "Recover",
+       "Backup",
+       "Restore",
+       "ManageContacts",
+       "ManageIssuers",
+       "GetIssuers",
+       "ListIssuers",
+       "SetIssuers",
+       "DeleteIssuers",
+       "Purge"
+      ],
+      "key_permissions": [
+       "Get",
+       "List",
+       "Update",
+       "Create",
+       "Import",
+       "Delete",
+       "Recover",
+       "Backup",
+       "Restore",
+       "Decrypt",
+       "Encrypt",
+       "UnwrapKey",
+       "WrapKey",
+       "Verify",
+       "Sign",
+       "Purge",
+       "Release",
+       "Rotate",
+       "GetRotationPolicy",
+       "SetRotationPolicy"
+      ],
+      "secret_permissions": [
+       "Get",
+       "List",
+       "Set",
+       "Delete",
+       "Recover",
+       "Backup",
+       "Restore",
+       "Purge"
+      ],
+      "storage_permissions": [
+       "Backup",
+       "Delete",
+       "DeleteSAS",
+       "Get",
+       "GetSAS",
+       "List",
+       "ListSAS",
+       "Purge",
+       "Recover",
+       "RegenerateKey",
+       "Restore",
+       "Set",
+       "SetSAS",
+       "Update"
+      ]
+     }
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "read",
+       "update"
+      ]
+     }
+    }
+   },
+   "computed_when_absent": [
+    "id"
+   ],
+   "force_new_top_level": [
+    "application_id",
+    "object_id",
+    "tenant_id"
+   ],
+   "nested_blocks": {
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ]
+   },
+   "required": [
+    "key_vault_id",
+    "object_id",
+    "tenant_id"
+   ],
+   "top_level": [
+    "application_id",
+    "certificate_permissions",
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "for_each",
+    "id",
+    "key_permissions",
+    "key_vault_id",
+    "lifecycle",
+    "object_id",
+    "provider",
+    "provisioner",
+    "secret_permissions",
+    "storage_permissions",
+    "tenant_id",
+    "timeouts"
+   ]
+  },
+  "azurerm_key_vault_key": {
+   "arguments": {
+    "": {
+     "excluded": {
+      "curve": [
+       "key_size"
+      ]
+     },
+     "formats": {
+      "expiration_date": "rfc3339",
+      "key_vault_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.KeyVault/vaults/vaultValue",
+      "not_before_date": "rfc3339"
+     },
+     "kinds": {
+      "list(string)": [
+       "key_opts"
+      ],
+      "map(string)": [
+       "tags"
+      ],
+      "number": [
+       "key_size"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "single_block": [
+       "release_policy",
+       "rotation_policy"
+      ],
+      "string": [
+       "curve",
+       "e",
+       "expiration_date",
+       "id",
+       "key_type",
+       "key_vault_id",
+       "n",
+       "name",
+       "not_before_date",
+       "public_key_openssh",
+       "public_key_pem",
+       "resource_id",
+       "resource_versionless_id",
+       "version",
+       "versionless_id",
+       "x",
+       "y"
+      ]
+     },
+     "lengths": {
+      "name": [
+       null,
+       127
+      ]
+     },
+     "refused_characters": {
+      "name": "_. /:@#,+()=*!"
+     },
+     "required": [
+      "key_opts",
+      "key_type",
+      "key_vault_id",
+      "name"
+     ],
+     "values": {
+      "curve": [
+       "P-256",
+       "P-256K",
+       "P-384",
+       "P-521"
+      ],
+      "key_opts": [
+       "decrypt",
+       "encrypt",
+       "sign",
+       "unwrapKey",
+       "verify",
+       "wrapKey"
+      ],
+      "key_type": [
+       "EC",
+       "EC-HSM",
+       "RSA",
+       "RSA-HSM"
+      ]
+     },
+     "whole": [
+      "key_size"
+     ]
+    },
+    "release_policy": {
+     "formats": {
+      "json": "json"
+     },
+     "kinds": {
+      "bool": [
+       "immutable"
+      ],
+      "string": [
+       "json"
+      ]
+     },
+     "required": [
+      "json"
+     ]
+    },
+    "rotation_policy": {
+     "kinds": {
+      "single_block": [
+       "automatic"
+      ],
+      "string": [
+       "expire_after",
+       "notify_before_expiry"
+      ]
+     },
+     "needs": {
+      "expire_after": [
+       "notify_before_expiry"
+      ],
+      "notify_before_expiry": [
+       "expire_after"
+      ]
+     },
+     "one_of": [
+      [
+       "automatic",
+       "expire_after"
+      ]
+     ]
+    },
+    "rotation_policy.automatic": {
+     "kinds": {
+      "string": [
+       "time_after_creation",
+       "time_before_expiry"
+      ]
+     },
+     "one_of": [
+      [
+       "time_after_creation",
+       "time_before_expiry"
+      ]
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "read",
+       "update"
+      ]
+     }
+    }
+   },
+   "computed_when_absent": [
+    "curve",
+    "id"
+   ],
+   "force_new_top_level": [
+    "curve",
+    "key_size",
+    "key_type",
+    "name",
+    "release_policy"
+   ],
+   "nested_blocks": {
+    "release_policy": [
+     "immutable",
+     "json"
+    ],
+    "rotation_policy": [
+     "automatic",
+     "expire_after",
+     "notify_before_expiry"
+    ],
+    "rotation_policy.automatic": [
+     "time_after_creation",
+     "time_before_expiry"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ]
+   },
+   "numbers": [
+    "key_size"
+   ],
+   "read_only": [
+    "e",
+    "n",
+    "public_key_openssh",
+    "public_key_pem",
+    "resource_id",
+    "resource_versionless_id",
+    "version",
+    "versionless_id",
+    "x",
+    "y"
+   ],
+   "required": [
+    "key_opts",
+    "key_type",
+    "key_vault_id",
+    "name"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "curve",
+    "depends_on",
+    "dynamic",
+    "e",
+    "expiration_date",
+    "for_each",
+    "id",
+    "key_opts",
+    "key_size",
+    "key_type",
+    "key_vault_id",
+    "lifecycle",
+    "n",
+    "name",
+    "not_before_date",
+    "provider",
+    "provisioner",
+    "public_key_openssh",
+    "public_key_pem",
+    "release_policy",
+    "resource_id",
+    "resource_versionless_id",
+    "rotation_policy",
+    "tags",
+    "timeouts",
+    "version",
+    "versionless_id",
+    "x",
+    "y"
+   ]
+  },
+  "azurerm_key_vault_secret": {
+   "arguments": {
+    "": {
+     "excluded": {
+      "value": [
+       "value_wo"
+      ]
+     },
+     "formats": {
+      "expiration_date": "rfc3339",
+      "key_vault_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.KeyVault/vaults/vaultValue",
+      "not_before_date": "rfc3339"
+     },
+     "kinds": {
+      "map(string)": [
+       "tags"
+      ],
+      "number": [
+       "value_wo_version"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "string": [
+       "content_type",
+       "expiration_date",
+       "id",
+       "key_vault_id",
+       "name",
+       "not_before_date",
+       "resource_id",
+       "resource_versionless_id",
+       "value",
+       "value_wo",
+       "version",
+       "versionless_id"
+      ]
+     },
+     "lengths": {
+      "name": [
+       null,
+       127
+      ]
+     },
+     "needs": {
+      "value_wo": [
+       "value_wo_version"
+      ],
+      "value_wo_version": [
+       "value_wo"
+      ]
+     },
+     "one_of": [
+      [
+       "value",
+       "value_wo"
+      ]
+     ],
+     "ranges": {
+      "value_wo_version": [
+       1,
+       null
+      ]
+     },
+     "refused_characters": {
+      "name": "_. /:@#,+()=*!"
+     },
+     "required": [
+      "key_vault_id",
+      "name"
+     ],
+     "sensitive": [
+      "value"
+     ],
+     "whole": [
+      "value_wo_version"
+     ]
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "read",
+       "update"
+      ]
+     }
+    }
+   },
+   "computed_when_absent": [
+    "id"
+   ],
+   "force_new_top_level": [
+    "name"
+   ],
+   "nested_blocks": {
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ]
+   },
+   "numbers": [
+    "value_wo_version"
+   ],
+   "read_only": [
+    "resource_id",
+    "resource_versionless_id",
+    "version",
+    "versionless_id"
+   ],
+   "required": [
+    "key_vault_id",
+    "name"
+   ],
+   "top_level": [
+    "connection",
+    "content_type",
+    "count",
+    "depends_on",
+    "dynamic",
+    "expiration_date",
+    "for_each",
+    "id",
+    "key_vault_id",
+    "lifecycle",
+    "name",
+    "not_before_date",
+    "provider",
+    "provisioner",
+    "resource_id",
+    "resource_versionless_id",
+    "tags",
+    "timeouts",
+    "value",
+    "value_wo",
+    "value_wo_version",
+    "version",
+    "versionless_id"
+   ]
+  },
+  "azurerm_kubernetes_cluster": {
+   "arguments": {
+    "": {
+     "excluded": {
+      "dns_prefix": [
+       "dns_prefix_private_cluster"
+      ]
+     },
+     "formats": {
+      "disk_encryption_set_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Compute/diskEncryptionSets/diskEncryptionSetValue"
+     },
+     "kinds": {
+      "bool": [
+       "ai_toolchain_operator_enabled",
+       "azure_policy_enabled",
+       "cost_analysis_enabled",
+       "http_application_routing_enabled",
+       "image_cleaner_enabled",
+       "local_account_disabled",
+       "oidc_issuer_enabled",
+       "open_service_mesh_enabled",
+       "private_cluster_enabled",
+       "private_cluster_public_fqdn_enabled",
+       "role_based_access_control_enabled",
+       "run_command_enabled",
+       "workload_identity_enabled"
+      ],
+      "list(object)": [
+       "kube_admin_config",
+       "kube_config"
+      ],
+      "list(string)": [
+       "custom_ca_trust_certificates_base64"
+      ],
+      "map(string)": [
+       "tags"
+      ],
+      "number": [
+       "image_cleaner_interval_hours"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "single_block": [
+       "aci_connector_linux",
+       "api_server_access_profile",
+       "auto_scaler_profile",
+       "azure_active_directory_role_based_access_control",
+       "bootstrap_profile",
+       "confidential_computing",
+       "default_node_pool",
+       "http_proxy_config",
+       "identity",
+       "ingress_application_gateway",
+       "key_management_service",
+       "key_vault_secrets_provider",
+       "kubelet_identity",
+       "linux_profile",
+       "maintenance_window",
+       "maintenance_window_auto_upgrade",
+       "maintenance_window_node_os",
+       "microsoft_defender",
+       "monitor_metrics",
+       "network_profile",
+       "node_provisioning_profile",
+       "oms_agent",
+       "service_mesh_profile",
+       "service_principal",
+       "storage_profile",
+       "upgrade_override",
+       "web_app_routing",
+       "windows_profile",
+       "workload_autoscaler_profile"
+      ],
+      "string": [
+       "automatic_upgrade_channel",
+       "current_kubernetes_version",
+       "disk_encryption_set_id",
+       "dns_prefix",
+       "dns_prefix_private_cluster",
+       "edge_zone",
+       "fqdn",
+       "http_application_routing_zone_name",
+       "id",
+       "kube_admin_config_raw",
+       "kube_config_raw",
+       "kubernetes_version",
+       "location",
+       "name",
+       "node_os_upgrade_channel",
+       "node_resource_group",
+       "node_resource_group_id",
+       "oidc_issuer_url",
+       "portal_fqdn",
+       "private_dns_zone_id",
+       "private_fqdn",
+       "resource_group_name",
+       "sku_tier",
+       "support_plan"
+      ]
+     },
+     "lengths": {
+      "dns_prefix": [
+       null,
+       54
+      ],
+      "resource_group_name": [
+       null,
+       90
+      ]
+     },
+     "one_of": [
+      [
+       "dns_prefix",
+       "dns_prefix_private_cluster"
+      ],
+      [
+       "identity",
+       "service_principal"
+      ]
+     ],
+     "ranges": {
+      "image_cleaner_interval_hours": [
+       24,
+       2160
+      ]
+     },
+     "refused_characters": {
+      "dns_prefix": "_. /:@#,+()=*!",
+      "resource_group_name": " /:@#,+=*!"
+     },
+     "required": [
+      "default_node_pool",
+      "location",
+      "name",
+      "node_provisioning_profile",
+      "resource_group_name"
+     ],
+     "sensitive": [
+      "kube_admin_config",
+      "kube_admin_config_raw",
+      "kube_config",
+      "kube_config_raw"
+     ],
+     "values": {
+      "automatic_upgrade_channel": [
+       "patch",
+       "rapid",
+       "stable",
+       "node-image"
+      ],
+      "node_os_upgrade_channel": [
+       "NodeImage",
+       "None",
+       "SecurityPatch",
+       "Unmanaged"
+      ],
+      "sku_tier": [
+       "Free",
+       "Premium",
+       "Standard"
+      ],
+      "support_plan": [
+       "AKSLongTermSupport",
+       "KubernetesOfficial"
+      ]
+     },
+     "whole": [
+      "image_cleaner_interval_hours"
+     ]
+    },
+    "aci_connector_linux": {
+     "kinds": {
+      "list(object)": [
+       "connector_identity"
+      ],
+      "string": [
+       "subnet_name"
+      ]
+     },
+     "required": [
+      "subnet_name"
+     ]
+    },
+    "aci_connector_linux.connector_identity": {
+     "kinds": {
+      "string": [
+       "client_id",
+       "object_id",
+       "user_assigned_identity_id"
+      ]
+     },
+     "object_type": true
+    },
+    "api_server_access_profile": {
+     "formats": {
+      "subnet_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualNetworks/virtualNetworksValue/subnets/subnetValue"
+     },
+     "kinds": {
+      "bool": [
+       "virtual_network_integration_enabled"
+      ],
+      "set(string)": [
+       "authorized_ip_ranges"
+      ],
+      "string": [
+       "subnet_id"
+      ]
+     }
+    },
+    "auto_scaler_profile": {
+     "kinds": {
+      "bool": [
+       "balance_similar_node_groups",
+       "daemonset_eviction_for_empty_nodes_enabled",
+       "daemonset_eviction_for_occupied_nodes_enabled",
+       "ignore_daemonsets_utilization_enabled",
+       "skip_nodes_with_local_storage",
+       "skip_nodes_with_system_pods"
+      ],
+      "number": [
+       "max_unready_nodes",
+       "max_unready_percentage"
+      ],
+      "string": [
+       "empty_bulk_delete_max",
+       "expander",
+       "max_graceful_termination_sec",
+       "max_node_provisioning_time",
+       "new_pod_scale_up_delay",
+       "scale_down_delay_after_add",
+       "scale_down_delay_after_delete",
+       "scale_down_delay_after_failure",
+       "scale_down_unneeded",
+       "scale_down_unready",
+       "scale_down_utilization_threshold",
+       "scan_interval"
+      ]
+     },
+     "ranges": {
+      "max_unready_nodes": [
+       0,
+       null
+      ],
+      "max_unready_percentage": [
+       0,
+       100
+      ]
+     },
+     "values": {
+      "expander": [
+       "least-waste",
+       "most-pods",
+       "priority",
+       "random"
+      ]
+     },
+     "whole": [
+      "max_unready_nodes"
+     ]
+    },
+    "azure_active_directory_role_based_access_control": {
+     "formats": {
+      "admin_group_object_ids": "uuid"
+     },
+     "kinds": {
+      "bool": [
+       "azure_rbac_enabled"
+      ],
+      "list(string)": [
+       "admin_group_object_ids"
+      ],
+      "string": [
+       "tenant_id"
+      ]
+     },
+     "one_of": [
+      [
+       "admin_group_object_ids",
+       "tenant_id"
+      ]
+     ]
+    },
+    "bootstrap_profile": {
+     "formats": {
+      "container_registry_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ContainerRegistry/registries/registryName"
+     },
+     "kinds": {
+      "string": [
+       "artifact_source",
+       "container_registry_id"
+      ]
+     },
+     "values": {
+      "artifact_source": [
+       "Cache",
+       "Direct"
+      ]
+     }
+    },
+    "confidential_computing": {
+     "kinds": {
+      "bool": [
+       "sgx_quote_helper_enabled"
+      ]
+     },
+     "required": [
+      "sgx_quote_helper_enabled"
+     ]
+    },
+    "default_node_pool": {
+     "formats": {
+      "capacity_reservation_group_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Compute/capacityReservationGroups/capacityReservationGroupName",
+      "host_group_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Compute/hostGroups/hostGroupValue",
+      "node_public_ip_prefix_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPPrefixes/publicIPPrefixName",
+      "pod_subnet_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualNetworks/virtualNetworksValue/subnets/subnetValue",
+      "proximity_placement_group_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Compute/proximityPlacementGroups/proximityPlacementGroupName",
+      "snapshot_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ContainerService/snapshots/snapshotName",
+      "vnet_subnet_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualNetworks/virtualNetworksValue/subnets/subnetValue"
+     },
+     "kinds": {
+      "bool": [
+       "auto_scaling_enabled",
+       "fips_enabled",
+       "host_encryption_enabled",
+       "node_public_ip_enabled",
+       "only_critical_addons_enabled",
+       "ultra_ssd_enabled"
+      ],
+      "map(string)": [
+       "node_labels",
+       "tags"
+      ],
+      "number": [
+       "max_count",
+       "max_pods",
+       "min_count",
+       "node_count",
+       "os_disk_size_gb"
+      ],
+      "set(string)": [
+       "zones"
+      ],
+      "single_block": [
+       "kubelet_config",
+       "linux_os_config",
+       "node_network_profile",
+       "security",
+       "upgrade_settings"
+      ],
+      "string": [
+       "capacity_reservation_group_id",
+       "gpu_driver",
+       "gpu_instance",
+       "host_group_id",
+       "kubelet_disk_type",
+       "name",
+       "node_public_ip_prefix_id",
+       "orchestrator_version",
+       "os_disk_type",
+       "os_sku",
+       "pod_subnet_id",
+       "proximity_placement_group_id",
+       "scale_down_mode",
+       "snapshot_id",
+       "temporary_name_for_rotation",
+       "type",
+       "vm_size",
+       "vnet_subnet_id",
+       "workload_runtime"
+      ]
+     },
+     "lengths": {
+      "name": [
+       null,
+       12
+      ],
+      "temporary_name_for_rotation": [
+       null,
+       12
+      ]
+     },
+     "needs": {
+      "node_public_ip_prefix_id": [
+       "node_public_ip_enabled"
+      ]
+     },
+     "ranges": {
+      "max_count": [
+       1,
+       1000
+      ],
+      "min_count": [
+       1,
+       1000
+      ],
+      "node_count": [
+       1,
+       1000
+      ],
+      "os_disk_size_gb": [
+       1,
+       null
+      ]
+     },
+     "refused_characters": {
+      "name": "A_-. /:@#,+()=*!",
+      "temporary_name_for_rotation": "A_-. /:@#,+()=*!"
+     },
+     "required": [
+      "name"
+     ],
+     "values": {
+      "gpu_driver": [
+       "Install",
+       "None"
+      ],
+      "gpu_instance": [
+       "MIG4g",
+       "MIG1g",
+       "MIG7g",
+       "MIG3g",
+       "MIG2g"
+      ],
+      "kubelet_disk_type": [
+       "OS",
+       "Temporary"
+      ],
+      "os_disk_type": [
+       "Ephemeral",
+       "Managed"
+      ],
+      "os_sku": [
+       "AzureLinux",
+       "AzureLinux3",
+       "Ubuntu",
+       "Ubuntu2204",
+       "Ubuntu2404",
+       "Windows2019",
+       "Windows2022",
+       "Windows2025"
+      ],
+      "scale_down_mode": [
+       "Deallocate",
+       "Delete"
+      ],
+      "type": [
+       "VirtualMachineScaleSets"
+      ],
+      "workload_runtime": [
+       "KataVmIsolation",
+       "OCIContainer"
+      ]
+     },
+     "whole": [
+      "max_count",
+      "max_pods",
+      "min_count",
+      "node_count",
+      "os_disk_size_gb"
+     ]
+    },
+    "default_node_pool.kubelet_config": {
+     "kinds": {
+      "bool": [
+       "cpu_cfs_quota_enabled"
+      ],
+      "number": [
+       "container_log_max_files",
+       "container_log_max_size_mb",
+       "image_gc_high_threshold",
+       "image_gc_low_threshold",
+       "pod_max_pid"
+      ],
+      "set(string)": [
+       "allowed_unsafe_sysctls"
+      ],
+      "string": [
+       "cpu_cfs_quota_period",
+       "cpu_manager_policy",
+       "topology_manager_policy"
+      ]
+     },
+     "ranges": {
+      "container_log_max_files": [
+       2,
+       null
+      ],
+      "image_gc_high_threshold": [
+       0,
+       100
+      ],
+      "image_gc_low_threshold": [
+       0,
+       100
+      ]
+     },
+     "values": {
+      "cpu_manager_policy": [
+       "none",
+       "static"
+      ],
+      "topology_manager_policy": [
+       "none",
+       "best-effort",
+       "restricted",
+       "single-numa-node"
+      ]
+     },
+     "whole": [
+      "container_log_max_files",
+      "container_log_max_size_mb",
+      "image_gc_high_threshold",
+      "image_gc_low_threshold",
+      "pod_max_pid"
+     ]
+    },
+    "default_node_pool.linux_os_config": {
+     "kinds": {
+      "number": [
+       "swap_file_size_mb"
+      ],
+      "single_block": [
+       "sysctl_config"
+      ],
+      "string": [
+       "transparent_huge_page",
+       "transparent_huge_page_defrag"
+      ]
+     },
+     "values": {
+      "transparent_huge_page": [
+       "always",
+       "madvise",
+       "never"
+      ],
+      "transparent_huge_page_defrag": [
+       "always",
+       "defer",
+       "defer+madvise",
+       "madvise",
+       "never"
+      ]
+     },
+     "whole": [
+      "swap_file_size_mb"
+     ]
+    },
+    "default_node_pool.linux_os_config.sysctl_config": {
+     "kinds": {
+      "bool": [
+       "net_ipv4_tcp_tw_reuse"
+      ],
+      "number": [
+       "fs_aio_max_nr",
+       "fs_file_max",
+       "fs_inotify_max_user_watches",
+       "fs_nr_open",
+       "kernel_threads_max",
+       "net_core_netdev_max_backlog",
+       "net_core_optmem_max",
+       "net_core_rmem_default",
+       "net_core_rmem_max",
+       "net_core_somaxconn",
+       "net_core_wmem_default",
+       "net_core_wmem_max",
+       "net_ipv4_ip_local_port_range_max",
+       "net_ipv4_ip_local_port_range_min",
+       "net_ipv4_neigh_default_gc_thresh1",
+       "net_ipv4_neigh_default_gc_thresh2",
+       "net_ipv4_neigh_default_gc_thresh3",
+       "net_ipv4_tcp_fin_timeout",
+       "net_ipv4_tcp_keepalive_intvl",
+       "net_ipv4_tcp_keepalive_probes",
+       "net_ipv4_tcp_keepalive_time",
+       "net_ipv4_tcp_max_syn_backlog",
+       "net_ipv4_tcp_max_tw_buckets",
+       "net_netfilter_nf_conntrack_buckets",
+       "net_netfilter_nf_conntrack_max",
+       "vm_max_map_count",
+       "vm_swappiness",
+       "vm_vfs_cache_pressure"
+      ]
+     },
+     "ranges": {
+      "fs_aio_max_nr": [
+       65536,
+       6553500
+      ],
+      "fs_file_max": [
+       8192,
+       12000500
+      ],
+      "fs_inotify_max_user_watches": [
+       781250,
+       2097152
+      ],
+      "fs_nr_open": [
+       8192,
+       20000500
+      ],
+      "kernel_threads_max": [
+       20,
+       513785
+      ],
+      "net_core_netdev_max_backlog": [
+       1000,
+       3240000
+      ],
+      "net_core_optmem_max": [
+       20480,
+       4194304
+      ],
+      "net_core_rmem_default": [
+       212992,
+       134217728
+      ],
+      "net_core_rmem_max": [
+       212992,
+       134217728
+      ],
+      "net_core_somaxconn": [
+       4096,
+       3240000
+      ],
+      "net_core_wmem_default": [
+       212992,
+       134217728
+      ],
+      "net_core_wmem_max": [
+       212992,
+       134217728
+      ],
+      "net_ipv4_ip_local_port_range_max": [
+       32768,
+       65535
+      ],
+      "net_ipv4_ip_local_port_range_min": [
+       1024,
+       60999
+      ],
+      "net_ipv4_neigh_default_gc_thresh1": [
+       128,
+       80000
+      ],
+      "net_ipv4_neigh_default_gc_thresh2": [
+       512,
+       90000
+      ],
+      "net_ipv4_neigh_default_gc_thresh3": [
+       1024,
+       100000
+      ],
+      "net_ipv4_tcp_fin_timeout": [
+       5,
+       120
+      ],
+      "net_ipv4_tcp_keepalive_intvl": [
+       10,
+       90
+      ],
+      "net_ipv4_tcp_keepalive_probes": [
+       1,
+       15
+      ],
+      "net_ipv4_tcp_keepalive_time": [
+       30,
+       432000
+      ],
+      "net_ipv4_tcp_max_syn_backlog": [
+       128,
+       3240000
+      ],
+      "net_ipv4_tcp_max_tw_buckets": [
+       8000,
+       1440000
+      ],
+      "net_netfilter_nf_conntrack_buckets": [
+       65536,
+       524288
+      ],
+      "net_netfilter_nf_conntrack_max": [
+       131072,
+       2097152
+      ],
+      "vm_max_map_count": [
+       65530,
+       262144
+      ],
+      "vm_swappiness": [
+       0,
+       100
+      ],
+      "vm_vfs_cache_pressure": [
+       0,
+       100
+      ]
+     },
+     "whole": [
+      "fs_aio_max_nr",
+      "fs_file_max",
+      "fs_inotify_max_user_watches",
+      "fs_nr_open",
+      "kernel_threads_max",
+      "net_core_netdev_max_backlog",
+      "net_core_optmem_max",
+      "net_core_rmem_default",
+      "net_core_rmem_max",
+      "net_core_somaxconn",
+      "net_core_wmem_default",
+      "net_core_wmem_max",
+      "net_ipv4_ip_local_port_range_max",
+      "net_ipv4_ip_local_port_range_min",
+      "net_ipv4_neigh_default_gc_thresh1",
+      "net_ipv4_neigh_default_gc_thresh2",
+      "net_ipv4_neigh_default_gc_thresh3",
+      "net_ipv4_tcp_fin_timeout",
+      "net_ipv4_tcp_keepalive_intvl",
+      "net_ipv4_tcp_keepalive_probes",
+      "net_ipv4_tcp_keepalive_time",
+      "net_ipv4_tcp_max_syn_backlog",
+      "net_ipv4_tcp_max_tw_buckets",
+      "net_netfilter_nf_conntrack_buckets",
+      "net_netfilter_nf_conntrack_max",
+      "vm_max_map_count",
+      "vm_swappiness",
+      "vm_vfs_cache_pressure"
+     ]
+    },
+    "default_node_pool.node_network_profile": {
+     "formats": {
+      "application_security_group_ids": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/applicationSecurityGroups/applicationSecurityGroupName"
+     },
+     "kinds": {
+      "block": [
+       "allowed_host_ports"
+      ],
+      "list(string)": [
+       "application_security_group_ids"
+      ],
+      "map(string)": [
+       "node_public_ip_tags"
+      ]
+     }
+    },
+    "default_node_pool.node_network_profile.allowed_host_ports": {
+     "kinds": {
+      "number": [
+       "port_end",
+       "port_start"
+      ],
+      "string": [
+       "protocol"
+      ]
+     },
+     "ranges": {
+      "port_end": [
+       1,
+       65535
+      ],
+      "port_start": [
+       1,
+       65535
+      ]
+     },
+     "values": {
+      "protocol": [
+       "TCP",
+       "UDP"
+      ]
+     },
+     "whole": [
+      "port_end",
+      "port_start"
+     ]
+    },
+    "default_node_pool.security": {
+     "kinds": {
+      "bool": [
+       "secure_boot_enabled",
+       "vtpm_enabled"
+      ]
+     },
+     "one_of": [
+      [
+       "secure_boot_enabled",
+       "vtpm_enabled"
+      ]
+     ]
+    },
+    "default_node_pool.upgrade_settings": {
+     "any_case": [
+      "undrainable_node_behavior"
+     ],
+     "kinds": {
+      "number": [
+       "drain_timeout_in_minutes",
+       "node_soak_duration_in_minutes"
+      ],
+      "string": [
+       "max_surge",
+       "undrainable_node_behavior"
+      ]
+     },
+     "ranges": {
+      "node_soak_duration_in_minutes": [
+       0,
+       30
+      ]
+     },
+     "required": [
+      "max_surge"
+     ],
+     "values": {
+      "undrainable_node_behavior": [
+       "Cordon",
+       "Schedule"
+      ]
+     },
+     "whole": [
+      "drain_timeout_in_minutes",
+      "node_soak_duration_in_minutes"
+     ]
+    },
+    "http_proxy_config": {
+     "kinds": {
+      "set(string)": [
+       "no_proxy"
+      ],
+      "string": [
+       "http_proxy",
+       "https_proxy",
+       "trusted_ca"
+      ]
+     },
+     "sensitive": [
+      "trusted_ca"
+     ]
+    },
+    "identity": {
+     "formats": {
+      "identity_ids": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ManagedIdentity/userAssignedIdentities/userAssignedIdentityValue"
+     },
+     "kinds": {
+      "set(string)": [
+       "identity_ids"
+      ],
+      "string": [
+       "principal_id",
+       "tenant_id",
+       "type"
+      ]
+     },
+     "required": [
+      "type"
+     ],
+     "values": {
+      "type": [
+       "UserAssigned",
+       "SystemAssigned"
+      ]
+     }
+    },
+    "ingress_application_gateway": {
+     "excluded": {
+      "gateway_id": [
+       "subnet_cidr",
+       "subnet_id"
+      ]
+     },
+     "formats": {
+      "gateway_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/applicationGateways/applicationGatewayName",
+      "subnet_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualNetworks/virtualNetworksValue/subnets/subnetValue"
+     },
+     "kinds": {
+      "list(object)": [
+       "ingress_application_gateway_identity"
+      ],
+      "string": [
+       "effective_gateway_id",
+       "gateway_id",
+       "gateway_name",
+       "subnet_cidr",
+       "subnet_id"
+      ]
+     },
+     "one_of": [
+      [
+       "gateway_id",
+       "subnet_cidr",
+       "subnet_id"
+      ]
+     ]
+    },
+    "ingress_application_gateway.ingress_application_gateway_identity": {
+     "kinds": {
+      "string": [
+       "client_id",
+       "object_id",
+       "user_assigned_identity_id"
+      ]
+     },
+     "object_type": true
+    },
+    "key_management_service": {
+     "formats": {
+      "key_vault_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.KeyVault/vaults/vaultValue"
+     },
+     "kinds": {
+      "string": [
+       "key_vault_id",
+       "key_vault_key_id",
+       "key_vault_network_access"
+      ]
+     },
+     "required": [
+      "key_vault_key_id"
+     ],
+     "values": {
+      "key_vault_network_access": [
+       "Private",
+       "Public"
+      ]
+     }
+    },
+    "key_vault_secrets_provider": {
+     "kinds": {
+      "bool": [
+       "secret_rotation_enabled"
+      ],
+      "list(object)": [
+       "secret_identity"
+      ],
+      "string": [
+       "secret_rotation_interval"
+      ]
+     },
+     "one_of": [
+      [
+       "secret_rotation_enabled",
+       "secret_rotation_interval"
+      ]
+     ]
+    },
+    "key_vault_secrets_provider.secret_identity": {
+     "kinds": {
+      "string": [
+       "client_id",
+       "object_id",
+       "user_assigned_identity_id"
+      ]
+     },
+     "object_type": true
+    },
+    "kube_admin_config": {
+     "kinds": {
+      "string": [
+       "client_certificate",
+       "client_key",
+       "cluster_ca_certificate",
+       "host",
+       "password",
+       "username"
+      ]
+     },
+     "object_type": true
+    },
+    "kube_config": {
+     "kinds": {
+      "string": [
+       "client_certificate",
+       "client_key",
+       "cluster_ca_certificate",
+       "host",
+       "password",
+       "username"
+      ]
+     },
+     "object_type": true
+    },
+    "kubelet_identity": {
+     "kinds": {
+      "string": [
+       "client_id",
+       "object_id",
+       "user_assigned_identity_id"
+      ]
+     }
+    },
+    "linux_profile": {
+     "kinds": {
+      "single_block": [
+       "ssh_key"
+      ],
+      "string": [
+       "admin_username"
+      ]
+     },
+     "refused_characters": {
+      "admin_username": ". /:@#,+()=*!"
+     },
+     "required": [
+      "admin_username",
+      "ssh_key"
+     ]
+    },
+    "linux_profile.ssh_key": {
+     "kinds": {
+      "string": [
+       "key_data"
+      ]
+     },
+     "required": [
+      "key_data"
+     ]
+    },
+    "maintenance_window": {
+     "kinds": {
+      "set_block": [
+       "allowed",
+       "not_allowed"
+      ]
+     },
+     "one_of": [
+      [
+       "allowed",
+       "not_allowed"
+      ]
+     ]
+    },
+    "maintenance_window.allowed": {
+     "kinds": {
+      "set(number)": [
+       "hours"
+      ],
+      "string": [
+       "day"
+      ]
+     },
+     "ranges": {
+      "hours": [
+       0,
+       23
+      ]
+     },
+     "required": [
+      "day",
+      "hours"
+     ],
+     "values": {
+      "day": [
+       "Friday",
+       "Monday",
+       "Saturday",
+       "Sunday",
+       "Thursday",
+       "Tuesday",
+       "Wednesday"
+      ]
+     },
+     "whole": [
+      "hours"
+     ]
+    },
+    "maintenance_window.not_allowed": {
+     "formats": {
+      "end": "rfc3339",
+      "start": "rfc3339"
+     },
+     "kinds": {
+      "string": [
+       "end",
+       "start"
+      ]
+     },
+     "required": [
+      "end",
+      "start"
+     ]
+    },
+    "maintenance_window_auto_upgrade": {
+     "kinds": {
+      "number": [
+       "day_of_month",
+       "duration",
+       "interval"
+      ],
+      "set_block": [
+       "not_allowed"
+      ],
+      "string": [
+       "day_of_week",
+       "frequency",
+       "start_date",
+       "start_time",
+       "utc_offset",
+       "week_index"
+      ]
+     },
+     "ranges": {
+      "day_of_month": [
+       0,
+       31
+      ],
+      "duration": [
+       4,
+       24
+      ]
+     },
+     "required": [
+      "duration",
+      "frequency",
+      "interval"
+     ],
+     "values": {
+      "day_of_week": [
+       "Friday",
+       "Monday",
+       "Saturday",
+       "Sunday",
+       "Thursday",
+       "Tuesday",
+       "Wednesday"
+      ],
+      "frequency": [
+       "Daily",
+       "Weekly",
+       "RelativeMonthly",
+       "AbsoluteMonthly"
+      ],
+      "week_index": [
+       "First",
+       "Fourth",
+       "Last",
+       "Second",
+       "Third"
+      ]
+     },
+     "whole": [
+      "day_of_month",
+      "duration",
+      "interval"
+     ]
+    },
+    "maintenance_window_auto_upgrade.not_allowed": {
+     "formats": {
+      "end": "rfc3339",
+      "start": "rfc3339"
+     },
+     "kinds": {
+      "string": [
+       "end",
+       "start"
+      ]
+     },
+     "required": [
+      "end",
+      "start"
+     ]
+    },
+    "maintenance_window_node_os": {
+     "formats": {
+      "start_date": "rfc3339"
+     },
+     "kinds": {
+      "number": [
+       "day_of_month",
+       "duration",
+       "interval"
+      ],
+      "set_block": [
+       "not_allowed"
+      ],
+      "string": [
+       "day_of_week",
+       "frequency",
+       "start_date",
+       "start_time",
+       "utc_offset",
+       "week_index"
+      ]
+     },
+     "ranges": {
+      "day_of_month": [
+       0,
+       31
+      ],
+      "duration": [
+       4,
+       24
+      ]
+     },
+     "required": [
+      "duration",
+      "frequency",
+      "interval"
+     ],
+     "values": {
+      "day_of_week": [
+       "Friday",
+       "Monday",
+       "Saturday",
+       "Sunday",
+       "Thursday",
+       "Tuesday",
+       "Wednesday"
+      ],
+      "frequency": [
+       "Weekly",
+       "RelativeMonthly",
+       "AbsoluteMonthly",
+       "Daily"
+      ],
+      "week_index": [
+       "First",
+       "Fourth",
+       "Last",
+       "Second",
+       "Third"
+      ]
+     },
+     "whole": [
+      "day_of_month",
+      "duration",
+      "interval"
+     ]
+    },
+    "maintenance_window_node_os.not_allowed": {
+     "formats": {
+      "end": "rfc3339",
+      "start": "rfc3339"
+     },
+     "kinds": {
+      "string": [
+       "end",
+       "start"
+      ]
+     },
+     "required": [
+      "end",
+      "start"
+     ]
+    },
+    "microsoft_defender": {
+     "formats": {
+      "log_analytics_workspace_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.OperationalInsights/workspaces/workspaceName"
+     },
+     "kinds": {
+      "string": [
+       "log_analytics_workspace_id"
+      ]
+     },
+     "required": [
+      "log_analytics_workspace_id"
+     ]
+    },
+    "monitor_metrics": {
+     "kinds": {
+      "string": [
+       "annotations_allowed",
+       "labels_allowed"
+      ]
+     }
+    },
+    "network_profile": {
+     "formats": {
+      "dns_service_ip": "ip"
+     },
+     "kinds": {
+      "list(string)": [
+       "ip_versions",
+       "pod_cidrs",
+       "service_cidrs"
+      ],
+      "single_block": [
+       "advanced_networking",
+       "load_balancer_profile",
+       "nat_gateway_profile"
+      ],
+      "string": [
+       "dns_service_ip",
+       "load_balancer_sku",
+       "network_data_plane",
+       "network_mode",
+       "network_plugin",
+       "network_plugin_mode",
+       "network_policy",
+       "outbound_type",
+       "pod_cidr",
+       "service_cidr"
+      ]
+     },
+     "required": [
+      "network_plugin"
+     ],
+     "values": {
+      "ip_versions": [
+       "IPv4",
+       "IPv6"
+      ],
+      "load_balancer_sku": [
+       "basic",
+       "standard"
+      ],
+      "network_data_plane": [
+       "azure",
+       "cilium"
+      ],
+      "network_mode": [
+       "bridge",
+       "transparent"
+      ],
+      "network_plugin": [
+       "azure",
+       "kubenet",
+       "none"
+      ],
+      "network_plugin_mode": [
+       "overlay"
+      ],
+      "network_policy": [
+       "calico",
+       "azure",
+       "cilium"
+      ],
+      "outbound_type": [
+       "loadBalancer",
+       "managedNATGateway",
+       "none",
+       "userAssignedNATGateway",
+       "userDefinedRouting"
+      ]
+     }
+    },
+    "network_profile.advanced_networking": {
+     "kinds": {
+      "bool": [
+       "observability_enabled",
+       "security_enabled"
+      ]
+     },
+     "one_of": [
+      [
+       "observability_enabled",
+       "security_enabled"
+      ]
+     ]
+    },
+    "network_profile.load_balancer_profile": {
+     "excluded": {
+      "managed_outbound_ip_count": [
+       "outbound_ip_address_ids",
+       "outbound_ip_prefix_ids"
+      ],
+      "managed_outbound_ipv6_count": [
+       "outbound_ip_prefix_ids"
+      ]
+     },
+     "kinds": {
+      "number": [
+       "idle_timeout_in_minutes",
+       "managed_outbound_ip_count",
+       "managed_outbound_ipv6_count",
+       "outbound_ports_allocated"
+      ],
+      "set(string)": [
+       "effective_outbound_ips",
+       "outbound_ip_address_ids",
+       "outbound_ip_prefix_ids"
+      ],
+      "string": [
+       "backend_pool_type"
+      ]
+     },
+     "ranges": {
+      "idle_timeout_in_minutes": [
+       4,
+       100
+      ],
+      "managed_outbound_ip_count": [
+       1,
+       100
+      ],
+      "managed_outbound_ipv6_count": [
+       1,
+       100
+      ],
+      "outbound_ports_allocated": [
+       0,
+       64000
+      ]
+     },
+     "values": {
+      "backend_pool_type": [
+       "NodeIP",
+       "NodeIPConfiguration"
+      ]
+     },
+     "whole": [
+      "idle_timeout_in_minutes",
+      "managed_outbound_ip_count",
+      "managed_outbound_ipv6_count",
+      "outbound_ports_allocated"
+     ]
+    },
+    "network_profile.nat_gateway_profile": {
+     "kinds": {
+      "number": [
+       "idle_timeout_in_minutes",
+       "managed_outbound_ip_count"
+      ],
+      "set(string)": [
+       "effective_outbound_ips"
+      ]
+     },
+     "ranges": {
+      "idle_timeout_in_minutes": [
+       4,
+       120
+      ],
+      "managed_outbound_ip_count": [
+       1,
+       100
+      ]
+     },
+     "whole": [
+      "idle_timeout_in_minutes",
+      "managed_outbound_ip_count"
+     ]
+    },
+    "node_provisioning_profile": {
+     "kinds": {
+      "string": [
+       "default_node_pools",
+       "mode"
+      ]
+     },
+     "one_of": [
+      [
+       "default_node_pools",
+       "mode"
+      ]
+     ],
+     "values": {
+      "default_node_pools": [
+       "Auto",
+       "None"
+      ],
+      "mode": [
+       "Auto",
+       "Manual"
+      ]
+     }
+    },
+    "oms_agent": {
+     "formats": {
+      "log_analytics_workspace_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.OperationalInsights/workspaces/workspaceName"
+     },
+     "kinds": {
+      "bool": [
+       "msi_auth_for_monitoring_enabled",
+       "retina_flow_logs_enabled"
+      ],
+      "list(object)": [
+       "oms_agent_identity"
+      ],
+      "string": [
+       "log_analytics_workspace_id"
+      ]
+     },
+     "required": [
+      "log_analytics_workspace_id"
+     ]
+    },
+    "oms_agent.oms_agent_identity": {
+     "kinds": {
+      "string": [
+       "client_id",
+       "object_id",
+       "user_assigned_identity_id"
+      ]
+     },
+     "object_type": true
+    },
+    "service_mesh_profile": {
+     "kinds": {
+      "bool": [
+       "external_ingress_gateway_enabled",
+       "internal_ingress_gateway_enabled"
+      ],
+      "list(string)": [
+       "revisions"
+      ],
+      "single_block": [
+       "certificate_authority"
+      ],
+      "string": [
+       "mode"
+      ]
+     },
+     "required": [
+      "mode",
+      "revisions"
+     ],
+     "values": {
+      "mode": [
+       "Istio"
+      ]
+     }
+    },
+    "service_mesh_profile.certificate_authority": {
+     "formats": {
+      "key_vault_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.KeyVault/vaults/vaultValue"
+     },
+     "kinds": {
+      "string": [
+       "cert_chain_object_name",
+       "cert_object_name",
+       "key_object_name",
+       "key_vault_id",
+       "root_cert_object_name"
+      ]
+     },
+     "required": [
+      "cert_chain_object_name",
+      "cert_object_name",
+      "key_object_name",
+      "key_vault_id",
+      "root_cert_object_name"
+     ]
+    },
+    "service_principal": {
+     "kinds": {
+      "string": [
+       "client_id",
+       "client_secret"
+      ]
+     },
+     "required": [
+      "client_id",
+      "client_secret"
+     ],
+     "sensitive": [
+      "client_secret"
+     ]
+    },
+    "storage_profile": {
+     "kinds": {
+      "bool": [
+       "blob_driver_enabled",
+       "disk_driver_enabled",
+       "file_driver_enabled",
+       "snapshot_controller_enabled"
+      ]
+     }
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "read",
+       "update"
+      ]
+     }
+    },
+    "upgrade_override": {
+     "formats": {
+      "effective_until": "rfc3339"
+     },
+     "kinds": {
+      "bool": [
+       "force_upgrade_enabled"
+      ],
+      "string": [
+       "effective_until"
+      ]
+     },
+     "required": [
+      "force_upgrade_enabled"
+     ]
+    },
+    "web_app_routing": {
+     "kinds": {
+      "list(object)": [
+       "web_app_routing_identity"
+      ],
+      "list(string)": [
+       "dns_zone_ids"
+      ],
+      "string": [
+       "default_nginx_controller"
+      ]
+     },
+     "required": [
+      "dns_zone_ids"
+     ],
+     "values": {
+      "default_nginx_controller": [
+       "AnnotationControlled",
+       "External",
+       "Internal",
+       "None"
+      ]
+     }
+    },
+    "web_app_routing.web_app_routing_identity": {
+     "kinds": {
+      "string": [
+       "client_id",
+       "object_id",
+       "user_assigned_identity_id"
+      ]
+     },
+     "object_type": true
+    },
+    "windows_profile": {
+     "kinds": {
+      "single_block": [
+       "gmsa"
+      ],
+      "string": [
+       "admin_password",
+       "admin_username",
+       "license"
+      ]
+     },
+     "lengths": {
+      "admin_password": [
+       8,
+       123
+      ]
+     },
+     "required": [
+      "admin_password",
+      "admin_username"
+     ],
+     "sensitive": [
+      "admin_password"
+     ],
+     "values": {
+      "license": [
+       "Windows_Server"
+      ]
+     }
+    },
+    "windows_profile.gmsa": {
+     "kinds": {
+      "string": [
+       "dns_server",
+       "root_domain"
+      ]
+     },
+     "required": [
+      "dns_server",
+      "root_domain"
+     ]
+    },
+    "workload_autoscaler_profile": {
+     "kinds": {
+      "bool": [
+       "keda_enabled",
+       "vertical_pod_autoscaler_enabled"
+      ]
+     }
+    }
+   },
+   "booleans": [
+    "ai_toolchain_operator_enabled",
+    "azure_policy_enabled",
+    "cost_analysis_enabled",
+    "http_application_routing_enabled",
+    "image_cleaner_enabled",
+    "local_account_disabled",
+    "oidc_issuer_enabled",
+    "open_service_mesh_enabled",
+    "private_cluster_enabled",
+    "private_cluster_public_fqdn_enabled",
+    "role_based_access_control_enabled",
+    "run_command_enabled",
+    "workload_identity_enabled"
+   ],
+   "computed_when_absent": [
+    "id",
+    "kubernetes_version",
+    "node_resource_group",
+    "private_dns_zone_id"
+   ],
+   "force_new_nested": {
+    "kubelet_identity": [
+     "client_id",
+     "object_id",
+     "user_assigned_identity_id"
+    ],
+    "linux_profile": [
+     "admin_username"
+    ],
+    "linux_profile.ssh_key": [
+     "key_data"
+    ],
+    "network_profile": [
+     "dns_service_ip",
+     "ip_versions",
+     "load_balancer_profile",
+     "load_balancer_sku",
+     "nat_gateway_profile",
+     "network_mode",
+     "service_cidr",
+     "service_cidrs"
+    ],
+    "windows_profile": [
+     "admin_username"
+    ]
+   },
+   "force_new_top_level": [
+    "disk_encryption_set_id",
+    "dns_prefix",
+    "dns_prefix_private_cluster",
+    "name",
+    "network_profile",
+    "node_resource_group",
+    "private_cluster_enabled",
+    "private_dns_zone_id",
+    "role_based_access_control_enabled"
+   ],
+   "nested_blocks": {
+    "aci_connector_linux": [
+     "connector_identity",
+     "subnet_name"
+    ],
+    "aci_connector_linux.connector_identity": [
+     "client_id",
+     "object_id",
+     "user_assigned_identity_id"
+    ],
+    "api_server_access_profile": [
+     "authorized_ip_ranges",
+     "subnet_id",
+     "virtual_network_integration_enabled"
+    ],
+    "auto_scaler_profile": [
+     "balance_similar_node_groups",
+     "daemonset_eviction_for_empty_nodes_enabled",
+     "daemonset_eviction_for_occupied_nodes_enabled",
+     "empty_bulk_delete_max",
+     "expander",
+     "ignore_daemonsets_utilization_enabled",
+     "max_graceful_termination_sec",
+     "max_node_provisioning_time",
+     "max_unready_nodes",
+     "max_unready_percentage",
+     "new_pod_scale_up_delay",
+     "scale_down_delay_after_add",
+     "scale_down_delay_after_delete",
+     "scale_down_delay_after_failure",
+     "scale_down_unneeded",
+     "scale_down_unready",
+     "scale_down_utilization_threshold",
+     "scan_interval",
+     "skip_nodes_with_local_storage",
+     "skip_nodes_with_system_pods"
+    ],
+    "azure_active_directory_role_based_access_control": [
+     "admin_group_object_ids",
+     "azure_rbac_enabled",
+     "tenant_id"
+    ],
+    "bootstrap_profile": [
+     "artifact_source",
+     "container_registry_id"
+    ],
+    "confidential_computing": [
+     "sgx_quote_helper_enabled"
+    ],
+    "default_node_pool": [
+     "auto_scaling_enabled",
+     "capacity_reservation_group_id",
+     "fips_enabled",
+     "gpu_driver",
+     "gpu_instance",
+     "host_encryption_enabled",
+     "host_group_id",
+     "kubelet_config",
+     "kubelet_disk_type",
+     "linux_os_config",
+     "max_count",
+     "max_pods",
+     "min_count",
+     "name",
+     "node_count",
+     "node_labels",
+     "node_network_profile",
+     "node_public_ip_enabled",
+     "node_public_ip_prefix_id",
+     "only_critical_addons_enabled",
+     "orchestrator_version",
+     "os_disk_size_gb",
+     "os_disk_type",
+     "os_sku",
+     "pod_subnet_id",
+     "proximity_placement_group_id",
+     "scale_down_mode",
+     "security",
+     "snapshot_id",
+     "tags",
+     "temporary_name_for_rotation",
+     "type",
+     "ultra_ssd_enabled",
+     "upgrade_settings",
+     "vm_size",
+     "vnet_subnet_id",
+     "workload_runtime",
+     "zones"
+    ],
+    "default_node_pool.kubelet_config": [
+     "allowed_unsafe_sysctls",
+     "container_log_max_files",
+     "container_log_max_size_mb",
+     "cpu_cfs_quota_enabled",
+     "cpu_cfs_quota_period",
+     "cpu_manager_policy",
+     "image_gc_high_threshold",
+     "image_gc_low_threshold",
+     "pod_max_pid",
+     "topology_manager_policy"
+    ],
+    "default_node_pool.linux_os_config": [
+     "swap_file_size_mb",
+     "sysctl_config",
+     "transparent_huge_page",
+     "transparent_huge_page_defrag"
+    ],
+    "default_node_pool.linux_os_config.sysctl_config": [
+     "fs_aio_max_nr",
+     "fs_file_max",
+     "fs_inotify_max_user_watches",
+     "fs_nr_open",
+     "kernel_threads_max",
+     "net_core_netdev_max_backlog",
+     "net_core_optmem_max",
+     "net_core_rmem_default",
+     "net_core_rmem_max",
+     "net_core_somaxconn",
+     "net_core_wmem_default",
+     "net_core_wmem_max",
+     "net_ipv4_ip_local_port_range_max",
+     "net_ipv4_ip_local_port_range_min",
+     "net_ipv4_neigh_default_gc_thresh1",
+     "net_ipv4_neigh_default_gc_thresh2",
+     "net_ipv4_neigh_default_gc_thresh3",
+     "net_ipv4_tcp_fin_timeout",
+     "net_ipv4_tcp_keepalive_intvl",
+     "net_ipv4_tcp_keepalive_probes",
+     "net_ipv4_tcp_keepalive_time",
+     "net_ipv4_tcp_max_syn_backlog",
+     "net_ipv4_tcp_max_tw_buckets",
+     "net_ipv4_tcp_tw_reuse",
+     "net_netfilter_nf_conntrack_buckets",
+     "net_netfilter_nf_conntrack_max",
+     "vm_max_map_count",
+     "vm_swappiness",
+     "vm_vfs_cache_pressure"
+    ],
+    "default_node_pool.node_network_profile": [
+     "allowed_host_ports",
+     "application_security_group_ids",
+     "node_public_ip_tags"
+    ],
+    "default_node_pool.node_network_profile.allowed_host_ports": [
+     "port_end",
+     "port_start",
+     "protocol"
+    ],
+    "default_node_pool.security": [
+     "secure_boot_enabled",
+     "vtpm_enabled"
+    ],
+    "default_node_pool.upgrade_settings": [
+     "drain_timeout_in_minutes",
+     "max_surge",
+     "node_soak_duration_in_minutes",
+     "undrainable_node_behavior"
+    ],
+    "http_proxy_config": [
+     "http_proxy",
+     "https_proxy",
+     "no_proxy",
+     "trusted_ca"
+    ],
+    "identity": [
+     "identity_ids",
+     "principal_id",
+     "tenant_id",
+     "type"
+    ],
+    "ingress_application_gateway": [
+     "effective_gateway_id",
+     "gateway_id",
+     "gateway_name",
+     "ingress_application_gateway_identity",
+     "subnet_cidr",
+     "subnet_id"
+    ],
+    "ingress_application_gateway.ingress_application_gateway_identity": [
+     "client_id",
+     "object_id",
+     "user_assigned_identity_id"
+    ],
+    "key_management_service": [
+     "key_vault_id",
+     "key_vault_key_id",
+     "key_vault_network_access"
+    ],
+    "key_vault_secrets_provider": [
+     "secret_identity",
+     "secret_rotation_enabled",
+     "secret_rotation_interval"
+    ],
+    "key_vault_secrets_provider.secret_identity": [
+     "client_id",
+     "object_id",
+     "user_assigned_identity_id"
+    ],
+    "kube_admin_config": [
+     "client_certificate",
+     "client_key",
+     "cluster_ca_certificate",
+     "host",
+     "password",
+     "username"
+    ],
+    "kube_config": [
+     "client_certificate",
+     "client_key",
+     "cluster_ca_certificate",
+     "host",
+     "password",
+     "username"
+    ],
+    "kubelet_identity": [
+     "client_id",
+     "object_id",
+     "user_assigned_identity_id"
+    ],
+    "linux_profile": [
+     "admin_username",
+     "ssh_key"
+    ],
+    "linux_profile.ssh_key": [
+     "key_data"
+    ],
+    "maintenance_window": [
+     "allowed",
+     "not_allowed"
+    ],
+    "maintenance_window.allowed": [
+     "day",
+     "hours"
+    ],
+    "maintenance_window.not_allowed": [
+     "end",
+     "start"
+    ],
+    "maintenance_window_auto_upgrade": [
+     "day_of_month",
+     "day_of_week",
+     "duration",
+     "frequency",
+     "interval",
+     "not_allowed",
+     "start_date",
+     "start_time",
+     "utc_offset",
+     "week_index"
+    ],
+    "maintenance_window_auto_upgrade.not_allowed": [
+     "end",
+     "start"
+    ],
+    "maintenance_window_node_os": [
+     "day_of_month",
+     "day_of_week",
+     "duration",
+     "frequency",
+     "interval",
+     "not_allowed",
+     "start_date",
+     "start_time",
+     "utc_offset",
+     "week_index"
+    ],
+    "maintenance_window_node_os.not_allowed": [
+     "end",
+     "start"
+    ],
+    "microsoft_defender": [
+     "log_analytics_workspace_id"
+    ],
+    "monitor_metrics": [
+     "annotations_allowed",
+     "labels_allowed"
+    ],
+    "network_profile": [
+     "advanced_networking",
+     "dns_service_ip",
+     "ip_versions",
+     "load_balancer_profile",
+     "load_balancer_sku",
+     "nat_gateway_profile",
+     "network_data_plane",
+     "network_mode",
+     "network_plugin",
+     "network_plugin_mode",
+     "network_policy",
+     "outbound_type",
+     "pod_cidr",
+     "pod_cidrs",
+     "service_cidr",
+     "service_cidrs"
+    ],
+    "network_profile.advanced_networking": [
+     "observability_enabled",
+     "security_enabled"
+    ],
+    "network_profile.load_balancer_profile": [
+     "backend_pool_type",
+     "effective_outbound_ips",
+     "idle_timeout_in_minutes",
+     "managed_outbound_ip_count",
+     "managed_outbound_ipv6_count",
+     "outbound_ip_address_ids",
+     "outbound_ip_prefix_ids",
+     "outbound_ports_allocated"
+    ],
+    "network_profile.nat_gateway_profile": [
+     "effective_outbound_ips",
+     "idle_timeout_in_minutes",
+     "managed_outbound_ip_count"
+    ],
+    "node_provisioning_profile": [
+     "default_node_pools",
+     "mode"
+    ],
+    "oms_agent": [
+     "log_analytics_workspace_id",
+     "msi_auth_for_monitoring_enabled",
+     "oms_agent_identity",
+     "retina_flow_logs_enabled"
+    ],
+    "oms_agent.oms_agent_identity": [
+     "client_id",
+     "object_id",
+     "user_assigned_identity_id"
+    ],
+    "service_mesh_profile": [
+     "certificate_authority",
+     "external_ingress_gateway_enabled",
+     "internal_ingress_gateway_enabled",
+     "mode",
+     "revisions"
+    ],
+    "service_mesh_profile.certificate_authority": [
+     "cert_chain_object_name",
+     "cert_object_name",
+     "key_object_name",
+     "key_vault_id",
+     "root_cert_object_name"
+    ],
+    "service_principal": [
+     "client_id",
+     "client_secret"
+    ],
+    "storage_profile": [
+     "blob_driver_enabled",
+     "disk_driver_enabled",
+     "file_driver_enabled",
+     "snapshot_controller_enabled"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ],
+    "upgrade_override": [
+     "effective_until",
+     "force_upgrade_enabled"
+    ],
+    "web_app_routing": [
+     "default_nginx_controller",
+     "dns_zone_ids",
+     "web_app_routing_identity"
+    ],
+    "web_app_routing.web_app_routing_identity": [
+     "client_id",
+     "object_id",
+     "user_assigned_identity_id"
+    ],
+    "windows_profile": [
+     "admin_password",
+     "admin_username",
+     "gmsa",
+     "license"
+    ],
+    "windows_profile.gmsa": [
+     "dns_server",
+     "root_domain"
+    ],
+    "workload_autoscaler_profile": [
+     "keda_enabled",
+     "vertical_pod_autoscaler_enabled"
+    ]
+   },
+   "numbers": [
+    "image_cleaner_interval_hours"
+   ],
+   "read_only": [
+    "current_kubernetes_version",
+    "fqdn",
+    "http_application_routing_zone_name",
+    "kube_admin_config",
+    "kube_admin_config_raw",
+    "kube_config",
+    "kube_config_raw",
+    "node_resource_group_id",
+    "oidc_issuer_url",
+    "portal_fqdn",
+    "private_fqdn"
+   ],
+   "required": [
+    "default_node_pool",
+    "location",
+    "name",
+    "node_provisioning_profile",
+    "resource_group_name"
+   ],
+   "top_level": [
+    "aci_connector_linux",
+    "ai_toolchain_operator_enabled",
+    "api_server_access_profile",
+    "auto_scaler_profile",
+    "automatic_upgrade_channel",
+    "azure_active_directory_role_based_access_control",
+    "azure_policy_enabled",
+    "bootstrap_profile",
+    "confidential_computing",
+    "connection",
+    "cost_analysis_enabled",
+    "count",
+    "current_kubernetes_version",
+    "custom_ca_trust_certificates_base64",
+    "default_node_pool",
+    "depends_on",
+    "disk_encryption_set_id",
+    "dns_prefix",
+    "dns_prefix_private_cluster",
+    "dynamic",
+    "edge_zone",
+    "for_each",
+    "fqdn",
+    "http_application_routing_enabled",
+    "http_application_routing_zone_name",
+    "http_proxy_config",
+    "id",
+    "identity",
+    "image_cleaner_enabled",
+    "image_cleaner_interval_hours",
+    "ingress_application_gateway",
+    "key_management_service",
+    "key_vault_secrets_provider",
+    "kube_admin_config",
+    "kube_admin_config_raw",
+    "kube_config",
+    "kube_config_raw",
+    "kubelet_identity",
+    "kubernetes_version",
+    "lifecycle",
+    "linux_profile",
+    "local_account_disabled",
+    "location",
+    "maintenance_window",
+    "maintenance_window_auto_upgrade",
+    "maintenance_window_node_os",
+    "microsoft_defender",
+    "monitor_metrics",
+    "name",
+    "network_profile",
+    "node_os_upgrade_channel",
+    "node_provisioning_profile",
+    "node_resource_group",
+    "node_resource_group_id",
+    "oidc_issuer_enabled",
+    "oidc_issuer_url",
+    "oms_agent",
+    "open_service_mesh_enabled",
+    "portal_fqdn",
+    "private_cluster_enabled",
+    "private_cluster_public_fqdn_enabled",
+    "private_dns_zone_id",
+    "private_fqdn",
+    "provider",
+    "provisioner",
+    "resource_group_name",
+    "role_based_access_control_enabled",
+    "run_command_enabled",
+    "service_mesh_profile",
+    "service_principal",
+    "sku_tier",
+    "storage_profile",
+    "support_plan",
+    "tags",
+    "timeouts",
+    "upgrade_override",
+    "web_app_routing",
+    "windows_profile",
+    "workload_autoscaler_profile",
+    "workload_identity_enabled"
+   ]
+  },
+  "azurerm_lb": {
+   "arguments": {
+    "": {
+     "kinds": {
+      "block": [
+       "frontend_ip_configuration"
+      ],
+      "list(string)": [
+       "private_ip_addresses"
+      ],
+      "map(string)": [
+       "tags"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "string": [
+       "edge_zone",
+       "id",
+       "location",
+       "name",
+       "private_ip_address",
+       "resource_group_name",
+       "sku",
+       "sku_tier"
+      ]
+     },
+     "lengths": {
+      "resource_group_name": [
+       null,
+       90
+      ]
+     },
+     "refused_characters": {
+      "resource_group_name": " /:@#,+=*!"
+     },
+     "required": [
+      "location",
+      "name",
+      "resource_group_name"
+     ],
+     "values": {
+      "sku": [
+       "Basic",
+       "Gateway",
+       "Standard"
+      ],
+      "sku_tier": [
+       "Global",
+       "Regional"
+      ]
+     }
+    },
+    "frontend_ip_configuration": {
+     "any_case": [
+      "private_ip_address_allocation"
+     ],
+     "formats": {
+      "gateway_load_balancer_frontend_ip_configuration_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/loadBalancers/loadBalancerName/frontendIPConfigurations/frontendIPConfigurationName",
+      "public_ip_address_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPAddresses/publicIPAddressesValue",
+      "public_ip_prefix_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPPrefixes/publicIPPrefixName",
+      "subnet_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualNetworks/virtualNetworksValue/subnets/subnetValue"
+     },
+     "kinds": {
+      "set(string)": [
+       "inbound_nat_rules",
+       "load_balancer_rules",
+       "outbound_rules",
+       "zones"
+      ],
+      "string": [
+       "gateway_load_balancer_frontend_ip_configuration_id",
+       "id",
+       "name",
+       "private_ip_address",
+       "private_ip_address_allocation",
+       "private_ip_address_version",
+       "public_ip_address_id",
+       "public_ip_prefix_id",
+       "subnet_id"
+      ]
+     },
+     "required": [
+      "name"
+     ],
+     "values": {
+      "private_ip_address_allocation": [
+       "Dynamic",
+       "Static"
+      ],
+      "private_ip_address_version": [
+       "IPv4",
+       "IPv6"
+      ]
+     }
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "read",
+       "update"
+      ]
+     }
+    }
+   },
+   "computed_when_absent": [
+    "id"
+   ],
+   "force_new_top_level": [
+    "name",
+    "sku",
+    "sku_tier"
+   ],
+   "nested_blocks": {
+    "frontend_ip_configuration": [
+     "gateway_load_balancer_frontend_ip_configuration_id",
+     "id",
+     "inbound_nat_rules",
+     "load_balancer_rules",
+     "name",
+     "outbound_rules",
+     "private_ip_address",
+     "private_ip_address_allocation",
+     "private_ip_address_version",
+     "public_ip_address_id",
+     "public_ip_prefix_id",
+     "subnet_id",
+     "zones"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ]
+   },
+   "read_only": [
+    "private_ip_address",
+    "private_ip_addresses"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name"
+   ],
+   "top_level": [
+    "connection",
+    "count",
+    "depends_on",
+    "dynamic",
+    "edge_zone",
+    "for_each",
+    "frontend_ip_configuration",
+    "id",
+    "lifecycle",
+    "location",
+    "name",
+    "private_ip_address",
+    "private_ip_addresses",
+    "provider",
+    "provisioner",
+    "resource_group_name",
+    "sku",
+    "sku_tier",
+    "tags",
+    "timeouts"
+   ]
+  },
+  "azurerm_linux_function_app": {
+   "arguments": {
+    "": {
+     "excluded": {
+      "storage_account_access_key": [
+       "storage_uses_managed_identity"
+      ],
+      "storage_account_name": [
+       "storage_key_vault_secret_id"
+      ]
+     },
+     "formats": {
+      "key_vault_reference_identity_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ManagedIdentity/userAssignedIdentities/userAssignedIdentityValue",
+      "service_plan_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Web/serverFarms/serverFarmValue",
+      "virtual_network_subnet_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualNetworks/virtualNetworksValue/subnets/subnetValue"
+     },
+     "kinds": {
+      "bool": [
+       "builtin_logging_enabled",
+       "client_certificate_enabled",
+       "content_share_force_disabled",
+       "enabled",
+       "end_to_end_tls_encryption_enabled",
+       "ftp_publish_basic_authentication_enabled",
+       "https_only",
+       "public_network_access_enabled",
+       "storage_uses_managed_identity",
+       "virtual_network_backup_restore_enabled",
+       "vnet_image_pull_enabled",
+       "webdeploy_publish_basic_authentication_enabled"
+      ],
+      "list(object)": [
+       "site_credential"
+      ],
+      "list(string)": [
+       "outbound_ip_address_list",
+       "possible_outbound_ip_address_list"
+      ],
+      "map(string)": [
+       "app_settings",
+       "tags"
+      ],
+      "number": [
+       "daily_memory_time_quota"
+      ],
+      "object_block": [
+       "timeouts"
+      ],
+      "set_block": [
+       "connection_string",
+       "storage_account"
+      ],
+      "single_block": [
+       "auth_settings",
+       "auth_settings_v2",
+       "backup",
+       "identity",
+       "site_config",
+       "sticky_settings"
+      ],
+      "string": [
+       "client_certificate_exclusion_paths",
+       "client_certificate_mode",
+       "custom_domain_verification_id",
+       "default_hostname",
+       "functions_extension_version",
+       "hosting_environment_id",
+       "id",
+       "key_vault_reference_identity_id",
+       "kind",
+       "location",
+       "name",
+       "outbound_ip_addresses",
+       "possible_outbound_ip_addresses",
+       "resource_group_name",
+       "service_plan_id",
+       "storage_account_access_key",
+       "storage_account_name",
+       "storage_key_vault_secret_id",
+       "virtual_network_subnet_id",
+       "zip_deploy_file"
+      ]
+     },
+     "lengths": {
+      "name": [
+       null,
+       60
+      ],
+      "resource_group_name": [
+       null,
+       90
+      ],
+      "storage_account_name": [
+       null,
+       24
+      ]
+     },
+     "one_of": [
+      [
+       "storage_account_name",
+       "storage_key_vault_secret_id"
+      ]
+     ],
+     "ranges": {
+      "daily_memory_time_quota": [
+       0,
+       null
+      ]
+     },
+     "refused_characters": {
+      "name": "_. /:@#,+()=*!",
+      "resource_group_name": " /:@#,+=*!",
+      "storage_account_name": "A_-. /:@#,+()=*!"
+     },
+     "required": [
+      "location",
+      "name",
+      "resource_group_name",
+      "service_plan_id",
+      "site_config"
+     ],
+     "sensitive": [
+      "custom_domain_verification_id",
+      "site_credential",
+      "storage_account_access_key"
+     ],
+     "values": {
+      "client_certificate_mode": [
+       "Optional",
+       "OptionalInteractiveUser",
+       "Required"
+      ]
+     },
+     "whole": [
+      "daily_memory_time_quota"
+     ]
+    },
+    "auth_settings": {
+     "kinds": {
+      "bool": [
+       "enabled",
+       "token_store_enabled"
+      ],
+      "list(string)": [
+       "allowed_external_redirect_urls"
+      ],
+      "map(string)": [
+       "additional_login_parameters"
+      ],
+      "number": [
+       "token_refresh_extension_hours"
+      ],
+      "single_block": [
+       "active_directory",
+       "facebook",
+       "github",
+       "google",
+       "microsoft",
+       "twitter"
+      ],
+      "string": [
+       "default_provider",
+       "issuer",
+       "runtime_version",
+       "unauthenticated_client_action"
+      ]
+     },
+     "required": [
+      "enabled"
+     ],
+     "values": {
+      "default_provider": [
+       "AzureActiveDirectory",
+       "Facebook",
+       "Github",
+       "Google",
+       "MicrosoftAccount",
+       "Twitter"
+      ],
+      "unauthenticated_client_action": [
+       "AllowAnonymous",
+       "RedirectToLoginPage"
+      ]
+     }
+    },
+    "auth_settings.active_directory": {
+     "excluded": {
+      "client_secret": [
+       "client_secret_setting_name"
+      ]
+     },
+     "kinds": {
+      "list(string)": [
+       "allowed_audiences"
+      ],
+      "string": [
+       "client_id",
+       "client_secret",
+       "client_secret_setting_name"
+      ]
+     },
+     "required": [
+      "client_id"
+     ],
+     "sensitive": [
+      "client_secret"
+     ]
+    },
+    "auth_settings.facebook": {
+     "excluded": {
+      "app_secret": [
+       "app_secret_setting_name"
+      ]
+     },
+     "kinds": {
+      "list(string)": [
+       "oauth_scopes"
+      ],
+      "string": [
+       "app_id",
+       "app_secret",
+       "app_secret_setting_name"
+      ]
+     },
+     "one_of": [
+      [
+       "app_secret",
+       "app_secret_setting_name"
+      ]
+     ],
+     "required": [
+      "app_id"
+     ],
+     "sensitive": [
+      "app_secret"
+     ]
+    },
+    "auth_settings.github": {
+     "excluded": {
+      "client_secret": [
+       "client_secret_setting_name"
+      ]
+     },
+     "kinds": {
+      "list(string)": [
+       "oauth_scopes"
+      ],
+      "string": [
+       "client_id",
+       "client_secret",
+       "client_secret_setting_name"
+      ]
+     },
+     "one_of": [
+      [
+       "client_secret",
+       "client_secret_setting_name"
+      ]
+     ],
+     "required": [
+      "client_id"
+     ],
+     "sensitive": [
+      "client_secret"
+     ]
+    },
+    "auth_settings.google": {
+     "excluded": {
+      "client_secret": [
+       "client_secret_setting_name"
+      ]
+     },
+     "kinds": {
+      "list(string)": [
+       "oauth_scopes"
+      ],
+      "string": [
+       "client_id",
+       "client_secret",
+       "client_secret_setting_name"
+      ]
+     },
+     "one_of": [
+      [
+       "client_secret",
+       "client_secret_setting_name"
+      ]
+     ],
+     "required": [
+      "client_id"
+     ],
+     "sensitive": [
+      "client_secret"
+     ]
+    },
+    "auth_settings.microsoft": {
+     "excluded": {
+      "client_secret": [
+       "client_secret_setting_name"
+      ]
+     },
+     "kinds": {
+      "list(string)": [
+       "oauth_scopes"
+      ],
+      "string": [
+       "client_id",
+       "client_secret",
+       "client_secret_setting_name"
+      ]
+     },
+     "one_of": [
+      [
+       "client_secret",
+       "client_secret_setting_name"
+      ]
+     ],
+     "required": [
+      "client_id"
+     ],
+     "sensitive": [
+      "client_secret"
+     ]
+    },
+    "auth_settings.twitter": {
+     "excluded": {
+      "consumer_secret": [
+       "consumer_secret_setting_name"
+      ]
+     },
+     "kinds": {
+      "string": [
+       "consumer_key",
+       "consumer_secret",
+       "consumer_secret_setting_name"
+      ]
+     },
+     "one_of": [
+      [
+       "consumer_secret",
+       "consumer_secret_setting_name"
+      ]
+     ],
+     "required": [
+      "consumer_key"
+     ],
+     "sensitive": [
+      "consumer_secret"
+     ]
+    },
+    "auth_settings_v2": {
+     "kinds": {
+      "block": [
+       "custom_oidc_v2"
+      ],
+      "bool": [
+       "auth_enabled",
+       "require_authentication",
+       "require_https"
+      ],
+      "list(string)": [
+       "excluded_paths"
+      ],
+      "single_block": [
+       "active_directory_v2",
+       "apple_v2",
+       "azure_static_web_app_v2",
+       "facebook_v2",
+       "github_v2",
+       "google_v2",
+       "login",
+       "microsoft_v2",
+       "twitter_v2"
+      ],
+      "string": [
+       "config_file_path",
+       "default_provider",
+       "forward_proxy_convention",
+       "forward_proxy_custom_host_header_name",
+       "forward_proxy_custom_scheme_header_name",
+       "http_route_api_prefix",
+       "runtime_version",
+       "unauthenticated_action"
+      ]
+     },
+     "one_of": [
+      [
+       "active_directory_v2",
+       "apple_v2",
+       "azure_static_web_app_v2",
+       "custom_oidc_v2",
+       "facebook_v2",
+       "github_v2",
+       "google_v2",
+       "microsoft_v2",
+       "twitter_v2"
+      ]
+     ],
+     "required": [
+      "login"
+     ],
+     "values": {
+      "forward_proxy_convention": [
+       "Custom",
+       "NoProxy",
+       "Standard"
+      ],
+      "unauthenticated_action": [
+       "AllowAnonymous",
+       "RedirectToLoginPage",
+       "Return401",
+       "Return403"
+      ]
+     }
+    },
+    "auth_settings_v2.active_directory_v2": {
+     "excluded": {
+      "client_secret_certificate_thumbprint": [
+       "client_secret_setting_name"
+      ]
+     },
+     "kinds": {
+      "bool": [
+       "www_authentication_disabled"
+      ],
+      "list(string)": [
+       "allowed_applications",
+       "allowed_audiences",
+       "allowed_groups",
+       "allowed_identities",
+       "jwt_allowed_client_applications",
+       "jwt_allowed_groups"
+      ],
+      "map(string)": [
+       "login_parameters"
+      ],
+      "string": [
+       "client_id",
+       "client_secret_certificate_thumbprint",
+       "client_secret_setting_name",
+       "tenant_auth_endpoint"
+      ]
+     },
+     "required": [
+      "client_id",
+      "tenant_auth_endpoint"
+     ]
+    },
+    "auth_settings_v2.apple_v2": {
+     "kinds": {
+      "list(string)": [
+       "login_scopes"
+      ],
+      "string": [
+       "client_id",
+       "client_secret_setting_name"
+      ]
+     },
+     "required": [
+      "client_id",
+      "client_secret_setting_name"
+     ]
+    },
+    "auth_settings_v2.azure_static_web_app_v2": {
+     "kinds": {
+      "string": [
+       "client_id"
+      ]
+     },
+     "required": [
+      "client_id"
+     ]
+    },
+    "auth_settings_v2.custom_oidc_v2": {
+     "kinds": {
+      "list(string)": [
+       "scopes"
+      ],
+      "string": [
+       "authorisation_endpoint",
+       "certification_uri",
+       "client_credential_method",
+       "client_id",
+       "client_secret_setting_name",
+       "issuer_endpoint",
+       "name",
+       "name_claim_type",
+       "openid_configuration_endpoint",
+       "token_endpoint"
+      ]
+     },
+     "required": [
+      "client_id",
+      "name",
+      "openid_configuration_endpoint"
+     ]
+    },
+    "auth_settings_v2.facebook_v2": {
+     "kinds": {
+      "list(string)": [
+       "login_scopes"
+      ],
+      "string": [
+       "app_id",
+       "app_secret_setting_name",
+       "graph_api_version"
+      ]
+     },
+     "required": [
+      "app_id",
+      "app_secret_setting_name"
+     ]
+    },
+    "auth_settings_v2.github_v2": {
+     "kinds": {
+      "list(string)": [
+       "login_scopes"
+      ],
+      "string": [
+       "client_id",
+       "client_secret_setting_name"
+      ]
+     },
+     "required": [
+      "client_id",
+      "client_secret_setting_name"
+     ]
+    },
+    "auth_settings_v2.google_v2": {
+     "kinds": {
+      "list(string)": [
+       "allowed_audiences",
+       "login_scopes"
+      ],
+      "string": [
+       "client_id",
+       "client_secret_setting_name"
+      ]
+     },
+     "required": [
+      "client_id",
+      "client_secret_setting_name"
+     ]
+    },
+    "auth_settings_v2.login": {
+     "excluded": {
+      "token_store_path": [
+       "token_store_sas_setting_name"
+      ]
+     },
+     "kinds": {
+      "bool": [
+       "preserve_url_fragments_for_logins",
+       "token_store_enabled",
+       "validate_nonce"
+      ],
+      "list(string)": [
+       "allowed_external_redirect_urls"
+      ],
+      "number": [
+       "token_refresh_extension_time"
+      ],
+      "string": [
+       "cookie_expiration_convention",
+       "cookie_expiration_time",
+       "logout_endpoint",
+       "nonce_expiration_time",
+       "token_store_path",
+       "token_store_sas_setting_name"
+      ]
+     },
+     "ranges": {
+      "token_refresh_extension_time": [
+       0,
+       null
+      ]
+     },
+     "values": {
+      "cookie_expiration_convention": [
+       "FixedTime",
+       "IdentityProviderDerived"
+      ]
+     }
+    },
+    "auth_settings_v2.microsoft_v2": {
+     "kinds": {
+      "list(string)": [
+       "allowed_audiences",
+       "login_scopes"
+      ],
+      "string": [
+       "client_id",
+       "client_secret_setting_name"
+      ]
+     },
+     "required": [
+      "client_id",
+      "client_secret_setting_name"
+     ]
+    },
+    "auth_settings_v2.twitter_v2": {
+     "kinds": {
+      "string": [
+       "consumer_key",
+       "consumer_secret_setting_name"
+      ]
+     },
+     "required": [
+      "consumer_key",
+      "consumer_secret_setting_name"
+     ]
+    },
+    "backup": {
+     "kinds": {
+      "bool": [
+       "enabled"
+      ],
+      "single_block": [
+       "schedule"
+      ],
+      "string": [
+       "name",
+       "storage_account_url"
+      ]
+     },
+     "required": [
+      "name",
+      "schedule",
+      "storage_account_url"
+     ],
+     "sensitive": [
+      "storage_account_url"
+     ]
+    },
+    "backup.schedule": {
+     "formats": {
+      "start_time": "rfc3339"
+     },
+     "kinds": {
+      "bool": [
+       "keep_at_least_one_backup"
+      ],
+      "number": [
+       "frequency_interval",
+       "retention_period_days"
+      ],
+      "string": [
+       "frequency_unit",
+       "last_execution_time",
+       "start_time"
+      ]
+     },
+     "ranges": {
+      "frequency_interval": [
+       0,
+       1000
+      ],
+      "retention_period_days": [
+       0,
+       9999999
+      ]
+     },
+     "required": [
+      "frequency_interval",
+      "frequency_unit"
+     ],
+     "values": {
+      "frequency_unit": [
+       "Day",
+       "Hour"
+      ]
+     },
+     "whole": [
+      "frequency_interval",
+      "retention_period_days"
+     ]
+    },
+    "connection_string": {
+     "kinds": {
+      "string": [
+       "name",
+       "type",
+       "value"
+      ]
+     },
+     "required": [
+      "name",
+      "type",
+      "value"
+     ],
+     "sensitive": [
+      "value"
+     ],
+     "values": {
+      "type": [
+       "ApiHub",
+       "Custom",
+       "DocDb",
+       "EventHub",
+       "MySql",
+       "NotificationHub",
+       "PostgreSQL",
+       "RedisCache",
+       "SQLAzure",
+       "SQLServer",
+       "ServiceBus"
+      ]
+     }
+    },
+    "identity": {
+     "formats": {
+      "identity_ids": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ManagedIdentity/userAssignedIdentities/userAssignedIdentityValue"
+     },
+     "kinds": {
+      "set(string)": [
+       "identity_ids"
+      ],
+      "string": [
+       "principal_id",
+       "tenant_id",
+       "type"
+      ]
+     },
+     "required": [
+      "type"
+     ],
+     "values": {
+      "type": [
+       "UserAssigned",
+       "SystemAssigned",
+       "SystemAssigned, UserAssigned"
+      ]
+     }
+    },
+    "site_config": {
+     "any_case": [
+      "minimum_tls_cipher_suite",
+      "minimum_tls_version",
+      "scm_minimum_tls_version"
+     ],
+     "formats": {
+      "api_management_api_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.ApiManagement/service/serviceName/apis/apiId",
+      "container_registry_managed_identity_client_id": "uuid"
+     },
+     "kinds": {
+      "block": [
+       "ip_restriction",
+       "scm_ip_restriction"
+      ],
+      "bool": [
+       "always_on",
+       "container_registry_use_managed_identity",
+       "detailed_error_logging_enabled",
+       "http2_enabled",
+       "remote_debugging_enabled",
+       "runtime_scale_monitoring_enabled",
+       "scm_use_main_ip_restriction",
+       "use_32_bit_worker",
+       "vnet_route_all_enabled",
+       "websockets_enabled"
+      ],
+      "list(string)": [
+       "default_documents"
+      ],
+      "number": [
+       "app_scale_limit",
+       "elastic_instance_minimum",
+       "health_check_eviction_time_in_min",
+       "pre_warmed_instance_count",
+       "worker_count"
+      ],
+      "single_block": [
+       "app_service_logs",
+       "application_stack",
+       "cors"
+      ],
+      "string": [
+       "api_definition_url",
+       "api_management_api_id",
+       "app_command_line",
+       "application_insights_connection_string",
+       "application_insights_key",
+       "container_registry_managed_identity_client_id",
+       "ftps_state",
+       "health_check_path",
+       "ip_restriction_default_action",
+       "linux_fx_version",
+       "load_balancing_mode",
+       "managed_pipeline_mode",
+       "minimum_tls_cipher_suite",
+       "minimum_tls_version",
+       "remote_debugging_version",
+       "scm_ip_restriction_default_action",
+       "scm_minimum_tls_version",
+       "scm_type"
+      ]
+     },
+     "needs": {
+      "health_check_eviction_time_in_min": [
+       "health_check_path"
+      ],
+      "health_check_path": [
+       "health_check_eviction_time_in_min"
+      ]
+     },
+     "ranges": {
+      "health_check_eviction_time_in_min": [
+       2,
+       10
+      ],
+      "worker_count": [
+       1,
+       100
+      ]
+     },
+     "sensitive": [
+      "application_insights_connection_string",
+      "application_insights_key"
+     ],
+     "values": {
+      "ftps_state": [
+       "AllAllowed",
+       "Disabled",
+       "FtpsOnly"
+      ],
+      "ip_restriction_default_action": [
+       "Allow",
+       "Deny"
+      ],
+      "load_balancing_mode": [
+       "LeastRequests",
+       "WeightedRoundRobin",
+       "LeastResponseTime",
+       "WeightedTotalTraffic",
+       "RequestHash",
+       "PerSiteRoundRobin"
+      ],
+      "managed_pipeline_mode": [
+       "Classic",
+       "Integrated"
+      ],
+      "minimum_tls_cipher_suite": [
+       "TLS_AES_128_GCM_SHA256",
+       "TLS_AES_256_GCM_SHA384",
+       "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256",
+       "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+       "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+       "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+       "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256",
+       "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+       "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+       "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384",
+       "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+       "TLS_RSA_WITH_AES_128_CBC_SHA",
+       "TLS_RSA_WITH_AES_128_CBC_SHA256",
+       "TLS_RSA_WITH_AES_128_GCM_SHA256",
+       "TLS_RSA_WITH_AES_256_CBC_SHA",
+       "TLS_RSA_WITH_AES_256_CBC_SHA256",
+       "TLS_RSA_WITH_AES_256_GCM_SHA384"
+      ],
+      "minimum_tls_version": [
+       "1.1",
+       "1.3",
+       "1.2",
+       "1.0"
+      ],
+      "remote_debugging_version": [
+       "VS2022"
+      ],
+      "scm_ip_restriction_default_action": [
+       "Allow",
+       "Deny"
+      ],
+      "scm_minimum_tls_version": [
+       "1.1",
+       "1.3",
+       "1.2",
+       "1.0"
+      ]
+     },
+     "whole": [
+      "app_scale_limit",
+      "elastic_instance_minimum",
+      "health_check_eviction_time_in_min",
+      "pre_warmed_instance_count",
+      "worker_count"
+     ]
+    },
+    "site_config.app_service_logs": {
+     "kinds": {
+      "number": [
+       "disk_quota_mb",
+       "retention_period_days"
+      ]
+     },
+     "ranges": {
+      "disk_quota_mb": [
+       25,
+       100
+      ],
+      "retention_period_days": [
+       0,
+       99999
+      ]
+     },
+     "whole": [
+      "disk_quota_mb",
+      "retention_period_days"
+     ]
+    },
+    "site_config.application_stack": {
+     "any_case": [
+      "dotnet_version",
+      "java_version",
+      "node_version",
+      "powershell_core_version",
+      "python_version"
+     ],
+     "excluded": {
+      "docker": [
+       "dotnet_version",
+       "java_version",
+       "node_version",
+       "powershell_core_version",
+       "python_version",
+       "use_custom_runtime"
+      ],
+      "dotnet_version": [
+       "java_version",
+       "node_version",
+       "powershell_core_version",
+       "python_version",
+       "use_custom_runtime"
+      ],
+      "java_version": [
+       "node_version",
+       "powershell_core_version",
+       "python_version",
+       "use_custom_runtime"
+      ],
+      "node_version": [
+       "powershell_core_version",
+       "python_version",
+       "use_custom_runtime"
+      ],
+      "powershell_core_version": [
+       "python_version",
+       "use_custom_runtime"
+      ],
+      "python_version": [
+       "use_custom_runtime",
+       "use_dotnet_isolated_runtime"
+      ]
+     },
+     "kinds": {
+      "block": [
+       "docker"
+      ],
+      "bool": [
+       "use_custom_runtime",
+       "use_dotnet_isolated_runtime"
+      ],
+      "string": [
+       "dotnet_version",
+       "java_version",
+       "node_version",
+       "powershell_core_version",
+       "python_version"
+      ]
+     },
+     "one_of": [
+      [
+       "docker",
+       "dotnet_version",
+       "java_version",
+       "node_version",
+       "powershell_core_version",
+       "python_version",
+       "use_custom_runtime"
+      ]
+     ],
+     "values": {
+      "dotnet_version": [
+       "3.1",
+       "6.0",
+       "7.0",
+       "8.0",
+       "9.0",
+       "10.0",
+       "11.0"
+      ],
+      "java_version": [
+       "8",
+       "11",
+       "17",
+       "21",
+       "25"
+      ],
+      "node_version": [
+       "12",
+       "14",
+       "16",
+       "18",
+       "20",
+       "22",
+       "24"
+      ],
+      "powershell_core_version": [
+       "7",
+       "7.2",
+       "7.4",
+       "7.6"
+      ],
+      "python_version": [
+       "3.14",
+       "3.13",
+       "3.12",
+       "3.11",
+       "3.10",
+       "3.9",
+       "3.8",
+       "3.7"
+      ]
+     }
+    },
+    "site_config.application_stack.docker": {
+     "kinds": {
+      "string": [
+       "image_name",
+       "image_tag",
+       "registry_password",
+       "registry_url",
+       "registry_username"
+      ]
+     },
+     "required": [
+      "image_name",
+      "image_tag",
+      "registry_url"
+     ],
+     "sensitive": [
+      "registry_password",
+      "registry_username"
+     ]
+    },
+    "site_config.cors": {
+     "kinds": {
+      "bool": [
+       "support_credentials"
+      ],
+      "set(string)": [
+       "allowed_origins"
+      ]
+     }
+    },
+    "site_config.ip_restriction": {
+     "formats": {
+      "virtual_network_subnet_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualNetworks/virtualNetworksValue/subnets/subnetValue"
+     },
+     "kinds": {
+      "list(object)": [
+       "headers"
+      ],
+      "number": [
+       "priority"
+      ],
+      "string": [
+       "action",
+       "description",
+       "ip_address",
+       "name",
+       "service_tag",
+       "virtual_network_subnet_id"
+      ]
+     },
+     "ranges": {
+      "priority": [
+       1,
+       2147483647
+      ]
+     },
+     "values": {
+      "action": [
+       "Allow",
+       "Deny"
+      ]
+     },
+     "whole": [
+      "priority"
+     ]
+    },
+    "site_config.ip_restriction.headers": {
+     "any_case": [
+      "x_fd_health_probe"
+     ],
+     "formats": {
+      "x_azure_fdid": "uuid",
+      "x_forwarded_for": "cidr"
+     },
+     "kinds": {
+      "list(string)": [
+       "x_azure_fdid",
+       "x_fd_health_probe",
+       "x_forwarded_for",
+       "x_forwarded_host"
+      ]
+     },
+     "object_type": true,
+     "required": [
+      "x_azure_fdid",
+      "x_fd_health_probe",
+      "x_forwarded_for",
+      "x_forwarded_host"
+     ],
+     "values": {
+      "x_fd_health_probe": [
+       "1"
+      ]
+     }
+    },
+    "site_config.scm_ip_restriction": {
+     "formats": {
+      "virtual_network_subnet_id": "/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualNetworks/virtualNetworksValue/subnets/subnetValue"
+     },
+     "kinds": {
+      "list(object)": [
+       "headers"
+      ],
+      "number": [
+       "priority"
+      ],
+      "string": [
+       "action",
+       "description",
+       "ip_address",
+       "name",
+       "service_tag",
+       "virtual_network_subnet_id"
+      ]
+     },
+     "ranges": {
+      "priority": [
+       1,
+       2147483647
+      ]
+     },
+     "values": {
+      "action": [
+       "Allow",
+       "Deny"
+      ]
+     },
+     "whole": [
+      "priority"
+     ]
+    },
+    "site_config.scm_ip_restriction.headers": {
+     "any_case": [
+      "x_fd_health_probe"
+     ],
+     "formats": {
+      "x_azure_fdid": "uuid",
+      "x_forwarded_for": "cidr"
+     },
+     "kinds": {
+      "list(string)": [
+       "x_azure_fdid",
+       "x_fd_health_probe",
+       "x_forwarded_for",
+       "x_forwarded_host"
+      ]
+     },
+     "object_type": true,
+     "required": [
+      "x_azure_fdid",
+      "x_fd_health_probe",
+      "x_forwarded_for",
+      "x_forwarded_host"
+     ],
+     "values": {
+      "x_fd_health_probe": [
+       "1"
+      ]
+     }
+    },
+    "site_credential": {
+     "kinds": {
+      "string": [
+       "name",
+       "password"
+      ]
+     },
+     "object_type": true
+    },
+    "sticky_settings": {
+     "kinds": {
+      "list(string)": [
+       "app_setting_names",
+       "connection_string_names"
+      ]
+     },
+     "one_of": [
+      [
+       "app_setting_names",
+       "connection_string_names"
+      ]
+     ]
+    },
+    "storage_account": {
+     "kinds": {
+      "string": [
+       "access_key",
+       "account_name",
+       "mount_path",
+       "name",
+       "share_name",
+       "type"
+      ]
+     },
+     "required": [
+      "access_key",
+      "account_name",
+      "name",
+      "share_name",
+      "type"
+     ],
+     "sensitive": [
+      "access_key"
+     ],
+     "values": {
+      "type": [
+       "AzureBlob",
+       "AzureFiles"
+      ]
+     }
+    },
+    "timeouts": {
+     "kinds": {
+      "string": [
+       "create",
+       "delete",
+       "read",
+       "update"
+      ]
+     }
+    }
+   },
+   "booleans": [
+    "builtin_logging_enabled",
+    "client_certificate_enabled",
+    "content_share_force_disabled",
+    "enabled",
+    "end_to_end_tls_encryption_enabled",
+    "ftp_publish_basic_authentication_enabled",
+    "https_only",
+    "public_network_access_enabled",
+    "storage_uses_managed_identity",
+    "virtual_network_backup_restore_enabled",
+    "vnet_image_pull_enabled",
+    "webdeploy_publish_basic_authentication_enabled"
+   ],
+   "computed_when_absent": [
+    "id",
+    "key_vault_reference_identity_id",
+    "zip_deploy_file"
+   ],
+   "force_new_top_level": [
+    "name"
+   ],
+   "nested_blocks": {
+    "auth_settings": [
+     "active_directory",
+     "additional_login_parameters",
+     "allowed_external_redirect_urls",
+     "default_provider",
+     "enabled",
+     "facebook",
+     "github",
+     "google",
+     "issuer",
+     "microsoft",
+     "runtime_version",
+     "token_refresh_extension_hours",
+     "token_store_enabled",
+     "twitter",
+     "unauthenticated_client_action"
+    ],
+    "auth_settings.active_directory": [
+     "allowed_audiences",
+     "client_id",
+     "client_secret",
+     "client_secret_setting_name"
+    ],
+    "auth_settings.facebook": [
+     "app_id",
+     "app_secret",
+     "app_secret_setting_name",
+     "oauth_scopes"
+    ],
+    "auth_settings.github": [
+     "client_id",
+     "client_secret",
+     "client_secret_setting_name",
+     "oauth_scopes"
+    ],
+    "auth_settings.google": [
+     "client_id",
+     "client_secret",
+     "client_secret_setting_name",
+     "oauth_scopes"
+    ],
+    "auth_settings.microsoft": [
+     "client_id",
+     "client_secret",
+     "client_secret_setting_name",
+     "oauth_scopes"
+    ],
+    "auth_settings.twitter": [
+     "consumer_key",
+     "consumer_secret",
+     "consumer_secret_setting_name"
+    ],
+    "auth_settings_v2": [
+     "active_directory_v2",
+     "apple_v2",
+     "auth_enabled",
+     "azure_static_web_app_v2",
+     "config_file_path",
+     "custom_oidc_v2",
+     "default_provider",
+     "excluded_paths",
+     "facebook_v2",
+     "forward_proxy_convention",
+     "forward_proxy_custom_host_header_name",
+     "forward_proxy_custom_scheme_header_name",
+     "github_v2",
+     "google_v2",
+     "http_route_api_prefix",
+     "login",
+     "microsoft_v2",
+     "require_authentication",
+     "require_https",
+     "runtime_version",
+     "twitter_v2",
+     "unauthenticated_action"
+    ],
+    "auth_settings_v2.active_directory_v2": [
+     "allowed_applications",
+     "allowed_audiences",
+     "allowed_groups",
+     "allowed_identities",
+     "client_id",
+     "client_secret_certificate_thumbprint",
+     "client_secret_setting_name",
+     "jwt_allowed_client_applications",
+     "jwt_allowed_groups",
+     "login_parameters",
+     "tenant_auth_endpoint",
+     "www_authentication_disabled"
+    ],
+    "auth_settings_v2.apple_v2": [
+     "client_id",
+     "client_secret_setting_name",
+     "login_scopes"
+    ],
+    "auth_settings_v2.azure_static_web_app_v2": [
+     "client_id"
+    ],
+    "auth_settings_v2.custom_oidc_v2": [
+     "authorisation_endpoint",
+     "certification_uri",
+     "client_credential_method",
+     "client_id",
+     "client_secret_setting_name",
+     "issuer_endpoint",
+     "name",
+     "name_claim_type",
+     "openid_configuration_endpoint",
+     "scopes",
+     "token_endpoint"
+    ],
+    "auth_settings_v2.facebook_v2": [
+     "app_id",
+     "app_secret_setting_name",
+     "graph_api_version",
+     "login_scopes"
+    ],
+    "auth_settings_v2.github_v2": [
+     "client_id",
+     "client_secret_setting_name",
+     "login_scopes"
+    ],
+    "auth_settings_v2.google_v2": [
+     "allowed_audiences",
+     "client_id",
+     "client_secret_setting_name",
+     "login_scopes"
+    ],
+    "auth_settings_v2.login": [
+     "allowed_external_redirect_urls",
+     "cookie_expiration_convention",
+     "cookie_expiration_time",
+     "logout_endpoint",
+     "nonce_expiration_time",
+     "preserve_url_fragments_for_logins",
+     "token_refresh_extension_time",
+     "token_store_enabled",
+     "token_store_path",
+     "token_store_sas_setting_name",
+     "validate_nonce"
+    ],
+    "auth_settings_v2.microsoft_v2": [
+     "allowed_audiences",
+     "client_id",
+     "client_secret_setting_name",
+     "login_scopes"
+    ],
+    "auth_settings_v2.twitter_v2": [
+     "consumer_key",
+     "consumer_secret_setting_name"
+    ],
+    "backup": [
+     "enabled",
+     "name",
+     "schedule",
+     "storage_account_url"
+    ],
+    "backup.schedule": [
+     "frequency_interval",
+     "frequency_unit",
+     "keep_at_least_one_backup",
+     "last_execution_time",
+     "retention_period_days",
+     "start_time"
+    ],
+    "connection_string": [
+     "name",
+     "type",
+     "value"
+    ],
+    "identity": [
+     "identity_ids",
+     "principal_id",
+     "tenant_id",
+     "type"
+    ],
+    "site_config": [
+     "always_on",
+     "api_definition_url",
+     "api_management_api_id",
+     "app_command_line",
+     "app_scale_limit",
+     "app_service_logs",
+     "application_insights_connection_string",
+     "application_insights_key",
+     "application_stack",
+     "container_registry_managed_identity_client_id",
+     "container_registry_use_managed_identity",
+     "cors",
+     "default_documents",
+     "detailed_error_logging_enabled",
+     "elastic_instance_minimum",
+     "ftps_state",
+     "health_check_eviction_time_in_min",
+     "health_check_path",
+     "http2_enabled",
+     "ip_restriction",
+     "ip_restriction_default_action",
+     "linux_fx_version",
+     "load_balancing_mode",
+     "managed_pipeline_mode",
+     "minimum_tls_cipher_suite",
+     "minimum_tls_version",
+     "pre_warmed_instance_count",
+     "remote_debugging_enabled",
+     "remote_debugging_version",
+     "runtime_scale_monitoring_enabled",
+     "scm_ip_restriction",
+     "scm_ip_restriction_default_action",
+     "scm_minimum_tls_version",
+     "scm_type",
+     "scm_use_main_ip_restriction",
+     "use_32_bit_worker",
+     "vnet_route_all_enabled",
+     "websockets_enabled",
+     "worker_count"
+    ],
+    "site_config.app_service_logs": [
+     "disk_quota_mb",
+     "retention_period_days"
+    ],
+    "site_config.application_stack": [
+     "docker",
+     "dotnet_version",
+     "java_version",
+     "node_version",
+     "powershell_core_version",
+     "python_version",
+     "use_custom_runtime",
+     "use_dotnet_isolated_runtime"
+    ],
+    "site_config.application_stack.docker": [
+     "image_name",
+     "image_tag",
+     "registry_password",
+     "registry_url",
+     "registry_username"
+    ],
+    "site_config.cors": [
+     "allowed_origins",
+     "support_credentials"
+    ],
+    "site_config.ip_restriction": [
+     "action",
+     "description",
+     "headers",
+     "ip_address",
+     "name",
+     "priority",
+     "service_tag",
+     "virtual_network_subnet_id"
+    ],
+    "site_config.ip_restriction.headers": [
+     "x_azure_fdid",
+     "x_fd_health_probe",
+     "x_forwarded_for",
+     "x_forwarded_host"
+    ],
+    "site_config.scm_ip_restriction": [
+     "action",
+     "description",
+     "headers",
+     "ip_address",
+     "name",
+     "priority",
+     "service_tag",
+     "virtual_network_subnet_id"
+    ],
+    "site_config.scm_ip_restriction.headers": [
+     "x_azure_fdid",
+     "x_fd_health_probe",
+     "x_forwarded_for",
+     "x_forwarded_host"
+    ],
+    "site_credential": [
+     "name",
+     "password"
+    ],
+    "sticky_settings": [
+     "app_setting_names",
+     "connection_string_names"
+    ],
+    "storage_account": [
+     "access_key",
+     "account_name",
+     "mount_path",
+     "name",
+     "share_name",
+     "type"
+    ],
+    "timeouts": [
+     "create",
+     "delete",
+     "read",
+     "update"
+    ]
+   },
+   "numbers": [
+    "daily_memory_time_quota"
+   ],
+   "read_only": [
+    "custom_domain_verification_id",
+    "default_hostname",
+    "hosting_environment_id",
+    "kind",
+    "outbound_ip_address_list",
+    "outbound_ip_addresses",
+    "possible_outbound_ip_address_list",
+    "possible_outbound_ip_addresses",
+    "site_credential"
+   ],
+   "required": [
+    "location",
+    "name",
+    "resource_group_name",
+    "service_plan_id",
+    "site_config"
+   ],
+   "top_level": [
+    "app_settings",
+    "auth_settings",
+    "auth_settings_v2",
+    "backup",
+    "builtin_logging_enabled",
+    "client_certificate_enabled",
+    "client_certificate_exclusion_paths",
+    "client_certificate_mode",
+    "connection",
+    "connection_string",
+    "content_share_force_disabled",
+    "count",
+    "custom_domain_verification_id",
+    "daily_memory_time_quota",
+    "default_hostname",
+    "depends_on",
+    "dynamic",
+    "enabled",
+    "end_to_end_tls_encryption_enabled",
+    "for_each",
+    "ftp_publish_basic_authentication_enabled",
+    "functions_extension_version",
+    "hosting_environment_id",
+    "https_only",
+    "id",
+    "identity",
+    "key_vault_reference_identity_id",
+    "kind",
+    "lifecycle",
+    "location",
+    "name",
+    "outbound_ip_address_list",
+    "outbound_ip_addresses",
+    "possible_outbound_ip_address_list",
+    "possible_outbound_ip_addresses",
+    "provider",
+    "provisioner",
+    "public_network_access_enabled",
+    "resource_group_name",
+    "service_plan_id",
+    "site_config",
+    "site_credential",
+    "sticky_settings",
+    "storage_account",
+    "storage_account_access_key",
+    "storage_account_name",
+    "storage_key_vault_secret_id",
+    "storage_uses_managed_identity",
+    "tags",
+    "timeouts",
+    "virtual_network_backup_restore_enabled",
+    "virtual_network_subnet_id",
+    "vnet_image_pull_enabled",
+    "webdeploy_publish_basic_authentication_enabled",
+    "zip_deploy_file"
+   ]
+  }
+ }
+}

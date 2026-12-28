@@ -1,0 +1,6762 @@
+{
+ "resources": {
+  "google_backup_dr_backup_plan": {
+   "day_of_week": [
+    "DAY_OF_WEEK_UNSPECIFIED",
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ],
+   "days_of_week": [
+    "DAY_OF_WEEK_UNSPECIFIED",
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ],
+   "months": [
+    "APRIL",
+    "AUGUST",
+    "DECEMBER",
+    "FEBRUARY",
+    "JANUARY",
+    "JULY",
+    "JUNE",
+    "MARCH",
+    "MAY",
+    "MONTH_UNSPECIFIED",
+    "NOVEMBER",
+    "OCTOBER",
+    "SEPTEMBER"
+   ],
+   "recurrence_type": [
+    "DAILY",
+    "HOURLY",
+    "MONTHLY",
+    "WEEKLY",
+    "YEARLY"
+   ],
+   "week_of_month": [
+    "FIRST",
+    "FOURTH",
+    "LAST",
+    "SECOND",
+    "THIRD",
+    "WEEK_OF_MONTH_UNSPECIFIED"
+   ]
+  },
+  "google_backup_dr_backup_vault": {
+   "access_restriction": [
+    "ACCESS_RESTRICTION_UNSPECIFIED",
+    "UNRESTRICTED",
+    "WITHIN_ORGANIZATION",
+    "WITHIN_ORG_BUT_UNRESTRICTED_FOR_BA",
+    "WITHIN_PROJECT"
+   ],
+   "backup_retention_inheritance": [
+    "BACKUP_RETENTION_INHERITANCE_UNSPECIFIED",
+    "INHERIT_VAULT_RETENTION",
+    "MATCH_BACKUP_EXPIRE_TIME"
+   ]
+  },
+  "google_backup_dr_restore_workload": {
+   "access_mode": [
+    "READ_ONLY_MANY",
+    "READ_WRITE_MANY",
+    "READ_WRITE_SINGLE"
+   ],
+   "architecture": [
+    "ARCHITECTURE_UNSPECIFIED",
+    "ARM64",
+    "X86_64"
+   ],
+   "consume_allocation_type": [
+    "ANY_RESERVATION",
+    "NO_RESERVATION",
+    "SPECIFIC_RESERVATION",
+    "TYPE_UNSPECIFIED"
+   ],
+   "disk_interface": [
+    "DISK_INTERFACE_UNSPECIFIED",
+    "ISCSI",
+    "NVDIMM",
+    "NVME",
+    "SCSI"
+   ],
+   "instance_termination_action": [
+    "DELETE",
+    "INSTANCE_TERMINATION_ACTION_UNSPECIFIED",
+    "STOP"
+   ],
+   "ipv6_access_type": [
+    "EXTERNAL",
+    "INTERNAL",
+    "UNSPECIFIED_IPV6_ACCESS_TYPE"
+   ],
+   "key_revocation_action_type": [
+    "KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED",
+    "NONE",
+    "STOP"
+   ],
+   "mode": [
+    "DISK_MODE_UNSPECIFIED",
+    "LOCKED",
+    "READ_ONLY",
+    "READ_WRITE"
+   ],
+   "network_tier": [
+    "NETWORK_TIER_UNSPECIFIED",
+    "PREMIUM",
+    "STANDARD"
+   ],
+   "nic_type": [
+    "GVNIC",
+    "NIC_TYPE_UNSPECIFIED",
+    "VIRTIO_NET"
+   ],
+   "on_host_maintenance": [
+    "MIGRATE",
+    "ON_HOST_MAINTENANCE_UNSPECIFIED",
+    "TERMINATE"
+   ],
+   "operator": [
+    "IN",
+    "NOT_IN",
+    "OPERATOR_UNSPECIFIED"
+   ],
+   "private_ipv6_google_access": [
+    "ENABLE_BIDIRECTIONAL_ACCESS_TO_GOOGLE",
+    "ENABLE_OUTBOUND_VM_ACCESS_TO_GOOGLE",
+    "INHERIT_FROM_SUBNETWORK",
+    "INSTANCE_PRIVATE_IPV6_GOOGLE_ACCESS_UNSPECIFIED"
+   ],
+   "provisioning_model": [
+    "PROVISIONING_MODEL_UNSPECIFIED",
+    "SPOT",
+    "STANDARD"
+   ],
+   "saved_state": [
+    "DISK_SAVED_STATE_UNSPECIFIED",
+    "PRESERVED"
+   ],
+   "stack_type": [
+    "IPV4_IPV6",
+    "IPV4_ONLY",
+    "STACK_TYPE_UNSPECIFIED"
+   ],
+   "total_egress_bandwidth_tier": [
+    "DEFAULT",
+    "TIER_1",
+    "TIER_UNSPECIFIED"
+   ]
+  },
+  "google_beyondcorp_security_gateway": {
+   "output_type": [
+    "JSON",
+    "NONE",
+    "PROTOBUF"
+   ]
+  },
+  "google_beyondcorp_security_gateway_application": {
+   "output_type": [
+    "JSON",
+    "NONE",
+    "PROTOBUF"
+   ],
+   "schema": [
+    "API_GATEWAY",
+    "PROXY_GATEWAY"
+   ]
+  },
+  "google_biglake_hive_table": {
+   "serde_type": [
+    "HIVE",
+    "SCHEMA_REGISTRY",
+    "SERDE_TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_biglake_iceberg_catalog": {
+   "credential_mode": [
+    "CREDENTIAL_MODE_END_USER",
+    "CREDENTIAL_MODE_VENDED_CREDENTIALS"
+   ]
+  },
+  "google_biglake_iceberg_table": {
+   "direction": [
+    "asc",
+    "desc"
+   ],
+   "null_order": [
+    "nulls-first",
+    "nulls-last"
+   ]
+  },
+  "google_bigquery_analytics_hub_data_exchange": {
+   "discovery_type": [
+    "DISCOVERY_TYPE_PRIVATE",
+    "DISCOVERY_TYPE_PUBLIC"
+   ]
+  },
+  "google_bigquery_analytics_hub_listing": {
+   "discovery_type": [
+    "DISCOVERY_TYPE_PRIVATE",
+    "DISCOVERY_TYPE_PUBLIC"
+   ]
+  },
+  "google_bigquery_connection": {
+   "connector_id": [
+    "google-alloydb",
+    "google-cloudsql-mysql",
+    "google-cloudsql-postgres"
+   ],
+   "type": [
+    "DATABASE_TYPE_UNSPECIFIED",
+    "MYSQL",
+    "POSTGRES"
+   ]
+  },
+  "google_bigquery_data_transfer_config": {
+   "managed_table_type": [
+    "BIGLAKE",
+    "NATIVE"
+   ]
+  },
+  "google_bigquery_datapolicy_data_policy": {
+   "data_policy_type": [
+    "COLUMN_LEVEL_SECURITY_POLICY",
+    "DATA_MASKING_POLICY"
+   ],
+   "predefined_expression": [
+    "ALWAYS_NULL",
+    "DATE_YEAR_MASK",
+    "DEFAULT_MASKING_VALUE",
+    "EMAIL_MASK",
+    "FIRST_FOUR_CHARACTERS",
+    "LAST_FOUR_CHARACTERS",
+    "SHA256"
+   ]
+  },
+  "google_bigquery_dataset": {
+   "default_partition_expiration_ms": [
+    "defaultPartitionExpirationMs",
+    "defaultTableExpirationMs"
+   ],
+   "default_rounding_mode": [
+    "ROUND_HALF_AWAY_FROM_ZERO",
+    "ROUND_HALF_EVEN"
+   ],
+   "replica_state": [
+    "ASSIGNED_PRIMARY",
+    "BACKFILLING",
+    "PREVIOUSLY_ASSIGNED_PRIMARY",
+    "PRIMARY",
+    "SECONDARY"
+   ]
+  },
+  "google_bigquery_job": {
+   "create_disposition": [
+    "CREATE_IF_NEEDED",
+    "CREATE_NEVER"
+   ],
+   "key_result_statement": [
+    "FIRST_SELECT",
+    "LAST"
+   ],
+   "priority": [
+    "BATCH",
+    "INTERACTIVE"
+   ],
+   "write_disposition": [
+    "WRITE_APPEND",
+    "WRITE_EMPTY",
+    "WRITE_TRUNCATE"
+   ]
+  },
+  "google_bigquery_reservation": {
+   "scaling_mode": [
+    "ALL_SLOTS",
+    "AUTOSCALE_ONLY",
+    "IDLE_SLOTS_ONLY",
+    "SCALING_MODE_UNSPECIFIED"
+   ]
+  },
+  "google_bigquery_routine": {
+   "argument_kind": [
+    "ANY_TABLE",
+    "ANY_TYPE",
+    "FIXED_TABLE",
+    "FIXED_TYPE"
+   ],
+   "determinism_level": [
+    "DETERMINISM_LEVEL_UNSPECIFIED",
+    "DETERMINISTIC",
+    "NOT_DETERMINISTIC"
+   ],
+   "language": [
+    "JAVA",
+    "JAVASCRIPT",
+    "PYTHON",
+    "SCALA",
+    "SQL"
+   ],
+   "mode": [
+    "IN",
+    "INOUT",
+    "OUT"
+   ],
+   "routine_type": [
+    "PROCEDURE",
+    "SCALAR_FUNCTION",
+    "TABLE_VALUED_FUNCTION"
+   ],
+   "security_mode": [
+    "DEFINER",
+    "INVOKER"
+   ],
+   "spark_options": [
+    "JAVA",
+    "PYTHON",
+    "SCALA"
+   ]
+  },
+  "google_bigquery_table": {
+   "compression": [
+    "GZIP",
+    "NONE"
+   ],
+   "metadata_cache_mode": [
+    "AUTOMATIC",
+    "MANUAL"
+   ],
+   "source_column_match": [
+    "NAME",
+    "POSITION"
+   ],
+   "source_uri_prefix": [
+    "gs://bucket/path_to_table",
+    "gs://bucket/path_to_table/"
+   ],
+   "table_metadata_view": [
+    "BASIC",
+    "FULL",
+    "STORAGE_STATS",
+    "TABLE_METADATA_VIEW_UNSPECIFIED"
+   ]
+  },
+  "google_bigtable_app_profile": {
+   "priority": [
+    "PRIORITY_HIGH",
+    "PRIORITY_LOW",
+    "PRIORITY_MEDIUM"
+   ]
+  },
+  "google_bigtable_backup": {
+   "backup_type": [
+    "HOT",
+    "STANDARD"
+   ]
+  },
+  "google_bigtable_instance": {
+   "edition": [
+    "ENTERPRISE",
+    "ENTERPRISE_PLUS"
+   ],
+   "instance_type": [
+    "DEVELOPMENT",
+    "PRODUCTION"
+   ],
+   "node_scaling_factor": [
+    "NodeScalingFactor1X",
+    "NodeScalingFactor2X"
+   ],
+   "storage_type": [
+    "HDD",
+    "SSD"
+   ]
+  },
+  "google_billing_budget": {
+   "calendar_period": [
+    "CALENDAR_PERIOD_UNSPECIFIED",
+    "MONTH",
+    "QUARTER",
+    "YEAR"
+   ],
+   "credit_types_treatment": [
+    "EXCLUDE_ALL_CREDITS",
+    "INCLUDE_ALL_CREDITS",
+    "INCLUDE_SPECIFIED_CREDITS"
+   ],
+   "ownership_scope": [
+    "ALL_USERS",
+    "BILLING_ACCOUNT",
+    "OWNERSHIP_SCOPE_UNSPECIFIED"
+   ],
+   "spend_basis": [
+    "CURRENT_SPEND",
+    "FORECASTED_SPEND"
+   ]
+  },
+  "google_binary_authorization_policy": {
+   "enforcement_mode": [
+    "DRYRUN_AUDIT_LOG_ONLY",
+    "ENFORCED_BLOCK_AND_AUDIT_LOG"
+   ],
+   "evaluation_mode": [
+    "ALWAYS_ALLOW",
+    "ALWAYS_DENY",
+    "REQUIRE_ATTESTATION"
+   ],
+   "global_policy_evaluation_mode": [
+    "DISABLE",
+    "ENABLE"
+   ]
+  },
+  "google_blockchain_node_engine_blockchain_nodes": {
+   "consensus_client": [
+    "CONSENSUS_CLIENT_UNSPECIFIED",
+    "LIGHTHOUSE"
+   ],
+   "execution_client": [
+    "ERIGON",
+    "EXECUTION_CLIENT_UNSPECIFIED",
+    "GETH"
+   ],
+   "garbage_collection_mode": [
+    "ARCHIVE",
+    "FULL"
+   ],
+   "network": [
+    "MAINNET",
+    "TESTNET_GOERLI_PRATER",
+    "TESTNET_SEPOLIA"
+   ],
+   "node_type": [
+    "ARCHIVE",
+    "FULL",
+    "LIGHT"
+   ]
+  },
+  "google_certificate_manager_certificate_issuance_config": {
+   "key_algorithm": [
+    "ECDSA_P256",
+    "RSA_2048"
+   ]
+  },
+  "google_certificate_manager_certificate_map": {
+   "target_https_proxy": [
+    "targetHttpsProxy",
+    "targetSslProxy"
+   ],
+   "target_ssl_proxy": [
+    "targetHttpsProxy",
+    "targetSslProxy"
+   ]
+  },
+  "google_ces_agent": {
+   "direction": [
+    "CHILD_TO_PARENT",
+    "PARENT_TO_CHILD"
+   ],
+   "thinking_level": [
+    "DEFAULT",
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ]
+  },
+  "google_ces_app": {
+   "extra_tool_call_behavior": [
+    "ALLOW",
+    "FAIL"
+   ],
+   "golden_hallucination_metric_behavior": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "prebuilt_ambient_sound": [
+    "air_conditioner",
+    "coffee_shop",
+    "hum",
+    "keyboard",
+    "keypad",
+    "office_1",
+    "office_2",
+    "office_3",
+    "room_1",
+    "room_2",
+    "room_3",
+    "room_4",
+    "room_5"
+   ],
+   "scenario_hallucination_metric_behavior": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "thinking_level": [
+    "DEFAULT",
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ]
+  },
+  "google_ces_app_version": {
+   "prebuilt_ambient_sound": [
+    "air_conditioner",
+    "coffee_shop",
+    "hum",
+    "keyboard",
+    "keypad",
+    "office_1",
+    "office_2",
+    "office_3",
+    "room_1",
+    "room_2",
+    "room_3",
+    "room_4",
+    "room_5"
+   ]
+  },
+  "google_ces_deployment": {
+   "noise_suppression_level": [
+    "high",
+    "low",
+    "moderate",
+    "very_high"
+   ],
+   "thinking_level": [
+    "DEFAULT",
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ]
+  },
+  "google_ces_guardrail": {
+   "category": [
+    "HARM_CATEGORY_DANGEROUS_CONTENT",
+    "HARM_CATEGORY_HARASSMENT",
+    "HARM_CATEGORY_HATE_SPEECH",
+    "HARM_CATEGORY_SEXUALLY_EXPLICIT"
+   ],
+   "thinking_level": [
+    "DEFAULT",
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ],
+   "threshold": [
+    "BLOCK_LOW_AND_ABOVE",
+    "BLOCK_MEDIUM_AND_ABOVE",
+    "BLOCK_NONE",
+    "BLOCK_ONLY_HIGH",
+    "OFF"
+   ]
+  },
+  "google_ces_security_settings": {
+   "enforcement_scope": [
+    "ALWAYS",
+    "ENFORCEMENT_SCOPE_UNSPECIFIED",
+    "VPCSC_ONLY"
+   ]
+  },
+  "google_ces_tool": {
+   "corpus_type": [
+    "CORPUS_TYPE_UNSPECIFIED",
+    "FULLY_MANAGED",
+    "USER_OWNED"
+   ],
+   "filter_parameter_behavior": [
+    "ALWAYS_INCLUDE",
+    "FILTER_PARAMETER_BEHAVIOR_UNSPECIFIED",
+    "NEVER_INCLUDE"
+   ],
+   "mode": [
+    "FIELD_MAPPING",
+    "MODE_UNSPECIFIED",
+    "PYTHON_SCRIPT"
+   ],
+   "thinking_level": [
+    "DEFAULT",
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ],
+   "widget_type": [
+    "ADVANCED_PRODUCT_DETAILS",
+    "APPOINTMENT_DETAILS",
+    "APPOINTMENT_SCHEDULER",
+    "CONTACT_FORM",
+    "CUSTOM",
+    "ORDER_SUMMARY",
+    "OVERALL_SATISFACTION",
+    "PRODUCT_CAROUSEL",
+    "PRODUCT_COMPARISON",
+    "PRODUCT_DETAILS",
+    "QUICK_ACTIONS",
+    "SHORT_FORM",
+    "WIDGET_TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_chronicle_big_query_export": {
+   "big_query_export_package": [
+    "BIG_QUERY_EXPORT_PACKAGE_ADVANCED",
+    "BIG_QUERY_EXPORT_PACKAGE_BYOBQ"
+   ]
+  },
+  "google_chronicle_case_close_definition": {
+   "close_reason": [
+    "INCONCLUSIVE",
+    "MAINTENANCE",
+    "MALICIOUS",
+    "NOT_MALICIOUS"
+   ]
+  },
+  "google_chronicle_case_tag_definition": {
+   "comparison_type": [
+    "CONTAIN",
+    "ENDS_WITH",
+    "EXACT",
+    "START_WITH"
+   ],
+   "match_criteria": [
+    "BY_ENTITY_PROPERTY_NAME",
+    "BY_PRODUCT",
+    "BY_RULE_GENERATOR",
+    "BY_VENDOR",
+    "DATA_DRIVEN",
+    "SYSTEM"
+   ]
+  },
+  "google_chronicle_dashboard_chart": {
+   "axis_type": [
+    "CATEGORY",
+    "LOG",
+    "TIME",
+    "VALUE"
+   ],
+   "button_style": [
+    "BUTTON_STYLE_FILLED",
+    "BUTTON_STYLE_OUTLINED",
+    "BUTTON_STYLE_TRANSPARENT",
+    "BUTTON_STYLE_UNSPECIFIED"
+   ],
+   "column_render_type": [
+    "RENDER_TYPE_ICON",
+    "RENDER_TYPE_ICON_AND_TEXT",
+    "RENDER_TYPE_TEXT",
+    "RENDER_TYPE_UNSPECIFIED"
+   ],
+   "filter_operator": [
+    "BETWEEN",
+    "CONTAINS",
+    "DOES_NOT_CONTAIN",
+    "DOES_NOT_ENDS_WITH",
+    "DOES_NOT_STARTS_WITH",
+    "ENDS_WITH",
+    "EQUAL",
+    "GREATER_THAN",
+    "GREATER_THAN_OR_EQUAL_TO",
+    "IN",
+    "IS_NOT_NULL",
+    "IS_NULL",
+    "LESS_THAN",
+    "LESS_THAN_OR_EQUAL_TO",
+    "NOT_EQUAL",
+    "NOT_IN",
+    "PAST",
+    "STARTS_WITH"
+   ],
+   "legend_align": [
+    "AUTO",
+    "LEFT",
+    "RIGHT"
+   ],
+   "legend_orient": [
+    "HORIZONTAL",
+    "VERTICAL"
+   ],
+   "metric_display_trend": [
+    "METRIC_DISPLAY_TREND_ABSOLUTE_VALUE",
+    "METRIC_DISPLAY_TREND_ABSOLUTE_VALUE_AND_PERCENTAGE",
+    "METRIC_DISPLAY_TREND_PERCENTAGE",
+    "METRIC_DISPLAY_TREND_UNSPECIFIED"
+   ],
+   "metric_format": [
+    "METRIC_FORMAT_NUMBER",
+    "METRIC_FORMAT_PLAIN_TEXT",
+    "METRIC_FORMAT_UNSPECIFIED"
+   ],
+   "metric_trend_type": [
+    "METRIC_TREND_TYPE_INVERSE",
+    "METRIC_TREND_TYPE_REGULAR",
+    "METRIC_TREND_TYPE_UNSPECIFIED"
+   ],
+   "plot_mode": [
+    "PLOT_MODE_BOTH",
+    "PLOT_MODE_HEATMAP",
+    "PLOT_MODE_POINTS",
+    "PLOT_MODE_UNSPECIFIED"
+   ],
+   "point_size_type": [
+    "POINT_SIZE_TYPE_FIXED",
+    "POINT_SIZE_TYPE_PROPORTIONAL_TO_SIZE",
+    "POINT_SIZE_TYPE_UNSPECIFIED"
+   ],
+   "series_stack_strategy": [
+    "ALL",
+    "NEGATIVE",
+    "POSITIVE",
+    "SAMESIGN"
+   ],
+   "series_type": [
+    "BAR",
+    "GAUGE",
+    "LINE",
+    "MAP",
+    "PIE",
+    "SCATTERPLOT",
+    "TEXT"
+   ],
+   "tile_type": [
+    "TILE_TYPE_BUTTON",
+    "TILE_TYPE_MARKDOWN",
+    "TILE_TYPE_UNSPECIFIED",
+    "TILE_TYPE_VISUALIZATION"
+   ],
+   "time_unit": [
+    "DAY",
+    "HOUR",
+    "MINUTE",
+    "MONTH",
+    "SECOND",
+    "WEEK",
+    "YEAR"
+   ],
+   "tooltip_trigger": [
+    "TOOLTIP_TRIGGER_AXIS",
+    "TOOLTIP_TRIGGER_ITEM",
+    "TOOLTIP_TRIGGER_NONE",
+    "TOOLTIP_TRIGGER_UNSPECIFIED"
+   ],
+   "visual_map_type": [
+    "CONTINUOUS",
+    "PIECEWISE",
+    "VISUAL_MAP_TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_chronicle_data_table": {
+   "column_type": [
+    "CIDR",
+    "NUMBER",
+    "REGEX",
+    "STRING"
+   ]
+  },
+  "google_chronicle_feed": {
+   "feed_source_type": [
+    "AMAZON_KINESIS_FIREHOSE",
+    "AMAZON_S3",
+    "AMAZON_S3_V2",
+    "AMAZON_SQS",
+    "AMAZON_SQS_V2",
+    "API",
+    "AZURE_BLOBSTORE",
+    "AZURE_BLOBSTORE_V2",
+    "AZURE_EVENT_HUB",
+    "GOOGLE_CLOUD_STORAGE",
+    "GOOGLE_CLOUD_STORAGE_EVENT_DRIVEN",
+    "GOOGLE_CLOUD_STORAGE_V2",
+    "HTTP",
+    "HTTPS_PUSH_AMAZON_KINESIS_FIREHOSE",
+    "HTTPS_PUSH_GOOGLE_CLOUD_PUBSUB",
+    "HTTPS_PUSH_WEBHOOK",
+    "PUBSUB",
+    "SFTP",
+    "WEBHOOK"
+   ]
+  },
+  "google_chronicle_native_dashboard": {
+   "filter_operator": [
+    "BETWEEN",
+    "CONTAINS",
+    "DOES_NOT_CONTAIN",
+    "DOES_NOT_ENDS_WITH",
+    "DOES_NOT_STARTS_WITH",
+    "ENDS_WITH",
+    "EQUAL",
+    "GREATER_THAN",
+    "GREATER_THAN_OR_EQUAL_TO",
+    "IN",
+    "IS_NOT_NULL",
+    "IS_NULL",
+    "LESS_THAN",
+    "LESS_THAN_OR_EQUAL_TO",
+    "NOT_EQUAL",
+    "NOT_IN",
+    "PAST",
+    "STARTS_WITH"
+   ]
+  },
+  "google_cloud_asset_folder_feed": {
+   "content_type": [
+    "ACCESS_POLICY",
+    "CONTENT_TYPE_UNSPECIFIED",
+    "IAM_POLICY",
+    "ORG_POLICY",
+    "OS_INVENTORY",
+    "RESOURCE"
+   ]
+  },
+  "google_cloud_asset_organization_feed": {
+   "content_type": [
+    "ACCESS_POLICY",
+    "CONTENT_TYPE_UNSPECIFIED",
+    "IAM_POLICY",
+    "ORG_POLICY",
+    "OS_INVENTORY",
+    "RESOURCE"
+   ]
+  },
+  "google_cloud_asset_project_feed": {
+   "content_type": [
+    "ACCESS_POLICY",
+    "CONTENT_TYPE_UNSPECIFIED",
+    "IAM_POLICY",
+    "ORG_POLICY",
+    "OS_INVENTORY",
+    "RESOURCE"
+   ]
+  },
+  "google_cloud_identity_group": {
+   "initial_group_config": [
+    "EMPTY",
+    "INITIAL_GROUP_CONFIG_UNSPECIFIED",
+    "WITH_INITIAL_OWNER"
+   ]
+  },
+  "google_cloud_identity_inbound_sso_assignment": {
+   "sso_mode": [
+    "DOMAIN_WIDE_SAML_IF_ENABLED",
+    "OIDC_SSO",
+    "SAML_SSO",
+    "SSO_OFF"
+   ]
+  },
+  "google_cloud_ids_endpoint": {
+   "severity": [
+    "CRITICAL",
+    "HIGH",
+    "INFORMATIONAL",
+    "LOW",
+    "MEDIUM"
+   ]
+  },
+  "google_cloud_quotas_quota_adjuster_settings": {
+   "enablement": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "google_cloud_quotas_quota_preference": {
+   "ignore_safety_checks": [
+    "QUOTA_DECREASE_BELOW_USAGE",
+    "QUOTA_DECREASE_PERCENTAGE_TOO_HIGH",
+    "QUOTA_SAFETY_CHECK_UNSPECIFIED"
+   ]
+  },
+  "google_cloud_run_domain_mapping": {
+   "certificate_mode": [
+    "AUTOMATIC",
+    "NONE"
+   ]
+  },
+  "google_cloud_run_v2_instance": {
+   "encryption_key_revocation_action": [
+    "PREVENT_NEW",
+    "SHUTDOWN"
+   ],
+   "ingress": [
+    "INGRESS_TRAFFIC_ALL",
+    "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER",
+    "INGRESS_TRAFFIC_INTERNAL_ONLY"
+   ],
+   "launch_stage": [
+    "ALPHA",
+    "BETA",
+    "DEPRECATED",
+    "EARLY_ACCESS",
+    "GA",
+    "PRELAUNCH",
+    "UNIMPLEMENTED"
+   ],
+   "medium": [
+    "DISK",
+    "MEMORY"
+   ],
+   "restart_policy": [
+    "ALWAYS",
+    "NEVER",
+    "ON_FAILURE"
+   ]
+  },
+  "google_cloud_run_v2_job": {
+   "egress": [
+    "ALL_TRAFFIC",
+    "PRIVATE_RANGES_ONLY"
+   ],
+   "execution_environment": [
+    "EXECUTION_ENVIRONMENT_GEN1",
+    "EXECUTION_ENVIRONMENT_GEN2"
+   ],
+   "identity_type": [
+    "IDENTITY_TYPE_AGENT_IDENTITY",
+    "IDENTITY_TYPE_SERVICE_ACCOUNT"
+   ],
+   "launch_stage": [
+    "ALPHA",
+    "BETA",
+    "DEPRECATED",
+    "EARLY_ACCESS",
+    "GA",
+    "PRELAUNCH",
+    "UNIMPLEMENTED"
+   ],
+   "medium": [
+    "DISK",
+    "MEMORY"
+   ]
+  },
+  "google_cloud_run_v2_service": {
+   "egress": [
+    "ALL_TRAFFIC",
+    "PRIVATE_RANGES_ONLY"
+   ],
+   "execution_environment": [
+    "EXECUTION_ENVIRONMENT_GEN1",
+    "EXECUTION_ENVIRONMENT_GEN2"
+   ],
+   "functional_type": [
+    "FUNCTIONAL_TYPE_AGENT",
+    "FUNCTIONAL_TYPE_MCP_SERVER"
+   ],
+   "identity_type": [
+    "IDENTITY_TYPE_AGENT_IDENTITY",
+    "IDENTITY_TYPE_SERVICE_ACCOUNT",
+    "IDENTITY_TYPE_WORKLOAD_IDENTITY"
+   ],
+   "ingress": [
+    "INGRESS_TRAFFIC_ALL",
+    "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER",
+    "INGRESS_TRAFFIC_INTERNAL_ONLY"
+   ],
+   "launch_stage": [
+    "ALPHA",
+    "BETA",
+    "DEPRECATED",
+    "EARLY_ACCESS",
+    "GA",
+    "PRELAUNCH",
+    "UNIMPLEMENTED"
+   ],
+   "medium": [
+    "DISK",
+    "MEMORY"
+   ],
+   "scaling_mode": [
+    "AUTOMATIC",
+    "MANUAL"
+   ]
+  },
+  "google_cloud_run_v2_worker_pool": {
+   "egress": [
+    "ALL_TRAFFIC",
+    "PRIVATE_RANGES_ONLY"
+   ],
+   "encryption_key_revocation_action": [
+    "PREVENT_NEW",
+    "SHUTDOWN"
+   ],
+   "launch_stage": [
+    "ALPHA",
+    "BETA",
+    "DEPRECATED",
+    "EARLY_ACCESS",
+    "GA",
+    "PRELAUNCH",
+    "UNIMPLEMENTED"
+   ],
+   "medium": [
+    "DISK",
+    "MEMORY"
+   ],
+   "scaling_mode": [
+    "AUTOMATIC",
+    "MANUAL"
+   ]
+  },
+  "google_cloud_tasks_queue": {
+   "http_method": [
+    "DELETE",
+    "GET",
+    "HEAD",
+    "HTTP_METHOD_UNSPECIFIED",
+    "OPTIONS",
+    "PATCH",
+    "POST",
+    "PUT"
+   ],
+   "scheme": [
+    "HTTP",
+    "HTTPS"
+   ],
+   "uri_override_enforce_mode": [
+    "ALWAYS",
+    "IF_NOT_EXISTS"
+   ]
+  },
+  "google_cloudbuild_trigger": {
+   "comment_control": [
+    "COMMENTS_DISABLED",
+    "COMMENTS_ENABLED",
+    "COMMENTS_ENABLED_FOR_EXTERNAL_CONTRIBUTORS_ONLY"
+   ],
+   "include_build_logs": [
+    "INCLUDE_BUILD_LOGS_UNSPECIFIED",
+    "INCLUDE_BUILD_LOGS_WITH_STATUS"
+   ],
+   "log_streaming_option": [
+    "STREAM_DEFAULT",
+    "STREAM_OFF",
+    "STREAM_ON"
+   ],
+   "logging": [
+    "CLOUD_LOGGING_ONLY",
+    "GCS_ONLY",
+    "LEGACY",
+    "LOGGING_UNSPECIFIED",
+    "NONE",
+    "STACKDRIVER_ONLY"
+   ],
+   "ranked_machine_series": [
+    "MACHINE_SERIES_C",
+    "MACHINE_SERIES_E",
+    "MACHINE_SERIES_N"
+   ],
+   "repo_type": [
+    "BITBUCKET_SERVER",
+    "CLOUD_SOURCE_REPOSITORIES",
+    "GITHUB",
+    "UNKNOWN"
+   ],
+   "requested_verify_option": [
+    "NOT_VERIFIED",
+    "VERIFIED"
+   ],
+   "source": [
+    "repoSource",
+    "storageSource"
+   ],
+   "source_provenance_hash": [
+    "MD5",
+    "NONE",
+    "SHA256"
+   ],
+   "substitution_option": [
+    "ALLOW_LOOSE",
+    "MUST_MATCH"
+   ]
+  },
+  "google_cloudbuild_worker_pool": {
+   "worker_release": [
+    "rapid",
+    "regular",
+    "stable"
+   ]
+  },
+  "google_clouddeploy_automation": {
+   "backoff_mode": [
+    "BACKOFF_MODE_EXPONENTIAL",
+    "BACKOFF_MODE_LINEAR",
+    "BACKOFF_MODE_UNSPECIFIED"
+   ]
+  },
+  "google_clouddeploy_deploy_policy": {
+   "actions": [
+    "ADVANCE",
+    "APPROVE",
+    "CANCEL",
+    "CREATE",
+    "IGNORE_JOB",
+    "RETRY_JOB",
+    "ROLLBACK",
+    "TERMINATE_JOBRUN"
+   ],
+   "days_of_week": [
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ],
+   "invokers": [
+    "DEPLOY_AUTOMATION",
+    "USER"
+   ]
+  },
+  "google_clouddeploy_target": {
+   "artifact_storage": [
+    "gs://my-bucket",
+    "gs://my-bucket/my-dir"
+   ]
+  },
+  "google_cloudfunctions2_function": {
+   "direct_vpc_egress": [
+    "VPC_EGRESS_ALL_TRAFFIC",
+    "VPC_EGRESS_PRIVATE_RANGES_ONLY"
+   ],
+   "ingress_settings": [
+    "ALLOW_ALL",
+    "ALLOW_INTERNAL_AND_GCLB",
+    "ALLOW_INTERNAL_ONLY"
+   ],
+   "retry_policy": [
+    "RETRY_POLICY_DO_NOT_RETRY",
+    "RETRY_POLICY_RETRY",
+    "RETRY_POLICY_UNSPECIFIED"
+   ],
+   "vpc_connector_egress_settings": [
+    "ALL_TRAFFIC",
+    "PRIVATE_RANGES_ONLY",
+    "VPC_CONNECTOR_EGRESS_SETTINGS_UNSPECIFIED"
+   ]
+  },
+  "google_colab_runtime_template": {
+   "post_startup_script_behavior": [
+    "DOWNLOAD_AND_RUN_EVERY_START",
+    "RUN_EVERY_START",
+    "RUN_ONCE"
+   ]
+  },
+  "google_colab_schedule": {
+   "disk_type": [
+    "pd-balanced",
+    "pd-extreme",
+    "pd-ssd",
+    "pd-standard"
+   ]
+  },
+  "google_composer_environment": {
+   "cloud_run_functions_routing": [
+    "DIRECT",
+    "VIA_NETWORK_ATTACHMENT"
+   ],
+   "connection_type": [
+    "PRIVATE_SERVICE_CONNECT",
+    "VPC_PEERING"
+   ],
+   "web_server_plugins_mode": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "google_compute_address": {
+   "address_type": [
+    "EXTERNAL",
+    "INTERNAL"
+   ],
+   "ip_version": [
+    "IPV4",
+    "IPV6"
+   ],
+   "ipv6_endpoint_type": [
+    "NETLB",
+    "VM"
+   ],
+   "network_tier": [
+    "PREMIUM",
+    "STANDARD"
+   ]
+  },
+  "google_compute_autoscaler": {
+   "type": [
+    "DELTA_PER_MINUTE",
+    "DELTA_PER_SECOND",
+    "GAUGE"
+   ]
+  },
+  "google_compute_backend_bucket": {
+   "cache_mode": [
+    "CACHE_ALL_STATIC",
+    "FORCE_CACHE_ALL",
+    "USE_ORIGIN_HEADERS"
+   ],
+   "compression_mode": [
+    "AUTOMATIC",
+    "DISABLED"
+   ]
+  },
+  "google_compute_backend_service": {
+   "balancing_mode": [
+    "CONNECTION",
+    "CUSTOM_METRICS",
+    "IN_FLIGHT",
+    "RATE",
+    "UTILIZATION"
+   ],
+   "cache_mode": [
+    "CACHE_ALL_STATIC",
+    "FORCE_CACHE_ALL",
+    "USE_ORIGIN_HEADERS"
+   ],
+   "compression_mode": [
+    "AUTOMATIC",
+    "DISABLED"
+   ],
+   "external_managed_migration_state": [
+    "PREPARE",
+    "TEST_ALL_TRAFFIC",
+    "TEST_BY_PERCENTAGE"
+   ],
+   "ip_address_selection_policy": [
+    "IPV4_ONLY",
+    "IPV6_ONLY",
+    "PREFER_IPV6"
+   ],
+   "load_balancing_scheme": [
+    "EXTERNAL",
+    "EXTERNAL_MANAGED",
+    "EXTERNAL_PASSTHROUGH",
+    "INTERNAL_MANAGED",
+    "INTERNAL_SELF_MANAGED"
+   ],
+   "optional_mode": [
+    "CUSTOM",
+    "EXCLUDE_ALL_OPTIONAL",
+    "INCLUDE_ALL_OPTIONAL"
+   ],
+   "preference": [
+    "DEFAULT",
+    "PREFERRED"
+   ],
+   "protocol": [
+    "GRPC",
+    "H2C",
+    "HTTP",
+    "HTTP2",
+    "HTTPS",
+    "SSL",
+    "TCP",
+    "UDP",
+    "UNSPECIFIED"
+   ],
+   "proxy_mode": [
+    "CLOUD_RUN",
+    "DIRECT_FORWARDING"
+   ],
+   "session_affinity": [
+    "CLIENT_IP",
+    "CLIENT_IP_PORT_PROTO",
+    "CLIENT_IP_PROTO",
+    "GENERATED_COOKIE",
+    "HEADER_FIELD",
+    "HTTP_COOKIE",
+    "NONE",
+    "STRONG_COOKIE_AFFINITY"
+   ],
+   "spillover": [
+    "ZONAL_AFFINITY_DISABLED",
+    "ZONAL_AFFINITY_SPILL_CROSS_ZONE",
+    "ZONAL_AFFINITY_STAY_WITHIN_ZONE"
+   ],
+   "traffic_duration": [
+    "LONG",
+    "SHORT"
+   ]
+  },
+  "google_compute_external_vpn_gateway": {
+   "redundancy_type": [
+    "FOUR_IPS_REDUNDANCY",
+    "SINGLE_IP_INTERNALLY_REDUNDANT",
+    "TWO_IPS_REDUNDANCY"
+   ]
+  },
+  "google_compute_firewall": {
+   "metadata": [
+    "EXCLUDE_ALL_METADATA",
+    "INCLUDE_ALL_METADATA"
+   ]
+  },
+  "google_compute_firewall_policy_rule": {
+   "dest_network_context": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "UNSPECIFIED",
+    "VPC_NETWORKS"
+   ],
+   "dest_network_scope": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "UNSPECIFIED",
+    "VPC_NETWORKS"
+   ],
+   "direction": [
+    "EGRESS",
+    "INGRESS"
+   ],
+   "src_network_context": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "UNSPECIFIED",
+    "VPC_NETWORKS"
+   ],
+   "src_network_scope": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "UNSPECIFIED",
+    "VPC_NETWORKS"
+   ]
+  },
+  "google_compute_firewall_policy_with_rules": {
+   "action": [
+    "allow",
+    "apply_security_profile_group",
+    "deny",
+    "goto_next"
+   ],
+   "dest_network_scope": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "VPC_NETWORKS"
+   ],
+   "src_network_scope": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "VPC_NETWORKS"
+   ],
+   "state": [
+    "EFFECTIVE",
+    "INEFFECTIVE"
+   ]
+  },
+  "google_compute_forwarding_rule": {
+   "ip_protocol": [
+    "AH",
+    "ESP",
+    "ICMP",
+    "L3_DEFAULT",
+    "SCTP",
+    "TCP",
+    "UDP"
+   ],
+   "ip_version": [
+    "IPV4",
+    "IPV6"
+   ],
+   "load_balancing_scheme": [
+    "EXTERNAL",
+    "EXTERNAL_MANAGED",
+    "INTERNAL",
+    "INTERNAL_MANAGED"
+   ],
+   "network_tier": [
+    "PREMIUM",
+    "STANDARD"
+   ],
+   "psc_connection_status": [
+    "ACCEPTED",
+    "CLOSED",
+    "PENDING",
+    "REJECTED",
+    "STATUS_UNSPECIFIED"
+   ]
+  },
+  "google_compute_future_reservation": {
+   "commitment_plan": [
+    "INVALID",
+    "THIRTY_SIX_MONTH",
+    "TWELVE_MONTH"
+   ],
+   "deployment_type": [
+    "DENSE",
+    "FLEXIBLE"
+   ],
+   "interface": [
+    "NVME",
+    "SCSI"
+   ],
+   "planning_status": [
+    "DRAFT",
+    "SUBMITTED"
+   ],
+   "reservation_mode": [
+    "CALENDAR",
+    "DEFAULT"
+   ],
+   "scheduling_type": [
+    "GROUPED",
+    "INDEPENDENT"
+   ],
+   "share_type": [
+    "LOCAL",
+    "ORGANIZATION",
+    "SPECIFIC_PROJECTS"
+   ],
+   "vm_family": [
+    "VM_FAMILY_CLOUD_TPU_DEVICE_CT3",
+    "VM_FAMILY_CLOUD_TPU_LITE_DEVICE_CT5L",
+    "VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT5LP",
+    "VM_FAMILY_CLOUD_TPU_LITE_POD_SLICE_CT6E",
+    "VM_FAMILY_CLOUD_TPU_POD_SLICE_CT3P",
+    "VM_FAMILY_CLOUD_TPU_POD_SLICE_CT4P",
+    "VM_FAMILY_CLOUD_TPU_POD_SLICE_CT5P"
+   ],
+   "workload_type": [
+    "BATCH",
+    "SERVING",
+    "UNSPECIFIED"
+   ]
+  },
+  "google_compute_global_address": {
+   "address_type": [
+    "EXTERNAL",
+    "INTERNAL"
+   ],
+   "ip_version": [
+    "IPV4",
+    "IPV6"
+   ]
+  },
+  "google_compute_global_forwarding_rule": {
+   "external_managed_backend_bucket_migration_state": [
+    "PREPARE",
+    "TEST_ALL_TRAFFIC",
+    "TEST_BY_PERCENTAGE"
+   ],
+   "filter_match_criteria": [
+    "MATCH_ALL",
+    "MATCH_ANY"
+   ],
+   "ip_protocol": [
+    "AH",
+    "ESP",
+    "ICMP",
+    "L3_DEFAULT",
+    "SCTP",
+    "TCP",
+    "UDP"
+   ],
+   "ip_version": [
+    "IPV4",
+    "IPV6"
+   ],
+   "load_balancing_scheme": [
+    "EXTERNAL",
+    "EXTERNAL_MANAGED",
+    "EXTERNAL_PASSTHROUGH",
+    "INTERNAL_MANAGED",
+    "INTERNAL_SELF_MANAGED"
+   ],
+   "network_tier": [
+    "PREMIUM",
+    "STANDARD"
+   ],
+   "psc_connection_status": [
+    "ACCEPTED",
+    "CLOSED",
+    "PENDING",
+    "REJECTED",
+    "STATUS_UNSPECIFIED"
+   ]
+  },
+  "google_compute_global_network_endpoint_group": {
+   "network_endpoint_type": [
+    "INTERNET_FQDN_PORT",
+    "INTERNET_IP_PORT"
+   ]
+  },
+  "google_compute_ha_vpn_gateway": {
+   "gateway_ip_version": [
+    "IPV4",
+    "IPV6"
+   ],
+   "stack_type": [
+    "IPV4_IPV6",
+    "IPV4_ONLY",
+    "IPV6_ONLY"
+   ]
+  },
+  "google_compute_health_check": {
+   "proxy_header": [
+    "NONE",
+    "PROXY_V1"
+   ]
+  },
+  "google_compute_image": {
+   "type": [
+    "GVNIC",
+    "IDPF",
+    "MULTI_IP_SUBNET",
+    "SECURE_BOOT",
+    "SEV_CAPABLE",
+    "SEV_LIVE_MIGRATABLE",
+    "SEV_LIVE_MIGRATABLE_V2",
+    "SEV_SNP_CAPABLE",
+    "SNP_SVSM_CAPABLE",
+    "SUSPEND_RESUME_COMPATIBLE",
+    "SUSPEND_SAFE_FPR",
+    "TDX_CAPABLE",
+    "UEFI_COMPATIBLE",
+    "VIRTIO_SCSI_MULTIQUEUE",
+    "WINDOWS"
+   ]
+  },
+  "google_compute_instance": {
+   "architecture": [
+    "ARM64",
+    "x86_64"
+   ],
+   "desired_status": [
+    "RUNNING",
+    "SUSPENDED",
+    "TERMINATED"
+   ],
+   "mode": [
+    "READ_ONLY",
+    "READ_WRITE"
+   ]
+  },
+  "google_compute_instance_group_manager": {
+   "allowed_actions": [
+    "NONE",
+    "REFRESH",
+    "REPLACE",
+    "RESTART",
+    "RESTART_IN_PLACE"
+   ],
+   "list_managed_instances_results": [
+    "PAGELESS",
+    "PAGINATED"
+   ],
+   "minimal_action": [
+    "NONE",
+    "REFRESH",
+    "REPLACE",
+    "RESTART"
+   ],
+   "replacement_method": [
+    "RECREATE",
+    "SUBSTITUTE"
+   ],
+   "wait_for_instances_status": [
+    "STABLE",
+    "UPDATED"
+   ]
+  },
+  "google_compute_instance_template": {
+   "architecture": [
+    "ARM64",
+    "x86_64"
+   ]
+  },
+  "google_compute_interconnect": {
+   "interconnect_type": [
+    "DEDICATED",
+    "IT_PRIVATE",
+    "PARTNER"
+   ],
+   "link_type": [
+    "LINK_TYPE_ETHERNET_100G_LR",
+    "LINK_TYPE_ETHERNET_10G_LR",
+    "LINK_TYPE_ETHERNET_400G_LR4"
+   ],
+   "requested_features": [
+    "CROSS_SITE_NETWORK",
+    "IF_CROSS_SITE_NETWORK",
+    "IF_L2_FORWARDING",
+    "IF_MACSEC",
+    "MACSEC"
+   ],
+   "traffic_class": [
+    "TC1",
+    "TC2",
+    "TC3",
+    "TC4",
+    "TC5",
+    "TC6",
+    "TC_UNSPECIFIED"
+   ]
+  },
+  "google_compute_interconnect_attachment": {
+   "bandwidth": [
+    "BPS_100G",
+    "BPS_100M",
+    "BPS_10G",
+    "BPS_1G",
+    "BPS_200M",
+    "BPS_20G",
+    "BPS_2G",
+    "BPS_300M",
+    "BPS_400G",
+    "BPS_400M",
+    "BPS_500M",
+    "BPS_50G",
+    "BPS_50M",
+    "BPS_5G"
+   ],
+   "encryption": [
+    "IPSEC",
+    "NONE"
+   ],
+   "stack_type": [
+    "IPV4_IPV6",
+    "IPV4_ONLY"
+   ],
+   "type": [
+    "DEDICATED",
+    "L2_DEDICATED",
+    "PARTNER",
+    "PARTNER_PROVIDER"
+   ]
+  },
+  "google_compute_interconnect_group": {
+   "zone": [
+    "zone1",
+    "zone2"
+   ]
+  },
+  "google_compute_network": {
+   "bgp_best_path_selection_mode": [
+    "LEGACY",
+    "STANDARD"
+   ],
+   "bgp_inter_region_cost": [
+    "ADD_COST_TO_MED",
+    "DEFAULT"
+   ],
+   "network_firewall_policy_enforcement_order": [
+    "AFTER_CLASSIC_FIREWALL",
+    "BEFORE_CLASSIC_FIREWALL"
+   ],
+   "routing_mode": [
+    "GLOBAL",
+    "REGIONAL"
+   ]
+  },
+  "google_compute_network_attachment": {
+   "connection_preference": [
+    "ACCEPT_AUTOMATIC",
+    "ACCEPT_MANUAL",
+    "INVALID"
+   ]
+  },
+  "google_compute_network_endpoint_group": {
+   "network_endpoint_type": [
+    "GCE_VM_IP",
+    "GCE_VM_IP_DEDICATED_BACKEND",
+    "GCE_VM_IP_PORT",
+    "INTERNET_FQDN_PORT",
+    "INTERNET_IP_PORT",
+    "NON_GCP_PRIVATE_IP_PORT",
+    "PRIVATE_SERVICE_CONNECT",
+    "SERVERLESS"
+   ]
+  },
+  "google_compute_network_firewall_policy": {
+   "policy_source": [
+    "SYSTEM",
+    "USER_DEFINED"
+   ]
+  },
+  "google_compute_network_firewall_policy_packet_mirroring_rule": {
+   "direction": [
+    "EGRESS",
+    "INGRESS"
+   ]
+  },
+  "google_compute_network_firewall_policy_rule": {
+   "dest_network_context": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "UNSPECIFIED",
+    "VPC_NETWORKS"
+   ],
+   "dest_network_scope": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "UNSPECIFIED",
+    "VPC_NETWORKS"
+   ],
+   "direction": [
+    "EGRESS",
+    "INGRESS"
+   ],
+   "src_network_context": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "UNSPECIFIED",
+    "VPC_NETWORKS"
+   ],
+   "src_network_scope": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "UNSPECIFIED",
+    "VPC_NETWORKS"
+   ],
+   "target_type": [
+    "INSTANCES",
+    "INTERNAL_MANAGED_LB"
+   ]
+  },
+  "google_compute_network_firewall_policy_with_rules": {
+   "action": [
+    "allow",
+    "apply_security_profile_group",
+    "deny",
+    "goto_next"
+   ],
+   "dest_network_scope": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "VPC_NETWORKS"
+   ],
+   "src_network_scope": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "VPC_NETWORKS"
+   ],
+   "state": [
+    "EFFECTIVE",
+    "INEFFECTIVE"
+   ]
+  },
+  "google_compute_network_peering": {
+   "stack_type": [
+    "IPV4_IPV6",
+    "IPV4_ONLY"
+   ],
+   "state": [
+    "ACTIVE",
+    "INACTIVE"
+   ],
+   "update_strategy": [
+    "CONSENSUS",
+    "INDEPENDENT"
+   ]
+  },
+  "google_compute_node_group": {
+   "maintenance_interval": [
+    "AS_NEEDED",
+    "RECURRENT"
+   ],
+   "mode": [
+    "OFF",
+    "ON",
+    "ONLY_SCALE_OUT"
+   ],
+   "share_type": [
+    "LOCAL",
+    "ORGANIZATION",
+    "SPECIFIC_PROJECTS"
+   ]
+  },
+  "google_compute_node_template": {
+   "cpu_overcommit_type": [
+    "ENABLED",
+    "NONE"
+   ],
+   "type": [
+    "RESTART_NODE_ON_ANY_SERVER",
+    "RESTART_NODE_ON_MINIMAL_SERVERS"
+   ]
+  },
+  "google_compute_organization_security_policy": {
+   "json_parsing": [
+    "DISABLED",
+    "STANDARD",
+    "STANDARD_WITH_GRAPHQL"
+   ],
+   "log_level": [
+    "NORMAL",
+    "VERBOSE"
+   ],
+   "type": [
+    "CLOUD_ARMOR",
+    "CLOUD_ARMOR_EDGE",
+    "CLOUD_ARMOR_INTERNAL_SERVICE",
+    "CLOUD_ARMOR_NETWORK",
+    "FIREWALL"
+   ]
+  },
+  "google_compute_organization_security_policy_rule": {
+   "direction": [
+    "EGRESS",
+    "INGRESS"
+   ]
+  },
+  "google_compute_packet_mirroring": {
+   "direction": [
+    "BOTH",
+    "EGRESS",
+    "INGRESS"
+   ],
+   "enable": [
+    "FALSE",
+    "TRUE"
+   ]
+  },
+  "google_compute_per_instance_config": {
+   "auto_delete": [
+    "NEVER",
+    "ON_PERMANENT_INSTANCE_DELETION"
+   ],
+   "delete_rule": [
+    "NEVER",
+    "ON_PERMANENT_INSTANCE_DELETION"
+   ],
+   "mode": [
+    "READ_ONLY",
+    "READ_WRITE"
+   ]
+  },
+  "google_compute_preview_feature": {
+   "activation_status": [
+    "ACTIVATION_STATE_UNSPECIFIED",
+    "ENABLED"
+   ]
+  },
+  "google_compute_project_cloud_armor_tier": {
+   "cloud_armor_tier": [
+    "CA_ENTERPRISE_ANNUAL",
+    "CA_ENTERPRISE_PAYGO",
+    "CA_STANDARD"
+   ]
+  },
+  "google_compute_public_advertised_prefix": {
+   "ipv6_access_type": [
+    "EXTERNAL",
+    "INTERNAL"
+   ],
+   "pdp_scope": [
+    "GLOBAL",
+    "REGIONAL"
+   ]
+  },
+  "google_compute_public_delegated_prefix": {
+   "mode": [
+    "DELEGATION",
+    "EXTERNAL_IPV6_FORWARDING_RULE_CREATION",
+    "EXTERNAL_IPV6_SUBNETWORK_CREATION",
+    "INTERNAL_IPV6_SUBNETWORK_CREATION"
+   ],
+   "status": [
+    "ANNOUNCED",
+    "DELETING",
+    "INITIALIZING",
+    "READY_TO_ANNOUNCE"
+   ]
+  },
+  "google_compute_region_autoscaler": {
+   "type": [
+    "DELTA_PER_MINUTE",
+    "DELTA_PER_SECOND",
+    "GAUGE"
+   ]
+  },
+  "google_compute_region_backend_bucket": {
+   "load_balancing_scheme": [
+    "EXTERNAL_MANAGED",
+    "INTERNAL_MANAGED"
+   ]
+  },
+  "google_compute_region_backend_service": {
+   "balancing_mode": [
+    "CONNECTION",
+    "CUSTOM_METRICS",
+    "IN_FLIGHT",
+    "RATE",
+    "UTILIZATION"
+   ],
+   "cache_mode": [
+    "CACHE_ALL_STATIC",
+    "FORCE_CACHE_ALL",
+    "USE_ORIGIN_HEADERS"
+   ],
+   "connection_persistence_on_unhealthy_backends": [
+    "ALWAYS_PERSIST",
+    "DEFAULT_FOR_PROTOCOL",
+    "NEVER_PERSIST"
+   ],
+   "ip_address_selection_policy": [
+    "IPV4_ONLY",
+    "IPV6_ONLY",
+    "PREFER_IPV6"
+   ],
+   "optional_mode": [
+    "CUSTOM",
+    "EXCLUDE_ALL_OPTIONAL",
+    "INCLUDE_ALL_OPTIONAL"
+   ],
+   "proxy_mode": [
+    "CLOUD_RUN",
+    "DIRECT_FORWARDING"
+   ],
+   "session_affinity": [
+    "CLIENT_IP",
+    "CLIENT_IP_NO_DESTINATION",
+    "CLIENT_IP_PORT_PROTO",
+    "CLIENT_IP_PROTO",
+    "GENERATED_COOKIE",
+    "HEADER_FIELD",
+    "HTTP_COOKIE",
+    "NONE",
+    "STRONG_COOKIE_AFFINITY"
+   ],
+   "spillover": [
+    "ZONAL_AFFINITY_DISABLED",
+    "ZONAL_AFFINITY_SPILL_CROSS_ZONE",
+    "ZONAL_AFFINITY_STAY_WITHIN_ZONE"
+   ],
+   "tracking_mode": [
+    "PER_CONNECTION",
+    "PER_SESSION"
+   ],
+   "traffic_duration": [
+    "LONG",
+    "SHORT"
+   ]
+  },
+  "google_compute_region_commitment": {
+   "category": [
+    "LICENSE",
+    "MACHINE"
+   ],
+   "plan": [
+    "THIRTY_SIX_MONTH",
+    "TWELVE_MONTH"
+   ]
+  },
+  "google_compute_region_health_aggregation_policy": {
+   "policy_type": [
+    "BACKEND_SERVICE_POLICY",
+    "DNS_PUBLIC_IP_POLICY"
+   ]
+  },
+  "google_compute_region_health_check": {
+   "proxy_header": [
+    "NONE",
+    "PROXY_V1"
+   ]
+  },
+  "google_compute_region_instance_group_manager": {
+   "allowed_actions": [
+    "NONE",
+    "REFRESH",
+    "REPLACE",
+    "RESTART",
+    "RESTART_IN_PLACE"
+   ],
+   "force_update_on_repair": [
+    "NO",
+    "YES"
+   ],
+   "instance_redistribution_type": [
+    "NONE",
+    "PROACTIVE"
+   ],
+   "list_managed_instances_results": [
+    "PAGELESS",
+    "PAGINATED"
+   ],
+   "minimal_action": [
+    "NONE",
+    "REFRESH",
+    "REPLACE",
+    "RESTART"
+   ],
+   "replacement_method": [
+    "RECREATE",
+    "SUBSTITUTE"
+   ],
+   "wait_for_instances_status": [
+    "STABLE",
+    "UPDATED"
+   ]
+  },
+  "google_compute_region_instance_template": {
+   "architecture": [
+    "ARM64",
+    "x86_64"
+   ]
+  },
+  "google_compute_region_network_endpoint_group": {
+   "network_endpoint_type": [
+    "GCE_VM_IP_PORTMAP",
+    "INTERNET_FQDN_PORT",
+    "INTERNET_IP_PORT",
+    "PRIVATE_SERVICE_CONNECT",
+    "SERVERLESS"
+   ],
+   "psc_connection_status": [
+    "ACCEPTED",
+    "CLOSED",
+    "NEEDS_ATTENTION",
+    "PENDING",
+    "REJECTED",
+    "STATUS_UNSPECIFIED"
+   ]
+  },
+  "google_compute_region_network_firewall_policy": {
+   "policy_source": [
+    "SYSTEM",
+    "USER_DEFINED"
+   ],
+   "policy_type": [
+    "RDMA_FALCON_POLICY",
+    "RDMA_ROCE_POLICY",
+    "ULL_POLICY",
+    "VPC_POLICY"
+   ]
+  },
+  "google_compute_region_network_firewall_policy_rule": {
+   "dest_network_context": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "UNSPECIFIED",
+    "VPC_NETWORKS"
+   ],
+   "dest_network_scope": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "UNSPECIFIED",
+    "VPC_NETWORKS"
+   ],
+   "direction": [
+    "EGRESS",
+    "INGRESS"
+   ],
+   "src_network_context": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "UNSPECIFIED",
+    "VPC_NETWORKS"
+   ],
+   "src_network_scope": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "UNSPECIFIED",
+    "VPC_NETWORKS"
+   ],
+   "target_type": [
+    "INSTANCES",
+    "INTERNAL_MANAGED_LB"
+   ]
+  },
+  "google_compute_region_network_firewall_policy_with_rules": {
+   "action": [
+    "allow",
+    "apply_security_profile_group",
+    "deny",
+    "goto_next"
+   ],
+   "dest_network_scope": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "VPC_NETWORKS"
+   ],
+   "policy_type": [
+    "RDMA_FALCON_POLICY",
+    "RDMA_ROCE_POLICY",
+    "ULL_POLICY",
+    "VPC_POLICY"
+   ],
+   "src_network_scope": [
+    "INTERNET",
+    "INTRA_VPC",
+    "NON_INTERNET",
+    "VPC_NETWORKS"
+   ],
+   "state": [
+    "EFFECTIVE",
+    "INEFFECTIVE"
+   ],
+   "target_type": [
+    "INSTANCES",
+    "INTERNAL_MANAGED_LB"
+   ]
+  },
+  "google_compute_region_network_policy_traffic_classification_rule": {
+   "dscp_mode": [
+    "AUTO",
+    "CUSTOM"
+   ],
+   "traffic_class": [
+    "TC1",
+    "TC2",
+    "TC3",
+    "TC4",
+    "TC5",
+    "TC6"
+   ]
+  },
+  "google_compute_region_per_instance_config": {
+   "auto_delete": [
+    "NEVER",
+    "ON_PERMANENT_INSTANCE_DELETION"
+   ],
+   "delete_rule": [
+    "NEVER",
+    "ON_PERMANENT_INSTANCE_DELETION"
+   ],
+   "mode": [
+    "READ_ONLY",
+    "READ_WRITE"
+   ]
+  },
+  "google_compute_region_security_policy": {
+   "base": [
+    "IPV4",
+    "IPV6",
+    "TCP",
+    "UDP"
+   ],
+   "ddos_protection": [
+    "ADVANCED",
+    "ADVANCED_PREVIEW",
+    "STANDARD"
+   ],
+   "enforce_on_key": [
+    "ALL",
+    "ASN",
+    "HTTP_COOKIE",
+    "HTTP_HEADER",
+    "HTTP_PATH",
+    "IP",
+    "REGION_CODE",
+    "SNI",
+    "TLS_JA3_FINGERPRINT",
+    "TLS_JA4_FINGERPRINT",
+    "USER_IP",
+    "XFF_IP"
+   ],
+   "enforce_on_key_type": [
+    "ALL",
+    "ASN",
+    "HTTP_COOKIE",
+    "HTTP_HEADER",
+    "HTTP_PATH",
+    "IP",
+    "REGION_CODE",
+    "SNI",
+    "TLS_JA3_FINGERPRINT",
+    "TLS_JA4_FINGERPRINT",
+    "USER_IP",
+    "XFF_IP"
+   ],
+   "json_parsing": [
+    "DISABLED",
+    "STANDARD",
+    "STANDARD_WITH_GRAPHQL"
+   ],
+   "log_level": [
+    "NORMAL",
+    "VERBOSE"
+   ],
+   "type": [
+    "CLOUD_ARMOR",
+    "CLOUD_ARMOR_EDGE",
+    "CLOUD_ARMOR_NETWORK"
+   ]
+  },
+  "google_compute_region_security_policy_rule": {
+   "enforce_on_key": [
+    "ALL",
+    "ASN",
+    "HTTP_COOKIE",
+    "HTTP_HEADER",
+    "HTTP_PATH",
+    "IP",
+    "REGION_CODE",
+    "SNI",
+    "TLS_JA3_FINGERPRINT",
+    "TLS_JA4_FINGERPRINT",
+    "USER_IP",
+    "XFF_IP"
+   ],
+   "enforce_on_key_type": [
+    "ALL",
+    "ASN",
+    "HTTP_COOKIE",
+    "HTTP_HEADER",
+    "HTTP_PATH",
+    "IP",
+    "REGION_CODE",
+    "SNI",
+    "TLS_JA3_FINGERPRINT",
+    "TLS_JA4_FINGERPRINT",
+    "USER_IP",
+    "XFF_IP"
+   ]
+  },
+  "google_compute_region_ssl_policy": {
+   "min_tls_version": [
+    "TLS_1_0",
+    "TLS_1_1",
+    "TLS_1_2",
+    "TLS_1_3"
+   ],
+   "post_quantum_key_exchange": [
+    "DEFAULT",
+    "DEFERRED",
+    "ENABLED"
+   ],
+   "profile": [
+    "COMPATIBLE",
+    "CUSTOM",
+    "FIPS_202205",
+    "MODERN",
+    "RESTRICTED"
+   ]
+  },
+  "google_compute_region_target_tcp_proxy": {
+   "load_balancing_scheme": [
+    "EXTERNAL_MANAGED",
+    "INTERNAL_MANAGED"
+   ],
+   "proxy_header": [
+    "NONE",
+    "PROXY_V1"
+   ]
+  },
+  "google_compute_region_url_map": {
+   "filter_match_criteria": [
+    "MATCH_ALL",
+    "MATCH_ANY"
+   ]
+  },
+  "google_compute_reservation": {
+   "deployment_type": [
+    "DENSE",
+    "FLEXIBLE"
+   ],
+   "early_access_maintenance": [
+    "NO_EARLY_ACCESS",
+    "WAVE1",
+    "WAVE2"
+   ],
+   "interface": [
+    "NVME",
+    "SCSI"
+   ],
+   "maintenance_interval": [
+    "AS_NEEDED",
+    "PERIODIC",
+    "RECURRENT"
+   ],
+   "service_share_type": [
+    "ALLOW_ALL",
+    "DISALLOW_ALL"
+   ],
+   "share_type": [
+    "LOCAL",
+    "SPECIFIC_PROJECTS"
+   ]
+  },
+  "google_compute_resource_policy": {
+   "day": [
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ],
+   "max_topology_distance": [
+    "BLOCK",
+    "CLUSTER",
+    "SUBBLOCK"
+   ],
+   "on_source_disk_delete": [
+    "APPLY_RETENTION_POLICY",
+    "KEEP_AUTO_SNAPSHOTS"
+   ],
+   "type": [
+    "HIGH_AVAILABILITY",
+    "HIGH_THROUGHPUT"
+   ]
+  },
+  "google_compute_rollout_plan": {
+   "delimiter": [
+    "DELIMITER_BATCH",
+    "DELIMITER_LOCATION",
+    "DELIMITER_UNSPECIFIED"
+   ],
+   "location_scope": [
+    "LOCATION_SCOPE_UNSPECIFIED",
+    "REGIONAL",
+    "ZONAL"
+   ],
+   "type": [
+    "TYPE_MINIMUM",
+    "TYPE_OFFSET",
+    "TYPE_UNSPECIFIED",
+    "manual",
+    "time"
+   ]
+  },
+  "google_compute_router": {
+   "advertise_mode": [
+    "CUSTOM",
+    "DEFAULT"
+   ]
+  },
+  "google_compute_router_named_set": {
+   "type": [
+    "NAMED_SET_TYPE_COMMUNITY",
+    "NAMED_SET_TYPE_PREFIX"
+   ]
+  },
+  "google_compute_router_nat": {
+   "auto_network_tier": [
+    "PREMIUM",
+    "STANDARD"
+   ],
+   "endpoint_types": [
+    "ENDPOINT_TYPE_MANAGED_PROXY_LB",
+    "ENDPOINT_TYPE_SWG",
+    "ENDPOINT_TYPE_VM"
+   ],
+   "filter": [
+    "ALL",
+    "ERRORS_ONLY",
+    "TRANSLATIONS_ONLY"
+   ],
+   "nat_ip_allocate_option": [
+    "AUTO_ONLY",
+    "MANUAL_ONLY"
+   ],
+   "source_ip_ranges_to_nat": [
+    "ALL_IP_RANGES",
+    "LIST_OF_SECONDARY_IP_RANGES",
+    "PRIMARY_IP_RANGE"
+   ],
+   "source_subnetwork_ip_ranges_to_nat": [
+    "ALL_SUBNETWORKS_ALL_IP_RANGES",
+    "ALL_SUBNETWORKS_ALL_PRIMARY_IP_RANGES",
+    "LIST_OF_SUBNETWORKS"
+   ],
+   "source_subnetwork_ip_ranges_to_nat64": [
+    "ALL_IPV6_SUBNETWORKS",
+    "LIST_OF_IPV6_SUBNETWORKS"
+   ],
+   "type": [
+    "PRIVATE",
+    "PUBLIC"
+   ]
+  },
+  "google_compute_router_peer": {
+   "advertise_mode": [
+    "CUSTOM",
+    "DEFAULT"
+   ],
+   "session_initialization_mode": [
+    "ACTIVE",
+    "DISABLED",
+    "PASSIVE"
+   ]
+  },
+  "google_compute_router_route_policy": {
+   "type": [
+    "ROUTE_POLICY_TYPE_EXPORT",
+    "ROUTE_POLICY_TYPE_IMPORT"
+   ]
+  },
+  "google_compute_security_policy_rule": {
+   "enforce_on_key": [
+    "ALL",
+    "ASN",
+    "HTTP_COOKIE",
+    "HTTP_HEADER",
+    "HTTP_PATH",
+    "IP",
+    "REGION_CODE",
+    "SNI",
+    "TLS_JA3_FINGERPRINT",
+    "TLS_JA4_FINGERPRINT",
+    "USER_IP",
+    "XFF_IP"
+   ],
+   "enforce_on_key_type": [
+    "ALL",
+    "ASN",
+    "HTTP_COOKIE",
+    "HTTP_HEADER",
+    "HTTP_PATH",
+    "IP",
+    "REGION_CODE",
+    "SNI",
+    "TLS_JA3_FINGERPRINT",
+    "TLS_JA4_FINGERPRINT",
+    "USER_IP",
+    "XFF_IP"
+   ]
+  },
+  "google_compute_service_attachment": {
+   "connection_preference": [
+    "ACCEPT_AUTOMATIC",
+    "ACCEPT_MANUAL"
+   ]
+  },
+  "google_compute_snapshot": {
+   "snapshot_type": [
+    "ARCHIVE",
+    "STANDARD"
+   ]
+  },
+  "google_compute_snapshot_settings": {
+   "policy": [
+    "LOCAL_REGION",
+    "NEAREST_MULTI_REGION",
+    "SPECIFIC_LOCATIONS"
+   ]
+  },
+  "google_compute_ssl_policy": {
+   "custom_features": [
+    "COMPATIBLE",
+    "CUSTOM",
+    "MODERN",
+    "RESTRICTED"
+   ],
+   "min_tls_version": [
+    "TLS_1_0",
+    "TLS_1_1",
+    "TLS_1_2",
+    "TLS_1_3"
+   ],
+   "post_quantum_key_exchange": [
+    "DEFAULT",
+    "DEFERRED",
+    "ENABLED"
+   ],
+   "profile": [
+    "COMPATIBLE",
+    "CUSTOM",
+    "FIPS_202205",
+    "MODERN",
+    "RESTRICTED"
+   ]
+  },
+  "google_compute_storage_pool": {
+   "capacity_provisioning_type": [
+    "ADVANCED",
+    "STANDARD"
+   ],
+   "performance_provisioning_type": [
+    "ADVANCED",
+    "STANDARD"
+   ]
+  },
+  "google_compute_subnetwork": {
+   "aggregation_interval": [
+    "INTERVAL_10_MIN",
+    "INTERVAL_15_MIN",
+    "INTERVAL_1_MIN",
+    "INTERVAL_30_SEC",
+    "INTERVAL_5_MIN",
+    "INTERVAL_5_SEC"
+   ],
+   "ip_version": [
+    "IPV4",
+    "IPV6"
+   ],
+   "ipv6_access_type": [
+    "EXTERNAL",
+    "INTERNAL"
+   ],
+   "metadata": [
+    "CUSTOM_METADATA",
+    "EXCLUDE_ALL_METADATA",
+    "INCLUDE_ALL_METADATA"
+   ],
+   "purpose": [
+    "CUSTOM_HARDWARE_LINK",
+    "GLOBAL_MANAGED_PROXY",
+    "PEER_MIGRATION",
+    "PRIVATE",
+    "PRIVATE_NAT",
+    "PRIVATE_SERVICE_CONNECT",
+    "REGIONAL_MANAGED_PROXY"
+   ],
+   "resolve_subnet_mask": [
+    "ARP_ALL_RANGES",
+    "ARP_BROADCAST_PRIMARY_RANGE",
+    "ARP_BROADCAST_PRIMARY_RANGE_WITH_LEARNING",
+    "ARP_PRIMARY_RANGE"
+   ],
+   "role": [
+    "ACTIVE",
+    "BACKUP"
+   ],
+   "stack_type": [
+    "IPV4_IPV6",
+    "IPV4_ONLY",
+    "IPV6_ONLY"
+   ]
+  },
+  "google_compute_target_https_proxy": {
+   "quic_override": [
+    "DISABLE",
+    "ENABLE",
+    "NONE"
+   ],
+   "tls_early_data": [
+    "DISABLED",
+    "PERMISSIVE",
+    "STRICT",
+    "UNRESTRICTED"
+   ]
+  },
+  "google_compute_target_ssl_proxy": {
+   "proxy_header": [
+    "NONE",
+    "PROXY_V1"
+   ]
+  },
+  "google_compute_target_tcp_proxy": {
+   "load_balancing_scheme": [
+    "EXTERNAL",
+    "EXTERNAL_MANAGED",
+    "INTERNAL_MANAGED"
+   ],
+   "proxy_header": [
+    "NONE",
+    "PROXY_V1"
+   ]
+  },
+  "google_compute_url_map": {
+   "cache_mode": [
+    "CACHE_ALL_STATIC",
+    "FORCE_CACHE_ALL",
+    "USE_ORIGIN_HEADERS"
+   ],
+   "compression_mode": [
+    "AUTOMATIC",
+    "DISABLED"
+   ],
+   "filter_match_criteria": [
+    "MATCH_ALL",
+    "MATCH_ANY"
+   ],
+   "query_parameter_interpretation": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "google_config_deployment": {
+   "quota_validation": [
+    "ENABLED",
+    "ENFORCED"
+   ]
+  },
+  "google_contact_center_insights_analysis_rule": {
+   "summarization_model": [
+    "BASELINE_MODEL",
+    "BASELINE_MODEL_V2_0"
+   ]
+  },
+  "google_contact_center_insights_auto_labeling_rule": {
+   "label_key_type": [
+    "LABEL_KEY_TYPE_CUSTOM",
+    "LABEL_KEY_TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_container_attached_cluster": {
+   "distribution": [
+    "aks",
+    "eks",
+    "generic"
+   ],
+   "enable_components": [
+    "SYSTEM_COMPONENTS",
+    "WORKLOADS"
+   ],
+   "evaluation_mode": [
+    "DISABLED",
+    "PROJECT_SINGLETON_POLICY_ENFORCE"
+   ],
+   "vulnerability_mode": [
+    "VULNERABILITY_DISABLED",
+    "VULNERABILITY_ENTERPRISE"
+   ]
+  },
+  "google_container_cluster": {
+   "capabilities": [
+    "HOST_CAPABILITY_PULL",
+    "HOST_CAPABILITY_PUSH",
+    "HOST_CAPABILITY_RESOLVE"
+   ],
+   "cpu_manager_policy": [
+    "none",
+    "static"
+   ],
+   "desired_tier": [
+    "ENTERPRISE",
+    "STANDARD"
+   ],
+   "effect": [
+    "NO_EXECUTE",
+    "NO_SCHEDULE",
+    "PREFER_NO_SCHEDULE"
+   ],
+   "evaluation_mode": [
+    "DISABLED",
+    "PROJECT_SINGLETON_POLICY_ENFORCE"
+   ],
+   "event_type": [
+    "SECURITY_BULLETIN_EVENT",
+    "UPGRADE_AVAILABLE_EVENT",
+    "UPGRADE_EVENT",
+    "UPGRADE_INFO_EVENT"
+   ],
+   "in_transit_encryption_config": [
+    "IN_TRANSIT_ENCRYPTION_DISABLED",
+    "IN_TRANSIT_ENCRYPTION_INTER_NODE_TRANSPARENT"
+   ],
+   "insecure_kubelet_readonly_port_enabled": [
+    "FALSE",
+    "TRUE"
+   ],
+   "logging_service": [
+    "logging.googleapis.com",
+    "logging.googleapis.com/kubernetes",
+    "none"
+   ],
+   "maintenance_interval": [
+    "AS_NEEDED",
+    "MAINTENANCE_INTERVAL_UNSPECIFIED",
+    "PERIODIC"
+   ],
+   "monitoring_service": [
+    "monitoring.googleapis.com",
+    "monitoring.googleapis.com/kubernetes",
+    "none"
+   ],
+   "node_creation_mode": [
+    "VIA_CONTROL_PLANE",
+    "VIA_KUBELET"
+   ],
+   "operator": [
+    "IN",
+    "NOT_IN"
+   ],
+   "osversion": [
+    "OS_VERSION_LTSC2019",
+    "OS_VERSION_LTSC2022",
+    "OS_VERSION_UNSPECIFIED"
+   ],
+   "performance_monitoring_unit": [
+    "ARCHITECTURAL",
+    "ENHANCED",
+    "STANDARD"
+   ],
+   "stack_type": [
+    "IPV4",
+    "IPV4_IPV6"
+   ],
+   "vulnerability_mode": [
+    "VULNERABILITY_BASIC",
+    "VULNERABILITY_DISABLED",
+    "VULNERABILITY_ENTERPRISE"
+   ]
+  },
+  "google_container_node_pool": {
+   "maintenance_interval": [
+    "AS_NEEDED",
+    "MAINTENANCE_INTERVAL_UNSPECIFIED",
+    "PERIODIC"
+   ],
+   "stack_type": [
+    "IPV4",
+    "IPV4_IPV6",
+    "IPV6"
+   ]
+  },
+  "google_container_registry": {
+   "location": [
+    "ASIA",
+    "EU",
+    "US"
+   ]
+  },
+  "google_data_catalog_taxonomy": {
+   "activated_policy_types": [
+    "FINE_GRAINED_ACCESS_CONTROL",
+    "POLICY_TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_data_fusion_instance": {
+   "accelerator_type": [
+    "CCAI_INSIGHTS",
+    "CDC",
+    "HEALTHCARE"
+   ],
+   "connection_type": [
+    "PRIVATE_SERVICE_CONNECT_INTERFACES",
+    "VPC_PEERING"
+   ],
+   "type": [
+    "BASIC",
+    "DEVELOPER",
+    "ENTERPRISE"
+   ]
+  },
+  "google_data_lineage_config": {
+   "integration": [
+    "DATAPROC",
+    "LOOKER_CORE"
+   ]
+  },
+  "google_data_loss_prevention_content_policy": {
+   "content_options": [
+    "CONTENT_IMAGE",
+    "CONTENT_TEXT"
+   ],
+   "fixed_likelihood": [
+    "LIKELY",
+    "POSSIBLE",
+    "UNLIKELY",
+    "VERY_LIKELY",
+    "VERY_UNLIKELY"
+   ],
+   "likelihood": [
+    "LIKELY",
+    "POSSIBLE",
+    "UNLIKELY",
+    "VERY_LIKELY",
+    "VERY_UNLIKELY"
+   ],
+   "matching_type": [
+    "MATCHING_TYPE_FULL_MATCH",
+    "MATCHING_TYPE_INVERSE_MATCH",
+    "MATCHING_TYPE_PARTIAL_MATCH",
+    "MATCHING_TYPE_RULE_SPECIFIC"
+   ],
+   "min_likelihood": [
+    "LIKELY",
+    "POSSIBLE",
+    "UNLIKELY",
+    "VERY_LIKELY",
+    "VERY_UNLIKELY"
+   ],
+   "return_verdict": [
+    "ALLOW",
+    "BLOCK"
+   ],
+   "score": [
+    "SENSITIVITY_HIGH",
+    "SENSITIVITY_LOW",
+    "SENSITIVITY_MODERATE"
+   ]
+  },
+  "google_data_loss_prevention_deidentify_template": {
+   "common_alphabet": [
+    "ALPHA_NUMERIC",
+    "FFX_COMMON_NATIVE_ALPHABET_UNSPECIFIED",
+    "HEXADECIMAL",
+    "NUMERIC",
+    "UPPER_CASE_ALPHA_NUMERIC"
+   ],
+   "common_characters_to_ignore": [
+    "ALPHA_LOWER_CASE",
+    "ALPHA_UPPER_CASE",
+    "NUMERIC",
+    "PUNCTUATION",
+    "WHITESPACE"
+   ],
+   "day_of_week_value": [
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ],
+   "operator": [
+    "EQUAL_TO",
+    "EXISTS",
+    "GREATER_THAN",
+    "GREATER_THAN_OR_EQUALS",
+    "LESS_THAN",
+    "LESS_THAN_OR_EQUALS",
+    "NOT_EQUAL_TO"
+   ],
+   "part_to_extract": [
+    "DAY_OF_MONTH",
+    "DAY_OF_WEEK",
+    "HOUR_OF_DAY",
+    "MONTH",
+    "WEEK_OF_YEAR",
+    "YEAR"
+   ],
+   "score": [
+    "SENSITIVITY_HIGH",
+    "SENSITIVITY_LOW",
+    "SENSITIVITY_MODERATE"
+   ]
+  },
+  "google_data_loss_prevention_discovery_config": {
+   "bucket_types": [
+    "TYPE_ALL_SUPPORTED",
+    "TYPE_GENERAL_PURPOSE"
+   ],
+   "database_engines": [
+    "ALL_SUPPORTED_DATABASE_ENGINES",
+    "MYSQL",
+    "POSTGRES"
+   ],
+   "detail_of_message": [
+    "FILE_STORE_PROFILE",
+    "RESOURCE_NAME",
+    "TABLE_PROFILE"
+   ],
+   "event": [
+    "CHANGED_PROFILE",
+    "ERROR_CHANGED",
+    "NEW_PROFILE",
+    "SCORE_INCREASED"
+   ],
+   "frequency": [
+    "UPDATE_FREQUENCY_DAILY",
+    "UPDATE_FREQUENCY_MONTHLY",
+    "UPDATE_FREQUENCY_NEVER"
+   ],
+   "included_bucket_attributes": [
+    "ALL_SUPPORTED_BUCKETS",
+    "AUTOCLASS_DISABLED",
+    "AUTOCLASS_ENABLED"
+   ],
+   "included_object_attributes": [
+    "ALL_SUPPORTED_OBJECTS",
+    "ARCHIVE",
+    "COLDLINE",
+    "DURABLE_REDUCED_AVAILABILITY",
+    "MULTI_REGIONAL",
+    "NEARLINE",
+    "REGIONAL",
+    "STANDARD"
+   ],
+   "logical_operator": [
+    "AND",
+    "OR"
+   ],
+   "minimum_risk_score": [
+    "HIGH",
+    "MEDIUM_OR_HIGH"
+   ],
+   "minimum_sensitivity_score": [
+    "HIGH",
+    "MEDIUM_OR_HIGH"
+   ],
+   "object_storage_classes": [
+    "ALL_SUPPORTED_CLASSES",
+    "GLACIER_INSTANT_RETRIEVAL",
+    "INTELLIGENT_TIERING",
+    "STANDARD",
+    "STANDARD_INFREQUENT_ACCESS"
+   ],
+   "profile_generations_to_tag": [
+    "PROFILE_GENERATION_NEW",
+    "PROFILE_GENERATION_UPDATE"
+   ],
+   "refresh_frequency": [
+    "UPDATE_FREQUENCY_DAILY",
+    "UPDATE_FREQUENCY_MONTHLY",
+    "UPDATE_FREQUENCY_NEVER"
+   ],
+   "score": [
+    "SENSITIVITY_HIGH",
+    "SENSITIVITY_LOW",
+    "SENSITIVITY_MODERATE",
+    "SENSITIVITY_UNKNOWN"
+   ],
+   "status": [
+    "PAUSED",
+    "RUNNING"
+   ],
+   "type_collection": [
+    "BIG_QUERY_COLLECTION_ALL_TYPES",
+    "BIG_QUERY_COLLECTION_ONLY_SUPPORTED_TYPES"
+   ]
+  },
+  "google_data_loss_prevention_inspect_template": {
+   "content_options": [
+    "CONTENT_IMAGE",
+    "CONTENT_TEXT"
+   ],
+   "fixed_likelihood": [
+    "LIKELY",
+    "POSSIBLE",
+    "UNLIKELY",
+    "VERY_LIKELY",
+    "VERY_UNLIKELY"
+   ],
+   "likelihood": [
+    "LIKELY",
+    "POSSIBLE",
+    "UNLIKELY",
+    "VERY_LIKELY",
+    "VERY_UNLIKELY"
+   ],
+   "matching_type": [
+    "MATCHING_TYPE_FULL_MATCH",
+    "MATCHING_TYPE_INVERSE_MATCH",
+    "MATCHING_TYPE_PARTIAL_MATCH",
+    "MATCHING_TYPE_RULE_SPECIFIC"
+   ],
+   "min_likelihood": [
+    "LIKELY",
+    "POSSIBLE",
+    "UNLIKELY",
+    "VERY_LIKELY",
+    "VERY_UNLIKELY"
+   ],
+   "score": [
+    "SENSITIVITY_HIGH",
+    "SENSITIVITY_LOW",
+    "SENSITIVITY_MODERATE"
+   ]
+  },
+  "google_data_loss_prevention_job_trigger": {
+   "file_types": [
+    "AVRO",
+    "BINARY_FILE",
+    "CSV",
+    "EXCEL",
+    "IMAGE",
+    "PDF",
+    "POWERPOINT",
+    "TEXT_FILE",
+    "TSV",
+    "WORD"
+   ],
+   "file_types_to_transform": [
+    "CSV",
+    "IMAGE",
+    "TEXT_FILE",
+    "TSV"
+   ],
+   "fixed_likelihood": [
+    "LIKELY",
+    "POSSIBLE",
+    "UNLIKELY",
+    "VERY_LIKELY",
+    "VERY_UNLIKELY"
+   ],
+   "likelihood": [
+    "LIKELY",
+    "POSSIBLE",
+    "UNLIKELY",
+    "VERY_LIKELY",
+    "VERY_UNLIKELY"
+   ],
+   "matching_type": [
+    "MATCHING_TYPE_FULL_MATCH",
+    "MATCHING_TYPE_INVERSE_MATCH",
+    "MATCHING_TYPE_PARTIAL_MATCH"
+   ],
+   "min_likelihood": [
+    "LIKELY",
+    "POSSIBLE",
+    "UNLIKELY",
+    "VERY_LIKELY",
+    "VERY_UNLIKELY"
+   ],
+   "output_schema": [
+    "ALL_COLUMNS",
+    "BASIC_COLUMNS",
+    "BIG_QUERY_COLUMNS",
+    "DATASTORE_COLUMNS",
+    "GCS_COLUMNS"
+   ],
+   "sample_method": [
+    "RANDOM_START",
+    "TOP"
+   ],
+   "score": [
+    "SENSITIVITY_HIGH",
+    "SENSITIVITY_LOW",
+    "SENSITIVITY_MODERATE"
+   ],
+   "status": [
+    "CANCELLED",
+    "HEALTHY",
+    "PAUSED"
+   ]
+  },
+  "google_data_pipeline_pipeline": {
+   "flexrs_goal": [
+    "FLEXRS_COST_OPTIMIZED",
+    "FLEXRS_SPEED_OPTIMIZED",
+    "FLEXRS_UNSPECIFIED"
+   ],
+   "ip_configuration": [
+    "WORKER_IP_PRIVATE",
+    "WORKER_IP_PUBLIC",
+    "WORKER_IP_UNSPECIFIED"
+   ],
+   "state": [
+    "STATE_ACTIVE",
+    "STATE_ARCHIVED",
+    "STATE_PAUSED",
+    "STATE_RESUMING",
+    "STATE_STOPPING",
+    "STATE_UNSPECIFIED"
+   ],
+   "type": [
+    "PIPELINE_TYPE_BATCH",
+    "PIPELINE_TYPE_STREAMING",
+    "PIPELINE_TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_database_migration_service_connection_profile": {
+   "activation_policy": [
+    "ALWAYS",
+    "NEVER"
+   ],
+   "data_disk_type": [
+    "PD_HDD",
+    "PD_SSD"
+   ],
+   "edition": [
+    "ENTERPRISE",
+    "ENTERPRISE_PLUS"
+   ],
+   "role": [
+    "DESTINATION",
+    "SOURCE"
+   ]
+  },
+  "google_database_migration_service_migration_job": {
+   "desired_state": [
+    "NOT_STARTED",
+    "RUNNING"
+   ],
+   "dump_parallel_level": [
+    "MAX",
+    "MIN",
+    "OPTIMAL"
+   ],
+   "dump_type": [
+    "LOGICAL",
+    "PHYSICAL"
+   ],
+   "objects_selection_type": [
+    "ALL_OBJECTS",
+    "SPECIFIED_OBJECTS"
+   ],
+   "type": [
+    "CONTINUOUS",
+    "DATABASE",
+    "ONE_TIME",
+    "SCHEMA",
+    "TABLE"
+   ]
+  },
+  "google_dataflow_flex_template_job": {
+   "on_delete": [
+    "cancel",
+    "drain"
+   ]
+  },
+  "google_dataflow_job": {
+   "on_delete": [
+    "cancel",
+    "drain"
+   ]
+  },
+  "google_dataform_repository_release_config": {
+   "pipeline_type": [
+    "DATAFORM",
+    "NOTEBOOK",
+    "SQL"
+   ]
+  },
+  "google_dataplex_aspect_type": {
+   "data_classification": [
+    "DATA_CLASSIFICATION_UNSPECIFIED",
+    "METADATA_AND_DATA"
+   ]
+  },
+  "google_dataplex_datascan": {
+   "generation_scopes": [
+    "ALL",
+    "BUSINESS_GLOSSARY_TERM_ASSOCIATIONS",
+    "SQL_QUERIES",
+    "TABLE_AND_COLUMN_DESCRIPTIONS"
+   ],
+   "mode": [
+    "LIGHTWEIGHT",
+    "STANDARD"
+   ],
+   "sql_dialect": [
+    "GOOGLE_SQL",
+    "SPARK_SQL"
+   ],
+   "statistic": [
+    "MAX",
+    "MEAN",
+    "MIN",
+    "STATISTIC_UNDEFINED"
+   ],
+   "table_type": [
+    "BIGLAKE",
+    "EXTERNAL",
+    "TABLE_TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_dataplex_entry_link": {
+   "type": [
+    "SOURCE",
+    "TARGET"
+   ]
+  },
+  "google_dataplex_task": {
+   "type": [
+    "ON_DEMAND",
+    "RECURRING"
+   ]
+  },
+  "google_dataproc_batch": {
+   "scenarios": [
+    "AUTO",
+    "BROADCAST_HASH_JOIN",
+    "MEMORY",
+    "SCALING"
+   ],
+   "user_workload_authentication_type": [
+    "END_USER_CREDENTIALS",
+    "SERVICE_ACCOUNT"
+   ]
+  },
+  "google_dataproc_cluster": {
+   "confidential_instance_type": [
+    "CONFIDENTIAL_INSTANCE_TYPE_UNSPECIFIED",
+    "SEV",
+    "SEV_SNP",
+    "TDX"
+   ],
+   "hardware_class": [
+    "PERFORMANCE",
+    "STANDARD"
+   ]
+  },
+  "google_dataproc_metastore_federation": {
+   "metastore_type": [
+    "BIGQUERY",
+    "DATAPROC_METASTORE",
+    "METASTORE_TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_dataproc_metastore_service": {
+   "database_type": [
+    "MYSQL",
+    "SPANNER"
+   ],
+   "day_of_week": [
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ],
+   "endpoint_protocol": [
+    "GRPC",
+    "THRIFT"
+   ],
+   "instance_size": [
+    "EXTRA_LARGE",
+    "EXTRA_SMALL",
+    "LARGE",
+    "MEDIUM",
+    "SMALL"
+   ],
+   "log_format": [
+    "JSON",
+    "LEGACY"
+   ],
+   "release_channel": [
+    "CANARY",
+    "STABLE"
+   ],
+   "tier": [
+    "DEVELOPER",
+    "ENTERPRISE"
+   ]
+  },
+  "google_dataproc_session_template": {
+   "kernel": [
+    "PYTHON",
+    "SCALA"
+   ],
+   "user_workload_authentication_type": [
+    "END_USER_CREDENTIALS",
+    "SERVICE_ACCOUNT"
+   ]
+  },
+  "google_dataproc_workflow_template": {
+   "boot_disk_type": [
+    "hyperdisk-balanced",
+    "pd-ssd",
+    "pd-standard"
+   ],
+   "hardware_class": [
+    "HARDWARE_CLASS_UNSPECIFIED",
+    "PERFORMANCE",
+    "STANDARD"
+   ],
+   "local_ssd_interface": [
+    "nvme",
+    "scsi"
+   ],
+   "target_shape": [
+    "ANY",
+    "TARGET_SHAPE_UNSPECIFIED"
+   ]
+  },
+  "google_datastream_stream": {
+   "compression": [
+    "GZIP",
+    "NO_COMPRESSION"
+   ],
+   "partitioning_time_granularity": [
+    "PARTITIONING_TIME_GRANULARITY_DAY",
+    "PARTITIONING_TIME_GRANULARITY_HOUR",
+    "PARTITIONING_TIME_GRANULARITY_MONTH",
+    "PARTITIONING_TIME_GRANULARITY_UNSPECIFIED",
+    "PARTITIONING_TIME_GRANULARITY_YEAR"
+   ],
+   "schema_file_format": [
+    "AVRO_SCHEMA_FILE",
+    "NO_SCHEMA_FILE"
+   ],
+   "spanner_rpc_priority": [
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ]
+  },
+  "google_deployment_manager_deployment": {
+   "create_policy": [
+    "ACQUIRE",
+    "CREATE_OR_ACQUIRE"
+   ],
+   "delete_policy": [
+    "ABANDON",
+    "DELETE"
+   ]
+  },
+  "google_design_center_application": {
+   "engine": [
+    "OPENTOFU",
+    "TERRAFORM"
+   ]
+  },
+  "google_design_center_application_template": {
+   "composition_type": [
+    "COMPOSITE",
+    "STANDARD"
+   ]
+  },
+  "google_design_center_catalog_template": {
+   "template_category": [
+    "APPLICATION_TEMPLATE",
+    "COMPONENT_TEMPLATE",
+    "INSTANCE_TEMPLATE"
+   ]
+  },
+  "google_design_center_catalog_template_revision": {
+   "type": [
+    "ASSET",
+    "COMPOSITE_APPLICATION_TEMPLATE",
+    "HELM_CHART",
+    "SERVICE",
+    "STANDARD_APPLICATION_TEMPLATE",
+    "WORKLOAD"
+   ]
+  },
+  "google_design_center_connection": {
+   "dependency_type": [
+    "CONNECTION_DEPENDENCY_TYPE_DATA",
+    "CONNECTION_DEPENDENCY_TYPE_LOGICAL"
+   ]
+  },
+  "google_design_center_share": {
+   "state": [
+    "IN_SYNC",
+    "OUT_OF_SYNC"
+   ]
+  },
+  "google_dialogflow_agent": {
+   "api_version": [
+    "API_VERSION_V1",
+    "API_VERSION_V2",
+    "API_VERSION_V2_BETA_1"
+   ],
+   "match_mode": [
+    "MATCH_MODE_HYBRID",
+    "MATCH_MODE_ML_ONLY"
+   ],
+   "tier": [
+    "TIER_ENTERPRISE",
+    "TIER_ENTERPRISE_PLUS",
+    "TIER_STANDARD"
+   ]
+  },
+  "google_dialogflow_companion_agent": {
+   "confirmation_requirement": [
+    "NOT_REQUIRED",
+    "REQUIRED"
+   ],
+   "skill_triggering_event": [
+    "AGENT_MESSAGE",
+    "CUSTOMER_MESSAGE",
+    "END_OF_UTTERANCE"
+   ],
+   "trigger_event": [
+    "AGENT_MESSAGE",
+    "CUSTOMER_MESSAGE",
+    "END_OF_UTTERANCE"
+   ]
+  },
+  "google_dialogflow_conversation_profile": {
+   "audio_encoding": [
+    "AUDIO_ENCODING_AMR",
+    "AUDIO_ENCODING_AMR_WB",
+    "AUDIO_ENCODING_FLAC",
+    "AUDIO_ENCODING_LINEAR_16",
+    "AUDIO_ENCODING_MULAW",
+    "AUDIO_ENCODING_OGG_OPUS",
+    "AUDIO_ENCODING_SPEEX_WITH_HEADER_BYTE",
+    "AUDIO_ENCODING_UNSPECIFIED"
+   ],
+   "end_of_speech_sensitivity": [
+    "END_SENSITIVITY_HIGH",
+    "END_SENSITIVITY_LOW"
+   ],
+   "message_format": [
+    "JSON",
+    "MESSAGE_FORMAT_UNSPECIFIED",
+    "PROTO"
+   ],
+   "section_types": [
+    "ACTION",
+    "CUSTOMER_SATISFACTION",
+    "ENTITIES",
+    "REASON_FOR_CANCELLATION",
+    "RESOLUTION",
+    "SECTION_TYPE_UNSPECIFIED",
+    "SITUATION"
+   ],
+   "speech_model_variant": [
+    "SPEECH_MODEL_VARIANT_UNSPECIFIED",
+    "USE_BEST_AVAILABLE",
+    "USE_ENHANCED",
+    "USE_STANDARD"
+   ],
+   "ssml_gender": [
+    "SSML_VOICE_GENDER_FEMALE",
+    "SSML_VOICE_GENDER_MALE",
+    "SSML_VOICE_GENDER_NEUTRAL",
+    "SSML_VOICE_GENDER_UNSPECIFIED"
+   ],
+   "start_of_speech_sensitivity": [
+    "START_SENSITIVITY_HIGH",
+    "START_SENSITIVITY_LOW"
+   ]
+  },
+  "google_dialogflow_cx_entity_type": {
+   "auto_expansion_mode": [
+    "AUTO_EXPANSION_MODE_DEFAULT",
+    "AUTO_EXPANSION_MODE_UNSPECIFIED"
+   ],
+   "kind": [
+    "KIND_LIST",
+    "KIND_MAP",
+    "KIND_REGEXP"
+   ]
+  },
+  "google_dialogflow_cx_flow": {
+   "data_store_type": [
+    "PUBLIC_WEB",
+    "STRUCTURED",
+    "UNSTRUCTURED"
+   ],
+   "document_processing_mode": [
+    "CHUNKS",
+    "DOCUMENTS"
+   ],
+   "model_training_mode": [
+    "MODEL_TRAINING_MODE_AUTOMATIC",
+    "MODEL_TRAINING_MODE_MANUAL"
+   ],
+   "model_type": [
+    "MODEL_TYPE_ADVANCED",
+    "MODEL_TYPE_STANDARD"
+   ]
+  },
+  "google_dialogflow_cx_page": {
+   "data_store_type": [
+    "PUBLIC_WEB",
+    "STRUCTURED",
+    "UNSTRUCTURED"
+   ],
+   "document_processing_mode": [
+    "CHUNKS",
+    "DOCUMENTS"
+   ]
+  },
+  "google_dialogflow_cx_playbook": {
+   "playbook_type": [
+    "PLAYBOOK_TYPE_UNSPECIFIED",
+    "ROUTINE",
+    "TASK"
+   ]
+  },
+  "google_dialogflow_cx_security_settings": {
+   "audio_format": [
+    "MP3",
+    "MULAW",
+    "OGG"
+   ]
+  },
+  "google_dialogflow_cx_test_case": {
+   "test_result": [
+    "FAILED",
+    "PASSED"
+   ],
+   "type": [
+    "FLOW",
+    "INTENT",
+    "PAGE",
+    "PARAMETERS",
+    "UTTERANCE"
+   ]
+  },
+  "google_dialogflow_cx_tool": {
+   "api_key_config": [
+    "apiKeyConfig",
+    "bearerTokenConfig",
+    "oauthConfig",
+    "serviceAgentAuthConfig"
+   ],
+   "bearer_token_config": [
+    "apiKeyConfig",
+    "bearerTokenConfig",
+    "oauthConfig",
+    "serviceAgentAuthConfig"
+   ],
+   "connector_spec": [
+    "connectorSpec",
+    "dataStoreSpec",
+    "functionSpec",
+    "openApiSpec"
+   ],
+   "data_store_spec": [
+    "dataStoreSpec",
+    "functionSpec",
+    "openApiSpec"
+   ],
+   "function_spec": [
+    "dataStoreSpec",
+    "functionSpec",
+    "openApiSpec"
+   ],
+   "oauth2_auth_code_config": [
+    "oauth2AuthCodeConfig",
+    "oauth2JwtBearerConfig"
+   ],
+   "oauth2_jwt_bearer_config": [
+    "oauth2AuthCodeConfig",
+    "oauth2JwtBearerConfig"
+   ],
+   "oauth_config": [
+    "apiKeyConfig",
+    "bearerTokenConfig",
+    "oauthConfig",
+    "serviceAgentAuthConfig"
+   ],
+   "open_api_spec": [
+    "dataStoreSpec",
+    "functionSpec",
+    "openApiSpec"
+   ],
+   "operation": [
+    "CREATE",
+    "DELETE",
+    "GET",
+    "LIST",
+    "UPDATE"
+   ],
+   "service_agent_auth_config": [
+    "apiKeyConfig",
+    "bearerTokenConfig",
+    "oauthConfig",
+    "serviceAgentAuthConfig"
+   ]
+  },
+  "google_dialogflow_cx_tool_version": {
+   "api_key_config": [
+    "apiKeyConfig",
+    "bearerTokenConfig",
+    "oauthConfig",
+    "serviceAgentAuthConfig"
+   ],
+   "bearer_token_config": [
+    "apiKeyConfig",
+    "bearerTokenConfig",
+    "oauthConfig",
+    "serviceAgentAuthConfig"
+   ],
+   "connector_spec": [
+    "connectorSpec",
+    "dataStoreSpec",
+    "functionSpec",
+    "openApiSpec"
+   ],
+   "data_store_spec": [
+    "dataStoreSpec",
+    "functionSpec",
+    "openApiSpec"
+   ],
+   "function_spec": [
+    "dataStoreSpec",
+    "functionSpec",
+    "openApiSpec"
+   ],
+   "oauth2_auth_code_config": [
+    "oauth2AuthCodeConfig",
+    "oauth2JwtBearerConfig"
+   ],
+   "oauth2_jwt_bearer_config": [
+    "oauth2AuthCodeConfig",
+    "oauth2JwtBearerConfig"
+   ],
+   "oauth_config": [
+    "apiKeyConfig",
+    "bearerTokenConfig",
+    "oauthConfig",
+    "serviceAgentAuthConfig"
+   ],
+   "open_api_spec": [
+    "dataStoreSpec",
+    "functionSpec",
+    "openApiSpec"
+   ],
+   "operation": [
+    "CREATE",
+    "DELETE",
+    "GET",
+    "LIST",
+    "UPDATE"
+   ],
+   "service_agent_auth_config": [
+    "apiKeyConfig",
+    "bearerTokenConfig",
+    "oauthConfig",
+    "serviceAgentAuthConfig"
+   ]
+  },
+  "google_dialogflow_cx_version": {
+   "model_training_mode": [
+    "MODEL_TRAINING_MODE_AUTOMATIC",
+    "MODEL_TRAINING_MODE_MANUAL"
+   ],
+   "model_type": [
+    "MODEL_TYPE_ADVANCED",
+    "MODEL_TYPE_STANDARD"
+   ]
+  },
+  "google_dialogflow_cx_webhook": {
+   "http_method": [
+    "DELETE",
+    "GET",
+    "HEAD",
+    "OPTIONS",
+    "PATCH",
+    "POST",
+    "PUT"
+   ],
+   "service_agent_auth": [
+    "ACCESS_TOKEN",
+    "ID_TOKEN",
+    "NONE"
+   ],
+   "webhook_type": [
+    "FLEXIBLE",
+    "STANDARD"
+   ]
+  },
+  "google_dialogflow_entity_type": {
+   "kind": [
+    "KIND_LIST",
+    "KIND_MAP",
+    "KIND_REGEXP"
+   ]
+  },
+  "google_dialogflow_environment": {
+   "output_audio_encoding": [
+    "OUTPUT_AUDIO_ENCODING_ALAW",
+    "OUTPUT_AUDIO_ENCODING_LINEAR_16",
+    "OUTPUT_AUDIO_ENCODING_MP3",
+    "OUTPUT_AUDIO_ENCODING_MP3_64_KBPS",
+    "OUTPUT_AUDIO_ENCODING_MULAW",
+    "OUTPUT_AUDIO_ENCODING_OGG_OPUS",
+    "OUTPUT_AUDIO_ENCODING_UNSPECIFIED"
+   ],
+   "ssml_gender": [
+    "SSML_VOICE_GENDER_FEMALE",
+    "SSML_VOICE_GENDER_MALE",
+    "SSML_VOICE_GENDER_NEUTRAL",
+    "SSML_VOICE_GENDER_UNSPECIFIED"
+   ],
+   "type": [
+    "SMALLTALK",
+    "TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_dialogflow_generator": {
+   "role": [
+    "AUTOMATED_AGENT",
+    "END_USER",
+    "HUMAN_AGENT"
+   ],
+   "trigger_event": [
+    "AGENT_MESSAGE",
+    "CUSTOMER_MESSAGE",
+    "END_OF_UTTERANCE",
+    "MANUAL_CALL"
+   ],
+   "triggering_event": [
+    "AGENT_MESSAGE",
+    "CUSTOMER_MESSAGE",
+    "END_OF_UTTERANCE",
+    "MANUAL_CALL",
+    "TOOL_CALL_COMPLETION"
+   ],
+   "type": [
+    "ACTION",
+    "ACTION_CONCISE",
+    "CUSTOMER_DEFINED",
+    "CUSTOMER_SATISFACTION",
+    "ENTITIES",
+    "REASON_FOR_CANCELLATION",
+    "RESOLUTION",
+    "SITUATION",
+    "SITUATION_CONCISE"
+   ]
+  },
+  "google_dialogflow_intent": {
+   "default_response_platforms": [
+    "ACTIONS_ON_GOOGLE",
+    "FACEBOOK",
+    "GOOGLE_HANGOUTS",
+    "KIK",
+    "LINE",
+    "SKYPE",
+    "SLACK",
+    "TELEGRAM",
+    "VIBER"
+   ],
+   "webhook_state": [
+    "WEBHOOK_STATE_ENABLED",
+    "WEBHOOK_STATE_ENABLED_FOR_SLOT_FILLING"
+   ]
+  },
+  "google_dialogflow_tool": {
+   "action_confirmation_requirement": [
+    "CONFIRMATION_REQUIREMENT_UNSPECIFIED",
+    "NOT_REQUIRED",
+    "REQUIRED"
+   ],
+   "api_key_config": [
+    "apiKeyConfig",
+    "bearerTokenConfig",
+    "oauthConfig",
+    "serviceAgentAuthConfig"
+   ],
+   "bearer_token_config": [
+    "apiKeyConfig",
+    "bearerTokenConfig",
+    "oauthConfig",
+    "serviceAgentAuthConfig"
+   ],
+   "connector_spec": [
+    "connectorSpec",
+    "functionSpec",
+    "openApiSpec"
+   ],
+   "function_spec": [
+    "connectorSpec",
+    "functionSpec",
+    "openApiSpec"
+   ],
+   "method_type": [
+    "DELETE",
+    "GET",
+    "PATCH",
+    "POST",
+    "PUT"
+   ],
+   "oauth_config": [
+    "apiKeyConfig",
+    "bearerTokenConfig",
+    "oauthConfig",
+    "serviceAgentAuthConfig"
+   ],
+   "open_api_spec": [
+    "connectorSpec",
+    "functionSpec",
+    "openApiSpec"
+   ],
+   "operation": [
+    "CREATE",
+    "DELETE",
+    "GET",
+    "LIST",
+    "UPDATE"
+   ],
+   "request_location": [
+    "HEADER",
+    "QUERY_STRING"
+   ],
+   "service_agent_auth": [
+    "ACCESS_TOKEN",
+    "ID_TOKEN"
+   ],
+   "service_agent_auth_config": [
+    "apiKeyConfig",
+    "bearerTokenConfig",
+    "oauthConfig",
+    "serviceAgentAuthConfig"
+   ]
+  },
+  "google_discovery_engine_acl_config": {
+   "idp_type": [
+    "GSUITE",
+    "THIRD_PARTY"
+   ],
+   "location": [
+    "eu",
+    "global",
+    "us"
+   ]
+  },
+  "google_discovery_engine_assistant": {
+   "location": [
+    "eu",
+    "global",
+    "us"
+   ]
+  },
+  "google_discovery_engine_cmek_config": {
+   "location": [
+    "eu",
+    "us"
+   ]
+  },
+  "google_discovery_engine_control": {
+   "attribute_type": [
+    "FRESHNESS",
+    "NUMERICAL"
+   ],
+   "location": [
+    "eu",
+    "global",
+    "us"
+   ],
+   "solution_type": [
+    "SOLUTION_TYPE_CHAT",
+    "SOLUTION_TYPE_GENERATIVE_CHAT",
+    "SOLUTION_TYPE_RECOMMENDATION",
+    "SOLUTION_TYPE_SEARCH"
+   ],
+   "use_cases": [
+    "SEARCH_USE_CASE_BROWSE",
+    "SEARCH_USE_CASE_SEARCH"
+   ]
+  },
+  "google_discovery_engine_data_connector": {
+   "enabled_actions": [
+    "change_issue_status",
+    "create_comment",
+    "create_issue",
+    "update_comment",
+    "update_issue",
+    "upload_attachment"
+   ],
+   "location": [
+    "eu",
+    "global",
+    "us"
+   ]
+  },
+  "google_discovery_engine_data_store": {
+   "content_config": [
+    "CONTENT_REQUIRED",
+    "NO_CONTENT",
+    "PUBLIC_WEBSITE"
+   ],
+   "industry_vertical": [
+    "GENERIC",
+    "HEALTHCARE_FHIR",
+    "MEDIA"
+   ],
+   "location": [
+    "eu",
+    "global",
+    "us"
+   ],
+   "solution_types": [
+    "SOLUTION_TYPE_CHAT",
+    "SOLUTION_TYPE_GENERATIVE_CHAT",
+    "SOLUTION_TYPE_RECOMMENDATION",
+    "SOLUTION_TYPE_SEARCH"
+   ]
+  },
+  "google_discovery_engine_data_store_iam": {
+   "location": [
+    "eu",
+    "global",
+    "us"
+   ]
+  },
+  "google_discovery_engine_document_import": {
+   "location": [
+    "eu",
+    "global",
+    "us"
+   ],
+   "reconciliation_mode": [
+    "FULL",
+    "INCREMENTAL"
+   ]
+  },
+  "google_discovery_engine_license_config": {
+   "location": [
+    "eu",
+    "global",
+    "us"
+   ],
+   "subscription_term": [
+    "SUBSCRIPTION_TERM_CUSTOM",
+    "SUBSCRIPTION_TERM_FOURTEEN_DAYS",
+    "SUBSCRIPTION_TERM_ONE_MONTH",
+    "SUBSCRIPTION_TERM_ONE_YEAR",
+    "SUBSCRIPTION_TERM_THREE_MONTHS",
+    "SUBSCRIPTION_TERM_THREE_YEARS",
+    "SUBSCRIPTION_TERM_UNSPECIFIED"
+   ]
+  },
+  "google_discovery_engine_project_provision": {
+   "provision_intent": [
+    "PROVISION_INTENT_LEGACY",
+    "PROVISION_INTENT_SOBI"
+   ]
+  },
+  "google_discovery_engine_recommendation_engine": {
+   "context_event_type": [
+    "generic",
+    "view-home-page"
+   ],
+   "industry_vertical": [
+    "GENERIC",
+    "MEDIA"
+   ],
+   "location": [
+    "eu",
+    "global",
+    "us"
+   ],
+   "optimization_objective": [
+    "ctr",
+    "cvr"
+   ],
+   "target_field": [
+    "watch-percentage",
+    "watch-time"
+   ],
+   "training_state": [
+    "PAUSED",
+    "TRAINING"
+   ],
+   "type": [
+    "more-like-this",
+    "most-popular-items",
+    "others-you-may-like",
+    "recommended-for-you"
+   ]
+  },
+  "google_discovery_engine_schema": {
+   "location": [
+    "eu",
+    "global",
+    "us"
+   ]
+  },
+  "google_discovery_engine_search_engine": {
+   "industry_vertical": [
+    "GENERIC",
+    "HEALTHCARE_FHIR",
+    "MEDIA"
+   ],
+   "model_configs": [
+    "MODEL_DISABLED",
+    "MODEL_ENABLED",
+    "MODEL_STATE_UNSPECIFIED"
+   ],
+   "search_tier": [
+    "SEARCH_TIER_ENTERPRISE",
+    "SEARCH_TIER_STANDARD"
+   ]
+  },
+  "google_discovery_engine_serving_config": {
+   "location": [
+    "eu",
+    "global",
+    "us"
+   ]
+  },
+  "google_discovery_engine_sitemap": {
+   "location": [
+    "eu",
+    "global",
+    "us"
+   ]
+  },
+  "google_discovery_engine_target_site": {
+   "location": [
+    "eu",
+    "global",
+    "us"
+   ],
+   "site_verification_state": [
+    "EXEMPTED",
+    "UNVERIFIED",
+    "VERIFIED"
+   ],
+   "type": [
+    "EXCLUDE",
+    "INCLUDE"
+   ]
+  },
+  "google_discovery_engine_user_license": {
+   "license_assignment_state": [
+    "ASSIGNED",
+    "BLOCKED",
+    "LICENSE_ASSIGNMENT_STATE_UNSPECIFIED",
+    "NO_LICENSE",
+    "NO_LICENSE_ATTEMPTED_LOGIN",
+    "UNASSIGNED"
+   ],
+   "location": [
+    "eu",
+    "global",
+    "us"
+   ]
+  },
+  "google_discovery_engine_user_store": {
+   "location": [
+    "eu",
+    "global",
+    "us"
+   ]
+  },
+  "google_discovery_engine_widget_config": {
+   "device_visibility": [
+    "DESKTOP",
+    "MOBILE"
+   ],
+   "image_source": [
+    "ALL_AVAILABLE_SOURCES",
+    "CORPUS_IMAGE_ONLY",
+    "FIGURE_GENERATION_ONLY"
+   ],
+   "interaction_type": [
+    "SEARCH_ONLY",
+    "SEARCH_WITH_ANSWER",
+    "SEARCH_WITH_FOLLOW_UPS"
+   ],
+   "location": [
+    "eu",
+    "global",
+    "us"
+   ],
+   "result_description_type": [
+    "EXTRACTIVE_ANSWER",
+    "SNIPPET"
+   ]
+  },
+  "google_dns_managed_zone": {
+   "algorithm": [
+    "ecdsap256sha256",
+    "ecdsap384sha384",
+    "rsasha1",
+    "rsasha256",
+    "rsasha512"
+   ],
+   "forwarding_path": [
+    "default",
+    "private"
+   ],
+   "key_type": [
+    "keySigning",
+    "zoneSigning"
+   ],
+   "non_existence": [
+    "nsec",
+    "nsec3"
+   ],
+   "state": [
+    "off",
+    "on",
+    "transfer"
+   ],
+   "visibility": [
+    "private",
+    "public"
+   ]
+  },
+  "google_dns_policy": {
+   "forwarding_path": [
+    "default",
+    "private"
+   ]
+  },
+  "google_dns_record_set": {
+   "ip_protocol": [
+    "tcp",
+    "udp"
+   ],
+   "load_balancer_type": [
+    "globalL7ilb",
+    "regionalL4ilb",
+    "regionalL7ilb"
+   ]
+  },
+  "google_dns_response_policy_rule": {
+   "type": [
+    "A",
+    "AAAA",
+    "CAA",
+    "CNAME",
+    "DNSKEY",
+    "DS",
+    "HTTPS",
+    "IPSECVPNKEY",
+    "MX",
+    "NAPTR",
+    "NS",
+    "PTR",
+    "SOA",
+    "SPF",
+    "SRV",
+    "SSHFP",
+    "SVCB",
+    "TLSA",
+    "TXT"
+   ]
+  },
+  "google_document_ai_schema_version": {
+   "method": [
+    "DERIVE",
+    "EXTRACT",
+    "RELAXED_EXTRACT"
+   ],
+   "occurrence_type": [
+    "OPTIONAL_MULTIPLE",
+    "OPTIONAL_ONCE",
+    "REQUIRED_MULTIPLE",
+    "REQUIRED_ONCE"
+   ]
+  },
+  "google_document_ai_warehouse_document_schema": {
+   "retrieval_importance": [
+    "HIGH",
+    "HIGHER",
+    "HIGHEST",
+    "LOW",
+    "LOWEST",
+    "MEDIUM"
+   ]
+  },
+  "google_document_ai_warehouse_location": {
+   "access_control_mode": [
+    "ACL_MODE_DOCUMENT_LEVEL_ACCESS_CONTROL_BYOID",
+    "ACL_MODE_DOCUMENT_LEVEL_ACCESS_CONTROL_GCI",
+    "ACL_MODE_UNIVERSAL_ACCESS"
+   ],
+   "database_type": [
+    "DB_CLOUD_SQL_POSTGRES",
+    "DB_INFRA_SPANNER"
+   ],
+   "document_creator_default_role": [
+    "DOCUMENT_ADMIN",
+    "DOCUMENT_EDITOR",
+    "DOCUMENT_VIEWER"
+   ]
+  },
+  "google_edgecontainer_cluster": {
+   "release_channel": [
+    "NONE",
+    "REGULAR",
+    "RELEASE_CHANNEL_UNSPECIFIED"
+   ],
+   "shared_deployment_policy": [
+    "ALLOWED",
+    "DISALLOWED",
+    "SHARED_DEPLOYMENT_POLICY_UNSPECIFIED"
+   ]
+  },
+  "google_eventarc_google_api_source": {
+   "log_severity": [
+    "ALERT",
+    "CRITICAL",
+    "DEBUG",
+    "EMERGENCY",
+    "ERROR",
+    "INFO",
+    "NONE",
+    "NOTICE",
+    "WARNING"
+   ]
+  },
+  "google_eventarc_message_bus": {
+   "log_severity": [
+    "ALERT",
+    "CRITICAL",
+    "DEBUG",
+    "EMERGENCY",
+    "ERROR",
+    "INFO",
+    "NONE",
+    "NOTICE",
+    "WARNING"
+   ]
+  },
+  "google_eventarc_pipeline": {
+   "log_severity": [
+    "ALERT",
+    "CRITICAL",
+    "DEBUG",
+    "EMERGENCY",
+    "ERROR",
+    "INFO",
+    "NONE",
+    "NOTICE",
+    "WARNING"
+   ]
+  },
+  "google_filestore_instance": {
+   "access_mode": [
+    "READ_ONLY",
+    "READ_WRITE"
+   ],
+   "connect_mode": [
+    "DIRECT_PEERING",
+    "PRIVATE_SERVICE_ACCESS",
+    "PRIVATE_SERVICE_CONNECT"
+   ],
+   "modes": [
+    "ADDRESS_MODE_UNSPECIFIED",
+    "MODE_IPV4",
+    "MODE_IPV6"
+   ],
+   "protocol": [
+    "NFS_V3",
+    "NFS_V4_1"
+   ],
+   "squash_mode": [
+    "NO_ROOT_SQUASH",
+    "ROOT_SQUASH"
+   ]
+  },
+  "google_firebase_app_check_resource_policy": {
+   "enforcement_mode": [
+    "ENFORCED",
+    "UNENFORCED"
+   ]
+  },
+  "google_firebase_app_check_service_config": {
+   "enforcement_mode": [
+    "ENFORCED",
+    "UNENFORCED"
+   ]
+  },
+  "google_firebase_app_hosting_backend": {
+   "serving_locality": [
+    "GLOBAL_ACCESS",
+    "REGIONAL_STRICT"
+   ]
+  },
+  "google_firebase_app_hosting_traffic": {
+   "type": [
+    "GLOB",
+    "PREFIX",
+    "RE2"
+   ]
+  },
+  "google_firebase_database_instance": {
+   "type": [
+    "DEFAULT_DATABASE",
+    "USER_DATABASE"
+   ]
+  },
+  "google_firebase_hosting_custom_domain": {
+   "cert_preference": [
+    "DEDICATED",
+    "GROUPED",
+    "PROJECT_GROUPED"
+   ]
+  },
+  "google_firebase_hosting_release": {
+   "type": [
+    "DEPLOY",
+    "ROLLBACK",
+    "SITE_DISABLE"
+   ]
+  },
+  "google_firebase_remote_config_remote_config": {
+   "tag_color": [
+    "BLUE",
+    "BROWN",
+    "CYAN",
+    "DEEP_ORANGE",
+    "GREEN",
+    "INDIGO",
+    "LIME",
+    "ORANGE",
+    "PINK",
+    "PURPLE",
+    "TEAL"
+   ],
+   "value_type": [
+    "BOOLEAN",
+    "JSON",
+    "NUMBER",
+    "STRING"
+   ]
+  },
+  "google_firestore_backup_schedule": {
+   "day": [
+    "DAY_OF_WEEK_UNSPECIFIED",
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ]
+  },
+  "google_firestore_database": {
+   "app_engine_integration_mode": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "concurrency_mode": [
+    "OPTIMISTIC",
+    "OPTIMISTIC_WITH_ENTITY_GROUPS",
+    "PESSIMISTIC"
+   ],
+   "database_edition": [
+    "ENTERPRISE",
+    "STANDARD"
+   ],
+   "delete_protection_state": [
+    "DELETE_PROTECTION_DISABLED",
+    "DELETE_PROTECTION_ENABLED",
+    "DELETE_PROTECTION_STATE_UNSPECIFIED"
+   ],
+   "firestore_data_access_mode": [
+    "DATA_ACCESS_MODE_DISABLED",
+    "DATA_ACCESS_MODE_ENABLED"
+   ],
+   "mongodb_compatible_data_access_mode": [
+    "DATA_ACCESS_MODE_DISABLED",
+    "DATA_ACCESS_MODE_ENABLED"
+   ],
+   "point_in_time_recovery_enablement": [
+    "POINT_IN_TIME_RECOVERY_DISABLED",
+    "POINT_IN_TIME_RECOVERY_ENABLED"
+   ],
+   "realtime_updates_mode": [
+    "REALTIME_UPDATES_MODE_DISABLED",
+    "REALTIME_UPDATES_MODE_ENABLED"
+   ],
+   "type": [
+    "DATASTORE_MODE",
+    "FIRESTORE_NATIVE"
+   ]
+  },
+  "google_firestore_field": {
+   "query_scope": [
+    "COLLECTION",
+    "COLLECTION_GROUP"
+   ]
+  },
+  "google_firestore_index": {
+   "api_scope": [
+    "ANY_API",
+    "DATASTORE_MODE_API",
+    "MONGODB_COMPATIBLE_API"
+   ],
+   "density": [
+    "DENSE",
+    "SPARSE_ALL",
+    "SPARSE_ANY"
+   ],
+   "query_scope": [
+    "COLLECTION",
+    "COLLECTION_GROUP",
+    "COLLECTION_RECURSIVE"
+   ]
+  },
+  "google_gemini_code_repository_index": {
+   "state": [
+    "ACTIVE",
+    "CREATING",
+    "DELETING",
+    "STATE_UNSPECIFIED",
+    "SUSPENDED"
+   ]
+  },
+  "google_gemini_gemini_gcp_enablement_setting": {
+   "release_channel": [
+    "EXPERIMENTAL",
+    "STABLE"
+   ]
+  },
+  "google_gemini_release_channel_setting_binding": {
+   "product": [
+    "GEMINI_CLOUD_ASSIST",
+    "GEMINI_CODE_ASSIST"
+   ]
+  },
+  "google_gke_backup_restore_plan": {
+   "cluster_resource_conflict_policy": [
+    "USE_BACKUP_VERSION",
+    "USE_EXISTING_VERSION"
+   ],
+   "op": [
+    "ADD",
+    "COPY",
+    "MOVE",
+    "REMOVE",
+    "REPLACE",
+    "TEST"
+   ],
+   "policy": [
+    "NO_VOLUME_DATA_RESTORATION",
+    "RESTORE_VOLUME_DATA_FROM_BACKUP",
+    "REUSE_VOLUME_HANDLE_FROM_BACKUP"
+   ],
+   "volume_data_restore_policy": [
+    "NO_VOLUME_DATA_RESTORATION",
+    "RESTORE_VOLUME_DATA_FROM_BACKUP",
+    "REUSE_VOLUME_HANDLE_FROM_BACKUP"
+   ]
+  },
+  "google_gke_hub_feature": {
+   "backends": [
+    "CLOUD_MONITORING",
+    "MONITORING_BACKEND_UNSPECIFIED",
+    "PROMETHEUS"
+   ],
+   "install_spec": [
+    "INSTALL_SPEC_DETACHED",
+    "INSTALL_SPEC_ENABLED",
+    "INSTALL_SPEC_NOT_INSTALLED",
+    "INSTALL_SPEC_SUSPENDED",
+    "INSTALL_SPEC_UNSPECIFIED"
+   ],
+   "installation": [
+    "ALL",
+    "INSTALLATION_UNSPECIFIED",
+    "NOT_INSTALLED"
+   ],
+   "management": [
+    "MANAGEMENT_AUTOMATIC",
+    "MANAGEMENT_MANUAL",
+    "MANAGEMENT_UNSPECIFIED"
+   ],
+   "mode": [
+    "COPY",
+    "MODE_UNSPECIFIED",
+    "MOVE"
+   ],
+   "pod_affinity": [
+    "AFFINITY_UNSPECIFIED",
+    "ANTI_AFFINITY",
+    "NO_AFFINITY"
+   ]
+  },
+  "google_gke_hub_feature_membership": {
+   "backends": [
+    "CLOUD_MONITORING",
+    "PROMETHEUS"
+   ],
+   "component_name": [
+    "admission",
+    "audit",
+    "mutation"
+   ],
+   "install_spec": [
+    "INSTALL_SPEC_DETACHED",
+    "INSTALL_SPEC_ENABLED",
+    "INSTALL_SPEC_NOT_INSTALLED",
+    "INSTALL_SPEC_SUSPENDED"
+   ],
+   "installation": [
+    "ALL",
+    "INSTALLATION_UNSPECIFIED",
+    "NOT_INSTALLED"
+   ]
+  },
+  "google_gke_hub_fleet": {
+   "evaluation_mode": [
+    "DISABLED",
+    "POLICY_BINDINGS"
+   ],
+   "mode": [
+    "BASIC",
+    "DISABLED",
+    "ENABLED",
+    "ENTERPRISE"
+   ],
+   "vulnerability_mode": [
+    "VULNERABILITY_BASIC",
+    "VULNERABILITY_DISABLED",
+    "VULNERABILITY_ENTERPRISE"
+   ]
+  },
+  "google_gke_hub_membership_rbac_role_binding": {
+   "predefined_role": [
+    "ADMIN",
+    "ANTHOS_SUPPORT",
+    "EDIT",
+    "UNKNOWN",
+    "VIEW"
+   ]
+  },
+  "google_gke_hub_rollout_sequence": {
+   "upgrade_types": [
+    "CONTROL_PLANE_MINOR",
+    "CONTROL_PLANE_PATCH",
+    "NODE_MINOR",
+    "NODE_PATCH"
+   ]
+  },
+  "google_gke_hub_scope_rbac_role_binding": {
+   "predefined_role": [
+    "ADMIN",
+    "EDIT",
+    "UNKNOWN",
+    "VIEW"
+   ]
+  },
+  "google_gkeonprem_bare_metal_cluster": {
+   "container_runtime": [
+    "CONTAINERD",
+    "CONTAINER_RUNTIME_UNSPECIFIED",
+    "DOCKER"
+   ],
+   "effect": [
+    "EFFECT_UNSPECIFIED",
+    "NO_EXECUTE",
+    "PREFER_NO_SCHEDULE"
+   ],
+   "evaluation_mode": [
+    "DISABLED",
+    "PROJECT_SINGLETON_POLICY_ENFORCE"
+   ],
+   "policy": [
+    "CONCURRENT",
+    "SERIAL"
+   ]
+  },
+  "google_gkeonprem_bare_metal_node_pool": {
+   "effect": [
+    "EFFECT_UNSPECIFIED",
+    "NO_EXECUTE",
+    "PREFER_NO_SCHEDULE"
+   ]
+  },
+  "google_gkeonprem_vmware_node_pool": {
+   "effect": [
+    "EFFECT_UNSPECIFIED",
+    "NO_EXECUTE",
+    "NO_SCHEDULE",
+    "PREFER_NO_SCHEDULE"
+   ]
+  },
+  "google_google_folder_iam": {
+   "log_type": [
+    "ADMIN_READ",
+    "DATA_READ",
+    "DATA_WRITE"
+   ]
+  },
+  "google_google_organization_iam": {
+   "log_type": [
+    "ADMIN_READ",
+    "DATA_READ",
+    "DATA_WRITE"
+   ]
+  },
+  "google_google_project": {
+   "deletion_policy": [
+    "ABANDON",
+    "DELETE",
+    "PREVENT"
+   ]
+  },
+  "google_google_project_default_service_accounts": {
+   "action": [
+    "DELETE",
+    "DEPRIVILEGE",
+    "DISABLE"
+   ]
+  },
+  "google_google_project_iam": {
+   "log_type": [
+    "ADMIN_READ",
+    "DATA_READ",
+    "DATA_WRITE"
+   ]
+  },
+  "google_healthcare_fhir_store": {
+   "complex_data_type_reference_parsing": [
+    "COMPLEX_DATA_TYPE_REFERENCE_PARSING_UNSPECIFIED",
+    "DISABLED",
+    "ENABLED"
+   ],
+   "log_level": [
+    "DISABLED",
+    "LOG_LEVEL_UNSPECIFIED",
+    "MINIMUM",
+    "VERBOSE"
+   ],
+   "profile": [
+    "PERMIT_EMPTY_SCOPE",
+    "REQUIRED_ON_READ",
+    "SCOPE_PROFILE_UNSPECIFIED"
+   ],
+   "schema_type": [
+    "ANALYTICS",
+    "ANALYTICS_V2",
+    "LOSSLESS"
+   ],
+   "type": [
+    "DAY",
+    "HOUR",
+    "MONTH",
+    "PARTITION_TYPE_UNSPECIFIED",
+    "YEAR"
+   ],
+   "version": [
+    "CONSENT_ENFORCEMENT_VERSION_UNSPECIFIED",
+    "DSTU2",
+    "R4",
+    "STU3",
+    "V1"
+   ]
+  },
+  "google_healthcare_hl7_v2_store": {
+   "version": [
+    "V1",
+    "V2",
+    "V3"
+   ]
+  },
+  "google_hypercomputecluster_cluster": {
+   "protocol": [
+    "NFSV3",
+    "NFSV41",
+    "PROTOCOL_UNSPECIFIED"
+   ],
+   "tier": [
+    "REGIONAL",
+    "TIER_UNSPECIFIED",
+    "ZONAL"
+   ]
+  },
+  "google_iam_folder_access_policy": {
+   "effect": [
+    "ALLOW",
+    "DENY"
+   ]
+  },
+  "google_iam_organization_access_policy": {
+   "effect": [
+    "ALLOW",
+    "DENY"
+   ]
+  },
+  "google_iam_project_access_policy": {
+   "effect": [
+    "ALLOW",
+    "DENY"
+   ]
+  },
+  "google_iam_workforce_pool_provider": {
+   "assertion_claims_behavior": [
+    "MERGE_USER_INFO_OVER_ID_TOKEN_CLAIMS",
+    "ONLY_ID_TOKEN_CLAIMS"
+   ],
+   "response_type": [
+    "CODE",
+    "ID_TOKEN"
+   ],
+   "scim_usage": [
+    "ENABLED_FOR_GROUPS",
+    "ENABLED_FOR_USERS_GROUPS",
+    "SCIM_USAGE_UNSPECIFIED"
+   ]
+  },
+  "google_iam_workforce_pool_provider_key": {
+   "key_spec": [
+    "RSA_2048",
+    "RSA_3072",
+    "RSA_4096"
+   ]
+  },
+  "google_identity_platform_config": {
+   "state": [
+    "DISABLED",
+    "ENABLED",
+    "MANDATORY"
+   ],
+   "triggers": [
+    "beforeCreate",
+    "beforeSignIn"
+   ]
+  },
+  "google_integration_connectors_connection": {
+   "eventing_enablement_type": [
+    "EVENTING_AND_CONNECTION",
+    "ONLY_EVENTING"
+   ],
+   "level": [
+    "DEBUG",
+    "ERROR",
+    "INFO",
+    "LOG_LEVEL_UNSPECIFIED"
+   ],
+   "trust_model": [
+    "INSECURE",
+    "PRIVATE",
+    "PUBLIC"
+   ],
+   "type": [
+    "CUSTOMER_MANAGED",
+    "GOOGLE_MANAGED",
+    "MTLS",
+    "TLS"
+   ]
+  },
+  "google_integration_connectors_custom_connector": {
+   "custom_connector_type": [
+    "OPEN_API",
+    "PROTO",
+    "SDK"
+   ]
+  },
+  "google_integrations_auth_config": {
+   "request_type": [
+    "ENCODED_HEADER",
+    "QUERY_PARAMETERS",
+    "REQUEST_BODY",
+    "REQUEST_TYPE_UNSPECIFIED"
+   ],
+   "visibility": [
+    "CLIENT_VISIBLE",
+    "PRIVATE"
+   ]
+  },
+  "google_integrations_certificate": {
+   "certificate_status": [
+    "ACTIVE",
+    "EXPIRED"
+   ]
+  },
+  "google_kms_autokey_config": {
+   "key_project_resolution_mode": [
+    "DEDICATED_KEY_PROJECT",
+    "DISABLED",
+    "RESOURCE_PROJECT"
+   ]
+  },
+  "google_kms_crypto_key": {
+   "protection_level": [
+    "EXTERNAL",
+    "EXTERNAL_VPC",
+    "HSM",
+    "SOFTWARE"
+   ]
+  },
+  "google_kms_crypto_key_version": {
+   "state": [
+    "DESTROYED",
+    "DESTROY_SCHEDULED",
+    "DISABLED",
+    "ENABLED",
+    "IMPORT_FAILED",
+    "PENDING_GENERATION",
+    "PENDING_IMPORT"
+   ]
+  },
+  "google_kms_ekm_connection": {
+   "key_management_mode": [
+    "CLOUD_KMS",
+    "MANUAL"
+   ]
+  },
+  "google_kms_folder_kaj_policy_config": {
+   "allowed_access_reasons": [
+    "CUSTOMER_AUTHORIZED_WORKFLOW_SERVICING",
+    "CUSTOMER_INITIATED_ACCESS",
+    "CUSTOMER_INITIATED_SUPPORT",
+    "GOOGLE_INITIATED_REVIEW",
+    "GOOGLE_INITIATED_SERVICE",
+    "GOOGLE_INITIATED_SYSTEM_OPERATION",
+    "GOOGLE_RESPONSE_TO_PRODUCTION_ALERT",
+    "MODIFIED_CUSTOMER_INITIATED_ACCESS",
+    "MODIFIED_GOOGLE_INITIATED_SYSTEM_OPERATION",
+    "REASON_NOT_EXPECTED",
+    "THIRD_PARTY_DATA_REQUEST"
+   ]
+  },
+  "google_kms_key_ring_import_job": {
+   "import_method": [
+    "RSA_OAEP_3072_SHA1_AES_256",
+    "RSA_OAEP_3072_SHA256",
+    "RSA_OAEP_3072_SHA256_AES_256",
+    "RSA_OAEP_4096_SHA1_AES_256",
+    "RSA_OAEP_4096_SHA256",
+    "RSA_OAEP_4096_SHA256_AES_256"
+   ],
+   "protection_level": [
+    "EXTERNAL",
+    "HSM",
+    "SOFTWARE"
+   ]
+  },
+  "google_kms_organization_kaj_policy_config": {
+   "allowed_access_reasons": [
+    "CUSTOMER_AUTHORIZED_WORKFLOW_SERVICING",
+    "CUSTOMER_INITIATED_ACCESS",
+    "CUSTOMER_INITIATED_SUPPORT",
+    "GOOGLE_INITIATED_REVIEW",
+    "GOOGLE_INITIATED_SERVICE",
+    "GOOGLE_INITIATED_SYSTEM_OPERATION",
+    "GOOGLE_RESPONSE_TO_PRODUCTION_ALERT",
+    "MODIFIED_CUSTOMER_INITIATED_ACCESS",
+    "MODIFIED_GOOGLE_INITIATED_SYSTEM_OPERATION",
+    "REASON_NOT_EXPECTED",
+    "THIRD_PARTY_DATA_REQUEST"
+   ]
+  },
+  "google_kms_project_autokey_config": {
+   "key_project_resolution_mode": [
+    "DISABLED",
+    "RESOURCE_PROJECT"
+   ]
+  },
+  "google_kms_project_kaj_policy_config": {
+   "allowed_access_reasons": [
+    "CUSTOMER_AUTHORIZED_WORKFLOW_SERVICING",
+    "CUSTOMER_INITIATED_ACCESS",
+    "CUSTOMER_INITIATED_SUPPORT",
+    "GOOGLE_INITIATED_REVIEW",
+    "GOOGLE_INITIATED_SERVICE",
+    "GOOGLE_INITIATED_SYSTEM_OPERATION",
+    "GOOGLE_RESPONSE_TO_PRODUCTION_ALERT",
+    "MODIFIED_CUSTOMER_INITIATED_ACCESS",
+    "MODIFIED_GOOGLE_INITIATED_SYSTEM_OPERATION",
+    "REASON_NOT_EXPECTED",
+    "THIRD_PARTY_DATA_REQUEST"
+   ]
+  },
+  "google_logging_billing_account_bucket_config": {
+   "type": [
+    "INDEX_TYPE_INTEGER",
+    "INDEX_TYPE_STRING",
+    "INDEX_TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_logging_folder_bucket_config": {
+   "type": [
+    "INDEX_TYPE_INTEGER",
+    "INDEX_TYPE_STRING",
+    "INDEX_TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_logging_metric": {
+   "metric_kind": [
+    "CUMULATIVE",
+    "DELTA",
+    "GAUGE"
+   ],
+   "value_type": [
+    "BOOL",
+    "DISTRIBUTION",
+    "DOUBLE",
+    "INT64",
+    "MONEY",
+    "STRING"
+   ]
+  },
+  "google_logging_organization_bucket_config": {
+   "type": [
+    "INDEX_TYPE_INTEGER",
+    "INDEX_TYPE_STRING",
+    "INDEX_TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_logging_project_bucket_config": {
+   "type": [
+    "INDEX_TYPE_INTEGER",
+    "INDEX_TYPE_STRING",
+    "INDEX_TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_logging_saved_query": {
+   "visibility": [
+    "PRIVATE",
+    "SHARED"
+   ]
+  },
+  "google_looker_instance": {
+   "day_of_week": [
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ],
+   "platform_edition": [
+    "LOOKER_CORE_EMBED_ANNUAL",
+    "LOOKER_CORE_ENTERPRISE_ANNUAL",
+    "LOOKER_CORE_NONPROD_EMBED_ANNUAL",
+    "LOOKER_CORE_NONPROD_ENTERPRISE_ANNUAL",
+    "LOOKER_CORE_NONPROD_STANDARD_ANNUAL",
+    "LOOKER_CORE_STANDARD",
+    "LOOKER_CORE_STANDARD_ANNUAL",
+    "LOOKER_CORE_TRIAL",
+    "LOOKER_CORE_TRIAL_EMBED",
+    "LOOKER_CORE_TRIAL_ENTERPRISE",
+    "LOOKER_CORE_TRIAL_STANDARD"
+   ]
+  },
+  "google_managed_kafka_cluster": {
+   "mode": [
+    "AUTO_REBALANCE_ON_SCALE_UP",
+    "MODE_UNSPECIFIED",
+    "NO_REBALANCE"
+   ],
+   "state": [
+    "ACTIVE",
+    "CREATING",
+    "DELETING",
+    "STATE_UNSPECIFIED"
+   ]
+  },
+  "google_managed_kafka_connect_cluster": {
+   "state": [
+    "ACTIVE",
+    "CREATING",
+    "DELETING",
+    "STATE_UNSPECIFIED"
+   ]
+  },
+  "google_managed_kafka_connector": {
+   "state": [
+    "FAILED",
+    "PAUSED",
+    "RESTARTING",
+    "RUNNING",
+    "STATE_UNSPECIFIED",
+    "STOPPED",
+    "UNASSIGNED"
+   ]
+  },
+  "google_memcache_instance": {
+   "day": [
+    "DAY_OF_WEEK_UNSPECIFIED",
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ],
+   "memcache_version": [
+    "MEMCACHE_1_5",
+    "MEMCACHE_1_6_15"
+   ]
+  },
+  "google_memorystore_instance": {
+   "day": [
+    "DAY_OF_WEEK_UNSPECIFIED",
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ],
+   "instance_role": [
+    "PRIMARY",
+    "SECONDARY"
+   ],
+   "ip_version": [
+    "IPV4",
+    "IPV6"
+   ],
+   "mode": [
+    "AOF",
+    "CLUSTER",
+    "CLUSTER_DISABLED",
+    "DISABLED",
+    "MULTI_ZONE",
+    "RDB",
+    "SINGLE_ZONE"
+   ],
+   "server_ca_mode": [
+    "CUSTOMER_MANAGED_CAS_CA",
+    "GOOGLE_MANAGED_PER_INSTANCE_CA",
+    "GOOGLE_MANAGED_SHARED_CA",
+    "SERVER_CA_MODE_UNSPECIFIED"
+   ]
+  },
+  "google_migration_center_preference_set": {
+   "commitment_plan": [
+    "COMMITMENT_1_YEAR",
+    "COMMITMENT_1_YEAR_MONTHLY_PAYMENTS",
+    "COMMITMENT_1_YEAR_UPFRONT_PAYMENT",
+    "COMMITMENT_3_YEAR",
+    "COMMITMENT_3_YEAR_MONTHLY_PAYMENTS",
+    "COMMITMENT_3_YEAR_UPFRONT_PAYMENT",
+    "COMMITMENT_PLAN_NONE",
+    "COMMITMENT_PLAN_ONE_YEAR",
+    "COMMITMENT_PLAN_THREE_YEARS",
+    "COMMITMENT_PLAN_UNSPECIFIED",
+    "ON_DEMAND"
+   ],
+   "host_maintenance_policy": [
+    "HOST_MAINTENANCE_POLICY_DEFAULT",
+    "HOST_MAINTENANCE_POLICY_MIGRATE_WITHIN_NODE_GROUP",
+    "HOST_MAINTENANCE_POLICY_RESTART_IN_PLACE",
+    "HOST_MAINTENANCE_POLICY_UNSPECIFIED"
+   ],
+   "license_type": [
+    "LICENSE_TYPE_BRING_YOUR_OWN_LICENSE",
+    "LICENSE_TYPE_DEFAULT",
+    "LICENSE_TYPE_UNSPECIFIED"
+   ],
+   "persistent_disk_type": [
+    "PERSISTENT_DISK_TYPE_BALANCED",
+    "PERSISTENT_DISK_TYPE_SSD",
+    "PERSISTENT_DISK_TYPE_STANDARD"
+   ],
+   "sizing_optimization_strategy": [
+    "SIZING_OPTIMIZATION_STRATEGY_AGGRESSIVE",
+    "SIZING_OPTIMIZATION_STRATEGY_MODERATE",
+    "SIZING_OPTIMIZATION_STRATEGY_SAME_AS_SOURCE",
+    "SIZING_OPTIMIZATION_STRATEGY_UNSPECIFIED"
+   ],
+   "target_product": [
+    "COMPUTE_MIGRATION_TARGET_PRODUCT_COMPUTE_ENGINE",
+    "COMPUTE_MIGRATION_TARGET_PRODUCT_SOLE_TENANCY",
+    "COMPUTE_MIGRATION_TARGET_PRODUCT_UNSPECIFIED",
+    "COMPUTE_MIGRATION_TARGET_PRODUCT_VMWARE_ENGINE"
+   ]
+  },
+  "google_monitoring_alert_policy": {
+   "combiner": [
+    "AND",
+    "AND_WITH_MATCHING_RESOURCE",
+    "OR"
+   ],
+   "comparison": [
+    "COMPARISON_EQ",
+    "COMPARISON_GE",
+    "COMPARISON_GT",
+    "COMPARISON_LE",
+    "COMPARISON_LT",
+    "COMPARISON_NE"
+   ],
+   "cross_series_reducer": [
+    "REDUCE_COUNT",
+    "REDUCE_COUNT_FALSE",
+    "REDUCE_COUNT_TRUE",
+    "REDUCE_FRACTION_TRUE",
+    "REDUCE_MAX",
+    "REDUCE_MEAN",
+    "REDUCE_MIN",
+    "REDUCE_NONE",
+    "REDUCE_PERCENTILE_05",
+    "REDUCE_PERCENTILE_50",
+    "REDUCE_PERCENTILE_95",
+    "REDUCE_PERCENTILE_99",
+    "REDUCE_STDDEV",
+    "REDUCE_SUM"
+   ],
+   "evaluation_missing_data": [
+    "EVALUATION_MISSING_DATA_ACTIVE",
+    "EVALUATION_MISSING_DATA_INACTIVE",
+    "EVALUATION_MISSING_DATA_NO_OP"
+   ],
+   "notification_prompts": [
+    "CLOSED",
+    "NOTIFICATION_PROMPT_UNSPECIFIED",
+    "OPENED"
+   ],
+   "per_series_aligner": [
+    "ALIGN_COUNT",
+    "ALIGN_COUNT_FALSE",
+    "ALIGN_COUNT_TRUE",
+    "ALIGN_DELTA",
+    "ALIGN_FRACTION_TRUE",
+    "ALIGN_INTERPOLATE",
+    "ALIGN_MAX",
+    "ALIGN_MEAN",
+    "ALIGN_MIN",
+    "ALIGN_NEXT_OLDER",
+    "ALIGN_NONE",
+    "ALIGN_PERCENTILE_05",
+    "ALIGN_PERCENTILE_50",
+    "ALIGN_PERCENTILE_95",
+    "ALIGN_PERCENTILE_99",
+    "ALIGN_PERCENT_CHANGE",
+    "ALIGN_RATE",
+    "ALIGN_STDDEV",
+    "ALIGN_SUM"
+   ],
+   "severity": [
+    "CRITICAL",
+    "ERROR",
+    "WARNING"
+   ]
+  },
+  "google_monitoring_metric_descriptor": {
+   "launch_stage": [
+    "ALPHA",
+    "BETA",
+    "DEPRECATED",
+    "EARLY_ACCESS",
+    "GA",
+    "LAUNCH_STAGE_UNSPECIFIED",
+    "PRELAUNCH",
+    "UNIMPLEMENTED"
+   ],
+   "metric_kind": [
+    "CUMULATIVE",
+    "DELTA",
+    "GAUGE",
+    "METRIC_KIND_UNSPECIFIED"
+   ],
+   "value_type": [
+    "BOOL",
+    "DISTRIBUTION",
+    "DOUBLE",
+    "INT64",
+    "STRING"
+   ]
+  },
+  "google_monitoring_slo": {
+   "calendar_period": [
+    "DAY",
+    "FORTNIGHT",
+    "MONTH",
+    "WEEK"
+   ]
+  },
+  "google_monitoring_uptime_check_config": {
+   "checker_type": [
+    "STATIC_IP_CHECKERS",
+    "VPC_CHECKERS"
+   ],
+   "content_type": [
+    "TYPE_UNSPECIFIED",
+    "URL_ENCODED",
+    "USER_PROVIDED"
+   ],
+   "json_matcher": [
+    "EXACT_MATCH",
+    "REGEX_MATCH"
+   ],
+   "matcher": [
+    "CONTAINS_STRING",
+    "MATCHES_JSON_PATH",
+    "MATCHES_REGEX",
+    "NOT_CONTAINS_STRING",
+    "NOT_MATCHES_JSON_PATH",
+    "NOT_MATCHES_REGEX"
+   ],
+   "request_method": [
+    "GET",
+    "METHOD_UNSPECIFIED",
+    "POST"
+   ],
+   "resource_type": [
+    "AWS_ELB_LOAD_BALANCER",
+    "INSTANCE",
+    "RESOURCE_TYPE_UNSPECIFIED"
+   ],
+   "status_class": [
+    "STATUS_CLASS_1XX",
+    "STATUS_CLASS_2XX",
+    "STATUS_CLASS_3XX",
+    "STATUS_CLASS_4XX",
+    "STATUS_CLASS_5XX",
+    "STATUS_CLASS_ANY"
+   ]
+  },
+  "google_netapp_backup_vault": {
+   "backup_vault_type": [
+    "BACKUP_VAULT_TYPE_UNSPECIFIED",
+    "CROSS_REGION",
+    "IN_REGION"
+   ]
+  },
+  "google_netapp_host_group": {
+   "os_type": [
+    "ESXI",
+    "LINUX",
+    "WINDOWS"
+   ]
+  },
+  "google_netapp_storage_pool": {
+   "mode": [
+    "DEFAULT",
+    "MODE_UNSPECIFIED",
+    "ONTAP"
+   ],
+   "qos_type": [
+    "AUTO",
+    "MANUAL",
+    "QOS_TYPE_UNSPECIFIED"
+   ],
+   "scale_type": [
+    "SCALE_TYPE_DEFAULT",
+    "SCALE_TYPE_SCALEOUT",
+    "SCALE_TYPE_UNSPECIFIED"
+   ],
+   "service_level": [
+    "EXTREME",
+    "FLEX",
+    "PREMIUM",
+    "STANDARD"
+   ],
+   "type": [
+    "FILE",
+    "STORAGE_POOL_TYPE_UNSPECIFIED",
+    "UNIFIED"
+   ]
+  },
+  "google_netapp_volume": {
+   "access_type": [
+    "READ_NONE",
+    "READ_ONLY",
+    "READ_WRITE"
+   ],
+   "hybrid_replication_type": [
+    "CONTINUOUS_REPLICATION",
+    "MIGRATION",
+    "ONPREM_REPLICATION",
+    "REVERSE_ONPREM_REPLICATION"
+   ],
+   "os_type": [
+    "ESXI",
+    "LINUX",
+    "WINDOWS"
+   ],
+   "protocols": [
+    "ISCSI",
+    "NFSV3",
+    "NFSV4",
+    "SMB"
+   ],
+   "replication_schedule": [
+    "DAILY",
+    "EVERY_10_MINUTES",
+    "HOURLY"
+   ],
+   "security_style": [
+    "NTFS",
+    "UNIX"
+   ],
+   "smb_settings": [
+    "ACCESS_BASED_ENUMERATION",
+    "BROWSABLE",
+    "CHANGE_NOTIFY",
+    "CONTINUOUSLY_AVAILABLE",
+    "ENCRYPT_DATA",
+    "NON_BROWSABLE",
+    "OPLOCKS",
+    "SHOW_PREVIOUS_VERSIONS",
+    "SHOW_SNAPSHOT"
+   ],
+   "squash_mode": [
+    "ALL_SQUASH",
+    "NO_ROOT_SQUASH",
+    "ROOT_SQUASH",
+    "SQUASH_MODE_UNSPECIFIED"
+   ],
+   "tier_action": [
+    "ENABLED",
+    "PAUSED"
+   ]
+  },
+  "google_netapp_volume_quota_rule": {
+   "type": [
+    "DEFAULT_GROUP_QUOTA",
+    "DEFAULT_USER_QUOTA",
+    "INDIVIDUAL_GROUP_QUOTA",
+    "INDIVIDUAL_USER_QUOTA"
+   ]
+  },
+  "google_netapp_volume_replication": {
+   "replication_schedule": [
+    "DAILY",
+    "EVERY_10_MINUTES",
+    "HOURLY"
+   ],
+   "tier_action": [
+    "ENABLED",
+    "PAUSED"
+   ]
+  },
+  "google_network_connectivity_gateway_advertised_route": {
+   "recipient": [
+    "ADVERTISE_TO_HUB",
+    "RECIPIENT_UNSPECIFIED"
+   ]
+  },
+  "google_network_connectivity_group": {
+   "name": [
+    "center",
+    "default",
+    "edge"
+   ]
+  },
+  "google_network_connectivity_hub": {
+   "policy_mode": [
+    "CUSTOM",
+    "PRESET"
+   ],
+   "preset_topology": [
+    "HYBRID_INSPECTION",
+    "MESH",
+    "STAR"
+   ]
+  },
+  "google_network_connectivity_internal_range": {
+   "allocation_strategy": [
+    "FIRST_AVAILABLE",
+    "FIRST_SMALLEST_FITTING",
+    "RANDOM",
+    "RANDOM_FIRST_N_AVAILABLE"
+   ],
+   "overlaps": [
+    "OVERLAP_EXISTING_SUBNET_RANGE",
+    "OVERLAP_ROUTE_RANGE"
+   ],
+   "peering": [
+    "FOR_PEER",
+    "FOR_SELF",
+    "NOT_SHARED"
+   ],
+   "purpose": [
+    "INTERNAL_ADDRESS",
+    "VPC_SUBNET"
+   ],
+   "usage": [
+    "EXTERNAL_TO_VPC",
+    "FOR_MIGRATION",
+    "FOR_VPC"
+   ]
+  },
+  "google_network_connectivity_policy_based_route": {
+   "protocol_version": [
+    "IPV4",
+    "IPV6"
+   ]
+  },
+  "google_network_connectivity_regional_endpoint": {
+   "access_type": [
+    "GLOBAL",
+    "REGIONAL"
+   ]
+  },
+  "google_network_connectivity_service_connection_policy": {
+   "error_type": [
+    "CONNECTION_ERROR_TYPE_UNSPECIFIED",
+    "ERROR_CONSUMER_SIDE",
+    "ERROR_INTERNAL",
+    "ERROR_PRODUCER_SIDE"
+   ],
+   "producer_instance_location": [
+    "CUSTOM_RESOURCE_HIERARCHY_LEVELS",
+    "PRODUCER_INSTANCE_LOCATION_UNSPECIFIED"
+   ],
+   "state": [
+    "ACTIVE",
+    "CREATING",
+    "DELETING",
+    "FAILED",
+    "STATE_UNSPECIFIED"
+   ]
+  },
+  "google_network_connectivity_spoke": {
+   "capacity": [
+    "CAPACITY_100_GBPS",
+    "CAPACITY_10_GBPS",
+    "CAPACITY_1_GBPS"
+   ]
+  },
+  "google_network_connectivity_transport": {
+   "stack_type": [
+    "IPV4_IPV6",
+    "IPV4_ONLY"
+   ]
+  },
+  "google_network_management_connectivity_test": {
+   "network_type": [
+    "GCP_NETWORK",
+    "INTERNET",
+    "NON_GCP_NETWORK"
+   ]
+  },
+  "google_network_management_organization_vpc_flow_logs_config": {
+   "cross_project_metadata": [
+    "CROSS_PROJECT_METADATA_DISABLED",
+    "CROSS_PROJECT_METADATA_ENABLED"
+   ]
+  },
+  "google_network_security_address_group": {
+   "purpose": [
+    "CLOUD_ARMOR",
+    "DEFAULT"
+   ],
+   "type": [
+    "IPV4",
+    "IPV6"
+   ]
+  },
+  "google_network_security_authorization_policy": {
+   "action": [
+    "ALLOW",
+    "DENY"
+   ]
+  },
+  "google_network_security_authz_policy": {
+   "action": [
+    "ALLOW",
+    "CUSTOM",
+    "DENY"
+   ],
+   "base_protocol_methods_option": [
+    "MATCH_BASE_PROTOCOL_METHODS",
+    "SKIP_BASE_PROTOCOL_METHODS"
+   ],
+   "load_balancing_scheme": [
+    "EXTERNAL_MANAGED",
+    "INTERNAL_MANAGED",
+    "INTERNAL_SELF_MANAGED"
+   ],
+   "policy_profile": [
+    "CONTENT_AUTHZ",
+    "REQUEST_AUTHZ"
+   ],
+   "principal_selector": [
+    "CLIENT_CERT_COMMON_NAME",
+    "CLIENT_CERT_DNS_NAME_SAN",
+    "CLIENT_CERT_URI_SAN",
+    "PRINCIPAL_SELECTOR_UNSPECIFIED"
+   ]
+  },
+  "google_network_security_backend_authentication_config": {
+   "well_known_roots": [
+    "NONE",
+    "PUBLIC_ROOTS"
+   ]
+  },
+  "google_network_security_firewall_endpoint": {
+   "timeout_action": [
+    "ALLOW",
+    "DENY"
+   ],
+   "wildfire_realtime_lookup_timeout_action": [
+    "ALLOW",
+    "DENY"
+   ]
+  },
+  "google_network_security_gateway_security_policy_rule": {
+   "basic_profile": [
+    "ALLOW",
+    "BASIC_PROFILE_UNSPECIFIED",
+    "DENY"
+   ]
+  },
+  "google_network_security_sac_realm": {
+   "security_service": [
+    "PALO_ALTO_PRISMA_ACCESS",
+    "SECURITY_SERVICE_UNSPECIFIED",
+    "SYMANTEC_CLOUD_SWG"
+   ]
+  },
+  "google_network_security_security_profile": {
+   "action": [
+    "ALERT",
+    "ALLOW",
+    "DEFAULT_ACTION",
+    "DENY",
+    "DISABLE",
+    "ENABLE",
+    "WILDFIRE_ALERT",
+    "WILDFIRE_ALLOW",
+    "WILDFIRE_DEFAULT_ACTION",
+    "WILDFIRE_DENY"
+   ],
+   "direction": [
+    "BOTH",
+    "DOWNLOAD",
+    "UPLOAD"
+   ],
+   "file_selection_mode": [
+    "ALL_FILE_TYPES",
+    "CUSTOM_FILE_TYPES"
+   ],
+   "filtering_action": [
+    "ALLOW",
+    "DENY"
+   ],
+   "protocol": [
+    "FTP",
+    "HTTP",
+    "HTTP2",
+    "IMAP",
+    "POP3",
+    "SMB",
+    "SMTP",
+    "WILDFIRE_FTP",
+    "WILDFIRE_HTTP",
+    "WILDFIRE_HTTP2",
+    "WILDFIRE_IMAP",
+    "WILDFIRE_POP3",
+    "WILDFIRE_SMB",
+    "WILDFIRE_SMTP"
+   ],
+   "severity": [
+    "CRITICAL",
+    "HIGH",
+    "INFORMATIONAL",
+    "LOW",
+    "MEDIUM"
+   ]
+  },
+  "google_network_security_server_tls_policy": {
+   "client_validation_mode": [
+    "ALLOW_INVALID_OR_MISSING_CLIENT_CERT",
+    "ALLOW_VALIDATION_RELAXATIONS",
+    "CLIENT_VALIDATION_MODE_UNSPECIFIED",
+    "REJECT_INVALID"
+   ],
+   "client_validation_relaxations": [
+    "ALLOW_EXPIRED_LEAF_CERTIFICATE",
+    "ALLOW_MISSING_EKU",
+    "ALLOW_SHA1_HASHING"
+   ]
+  },
+  "google_network_security_tls_inspection_policy": {
+   "certificate_issuance_mode": [
+    "DIRECT_LEAF_PROVISIONING",
+    "LOCAL_INTERMEDIATE_CA_SIGNING"
+   ],
+   "min_tls_version": [
+    "TLS_1_0",
+    "TLS_1_1",
+    "TLS_1_2",
+    "TLS_1_3",
+    "TLS_VERSION_UNSPECIFIED"
+   ],
+   "tls_feature_profile": [
+    "PROFILE_COMPATIBLE",
+    "PROFILE_CUSTOM",
+    "PROFILE_MODERN",
+    "PROFILE_RESTRICTED",
+    "PROFILE_UNSPECIFIED"
+   ]
+  },
+  "google_network_services_agent_connectivity_template": {
+   "access_path": [
+    "AGENT_TO_ANYWHERE",
+    "CLIENT_TO_AGENT"
+   ],
+   "access_types": [
+    "PRIVATE",
+    "PUBLIC"
+   ],
+   "additional_roots": [
+    "NO_ADDITIONAL_ROOTS",
+    "PUBLICLY_TRUSTED_ROOTS"
+   ],
+   "agent_compute": [
+    "CLOUD_RUN",
+    "GKE"
+   ],
+   "deployment_model": [
+    "AMBIENT",
+    "CENTRALIZED"
+   ],
+   "vpc_egress": [
+    "ALL_TRAFFIC",
+    "PRIVATE_RANGES_ONLY"
+   ]
+  },
+  "google_network_services_agent_gateway": {
+   "governed_access_path": [
+    "AGENT_TO_ANYWHERE",
+    "CLIENT_TO_AGENT"
+   ]
+  },
+  "google_network_services_authz_extension": {
+   "load_balancing_scheme": [
+    "EXTERNAL_MANAGED",
+    "INTERNAL_MANAGED"
+   ],
+   "wire_format": [
+    "EXT_AUTHZ_GRPC",
+    "EXT_PROC_GRPC",
+    "WIRE_FORMAT_UNSPECIFIED"
+   ]
+  },
+  "google_network_services_edge_cache_origin": {
+   "flex_shielding_regions": [
+    "AFRICA_SOUTH1",
+    "EUROPE_WEST3",
+    "ME_CENTRAL1",
+    "US_EAST5"
+   ],
+   "protocol": [
+    "HTTP",
+    "HTTP2",
+    "HTTPS"
+   ],
+   "retry_conditions": [
+    "CONNECT_FAILURE",
+    "FORBIDDEN",
+    "GATEWAY_ERROR",
+    "HTTP_5XX",
+    "NOT_FOUND",
+    "RETRIABLE_4XX"
+   ]
+  },
+  "google_network_services_edge_cache_service": {
+   "actions": [
+    "GENERATE_COOKIE",
+    "GENERATE_TOKEN_HLS_COOKIELESS",
+    "PROPAGATE_TOKEN_HLS_COOKIELESS"
+   ],
+   "allowed_signature_algorithms": [
+    "ED25519",
+    "HMAC_SHA1",
+    "HMAC_SHA_256"
+   ],
+   "cache_mode": [
+    "BYPASS_CACHE",
+    "CACHE_ALL_STATIC",
+    "FORCE_CACHE_ALL",
+    "USE_ORIGIN_HEADERS"
+   ],
+   "compression_mode": [
+    "AUTOMATIC",
+    "DISABLED"
+   ],
+   "signed_request_mode": [
+    "DISABLED",
+    "REQUIRE_SIGNATURES",
+    "REQUIRE_TOKENS"
+   ]
+  },
+  "google_network_services_endpoint_policy": {
+   "metadata_label_match_criteria": [
+    "MATCH_ALL",
+    "MATCH_ANY"
+   ],
+   "type": [
+    "GRPC_SERVER",
+    "SIDECAR_PROXY"
+   ]
+  },
+  "google_network_services_gateway": {
+   "envoy_headers": [
+    "DEBUG_HEADERS",
+    "NONE"
+   ],
+   "ip_version": [
+    "IPV4",
+    "IPV6"
+   ],
+   "routing_mode": [
+    "EXPLICIT_ROUTING_MODE",
+    "NEXT_HOP_ROUTING_MODE"
+   ],
+   "type": [
+    "OPEN_MESH",
+    "SECURE_WEB_GATEWAY"
+   ]
+  },
+  "google_network_services_grpc_route": {
+   "retry_conditions": [
+    "cancelled",
+    "connect-failure",
+    "deadline-exceeded",
+    "refused-stream",
+    "resource-exhausted",
+    "unavailable"
+   ],
+   "type": [
+    "EXACT",
+    "REGULAR_EXPRESSION",
+    "TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_network_services_lb_route_extension": {
+   "load_balancing_scheme": [
+    "EXTERNAL_MANAGED",
+    "INTERNAL_MANAGED"
+   ],
+   "request_body_send_mode": [
+    "BODY_SEND_MODE_FULL_DUPLEX_STREAMED",
+    "BODY_SEND_MODE_STREAMED",
+    "BODY_SEND_MODE_UNSPECIFIED"
+   ],
+   "supported_events": [
+    "REQUEST_BODY",
+    "REQUEST_HEADERS",
+    "REQUEST_TRAILERS"
+   ]
+  },
+  "google_network_services_lb_traffic_extension": {
+   "load_balancing_scheme": [
+    "EXTERNAL_MANAGED",
+    "INTERNAL_MANAGED"
+   ],
+   "request_body_send_mode": [
+    "BODY_SEND_MODE_FULL_DUPLEX_STREAMED",
+    "BODY_SEND_MODE_STREAMED"
+   ],
+   "response_body_send_mode": [
+    "BODY_SEND_MODE_FULL_DUPLEX_STREAMED",
+    "BODY_SEND_MODE_STREAMED"
+   ]
+  },
+  "google_network_services_mesh": {
+   "envoy_headers": [
+    "DEBUG_HEADERS",
+    "NONE"
+   ]
+  },
+  "google_network_services_service_lb_policies": {
+   "isolation_granularity": [
+    "ISOLATION_GRANULARITY_UNSPECIFIED",
+    "REGION"
+   ],
+   "isolation_mode": [
+    "ISOLATION_MODE_UNSPECIFIED",
+    "NEAREST",
+    "STRICT"
+   ],
+   "load_balancing_algorithm": [
+    "SPRAY_TO_REGION",
+    "SPRAY_TO_WORLD",
+    "WATERFALL_BY_REGION",
+    "WATERFALL_BY_ZONE"
+   ]
+  },
+  "google_network_services_wasm_plugin": {
+   "min_log_level": [
+    "CRITICAL",
+    "DEBUG",
+    "ERROR",
+    "INFO",
+    "LOG_LEVEL_UNSPECIFIED",
+    "TRACE",
+    "WARN"
+   ]
+  },
+  "google_oracle_database_cloud_exadata_infrastructure": {
+   "patching_mode": [
+    "NONROLLING",
+    "ROLLING"
+   ]
+  },
+  "google_org_policy_custom_constraint": {
+   "action_type": [
+    "ALLOW",
+    "DENY"
+   ]
+  },
+  "google_os_config_guest_policies": {
+   "archive_type": [
+    "DEB",
+    "DEB_SRC"
+   ],
+   "desired_state": [
+    "INSTALLED",
+    "REMOVED",
+    "UPDATED"
+   ],
+   "interpreter": [
+    "POWERSHELL",
+    "SHELL"
+   ],
+   "manager": [
+    "ANY",
+    "APT",
+    "GOO",
+    "YUM",
+    "ZYPPER"
+   ],
+   "type": [
+    "TAR",
+    "TAR_BZIP",
+    "TAR_GZIP",
+    "TAR_LZMA",
+    "TAR_XZ",
+    "ZIP"
+   ]
+  },
+  "google_os_config_patch_deployment": {
+   "classifications": [
+    "CRITICAL",
+    "DEFINITION",
+    "DRIVER",
+    "FEATURE_PACK",
+    "SECURITY",
+    "SERVICE_PACK",
+    "TOOL",
+    "UPDATE",
+    "UPDATE_ROLLUP"
+   ],
+   "day_of_week": [
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ],
+   "interpreter": [
+    "POWERSHELL",
+    "SHELL"
+   ],
+   "mode": [
+    "CONCURRENT_ZONES",
+    "ZONE_BY_ZONE"
+   ],
+   "reboot_config": [
+    "ALWAYS",
+    "DEFAULT",
+    "NEVER"
+   ],
+   "type": [
+    "DIST",
+    "UPGRADE"
+   ]
+  },
+  "google_os_config_v2_policy_orchestrator_for_folder": {
+   "archive_type": [
+    "DEB",
+    "DEB_SRC"
+   ],
+   "desired_state": [
+    "INSTALLED",
+    "REMOVED"
+   ],
+   "interpreter": [
+    "NONE",
+    "POWERSHELL",
+    "SHELL"
+   ],
+   "mode": [
+    "ENFORCEMENT",
+    "VALIDATION"
+   ]
+  },
+  "google_parameter_manager_parameter": {
+   "format": [
+    "JSON",
+    "UNFORMATTED",
+    "YAML"
+   ]
+  },
+  "google_parameter_manager_regional_parameter": {
+   "format": [
+    "JSON",
+    "UNFORMATTED",
+    "YAML"
+   ]
+  },
+  "google_parameter_manager_regional_template": {
+   "format": [
+    "TEMPLATE_FORMAT_JSON",
+    "TEMPLATE_FORMAT_YAML"
+   ]
+  },
+  "google_parameter_manager_template": {
+   "format": [
+    "TEMPLATE_FORMAT_JSON",
+    "TEMPLATE_FORMAT_YAML"
+   ]
+  },
+  "google_privateca_ca_pool": {
+   "encoding_format": [
+    "DER",
+    "PEM"
+   ],
+   "signature_algorithm": [
+    "ECDSA_P256",
+    "ECDSA_P384",
+    "EDDSA_25519"
+   ],
+   "tier": [
+    "DEVOPS",
+    "ENTERPRISE"
+   ]
+  },
+  "google_privateca_certificate_authority": {
+   "algorithm": [
+    "EC_P256_SHA256",
+    "EC_P384_SHA384",
+    "RSA_PKCS1_2048_SHA256",
+    "RSA_PKCS1_3072_SHA256",
+    "RSA_PKCS1_4096_SHA256",
+    "RSA_PSS_2048_SHA256",
+    "RSA_PSS_3072_SHA256",
+    "RSA_PSS_4096_SHA256",
+    "SIGN_HASH_ALGORITHM_UNSPECIFIED"
+   ],
+   "type": [
+    "SELF_SIGNED",
+    "SUBORDINATE"
+   ]
+  },
+  "google_privileged_access_manager_settings": {
+   "entitlement_assigned": [
+    "DISABLED",
+    "ENABLED",
+    "NOTIFICATION_MODE_UNSPECIFIED"
+   ],
+   "grant_activated": [
+    "DISABLED",
+    "ENABLED",
+    "NOTIFICATION_MODE_UNSPECIFIED"
+   ],
+   "grant_activation_failed": [
+    "DISABLED",
+    "ENABLED",
+    "NOTIFICATION_MODE_UNSPECIFIED"
+   ],
+   "grant_denied": [
+    "DISABLED",
+    "ENABLED",
+    "NOTIFICATION_MODE_UNSPECIFIED"
+   ],
+   "grant_ended": [
+    "DISABLED",
+    "ENABLED",
+    "NOTIFICATION_MODE_UNSPECIFIED"
+   ],
+   "grant_expired": [
+    "DISABLED",
+    "ENABLED",
+    "NOTIFICATION_MODE_UNSPECIFIED"
+   ],
+   "grant_externally_modified": [
+    "DISABLED",
+    "ENABLED",
+    "NOTIFICATION_MODE_UNSPECIFIED"
+   ],
+   "grant_revoked": [
+    "DISABLED",
+    "ENABLED",
+    "NOTIFICATION_MODE_UNSPECIFIED"
+   ],
+   "pending_approval": [
+    "DISABLED",
+    "ENABLED",
+    "NOTIFICATION_MODE_UNSPECIFIED"
+   ]
+  },
+  "google_pubsub_lite_subscription": {
+   "delivery_requirement": [
+    "DELIVERY_REQUIREMENT_UNSPECIFIED",
+    "DELIVER_AFTER_STORED",
+    "DELIVER_IMMEDIATELY"
+   ]
+  },
+  "google_pubsub_schema": {
+   "type": [
+    "AVRO",
+    "PROTOCOL_BUFFER",
+    "TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_pubsub_subscription": {
+   "compression_mode": [
+    "COMPRESS",
+    "DECOMPRESS"
+   ]
+  },
+  "google_pubsub_topic": {
+   "compression_mode": [
+    "COMPRESS",
+    "DECOMPRESS"
+   ],
+   "encoding": [
+    "BINARY",
+    "ENCODING_UNSPECIFIED",
+    "JSON"
+   ],
+   "severity": [
+    "DEBUG",
+    "DISABLED",
+    "ERROR",
+    "INFO",
+    "SEVERITY_UNSPECIFIED",
+    "WARNING"
+   ]
+  },
+  "google_redis_cluster": {
+   "append_fsync": [
+    "ALWAYS",
+    "APPEND_FSYNC_UNSPECIFIED",
+    "EVERYSEC",
+    "NO"
+   ],
+   "authorization_mode": [
+    "AUTH_MODE_DISABLED",
+    "AUTH_MODE_IAM_AUTH",
+    "AUTH_MODE_TOKEN_AUTH",
+    "AUTH_MODE_UNSPECIFIED"
+   ],
+   "cluster_role": [
+    "PRIMARY",
+    "SECONDARY"
+   ],
+   "day": [
+    "DAY_OF_WEEK_UNSPECIFIED",
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ],
+   "mode": [
+    "AOF",
+    "DISABLED",
+    "MULTI_ZONE",
+    "PERSISTENCE_MODE_UNSPECIFIED",
+    "RDB",
+    "SINGLE_ZONE"
+   ],
+   "node_type": [
+    "REDIS_HIGHCPU_MEDIUM",
+    "REDIS_HIGHMEM_2XLARGE",
+    "REDIS_HIGHMEM_MEDIUM",
+    "REDIS_HIGHMEM_XLARGE",
+    "REDIS_SHARED_CORE_NANO",
+    "REDIS_STANDARD_LARGE",
+    "REDIS_STANDARD_SMALL"
+   ],
+   "rdb_snapshot_period": [
+    "ONE_HOUR",
+    "SIX_HOURS",
+    "SNAPSHOT_PERIOD_UNSPECIFIED",
+    "TWELVE_HOURS",
+    "TWENTY_FOUR_HOURS"
+   ],
+   "server_ca_mode": [
+    "SERVER_CA_MODE_CUSTOMER_MANAGED_CAS_CA",
+    "SERVER_CA_MODE_GOOGLE_MANAGED_PER_INSTANCE_CA",
+    "SERVER_CA_MODE_GOOGLE_MANAGED_SHARED_CA",
+    "SERVER_CA_MODE_UNSPECIFIED"
+   ],
+   "transit_encryption_mode": [
+    "TRANSIT_ENCRYPTION_MODE_DISABLED",
+    "TRANSIT_ENCRYPTION_MODE_SERVER_AUTHENTICATION",
+    "TRANSIT_ENCRYPTION_MODE_UNSPECIFIED"
+   ]
+  },
+  "google_redis_instance": {
+   "connect_mode": [
+    "DIRECT_PEERING",
+    "PRIVATE_SERVICE_ACCESS"
+   ],
+   "day": [
+    "DAY_OF_WEEK_UNSPECIFIED",
+    "FRIDAY",
+    "MONDAY",
+    "SATURDAY",
+    "SUNDAY",
+    "THURSDAY",
+    "TUESDAY",
+    "WEDNESDAY"
+   ],
+   "persistence_mode": [
+    "DISABLED",
+    "RDB"
+   ],
+   "rdb_snapshot_period": [
+    "ONE_HOUR",
+    "SIX_HOURS",
+    "TWELVE_HOURS",
+    "TWENTY_FOUR_HOURS"
+   ],
+   "read_replicas_mode": [
+    "READ_REPLICAS_DISABLED",
+    "READ_REPLICAS_ENABLED"
+   ],
+   "tier": [
+    "BASIC",
+    "STANDARD_HA"
+   ],
+   "transit_encryption_mode": [
+    "DISABLED",
+    "SERVER_AUTHENTICATION"
+   ]
+  },
+  "google_resource_manager_boundary": {
+   "state": [
+    "ACTIVE",
+    "CREATING"
+   ]
+  },
+  "google_saas_runtime_release": {
+   "type": [
+    "BOOL",
+    "INT",
+    "STRING",
+    "TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_saas_runtime_rollout_kind": {
+   "update_unit_kind_strategy": [
+    "UPDATE_UNIT_KIND_STRATEGY_NEVER",
+    "UPDATE_UNIT_KIND_STRATEGY_ON_START"
+   ]
+  },
+  "google_scc_event_threat_detection_custom_module": {
+   "enablement_state": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "google_scc_folder_custom_module": {
+   "enablement_state": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "severity": [
+    "CRITICAL",
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ]
+  },
+  "google_scc_management_folder_security_health_analytics_custom_module": {
+   "enablement_state": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "severity": [
+    "CRITICAL",
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ]
+  },
+  "google_scc_management_organization_event_threat_detection_custom_module": {
+   "enablement_state": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "google_scc_management_organization_security_health_analytics_custom_module": {
+   "enablement_state": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "severity": [
+    "CRITICAL",
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ]
+  },
+  "google_scc_management_project_security_health_analytics_custom_module": {
+   "enablement_state": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "severity": [
+    "CRITICAL",
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ]
+  },
+  "google_scc_mute_config": {
+   "type": [
+    "DYNAMIC",
+    "MUTE_CONFIG_TYPE_UNSPECIFIED",
+    "STATIC"
+   ]
+  },
+  "google_scc_organization_custom_module": {
+   "enablement_state": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "severity": [
+    "CRITICAL",
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ]
+  },
+  "google_scc_project_custom_module": {
+   "enablement_state": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "severity": [
+    "CRITICAL",
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ]
+  },
+  "google_secure_source_manager_hook": {
+   "events": [
+    "PULL_REQUEST",
+    "PULL_REQUEST_COMMENT",
+    "PUSH"
+   ]
+  },
+  "google_security_scanner_scan_config": {
+   "export_to_security_command_center": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "target_platforms": [
+    "APP_ENGINE",
+    "COMPUTE"
+   ],
+   "user_agent": [
+    "CHROME_ANDROID",
+    "CHROME_LINUX",
+    "SAFARI_IPHONE",
+    "USER_AGENT_UNSPECIFIED"
+   ]
+  },
+  "google_securityposture_posture": {
+   "action_type": [
+    "ALLOW",
+    "DENY"
+   ],
+   "module_enablement_state": [
+    "DISABLED",
+    "ENABLED",
+    "ENABLEMENT_STATE_UNSPECIFIED"
+   ],
+   "severity": [
+    "CRITICAL",
+    "HIGH",
+    "LOW",
+    "MEDIUM",
+    "SEVERITY_UNSPECIFIED"
+   ],
+   "state": [
+    "ACTIVE",
+    "DEPRECATED",
+    "DRAFT"
+   ]
+  },
+  "google_site_verification_web_resource": {
+   "type": [
+    "INET_DOMAIN",
+    "SITE"
+   ],
+   "verification_method": [
+    "ANALYTICS",
+    "DNS_CNAME",
+    "DNS_TXT",
+    "FILE",
+    "META",
+    "TAG_MANAGER"
+   ]
+  },
+  "google_sourcerepo_repository": {
+   "message_format": [
+    "JSON",
+    "PROTOBUF"
+   ]
+  },
+  "google_spanner_backup_schedule": {
+   "encryption_type": [
+    "CUSTOMER_MANAGED_ENCRYPTION",
+    "GOOGLE_DEFAULT_ENCRYPTION",
+    "USE_DATABASE_ENCRYPTION"
+   ]
+  },
+  "google_spanner_database": {
+   "database_dialect": [
+    "GOOGLE_STANDARD_SQL",
+    "POSTGRESQL"
+   ]
+  },
+  "google_spanner_instance": {
+   "default_backup_schedule_type": [
+    "AUTOMATIC",
+    "NONE"
+   ],
+   "edition": [
+    "EDITION_UNSPECIFIED",
+    "ENTERPRISE",
+    "ENTERPRISE_PLUS",
+    "STANDARD"
+   ],
+   "instance_type": [
+    "FREE_INSTANCE",
+    "PROVISIONED"
+   ]
+  },
+  "google_spanner_instance_config": {
+   "type": [
+    "READ_ONLY",
+    "READ_WRITE",
+    "WITNESS"
+   ]
+  },
+  "google_sql_database_instance": {
+   "activation_policy": [
+    "ALWAYS",
+    "NEVER",
+    "ON_DEMAND"
+   ],
+   "active_environment": [
+    "SOURCE",
+    "TARGET"
+   ],
+   "database_center_integration": [
+    "DISABLED",
+    "ENABLED"
+   ],
+   "database_version": [
+    "MYSQL_5_6",
+    "MYSQL_5_7",
+    "MYSQL_8_0",
+    "MYSQL_8_4",
+    "POSTGRES_10",
+    "POSTGRES_11",
+    "POSTGRES_12",
+    "POSTGRES_13",
+    "POSTGRES_14",
+    "POSTGRES_15",
+    "POSTGRES_16",
+    "POSTGRES_17",
+    "POSTGRES_18",
+    "POSTGRES_9_6",
+    "SQLSERVER_2022_ENTERPRISE",
+    "SQLSERVER_2022_EXPRESS",
+    "SQLSERVER_2022_STANDARD",
+    "SQLSERVER_2022_WEB",
+    "SQLSERVER_2025_ENTERPRISE",
+    "SQLSERVER_2025_EXPRESS",
+    "SQLSERVER_2025_STANDARD",
+    "SQLSERVER_2025_WEB"
+   ],
+   "server_ca_mode": [
+    "CUSTOMER_MANAGED_CAS_CA",
+    "GOOGLE_MANAGED_CAS_CA",
+    "GOOGLE_MANAGED_INTERNAL_CA"
+   ],
+   "server_certificate_rotation_mode": [
+    "AUTOMATIC_ROTATION_DURING_MAINTENANCE",
+    "NO_AUTOMATIC_ROTATION"
+   ],
+   "ssl_mode": [
+    "ALLOW_UNENCRYPTED_AND_ENCRYPTED",
+    "ENCRYPTED_ONLY",
+    "TRUSTED_CLIENT_CERTIFICATE_REQUIRED"
+   ],
+   "transaction_kill_type": [
+    "ALL_TRANSACTIONS",
+    "READ_ONLY_TRANSACTIONS",
+    "TRANSACTION_KILL_TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_sql_user": {
+   "iam_status": [
+    "ACTIVE",
+    "IAM_STATUS_UNSPECIFIED",
+    "INACTIVE"
+   ]
+  },
+  "google_storage_anywhere_cache": {
+   "admission_policy": [
+    "admit-on-first-miss",
+    "admit-on-second-miss"
+   ]
+  },
+  "google_storage_batch_operations_job": {
+   "log_action_states": [
+    "FAILED",
+    "SUCCEEDED"
+   ],
+   "storage_class": [
+    "ARCHIVE",
+    "COLDLINE",
+    "NEARLINE",
+    "STANDARD"
+   ]
+  },
+  "google_storage_bucket": {
+   "matches_storage_class": [
+    "ARCHIVE",
+    "COLDLINE",
+    "DURABLE_REDUCED_AVAILABILITY",
+    "MULTI_REGIONAL",
+    "NEARLINE",
+    "REGIONAL",
+    "STANDARD"
+   ],
+   "mode": [
+    "Disabled",
+    "Enabled"
+   ],
+   "storage_class": [
+    "ARCHIVE",
+    "COLDLINE",
+    "MULTI_REGIONAL",
+    "NEARLINE",
+    "REGIONAL",
+    "STANDARD"
+   ],
+   "terminal_storage_class": [
+    "ARCHIVE",
+    "NEARLINE"
+   ],
+   "type": [
+    "AbortIncompleteMultipartUpload",
+    "Delete",
+    "SetStorageClass"
+   ],
+   "with_state": [
+    "ANY",
+    "ARCHIVED",
+    "LIVE"
+   ]
+  },
+  "google_storage_bucket_access_control": {
+   "role": [
+    "OWNER",
+    "READER",
+    "WRITER"
+   ]
+  },
+  "google_storage_bucket_object": {
+   "mode": [
+    "Locked",
+    "Unlocked"
+   ],
+   "storage_class": [
+    "ARCHIVE",
+    "COLDLINE",
+    "MULTI_REGIONAL",
+    "NEARLINE",
+    "REGIONAL"
+   ]
+  },
+  "google_storage_default_object_access_control": {
+   "role": [
+    "OWNER",
+    "READER"
+   ],
+   "team": [
+    "editors",
+    "owners",
+    "viewers"
+   ]
+  },
+  "google_storage_ftp_server": {
+   "access_type": [
+    "EXTERNAL",
+    "INTERNAL"
+   ]
+  },
+  "google_storage_ftp_user": {
+   "permission": [
+    "READ_ONLY",
+    "READ_WRITE"
+   ]
+  },
+  "google_storage_hmac_key": {
+   "state": [
+    "ACTIVE",
+    "INACTIVE"
+   ]
+  },
+  "google_storage_insights_dataset_config": {
+   "type": [
+    "IDENTITY_TYPE_PER_CONFIG",
+    "IDENTITY_TYPE_PER_PROJECT"
+   ]
+  },
+  "google_storage_insights_report_config": {
+   "frequency": [
+    "DAILY",
+    "WEEKLY"
+   ]
+  },
+  "google_storage_managed_folder": {
+   "ingest_on_write": [
+    "enabled",
+    "unspecified"
+   ]
+  },
+  "google_storage_notification": {
+   "event_types": [
+    "OBJECT_ARCHIVE",
+    "OBJECT_DELETE",
+    "OBJECT_FINALIZE",
+    "OBJECT_METADATA_UPDATE"
+   ],
+   "payload_format": [
+    "JSON_API_V1",
+    "NONE"
+   ]
+  },
+  "google_storage_object_access_control": {
+   "role": [
+    "OWNER",
+    "READER"
+   ],
+   "team": [
+    "editors",
+    "owners",
+    "viewers"
+   ]
+  },
+  "google_storage_transfer_job": {
+   "event_types": [
+    "TRANSFER_OPERATION_ABORTED",
+    "TRANSFER_OPERATION_FAILED",
+    "TRANSFER_OPERATION_SUCCESS"
+   ],
+   "log_action_states": [
+    "FAILED",
+    "SUCCEEDED"
+   ],
+   "log_actions": [
+    "COPY",
+    "DELETE",
+    "FIND"
+   ],
+   "payload_format": [
+    "JSON",
+    "NONE"
+   ]
+  },
+  "google_tags_tag_key": {
+   "purpose": [
+    "DATA_GOVERNANCE",
+    "GCE_FIREWALL"
+   ]
+  },
+  "google_tpu_v2_vm": {
+   "mode": [
+    "READ_ONLY",
+    "READ_WRITE"
+   ]
+  },
+  "google_transcoder_job": {
+   "type": [
+    "DASH",
+    "HLS",
+    "MANIFEST_TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_transcoder_job_template": {
+   "type": [
+    "DASH",
+    "HLS",
+    "MANIFEST_TYPE_UNSPECIFIED"
+   ]
+  },
+  "google_vector_search_index": {
+   "distance_metric": [
+    "COSINE_DISTANCE",
+    "DOT_PRODUCT"
+   ],
+   "feature_norm_type": [
+    "FEATURE_NORM_TYPE_UNSPECIFIED",
+    "NONE",
+    "UNIT_L2_NORM"
+   ],
+   "mode": [
+    "MODE_UNSPECIFIED",
+    "PERFORMANCE_OPTIMIZED",
+    "STORAGE_OPTIMIZED"
+   ]
+  },
+  "google_vertex_ai_custom_job": {
+   "boot_disk_type": [
+    "hyperdisk-balanced",
+    "pd-balanced",
+    "pd-ssd",
+    "pd-standard"
+   ],
+   "reservation_affinity_type": [
+    "ANY_RESERVATION",
+    "NO_RESERVATION",
+    "SPECIFIC_RESERVATION"
+   ],
+   "strategy": [
+    "FLEX_START",
+    "SPOT",
+    "STANDARD"
+   ]
+  },
+  "google_vertex_ai_evaluation_item": {
+   "evaluation_item_type": [
+    "REQUEST",
+    "RESULT"
+   ],
+   "importance": [
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+   ]
+  },
+  "google_vertex_ai_feature_online_store_featureview": {
+   "distance_measure_type": [
+    "COSINE_DISTANCE",
+    "DOT_PRODUCT_DISTANCE",
+    "SQUARED_L2_DISTANCE"
+   ]
+  },
+  "google_vertex_ai_model": {
+   "exportable_contents": [
+    "ARTIFACT",
+    "IMAGE"
+   ]
+  },
+  "google_vertex_ai_model_development_cluster": {
+   "boot_disk_type": [
+    "hyperdisk-balanced",
+    "pd-ssd",
+    "pd-standard"
+   ],
+   "update_mode": [
+    "USER_AND_SERVICE",
+    "USER_ONLY"
+   ]
+  },
+  "google_vertex_ai_persistent_resource": {
+   "boot_disk_type": [
+    "hyperdisk-balanced",
+    "pd-ssd",
+    "pd-standard"
+   ]
+  },
+  "google_vertex_ai_pipeline_job": {
+   "failure_policy": [
+    "PIPELINE_FAILURE_POLICY_FAIL_FAST",
+    "PIPELINE_FAILURE_POLICY_FAIL_SLOW",
+    "PIPELINE_FAILURE_POLICY_UNSPECIFIED"
+   ],
+   "task_resource_unavailable_timeout_behavior": [
+    "FAIL",
+    "FALL_BACK_TO_ON_DEMAND",
+    "TASK_RESOURCE_UNAVAILABLE_TIMEOUT_BEHAVIOR_UNSPECIFIED"
+   ]
+  },
+  "google_vertex_ai_publisher_model_config": {
+   "state": [
+    "DISABLED",
+    "ENABLED"
+   ]
+  },
+  "google_vertex_ai_reasoning_engine": {
+   "agent_server_mode": [
+    "EXPERIMENTAL",
+    "STABLE"
+   ],
+   "language": [
+    "BASH",
+    "LANGUAGE_UNSPECIFIED",
+    "PYTHON"
+   ],
+   "outcome": [
+    "OUTCOME_DEADLINE_EXCEEDED",
+    "OUTCOME_FAILED",
+    "OUTCOME_OK",
+    "OUTCOME_UNSPECIFIED"
+   ]
+  },
+  "google_vmmigration_group": {
+   "migration_target_type": [
+    "MIGRATION_TARGET_TYPE_DISKS",
+    "MIGRATION_TARGET_TYPE_GCE"
+   ]
+  },
+  "google_vmwareengine_external_access_rule": {
+   "action": [
+    "ALLOW",
+    "DENY"
+   ]
+  },
+  "google_vmwareengine_network_peering": {
+   "peer_network_type": [
+    "DELL_POWERSCALE",
+    "GOOGLE_CLOUD_NETAPP_VOLUMES",
+    "NETAPP_CLOUD_VOLUMES",
+    "PRIVATE_SERVICES_ACCESS",
+    "STANDARD",
+    "THIRD_PARTY_SERVICE",
+    "VMWARE_ENGINE_NETWORK"
+   ]
+  },
+  "google_vmwareengine_private_cloud": {
+   "type": [
+    "CMEK",
+    "GMEK",
+    "STANDARD",
+    "STRETCHED",
+    "TIME_LIMITED"
+   ]
+  },
+  "google_workbench_instance": {
+   "consume_reservation_type": [
+    "RESERVATION_ANY",
+    "RESERVATION_NONE",
+    "RESERVATION_SPECIFIC"
+   ],
+   "disk_encryption": [
+    "CMEK",
+    "GMEK"
+   ],
+   "disk_type": [
+    "HYPERDISK_BALANCED",
+    "HYPERDISK_BALANCED_HIGH_AVAILABILITY",
+    "HYPERDISK_EXTREME",
+    "HYPERDISK_ML",
+    "HYPERDISK_THROUGHPUT",
+    "PD_BALANCED",
+    "PD_EXTREME",
+    "PD_SSD",
+    "PD_STANDARD"
+   ],
+   "nic_type": [
+    "GVNIC",
+    "VIRTIO_NET"
+   ],
+   "type": [
+    "NVIDIA_A100_80GB",
+    "NVIDIA_B200",
+    "NVIDIA_H100_80GB",
+    "NVIDIA_H100_MEGA_80GB",
+    "NVIDIA_H200_141GB",
+    "NVIDIA_L4",
+    "NVIDIA_RTX6000",
+    "NVIDIA_TESLA_A100",
+    "NVIDIA_TESLA_P100",
+    "NVIDIA_TESLA_P100_VWS",
+    "NVIDIA_TESLA_P4",
+    "NVIDIA_TESLA_P4_VWS",
+    "NVIDIA_TESLA_T4",
+    "NVIDIA_TESLA_T4_VWS",
+    "NVIDIA_TESLA_V100"
+   ]
+  },
+  "google_workflows_workflow": {
+   "call_log_level": [
+    "CALL_LOG_LEVEL_UNSPECIFIED",
+    "LOG_ALL_CALLS",
+    "LOG_ERRORS_ONLY",
+    "LOG_NONE"
+   ],
+   "execution_history_level": [
+    "EXECUTION_HISTORY_BASIC",
+    "EXECUTION_HISTORY_DETAILED",
+    "EXECUTION_HISTORY_LEVEL_UNSPECIFIED"
+   ]
+  },
+  "google_workstations_workstation_config": {
+   "consume_reservation_type": [
+    "ANY_RESERVATION",
+    "NO_RESERVATION",
+    "SPECIFIC_RESERVATION"
+   ],
+   "idle_action": [
+    "STOP",
+    "SUSPEND"
+   ],
+   "reclaim_policy": [
+    "DELETE",
+    "RETAIN"
+   ]
+  }
+ }
+}

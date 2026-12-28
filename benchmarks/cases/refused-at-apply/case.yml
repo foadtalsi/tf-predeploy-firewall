@@ -1,0 +1,9 @@
+description: Settings the cloud refuses when they are applied, and valid ones that look alike.
+expect:
+  - {rule: refused_at_apply, target: "aws_ecs_task_definition.number_in_the_environment"}
+  - {rule: refused_at_apply, target: "aws_dynamodb_table.stream_without_view"}
+  - {rule: refused_at_apply, target: "google_sql_database_instance.size_of_another_edition"}
+must_not_report:
+  - {rule: refused_at_apply, target: "aws_ecs_task_definition.valid"}
+  - {rule: refused_at_apply, target: "aws_dynamodb_table.valid"}
+  - {rule: refused_at_apply, target: "google_sql_database_instance.valid"}

@@ -5,17 +5,24 @@ The schema packs cover resources. This script writes what else a configuration c
 - `src/tfpdf/schema/data_sources/<provider>.json.gz`: the arguments and attributes of every data
   source and of the `provider` block, from `terraform providers schema -json`;
 - `src/tfpdf/schema/registry_modules/modules.json.gz`: the inputs and outputs of the most used
-  modules of the public registry, for the last release of each major version.
+  modules of the public registry, for the last release of each major version;
+- `src/tfpdf/schema/identifiers/azurerm.json.gz`: what the `id` of each Azure resource names.
 
 Run it before a release, with Terraform installed:
 
-    python tools/update_signatures.py
+    python tools/update_signatures.py [--answers DIRECTORY] [--azure-documentation DIRECTORY]
+
+A provider's schema does not say which values an argument accepts. `--answers` gives a directory of
+`<provider>.json.gz` files that do, collected by giving wrong values to `terraform validate`. Without
+it, only the kind of each argument is written.
 """
 
 from __future__ import annotations
 
+import argparse
 import gzip
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -23,6 +30,9 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
+
+from tfpdf.schema.arguments import describe
+from tfpdf.schema.signatures import azure_identifier
 
 SCHEMA = Path(__file__).resolve().parent.parent / "src" / "tfpdf" / "schema"
 REGISTRY = "https://registry.terraform.io/v1/modules"
@@ -35,6 +45,15 @@ PROVIDERS = {
     "google-beta": "hashicorp/google-beta",
     "helm": "hashicorp/helm",
     "kubernetes": "hashicorp/kubernetes",
+    # Terraform's own: terraform_data and terraform_remote_state.
+    "terraform": "terraform.io/builtin/terraform",
+    **{
+        name: f"hashicorp/{name}"
+        for name in (
+            *("archive", "azuread", "cloudinit", "external", "http"),
+            *("local", "null", "random", "time", "tls"),
+        )
+    },
 }
 NAMESPACES = ("terraform-aws-modules", "terraform-google-modules", "Azure", "cloudposse")
 #: Modules downloaded less than this are left out, to keep the file small.
@@ -45,7 +64,8 @@ def _write(path: Path, document: dict[str, Any]) -> None:
     content = json.dumps(document, sort_keys=True, separators=(",", ":")).encode()
     # Without a timestamp, unchanged content gives an unchanged file.
     path.write_bytes(gzip.compress(content, 9, mtime=0))
-    print(f"{path.name}: {len(document['resources'])} entries, {path.stat().st_size // 1024} KiB")
+    entries = len(document.get("resources", document))
+    print(f"{path.name}: {entries} entries, {path.stat().st_size // 1024} KiB")
 
 
 # --- data sources and provider blocks --------------------------------------
@@ -86,26 +106,71 @@ def _provider_schema(source: str) -> tuple[str, dict[str, Any]]:
                 ["terraform", "version", "-json"], cwd=directory, check=True, capture_output=True
             ).stdout
         )["provider_selections"]
-    return next(iter(versions.values())), next(
+    return next(iter(versions.values()), ""), next(
         iter(json.loads(schema)["provider_schemas"].values())
     )
 
 
-def update_data_sources() -> None:
+def _answers_of(directory: Path | None, provider: str, version: str) -> dict[str, Any]:
+    """The answers about the data sources of a provider. Those of another version may refuse a new
+    value."""
+    path = directory / f"{provider}.json.gz" if directory is not None else None
+    if path is None or not path.exists():
+        return {}
+    document = json.loads(gzip.decompress(path.read_bytes()))
+    if document["provider_version"] != version:
+        sys.exit(f"{path} describes {document['provider_version']}, and the latest is {version}")
+    answers = document["data"]
+    assert isinstance(answers, dict)
+    return answers
+
+
+def update_data_sources(answers_directory: Path | None) -> None:
     for provider, source in PROVIDERS.items():
         version, schema = _provider_schema(source)
+        answers = _answers_of(answers_directory, provider, version)
+        provider_block = schema.get("provider", {}).get("block", {})
+        data_sources = schema.get("data_source_schemas", {})
         _write(
             SCHEMA / "data_sources" / f"{provider}.json.gz",
             {
                 "provider": provider,
                 "provider_version": version,
-                "provider_block": _names_by_path(schema["provider"]["block"]),
+                "provider_block": _names_by_path(provider_block) if provider_block else {},
+                "provider_arguments": describe(provider_block) if provider_block else {},
+                "resource_types": sorted(schema.get("resource_schemas", {})),
                 "resources": {
                     name: _names_by_path(data_source["block"])
-                    for name, data_source in schema.get("data_source_schemas", {}).items()
+                    for name, data_source in data_sources.items()
+                },
+                "arguments": {
+                    name: describe(data_source["block"], answers.get(name))
+                    for name, data_source in data_sources.items()
                 },
             },
         )
+
+
+# --- identifiers ------------------------------------------------------------
+
+
+def update_azure_identifiers(documentation: Path) -> None:
+    """What the `id` of each Azure resource type names, read from the example of its import.
+
+    `documentation` is `website/docs/r` in a checkout of the provider's repository.
+    """
+    identifiers = {}
+    for page in sorted(documentation.glob("*.markdown")):
+        type_ = "azurerm_" + page.name.partition(".")[0]
+        example = re.search(
+            rf"terraform import [^\n]*{type_}\.\S+\s+[\"']?(/subscriptions/[^\s\"'`|]+)",
+            page.read_text(encoding="utf-8"),
+        )
+        if example:
+            identifiers[type_] = azure_identifier(example[1])
+    if len(identifiers) < 900:
+        sys.exit(f"only {len(identifiers)} identifiers were found; nothing was written")
+    _write(SCHEMA / "identifiers" / "azurerm.json.gz", identifiers)
 
 
 # --- registry modules -------------------------------------------------------
@@ -176,5 +241,15 @@ def update_registry_modules() -> None:
 
 
 if __name__ == "__main__":
-    update_data_sources()
+    parser = argparse.ArgumentParser(description="Refresh the names a configuration calls.")
+    parser.add_argument("--answers", type=Path, help="what each provider accepts")
+    parser.add_argument(
+        "--azure-documentation",
+        type=Path,
+        help="website/docs/r of the Azure provider; the identifiers are kept as they are without it",
+    )
+    arguments = parser.parse_args()
+    if arguments.azure_documentation:
+        update_azure_identifiers(arguments.azure_documentation)
+    update_data_sources(arguments.answers)
     update_registry_modules()

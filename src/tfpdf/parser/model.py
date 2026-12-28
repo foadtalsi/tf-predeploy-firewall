@@ -106,6 +106,8 @@ class NestedBlock:
     #: fields that were readable. Dropping the whole block instead made one computed key hide
     #: every literal credential sitting next to it.
     partial: bool = False
+    #: Whether a `dynamic` block whose `for_each` is not known stands here: it may give no block.
+    may_be_absent: bool = False
 
     def walk(self) -> list[NestedBlock]:
         """Return this block and every block nested in it, outermost first."""
